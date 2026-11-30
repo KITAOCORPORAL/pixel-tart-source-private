@@ -358,6 +358,7 @@ public sealed class WorkCalendarViewModel : ObservableObject, IDisposable
                 _nextCursor = page.NextCursor;
                 OnPropertyChanged(nameof(HasMoreGlobalResults));
                 StatusText = $"已加载 {GlobalSearchResults.Count} 条未归档排期";
+                await RefreshOpenDetailsAsync().ConfigureAwait(true);
                 return;
             }
 
@@ -376,8 +377,7 @@ public sealed class WorkCalendarViewModel : ObservableObject, IDisposable
             }
             _currentWeather = await LoadCachedWeatherAsync(items, cancellationToken).ConfigureAwait(true);
             ApplyCurrentView(items, _currentWeather);
-            if (Details.Booking is { } openBooking && !Details.IsBusy)
-                await Details.LoadAsync(openBooking.Id, openBooking.IsArchived).ConfigureAwait(true);
+            await RefreshOpenDetailsAsync().ConfigureAwait(true);
             _nextCursor = null;
             OnPropertyChanged(nameof(HasMoreGlobalResults));
             StatusText = $"当前视图 {items.Count} 条排期";
@@ -811,6 +811,10 @@ public sealed class WorkCalendarViewModel : ObservableObject, IDisposable
         IsDetailsOpen = false;
         Details.Clear();
     }
+
+    private Task RefreshOpenDetailsAsync() => Details.Booking is { } openBooking && !Details.IsBusy
+        ? Details.LoadAsync(openBooking.Id, openBooking.IsArchived)
+        : Task.CompletedTask;
 
     private void QueueRefresh()
     {
