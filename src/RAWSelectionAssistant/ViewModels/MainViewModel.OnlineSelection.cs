@@ -1,4 +1,6 @@
 using System.IO;
+using System.Text.Json;
+using RAWSelectionAssistant.Core.Services.Projects;
 using RAWSelectionAssistant.Core.Utilities;
 using RAWSelectionAssistant.Core.Models;
 namespace RAWSelectionAssistant.ViewModels;
@@ -59,11 +61,41 @@ public sealed partial class MainViewModel
   if(Sources.Count>0||Selections.Count>0||!string.IsNullOrWhiteSpace(ProjectName))await SaveCurrentProjectAsync();
   var history=await _projectHistoryService.LoadVisibleAsync();var existing=selection.WorkflowProjectId is Guid knownId?history.FirstOrDefault(p=>p.Id==knownId):history.FirstOrDefault(p=>p.SourceOnlineSelectionProjectId==selection.Id);if(existing is not null&&existing.SourceOnlineSelectionProjectId is Guid priorSelection&&priorSelection!=selection.Id)throw new InvalidDataException("归片项目关联不属于此选片项目，未覆盖。");var id=existing?.Id??selection.WorkflowProjectId??Guid.NewGuid();
   var project=existing??new PhotoProjectRecord{Id=id,SourceOnlineSelectionProjectId=selection.Id,Name=selection.Name,Category=CollectionCategory.JpegAndRaw,OutputMode=OutputMode.Flat,OutputBaseDirectory=archive};
+  var preparedRoot=Path.Combine(AppDataPaths.OnlineSelectionDirectory,"Prepared",project.Id.ToString("N"));
+  if(ReferenceColorPage.WorkflowProjectId==project.Id)ApplyStudioSelection(ReferenceColorPage.Targets,selected.Select(x=>known[x.ImageId]),preparedRoot);
   project.SourceOnlineSelectionProjectId=selection.Id;
   var selectedDirectories=selected.Select(x=>known[x.ImageId].LocalSourcePath).Where(File.Exists).Select(p=>Path.GetDirectoryName(Path.GetFullPath(p))!);
-  project.SourceDirectories=Core.Services.OnlineSelection.SelectionWorkflowSourcePolicy.Resolve(project.SourceDirectories,selectedDirectories,Path.Combine(AppDataPaths.OnlineSelectionDirectory,"Prepared",project.Id.ToString("N")));
+  project.SourceDirectories=Core.Services.OnlineSelection.SelectionWorkflowSourcePolicy.Resolve(project.SourceDirectories,selectedDirectories,preparedRoot);
   project.SelectionInputs=selected.Select(x=>known[x.ImageId].OriginalFileName).ToList();project.SelectionCount=project.SelectionInputs.Count;project.Summary=$"在线选片 {selection.Id:N}，已确认版本 {result.SelectionVersion}/{result.Revision}；仅导入选择，未执行复制。";
-  if(ReferenceColorPage.WorkflowProjectId==project.Id){var stems=selected.Select(x=>Path.GetFileNameWithoutExtension(known[x.ImageId].OriginalFileName)).ToHashSet(StringComparer.OrdinalIgnoreCase);foreach(var target in ReferenceColorPage.Targets)target.IsSelected=stems.Contains(Path.GetFileNameWithoutExtension(target.Path));}
   await _projectHistoryService.UpsertAsync(project);await ReloadProjectHistoryAsync();await ContinueProjectAsync(project);CurrentWorkflowStep=2;StatusMessage="客户确认结果已进入对应归片项目；可继续扫描和匹配，原片未修改。";return id;
+ }
+ internal static void ApplyStudioSelection(IReadOnlyList<ReferenceTargetItem> targets,IEnumerable<SelectionAsset> selected,string preparedRoot)
+ {
+  if(targets.Count==0)return;
+  var confirmed=new HashSet<Guid>();
+  var prepared=Path.TrimEndingDirectorySeparator(Path.GetFullPath(preparedRoot))+Path.DirectorySeparatorChar;
+  foreach(var asset in selected)
+  {
+   var source=Path.GetFullPath(asset.LocalSourcePath);
+   var candidates=targets.Where(t=>string.Equals(Path.GetFileNameWithoutExtension(t.Path),Path.GetFileNameWithoutExtension(asset.OriginalFileName),StringComparison.OrdinalIgnoreCase)).ToArray();
+   if(candidates.Length==0)throw new InvalidOperationException("暗室未载入客户确认的照片，已保留暗室选择；请打开对应批次。");
+   if(source.StartsWith(prepared,StringComparison.OrdinalIgnoreCase)&&File.Exists(source+".kitao-export.json"))
+   {
+    StudioExportReceipt? receipt;
+    try{receipt=JsonSerializer.Deserialize<StudioExportReceipt>(File.ReadAllText(source+".kitao-export.json"));}
+    catch(JsonException error){throw new InvalidOperationException("选片来源回执不可读，已保留暗室选择。",error);}
+    if(receipt is null||string.IsNullOrWhiteSpace(receipt.SourceHash)||receipt.CompletionState!="Completed")throw new InvalidOperationException("选片来源回执不完整，已保留暗室选择。");
+    candidates=candidates.Where(t=>(receipt.StudioTargetId is null||t.Id==receipt.StudioTargetId)&&string.Equals(t.SourceHash,receipt.SourceHash,StringComparison.OrdinalIgnoreCase)
+        &&(receipt.AssetId is null||(t.AssetId==receipt.AssetId&&t.LibraryId==receipt.LibraryId))).ToArray();
+    if(candidates.Length>1)candidates=candidates.Where(t=>t.EditVersions.Any(v=>v.Id==receipt.EditVersionId)).ToArray();
+   }
+   else if(!source.StartsWith(prepared,StringComparison.OrdinalIgnoreCase))
+   {
+    candidates=candidates.Where(t=>string.Equals(Path.GetFullPath(t.Path),source,StringComparison.OrdinalIgnoreCase)).ToArray();
+   }
+   if(candidates.Length!=1)throw new InvalidOperationException("无法唯一对应客户确认的照片，已保留暗室选择；请核对来源。");
+   confirmed.Add(candidates[0].Id);
+  }
+  foreach(var target in targets)target.IsSelected=confirmed.Contains(target.Id);
  }
 }

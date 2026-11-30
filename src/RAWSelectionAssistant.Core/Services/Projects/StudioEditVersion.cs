@@ -18,7 +18,11 @@ public sealed record StudioEditVersion(Guid Id,string Name,DateTimeOffset Create
     public int ProcessingVersion => RawDefinition?.ProcessingVersion ?? Stack?.ProcessingVersion ?? 1;
 }
 public sealed record StudioExportReceipt(Guid ExportId,Guid? LibraryId,Guid? AssetId,string? SourceHash,Guid EditVersionId,int ProcessingVersion,
-    string Recipe,string OutputPath,string OutputHash,DateTimeOffset CompletedAt, ExportRecipeSnapshot? RecipeSnapshot=null,int ManifestVersion=2,string CompletionState="Completed",Guid? ManagedTaskId=null,string? ManagedArtifactPath=null);
+    string Recipe,string OutputPath,string OutputHash,DateTimeOffset CompletedAt, ExportRecipeSnapshot? RecipeSnapshot=null,int ManifestVersion=2,string CompletionState="Completed",Guid? ManagedTaskId=null,string? ManagedArtifactPath=null)
+{
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public Guid? StudioTargetId { get; init; }
+}
 public static class StudioExportReceiptStore
 {
     public static async Task CommitOutputAsync(string temporary,string output,StudioExportReceipt receipt,CancellationToken token=default,Action<string>? afterOutputCommit=null,Action<string>? checkpoint=null)
