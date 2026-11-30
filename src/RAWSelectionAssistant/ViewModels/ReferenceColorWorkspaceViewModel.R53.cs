@@ -55,11 +55,13 @@ public sealed partial class ReferenceColorWorkspaceViewModel
     }
     /// <summary>Called by the real shell close path. A failed save keeps the window open.</summary>
     public long CloseEditRevision => _r53EditRevision;
-    public async Task<bool> FlushR53BeforeCloseAsync()
+    public Task<bool> FlushR53BeforeCloseAsync() => FlushR53BeforeCloseAsync(closeDocument: false);
+
+    private async Task<bool> FlushR53BeforeCloseAsync(bool closeDocument)
     {
         _r53Autosave.Stop();
         if (Targets.Count == 0) return true;
-        if (IsLoading || IsExporting || IsInstantGenerating)
+        if (IsLoading || IsExporting || IsInstantGenerating || _sessionClosing && !closeDocument)
         {
             R53SaveStatus = "请等待当前任务完成后退出";
             OnPropertyChanged(nameof(R53SaveStatus));
@@ -70,8 +72,8 @@ public sealed partial class ReferenceColorWorkspaceViewModel
         {
             await SaveSessionCommand.ExecuteAsync(null);
             if (SessionPath is null)
-                return _dialogs.Confirm("暗室工作尚未保存。放弃本次未保存修改并退出？源照片不会删除。", "退出光镜");
-            return true;
+                return _dialogs.Confirm("暗室工作尚未保存。放弃本次未保存修改？源照片不会删除。", closeDocument ? "关闭项目" : "退出光镜");
+            return _r53SavedRevision == _r53EditRevision;
         }
         try
         {

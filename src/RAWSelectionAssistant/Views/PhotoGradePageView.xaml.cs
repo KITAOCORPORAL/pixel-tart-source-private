@@ -4,6 +4,7 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Input;
 using RAWSelectionAssistant.Core.Services.Projects;
+using RAWSelectionAssistant.Services;
 using RAWSelectionAssistant.ViewModels;
 namespace RAWSelectionAssistant.Views;
 public partial class PhotoGradePageView:UserControl
@@ -64,7 +65,15 @@ public partial class PhotoGradePageView:UserControl
  }
  private Point? panStart;
  private void FitPhoto(object sender,RoutedEventArgs e)=>PhotoViewport.State.Fit();
- private void ActualPhoto(object sender,RoutedEventArgs e)=>PhotoViewport.State.SetZoom(1);
+ private void ActualPhoto(object sender,RoutedEventArgs e)
+ {
+  PhotoViewport.State.SetZoom(1);
+  if(StudioPreviewDiagnostics.TraceEnabled)Dispatcher.InvokeAsync(()=>
+  {
+   if(PhotoViewport.IsLoaded && PhotoViewport.IsVisible && Math.Abs(PhotoViewport.State.Zoom-1)<1e-9 && PhotoViewport.Matched is {} image && model?.Editor.IsSettled==true)
+    StudioPreviewDiagnostics.Checkpoint("viewport-actual-100-processed", ((long)image.PixelWidth*image.Format.BitsPerPixel+7)/8*image.PixelHeight);
+  },System.Windows.Threading.DispatcherPriority.ContextIdle);
+ }
  private void ZoomOut(object sender,RoutedEventArgs e)=>PhotoViewport.State.SetZoom(PhotoViewport.State.Zoom/1.25);
  private void ZoomIn(object sender,RoutedEventArgs e)=>PhotoViewport.State.SetZoom(PhotoViewport.State.Zoom*1.25);
  private void PhotoWheel(object sender,MouseWheelEventArgs e){PhotoViewport.State.ZoomAbout(e.GetPosition(PhotoViewport),e.Delta>0?1.15:1/1.15);e.Handled=true;}

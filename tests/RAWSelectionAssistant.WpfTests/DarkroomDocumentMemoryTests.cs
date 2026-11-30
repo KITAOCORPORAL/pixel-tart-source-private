@@ -1,0 +1,183 @@
+using System.IO;
+using System.Windows;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using RAWSelectionAssistant.Core.Models;
+using RAWSelectionAssistant.Core.Services.Color;
+using RAWSelectionAssistant.Core.Services.Projects;
+using RAWSelectionAssistant.Core.Services.RawToJpeg;
+using RAWSelectionAssistant.Services;
+using RAWSelectionAssistant.ViewModels;
+using static RAWSelectionAssistant.WpfTests.RuntimeCorrectionWpfTests;
+
+namespace RAWSelectionAssistant.WpfTests;
+
+[TestClass]
+public sealed class DarkroomDocumentMemoryTests
+{
+    private static ColorAdjustmentStack ExposureStack() => new([
+        new(Guid.NewGuid(), ColorStudioNodeType.BasicTone, "Exposure", NumericParameters: new Dictionary<string, double> { ["exposure"] = .1 })
+    ], ProcessingVersion: 2);
+
+    [TestMethod]
+    public Task LargeExposurePreservesEverySampleAcrossBlockBoundaries() => RunSta(async () =>
+    {
+        const int width = 2101, height = 1999, stride = width * 8; // > 4 Mi pixels, partial final block
+        var source = new WriteableBitmap(width, height, 123, 117, PixelFormats.Rgba64, null);
+        var row = new ushort[width * 4];
+        for (var y = 0; y < height; y++)
+        {
+            Fill(row, y);
+            source.WritePixels(new Int32Rect(0, 0, width, 1), row, stride, 0, y);
+        }
+        source.Freeze();
+        var stack = ExposureStack();
+        var frame = await Task.Run(() => ColorStudioBitmapRenderer.Render(source, stack, null));
+        Assert.IsTrue(frame.IsFrozen);
+        Assert.AreEqual(PixelFormats.Rgba64, frame.Format);
+        Assert.AreEqual((width, height, source.DpiX, source.DpiY), (frame.PixelWidth, frame.PixelHeight, frame.DpiX, frame.DpiY));
+        var rgb = new float[width * 3];
+        var actual = new ushort[row.Length];
+        for (var y = 0; y < height; y++)
+        {
+            Fill(row, y);
+            for (var x = 0; x < width; x++) for (var c = 0; c < 3; c++) rgb[x * 3 + c] = row[x * 4 + c] / 65535f;
+            using var master = new HighBitDepthImageBuffer(width, 1, rgb, "16", "sRGB");
+            using var expected = ColorStudioRenderPipeline.ApplyPointEffect(master, stack.Nodes[0]);
+            frame.CopyPixels(new Int32Rect(0, y, width, 1), actual, stride, 0);
+            var values = expected.Rgb32.ToArray();
+            for (var x = 0; x < width; x++)
+            {
+                if (row[x * 4 + 3] != actual[x * 4 + 3]) Assert.Fail($"Alpha differs at ({x},{y}).");
+                for (var c = 0; c < 3; c++)
+                    if (actual[x * 4 + c] != (ushort)Math.Clamp(Math.Round(values[x * 3 + c] * 65535), 0, 65535))
+                        Assert.Fail($"RGB differs at ({x},{y}), channel {c}.");
+            }
+        }
+
+        static void Fill(ushort[] values, int y)
+        {
+            for (var i = 0; i < values.Length; i++) values[i] = (ushort)((i * 4177 + y * 18211) & 65535);
+        }
+    });
+
+    [TestMethod]
+    public Task LegacyRowsKeepOriginalAndProcessedRgb24AcrossBlockBoundaries() => RunSta(async () =>
+    {
+        const int width = 97, height = 37, stride = width * 3;
+        var decoded = Enumerable.Range(0, stride * height).Select(i => (ushort)((i * 61991 + i / stride * 3037) & 65535)).ToArray();
+        using var source = new HighBitDepthImageBuffer(width, height, decoded);
+        var pipeline = new RawMatchTiff16ProductPipeline(new LibRawDecoder());
+        var stack = ExposureStack();
+        var expectedOriginal = source.ToVisualRgb24();
+        var expectedProcessed = pipeline.RenderDisplay(source, null, stack);
+        var (original, processed) = await Task.Run(() =>
+        {
+            var original = RawDisplayBitmapAdapter.FromRows(width, height,
+                (y, row) => source.CopyVisualRgb24(y * stride, row.Span), CancellationToken.None);
+            using var rows = pipeline.TryCreateDisplayRows(source, null, stack, null, CancellationToken.None);
+            Assert.IsNotNull(rows);
+            using var scratch = GraphPixelAllocation.Enter();
+            var processed = RawDisplayBitmapAdapter.FromRows(width, height, rows.FillDisplayRow, CancellationToken.None);
+            return (original, processed);
+        });
+        foreach (var (bitmap, expected) in new[] { (original, expectedOriginal), (processed, expectedProcessed) })
+        {
+            Assert.IsTrue(bitmap.IsFrozen);
+            Assert.AreEqual(PixelFormats.Rgb24, bitmap.Format);
+            Assert.AreEqual(96, bitmap.DpiX);
+            var rgb = new byte[stride * height];
+            bitmap.CopyPixels(rgb, stride, 0);
+            CollectionAssert.AreEqual(expected.Rgb24.ToArray(), rgb);
+        }
+        var graphOrSpatial = stack with { Nodes = [new(Guid.NewGuid(), ColorStudioNodeType.Details, "Spatial", NumericParameters: new Dictionary<string, double> { ["clarity"] = .3 })] };
+        Assert.IsNull(pipeline.TryCreateDisplayRows(source, null, graphOrSpatial, null, CancellationToken.None));
+    });
+
+    [TestMethod]
+    public Task CloseWaitsForRetiredRenderAndReopensSavedDocument() => RunSta(async () =>
+    {
+        var root = Path.Combine(Path.GetTempPath(), "kitao-darkroom-close-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(root);
+        var source = Path.Combine(root, "fixture.tif");
+        var session = Path.Combine(root, "fixture.ptstudio.json");
+        var dialog = new CloseDialogs();
+        try
+        {
+            var bitmap = BitmapSource.Create(4, 3, 96, 96, PixelFormats.Rgb48, null,
+                Enumerable.Range(0, 36).Select(i => (ushort)(1000 * i)).ToArray(), 24);
+            bitmap.Freeze();
+            StudioQuickExport.Encode(bitmap, source, source);
+            using var workspace = new ReferenceColorWorkspaceViewModel(dialog);
+            await workspace.LoadTargetAsync(source);
+            var id = workspace.ActiveTarget!.Id;
+            var stack = ExposureStack();
+            workspace.Editor.ApplyTargetSnapshot(null, null, stack, render: false);
+            await workspace.SaveSessionAsync(session);
+
+            var entered = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+            var cancelled = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+            var resume = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+            workspace.Editor.PostProcessor = async (frame, token) =>
+            {
+                using var registration = token.Register(() => cancelled.TrySetResult());
+                entered.TrySetResult();
+                await resume.Task; // Simulate a worker that cannot immediately observe the cancellation.
+                return frame;
+            };
+            var render = workspace.Editor.ApplyCommand.ExecuteAsync(null);
+            await entered.Task.WaitAsync(TimeSpan.FromSeconds(10));
+            var close = workspace.CloseSessionCommand.ExecuteAsync(null);
+            try
+            {
+                await cancelled.Task.WaitAsync(TimeSpan.FromSeconds(10));
+                Assert.IsFalse(close.IsCompleted, "Close returned while the old render could still hold the source.");
+                Assert.IsFalse(workspace.OpenSessionCommand.CanExecute(null));
+            }
+            finally { resume.TrySetResult(); }
+            await close.WaitAsync(TimeSpan.FromSeconds(10));
+            await render;
+            workspace.Editor.PostProcessor = null;
+            Assert.IsNull(workspace.SessionPath);
+            Assert.IsEmpty(workspace.Targets);
+            Assert.IsNull(workspace.TargetImage);
+            Assert.IsNull(workspace.Editor.SourceImage);
+            Assert.IsNull(workspace.Editor.MatchedImage);
+
+            await workspace.LoadSessionAsync(session);
+            Assert.AreEqual(id, workspace.ActiveTarget?.Id);
+            Assert.AreEqual(.1, workspace.Editor.AdjustmentStack.Nodes.Single().NumericParameters["exposure"]);
+            Assert.IsNotNull(workspace.Editor.MatchedImage);
+
+            // A cancelled Save As / discard prompt must leave an unsaved document in place.
+            using var unsaved = new ReferenceColorWorkspaceViewModel(dialog);
+            await unsaved.LoadTargetAsync(source);
+            await unsaved.CloseSessionCommand.ExecuteAsync(null);
+            Assert.IsNotNull(unsaved.ActiveTarget);
+            Assert.IsNotNull(unsaved.Editor.SourceImage);
+        }
+        finally
+        {
+            File.Delete(source);
+            File.Delete(session);
+            File.Delete(session + ".session.lock");
+            Directory.Delete(root);
+        }
+    });
+
+    private sealed class CloseDialogs : IDialogService
+    {
+        public bool Confirm(string text, string title) => false;
+        public string? ChooseSaveFile(string title, string filter, string extension, string? suggestedFileName = null) => null;
+        public string? ChooseFolder(string title, string? initialDirectory = null) => null;
+        public IReadOnlyList<string> ChooseFiles(string title, string filter, bool multiselect = true) => [];
+        public IReadOnlyList<string>? ManageQuickTools(IReadOnlyList<string> ids) => null;
+        public void ShowInfo(string text) { }
+        public void ShowError(string text) => Assert.Fail(text);
+        public HelpAction ShowHelp() => HelpAction.None;
+        public void ShowFeedback() { }
+        public RawFileEntry? ChooseRawCandidate(IReadOnlyList<RawFileEntry> candidates) => null;
+        public bool ShowMediaDetails(MediaSelectionItem item, bool advanced) => false;
+        public void RevealFile(string path) { }
+    }
+}

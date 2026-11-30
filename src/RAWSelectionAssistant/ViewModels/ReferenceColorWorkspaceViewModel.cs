@@ -123,13 +123,14 @@ public sealed partial class ReferenceColorWorkspaceViewModel : ObservableObject,
 
     private async Task PreparePublishingAsync(bool forSelection=false)
     {
+        if (_sessionClosing) return;
         if(forSelection)
         {
             var rejection=ValidateOnlineSelection is null ? "项目身份校验不可用，请重新打开归片项目。" : await ValidateOnlineSelection(WorkflowProjectId);
             if(rejection is not null){StatusText=rejection;_dialogs.ShowInfo(rejection);return;}
         }
         await StopComparisonAsync();
-        if ((forSelection ? OpenOnlineSelection is null || WorkflowProjectId is null : OpenPublishing is null) || IsExporting || IsInstantGenerating) return;
+        if (_sessionClosing || (forSelection ? OpenOnlineSelection is null || WorkflowProjectId is null : OpenPublishing is null) || IsExporting || IsInstantGenerating) return;
         var items = SelectedTargets.ToArray(); if (items.Length == 0) return;
         if (ActiveTarget is { } active && items.Contains(active)) Editor.CopyCurrentLookTo([active]);
         foreach(var target in items) CaptureEditVersion(target);
@@ -222,7 +223,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel : ObservableObject,
         Editor.Enabled = true;InitializeR53Autosave();
         InitializeRangeSelection();
         BuildColorSpaceModelCommand = new AsyncRelayCommand(_ => BuildColorSpaceModelAsync(), _ => Editor.SourceImage is not null);
-        ChooseTargetCommand = new AsyncRelayCommand(_ => ChooseTargetAsync(), _ => !IsLoading && !IsExporting && !IsInstantGenerating);
+        ChooseTargetCommand = new AsyncRelayCommand(_ => ChooseTargetAsync(), _ => !_sessionClosing && !IsLoading && !IsExporting && !IsInstantGenerating);
         StopProcessingCommand = new RelayCommand(_ => {CancelLightPrintTask(true);CancelComparison();ExitInstantPresentationForLifecycle();_sessionPreparationCancellation?.Cancel();Editor.StopProcessing();_activationCancellation?.Cancel();Interlocked.Increment(ref _activationRevision);InvalidateProfessionalPreview();}, _ => Editor.IsBusy || IsLoading || IsInstantGenerating || IsComparisonPreparing || !LightPrintPreviewWork.IsCompleted || SelectSecondExposureCommand?.CanExecute(null)==false || !ProfessionalDetailWork.IsCompleted);
         CopyAdjustmentsCommand = new RelayCommand(_ => CopyCurrentAdjustments(), _ => ActiveTarget is not null && !IsLoading && !IsProfessionalRaw);
         ApplyAdjustmentsCommand = new RelayCommand(_ => ApplyCopiedAdjustments(), _ => HasCopiedAdjustments && SelectedTargets.Any() && !IsLoading);
@@ -263,8 +264,8 @@ public sealed partial class ReferenceColorWorkspaceViewModel : ObservableObject,
         }, _ => !IsLoading && _pendingSync?.Targets.Length > 0 && _adjustmentSyncChoices.Any(choice => choice.Selected));
         CancelAdjustmentCopyCommand = new RelayCommand(_ => AdjustmentCopyOpen = false);
         ActivateTargetCommand = new AsyncRelayCommand(value => value is ReferenceTargetItem target ? ActivateTargetAsync(target) : Task.CompletedTask, allowConcurrent: true);
-        ExportSelectedCommand = new AsyncRelayCommand(_ => ExportAsync(SelectedTargets.ToArray()), _ => SelectedTargets.Any() && !IsExporting && !IsInstantGenerating);
-        ExportAllCommand = new AsyncRelayCommand(_ => ExportAsync(VisibleTargets.ToArray()), _ => VisibleTargets.Count > 0 && !IsExporting && !IsInstantGenerating);
+        ExportSelectedCommand = new AsyncRelayCommand(_ => ExportAsync(SelectedTargets.ToArray()), _ => !_sessionClosing && SelectedTargets.Any() && !IsExporting && !IsInstantGenerating);
+        ExportAllCommand = new AsyncRelayCommand(_ => ExportAsync(VisibleTargets.ToArray()), _ => !_sessionClosing && VisibleTargets.Count > 0 && !IsExporting && !IsInstantGenerating);
         StopExportCommand = new RelayCommand(_ => _exportCancellation?.Cancel(), _ => IsExporting);
         RetryFailedTargetCommand = new AsyncRelayCommand(_ => FailedTarget is null ? Task.CompletedTask : ActivateTargetAsync(FailedTarget), _ => FailedTarget is not null && !IsLoading);
         RetryFailedExportCommand = new AsyncRelayCommand(_ => RetryFailedExportsAsync(), _ => Targets.Any(item => item.ExportStatus is ReferenceExportStatus.Failed or ReferenceExportStatus.Partial) && !IsExporting && !string.IsNullOrWhiteSpace(_lastExportDirectory));
@@ -471,7 +472,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel : ObservableObject,
         OnPropertyChanged(nameof(SelectedTargetCount)); OnPropertyChanged(nameof(CanSyncSelectedNodes));
         OnPropertyChanged(nameof(VisibleTargetCount)); OnPropertyChanged(nameof(HiddenSelectedTargetCount)); OnPropertyChanged(nameof(FilmstripSummary)); OnPropertyChanged(nameof(SyncSummary));
         SetSelectedRatingCommand?.RaiseCanExecuteChanged(); SetSelectedColorLabelCommand?.RaiseCanExecuteChanged();
-        SaveSessionCommand?.RaiseCanExecuteChanged(); OpenSessionCommand?.RaiseCanExecuteChanged(); RaiseBatchHistory();
+        SaveSessionCommand?.RaiseCanExecuteChanged(); OpenSessionCommand?.RaiseCanExecuteChanged(); CloseSessionCommand?.RaiseCanExecuteChanged(); RaiseBatchHistory();
         OpenNodeSyncCommand?.RaiseCanExecuteChanged(); SyncSelectedCommand?.RaiseCanExecuteChanged(); SyncAllCommand?.RaiseCanExecuteChanged();
         CopyAdjustmentsCommand?.RaiseCanExecuteChanged(); ApplyAdjustmentsCommand?.RaiseCanExecuteChanged(); PreparePublishingCommand?.RaiseCanExecuteChanged(); PrepareOnlineSelectionCommand?.RaiseCanExecuteChanged();
         OpenAdjustmentCopyCommand?.RaiseCanExecuteChanged(); ConfirmAdjustmentCopyCommand?.RaiseCanExecuteChanged();
@@ -597,6 +598,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel : ObservableObject,
 
     public async Task LoadTargetAsync(string path, Guid? assetId = null, Guid? libraryId = null, string? sourceHash = null)
     {
+        if (_sessionClosing) throw new InvalidOperationException("项目正在关闭，关闭后再导入照片。");
         var target = GetOrCreateTarget(path);
         if ((target.LibraryId.HasValue && libraryId.HasValue && target.LibraryId != libraryId) ||
             (target.AssetId.HasValue && assetId.HasValue && target.AssetId != assetId) ||
@@ -681,12 +683,14 @@ public sealed partial class ReferenceColorWorkspaceViewModel : ObservableObject,
 
     private async Task ActivateTargetAsync(ReferenceTargetItem target)
     {
+        if (_sessionClosing) return;
         CancelRawLocalPreview();
         ClearR53CompareCache();
         CancelLightPrintTask(false);await LightPrintPreviewWork;_lightPrintBeforeDraft=null;_lightPrintReshoot=false;
         if(!ReferenceEquals(ActiveTarget,target))ClearPhotographerPreviews();
         _paperPreviewCancellation?.Cancel();await StopComparisonAsync();
         _secondSelectionCancellation?.Cancel();if(IsInstantGenerating)_instantCancellation?.Cancel();
+        if (_sessionClosing || !Targets.Contains(target)) return;
         InvalidateProfessionalPreview();foreach(var other in Targets.Where(x=>!ReferenceEquals(x,target)))other.LinearRawMaster=null;if(target.RawDefinition is null)target.LinearRawMaster=null;
         var revision = Interlocked.Increment(ref _activationRevision);
         _activationCancellation?.Cancel(); _activationCancellation?.Dispose();
@@ -814,9 +818,10 @@ public sealed partial class ReferenceColorWorkspaceViewModel : ObservableObject,
 
     private async Task ExportAsync(IReadOnlyList<ReferenceTargetItem> items, string? retryDirectory = null)
     {
+        if (_sessionClosing) return;
         CancelLightPrintTask(true);await LightPrintPreviewWork;
         await StopComparisonAsync();
-        if (items.Count == 0 || IsExporting || IsInstantGenerating) return;
+        if (_sessionClosing || items.Count == 0 || IsExporting || IsInstantGenerating) return;
         var format=retryDirectory is null ? QuickExportFormat : _lastExportFormat;
         var acceptanceDirectory = Environment.GetEnvironmentVariable("PIXEL_TART_ACCEPTANCE_EXPORT_DIRECTORY");
         var directory = retryDirectory ?? (string.IsNullOrWhiteSpace(acceptanceDirectory) ? _dialogs.ChooseFolder(items.Any(x=>x.RawDefinition?.ColorState is not null)?$"导出 {items.Count} 张 · 实际ICC：{string.Join(" / ",items.Select(x=>x.RawDefinition?.ColorState?.Output.Label??"sRGB").Distinct())}":StudioLocalizationService.Current.Format("QuickExportTitle", items.Count, string.Join(" / ", items.Select(x => StudioQuickExport.Extension(x.Path,format).TrimStart('.').ToUpperInvariant()).Distinct())), null) : acceptanceDirectory);

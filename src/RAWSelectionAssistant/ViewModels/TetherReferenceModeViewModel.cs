@@ -36,6 +36,8 @@ public sealed partial class TetherReferenceModeViewModel : ObservableObject, IDi
     private ReferenceLook? _persistedLook;
     private BitmapSource? _matchedImage;
     private readonly LinkedList<(BitmapSource Source, string Key, BitmapSource Result)> _previewCache = new();
+    private readonly HashSet<Task> _activeRenders = [];
+    private bool _clearingDocumentSource;
     private bool _enabled;
     private bool _applyToFollowing;
     private bool _advancedExpanded;
@@ -130,6 +132,25 @@ public sealed partial class TetherReferenceModeViewModel : ObservableObject, IDi
         if (!IsBusy) return;
         State = ProcessingState.Cancelling; StatusText = "正在停止…";
         _render?.Cancel();
+    }
+
+    internal async Task ReleaseDocumentSourceAsync()
+    {
+        _clearingDocumentSource = true;
+        try
+        {
+            StopProcessing();
+            _render?.Cancel();
+            IndependentRawMode = false;
+            IndependentRawSize = System.Windows.Size.Empty;
+            ClearIndependentDetail();
+            _previewCache.Clear();
+            await SetSourceAsync(null, null, render: false);
+            var work = _activeRenders.ToArray();
+            await Task.WhenAll([.. work, _interactivePump ?? Task.CompletedTask, DetailPreviewWork]);
+            State = ProcessingState.Idle;
+        }
+        finally { _clearingDocumentSource = false; }
     }
     public bool RawLocalEditing {get;internal set;}
     private bool linearDocumentEditing;public bool LinearDocumentEditing {get=>linearDocumentEditing;internal set=>SetProperty(ref linearDocumentEditing,value);}
@@ -998,6 +1019,7 @@ public sealed partial class TetherReferenceModeViewModel : ObservableObject, IDi
     { _match=value.MatchStrength;_tone=value.ToneStrength;_color=value.ColorStrength;_contrast=value.ContrastStrength;_saturation=value.SaturationStrength;_skin=value.SkinProtection;_highlight=value.HighlightProtection;_neutral=value.NeutralProtection;_keepOriginalTone=value.KeepOriginalTone; foreach(var name in new[]{nameof(MatchStrength),nameof(ToneStrength),nameof(ColorStrength),nameof(ContrastStrength),nameof(SaturationStrength),nameof(SkinProtection),nameof(HighlightProtection),nameof(NeutralProtection),nameof(KeepOriginalTone)})OnPropertyChanged(name); }
     private Task DebouncedRenderAsync()
     {
+        if (_clearingDocumentSource) return Task.CompletedTask;
         Interlocked.Increment(ref _scheduledEditRevision);
         // During a pointer transaction serial proxy frames are useful even if
         // another movement has been queued; no newer frame can be overwritten.
@@ -1035,6 +1057,15 @@ public sealed partial class TetherReferenceModeViewModel : ObservableObject, IDi
         finally { Interlocked.Decrement(ref _pendingDebounceWork); OnPropertyChanged(nameof(IsSettled)); }
     }
     private async Task RenderAsync(CancellationToken outer = default, bool interactive = false)
+    {
+        if (_clearingDocumentSource) return;
+        var work = RenderCoreAsync(outer, interactive);
+        if (!work.IsCompleted) _activeRenders.Add(work);
+        try { await work; }
+        finally { _activeRenders.Remove(work); }
+    }
+
+    private async Task RenderCoreAsync(CancellationToken outer, bool interactive)
     {
         if(IndependentRawMode)return;
         var source = interactive ? _interactiveSource ?? _source : _source; var look = SelectedLook; var asset = _assetId;
@@ -1091,11 +1122,20 @@ public sealed partial class TetherReferenceModeViewModel : ObservableObject, IDi
             }
             else if (_rawPreviewMaster is { } raw)
             {
-                // The proxy remains float RGB. Both preview and export consume this same frozen look/stack contract.
+                // Point edits can feed the same RGB24 codes directly to the destination bitmap.
+                // Keep the whole-frame renderer for effects that need more than a strip.
                 var input = RawRenderInput(interactive) ?? raw;
-                var rendered = await Task.Run(() => new RawMatchTiff16ProductPipeline(new RAWSelectionAssistant.Core.Services.RawToJpeg.LibRawDecoder())
-                    .RenderDisplay(input, look, stack, token: renderToken, film: film), renderToken);
-                image = RawDisplayBitmapAdapter.ToBitmap(rendered);
+                var full = RawDisplayBitmapAdapter.UseRegionalDisplay(input);
+                if (full) StudioPreviewDiagnostics.Checkpoint("legacy-processed-before-bitmap", (long)input.Width * input.Height * 3);
+                image = await Task.Run(() =>
+                {
+                    var pipeline = new RawMatchTiff16ProductPipeline(new RAWSelectionAssistant.Core.Services.RawToJpeg.LibRawDecoder());
+                    using var rows = full ? pipeline.TryCreateDisplayRows(input, look, stack, film, renderToken) : null;
+                    if (rows is null) return RawDisplayBitmapAdapter.ToBitmap(pipeline.RenderDisplay(input, look, stack, token: renderToken, film: film));
+                    using var scratch = GraphPixelAllocation.Enter();
+                    return RawDisplayBitmapAdapter.FromRows(input.Width, input.Height, rows.FillDisplayRow, renderToken);
+                }, renderToken);
+                if (full) StudioPreviewDiagnostics.Checkpoint("legacy-processed-after-bitmap", (long)input.Width * input.Height * 3);
             }
             else if (stack.Nodes.Count > 0)
             {

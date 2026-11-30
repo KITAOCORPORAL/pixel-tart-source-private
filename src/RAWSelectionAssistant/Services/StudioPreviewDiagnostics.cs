@@ -1,12 +1,42 @@
 using System.Diagnostics;
+using System.IO;
+using System.Text.Json;
 using System.Threading;
 using RAWSelectionAssistant.Core.Services.Projects;
+using RAWSelectionAssistant.Core.Utilities;
 namespace RAWSelectionAssistant.Services;
 
 /// <summary>Opt-in measurements only: no timers, captures or allocations per pixel.</summary>
 public static class StudioPreviewDiagnostics
 {
     private static readonly AsyncLocal<Capture?> Current = new();
+    private static readonly object TraceGate = new();
+    private static readonly string? TracePath =
+        Environment.GetEnvironmentVariable("KITAO_DARKROOM_MEMORY_TRACE") == "1" &&
+        Environment.GetEnvironmentVariable("PIXEL_TART_ISOLATED_RUNTIME") == "1" &&
+        Path.IsPathFullyQualified(Environment.GetEnvironmentVariable("PIXEL_TART_ISOLATED_RUNTIME_ROOT") ?? "")
+            ? Path.Combine(AppDataPaths.Root, "darkroom-memory.jsonl") : null;
+    internal static bool TraceEnabled => TracePath is not null;
+
+    internal static void Checkpoint(string stage, long imageBytes = 0)
+    {
+        if (TracePath is not { } path) return;
+        lock (TraceGate)
+        {
+            try
+            {
+                using var process = Process.GetCurrentProcess();
+                var memory = GC.GetGCMemoryInfo();
+                File.AppendAllText(path, JsonSerializer.Serialize(new
+                {
+                    stage, imageBytes, atUtc = DateTimeOffset.UtcNow, privateBytes = process.PrivateMemorySize64,
+                    osPeakWorkingSetBytes = process.PeakWorkingSet64, managedBytes = GC.GetTotalMemory(false),
+                    gcCommittedBytes = memory.TotalCommittedBytes, gen2 = GC.CollectionCount(2)
+                }) + "\n");
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+        }
+    }
     public sealed record Observation(string Stage, double ElapsedMs, long PrivateBytes, long WorkingSet, long AccountedBytes,double SinceCaptureMs);
     public sealed class Capture : IDisposable
     {

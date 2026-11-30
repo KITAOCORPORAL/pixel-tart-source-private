@@ -88,9 +88,7 @@ public sealed class RawMatchTiff16ProductPipeline(IRawDecoder decoder)
         token.ThrowIfCancellationRequested();
         var working=maximumEdge>0?CreateProxy(master,maximumEdge,token):master;
         using var proxyOwner=ReferenceEquals(working,master)?null:working;
-        var state=ColorStudioEffectiveState.Resolve(look,stack,film)??(look is not null
-            ?ColorStudioLegacyMigration.Migrate(look with{Film=film??look.Film}).Stack
-            :new ColorAdjustmentStack([new(Guid.NewGuid(),ColorStudioNodeType.Preset,"原图",true)]));
+        var state = ResolveDisplayStack(look, stack, film);
         var renderer=new ColorStudioRenderPipeline();
         using var rows=renderer.TryCreatePointExportRows(working,state,token);
         if(rows is not null)
@@ -103,6 +101,21 @@ public sealed class RawMatchTiff16ProductPipeline(IRawDecoder decoder)
         using var processing=renderer.RenderForExport(working,look,state,token);
         return processing.Pixels.ToVisualRgb24(token);
     }
+
+    /// <summary>Use the identical legacy display contract; null requires the existing whole-frame fallback.</summary>
+    public HighPrecisionExportRows? TryCreateDisplayRows(HighBitDepthImageBuffer master, ReferenceLook? look,
+        ColorAdjustmentStack? stack, PixelTartFilmSettings? film, CancellationToken token)
+    {
+        ArgumentNullException.ThrowIfNull(master);
+        if (master.SourceBitDepth != "16" || !string.Equals(master.WorkingColorSpace, "sRGB", StringComparison.OrdinalIgnoreCase))
+            throw new InvalidDataException("RAW processing requires 16-bit decoded sRGB input.");
+        return new ColorStudioRenderPipeline().TryCreatePointExportRows(master, ResolveDisplayStack(look, stack, film), token);
+    }
+
+    private static ColorAdjustmentStack ResolveDisplayStack(ReferenceLook? look, ColorAdjustmentStack? stack, PixelTartFilmSettings? film)
+        => ColorStudioEffectiveState.Resolve(look, stack, film) ?? (look is not null
+            ? ColorStudioLegacyMigration.Migrate(look with { Film = film ?? look.Film }).Stack
+            : new ColorAdjustmentStack([new(Guid.NewGuid(), ColorStudioNodeType.Preset, "原图", true)]));
 
     public VisualPixelBuffer DisplaySource(HighBitDepthImageBuffer master, int maximumEdge, CancellationToken token = default) =>
         CreateProxy(master, maximumEdge, token).ToVisualRgb24();

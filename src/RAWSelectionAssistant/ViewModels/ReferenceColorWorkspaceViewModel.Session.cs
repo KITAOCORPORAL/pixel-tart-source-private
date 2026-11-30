@@ -9,8 +9,10 @@ public sealed partial class ReferenceColorWorkspaceViewModel
 {
     public AsyncRelayCommand SaveSessionCommand { get; private set; } = null!;
     public AsyncRelayCommand OpenSessionCommand { get; private set; } = null!;
+    public AsyncRelayCommand CloseSessionCommand { get; private set; } = null!;
     public string? SessionPath { get; private set; }
     private bool _sessionLoading;
+    private bool _sessionClosing;
     private CancellationTokenSource? _sessionPreparationCancellation;
     private readonly Dictionary<string,string?> _sessionFingerprints=new(StringComparer.OrdinalIgnoreCase);
     private ColorStudioLayout _layout = new();
@@ -41,7 +43,106 @@ public sealed partial class ReferenceColorWorkspaceViewModel
             if (path is null) return;
             if (Targets.Count > 0 && !_dialogs.Confirm(StudioLocalizationService.Current["SessionReplace"], StudioLocalizationService.Current["SessionOpenTitle"])) return;
             try { await LoadSessionAsync(path); } catch (Exception error) when (error is IOException or UnauthorizedAccessException or ArgumentException or System.Text.Json.JsonException or InvalidOperationException) { StatusText = StudioLocalizationService.Current.Format("SessionOpenFailed", error.Message); }
-        }, _ => !IsLoading && !IsExporting);
+        }, _ => !_sessionClosing && !IsLoading && !IsExporting);
+        CloseSessionCommand = new AsyncRelayCommand(_ => CloseSessionAsync(), _ => CanCloseSession());
+    }
+
+    private bool CanCloseSession() => !_disposed && !_sessionClosing && !IsLoading && !IsExporting &&
+        !IsInstantGenerating && !IsFilmTaskRunning && !filmRequestPending && (SessionPath is not null || Targets.Count != 0);
+
+    private async Task CloseSessionAsync()
+    {
+        if (!CanCloseSession()) return;
+        _sessionClosing = true;
+        RefreshSyncAvailability();
+        StudioPreviewDiagnostics.Checkpoint("session-close-begin");
+        try
+        {
+            if (!await FlushR53BeforeCloseAsync(closeDocument: true)) return;
+            _sessionLoading = true;
+            OnPropertyChanged(nameof(IsLoading));
+            RefreshSyncAvailability();
+
+            _activationCancellation?.Cancel();
+            Interlocked.Increment(ref _activationRevision);
+            var range = RangeSelectionWork;
+            CancelRangeSelection();
+            CancelRawLocalPreview();
+            CancelFramePhotoPreviews();
+            CancelLightPrintTask(false);
+            ClearPhotographerPreviews();
+            InvalidateProfessionalPreview();
+            ReleaseViewing();
+            ResetViewingFilmCompletion();
+            ClearR53CompareCache();
+            ClearHqPreview();
+            var analysis = AnalysisWork;
+            _analysisCancellation?.Cancel();
+            Interlocked.Increment(ref _colorSpaceRevision);
+            foreach (var id in _thumbnailJobs.Keys.ToArray()) CancelTargetThumbnail(id);
+
+            // Clear every published document image before waiting so WPF can retire the old frame.
+            ActiveTarget = null;
+            FailedTarget = null;
+            TargetImage = null;
+            TargetName = "尚未选择待调色照片";
+            foreach (var target in Targets)
+            {
+                target.RawMaster = null;
+                target.LinearRawMaster = null;
+                target.SourceThumbnail = null;
+                target.Thumbnail = null;
+            }
+            Targets.Clear();
+            _sourceCache.Clear();
+            _analysisCache.Clear();
+            _analysisImage = null;
+            _comparisonKey = null;
+            _comparisonImage = null;
+            _lightPrintBeforeDraft = null;
+            _lightPrintReshoot = false;
+            var releaseEditor = Editor.ReleaseDocumentSourceAsync();
+            StudioPreviewDiagnostics.Checkpoint("session-close-images-unpublished");
+            var comparison = StopComparisonAsync();
+            await Task.WhenAll([releaseEditor, analysis, comparison, LightPrintPreviewWork,
+                FramePhotoPreviewWork, ProfessionalDetailWork, LayerThumbnailWork, RawLocalPreviewWork, RawBaseWarmWork,
+                range, .. _inFlightThumbnails.Keys.Select(job => job.Completion.Task)]);
+            await FlushMetadataAsync();
+
+            Editor.RestoreTargetEngine(ColorStudioMatchEngine.Stable, MatchV4ExecutionMode.Auto);
+            Editor.RawLocalEditing = false;
+            Editor.LinearDocumentEditing = false;
+            Editor.ApplyTargetSnapshot(null, null, render: false);
+            Editor.ClearTargetHistories();
+            Editor.ViewMode = "仿色结果";
+            Editor.HoldOriginal(false);
+            _batchUndo.Clear(); _batchRedo.Clear();
+            _windowUndo.Clear(); _windowRedo.Clear();
+            _pendingSync = null;
+            _selectionAnchorId = null;
+            viewingUndo.Clear(); viewingRedo.Clear(); viewingGesture = null;
+            SessionPath = null;
+            WorkflowProjectId = null;
+            Layout = Layout with { ViewingTable = null, R54Stills = [], FilmDraft = null, FilmDraftFrameId = null, FilmDraftInputMode = null };
+            OnPropertyChanged(nameof(ViewingTable));
+            OnPropertyChanged(nameof(R54Stills));
+            ClearFilmstripFiltersCommand.Execute(null);
+            _sessionFingerprints.Clear();
+            _r53SavedRevision = _r53EditRevision;
+            R53SaveStatus = "未保存项目";
+            OnPropertyChanged(nameof(SessionPath));
+            OnPropertyChanged(nameof(R53SaveStatus));
+            NotifyR53Variants();
+            UpdateComparisonAvailability();
+            StatusText = "项目已关闭。";
+            StudioPreviewDiagnostics.Checkpoint("session-close-complete");
+        }
+        finally
+        {
+            _sessionClosing = _sessionLoading = false;
+            OnPropertyChanged(nameof(IsLoading));
+            RefreshSyncAvailability();
+        }
     }
     private readonly SemaphoreSlim _projectSaveGate=new(1,1);
     public async Task SaveSessionAsync(string path,CancellationToken token=default)
@@ -75,6 +176,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel
     }
     public async Task LoadSessionAsync(string path, CancellationToken token = default)
     {
+        if (_sessionClosing) throw new InvalidOperationException("项目正在关闭，关闭后再打开项目。");
         ResetViewingFilmCompletion();
         CancelLightPrintTask(true);await LightPrintPreviewWork;ClearPhotographerPreviews();await StopComparisonAsync();
         if(_skipSessionPreparation){await LoadSessionCoreAsync(path,token);return;}
@@ -84,6 +186,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel
         _sessionLoading=true;OnPropertyChanged(nameof(IsLoading));RefreshSyncAvailability();
         try
         {
+        StudioPreviewDiagnostics.Checkpoint(ActiveTarget is null ? "session-open-empty-workspace" : "session-open-with-active-document");
         // Validate the complete document before touching the active edit session.
         var fingerprint=await ColorStudioSessionStore.FingerprintAsync(path,token);
         var document = await ColorStudioSessionStore.LoadAsync(path, token);
@@ -111,6 +214,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel
         UpdateComparisonAvailability();
         _sessionFingerprints[Path.GetFullPath(path)]=fingerprint;
         _r53SavedRevision = _r53EditRevision; _r53Autosave.Stop(); R53SaveStatus = "已保存"; OnPropertyChanged(nameof(R53SaveStatus));
+        StudioPreviewDiagnostics.Checkpoint("session-open-complete");
         }
         finally{_sessionPreparationCancellation=null;_sessionLoading=false;OnPropertyChanged(nameof(IsLoading));RefreshSyncAvailability();}
     }

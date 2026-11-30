@@ -52,6 +52,7 @@ public static class StudioQuickExport
 
     private static BitmapSource LoadCore(string path, int? maximumPixelEdge, bool nativePreviewCache)
     {
+        if (nativePreviewCache) StudioPreviewDiagnostics.Checkpoint("raster-source-before-decode");
         using var file=File.OpenRead(path);
         // Decode on demand while the stream is open; detachment below materializes the final raster.
         var frame=BitmapDecoder.Create(file,BitmapCreateOptions.PreservePixelFormat,BitmapCacheOption.None).Frames[0];
@@ -96,8 +97,11 @@ public static class StudioQuickExport
         {
             // Materialize the same normalized pixels into an independent native cache.
             // OnLoad avoids retaining the thread-affine decoder without a full managed staging array.
+            var bytes = checked(((long)result.PixelWidth * result.Format.BitsPerPixel + 7) / 8 * result.PixelHeight);
+            StudioPreviewDiagnostics.Checkpoint("raster-source-before-cache", bytes);
             var cached = new CachedBitmap(result, BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.OnLoad);
             cached.Freeze();
+            StudioPreviewDiagnostics.Checkpoint("raster-source-after-cache", bytes);
             return cached;
         }
         var stride = checked((result.PixelWidth * result.Format.BitsPerPixel + 7) / 8);
@@ -151,7 +155,10 @@ public static class StudioQuickExport
             metadata.SetQuery(extension==".jpg"?"/app1/ifd/{ushort=274}":"/ifd/{ushort=274}",(ushort)1);
         }
         encoder.Frames.Add(BitmapFrame.Create(image,null,metadata,new ReadOnlyCollection<ColorContext>([new ColorContext(PixelFormats.Bgra32)])));
-        using var file=File.Create(destination);encoder.Save(file);token.ThrowIfCancellationRequested();
+        using var file=File.Create(destination);
+        if (extension == ".tif") StudioPreviewDiagnostics.Checkpoint("raster-export-before-encode");
+        encoder.Save(file);token.ThrowIfCancellationRequested();
+        if (extension == ".tif") StudioPreviewDiagnostics.Checkpoint("raster-export-after-encode");
     }
     private static BitmapSource FlattenWhite(BitmapSource image,CancellationToken token)
     {

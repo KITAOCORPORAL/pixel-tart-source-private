@@ -42,7 +42,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel
         PreviewHistogram = null; ColorSpaceModel = null; _colorSpaceSourceBuffer = null; _analysisColors = [];
         ClearColorSpaceHighlight(); BuildColorSpaceModelCommand.RaiseCanExecuteChanged();
         AnalysisLabel = Editor.SourceImage is null&&Editor.MatchedImage is null ? "尚无目标图像" : "正在分析当前图像…";
-        if(!nodePreviewPending)AnalysisWork = RefreshPreviewAnalysisAsync();
+        if(!nodePreviewPending && !_sessionClosing)AnalysisWork = RefreshPreviewAnalysisAsync();
     }
 
     public async Task RefreshPreviewAnalysisAsync(CancellationToken token = default, BitmapSource? inspectedImage = null)

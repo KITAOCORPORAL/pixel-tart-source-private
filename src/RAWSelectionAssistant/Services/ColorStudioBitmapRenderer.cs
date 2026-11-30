@@ -85,37 +85,37 @@ public static class ColorStudioBitmapRenderer
     {
         token.ThrowIfCancellationRequested();
         var node=stack.Normalize().Nodes.Single(item=>item.Enabled);
-        var width=source.PixelWidth;var height=source.PixelHeight;var stride=checked(width*8);var length=checked(stride*height);
+        var width=source.PixelWidth;var height=source.PixelHeight;var stride=checked(width*8);var length=checked((long)stride*height);
         var rowsPerBlock=Math.Max(1,Math.Min(height,1024*1024/stride));
         var rowBytes=new byte[checked(stride*rowsPerBlock)];
         var rgba=new FormatConvertedBitmap(source,PixelFormats.Rgba64,null,0);
-        // Account temporary native output plus the detached WIC copy; the caller
-        // retains the published bitmap after this operation releases its scratch.
-        using var reservation=StudioGlobalResources.ReserveWork(checked((long)length*2+rowBytes.Length));
+        // WPF can reserve a presentation surface while writable. Keep the conservative
+        // budget, but populate its own pixel store without a separate full-frame copy.
+        using var reservation=StudioGlobalResources.ReserveWork(checked(length*2+rowBytes.Length));
         using var pixels=GraphPixelAllocation.Enter();
-        var memory=Marshal.AllocHGlobal(length);
-        try
+        StudioPreviewDiagnostics.Checkpoint("exposure-before-writable-bitmap", length);
+        var output = new WriteableBitmap(width, height, source.DpiX, source.DpiY, PixelFormats.Rgba64, null);
+        StudioPreviewDiagnostics.Checkpoint("exposure-after-writable-bitmap", length);
+        for(var y=0;y<height;y+=rowsPerBlock)
         {
-            for(var y=0;y<height;y+=rowsPerBlock)
-            {
-                token.ThrowIfCancellationRequested();var rows=Math.Min(rowsPerBlock,height-y);var count=checked(width*rows);
-                rgba.CopyPixels(new System.Windows.Int32Rect(0,y,width,rows),rowBytes,stride,0);
-                var samples=MemoryMarshal.Cast<byte,ushort>(rowBytes.AsSpan(0,checked(count*8)));
-                var input=GraphPixelAllocation.Allocate(checked(count*3));
-                for(var p=0;p<count;p++)for(var c=0;c<3;c++)input[p*3+c]=samples[p*4+c]/65535f;
-                using var master=new HighBitDepthImageBuffer(width,rows,input,"16","sRGB");
-                using var processed=ColorStudioRenderPipeline.ApplyPointEffect(master,node,token);
-                var result=processed.Rgb32.Span;
-                for(var p=0;p<count;p++)for(var c=0;c<3;c++)
-                    samples[p*4+c]=(ushort)Math.Clamp(Math.Round(result[p*3+c]*65535),0,65535);
-                // Preserve the original 16-bit alpha samples exactly.
-                Marshal.Copy(rowBytes,0,IntPtr.Add(memory,checked(y*stride)),checked(rows*stride));
-            }
-            token.ThrowIfCancellationRequested();
-            var output=BitmapSource.Create(width,height,source.DpiX,source.DpiY,PixelFormats.Rgba64,null,memory,length,stride);
-            output.Freeze();return output;
+            token.ThrowIfCancellationRequested();var rows=Math.Min(rowsPerBlock,height-y);var count=checked(width*rows);
+            rgba.CopyPixels(new System.Windows.Int32Rect(0,y,width,rows),rowBytes,stride,0);
+            var samples=MemoryMarshal.Cast<byte,ushort>(rowBytes.AsSpan(0,checked(count*8)));
+            var input=GraphPixelAllocation.Allocate(checked(count*3));
+            for(var p=0;p<count;p++)for(var c=0;c<3;c++)input[p*3+c]=samples[p*4+c]/65535f;
+            using var master=new HighBitDepthImageBuffer(width,rows,input,"16","sRGB");
+            using var processed=ColorStudioRenderPipeline.ApplyPointEffect(master,node,token);
+            var result=processed.Rgb32.Span;
+            for(var p=0;p<count;p++)for(var c=0;c<3;c++)
+                samples[p*4+c]=(ushort)Math.Clamp(Math.Round(result[p*3+c]*65535),0,65535);
+            // Preserve the original 16-bit alpha samples exactly.
+            output.WritePixels(new System.Windows.Int32Rect(0,0,width,rows), rowBytes, stride, 0, y);
         }
-        finally { Marshal.FreeHGlobal(memory); }
+        token.ThrowIfCancellationRequested();
+        StudioPreviewDiagnostics.Checkpoint("exposure-before-freeze", length);
+        output.Freeze();
+        StudioPreviewDiagnostics.Checkpoint("exposure-after-freeze", length);
+        return output;
     }
 
     private static BitmapSource RenderHighPrecision(BitmapSource source,ColorAdjustmentStack stack,ReferenceLook? reference,CancellationToken token)

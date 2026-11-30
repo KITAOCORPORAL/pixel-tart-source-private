@@ -131,6 +131,7 @@
     </ScrollViewer></Border></Popup></Grid>
     <Button Content="{views:StudioText NewRawVersion}" Command="{Binding CreateProfessionalRawCommand}" Style="{StaticResource PixelTart.Button.Ghost}" />
     <Button Content="{views:StudioText OpenBatch}" Command="{Binding OpenSessionCommand}" Style="{StaticResource PixelTart.Button.Ghost}" />
+    <Button Content="关闭项目" Command="{Binding CloseSessionCommand}" Style="{StaticResource PixelTart.Button.Ghost}" />
     <Button Content="{views:StudioText RelocateAsset}" Command="{Binding RelocateTargetCommand}" Style="{StaticResource PixelTart.Button.Ghost}" AutomationProperties.Name="{views:StudioText RelocateAssetHelp}" />
     <ComboBox ItemsSource="{Binding ActiveTarget.EditVersions}" SelectedItem="{Binding SelectedCatalogVersion}" DisplayMemberPath="Name" Width="100" />
     <Button Content="{views:StudioText SelectVersion}" Command="{Binding SelectEditVersionCommand}" Style="{StaticResource PixelTart.Button.Ghost}" />

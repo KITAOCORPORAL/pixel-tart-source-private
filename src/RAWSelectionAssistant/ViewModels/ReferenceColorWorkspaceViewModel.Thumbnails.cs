@@ -16,6 +16,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel
         public TaskCompletionSource Completion { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
     }
     private readonly ConcurrentDictionary<Guid, ThumbnailJob> _thumbnailJobs = new();
+    private readonly ConcurrentDictionary<ThumbnailJob, byte> _inFlightThumbnails = new();
     private readonly SemaphoreSlim _thumbnailSlots = new(2);
     private void OnTargetAdjustmentChanged(object? sender, PropertyChangedEventArgs args)
     {
@@ -30,7 +31,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel
     private void ScheduleTargetThumbnail(ReferenceTargetItem target)
     {
         if(target.RawDefinition is not null){CancelTargetThumbnail(target.Id);return;}
-        if (_disposed || target.SourceThumbnail is null || !Targets.Contains(target)) return;
+        if (_disposed || _sessionClosing || target.SourceThumbnail is null || !Targets.Contains(target)) return;
         var source = target.SourceThumbnail;
         var look = target.AppliedLookSnapshot?.Normalize(); var stack = target.ColorAdjustmentStackSnapshot?.DeepClone();
         var film = target.FilmSettingsSnapshot is { } settings ? settings with { } : null;
@@ -39,6 +40,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel
         if (look is null && stack is null && film?.Enabled != true)
         { target.Thumbnail = source; target.ThumbnailStatus = "原图缩略预览（无调整）"; return; }
         var job = new ThumbnailJob(); _thumbnailJobs[target.Id] = job;
+        _inFlightThumbnails.TryAdd(job, 0);
         target.ThumbnailStatus = "正在更新调整后缩略预览";
         _ = RenderAsync();
         async Task RenderAsync()
@@ -72,6 +74,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel
                 _thumbnailJobs.TryRemove(new KeyValuePair<Guid, ThumbnailJob>(target.Id, job));
                 lock (job) { job.Finished = true; job.Cancellation.Dispose(); }
                 job.Completion.TrySetResult();
+                _inFlightThumbnails.TryRemove(job, out _);
             }
         }
     }

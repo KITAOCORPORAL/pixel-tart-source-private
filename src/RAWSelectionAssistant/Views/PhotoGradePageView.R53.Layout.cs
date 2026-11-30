@@ -28,6 +28,7 @@ public partial class PhotoGradePageView
         menu.Items.Add(new MenuItem{Header="打开项目…",Command=model?.OpenSessionCommand});
         menu.Items.Add(new MenuItem{Header="保存项目 / 重试保存",Command=model?.SaveSessionCommand});
         var export=new MenuItem{Header="导出主变体…"};export.Click+=(_,_)=>OpenExport(s,e);menu.Items.Add(export);
+        menu.Items.Add(new MenuItem{Header="关闭项目",Command=model?.CloseSessionCommand});
         var close=new MenuItem{Header="退出暗室"};close.Click+=(_,_)=>{if(Window.GetWindow(this)?.DataContext is RAWSelectionAssistant.ViewModels.MainViewModel host)host.NavigateCommand.Execute("Workbench");else Window.GetWindow(this)?.Close();};menu.Items.Add(close);menu.IsOpen=true;
     }
     private void R53WorkspaceMenu(object s,RoutedEventArgs e)

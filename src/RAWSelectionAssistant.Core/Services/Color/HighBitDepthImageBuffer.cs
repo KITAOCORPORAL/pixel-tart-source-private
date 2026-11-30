@@ -92,9 +92,21 @@ public sealed class HighBitDepthImageBuffer : IDisposable
 
     public VisualPixelBuffer ToVisualRgb24(CancellationToken token)
     {
-        var input=ReadSamples();var output = new byte[SampleCount];
-        for (var i = 0; i < output.Length; i++){if((i & 8191)==0)token.ThrowIfCancellationRequested();output[i] = (byte)Math.Clamp(Math.Round(input[i] * 255), 0, 255);}
+        var output = new byte[SampleCount];
+        CopyVisualRgb24(0, output, token);
         return new(Width, Height, output);
+    }
+
+    /// <summary>Copy display samples without building a second whole image.</summary>
+    public void CopyVisualRgb24(int offset, Span<byte> destination, CancellationToken token = default)
+    {
+        if (offset < 0 || offset > SampleCount - destination.Length) throw new ArgumentOutOfRangeException(nameof(offset));
+        var input = ReadSamples();
+        for (var i = 0; i < destination.Length; i++)
+        {
+            if ((i & 8191) == 0) token.ThrowIfCancellationRequested();
+            destination[i] = (byte)Math.Clamp(Math.Round(input[offset + i] * 255), 0, 255);
+        }
     }
 
     public HighBitDepthImageBuffer Clone() => new(Width, Height, GraphPixelAllocation.Copy(Rgb32), SourceBitDepth, WorkingColorSpace, Orientation, Metadata);

@@ -30,7 +30,11 @@ public sealed partial class TetherReferenceModeViewModel
             await Task.Delay(120, pending.Token);
             var fullDisplay = _fullRawDisplay;
             if (needsDetail && fullDisplay is null)
-                fullDisplay = await Task.Run(() => RawDisplayBitmapAdapter.ToBitmap(master.Image.ToVisualRgb24()), pending.Token);
+            {
+                StudioPreviewDiagnostics.Checkpoint("legacy-original-before-bitmap", (long)master.Width * master.Height * 3);
+                fullDisplay = await Task.Run(() => RawDisplayBitmapAdapter.ToBitmap(master.Image, pending.Token), pending.Token);
+                StudioPreviewDiagnostics.Checkpoint("legacy-original-after-bitmap", (long)master.Width * master.Height * 3);
+            }
             if (pending.IsCancellationRequested || !ReferenceEquals(master, _frozenRawMaster)) return;
             if (needsDetail) _fullRawDisplay = fullDisplay;
             if (needsDetail && !ReferenceEquals(_source, _fullRawDisplay))
