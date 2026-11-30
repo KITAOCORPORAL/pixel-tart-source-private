@@ -1,0 +1,16 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+const source=fs.readFileSync(path.join(__dirname,'wwwroot/workbench.js'),'utf8');
+const extract=(a,b)=>{const x=source.indexOf(a),y=source.indexOf(b,x);assert(x>=0&&y>x);return source.slice(x,y)};
+class Element{
+ constructor(tag){this.tagName=tag.toUpperCase();this.children=[];this.listeners={};this.style={};this.dataset={};this.value=''}
+ append(...els){this.children.push(...els)} replaceChildren(...els){this.children=els} addEventListener(n,f){(this.listeners[n]??=[]).push(f)}
+ fire(n,e={}){for(const f of this.listeners[n]||[])f(e);this['on'+n]?.(e)}
+ contains(el){return this===el||this.children.some(c=>c?.contains?.(el))} matches(s){return ['INPUT','TEXTAREA','SELECT'].includes(this.tagName)}
+}
+let stashed=[],mounted=0;const document={activeElement:null};
+const box={document,console,Set,JSON,clone:x=>JSON.parse(JSON.stringify(x)),text:(tag)=>new Element(tag),field:(label,v='',tag='input')=>Object.assign(new Element(tag),{value:v}),select:(l,opts,v='')=>Object.assign(new Element('select'),{value:v}),labeled:(l,e)=>{const x=new Element('label');x.append(e);return x},button:()=>new Element('button'),row:(...es)=>{const x=new Element('div');x.append(...es);return x},p:()=>new Element('p'),status:v=>box.dirty=v,dirty:false,stashTable:(p,d)=>stashed.push(JSON.parse(JSON.stringify(d))),savePage:async()=>({outcome:'saved'}),matches:(a,b)=>JSON.stringify(a)===JSON.stringify(b),state:{workbench:{pages:[],tier:'basic'},order:[]},assets:()=>[],navigate:()=>{},sectionNames:{},uid:()=>'',tell:()=>{},asset:()=>null,addImg:()=>new Element('img'),editor:null,editing:{page:{id:'p',version:1},tier:'basic'},busy:0,$:()=>({open:false}),pageBy:()=>({version:2}),mount:()=>mounted++};
+vm.createContext(box);vm.runInContext(extract('function inputGuard(container){','function newShotDialog(){')+'\n'+extract('function reconcileEditor(){','async function photoUrl('),box);
+function find(el,tag){if(el.tagName===tag&&el.value==='原文')return el;for(const c of el.children){const f=find(c,tag);if(f)return f}}
+const data={columns:[{key:'aim',label:'目标'}],rows:[{id:'r',cells:{aim:'原文'}}]};
+async function exercise(kind){stashed=[];box.dirty=false;const host=new Element('div');const page={id:'p',version:1,data};let ed;if(kind==='overview'){box.drawOverview(page,host,false);ed=box.editor}else ed=box.drawTable(page,data,host,false);box.editor=ed;const input=find(host,kind==='overview'?'TEXTAREA':'INPUT');document.activeElement=input;input.fire('compositionstart');input.value='中';input.fire('input',{isComposing:true});assert.equal(stashed.length,0);await assert.rejects(ed.flush(),/完成输入法/);box.reconcileEditor();assert.equal(mounted,0);input.value='中文';input.fire('compositionend');input.fire('input',{isComposing:false});assert.equal(stashed.length,1);assert.equal(stashed[0].rows[0].cells.aim,'中文');assert.equal(ed.dirty,true);}
+(async()=>{await exercise('overview');await exercise('table');box.editor={dirty:false,interacting:true};box.reconcileEditor();assert.equal(mounted,0);box.editor.interacting=false;box.reconcileEditor();assert.equal(mounted,1);console.log('PASS overview/table composition, flush rejection, focused reconciliation and idle remount (simulated DOM)')})().catch(e=>{console.error(e);process.exitCode=1});

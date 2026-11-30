@@ -145,10 +145,14 @@ public static class PlanningTeamSharePreparation
             var revisions = new List<PlanningCanvasRevision>();
             foreach (var rev in package.CanvasRevisions)
             {
-                var section = resources.OfType<PlanningLight>().Any(l => l.CanvasRevisionId == rev.RevisionId) ? "灯位图" : "文档内容";
+                var section = resources.OfType<PlanningLight>().Any(l => l.CanvasRevisionId == rev.RevisionId)
+                    || (state.VisualLinks ?? []).Any(l => l.Kind == PlanningVisualLinkKind.FreeCanvas && l.Role == PlanningCanvasRole.Lighting && l.TargetId == rev.CanvasId)
+                    ? "灯位图" : (state.VisualLinks ?? []).Any(l => l.Kind == PlanningVisualLinkKind.FreeCanvas && l.TargetId == rev.CanvasId) ? "情绪板" : "文档内容";
                 if (string.IsNullOrEmpty(rev.PreviewPngBase64)) { issues.Add(new(section, rev.EditableSnapshot.Name, "没有已保存的固定画布快照。未读取当前画布或原图。")); continue; }
                 var png = Convert.FromBase64String(rev.PreviewPngBase64);
                 if (!IsPng(png)) { issues.Add(new(section, rev.EditableSnapshot.Name, "固定画布快照格式无效。", true)); continue; }
+                if (rev.EditableSnapshot.Objects.Count > 0)
+                    issues.Add(new(section, rev.EditableSnapshot.Name, "团队版保留已保存的固定画布图片，但不能逐对象编辑该画布；原版式与对象仍保留在本机。"));
                 revisions.Add(rev with { EditableSnapshot = rev.EditableSnapshot with { Objects = [], StorageRoot = null }, Extensions = null });
             }
             var attachments = doc.Attachments.Select(a =>
