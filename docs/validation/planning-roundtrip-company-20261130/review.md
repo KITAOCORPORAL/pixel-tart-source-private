@@ -4,6 +4,8 @@
 
 公司已用普通 EXE 首发主样例 `#c82822db`。同一房间的[无遮盖六镜全貌](media/first-publish-six-shots.png)、[干净交付预览窗口](media/first-publish-delivery-preview.png)和[完整 15 页交付预览](media/first-publish-clean-delivery.pdf)保存的是首发状态。此后[成员批注、负责人回复与衣领定位](media/member-owner-collar-anchor.png)已在新房间复验。现场可用 **目录 → 镜头清单与分镜 → 讨论 → 定位** 查看批注，或 **交付预览 → 干净交付预览** 查看当前内容。见[首次发布](FIRST_PUBLISH_FOLLOWUP.md)及[同机成员实测](MEMBER_ACCEPTANCE.md)。
 
+列表修复候选 `210cda1a` 在独立样例 `#cceacedf` [首发并从原项目重开](LISTFIX_FIRST_PUBLISH.md)，可审核其[六镜和衣领参考图](media/listfix-first-publish-shots.png)。本页其余截图保留原版和原房间，供比较。
+
 | 审阅页 | 已有实际截图 | 常驻操作合并建议 | 可减少的说明 | 只在对象选中后出现的动作 |
 | --- | --- | --- | --- | --- |
 | 项目概览 | [概览前后对照](../planning-workbench-layout-20261130/media/overview-before-after.jpg) | 顶栏「交付预览」与页面「交付与审阅」指向交付流程，建议保留一个主入口；将「页面操作」和不常用的「撤销页面操作」放到页面菜单。四个统计卡可让卡片本身承担打开动作，减少每张卡内重复的「打开」。全局保存与成员仍易找。 | 已有目录能说明所在位置；缩短上方重复的「策划中心 / 表格」等类别文字。素材栏关于项目副本的整段说明可收成来源提示。 | 概览字段处于编辑时才显示与该字段有关的撤销或恢复；统计卡无需悬浮一组额外按钮。 |
