@@ -881,11 +881,24 @@ public sealed partial class ReferenceColorWorkspaceViewModel : ObservableObject,
                     else
                     {
                         if (frozenItem.Engine == ColorStudioMatchEngine.MatchV4Beta) throw new NotSupportedException("V4 Beta 输出需要 RAW 高精度源；请切换稳定 V3。");
-                        var processed = await Editor.ProcessForExportAsync(item.Path, frozenItem.Look, frozenItem.Film, _exportCancellation.Token, frozenItem.Stack, FrozenRasterExportSource(item.Path, frozenItem.SourceHash));
-                        Kitao.InstantFilm.Research.CandidateProcessingEvidence.Enter("RasterExportEncode",_exportCancellation.Token);
-                        await Task.Run(() => StudioQuickExport.Encode(processed, item.Path, temp, format, _exportCancellation.Token), _exportCancellation.Token);
-                        Kitao.InstantFilm.Research.CandidateProcessingEvidence.Enter("RasterExportEncoded",_exportCancellation.Token);
-
+                        var token = _exportCancellation.Token;
+                        var source = FrozenRasterExportSource(item.Path, frozenItem.SourceHash);
+                        var effectiveStack = ColorStudioEffectiveState.Resolve(frozenItem.Look, frozenItem.Stack, frozenItem.Film);
+                        if (Path.GetExtension(output) == ".tif" && source is not null && effectiveStack is not null &&
+                            ColorStudioBitmapRenderer.CanRenderBoundedExposure(source, effectiveStack, frozenItem.Look))
+                        {
+                            // Encode the frozen recipe from the verified full-resolution source.
+                            // The display image may be stale, scaled, or in a different mode.
+                            Kitao.InstantFilm.Research.CandidateProcessingEvidence.Enter("RasterExportEncode",token);
+                            await Task.Run(() => ProfessionalWicRowEncoder.WriteExposureTiff(temp, source, effectiveStack, token), token);
+                        }
+                        else
+                        {
+                            var processed = await Editor.ProcessForExportAsync(item.Path, frozenItem.Look, frozenItem.Film, token, frozenItem.Stack, source);
+                            Kitao.InstantFilm.Research.CandidateProcessingEvidence.Enter("RasterExportEncode",token);
+                            await Task.Run(() => StudioQuickExport.Encode(processed, item.Path, temp, format, token), token);
+                        }
+                        Kitao.InstantFilm.Research.CandidateProcessingEvidence.Enter("RasterExportEncoded",token);
                     }
                     var encoded=frozenItem.RawDefinition is null ? StudioQuickExport.ReadEncodedInfo(temp) : ((int PixelWidth,int PixelHeight,int BitsPerPixel)?)null;
                     var actual=frozenItem.RawDefinition is null?null:item.LastProfessionalOutput;

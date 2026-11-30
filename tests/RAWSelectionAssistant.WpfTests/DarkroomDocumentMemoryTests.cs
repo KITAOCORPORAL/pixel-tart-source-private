@@ -36,24 +36,43 @@ public sealed class DarkroomDocumentMemoryTests
         Assert.IsTrue(frame.IsFrozen);
         Assert.AreEqual(PixelFormats.Rgba64, frame.Format);
         Assert.AreEqual((width, height, source.DpiX, source.DpiY), (frame.PixelWidth, frame.PixelHeight, frame.DpiX, frame.DpiY));
-        var rgb = new float[width * 3];
-        var actual = new ushort[row.Length];
-        for (var y = 0; y < height; y++)
+        var path = Path.Combine(Path.GetTempPath(), "kitao-exposure-rows-" + Guid.NewGuid().ToString("N") + ".tif");
+        try
         {
-            Fill(row, y);
-            for (var x = 0; x < width; x++) for (var c = 0; c < 3; c++) rgb[x * 3 + c] = row[x * 4 + c] / 65535f;
-            using var master = new HighBitDepthImageBuffer(width, 1, rgb, "16", "sRGB");
-            using var expected = ColorStudioRenderPipeline.ApplyPointEffect(master, stack.Nodes[0]);
-            frame.CopyPixels(new Int32Rect(0, y, width, 1), actual, stride, 0);
-            var values = expected.Rgb32.ToArray();
-            for (var x = 0; x < width; x++)
+            await Task.Run(() => ProfessionalWicRowEncoder.WriteExposureTiff(path, source, stack, CancellationToken.None));
+            using var input = File.OpenRead(path);
+            var exported = BitmapDecoder.Create(input, BitmapCreateOptions.PreservePixelFormat | BitmapCreateOptions.IgnoreColorProfile,
+                BitmapCacheOption.OnDemand).Frames[0];
+            Assert.AreEqual(PixelFormats.Rgba64, exported.Format);
+            Assert.AreEqual((width, height, source.DpiX, source.DpiY), (exported.PixelWidth, exported.PixelHeight, exported.DpiX, exported.DpiY));
+            Assert.AreEqual((ushort)1, ((BitmapMetadata)exported.Metadata).GetQuery("/ifd/{ushort=274}"));
+            using var profile = exported.ColorContexts!.Single().OpenProfileStream();
+            using var profileBytes = new MemoryStream();
+            profile.CopyTo(profileBytes);
+            CollectionAssert.AreEqual(StudioQuickExport.SrgbProfileBytes(), profileBytes.ToArray());
+            var rgb = new float[width * 3];
+            var actual = new ushort[row.Length];
+            var exportedRow = new ushort[row.Length];
+            for (var y = 0; y < height; y++)
             {
-                if (row[x * 4 + 3] != actual[x * 4 + 3]) Assert.Fail($"Alpha differs at ({x},{y}).");
-                for (var c = 0; c < 3; c++)
-                    if (actual[x * 4 + c] != (ushort)Math.Clamp(Math.Round(values[x * 3 + c] * 65535), 0, 65535))
-                        Assert.Fail($"RGB differs at ({x},{y}), channel {c}.");
+                Fill(row, y);
+                for (var x = 0; x < width; x++) for (var c = 0; c < 3; c++) rgb[x * 3 + c] = row[x * 4 + c] / 65535f;
+                using var master = new HighBitDepthImageBuffer(width, 1, rgb, "16", "sRGB");
+                using var expected = ColorStudioRenderPipeline.ApplyPointEffect(master, stack.Nodes[0]);
+                frame.CopyPixels(new Int32Rect(0, y, width, 1), actual, stride, 0);
+                exported.CopyPixels(new Int32Rect(0, y, width, 1), exportedRow, stride, 0);
+                CollectionAssert.AreEqual(actual, exportedRow, $"Encoded row {y} differed from the full-resolution preview.");
+                var values = expected.Rgb32.ToArray();
+                for (var x = 0; x < width; x++)
+                {
+                    if (row[x * 4 + 3] != actual[x * 4 + 3]) Assert.Fail($"Alpha differs at ({x},{y}).");
+                    for (var c = 0; c < 3; c++)
+                        if (actual[x * 4 + c] != (ushort)Math.Clamp(Math.Round(values[x * 3 + c] * 65535), 0, 65535))
+                            Assert.Fail($"RGB differs at ({x},{y}), channel {c}.");
+                }
             }
         }
+        finally { File.Delete(path); }
 
         static void Fill(ushort[] values, int y)
         {

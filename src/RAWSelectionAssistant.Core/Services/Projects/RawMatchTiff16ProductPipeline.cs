@@ -18,11 +18,19 @@ public sealed class RawMatchTiff16ProductPipeline(IRawDecoder decoder)
     private async Task<HighBitDepthImageBuffer> DecodeMasterCoreAsync(string path,bool upright,CancellationToken token)
     {
         if (!IsRaw(path)) throw new RawDecodeException(ErrorCodeCatalog.UnsupportedFormat, "Not a candidate RAW file.");
-        var decoded = await decoder.DecodeAsync(path, new RawToJpegOptions(AutoRotate: false, DecodeMode: RawDecodeMode.ProfessionalDecode), token).ConfigureAwait(false);
+        var options = new RawToJpegOptions(AutoRotate: false, DecodeMode: RawDecodeMode.ProfessionalDecode);
+        var owned = upright && decoder is IOwnedRgb48Decoder owner
+            ? await owner.DecodeOwnedRgb48Async(path, options, token).ConfigureAwait(false) : null;
+        var decoded = owned is not null ? owned.Take() : await decoder.DecodeAsync(path, options, token).ConfigureAwait(false);
         if (!decoded.IsProfessionalPrecision || decoded.Channels != 3 || decoded.Rgb48Pixels!.Length != checked(decoded.Width * decoded.Height * 3))
-            throw new RawDecodeException(ErrorCodeCatalog.DecodeFailed, "The camera RAW did not provide genuine 16-bit RGB output.");
+            throw OwnedRgb48Decode.InvalidPrecision();
         if (!string.Equals(decoded.Metadata.ColorSpace, "sRGB", StringComparison.OrdinalIgnoreCase))
             throw new RawDecodeException(ErrorCodeCatalog.DecodeFailed, "The RAW output color space is not supported by Color Studio.");
+        if (owned is not null && decoded.Metadata.Orientation == 1)
+        {
+            token.ThrowIfCancellationRequested();
+            return HighBitDepthImageBuffer.TakeOwnedRgb48(decoded.Width, decoded.Height, decoded.Rgb48Pixels!, "16", decoded.Metadata.ColorSpace, 1, decoded.Metadata);
+        }
         return upright ? RawImageOrientation.OwnUprightRgb48(decoded,token) : HighBitDepthImageBuffer.FromRaw(decoded);
     }
 

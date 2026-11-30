@@ -17,8 +17,7 @@ public static class ColorStudioBitmapRenderer
             return RenderFloat(source, stack, reference, token);
         if(source.Format.BitsPerPixel>32)
         {
-            if((source.Format==PixelFormats.Rgb48 || source.Format==PixelFormats.Rgba64) &&
-                (long)source.PixelWidth*source.PixelHeight>4L*1024*1024 && CanRenderBoundedExposure(stack,reference))
+            if(CanRenderBoundedExposure(source,stack,reference))
                 return RenderBoundedExposure(source,stack,token);
             return RenderHighPrecision(source,stack,reference,token);
         }
@@ -72,9 +71,11 @@ public static class ColorStudioBitmapRenderer
     // Storage/ownership adaptation only. The existing point-effect implementation and
     // its RGB16 -> float -> RGB16 rounding are unchanged. Never tile a graph, mask,
     // reference-dependent operation or spatial tool by assuming pixel independence.
-    private static bool CanRenderBoundedExposure(ColorAdjustmentStack stack, ReferenceLook? reference)
+    internal static bool CanRenderBoundedExposure(BitmapSource source, ColorAdjustmentStack stack, ReferenceLook? reference)
     {
-        if(reference is not null || stack.Graph is not null || stack.ProcessingVersion!=2)return false;
+        if(reference is not null || stack.Graph is not null || stack.ProcessingVersion!=2 ||
+            (source.Format!=PixelFormats.Rgb48 && source.Format!=PixelFormats.Rgba64) ||
+            (long)source.PixelWidth*source.PixelHeight<=4L*1024*1024) return false;
         var enabled=stack.Normalize().Nodes.Where(node=>node.Enabled).ToArray();
         return enabled.Length==1 && enabled[0].Type==ColorStudioNodeType.BasicTone &&
             enabled[0].WideToolVersion==0 && enabled[0].FilmSettings is null &&
@@ -84,18 +85,34 @@ public static class ColorStudioBitmapRenderer
     private static BitmapSource RenderBoundedExposure(BitmapSource source,ColorAdjustmentStack stack,CancellationToken token)
     {
         token.ThrowIfCancellationRequested();
-        var node=stack.Normalize().Nodes.Single(item=>item.Enabled);
         var width=source.PixelWidth;var height=source.PixelHeight;var stride=checked(width*8);var length=checked((long)stride*height);
-        var rowsPerBlock=Math.Max(1,Math.Min(height,1024*1024/stride));
-        var rowBytes=new byte[checked(stride*rowsPerBlock)];
-        var rgba=new FormatConvertedBitmap(source,PixelFormats.Rgba64,null,0);
-        // WPF can reserve a presentation surface while writable. Keep the conservative
-        // budget, but populate its own pixel store without a separate full-frame copy.
-        using var reservation=StudioGlobalResources.ReserveWork(checked(length*2+rowBytes.Length));
-        using var pixels=GraphPixelAllocation.Enter();
+        // WPF can reserve a presentation surface while writable. The preview needs
+        // its own pixel store; the TIFF export can instead consume the same blocks directly.
+        using var reservation=StudioGlobalResources.ReserveWork(checked(length*2));
         StudioPreviewDiagnostics.Checkpoint("exposure-before-writable-bitmap", length);
         var output = new WriteableBitmap(width, height, source.DpiX, source.DpiY, PixelFormats.Rgba64, null);
         StudioPreviewDiagnostics.Checkpoint("exposure-after-writable-bitmap", length);
+        RenderExposureBlocks(source, stack, (y, rows, bytes) =>
+            output.WritePixels(new System.Windows.Int32Rect(0,0,width,rows), bytes, stride, 0, y), token);
+        token.ThrowIfCancellationRequested();
+        StudioPreviewDiagnostics.Checkpoint("exposure-before-freeze", length);
+        output.Freeze();
+        StudioPreviewDiagnostics.Checkpoint("exposure-after-freeze", length);
+        return output;
+    }
+
+    internal static void RenderExposureBlocks(BitmapSource source, ColorAdjustmentStack stack,
+        Action<int, int, byte[]> consume, CancellationToken token)
+    {
+        token.ThrowIfCancellationRequested();
+        var node=stack.Normalize().Nodes.Single(item=>item.Enabled);
+        var width=source.PixelWidth;var height=source.PixelHeight;var stride=checked(width*8);
+        var rowsPerBlock=Math.Max(1,Math.Min(height,1024*1024/stride));
+        // One RGBA input/output block and two RGB float working blocks.
+        using var reservation=StudioGlobalResources.ReserveWork(checked((long)width*rowsPerBlock*32));
+        var rowBytes=new byte[checked(stride*rowsPerBlock)];
+        var rgba=new FormatConvertedBitmap(source,PixelFormats.Rgba64,null,0);
+        using var pixels=GraphPixelAllocation.Enter();
         for(var y=0;y<height;y+=rowsPerBlock)
         {
             token.ThrowIfCancellationRequested();var rows=Math.Min(rowsPerBlock,height-y);var count=checked(width*rows);
@@ -109,13 +126,9 @@ public static class ColorStudioBitmapRenderer
             for(var p=0;p<count;p++)for(var c=0;c<3;c++)
                 samples[p*4+c]=(ushort)Math.Clamp(Math.Round(result[p*3+c]*65535),0,65535);
             // Preserve the original 16-bit alpha samples exactly.
-            output.WritePixels(new System.Windows.Int32Rect(0,0,width,rows), rowBytes, stride, 0, y);
+            consume(y, rows, rowBytes);
         }
         token.ThrowIfCancellationRequested();
-        StudioPreviewDiagnostics.Checkpoint("exposure-before-freeze", length);
-        output.Freeze();
-        StudioPreviewDiagnostics.Checkpoint("exposure-after-freeze", length);
-        return output;
     }
 
     private static BitmapSource RenderHighPrecision(BitmapSource source,ColorAdjustmentStack stack,ReferenceLook? reference,CancellationToken token)

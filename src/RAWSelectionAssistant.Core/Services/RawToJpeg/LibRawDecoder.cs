@@ -15,7 +15,7 @@ public sealed class RawDecodeException(string errorCode, string message, Excepti
     public string? NativeName {get;init;}
 }
 
-public sealed class LibRawDecoder : IRawDecoder
+public sealed class LibRawDecoder : IOwnedRgb48Decoder
 {
     private readonly ConcurrentDictionary<string, byte> _verifiedExtensions = new(StringComparer.OrdinalIgnoreCase);
 
@@ -76,6 +76,14 @@ public sealed class LibRawDecoder : IRawDecoder
             throw new RawDecodeException(ErrorCodeCatalog.UnsupportedFormat, "The selected file is not a candidate RAW format.");
 
         return Task.Run(() => DecodeCore(fullPath, extension, options, cancellationToken), cancellationToken);
+    }
+
+    public async Task<OwnedRgb48Decode> DecodeOwnedRgb48Async(string sourcePath, RawToJpegOptions options, CancellationToken cancellationToken = default)
+    {
+        var decoded = await DecodeAsync(sourcePath, options, cancellationToken).ConfigureAwait(false);
+        if (!decoded.IsProfessionalPrecision || decoded.Channels != 3 || decoded.Stride != checked(decoded.Width * 6))
+            throw OwnedRgb48Decode.InvalidPrecision();
+        return OwnedRgb48Decode.FromOwnedArray(decoded.Width, decoded.Height, decoded.Rgb48Pixels!, decoded.Metadata);
     }
 
     /// <summary>Viewing-only exact sample extraction after unchanged full native development.

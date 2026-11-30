@@ -1,4 +1,5 @@
 using RAWSelectionAssistant.Core.Models;
+using RAWSelectionAssistant.Core.Services;
 using RAWSelectionAssistant.Core.Services.Color;
 using RAWSelectionAssistant.Core.Services.Projects;
 using RAWSelectionAssistant.Core.Services.RawToJpeg;
@@ -46,4 +47,54 @@ public sealed class OwnedRgb48BackingTests
  }
  sealed class Supplied(RawDecodedImage decoded):IRawDecoder
  {public RawDecoderCapability GetCapability()=>new(true,"Supplied","test",[".raf"],[".raf"]);public Task<RawDecodedImage> DecodeAsync(string p,RawToJpegOptions o,CancellationToken token=default)=>Task.FromResult(decoded);}
+
+ [TestMethod]
+ [DataRow(1)][DataRow(2)][DataRow(3)][DataRow(4)][DataRow(5)][DataRow(6)][DataRow(7)][DataRow(8)][DataRow(0)]
+ public async Task TransferUsesSameArrayOnlyForUprightAndMatchesBorrowedPermutation(int orientation)
+ {
+  var path=Path.Combine(Path.GetTempPath(),Guid.NewGuid()+".raf"); await File.WriteAllTextAsync(path,"fixture");
+  try
+  {
+   var values=Enumerable.Range(0,11*7*3).Select(i=>(ushort)(i*1777)).ToArray();
+   var metadata=new RawImageMetadata("Fixture","RGB48",null,(ushort)orientation,"sRGB");
+   var borrowed=RawDecodedImage.FromRgb48(11,7,11*6,values.ToArray(),metadata);
+   using var expected=(await new RawMatchTiff16ProductPipeline(new Supplied(borrowed)).DecodeUprightFrozenMasterAsync(path)).Image;
+   var owner=new Transfer(OwnedRgb48Decode.FromOwnedArray(11,7,values,metadata),borrowed);
+   var pipeline=new RawMatchTiff16ProductPipeline(owner);
+   using var actual=(await pipeline.DecodeUprightFrozenMasterAsync(path)).Image;
+   Assert.AreEqual(expected.Width,actual.Width);Assert.AreEqual(expected.Height,actual.Height);Assert.AreEqual(expected.Metadata,actual.Metadata);
+   CollectionAssert.AreEqual(expected.ToRgb48(),actual.ToRgb48());Assert.IsFalse(actual.IsFloatMaterialized);
+   var backing=(ReadOnlyMemory<ushort>)typeof(HighBitDepthImageBuffer).GetField("ownedRgb48",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic)!.GetValue(actual)!;
+   Assert.IsTrue(MemoryMarshal.TryGetArray(backing,out var storage));Assert.AreEqual(orientation==1,ReferenceEquals(values,storage.Array));
+   await Assert.ThrowsExactlyAsync<InvalidOperationException>(()=>pipeline.DecodeUprightFrozenMasterAsync(path));
+   using var nonUpright=(await pipeline.DecodeFrozenMasterAsync(path)).Image;
+   Assert.AreEqual(1,owner.BorrowedCalls);Assert.AreEqual((ushort)orientation,nonUpright.Orientation);
+  }
+  finally{File.Delete(path);}
+ }
+
+ [TestMethod]
+ public async Task TransferRejectsWrongLengthAndColorAndHonorsCancellationBeforeAdoption()
+ {
+  var metadata=new RawImageMetadata(null,null,null,1,"sRGB");
+  foreach(var length in new[]{5,7})
+  {
+   var wrong=Assert.ThrowsExactly<RawDecodeException>(()=>OwnedRgb48Decode.FromOwnedArray(2,1,new ushort[length],metadata));
+   Assert.AreEqual(ErrorCodeCatalog.DecodeFailed,wrong.ErrorCode);
+  }
+  var invalid=new Transfer(OwnedRgb48Decode.FromOwnedArray(2,1,new ushort[6],metadata with{ColorSpace="Adobe RGB"}));
+  var color=await Assert.ThrowsExactlyAsync<RawDecodeException>(()=>new RawMatchTiff16ProductPipeline(invalid).DecodeUprightFrozenMasterAsync("fixture.raf"));
+  Assert.AreEqual(ErrorCodeCatalog.DecodeFailed,color.ErrorCode);
+  var owner=new Transfer(OwnedRgb48Decode.FromOwnedArray(2,1,new ushort[6],metadata));
+  await Assert.ThrowsAsync<OperationCanceledException>(()=>new RawMatchTiff16ProductPipeline(owner).DecodeUprightFrozenMasterAsync("fixture.raf",new CancellationToken(true)));
+ }
+
+ sealed class Transfer(OwnedRgb48Decode owned,RawDecodedImage? borrowed=null):IOwnedRgb48Decoder
+ {
+  public int BorrowedCalls{get;private set;}
+  public RawDecoderCapability GetCapability()=>new(true,"Supplied","test",[".raf"],[".raf"]);
+  public Task<OwnedRgb48Decode> DecodeOwnedRgb48Async(string sourcePath,RawToJpegOptions options,CancellationToken cancellationToken=default)=>Task.FromResult(owned);
+  public Task<RawDecodedImage> DecodeAsync(string sourcePath,RawToJpegOptions options,CancellationToken cancellationToken=default)
+  {BorrowedCalls++;return Task.FromResult(borrowed??throw new InvalidOperationException("Unexpected borrowed decode"));}
+ }
 }

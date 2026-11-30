@@ -2,6 +2,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Media;
+using RAWSelectionAssistant.Services;
 using RAWSelectionAssistant.ViewModels;
 
 namespace RAWSelectionAssistant.Views;
@@ -33,7 +34,16 @@ public sealed class DarkroomExportDialog : Window
         details.Children.Add(new TextBlock {Text="照片与位置",Foreground=Brushes.Gray});
         var count=new TextBlock {Margin=new Thickness(0,6,0,12)};
         count.SetBinding(TextBlock.TextProperty,new Binding("SelectedTargetCount"){StringFormat="所选照片 {0} 张"}); details.Children.Add(count);
-        var image=new Image{Height=104,Stretch=Stretch.Uniform,HorizontalAlignment=HorizontalAlignment.Left,Margin=new Thickness(0,0,0,10)};image.SetBinding(Image.SourceProperty,new Binding("Editor.MatchedImage"));details.Children.Add(image);
+        // The 104-DIP preview can share the filmstrip thumbnail. Referencing the
+        // full Editor bitmap here asks the second window to present a full raster.
+        var image=new Image{Height=104,Stretch=Stretch.Uniform,HorizontalAlignment=HorizontalAlignment.Left,Margin=new Thickness(0,0,0,10)};
+        image.SetBinding(Image.SourceProperty,new Binding("ActiveTarget.Thumbnail"));details.Children.Add(image);
+        Loaded+=(_,_)=>StudioPreviewDiagnostics.Checkpoint("export-dialog-loaded");
+        Closed+=(_,_)=>
+        {
+            BindingOperations.ClearBinding(image,Image.SourceProperty);image.Source=null;DataContext=null;
+            StudioPreviewDiagnostics.Checkpoint("export-dialog-preview-detached");
+        };
         var name=new TextBlock{TextTrimming=TextTrimming.CharacterEllipsis,Margin=new Thickness(0,0,0,8)};name.SetBinding(TextBlock.TextProperty,new Binding("TargetName"));details.Children.Add(name);
         details.Children.Add(new TextBlock {Text="文件名：原文件名 + 仿色",Margin=new Thickness(0,0,0,8)});
         details.Children.Add(new TextBlock {Text="原始尺寸 · 不缩放\n位置：确认后选择目录",Margin=new Thickness(0,0,0,12)});
