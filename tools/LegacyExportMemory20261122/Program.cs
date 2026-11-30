@@ -18,7 +18,7 @@ using RAWSelectionAssistant.Core.Services.Export;
 using RAWSelectionAssistant.Services;
 using RAWSelectionAssistant.ViewModels;
 using RAWSelectionAssistant.Views;
-static class Program
+static partial class Program
 {
  static string Root="",Payload="",Expected="",Icc="",Mode="",Scenario="",Phase="startup";static int Width,Height;static ushort Orientation;
  static ReferenceColorWorkspaceViewModel? Vm;static Window? Window;static PhotoGradePageView? Page;static Replay? Decoder;
@@ -31,7 +31,7 @@ static class Program
    if(Field(vm,"_thumbnailJobs") is System.Collections.IEnumerable jobs)foreach(var entry in jobs)
    {
       var job=entry!.GetType().GetProperty("Value")?.GetValue(entry);
-      if(job?.GetType().GetField("Completion")?.GetValue(job) is TaskCompletionSource completion)result["thumbnail-"+result.Count]=completion.Task;
+      if(job?.GetType().GetProperty("Completion")?.GetValue(job) is TaskCompletionSource completion)result["thumbnail-"+result.Count]=completion.Task;
    }
    return result;
  }
@@ -141,9 +141,9 @@ static class Program
   using var input=JsonDocument.Parse(File.ReadAllText(args[0]));var r=input.RootElement;Payload=r.GetProperty("payload").GetString()!;Expected=r.GetProperty("pixelSha256").GetString()!;Icc=r.GetProperty("icc").GetString()!;Width=r.GetProperty("width").GetInt32();Height=r.GetProperty("height").GetInt32();Orientation=r.GetProperty("orientation").GetUInt16();
   Root=Path.GetFullPath(args[1]);Mode=args[2];Scenario=args[3];Directory.CreateDirectory(Root);using(var stream=File.OpenRead(Payload))if(Convert.ToHexString(SHA256.HashData(stream))!=Expected)throw new InvalidDataException("Frozen payload SHA mismatch");
   Environment.SetEnvironmentVariable("PIXEL_TART_ISOLATED_RUNTIME","1");Environment.SetEnvironmentVariable("PIXEL_TART_ISOLATED_RUNTIME_ROOT",Path.Combine(Root,"runtime"));
-  var app=new Application{ShutdownMode=ShutdownMode.OnExplicitShutdown};int exit=2;app.Startup+=async(_,_)=>{try{var resources=System.Xml.Linq.XDocument.Load(Path.Combine(AppContext.BaseDirectory,"ProductAppResources.xaml"));foreach(var src in resources.Descendants().Attributes("Source"))app.Resources.MergedDictionaries.Add((ResourceDictionary)Application.LoadComponent(new Uri("/KitaoPhotoSelector;component/"+src.Value,UriKind.Relative)));Snap("startup");if(Mode=="oracle")await Oracle();else await Cycle();exit=0;}catch(Exception error){File.WriteAllText(Path.Combine(Root,"FAILURE.json"),JsonSerializer.Serialize(new{phase=Phase,error=error.ToString()},Json));}finally{app.Shutdown(exit);}};app.Run();return exit;
+  var app=new Application{ShutdownMode=ShutdownMode.OnExplicitShutdown};int exit=2;app.Startup+=async(_,_)=>{try{var resources=System.Xml.Linq.XDocument.Load(Path.Combine(AppContext.BaseDirectory,"ProductAppResources.xaml"));foreach(var src in resources.Descendants().Attributes("Source"))app.Resources.MergedDictionaries.Add((ResourceDictionary)Application.LoadComponent(new Uri("/KitaoPhotoSelector;component/"+src.Value,UriKind.Relative)));Snap("startup");if(Mode=="processed-document-three-pairs")await RunControlledPairs(r);else if(Mode=="oracle")await Oracle();else await Cycle();exit=0;}catch(Exception error){File.WriteAllText(Path.Combine(Root,"FAILURE.json"),JsonSerializer.Serialize(new{phase=Phase,error=error.ToString()},Json));}finally{app.Shutdown(exit);}};app.Run();return exit;
  }
- sealed class Replay:IRawDecoder
+ class Replay:IRawDecoder
  {
   public int Calls;
   public RawDecoderCapability GetCapability()=>new(true,"FrozenRenderedRgb48Replay",Expected,[".raf"],[".raf"]);

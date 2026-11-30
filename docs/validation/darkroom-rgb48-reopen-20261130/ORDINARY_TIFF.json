@@ -1,0 +1,361 @@
+{
+  "status": "PASS_ORDINARY_TIFF_SIX_MAIN_VARIANT_EXPORTS_THREE_EXPLICIT_CLOSE_REOPEN_PAIRS",
+  "productCommit": "c4b4d2e71f9f9eb715641a60f5637fd23257cbea",
+  "version": "2.3.0+c4b4d2e71f9f9eb715641a60f5637fd23257cbea",
+  "pid": 44092,
+  "exitCode": 0,
+  "exeSha256": "557376687FD3A316A7541E61FC8ED755D932C91AA0FD0A45E51B777F119F6F18",
+  "appDllSha256": "004C1DFA344FBC2684D45528B846B4C651BC353719CD0180B5D99D95045B57FA",
+  "guardBytes": 2147483648,
+  "pollMs": 50,
+  "watchdogSeconds": 600,
+  "samples": 6072,
+  "openEmpty": 6,
+  "closeComplete": 6,
+  "settledLive100Percent": 6,
+  "rowEncodeCompletions": 6,
+  "independentOracleExitCode0": 6,
+  "freshRunFolder": "darkroom-inactive-exact-c4b4d2e7-20261130-02",
+  "rounds": [
+    {
+      "round": 1,
+      "stop": false,
+      "sampleCount": 2099,
+      "peakPrivateBytes": 1519661056,
+      "cumulativeOsPeakWorkingSetBytes": 1305952256,
+      "peakSampledWorkingSetBytes": 1305759744,
+      "exports": [
+        {
+          "pass": true,
+          "index": 1,
+          "dimensions": [
+            7752,
+            5184
+          ],
+          "bitsPerPixel": 64,
+          "orientation": 1,
+          "icc": [
+            {
+              "bytes": 3144,
+              "sha256": "2B3AA1645779A9E634744FAF9B01E9102B0C9B88FD6DECED7934DF86B949AF7E"
+            }
+          ],
+          "rgbSamplesCompared": 120559104,
+          "rgbDifferences": 0,
+          "alphaDifferences": 0,
+          "expectedRgbSha256": "B3D7B9FFD7F37397521E85ACA13A1976A71B1E8893B7C15F5C4DF785C05679EB",
+          "actualRgbSha256": "B3D7B9FFD7F37397521E85ACA13A1976A71B1E8893B7C15F5C4DF785C05679EB",
+          "outputSha256": "8f6ee61bb6298754ac1cf81a409ee870c0a19269c850c36d0effd376a8a46714",
+          "oracleReportSha256": "7556dc55d5c9d31986c15787a53273fb98f9414befef6225c1aeb62e683c10d5",
+          "fullFrameExposureAllocationsInExport": 0,
+          "rowCheckpoints": [
+            {
+              "privateBytes": 1334009856,
+              "stage": "raster-export-before-row-encode"
+            },
+            {
+              "privateBytes": 1334013952,
+              "stage": "raster-export-row-frame-ready"
+            },
+            {
+              "privateBytes": 1334677504,
+              "stage": "raster-export-row-first-block-written"
+            },
+            {
+              "privateBytes": 1331601408,
+              "stage": "raster-export-row-pixels-written"
+            },
+            {
+              "privateBytes": 1328074752,
+              "stage": "raster-export-row-frame-committed"
+            },
+            {
+              "privateBytes": 1328074752,
+              "stage": "raster-export-after-row-encode"
+            }
+          ]
+        },
+        {
+          "pass": true,
+          "index": 2,
+          "dimensions": [
+            7752,
+            5184
+          ],
+          "bitsPerPixel": 64,
+          "orientation": 1,
+          "icc": [
+            {
+              "bytes": 3144,
+              "sha256": "2B3AA1645779A9E634744FAF9B01E9102B0C9B88FD6DECED7934DF86B949AF7E"
+            }
+          ],
+          "rgbSamplesCompared": 120559104,
+          "rgbDifferences": 0,
+          "alphaDifferences": 0,
+          "expectedRgbSha256": "B3D7B9FFD7F37397521E85ACA13A1976A71B1E8893B7C15F5C4DF785C05679EB",
+          "actualRgbSha256": "B3D7B9FFD7F37397521E85ACA13A1976A71B1E8893B7C15F5C4DF785C05679EB",
+          "outputSha256": "8f6ee61bb6298754ac1cf81a409ee870c0a19269c850c36d0effd376a8a46714",
+          "oracleReportSha256": "2bf174929757c23875a5cf0e52fbe9e1ebbdf924d5c135ea53a0cb7e60b55d38",
+          "fullFrameExposureAllocationsInExport": 0,
+          "rowCheckpoints": [
+            {
+              "privateBytes": 1333686272,
+              "stage": "raster-export-before-row-encode"
+            },
+            {
+              "privateBytes": 1334075392,
+              "stage": "raster-export-row-frame-ready"
+            },
+            {
+              "privateBytes": 1335238656,
+              "stage": "raster-export-row-first-block-written"
+            },
+            {
+              "privateBytes": 1326477312,
+              "stage": "raster-export-row-pixels-written"
+            },
+            {
+              "privateBytes": 1326497792,
+              "stage": "raster-export-row-frame-committed"
+            },
+            {
+              "privateBytes": 1326497792,
+              "stage": "raster-export-after-row-encode"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "stop": false,
+      "sampleCount": 1903,
+      "peakPrivateBytes": 1497063424,
+      "cumulativeOsPeakWorkingSetBytes": 1305952256,
+      "peakSampledWorkingSetBytes": 1274974208,
+      "exports": [
+        {
+          "pass": true,
+          "index": 3,
+          "dimensions": [
+            7752,
+            5184
+          ],
+          "bitsPerPixel": 64,
+          "orientation": 1,
+          "icc": [
+            {
+              "bytes": 3144,
+              "sha256": "2B3AA1645779A9E634744FAF9B01E9102B0C9B88FD6DECED7934DF86B949AF7E"
+            }
+          ],
+          "rgbSamplesCompared": 120559104,
+          "rgbDifferences": 0,
+          "alphaDifferences": 0,
+          "expectedRgbSha256": "B3D7B9FFD7F37397521E85ACA13A1976A71B1E8893B7C15F5C4DF785C05679EB",
+          "actualRgbSha256": "B3D7B9FFD7F37397521E85ACA13A1976A71B1E8893B7C15F5C4DF785C05679EB",
+          "outputSha256": "8f6ee61bb6298754ac1cf81a409ee870c0a19269c850c36d0effd376a8a46714",
+          "oracleReportSha256": "149fd5e45de878821616963b354e70c16afde552162fb58557c7c7a4d6f0cbc5",
+          "fullFrameExposureAllocationsInExport": 0,
+          "rowCheckpoints": [
+            {
+              "privateBytes": 1301229568,
+              "stage": "raster-export-before-row-encode"
+            },
+            {
+              "privateBytes": 1301229568,
+              "stage": "raster-export-row-frame-ready"
+            },
+            {
+              "privateBytes": 1301819392,
+              "stage": "raster-export-row-first-block-written"
+            },
+            {
+              "privateBytes": 1296195584,
+              "stage": "raster-export-row-pixels-written"
+            },
+            {
+              "privateBytes": 1296261120,
+              "stage": "raster-export-row-frame-committed"
+            },
+            {
+              "privateBytes": 1296261120,
+              "stage": "raster-export-after-row-encode"
+            }
+          ]
+        },
+        {
+          "pass": true,
+          "index": 4,
+          "dimensions": [
+            7752,
+            5184
+          ],
+          "bitsPerPixel": 64,
+          "orientation": 1,
+          "icc": [
+            {
+              "bytes": 3144,
+              "sha256": "2B3AA1645779A9E634744FAF9B01E9102B0C9B88FD6DECED7934DF86B949AF7E"
+            }
+          ],
+          "rgbSamplesCompared": 120559104,
+          "rgbDifferences": 0,
+          "alphaDifferences": 0,
+          "expectedRgbSha256": "B3D7B9FFD7F37397521E85ACA13A1976A71B1E8893B7C15F5C4DF785C05679EB",
+          "actualRgbSha256": "B3D7B9FFD7F37397521E85ACA13A1976A71B1E8893B7C15F5C4DF785C05679EB",
+          "outputSha256": "8f6ee61bb6298754ac1cf81a409ee870c0a19269c850c36d0effd376a8a46714",
+          "oracleReportSha256": "82402027d9d8699c54733cbc860ec52dbd731c1a31d84a556f6ee084d2d34411",
+          "fullFrameExposureAllocationsInExport": 0,
+          "rowCheckpoints": [
+            {
+              "privateBytes": 1353781248,
+              "stage": "raster-export-before-row-encode"
+            },
+            {
+              "privateBytes": 1353793536,
+              "stage": "raster-export-row-frame-ready"
+            },
+            {
+              "privateBytes": 1354297344,
+              "stage": "raster-export-row-first-block-written"
+            },
+            {
+              "privateBytes": 1353953280,
+              "stage": "raster-export-row-pixels-written"
+            },
+            {
+              "privateBytes": 1353949184,
+              "stage": "raster-export-row-frame-committed"
+            },
+            {
+              "privateBytes": 1353949184,
+              "stage": "raster-export-after-row-encode"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "stop": false,
+      "sampleCount": 2070,
+      "peakPrivateBytes": 1561034752,
+      "cumulativeOsPeakWorkingSetBytes": 1305952256,
+      "peakSampledWorkingSetBytes": 1285128192,
+      "exports": [
+        {
+          "pass": true,
+          "index": 5,
+          "dimensions": [
+            7752,
+            5184
+          ],
+          "bitsPerPixel": 64,
+          "orientation": 1,
+          "icc": [
+            {
+              "bytes": 3144,
+              "sha256": "2B3AA1645779A9E634744FAF9B01E9102B0C9B88FD6DECED7934DF86B949AF7E"
+            }
+          ],
+          "rgbSamplesCompared": 120559104,
+          "rgbDifferences": 0,
+          "alphaDifferences": 0,
+          "expectedRgbSha256": "B3D7B9FFD7F37397521E85ACA13A1976A71B1E8893B7C15F5C4DF785C05679EB",
+          "actualRgbSha256": "B3D7B9FFD7F37397521E85ACA13A1976A71B1E8893B7C15F5C4DF785C05679EB",
+          "outputSha256": "8f6ee61bb6298754ac1cf81a409ee870c0a19269c850c36d0effd376a8a46714",
+          "oracleReportSha256": "0fdbfa174fd41f78c550e0ab640316f4927c1c65e28c73fa3234255198bb6857",
+          "fullFrameExposureAllocationsInExport": 0,
+          "rowCheckpoints": [
+            {
+              "privateBytes": 1352024064,
+              "stage": "raster-export-before-row-encode"
+            },
+            {
+              "privateBytes": 1352024064,
+              "stage": "raster-export-row-frame-ready"
+            },
+            {
+              "privateBytes": 1309466624,
+              "stage": "raster-export-row-first-block-written"
+            },
+            {
+              "privateBytes": 1305354240,
+              "stage": "raster-export-row-pixels-written"
+            },
+            {
+              "privateBytes": 1305358336,
+              "stage": "raster-export-row-frame-committed"
+            },
+            {
+              "privateBytes": 1305358336,
+              "stage": "raster-export-after-row-encode"
+            }
+          ]
+        },
+        {
+          "pass": true,
+          "index": 6,
+          "dimensions": [
+            7752,
+            5184
+          ],
+          "bitsPerPixel": 64,
+          "orientation": 1,
+          "icc": [
+            {
+              "bytes": 3144,
+              "sha256": "2B3AA1645779A9E634744FAF9B01E9102B0C9B88FD6DECED7934DF86B949AF7E"
+            }
+          ],
+          "rgbSamplesCompared": 120559104,
+          "rgbDifferences": 0,
+          "alphaDifferences": 0,
+          "expectedRgbSha256": "B3D7B9FFD7F37397521E85ACA13A1976A71B1E8893B7C15F5C4DF785C05679EB",
+          "actualRgbSha256": "B3D7B9FFD7F37397521E85ACA13A1976A71B1E8893B7C15F5C4DF785C05679EB",
+          "outputSha256": "8f6ee61bb6298754ac1cf81a409ee870c0a19269c850c36d0effd376a8a46714",
+          "oracleReportSha256": "3c30821697a00e489136dbda419e3d7d21bb0d7bc57c5120d56cf1ddebbe1524",
+          "fullFrameExposureAllocationsInExport": 0,
+          "rowCheckpoints": [
+            {
+              "privateBytes": 1336791040,
+              "stage": "raster-export-before-row-encode"
+            },
+            {
+              "privateBytes": 1336803328,
+              "stage": "raster-export-row-frame-ready"
+            },
+            {
+              "privateBytes": 1337282560,
+              "stage": "raster-export-row-first-block-written"
+            },
+            {
+              "privateBytes": 1332772864,
+              "stage": "raster-export-row-pixels-written"
+            },
+            {
+              "privateBytes": 1332887552,
+              "stage": "raster-export-row-frame-committed"
+            },
+            {
+              "privateBytes": 1332936704,
+              "stage": "raster-export-after-row-encode"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "companyOnlyProofSha256": {
+    "ui.log": "18E40079466E4DEF96561720AC58ED39D05A403090DFF1D00C1FF8DD934F2969",
+    "SUMMARY.json": "9F47F8E8E79B1A99D50D40C1C16D508871F21B6C6F6CFEA701505928DCC60954",
+    "LAUNCH.json": "CD07420CAB3C304277F25F8F64242D4D12F867303A2E5594483A6C18E9D53365",
+    "material-binding.json": "81D25BFEF006A0E0EE9F63A4AC0F2D96D358B8558AD49DC255C50726E8708AC7",
+    "samples.jsonl": "9BD3C2FC936A4AECEA64BCD6F7036764A732395D66DD2D279D5517BC4AE96B27",
+    "EXIT.json": "6960F3576D94856661185EB0813DA246004B6AD0BB3305E735A002B721DE75A5",
+    "runtime/darkroom-memory.jsonl": "21D3E9EA3F05035B1CE64CBF51400A94E896BF9390C1FC0F3D2876A15266EC6A"
+  },
+  "scope": "One ordinary EXE PID, source TIFF and snapshot test copies, zero RAW decodes. Previous interrupted PID and legacy cache runs excluded."
+}

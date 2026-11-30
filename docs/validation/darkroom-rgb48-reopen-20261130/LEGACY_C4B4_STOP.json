@@ -1,0 +1,78 @@
+{
+  "classification": "CONTROLLED_LEGACY_PRODUCT_HOST_NOT_ORDINARY_EXE",
+  "source": "c4b4d2e71f9f9eb715641a60f5637fd23257cbea",
+  "assemblies": [
+    {
+      "name": "KitaoPhotoSelector.dll",
+      "sha256": "004c1dfa344fbc2684d45528b846b4c651bc353719cd0180b5d99d95045b57fa",
+      "productVersion": "2.3.0+c4b4d2e71f9f9eb715641a60f5637fd23257cbea"
+    },
+    {
+      "name": "RAWSelectionAssistant.Core.dll",
+      "sha256": "a357116cd97dbb75354d1bae79a8c2bd22d1ba7eb7aa49c467c74553517136ab",
+      "productVersion": "2.3.0+c4b4d2e71f9f9eb715641a60f5637fd23257cbea"
+    }
+  ],
+  "hostHash": "825e5d86d05be66a1b2cf63a368d93d97078c575a268a867f32bbd5d32941d89",
+  "guardSha256": "1E9FDAB5E6459F918BC619DB0DF761BD66AAEE5A479E9BB6146B8EC7FF8ED429",
+  "hostSourceSha256": "594F2A6ACC1779816F9AF49DE24E3EF0692224072E91942970A0D1B4B23656D7",
+  "outcome": {
+    "pid": 52056,
+    "exitCode": 1,
+    "stop": {
+      "elapsedMs": 79880.53840002976,
+      "privateBytes": 2441039872,
+      "workingSetBytes": 1869213696,
+      "osPeakWorkingSetBytes": 1869217792,
+      "phase": "owned-ushort-read-complete-2"
+    },
+    "peakPrivateBytes50ms": 2441039872,
+    "osPeakWorkingSetBytes": 1869217792,
+    "samples": 1572,
+    "guardBytes": 2147483648,
+    "samplingMs": 50,
+    "newRawDecodes": 0,
+    "forcedGc": false
+  },
+  "perPairPart": [
+    {
+      "round": 1,
+      "part": 1,
+      "peakPrivate": 1756819456,
+      "osLifetimePeakObserved": 1392242688,
+      "maxObservedWorkingSet": 1391161344,
+      "samples": 1528,
+      "previewHash": "BECC4E5B42A288364C0CD411765F82995CB6F8BC66E6C3422F48888241B2EE98",
+      "oracle": {
+        "export": "round-1-part-1-export",
+        "width": 7752,
+        "height": 5184,
+        "bits": [
+          16,
+          16,
+          16
+        ],
+        "orientation": 1,
+        "iccBytes": 3144,
+        "iccSha256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+        "rows": 5184,
+        "rgbSampleCount": 120559104,
+        "rgbDifferences": 0,
+        "maximumDelta": 0,
+        "pixelHash": "dc2271c5039eec9b2c19df2c1cf4ee1c0accf5a80689dea8700309e5f4d018d2"
+      },
+      "closePrivate": 1758560256,
+      "closeCleared": true,
+      "knownTasksCompletedAtClose": true
+    },
+    {
+      "round": 1,
+      "part": 2,
+      "peakPrivate": 2441039872,
+      "osLifetimePeakObserved": 1869217792,
+      "maxObservedWorkingSet": 1869213696,
+      "samples": 44
+    }
+  ],
+  "scope": "Private peaks sampled 50ms; OS peak is process-lifetime high water mark at end of span. Scope is controlled cache replay with product assemblies only; no native RAW module, no forced GC; not ordinary EXE."
+}

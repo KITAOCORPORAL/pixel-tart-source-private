@@ -5,6 +5,8 @@ p=argparse.ArgumentParser();p.add_argument('stage',type=Path);p.add_argument('ta
 env=dict(os.environ)
 for k in list(env):
  if k.startswith('PIXEL_TART_') or k.startswith('KITAO_'):env.pop(k,None)
+if a.mode=='processed-document-three-pairs':
+ runtime=out/'runtime';runtime.mkdir();env.update(PIXEL_TART_ISOLATED_RUNTIME='1',PIXEL_TART_ISOLATED_RUNTIME_ROOT=str(runtime),KITAO_DARKROOM_MEMORY_TRACE='1')
 stdout=(out/'stdout.log').open('w');stderr=(out/'stderr.log').open('w');host=stage/'LegacyExportMemoryHost.dll';proc=subprocess.Popen(['dotnet',str(host),str(task),str(out),a.mode,a.scenario],cwd=stage,env=env,stdout=stdout,stderr=stderr,creationflags=0x08000000)
 k=C.WinDLL('kernel32',use_last_error=True);k.OpenProcess.argtypes=[W.DWORD,W.BOOL,W.DWORD];k.OpenProcess.restype=W.HANDLE;k.K32GetProcessMemoryInfo.argtypes=[W.HANDLE,C.c_void_p,W.DWORD];k.CloseHandle.argtypes=[W.HANDLE];handle=k.OpenProcess(0x410,False,proc.pid);assert handle
 launch={'pid':proc.pid,'startedUtc':time.time(),'mode':a.mode,'scenario':a.scenario,'task':json.loads(task.read_text('utf-8-sig')),'stage':str(stage),'hostSha256':hashlib.sha256(host.read_bytes()).hexdigest(),'coreSha256':hashlib.sha256((stage/'RAWSelectionAssistant.Core.dll').read_bytes()).hexdigest(),'appSha256':hashlib.sha256((stage/'KitaoPhotoSelector.dll').read_bytes()).hexdigest(),'guardBytes':2**31,'newRawDecodes':0};(out/'LAUNCH.json').write_text(json.dumps(launch,indent=2)+'\n')
