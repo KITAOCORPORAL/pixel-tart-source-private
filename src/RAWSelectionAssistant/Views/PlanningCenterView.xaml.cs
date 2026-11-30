@@ -149,7 +149,7 @@ public partial class PlanningCenterView : UserControl
             DocumentListPane.Visibility = EditorHeader.Visibility = ContentNavigationBorder.Visibility = preview ? Visibility.Collapsed : Visibility.Visible;
             ContextDrawer.Visibility = Visibility.Collapsed;
             RenderNavigation(); _structureDraftCaptures.Clear(); _shotTable = null; DocumentContent.Children.Clear(); _referenceCaptions.Clear();
-            DocumentList.SelectedItem = _vm.PlanningProjects.FirstOrDefault(item => item.ProjectId == _vm.ProjectId);
+            SyncDocumentListSelection(_vm);
             DocumentContent.MaxWidth = _vm.ContentPage == "文字" || preview ? 940 : 1320;
             if (!_vm.HasProject || _vm.IsOverview)
             {
@@ -595,9 +595,17 @@ public partial class PlanningCenterView : UserControl
 
         void RestoreSelection()
         {
-            if (ReferenceEquals(_vm, owner)) DocumentList.SelectedItem = owner.PlanningProjects.FirstOrDefault(p => p.ProjectId == owner.ProjectId);
+            if (ReferenceEquals(_vm, owner)) SyncDocumentListSelection(owner);
         }
     }
+
+    private void SyncDocumentListSelection(PlanningCenterViewModel owner)
+    {
+        // The overview keeps the previous project in memory. A highlighted row there
+        // would swallow the next click on that project because opening uses SelectionChanged.
+        DocumentList.SelectedItem = owner.IsOverview ? null : owner.PlanningProjects.FirstOrDefault(p => p.ProjectId == owner.ProjectId);
+    }
+
     private void More_Click(object sender, RoutedEventArgs e)
     {
         if (_vm is null || sender is not Button button) return;
