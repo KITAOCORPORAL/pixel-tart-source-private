@@ -6,9 +6,35 @@
 <main class="wb-login" id="login"><div class="wb-login-art"><span>GUANGJING STUDIO</span><div>把一个画面，<br>变成一场拍摄。</div><small>项目策划 · 多人协作</small></div><form id="join" autocomplete="off"><span class="wb-kicker">PLANNING WORKBENCH / 光镜</span><h1>打开策划工作台</h1><p>首次加入使用负责人发给你的邀请码。已加入的成员在新电脑上使用自己的迁移码。</p><label>邀请码或个人迁移码<input id="joinCode" required></label><button class="wb-primary" type="submit">进入策划</button><p id="joinError" role="alert"></p></form></main>
 <main id="library" class="wb-library" hidden></main>
 <div id="work" class="wb-work" hidden>
-  <aside class="wb-nav"><div id="projectHead" class="wb-project"></div><nav id="sections" aria-label="桌面基础版分区"></nav><div id="pages" class="wb-page-list" aria-label="页面缩略图"></div><div id="account" class="wb-account"></div></aside>
+  <div class="wb-workbar" role="group" aria-label="工作台布局">
+    <button id="toggleNav" type="button" aria-controls="workNavigation" aria-expanded="true"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="2.5" y="3.5" width="13" height="11" rx="1.5"/><path d="M7 4v10"/></svg><span>导航</span></button>
+    <div class="wb-spacer"></div>
+    <label class="wb-density" for="densityMode"><span>间距</span><select id="densityMode" aria-label="工作台间距"><option value="compact">紧凑</option><option value="comfortable">舒适</option></select></label>
+    <button id="toggleInspector" type="button" aria-controls="aside" aria-expanded="true"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="2.5" y="3.5" width="13" height="11" rx="1.5"/><path d="M11 4v10"/></svg><span>检查器</span></button>
+  </div>
+  <aside id="workNavigation" class="wb-nav" aria-label="项目导航">
+    <div id="projectHead" class="wb-project"></div>
+    <div class="wb-nav-tabs" role="group" aria-label="导航方式">
+      <button id="directoryTab" type="button" aria-pressed="true" aria-controls="sections">目录</button>
+      <button id="pagesTab" type="button" aria-pressed="false" aria-controls="pages">页面</button>
+    </div>
+    <div class="wb-nav-content">
+      <nav id="sections" aria-label="桌面基础版分区"></nav>
+      <div id="pages" class="wb-page-list" aria-label="页面缩略图" hidden></div>
+    </div>
+    <div id="account" class="wb-account"></div>
+  </aside>
+  <div id="navResize" class="wb-resize" role="separator" aria-label="调整导航宽度" aria-controls="workNavigation" aria-orientation="vertical" tabindex="0"></div>
   <main class="wb-main"><div id="pageHead" class="wb-page-head"></div><div id="canvasHost"></div></main>
-  <aside id="aside" class="wb-aside"><div id="asideTabs" class="wb-tabs"></div><div id="asideBody" class="wb-aside-body"></div></aside>
+  <div id="inspectorResize" class="wb-resize" role="separator" aria-label="调整检查器宽度" aria-controls="aside" aria-orientation="vertical" tabindex="0"></div>
+  <aside id="aside" class="wb-aside" aria-label="检查器">
+    <div id="asideTabs" class="wb-tabs" role="group" aria-label="检查器内容"></div>
+    <div class="wb-inspector-content">
+      <div id="asideBody" class="wb-aside-body"></div>
+      <div id="inspectorTools" class="wb-inspector-tools" hidden></div>
+      <p id="inspectorEmpty" class="wb-hint" hidden>打开文档或画布，在这里调整文字或对象格式。</p>
+    </div>
+  </aside>
 </div>
 <dialog id="panel" class="wb-modal"><form method="dialog" class="wb-modal-close"><button aria-label="关闭对话框">✕</button></form><div id="panelBody"></div></dialog>
 <div id="toast" class="wb-toast" role="status" hidden></div>
