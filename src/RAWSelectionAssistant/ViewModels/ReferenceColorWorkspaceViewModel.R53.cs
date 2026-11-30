@@ -60,13 +60,13 @@ public sealed partial class ReferenceColorWorkspaceViewModel
     private async Task<bool> FlushR53BeforeCloseAsync(bool closeDocument)
     {
         _r53Autosave.Stop();
-        if (Targets.Count == 0) return true;
         if (IsLoading || IsExporting || IsInstantGenerating || _sessionClosing && !closeDocument)
         {
             R53SaveStatus = "请等待当前任务完成后退出";
             OnPropertyChanged(nameof(R53SaveStatus));
             return false;
         }
+        if (Targets.Count == 0) return true;
         var path = SessionPath;
         if (path is null)
         {

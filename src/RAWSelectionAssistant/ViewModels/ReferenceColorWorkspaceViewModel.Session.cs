@@ -48,7 +48,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel
     }
 
     private bool CanCloseSession() => !_disposed && !_sessionClosing && !IsLoading && !IsExporting &&
-        !IsInstantGenerating && !IsFilmTaskRunning && !filmRequestPending && (SessionPath is not null || Targets.Count != 0);
+        !IsInstantGenerating && !IsFilmTaskRunning && !filmRequestPending && _paperPreviewCancellation is null && (SessionPath is not null || Targets.Count != 0);
 
     private async Task CloseSessionAsync()
     {
@@ -120,6 +120,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel
             _windowUndo.Clear(); _windowRedo.Clear();
             _pendingSync = null;
             _selectionAnchorId = null;
+            SelectedStillId = null;
             viewingUndo.Clear(); viewingRedo.Clear(); viewingGesture = null;
             SessionPath = null;
             WorkflowProjectId = null;

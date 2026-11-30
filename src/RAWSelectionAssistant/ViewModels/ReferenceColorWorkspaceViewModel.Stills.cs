@@ -4,6 +4,8 @@ namespace RAWSelectionAssistant.ViewModels;
 public sealed partial class ReferenceColorWorkspaceViewModel
 {
     public IReadOnlyList<StudioStillSnapshot> R54Stills=>Layout.R54Stills;
+    internal Guid? SelectedStillId { get; set; }
+    internal StudioStillSnapshot? SelectedDocumentStill => SelectedStillId is Guid id ? R54Stills.FirstOrDefault(still=>still.Id==id) : null;
     public bool CaptureR54Still()
     {
         var image=Editor.MatchedImage??Editor.SourceImage;if(image is null){StatusText="请先加载并完成当前照片预览。";return false;}

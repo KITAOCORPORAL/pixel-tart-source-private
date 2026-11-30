@@ -130,6 +130,18 @@ public sealed class DarkroomDocumentMemoryTests
             using var workspace = new ReferenceColorWorkspaceViewModel(dialog);
             await workspace.LoadTargetAsync(source);
             var id = workspace.ActiveTarget!.Id;
+            bool? closeWhileGalleryRunning = null;
+            void ObserveGallery(object? sender, System.ComponentModel.PropertyChangedEventArgs change)
+            {
+                if (change.PropertyName != nameof(workspace.PaperPreviewStatus) || closeWhileGalleryRunning.HasValue) return;
+                closeWhileGalleryRunning = workspace.CloseSessionCommand.CanExecute(null);
+                workspace.InvalidatePaperGallery();
+            }
+            workspace.PropertyChanged += ObserveGallery;
+            await workspace.PreviewPhotographerPapersCommand.ExecuteAsync(null);
+            workspace.PropertyChanged -= ObserveGallery;
+            Assert.AreEqual(false, closeWhileGalleryRunning, "Do not release the document while the gallery still owns its input.");
+            Assert.IsTrue(workspace.CloseSessionCommand.CanExecute(null));
             var stack = ExposureStack();
             workspace.Editor.ApplyTargetSnapshot(null, null, stack, render: false);
             await workspace.SaveSessionAsync(session);
@@ -151,6 +163,8 @@ public sealed class DarkroomDocumentMemoryTests
             {
                 await cancelled.Task.WaitAsync(TimeSpan.FromSeconds(10));
                 Assert.IsFalse(close.IsCompleted, "Close returned while the old render could still hold the source.");
+                Assert.IsEmpty(workspace.Targets);
+                Assert.IsFalse(await workspace.FlushR53BeforeCloseAsync(), "Shell exit must wait for document release even after targets are unpublished.");
                 Assert.IsFalse(workspace.OpenSessionCommand.CanExecute(null));
             }
             finally { resume.TrySetResult(); }
@@ -162,6 +176,7 @@ public sealed class DarkroomDocumentMemoryTests
             Assert.IsNull(workspace.TargetImage);
             Assert.IsNull(workspace.Editor.SourceImage);
             Assert.IsNull(workspace.Editor.MatchedImage);
+            Assert.IsTrue(await workspace.FlushR53BeforeCloseAsync());
 
             await workspace.LoadSessionAsync(session);
             Assert.AreEqual(id, workspace.ActiveTarget?.Id);
@@ -182,6 +197,31 @@ public sealed class DarkroomDocumentMemoryTests
             File.Delete(session + ".session.lock");
             Directory.Delete(root);
         }
+    });
+
+    [TestMethod]
+    public Task StillSelectionAndCompareResolveOnlyTheCurrentDocument() => RunSta(async () =>
+    {
+        using var workspace = new ReferenceColorWorkspaceViewModel(new CloseDialogs());
+        static string Pixel(byte gray)
+        {
+            var encoder = new PngBitmapEncoder();
+            encoder.Frames.Add(BitmapFrame.Create(BitmapSource.Create(1, 1, 96, 96, PixelFormats.Gray8, null, new[]{gray}, 1)));
+            using var bytes = new MemoryStream(); encoder.Save(bytes); return Convert.ToBase64String(bytes.ToArray());
+        }
+        var old = new StudioStillSnapshot(Guid.NewGuid(), "A", Pixel(16), null);
+        var other = new StudioStillSnapshot(Guid.NewGuid(), "B", Pixel(240), null);
+        workspace.Layout = workspace.Layout with { R54Stills = [old] };
+        workspace.SelectedStillId = old.Id;
+        Assert.AreEqual(old, workspace.SelectedDocumentStill);
+        workspace.Layout = workspace.Layout with { R54Stills = [other] };
+        Assert.IsNull(workspace.SelectedDocumentStill);
+        var rejected = await Assert.ThrowsExactlyAsync<ArgumentException>(() => workspace.PrepareR53SharedComparisonAsync([], old));
+        Assert.AreEqual("still", rejected.ParamName);
+        Assert.IsEmpty(workspace.R53CompareFrames);
+        var current = old with { Name = "Current project copy", PngBase64 = other.PngBase64 };
+        workspace.Layout = workspace.Layout with { R54Stills = [current] };
+        Assert.AreEqual(current, workspace.SelectedDocumentStill, "If a copied project shares a still ID, resolve its own snapshot.");
     });
 
     private sealed class CloseDialogs : IDialogService

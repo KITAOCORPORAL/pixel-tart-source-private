@@ -43,9 +43,10 @@ public sealed partial class ReferenceColorWorkspaceViewModel
  {
   PreviewPhotographerPapersCommand=new(async _=>
   {
-   if(ActiveTarget is not{} target||IsLoading||IsExporting||IsInstantGenerating||RawMatchTiff16ProductPipeline.IsRaw(target.Path)&&target.LinearRawMaster is null)return;
+   if(_sessionClosing||ActiveTarget is not{} target||IsLoading||IsExporting||IsInstantGenerating||RawMatchTiff16ProductPipeline.IsRaw(target.Path)&&target.LinearRawMaster is null)return;
    var revision=Volatile.Read(ref _activationRevision);var version=target.ActiveEditVersionId;
    _paperPreviewCancellation?.Cancel();using var cancellation=new CancellationTokenSource();_paperPreviewCancellation=cancellation;var token=cancellation.Token;
+   CloseSessionCommand.RaiseCanExecuteChanged();
    try
    {
     PaperPreviewStatus="正在用同一张照片渲染相纸色彩；不改变当前效果与历史…";
@@ -90,8 +91,8 @@ public sealed partial class ReferenceColorWorkspaceViewModel
    }
    catch(OperationCanceledException){if(ReferenceEquals(_paperPreviewCancellation,cancellation))PaperPreviewStatus="相纸预览已取消，当前编辑保持。";}
    catch(Exception e)when(e is IOException or NotSupportedException or InvalidOperationException or ArgumentException or System.Runtime.InteropServices.COMException){if(ReferenceEquals(_paperPreviewCancellation,cancellation))PaperPreviewStatus="此输入暂不能生成相纸缩略图："+e.Message+"。仍可使用已支持的完整应用入口。";}
-   finally{if(ReferenceEquals(_paperPreviewCancellation,cancellation))_paperPreviewCancellation=null;}
-  },_=>ActiveTarget is not null&&(!RawMatchTiff16ProductPipeline.IsRaw(ActiveTarget.Path)||ActiveTarget.LinearRawMaster is not null)&&!IsLoading&&!IsExporting&&!IsInstantGenerating);
+   finally{if(ReferenceEquals(_paperPreviewCancellation,cancellation))_paperPreviewCancellation=null;CloseSessionCommand.RaiseCanExecuteChanged();}
+  },_=>!_sessionClosing&&ActiveTarget is not null&&(!RawMatchTiff16ProductPipeline.IsRaw(ActiveTarget.Path)||ActiveTarget.LinearRawMaster is not null)&&!IsLoading&&!IsExporting&&!IsInstantGenerating);
  }
  public static CandidateRecipe CleanColorPreview(CandidateRecipe recipe,double aspect)=>recipe with
  {

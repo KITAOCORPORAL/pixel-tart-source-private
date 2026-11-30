@@ -17,6 +17,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel
         if(_disposed)throw new ObjectDisposedException(nameof(ReferenceColorWorkspaceViewModel));
         _r53CompareCancellation?.Cancel();var revision=++_r53CompareRevision;R53CompareFrames=[];OnPropertyChanged(nameof(R53CompareFrames));
         if(IsLoading||IsExporting||IsInstantGenerating)throw new InvalidOperationException("当前正在切换照片或处理任务，请稍后对比。");
+        if(still is not null)still=R54Stills.FirstOrDefault(item=>item.Id==still.Id)??throw new ArgumentException("该剧照不在当前项目中。",nameof(still));
         if(ids.Count+(still is null?0:1) is <2 or >4||ids.Distinct().Count()!=ids.Count||ActiveTarget is not{} target)throw new ArgumentException("请选择2到4个不同变体。");
         R53CompareRequested=ids.ToArray();OnPropertyChanged(nameof(R53CompareRequested));Editor.CopyCurrentLookTo([target]);CaptureEditVersion(target);var versions=ids.Select(id=>target.EditVersions.Single(v=>v.Id==id&&!v.Archived)).ToArray();var cts=CancellationTokenSource.CreateLinkedTokenSource(token);_r53CompareCancellation=cts;
         R53MultiCompareStatus="正在准备变体对比…";OnPropertyChanged(nameof(R53MultiCompareStatus));
