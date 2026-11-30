@@ -2,7 +2,7 @@
 
 本稿只供界面审核，未改产品 UI。截图来自合成《秋冬服装型录》和授权样片，点击可放大。总览、简报、情绪板的对照图与[分镜页及讨论状态全窗](media/company-collar-review.png)来自 `115ff398` 的同一演示项目；前三项含 1366×768 和公司 150% 缩放的改版前后，分镜及讨论全窗已在公司 150% 下拍摄。交付预览全页和无弹窗的六镜全貌附较早试点的另一份同名合成项目供参考。截图中的「3 条待处理冲突」是当时测试制造的状态，不是当前待办；页面数量差来自验收生成的页面，原目录仍是 15 区。
 
-公司已用普通 EXE 首发主样例 `#c82822db`。从同一房间补录了[无遮盖六镜全貌](media/first-publish-six-shots.png)、[干净交付预览窗口](media/first-publish-delivery-preview.png)和[完整 15 页交付预览](media/first-publish-clean-delivery.pdf)。在负责人工作台用 **目录 → 镜头清单与分镜 → 卡片** 或 **交付预览 → 干净交付预览** 打开。新房间尚无成员批注；下表的批注截图仍来自旧布局房间。见[本轮实测](FIRST_PUBLISH_FOLLOWUP.md)。
+公司已用普通 EXE 首发主样例 `#c82822db`。同一房间的[无遮盖六镜全貌](media/first-publish-six-shots.png)、[干净交付预览窗口](media/first-publish-delivery-preview.png)和[完整 15 页交付预览](media/first-publish-clean-delivery.pdf)保存的是首发状态。此后[成员批注、负责人回复与衣领定位](media/member-owner-collar-anchor.png)已在新房间复验。现场可用 **目录 → 镜头清单与分镜 → 讨论 → 定位** 查看批注，或 **交付预览 → 干净交付预览** 查看当前内容。见[首次发布](FIRST_PUBLISH_FOLLOWUP.md)及[同机成员实测](MEMBER_ACCEPTANCE.md)。
 
 | 审阅页 | 已有实际截图 | 常驻操作合并建议 | 可减少的说明 | 只在对象选中后出现的动作 |
 | --- | --- | --- | --- | --- |
