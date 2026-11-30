@@ -1,0 +1,457 @@
+{
+  "status": "PASS_ORDINARY_TIFF_EXPLICIT_CLOSE_THREE_PAIRS",
+  "productVersion": "2.3.0+812cf7728fdc9c04099676bd9f2ba462523718d0",
+  "exeSha256": "B981082DD63BEB85D8FC35D4496B583370EB7467E16372881474086560DD4120",
+  "productAssemblySha256": "4D3A63846C1E3CD5C169612B8046436EA06BE9E7682BDC948D567C8C53D5E8DF",
+  "pid": 41856,
+  "guard": {
+    "privateBytesLimit": 2147483648,
+    "osPeakWorkingSetBytesLimit": 2147483648,
+    "targetIntervalMs": 50,
+    "watchdogSeconds": 600,
+    "samples": 6004,
+    "maxIntervalMs": 108
+  },
+  "checks": {
+    "exactMode": true,
+    "normalExit": true,
+    "sixCloseEvents": true,
+    "sixEmptyOpens": true,
+    "noActiveReplacement": true,
+    "sixFullRgba64ViewportReadbacks": true,
+    "sixModalExports": true,
+    "allSixAgainstCore": true,
+    "noStop": true,
+    "noWatchdog": true,
+    "snapshotRelocationOnly": true
+  },
+  "peakPrivateBytes": 1535455232,
+  "cumulativeOsPeakWorkingSetBytes": 1285447680,
+  "rounds": [
+    {
+      "round": 1,
+      "samples": 2133,
+      "exports": [
+        {
+          "index": 1,
+          "outputs": 1,
+          "oracleVerified": true,
+          "milestones": {
+            "open": [
+              {
+                "stage": "session-open-empty-workspace",
+                "privateBytes": 342474752
+              },
+              {
+                "stage": "session-open-complete",
+                "privateBytes": 1429778432
+              },
+              {
+                "stage": "viewport-actual-100-processed",
+                "privateBytes": 1417183232
+              }
+            ],
+            "export": [
+              {
+                "stage": "raster-export-before-row-encode",
+                "privateBytes": 1374482432
+              },
+              {
+                "stage": "raster-export-row-first-block-written",
+                "privateBytes": 1375125504
+              },
+              {
+                "stage": "raster-export-after-row-encode",
+                "privateBytes": 1371316224
+              },
+              {
+                "stage": "export-dialog-preview-detached",
+                "privateBytes": 1320202240
+              }
+            ],
+            "close": [
+              {
+                "stage": "session-close-complete",
+                "privateBytes": 1281847296
+              }
+            ]
+          },
+          "outputSha256": "8f6ee61bb6298754ac1cf81a409ee870c0a19269c850c36d0effd376a8a46714",
+          "oracleReportSha256": "75529bc5e2b61ec38c14de5223cfff415c734bf307ca03997b99e846f3b344c8",
+          "width": 7752,
+          "rows": 5184,
+          "channels": 120559104,
+          "differences": 0,
+          "alphaDifferences": 0,
+          "bits": 64,
+          "orientation": 1,
+          "icc": [
+            {
+              "bytes": 3144,
+              "sha256": "2B3AA1645779A9E634744FAF9B01E9102B0C9B88FD6DECED7934DF86B949AF7E"
+            }
+          ],
+          "actualRgbSha256": "B3D7B9FFD7F37397521E85ACA13A1976A71B1E8893B7C15F5C4DF785C05679EB",
+          "expectedRgbSha256": "B3D7B9FFD7F37397521E85ACA13A1976A71B1E8893B7C15F5C4DF785C05679EB",
+          "rawCalls": 0,
+          "outputFileSHA256": "8f6ee61bb6298754ac1cf81a409ee870c0a19269c850c36d0effd376a8a46714",
+          "outputBytes": 200350372
+        },
+        {
+          "index": 2,
+          "outputs": 1,
+          "oracleVerified": true,
+          "milestones": {
+            "open": [
+              {
+                "stage": "session-open-empty-workspace",
+                "privateBytes": 1289322496
+              },
+              {
+                "stage": "session-open-complete",
+                "privateBytes": 1479753728
+              },
+              {
+                "stage": "viewport-actual-100-processed",
+                "privateBytes": 1314369536
+              }
+            ],
+            "export": [
+              {
+                "stage": "raster-export-before-row-encode",
+                "privateBytes": 1304387584
+              },
+              {
+                "stage": "raster-export-row-first-block-written",
+                "privateBytes": 1279627264
+              },
+              {
+                "stage": "raster-export-after-row-encode",
+                "privateBytes": 1274884096
+              },
+              {
+                "stage": "export-dialog-preview-detached",
+                "privateBytes": 1276411904
+              }
+            ],
+            "close": [
+              {
+                "stage": "session-close-complete",
+                "privateBytes": 1279938560
+              }
+            ]
+          },
+          "outputSha256": "8f6ee61bb6298754ac1cf81a409ee870c0a19269c850c36d0effd376a8a46714",
+          "oracleReportSha256": "60c6b7d1ac68bd8fdd376a5b6039c7a531126b418dfa5642000f05f3f0e129c4",
+          "width": 7752,
+          "rows": 5184,
+          "channels": 120559104,
+          "differences": 0,
+          "alphaDifferences": 0,
+          "bits": 64,
+          "orientation": 1,
+          "icc": [
+            {
+              "bytes": 3144,
+              "sha256": "2B3AA1645779A9E634744FAF9B01E9102B0C9B88FD6DECED7934DF86B949AF7E"
+            }
+          ],
+          "actualRgbSha256": "B3D7B9FFD7F37397521E85ACA13A1976A71B1E8893B7C15F5C4DF785C05679EB",
+          "expectedRgbSha256": "B3D7B9FFD7F37397521E85ACA13A1976A71B1E8893B7C15F5C4DF785C05679EB",
+          "rawCalls": 0,
+          "outputFileSHA256": "8f6ee61bb6298754ac1cf81a409ee870c0a19269c850c36d0effd376a8a46714",
+          "outputBytes": 200350372
+        }
+      ],
+      "peakPrivateBytes": 1487224832,
+      "peakSampledWorkingSetBytes": 1285050368,
+      "cumulativeOsPeakWorkingSetBytes": 1285238784
+    },
+    {
+      "round": 2,
+      "samples": 1899,
+      "exports": [
+        {
+          "index": 3,
+          "outputs": 1,
+          "oracleVerified": true,
+          "milestones": {
+            "open": [
+              {
+                "stage": "session-open-empty-workspace",
+                "privateBytes": 1286766592
+              },
+              {
+                "stage": "session-open-complete",
+                "privateBytes": 1374240768
+              },
+              {
+                "stage": "viewport-actual-100-processed",
+                "privateBytes": 1345212416
+              }
+            ],
+            "export": [
+              {
+                "stage": "raster-export-before-row-encode",
+                "privateBytes": 1325518848
+              },
+              {
+                "stage": "raster-export-row-first-block-written",
+                "privateBytes": 1326489600
+              },
+              {
+                "stage": "raster-export-after-row-encode",
+                "privateBytes": 1321635840
+              },
+              {
+                "stage": "export-dialog-preview-detached",
+                "privateBytes": 1284026368
+              }
+            ],
+            "close": [
+              {
+                "stage": "session-close-complete",
+                "privateBytes": 1286008832
+              }
+            ]
+          },
+          "outputSha256": "8f6ee61bb6298754ac1cf81a409ee870c0a19269c850c36d0effd376a8a46714",
+          "oracleReportSha256": "c6d44b871688eae39980b7740734954e2693f10cf89247e014b1c519c39dafb9",
+          "width": 7752,
+          "rows": 5184,
+          "channels": 120559104,
+          "differences": 0,
+          "alphaDifferences": 0,
+          "bits": 64,
+          "orientation": 1,
+          "icc": [
+            {
+              "bytes": 3144,
+              "sha256": "2B3AA1645779A9E634744FAF9B01E9102B0C9B88FD6DECED7934DF86B949AF7E"
+            }
+          ],
+          "actualRgbSha256": "B3D7B9FFD7F37397521E85ACA13A1976A71B1E8893B7C15F5C4DF785C05679EB",
+          "expectedRgbSha256": "B3D7B9FFD7F37397521E85ACA13A1976A71B1E8893B7C15F5C4DF785C05679EB",
+          "rawCalls": 0,
+          "outputFileSHA256": "8f6ee61bb6298754ac1cf81a409ee870c0a19269c850c36d0effd376a8a46714",
+          "outputBytes": 200350372
+        },
+        {
+          "index": 4,
+          "outputs": 1,
+          "oracleVerified": true,
+          "milestones": {
+            "open": [
+              {
+                "stage": "session-open-empty-workspace",
+                "privateBytes": 1290067968
+              },
+              {
+                "stage": "session-open-complete",
+                "privateBytes": 1351995392
+              },
+              {
+                "stage": "viewport-actual-100-processed",
+                "privateBytes": 1335451648
+              }
+            ],
+            "export": [
+              {
+                "stage": "raster-export-before-row-encode",
+                "privateBytes": 1329885184
+              },
+              {
+                "stage": "raster-export-row-first-block-written",
+                "privateBytes": 1327378432
+              },
+              {
+                "stage": "raster-export-after-row-encode",
+                "privateBytes": 1326796800
+              },
+              {
+                "stage": "export-dialog-preview-detached",
+                "privateBytes": 1290801152
+              }
+            ],
+            "close": [
+              {
+                "stage": "session-close-complete",
+                "privateBytes": 1293598720
+              }
+            ]
+          },
+          "outputSha256": "8f6ee61bb6298754ac1cf81a409ee870c0a19269c850c36d0effd376a8a46714",
+          "oracleReportSha256": "7b6c40be488317ba50a4973ee07474efee63e0f90aa453ec9652d6b315a3f594",
+          "width": 7752,
+          "rows": 5184,
+          "channels": 120559104,
+          "differences": 0,
+          "alphaDifferences": 0,
+          "bits": 64,
+          "orientation": 1,
+          "icc": [
+            {
+              "bytes": 3144,
+              "sha256": "2B3AA1645779A9E634744FAF9B01E9102B0C9B88FD6DECED7934DF86B949AF7E"
+            }
+          ],
+          "actualRgbSha256": "B3D7B9FFD7F37397521E85ACA13A1976A71B1E8893B7C15F5C4DF785C05679EB",
+          "expectedRgbSha256": "B3D7B9FFD7F37397521E85ACA13A1976A71B1E8893B7C15F5C4DF785C05679EB",
+          "rawCalls": 0,
+          "outputFileSHA256": "8f6ee61bb6298754ac1cf81a409ee870c0a19269c850c36d0effd376a8a46714",
+          "outputBytes": 200350372
+        }
+      ],
+      "peakPrivateBytes": 1526341632,
+      "peakSampledWorkingSetBytes": 1284759552,
+      "cumulativeOsPeakWorkingSetBytes": 1285361664
+    },
+    {
+      "round": 3,
+      "samples": 1972,
+      "exports": [
+        {
+          "index": 5,
+          "outputs": 1,
+          "oracleVerified": true,
+          "milestones": {
+            "open": [
+              {
+                "stage": "session-open-empty-workspace",
+                "privateBytes": 1292197888
+              },
+              {
+                "stage": "session-open-complete",
+                "privateBytes": 1489281024
+              },
+              {
+                "stage": "viewport-actual-100-processed",
+                "privateBytes": 1342062592
+              }
+            ],
+            "export": [
+              {
+                "stage": "raster-export-before-row-encode",
+                "privateBytes": 1329532928
+              },
+              {
+                "stage": "raster-export-row-first-block-written",
+                "privateBytes": 1330049024
+              },
+              {
+                "stage": "raster-export-after-row-encode",
+                "privateBytes": 1324777472
+              },
+              {
+                "stage": "export-dialog-preview-detached",
+                "privateBytes": 1295462400
+              }
+            ],
+            "close": [
+              {
+                "stage": "session-close-complete",
+                "privateBytes": 1298579456
+              }
+            ]
+          },
+          "outputSha256": "8f6ee61bb6298754ac1cf81a409ee870c0a19269c850c36d0effd376a8a46714",
+          "oracleReportSha256": "58d272a713a2453d41ffe933403d518db530152d61978283aab2aac21a2a05a5",
+          "width": 7752,
+          "rows": 5184,
+          "channels": 120559104,
+          "differences": 0,
+          "alphaDifferences": 0,
+          "bits": 64,
+          "orientation": 1,
+          "icc": [
+            {
+              "bytes": 3144,
+              "sha256": "2B3AA1645779A9E634744FAF9B01E9102B0C9B88FD6DECED7934DF86B949AF7E"
+            }
+          ],
+          "actualRgbSha256": "B3D7B9FFD7F37397521E85ACA13A1976A71B1E8893B7C15F5C4DF785C05679EB",
+          "expectedRgbSha256": "B3D7B9FFD7F37397521E85ACA13A1976A71B1E8893B7C15F5C4DF785C05679EB",
+          "rawCalls": 0,
+          "outputFileSHA256": "8f6ee61bb6298754ac1cf81a409ee870c0a19269c850c36d0effd376a8a46714",
+          "outputBytes": 200350372
+        },
+        {
+          "index": 6,
+          "outputs": 1,
+          "oracleVerified": true,
+          "milestones": {
+            "open": [
+              {
+                "stage": "session-open-empty-workspace",
+                "privateBytes": 1304670208
+              },
+              {
+                "stage": "session-open-complete",
+                "privateBytes": 1353232384
+              },
+              {
+                "stage": "viewport-actual-100-processed",
+                "privateBytes": 1350950912
+              }
+            ],
+            "export": [
+              {
+                "stage": "raster-export-before-row-encode",
+                "privateBytes": 1337835520
+              },
+              {
+                "stage": "raster-export-row-first-block-written",
+                "privateBytes": 1338318848
+              },
+              {
+                "stage": "raster-export-after-row-encode",
+                "privateBytes": 1335087104
+              },
+              {
+                "stage": "export-dialog-preview-detached",
+                "privateBytes": 1289240576
+              }
+            ],
+            "close": [
+              {
+                "stage": "session-close-complete",
+                "privateBytes": 1291333632
+              }
+            ]
+          },
+          "outputSha256": "8f6ee61bb6298754ac1cf81a409ee870c0a19269c850c36d0effd376a8a46714",
+          "oracleReportSha256": "45a85f88db83a2b83ce2335e30f3ad73d761d4b7ccde21a1ecca1a7a735bbda2",
+          "width": 7752,
+          "rows": 5184,
+          "channels": 120559104,
+          "differences": 0,
+          "alphaDifferences": 0,
+          "bits": 64,
+          "orientation": 1,
+          "icc": [
+            {
+              "bytes": 3144,
+              "sha256": "2B3AA1645779A9E634744FAF9B01E9102B0C9B88FD6DECED7934DF86B949AF7E"
+            }
+          ],
+          "actualRgbSha256": "B3D7B9FFD7F37397521E85ACA13A1976A71B1E8893B7C15F5C4DF785C05679EB",
+          "expectedRgbSha256": "B3D7B9FFD7F37397521E85ACA13A1976A71B1E8893B7C15F5C4DF785C05679EB",
+          "rawCalls": 0,
+          "outputFileSHA256": "8f6ee61bb6298754ac1cf81a409ee870c0a19269c850c36d0effd376a8a46714",
+          "outputBytes": 200350372
+        }
+      ],
+      "peakPrivateBytes": 1535455232,
+      "peakSampledWorkingSetBytes": 1284866048,
+      "cumulativeOsPeakWorkingSetBytes": 1285447680
+    }
+  ],
+  "inputSHA256": "0da1bf38e42b0b76aee28f2b9a0af013ceff4cb9c46102128732d0626d667c6f",
+  "snapshotSourceSHA256": "18f8e09da5ac8b3781a5e2230005e40e7afad5d37e5da6dd0d0fba0724ac8c0f",
+  "filesOnlyOnCompanyMachine": {
+    "uiLogSHA256": "126333f40cdbec591b267e0dccdc500f329796f35e803df609ed2ba4b3c62b8e",
+    "sampleJournalSHA256": "fe0d6ef90e0acfd6b73627b9f642ab0507711adda2c8593ff18af24b5a97c649",
+    "stageJournalSHA256": "858214929a7cd5e8f7c4209cb03fbf5001a35a9affc198cb734f8173f2ab49be",
+    "exitReceiptSHA256": "7bb874d09d34bd7afb4fe57d42604fe9f67aeb2aef24ad7c33997c30b05af0b9"
+  }
+}
