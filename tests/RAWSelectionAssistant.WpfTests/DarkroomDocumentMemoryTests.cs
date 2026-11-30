@@ -81,7 +81,7 @@ public sealed class DarkroomDocumentMemoryTests
     });
 
     [TestMethod]
-    public Task LegacyRowsKeepOriginalAndProcessedRgb24AcrossBlockBoundaries() => RunSta(async () =>
+    public Task LegacyRowsKeepOriginalAndProcessedRgb24AcrossPaddedBoundaries() => RunSta(async () =>
     {
         const int width = 97, height = 37, stride = width * 3;
         var decoded = Enumerable.Range(0, stride * height).Select(i => (ushort)((i * 61991 + i / stride * 3037) & 65535)).ToArray();
@@ -105,12 +105,27 @@ public sealed class DarkroomDocumentMemoryTests
             Assert.IsTrue(bitmap.IsFrozen);
             Assert.AreEqual(PixelFormats.Rgb24, bitmap.Format);
             Assert.AreEqual(96, bitmap.DpiX);
+            Assert.AreEqual(96, bitmap.DpiY);
             var rgb = new byte[stride * height];
             bitmap.CopyPixels(rgb, stride, 0);
             CollectionAssert.AreEqual(expected.Rgb24.ToArray(), rgb);
         }
         var graphOrSpatial = stack with { Nodes = [new(Guid.NewGuid(), ColorStudioNodeType.Details, "Spatial", NumericParameters: new Dictionary<string, double> { ["clarity"] = .3 })] };
         Assert.IsNull(pipeline.TryCreateDisplayRows(source, null, graphOrSpatial, null, CancellationToken.None));
+    });
+
+    [TestMethod]
+    public Task CancelledLegacyRowSourceCannotPublishPartialBitmap() => RunSta(async () =>
+    {
+        using var cancellation = new CancellationTokenSource();
+        var calls = 0;
+        await Assert.ThrowsExactlyAsync<OperationCanceledException>(() => Task.Run(() =>
+            RawDisplayBitmapAdapter.FromRows(101, 40, (y, row) =>
+            {
+                row.Span.Fill((byte)y);
+                if (Interlocked.Increment(ref calls) == 3) cancellation.Cancel();
+            }, cancellation.Token)));
+        Assert.AreEqual(3, calls);
     });
 
     [TestMethod]

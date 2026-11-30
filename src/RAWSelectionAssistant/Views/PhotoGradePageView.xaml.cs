@@ -60,6 +60,7 @@ public partial class PhotoGradePageView:UserControl
  {
   if(model is null||!IsVisible||!IsLoaded||PhotoViewport.ActualWidth<=0||PhotoViewport.ActualHeight<=0)return;
   var dpi=VisualTreeHelper.GetDpi(PhotoViewport).DpiScaleX;
+  if(model.IsLegacyRaw&&model.IsLoading)return; // Opening owns the proxy until source and recipe are committed.
   if(model.IsProfessionalRaw)model.RequestProfessionalViewport(PhotoViewport.VisibleSourceRegion(),PhotoViewport.State.Zoom,dpi);
   else model.Editor.RequestPreviewZoom(PhotoViewport.State.Zoom,dpi);
  }
@@ -120,6 +121,7 @@ public partial class PhotoGradePageView:UserControl
   if(e.PropertyName==nameof(ReferenceColorWorkspaceViewModel.R53Professional))ApplyR53Layout();
   if(e.PropertyName==nameof(ReferenceColorWorkspaceViewModel.R53SaveStatus)&&model?.R53SaveStatus=="已保存"&&EditModes.SelectedIndex==1)Dispatcher.BeginInvoke(new Action(()=>{if(IsVisible&&EditModes.SelectedIndex==1)model?.RequestLightPrintPreview();}));
   if(e.PropertyName==nameof(ReferenceColorWorkspaceViewModel.PhotoMaskColor))Refresh();
+  if(e.PropertyName==nameof(ReferenceColorWorkspaceViewModel.IsLoading) && model is { IsLoading:false, IsLegacyRaw:true })RequestVisiblePhotoDetail();
    if(e.PropertyName is nameof(ReferenceColorWorkspaceViewModel.RawLocalEditing) or nameof(ReferenceColorWorkspaceViewModel.ActiveTarget)){if(e.PropertyName==nameof(ReferenceColorWorkspaceViewModel.ActiveTarget)){StopMaskOverlay();cropStart=cropEnd=null;CropOverlay.Children.Clear();if(cropPanel is not null)cropPanel.Visibility=Visibility.Collapsed;}ConfigureMaskPanel();}
   if(e.PropertyName==nameof(ReferenceColorWorkspaceViewModel.PreviewHistogram))UpdateZones();
   if(e.PropertyName==nameof(ReferenceColorWorkspaceViewModel.LayerThumbnailContext))r54Graph?.InvalidateVisual();

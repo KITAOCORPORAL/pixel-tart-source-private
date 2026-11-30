@@ -23,21 +23,25 @@ public static class RawDisplayBitmapAdapter
     internal static BitmapSource FromRows(int width, int height, Action<int, Memory<byte>> fill, CancellationToken token)
     {
         token.ThrowIfCancellationRequested();
-        var stride = checked(width * 3);
-        const int blockHeight = 16;
-        var bytes = new byte[checked(stride * Math.Min(blockHeight, height))];
-        using var budget = StudioGlobalResources.ReserveWork(checked((long)width * height * 7 + bytes.Length));
-        var bitmap = new WriteableBitmap(width, height, 96, 96, PixelFormats.Rgb24, null);
-        for (var y = 0; y < height; y += blockHeight)
+        var bytes = checked((long)width * height * 3);
+        using var budget = StudioGlobalResources.ReserveWork(checked((long)width * height * 7 + ((long)width * 3 + 3)));
+        // Feed the in-box decoder a top-down 24-bit BMP one row at a time. Cache OnLoad
+        // detaches the resulting immutable RGB24 bitmap. No writable/back presentation
+        // surface, temporary file, unmanaged full-frame array or RAW data leaves this scope.
+        using var stream = new PackedRgb24RowStream(width, height, fill, token);
+        try
         {
+            var decoded = BitmapDecoder.Create(stream, BitmapCreateOptions.PreservePixelFormat | BitmapCreateOptions.IgnoreColorProfile,
+                BitmapCacheOption.None).Frames[0];
+            var rgb = new FormatConvertedBitmap(decoded, PixelFormats.Rgb24, null, 0);
+            StudioPreviewDiagnostics.Checkpoint("legacy-rgb24-before-native-cache", bytes);
+            var bitmap = new CachedBitmap(rgb, BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.OnLoad);
             token.ThrowIfCancellationRequested();
-            var rows = Math.Min(blockHeight, height - y);
-            for (var i = 0; i < rows; i++) fill(y + i, bytes.AsMemory(i * stride, stride));
-            bitmap.WritePixels(new System.Windows.Int32Rect(0, 0, width, rows), bytes, stride, 0, y);
+            bitmap.Freeze();
+            StudioPreviewDiagnostics.Checkpoint("legacy-rgb24-after-native-cache", bytes);
+            return bitmap;
         }
-        token.ThrowIfCancellationRequested();
-        bitmap.Freeze();
-        return bitmap;
+        catch (Exception) when (token.IsCancellationRequested) { throw new OperationCanceledException(token); }
     }
 
     public static BitmapSource ToBitmap(VisualPixelBuffer pixels)
