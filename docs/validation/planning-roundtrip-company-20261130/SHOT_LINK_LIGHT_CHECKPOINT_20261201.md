@@ -37,3 +37,9 @@
 ## 接手第一步
 
 复用 `E:/Kitao-Deliveries/planning-cross-table-light-20261201/Start-PlanningShare.cmd` 和 `#f5770f0c`，无需重新建项目。普通 EXE 进入「策划中心」并打开主样例：分别在「人员」「设备」选中「造型 B」「全画幅 A」，进入编辑，在「关联镜头（多选）」勾选「细节 · 衣领纹理」并各自保存；核对原生两行后，从「共享到团队」走预检并点「发布到团队」。之后再检查房间和做成员换序、双方重开及灯位页保存读回；后续结果单独追加。已有 [AD600Pro 双机待验](GEAR_COLLAB_20261201.md)和 [实体键盘选字待验](LISTFIX_IME_FOLLOWUP.md)属于其他房间；手机选片与档期也不能证明策划成员入口。
+
+## 当日续验：普通 EXE 已到项目选择
+
+先推送并回读初始回执 `763a56662300accb170948161aa2363bb40b1fb2`，再启动同一候选的普通 EXE（PID `57184`，文件为交付根下 `Desktop/KitaoPhotoSelector.exe`）。**本轮实机观察：** 键盘进入「策划中心」，原生可访问性树确认显示 `#f5770f0c` 和同名对照 `#cbd2dcb5`。窗口截图调用报 `window capture timed out: timed out waiting on channel`；尝试点目标卡片报 `coordinate input geometry is unavailable`，键盘未能将焦点移到目标卡片。随后工具报告现场按了实体 Escape，已停止界面操作。当前停在「选择一个策划案开始」；未打开主样例、未保存关联、未发布，没有得到截图。
+
+**停止后的本机读回：** 主样例仍为原生 Revision `2`；「造型 B」「全画幅 A」的 `ShotIds` 仍为空；团队目录仍是 `0` 个房间。首个接续动作是在已开的「策划中心」点《秋冬服装型录》`#f5770f0c`，继续上节的两项关联和发布。上一轮审稿 `file:` URL 无法识别是另一个阻塞；本次尚未进入团队网页，没有新增 HTTPS 或网页操作结论。
