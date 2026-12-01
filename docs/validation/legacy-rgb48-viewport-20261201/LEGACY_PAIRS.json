@@ -1,0 +1,214 @@
+{
+  "classification": "CONTROLLED_LEGACY_PRODUCT_HOST_NOT_ORDINARY_EXE",
+  "source": "398bf1b2b8921dff408da1eb2ce0f6b103aa4dc4",
+  "assemblies": [
+    {
+      "name": "KitaoPhotoSelector.dll",
+      "sha256": "1b1c98202b6e3e79bd174b80e3428b0b594504fc462c1df304461a5eea3600e3",
+      "productVersion": "2.3.0+398bf1b2b8921dff408da1eb2ce0f6b103aa4dc4"
+    },
+    {
+      "name": "RAWSelectionAssistant.Core.dll",
+      "sha256": "2a6e3a3a14e2e0bbcf3341fe2d27fd05fb3788ccdde8c99599eb7b2f1585fa74",
+      "productVersion": "2.3.0+398bf1b2b8921dff408da1eb2ce0f6b103aa4dc4"
+    }
+  ],
+  "hostHash": "117d8283bcfefae1acdd9a4069734b6a33e78959a928fa0f849fb3940dc85f2b",
+  "guardSha256": "1E9FDAB5E6459F918BC619DB0DF761BD66AAEE5A479E9BB6146B8EC7FF8ED429",
+  "hostSourceSha256": "594F2A6ACC1779816F9AF49DE24E3EF0692224072E91942970A0D1B4B23656D7",
+  "outcome": {
+    "pid": 52028,
+    "exitCode": 0,
+    "stop": null,
+    "peakPrivateBytes50ms": 1642102784,
+    "osPeakWorkingSetBytes": 1605890048,
+    "samples": 10086,
+    "guardBytes": 2147483648,
+    "samplingMs": 50,
+    "newRawDecodes": 0,
+    "forcedGc": false
+  },
+  "perPairPart": [
+    {
+      "round": 1,
+      "part": 1,
+      "peakPrivate": 1071271936,
+      "osLifetimePeakObserved": 1015963648,
+      "maxObservedWorkingSet": 1015951360,
+      "samples": 2907,
+      "previewHash": "BECC4E5B42A288364C0CD411765F82995CB6F8BC66E6C3422F48888241B2EE98",
+      "oracle": {
+        "export": "round-1-part-1-export",
+        "width": 7752,
+        "height": 5184,
+        "bits": [
+          16,
+          16,
+          16
+        ],
+        "orientation": 1,
+        "iccBytes": 3144,
+        "iccSha256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+        "rows": 5184,
+        "rgbSampleCount": 120559104,
+        "rgbDifferences": 0,
+        "maximumDelta": 0,
+        "pixelHash": "dc2271c5039eec9b2c19df2c1cf4ee1c0accf5a80689dea8700309e5f4d018d2"
+      },
+      "closePrivate": 1025003520,
+      "closeCleared": true,
+      "knownTasksCompletedAtClose": true
+    },
+    {
+      "round": 1,
+      "part": 2,
+      "peakPrivate": 1642102784,
+      "osLifetimePeakObserved": 1605890048,
+      "maxObservedWorkingSet": 1604263936,
+      "samples": 1464,
+      "previewHash": "BECC4E5B42A288364C0CD411765F82995CB6F8BC66E6C3422F48888241B2EE98",
+      "oracle": {
+        "export": "round-1-part-2-export",
+        "width": 7752,
+        "height": 5184,
+        "bits": [
+          16,
+          16,
+          16
+        ],
+        "orientation": 1,
+        "iccBytes": 3144,
+        "iccSha256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+        "rows": 5184,
+        "rgbSampleCount": 120559104,
+        "rgbDifferences": 0,
+        "maximumDelta": 0,
+        "pixelHash": "dc2271c5039eec9b2c19df2c1cf4ee1c0accf5a80689dea8700309e5f4d018d2"
+      },
+      "closePrivate": 1231446016,
+      "closeCleared": true,
+      "knownTasksCompletedAtClose": true
+    },
+    {
+      "round": 2,
+      "part": 1,
+      "peakPrivate": 1257222144,
+      "osLifetimePeakObserved": 1605890048,
+      "maxObservedWorkingSet": 1294770176,
+      "samples": 1467,
+      "previewHash": "BECC4E5B42A288364C0CD411765F82995CB6F8BC66E6C3422F48888241B2EE98",
+      "oracle": {
+        "export": "round-2-part-1-export",
+        "width": 7752,
+        "height": 5184,
+        "bits": [
+          16,
+          16,
+          16
+        ],
+        "orientation": 1,
+        "iccBytes": 3144,
+        "iccSha256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+        "rows": 5184,
+        "rgbSampleCount": 120559104,
+        "rgbDifferences": 0,
+        "maximumDelta": 0,
+        "pixelHash": "dc2271c5039eec9b2c19df2c1cf4ee1c0accf5a80689dea8700309e5f4d018d2"
+      },
+      "closePrivate": 1088438272,
+      "closeCleared": true,
+      "knownTasksCompletedAtClose": true
+    },
+    {
+      "round": 2,
+      "part": 2,
+      "peakPrivate": 1346314240,
+      "osLifetimePeakObserved": 1605890048,
+      "maxObservedWorkingSet": 1314942976,
+      "samples": 1430,
+      "previewHash": "BECC4E5B42A288364C0CD411765F82995CB6F8BC66E6C3422F48888241B2EE98",
+      "oracle": {
+        "export": "round-2-part-2-export",
+        "width": 7752,
+        "height": 5184,
+        "bits": [
+          16,
+          16,
+          16
+        ],
+        "orientation": 1,
+        "iccBytes": 3144,
+        "iccSha256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+        "rows": 5184,
+        "rgbSampleCount": 120559104,
+        "rgbDifferences": 0,
+        "maximumDelta": 0,
+        "pixelHash": "dc2271c5039eec9b2c19df2c1cf4ee1c0accf5a80689dea8700309e5f4d018d2"
+      },
+      "closePrivate": 1154342912,
+      "closeCleared": true,
+      "knownTasksCompletedAtClose": true
+    },
+    {
+      "round": 3,
+      "part": 1,
+      "peakPrivate": 1352941568,
+      "osLifetimePeakObserved": 1605890048,
+      "maxObservedWorkingSet": 1296101376,
+      "samples": 1439,
+      "previewHash": "BECC4E5B42A288364C0CD411765F82995CB6F8BC66E6C3422F48888241B2EE98",
+      "oracle": {
+        "export": "round-3-part-1-export",
+        "width": 7752,
+        "height": 5184,
+        "bits": [
+          16,
+          16,
+          16
+        ],
+        "orientation": 1,
+        "iccBytes": 3144,
+        "iccSha256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+        "rows": 5184,
+        "rgbSampleCount": 120559104,
+        "rgbDifferences": 0,
+        "maximumDelta": 0,
+        "pixelHash": "dc2271c5039eec9b2c19df2c1cf4ee1c0accf5a80689dea8700309e5f4d018d2"
+      },
+      "closePrivate": 729579520,
+      "closeCleared": true,
+      "knownTasksCompletedAtClose": true
+    },
+    {
+      "round": 3,
+      "part": 2,
+      "peakPrivate": 1190088704,
+      "osLifetimePeakObserved": 1605890048,
+      "maxObservedWorkingSet": 1212080128,
+      "samples": 1379,
+      "previewHash": "BECC4E5B42A288364C0CD411765F82995CB6F8BC66E6C3422F48888241B2EE98",
+      "oracle": {
+        "export": "round-3-part-2-export",
+        "width": 7752,
+        "height": 5184,
+        "bits": [
+          16,
+          16,
+          16
+        ],
+        "orientation": 1,
+        "iccBytes": 3144,
+        "iccSha256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+        "rows": 5184,
+        "rgbSampleCount": 120559104,
+        "rgbDifferences": 0,
+        "maximumDelta": 0,
+        "pixelHash": "dc2271c5039eec9b2c19df2c1cf4ee1c0accf5a80689dea8700309e5f4d018d2"
+      },
+      "closePrivate": 781520896,
+      "closeCleared": true,
+      "knownTasksCompletedAtClose": true
+    }
+  ],
+  "scope": "Private peaks sampled 50ms; OS peak is process-lifetime high water mark at end of span. Scope is controlled cache replay with product assemblies only; no native RAW module, no forced GC; not ordinary EXE."
+}

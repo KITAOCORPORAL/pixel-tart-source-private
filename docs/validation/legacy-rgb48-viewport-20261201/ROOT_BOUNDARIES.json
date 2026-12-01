@@ -1,0 +1,151 @@
+{
+  "classification": "ISOLATED_PAUSED_DIAGNOSTIC_NOT_CAPACITY",
+  "source": "e702c4176f536d75804e5473243d99934c99228c",
+  "method": "One ClrMD GCRoot target at a time; attached only at three boundaries, process suspended during root scan, no forced GC; clipped before second native allocation.",
+  "representativeOldClosedChainSuffix": [
+    "ColorStudioImageViewport",
+    "System.Windows.Media.RenderData",
+    "MS.Utility.ThreeItemList<System.Object>",
+    "System.Windows.Media.Imaging.CachedBitmap"
+  ],
+  "boundaries": [
+    {
+      "boundary": "old-closed",
+      "reportSha256": "48D44A12EB4447D1E7103B43A250A8598AFC1246040781A56931C2C786471D24",
+      "pid": 40172,
+      "atUtc": "2026-12-01T10:22:19.9732109+08:00",
+      "privateBytes": 1704267776,
+      "osPeakWorkingSetBytes": 1383534592,
+      "managedCommittedBytes": 568160256,
+      "targets": [
+        {
+          "role": "first_reader_ushort_array",
+          "cleared": false,
+          "foundRoots": 0
+        },
+        {
+          "role": "first_workspace",
+          "cleared": false,
+          "foundRoots": 43
+        },
+        {
+          "role": "first_editor",
+          "cleared": false,
+          "foundRoots": 43
+        },
+        {
+          "role": "first_master_wrapper",
+          "cleared": false,
+          "foundRoots": 0
+        },
+        {
+          "role": "first_master_owned_ushort_array",
+          "cleared": false,
+          "foundRoots": 0
+        },
+        {
+          "role": "first_original_bitmap",
+          "cleared": false,
+          "foundRoots": 0
+        },
+        {
+          "role": "first_processed_bitmap",
+          "cleared": false,
+          "foundRoots": 42
+        }
+      ]
+    },
+    {
+      "boundary": "new-read",
+      "reportSha256": "28EBB79E65B89EFEF9D697FF1BD7A5A1636577C0CA435E2DD80C8A06C4E7BF86",
+      "pid": 40172,
+      "atUtc": "2026-12-01T10:22:26.2149143+08:00",
+      "privateBytes": 1953120256,
+      "osPeakWorkingSetBytes": 1612877824,
+      "managedCommittedBytes": 568160256,
+      "targets": [
+        {
+          "role": "first_reader_ushort_array",
+          "cleared": false,
+          "foundRoots": 0
+        },
+        {
+          "role": "first_workspace",
+          "cleared": false,
+          "foundRoots": 25
+        },
+        {
+          "role": "first_editor",
+          "cleared": false,
+          "foundRoots": 25
+        },
+        {
+          "role": "first_master_wrapper",
+          "cleared": false,
+          "foundRoots": 0
+        },
+        {
+          "role": "first_master_owned_ushort_array",
+          "cleared": false,
+          "foundRoots": 0
+        },
+        {
+          "role": "first_original_bitmap",
+          "cleared": false,
+          "foundRoots": 0
+        },
+        {
+          "role": "first_processed_bitmap",
+          "cleared": false,
+          "foundRoots": 0
+        }
+      ]
+    },
+    {
+      "boundary": "pre-native",
+      "reportSha256": "4BACCD7EB1AB540CDD29FC89B635D6767E7B2E1C79E061D0DE33587F1B26123E",
+      "pid": 40172,
+      "atUtc": "2026-12-01T10:22:34.3108903+08:00",
+      "privateBytes": 2070450176,
+      "osPeakWorkingSetBytes": 1709793280,
+      "managedCommittedBytes": 888762368,
+      "targets": [
+        {
+          "role": "first_reader_ushort_array",
+          "cleared": false,
+          "foundRoots": 0
+        },
+        {
+          "role": "first_workspace",
+          "cleared": false,
+          "foundRoots": 25
+        },
+        {
+          "role": "first_editor",
+          "cleared": false,
+          "foundRoots": 25
+        },
+        {
+          "role": "first_master_wrapper",
+          "cleared": false,
+          "foundRoots": 0
+        },
+        {
+          "role": "first_master_owned_ushort_array",
+          "cleared": false,
+          "foundRoots": 0
+        },
+        {
+          "role": "first_original_bitmap",
+          "cleared": false,
+          "foundRoots": 0
+        },
+        {
+          "role": "first_processed_bitmap",
+          "cleared": false,
+          "foundRoots": 0
+        }
+      ]
+    }
+  ]
+}

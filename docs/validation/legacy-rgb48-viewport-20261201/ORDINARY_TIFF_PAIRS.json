@@ -1,0 +1,1273 @@
+{
+  "status": "PASS_ORDINARY_TIFF_EXPLICIT_CLOSE_THREE_PAIRS",
+  "productVersion": "2.3.0+398bf1b2b8921dff408da1eb2ce0f6b103aa4dc4",
+  "exeSha256": "287BEC6C9F4AECE607ED7A53DDEB3A42F9B9A6CFD0E988A1FF8468AD3C27C73B",
+  "productAssemblySha256": "1B1C98202B6E3E79BD174B80E3428B0B594504FC462C1DF304461A5EEA3600E3",
+  "pid": 4456,
+  "guard": {
+    "privateBytesLimit": 2147483648,
+    "osPeakWorkingSetBytesLimit": 2147483648,
+    "targetIntervalMs": 50,
+    "watchdogSeconds": 600,
+    "samples": 6381,
+    "maxIntervalMs": 110
+  },
+  "checks": {
+    "exactMode": true,
+    "normalExit": true,
+    "sixCloseEvents": true,
+    "sixEmptyOpens": true,
+    "noActiveReplacement": true,
+    "sixFullRgba64ViewportReadbacks": true,
+    "sixModalExports": true,
+    "allSixAgainstCore": true,
+    "noStop": true,
+    "noWatchdog": true,
+    "snapshotRelocationOnly": true
+  },
+  "peakPrivateBytes": 1540485120,
+  "cumulativeOsPeakWorkingSetBytes": 1283227648,
+  "rounds": [
+    {
+      "round": 1,
+      "samples": 2330,
+      "exports": [
+        {
+          "index": 1,
+          "outputs": 1,
+          "oracleVerified": true,
+          "milestones": {
+            "open": [
+              {
+                "stage": "session-open-empty-workspace",
+                "atUtc": "2026-12-01T02:31:38.7865474+00:00",
+                "privateBytes": 341196800,
+                "osPeakWorkingSetBytes": 366317568,
+                "managedBytes": 39610992,
+                "imageBytes": 0
+              },
+              {
+                "stage": "raster-source-before-decode",
+                "atUtc": "2026-12-01T02:31:40.3964757+00:00",
+                "privateBytes": 348913664,
+                "osPeakWorkingSetBytes": 379297792,
+                "managedBytes": 41291984,
+                "imageBytes": 0
+              },
+              {
+                "stage": "raster-source-before-cache",
+                "atUtc": "2026-12-01T02:31:40.4156794+00:00",
+                "privateBytes": 348999680,
+                "osPeakWorkingSetBytes": 379613184,
+                "managedBytes": 42218536,
+                "imageBytes": 241118208
+              },
+              {
+                "stage": "raster-source-after-cache",
+                "atUtc": "2026-12-01T02:31:40.5315059+00:00",
+                "privateBytes": 587096064,
+                "osPeakWorkingSetBytes": 617361408,
+                "managedBytes": 43157480,
+                "imageBytes": 241118208
+              },
+              {
+                "stage": "exposure-before-writable-bitmap",
+                "atUtc": "2026-12-01T02:31:40.5704756+00:00",
+                "privateBytes": 588546048,
+                "osPeakWorkingSetBytes": 618409984,
+                "managedBytes": 43730128,
+                "imageBytes": 321490944
+              },
+              {
+                "stage": "exposure-after-writable-bitmap",
+                "atUtc": "2026-12-01T02:31:40.6113517+00:00",
+                "privateBytes": 1072168960,
+                "osPeakWorkingSetBytes": 779214848,
+                "managedBytes": 45697776,
+                "imageBytes": 321490944
+              },
+              {
+                "stage": "exposure-before-freeze",
+                "atUtc": "2026-12-01T02:31:53.7946983+00:00",
+                "privateBytes": 1065803776,
+                "osPeakWorkingSetBytes": 1113104384,
+                "managedBytes": 63093912,
+                "imageBytes": 321490944
+              },
+              {
+                "stage": "exposure-after-freeze",
+                "atUtc": "2026-12-01T02:31:53.823229+00:00",
+                "privateBytes": 904744960,
+                "osPeakWorkingSetBytes": 1113104384,
+                "managedBytes": 54401816,
+                "imageBytes": 321490944
+              },
+              {
+                "stage": "session-open-complete",
+                "atUtc": "2026-12-01T02:31:56.6758116+00:00",
+                "privateBytes": 1385570304,
+                "osPeakWorkingSetBytes": 1258786816,
+                "managedBytes": 91851264,
+                "imageBytes": 0
+              },
+              {
+                "stage": "viewport-actual-100-processed",
+                "atUtc": "2026-12-01T02:32:02.9453972+00:00",
+                "privateBytes": 1318404096,
+                "osPeakWorkingSetBytes": 1263906816,
+                "managedBytes": 75710616,
+                "imageBytes": 321490944
+              }
+            ],
+            "export": [
+              {
+                "stage": "export-dialog-loaded",
+                "atUtc": "2026-12-01T02:32:07.6493401+00:00",
+                "privateBytes": 1332760576,
+                "osPeakWorkingSetBytes": 1263906816,
+                "managedBytes": 75694600,
+                "imageBytes": 0
+              },
+              {
+                "stage": "raster-export-before-row-encode",
+                "atUtc": "2026-12-01T02:32:12.7582895+00:00",
+                "privateBytes": 1345159168,
+                "osPeakWorkingSetBytes": 1263906816,
+                "managedBytes": 81410352,
+                "imageBytes": 0
+              },
+              {
+                "stage": "raster-export-row-frame-ready",
+                "atUtc": "2026-12-01T02:32:12.7680607+00:00",
+                "privateBytes": 1345159168,
+                "osPeakWorkingSetBytes": 1263906816,
+                "managedBytes": 81467664,
+                "imageBytes": 0
+              },
+              {
+                "stage": "raster-export-row-first-block-written",
+                "atUtc": "2026-12-01T02:32:12.8522594+00:00",
+                "privateBytes": 1345589248,
+                "osPeakWorkingSetBytes": 1263906816,
+                "managedBytes": 85461432,
+                "imageBytes": 0
+              },
+              {
+                "stage": "raster-export-row-pixels-written",
+                "atUtc": "2026-12-01T02:32:39.9925292+00:00",
+                "privateBytes": 1340624896,
+                "osPeakWorkingSetBytes": 1263906816,
+                "managedBytes": 78286520,
+                "imageBytes": 0
+              },
+              {
+                "stage": "raster-export-row-frame-committed",
+                "atUtc": "2026-12-01T02:32:39.998549+00:00",
+                "privateBytes": 1340948480,
+                "osPeakWorkingSetBytes": 1263906816,
+                "managedBytes": 78294744,
+                "imageBytes": 0
+              },
+              {
+                "stage": "raster-export-after-row-encode",
+                "atUtc": "2026-12-01T02:32:40.0048462+00:00",
+                "privateBytes": 1340948480,
+                "osPeakWorkingSetBytes": 1263906816,
+                "managedBytes": 78302968,
+                "imageBytes": 0
+              },
+              {
+                "stage": "export-dialog-preview-detached",
+                "atUtc": "2026-12-01T02:32:42.822219+00:00",
+                "privateBytes": 1318199296,
+                "osPeakWorkingSetBytes": 1263906816,
+                "managedBytes": 55224864,
+                "imageBytes": 0
+              }
+            ],
+            "close": [
+              {
+                "stage": "session-close-begin",
+                "atUtc": "2026-12-01T02:32:44.2653639+00:00",
+                "privateBytes": 1279336448,
+                "osPeakWorkingSetBytes": 1263906816,
+                "managedBytes": 57149248,
+                "imageBytes": 0
+              },
+              {
+                "stage": "session-close-images-unpublished",
+                "atUtc": "2026-12-01T02:32:44.6037741+00:00",
+                "privateBytes": 1281970176,
+                "osPeakWorkingSetBytes": 1263906816,
+                "managedBytes": 52209208,
+                "imageBytes": 0
+              },
+              {
+                "stage": "session-close-complete",
+                "atUtc": "2026-12-01T02:32:44.7883838+00:00",
+                "privateBytes": 1282002944,
+                "osPeakWorkingSetBytes": 1263906816,
+                "managedBytes": 63047008,
+                "imageBytes": 0
+              }
+            ]
+          },
+          "outputSha256": "8f6ee61bb6298754ac1cf81a409ee870c0a19269c850c36d0effd376a8a46714",
+          "oracleReportSha256": "370aac6ea6154a7d6ce876a680d575583d4f13d89cc226186759e9494ee7708d",
+          "width": 7752,
+          "rows": 5184,
+          "channels": 120559104,
+          "differences": 0,
+          "alphaDifferences": 0,
+          "bits": 64,
+          "orientation": 1,
+          "icc": [
+            {
+              "bytes": 3144,
+              "sha256": "2B3AA1645779A9E634744FAF9B01E9102B0C9B88FD6DECED7934DF86B949AF7E"
+            }
+          ],
+          "actualRgbSha256": "B3D7B9FFD7F37397521E85ACA13A1976A71B1E8893B7C15F5C4DF785C05679EB",
+          "expectedRgbSha256": "B3D7B9FFD7F37397521E85ACA13A1976A71B1E8893B7C15F5C4DF785C05679EB",
+          "rawCalls": 0,
+          "outputFileSHA256": "8f6ee61bb6298754ac1cf81a409ee870c0a19269c850c36d0effd376a8a46714",
+          "outputBytes": 200350372
+        },
+        {
+          "index": 2,
+          "outputs": 1,
+          "oracleVerified": true,
+          "milestones": {
+            "open": [
+              {
+                "stage": "session-open-empty-workspace",
+                "atUtc": "2026-12-01T02:32:51.6908805+00:00",
+                "privateBytes": 1290129408,
+                "osPeakWorkingSetBytes": 1263906816,
+                "managedBytes": 65023752,
+                "imageBytes": 0
+              },
+              {
+                "stage": "raster-source-before-decode",
+                "atUtc": "2026-12-01T02:32:52.5509729+00:00",
+                "privateBytes": 1290432512,
+                "osPeakWorkingSetBytes": 1263906816,
+                "managedBytes": 60825856,
+                "imageBytes": 0
+              },
+              {
+                "stage": "raster-source-before-cache",
+                "atUtc": "2026-12-01T02:32:52.5579443+00:00",
+                "privateBytes": 1290506240,
+                "osPeakWorkingSetBytes": 1263906816,
+                "managedBytes": 61082696,
+                "imageBytes": 241118208
+              },
+              {
+                "stage": "raster-source-after-cache",
+                "atUtc": "2026-12-01T02:32:52.6786853+00:00",
+                "privateBytes": 801730560,
+                "osPeakWorkingSetBytes": 1263906816,
+                "managedBytes": 44185856,
+                "imageBytes": 241118208
+              },
+              {
+                "stage": "exposure-before-writable-bitmap",
+                "atUtc": "2026-12-01T02:32:52.6853047+00:00",
+                "privateBytes": 802906112,
+                "osPeakWorkingSetBytes": 1263906816,
+                "managedBytes": 44478872,
+                "imageBytes": 321490944
+              },
+              {
+                "stage": "exposure-after-writable-bitmap",
+                "atUtc": "2026-12-01T02:32:52.7299611+00:00",
+                "privateBytes": 1286651904,
+                "osPeakWorkingSetBytes": 1263906816,
+                "managedBytes": 45415872,
+                "imageBytes": 321490944
+              },
+              {
+                "stage": "exposure-before-freeze",
+                "atUtc": "2026-12-01T02:33:05.6021744+00:00",
+                "privateBytes": 1292320768,
+                "osPeakWorkingSetBytes": 1263906816,
+                "managedBytes": 57045104,
+                "imageBytes": 321490944
+              },
+              {
+                "stage": "exposure-after-freeze",
+                "atUtc": "2026-12-01T02:33:05.6238461+00:00",
+                "privateBytes": 1130790912,
+                "osPeakWorkingSetBytes": 1263906816,
+                "managedBytes": 58192888,
+                "imageBytes": 321490944
+              },
+              {
+                "stage": "session-open-complete",
+                "atUtc": "2026-12-01T02:33:08.2516684+00:00",
+                "privateBytes": 1484005376,
+                "osPeakWorkingSetBytes": 1263931392,
+                "managedBytes": 81561864,
+                "imageBytes": 0
+              },
+              {
+                "stage": "viewport-actual-100-processed",
+                "atUtc": "2026-12-01T02:33:12.9705005+00:00",
+                "privateBytes": 1306275840,
+                "osPeakWorkingSetBytes": 1263931392,
+                "managedBytes": 81761864,
+                "imageBytes": 321490944
+              }
+            ],
+            "export": [
+              {
+                "stage": "export-dialog-loaded",
+                "atUtc": "2026-12-01T02:33:13.7029497+00:00",
+                "privateBytes": 1309278208,
+                "osPeakWorkingSetBytes": 1263931392,
+                "managedBytes": 83500256,
+                "imageBytes": 0
+              },
+              {
+                "stage": "raster-export-before-row-encode",
+                "atUtc": "2026-12-01T02:33:18.6173098+00:00",
+                "privateBytes": 1298022400,
+                "osPeakWorkingSetBytes": 1263931392,
+                "managedBytes": 88374888,
+                "imageBytes": 0
+              },
+              {
+                "stage": "raster-export-row-frame-ready",
+                "atUtc": "2026-12-01T02:33:18.6248932+00:00",
+                "privateBytes": 1298026496,
+                "osPeakWorkingSetBytes": 1263931392,
+                "managedBytes": 88432072,
+                "imageBytes": 0
+              },
+              {
+                "stage": "raster-export-row-first-block-written",
+                "atUtc": "2026-12-01T02:33:18.7517532+00:00",
+                "privateBytes": 1298513920,
+                "osPeakWorkingSetBytes": 1263931392,
+                "managedBytes": 92417616,
+                "imageBytes": 0
+              },
+              {
+                "stage": "raster-export-row-pixels-written",
+                "atUtc": "2026-12-01T02:33:46.2453006+00:00",
+                "privateBytes": 1298014208,
+                "osPeakWorkingSetBytes": 1263931392,
+                "managedBytes": 85323120,
+                "imageBytes": 0
+              },
+              {
+                "stage": "raster-export-row-frame-committed",
+                "atUtc": "2026-12-01T02:33:46.2512049+00:00",
+                "privateBytes": 1298010112,
+                "osPeakWorkingSetBytes": 1263931392,
+                "managedBytes": 85331344,
+                "imageBytes": 0
+              },
+              {
+                "stage": "raster-export-after-row-encode",
+                "atUtc": "2026-12-01T02:33:46.2575821+00:00",
+                "privateBytes": 1298010112,
+                "osPeakWorkingSetBytes": 1263931392,
+                "managedBytes": 85339568,
+                "imageBytes": 0
+              },
+              {
+                "stage": "export-dialog-preview-detached",
+                "atUtc": "2026-12-01T02:33:50.0708355+00:00",
+                "privateBytes": 1268494336,
+                "osPeakWorkingSetBytes": 1263931392,
+                "managedBytes": 57702240,
+                "imageBytes": 0
+              }
+            ],
+            "close": [
+              {
+                "stage": "session-close-begin",
+                "atUtc": "2026-12-01T02:33:50.6945953+00:00",
+                "privateBytes": 1268486144,
+                "osPeakWorkingSetBytes": 1263931392,
+                "managedBytes": 61651640,
+                "imageBytes": 0
+              },
+              {
+                "stage": "session-close-images-unpublished",
+                "atUtc": "2026-12-01T02:33:51.1286415+00:00",
+                "privateBytes": 1270697984,
+                "osPeakWorkingSetBytes": 1263931392,
+                "managedBytes": 56295736,
+                "imageBytes": 0
+              },
+              {
+                "stage": "session-close-complete",
+                "atUtc": "2026-12-01T02:33:51.2789674+00:00",
+                "privateBytes": 1270714368,
+                "osPeakWorkingSetBytes": 1263931392,
+                "managedBytes": 59328544,
+                "imageBytes": 0
+              }
+            ]
+          },
+          "outputSha256": "8f6ee61bb6298754ac1cf81a409ee870c0a19269c850c36d0effd376a8a46714",
+          "oracleReportSha256": "a5c92d16266f65ae86998e45548c9f64ffdfa764932fc390060c03b60e34f855",
+          "width": 7752,
+          "rows": 5184,
+          "channels": 120559104,
+          "differences": 0,
+          "alphaDifferences": 0,
+          "bits": 64,
+          "orientation": 1,
+          "icc": [
+            {
+              "bytes": 3144,
+              "sha256": "2B3AA1645779A9E634744FAF9B01E9102B0C9B88FD6DECED7934DF86B949AF7E"
+            }
+          ],
+          "actualRgbSha256": "B3D7B9FFD7F37397521E85ACA13A1976A71B1E8893B7C15F5C4DF785C05679EB",
+          "expectedRgbSha256": "B3D7B9FFD7F37397521E85ACA13A1976A71B1E8893B7C15F5C4DF785C05679EB",
+          "rawCalls": 0,
+          "outputFileSHA256": "8f6ee61bb6298754ac1cf81a409ee870c0a19269c850c36d0effd376a8a46714",
+          "outputBytes": 200350372
+        }
+      ],
+      "peakPrivateBytes": 1530994688,
+      "peakSampledWorkingSetBytes": 1263902720,
+      "cumulativeOsPeakWorkingSetBytes": 1263931392
+    },
+    {
+      "round": 2,
+      "samples": 2030,
+      "exports": [
+        {
+          "index": 3,
+          "outputs": 1,
+          "oracleVerified": true,
+          "milestones": {
+            "open": [
+              {
+                "stage": "session-open-empty-workspace",
+                "atUtc": "2026-12-01T02:33:56.2674072+00:00",
+                "privateBytes": 1272553472,
+                "osPeakWorkingSetBytes": 1263931392,
+                "managedBytes": 66454672,
+                "imageBytes": 0
+              },
+              {
+                "stage": "raster-source-before-decode",
+                "atUtc": "2026-12-01T02:33:57.1047184+00:00",
+                "privateBytes": 1272893440,
+                "osPeakWorkingSetBytes": 1263931392,
+                "managedBytes": 65679864,
+                "imageBytes": 0
+              },
+              {
+                "stage": "raster-source-before-cache",
+                "atUtc": "2026-12-01T02:33:57.1113368+00:00",
+                "privateBytes": 1272893440,
+                "osPeakWorkingSetBytes": 1263931392,
+                "managedBytes": 66083088,
+                "imageBytes": 241118208
+              },
+              {
+                "stage": "raster-source-after-cache",
+                "atUtc": "2026-12-01T02:33:57.2476496+00:00",
+                "privateBytes": 780169216,
+                "osPeakWorkingSetBytes": 1263931392,
+                "managedBytes": 46690528,
+                "imageBytes": 241118208
+              },
+              {
+                "stage": "exposure-before-writable-bitmap",
+                "atUtc": "2026-12-01T02:33:57.255926+00:00",
+                "privateBytes": 781352960,
+                "osPeakWorkingSetBytes": 1263931392,
+                "managedBytes": 47124848,
+                "imageBytes": 321490944
+              },
+              {
+                "stage": "exposure-after-writable-bitmap",
+                "atUtc": "2026-12-01T02:33:57.2909467+00:00",
+                "privateBytes": 1265020928,
+                "osPeakWorkingSetBytes": 1263931392,
+                "managedBytes": 48801800,
+                "imageBytes": 321490944
+              },
+              {
+                "stage": "exposure-before-freeze",
+                "atUtc": "2026-12-01T02:34:09.7712559+00:00",
+                "privateBytes": 1260908544,
+                "osPeakWorkingSetBytes": 1263931392,
+                "managedBytes": 61858528,
+                "imageBytes": 321490944
+              },
+              {
+                "stage": "exposure-after-freeze",
+                "atUtc": "2026-12-01T02:34:09.8015312+00:00",
+                "privateBytes": 1099317248,
+                "osPeakWorkingSetBytes": 1263931392,
+                "managedBytes": 63424136,
+                "imageBytes": 321490944
+              },
+              {
+                "stage": "session-open-complete",
+                "atUtc": "2026-12-01T02:34:12.3784079+00:00",
+                "privateBytes": 1347559424,
+                "osPeakWorkingSetBytes": 1278447616,
+                "managedBytes": 86980912,
+                "imageBytes": 0
+              },
+              {
+                "stage": "viewport-actual-100-processed",
+                "atUtc": "2026-12-01T02:34:16.9502032+00:00",
+                "privateBytes": 1346875392,
+                "osPeakWorkingSetBytes": 1278447616,
+                "managedBytes": 89908584,
+                "imageBytes": 321490944
+              }
+            ],
+            "export": [
+              {
+                "stage": "export-dialog-loaded",
+                "atUtc": "2026-12-01T02:34:17.9789979+00:00",
+                "privateBytes": 1362640896,
+                "osPeakWorkingSetBytes": 1278447616,
+                "managedBytes": 93013992,
+                "imageBytes": 0
+              },
+              {
+                "stage": "raster-export-before-row-encode",
+                "atUtc": "2026-12-01T02:34:22.8973583+00:00",
+                "privateBytes": 1322704896,
+                "osPeakWorkingSetBytes": 1278447616,
+                "managedBytes": 98097168,
+                "imageBytes": 0
+              },
+              {
+                "stage": "raster-export-row-frame-ready",
+                "atUtc": "2026-12-01T02:34:22.9044169+00:00",
+                "privateBytes": 1322704896,
+                "osPeakWorkingSetBytes": 1278447616,
+                "managedBytes": 98137784,
+                "imageBytes": 0
+              },
+              {
+                "stage": "raster-export-row-first-block-written",
+                "atUtc": "2026-12-01T02:34:22.9935959+00:00",
+                "privateBytes": 1279164416,
+                "osPeakWorkingSetBytes": 1278447616,
+                "managedBytes": 56140032,
+                "imageBytes": 0
+              },
+              {
+                "stage": "raster-export-row-pixels-written",
+                "atUtc": "2026-12-01T02:34:52.1607533+00:00",
+                "privateBytes": 1277837312,
+                "osPeakWorkingSetBytes": 1278447616,
+                "managedBytes": 57128632,
+                "imageBytes": 0
+              },
+              {
+                "stage": "raster-export-row-frame-committed",
+                "atUtc": "2026-12-01T02:34:52.1664955+00:00",
+                "privateBytes": 1277845504,
+                "osPeakWorkingSetBytes": 1278447616,
+                "managedBytes": 57136856,
+                "imageBytes": 0
+              },
+              {
+                "stage": "raster-export-after-row-encode",
+                "atUtc": "2026-12-01T02:34:52.1722561+00:00",
+                "privateBytes": 1277845504,
+                "osPeakWorkingSetBytes": 1278447616,
+                "managedBytes": 57145080,
+                "imageBytes": 0
+              },
+              {
+                "stage": "export-dialog-preview-detached",
+                "atUtc": "2026-12-01T02:34:55.3485511+00:00",
+                "privateBytes": 1275224064,
+                "osPeakWorkingSetBytes": 1278447616,
+                "managedBytes": 58378960,
+                "imageBytes": 0
+              }
+            ],
+            "close": [
+              {
+                "stage": "session-close-begin",
+                "atUtc": "2026-12-01T02:34:56.0243545+00:00",
+                "privateBytes": 1276186624,
+                "osPeakWorkingSetBytes": 1278447616,
+                "managedBytes": 54495144,
+                "imageBytes": 0
+              },
+              {
+                "stage": "session-close-images-unpublished",
+                "atUtc": "2026-12-01T02:34:56.3789611+00:00",
+                "privateBytes": 1278259200,
+                "osPeakWorkingSetBytes": 1278447616,
+                "managedBytes": 58547608,
+                "imageBytes": 0
+              },
+              {
+                "stage": "session-close-complete",
+                "atUtc": "2026-12-01T02:34:56.5575302+00:00",
+                "privateBytes": 1278443520,
+                "osPeakWorkingSetBytes": 1278447616,
+                "managedBytes": 61706704,
+                "imageBytes": 0
+              }
+            ]
+          },
+          "outputSha256": "8f6ee61bb6298754ac1cf81a409ee870c0a19269c850c36d0effd376a8a46714",
+          "oracleReportSha256": "ecae597841ba6c002025cede2f32e60e3dcb99e87e806573e336bb92d06db1b7",
+          "width": 7752,
+          "rows": 5184,
+          "channels": 120559104,
+          "differences": 0,
+          "alphaDifferences": 0,
+          "bits": 64,
+          "orientation": 1,
+          "icc": [
+            {
+              "bytes": 3144,
+              "sha256": "2B3AA1645779A9E634744FAF9B01E9102B0C9B88FD6DECED7934DF86B949AF7E"
+            }
+          ],
+          "actualRgbSha256": "B3D7B9FFD7F37397521E85ACA13A1976A71B1E8893B7C15F5C4DF785C05679EB",
+          "expectedRgbSha256": "B3D7B9FFD7F37397521E85ACA13A1976A71B1E8893B7C15F5C4DF785C05679EB",
+          "rawCalls": 0,
+          "outputFileSHA256": "8f6ee61bb6298754ac1cf81a409ee870c0a19269c850c36d0effd376a8a46714",
+          "outputBytes": 200350372
+        },
+        {
+          "index": 4,
+          "outputs": 1,
+          "oracleVerified": true,
+          "milestones": {
+            "open": [
+              {
+                "stage": "session-open-empty-workspace",
+                "atUtc": "2026-12-01T02:35:01.0524735+00:00",
+                "privateBytes": 1284255744,
+                "osPeakWorkingSetBytes": 1278447616,
+                "managedBytes": 66163960,
+                "imageBytes": 0
+              },
+              {
+                "stage": "raster-source-before-decode",
+                "atUtc": "2026-12-01T02:35:01.8879572+00:00",
+                "privateBytes": 1277198336,
+                "osPeakWorkingSetBytes": 1278447616,
+                "managedBytes": 61021192,
+                "imageBytes": 0
+              },
+              {
+                "stage": "raster-source-before-cache",
+                "atUtc": "2026-12-01T02:35:01.8951552+00:00",
+                "privateBytes": 1277157376,
+                "osPeakWorkingSetBytes": 1278447616,
+                "managedBytes": 61331832,
+                "imageBytes": 241118208
+              },
+              {
+                "stage": "raster-source-after-cache",
+                "atUtc": "2026-12-01T02:35:02.0288496+00:00",
+                "privateBytes": 784334848,
+                "osPeakWorkingSetBytes": 1278447616,
+                "managedBytes": 45192504,
+                "imageBytes": 241118208
+              },
+              {
+                "stage": "exposure-before-writable-bitmap",
+                "atUtc": "2026-12-01T02:35:02.0352283+00:00",
+                "privateBytes": 785330176,
+                "osPeakWorkingSetBytes": 1278447616,
+                "managedBytes": 45536768,
+                "imageBytes": 321490944
+              },
+              {
+                "stage": "exposure-after-writable-bitmap",
+                "atUtc": "2026-12-01T02:35:02.0799811+00:00",
+                "privateBytes": 1268998144,
+                "osPeakWorkingSetBytes": 1278447616,
+                "managedBytes": 47675872,
+                "imageBytes": 321490944
+              },
+              {
+                "stage": "exposure-before-freeze",
+                "atUtc": "2026-12-01T02:35:15.1928104+00:00",
+                "privateBytes": 1267281920,
+                "osPeakWorkingSetBytes": 1278447616,
+                "managedBytes": 58767216,
+                "imageBytes": 321490944
+              },
+              {
+                "stage": "exposure-after-freeze",
+                "atUtc": "2026-12-01T02:35:15.2177+00:00",
+                "privateBytes": 1105764352,
+                "osPeakWorkingSetBytes": 1278447616,
+                "managedBytes": 59406696,
+                "imageBytes": 321490944
+              },
+              {
+                "stage": "session-open-complete",
+                "atUtc": "2026-12-01T02:35:17.8494269+00:00",
+                "privateBytes": 1469202432,
+                "osPeakWorkingSetBytes": 1283227648,
+                "managedBytes": 85462560,
+                "imageBytes": 0
+              },
+              {
+                "stage": "viewport-actual-100-processed",
+                "atUtc": "2026-12-01T02:35:22.0435638+00:00",
+                "privateBytes": 1342369792,
+                "osPeakWorkingSetBytes": 1283227648,
+                "managedBytes": 91601168,
+                "imageBytes": 321490944
+              }
+            ],
+            "export": [
+              {
+                "stage": "export-dialog-loaded",
+                "atUtc": "2026-12-01T02:35:22.8090459+00:00",
+                "privateBytes": 1362464768,
+                "osPeakWorkingSetBytes": 1283227648,
+                "managedBytes": 86605448,
+                "imageBytes": 0
+              },
+              {
+                "stage": "raster-export-before-row-encode",
+                "atUtc": "2026-12-01T02:35:27.6793207+00:00",
+                "privateBytes": 1330245632,
+                "osPeakWorkingSetBytes": 1283227648,
+                "managedBytes": 91902688,
+                "imageBytes": 0
+              },
+              {
+                "stage": "raster-export-row-frame-ready",
+                "atUtc": "2026-12-01T02:35:27.6861934+00:00",
+                "privateBytes": 1330233344,
+                "osPeakWorkingSetBytes": 1283227648,
+                "managedBytes": 91951520,
+                "imageBytes": 0
+              },
+              {
+                "stage": "raster-export-row-first-block-written",
+                "atUtc": "2026-12-01T02:35:27.76597+00:00",
+                "privateBytes": 1330724864,
+                "osPeakWorkingSetBytes": 1283227648,
+                "managedBytes": 95937064,
+                "imageBytes": 0
+              },
+              {
+                "stage": "raster-export-row-pixels-written",
+                "atUtc": "2026-12-01T02:35:53.9168768+00:00",
+                "privateBytes": 1326526464,
+                "osPeakWorkingSetBytes": 1283227648,
+                "managedBytes": 97601312,
+                "imageBytes": 0
+              },
+              {
+                "stage": "raster-export-row-frame-committed",
+                "atUtc": "2026-12-01T02:35:53.9226313+00:00",
+                "privateBytes": 1326665728,
+                "osPeakWorkingSetBytes": 1283227648,
+                "managedBytes": 97609536,
+                "imageBytes": 0
+              },
+              {
+                "stage": "raster-export-after-row-encode",
+                "atUtc": "2026-12-01T02:35:53.9281179+00:00",
+                "privateBytes": 1326665728,
+                "osPeakWorkingSetBytes": 1283227648,
+                "managedBytes": 97617760,
+                "imageBytes": 0
+              },
+              {
+                "stage": "export-dialog-preview-detached",
+                "atUtc": "2026-12-01T02:35:56.6893194+00:00",
+                "privateBytes": 1279143936,
+                "osPeakWorkingSetBytes": 1283227648,
+                "managedBytes": 59022216,
+                "imageBytes": 0
+              }
+            ],
+            "close": [
+              {
+                "stage": "session-close-begin",
+                "atUtc": "2026-12-01T02:35:57.3815347+00:00",
+                "privateBytes": 1279094784,
+                "osPeakWorkingSetBytes": 1283227648,
+                "managedBytes": 54553368,
+                "imageBytes": 0
+              },
+              {
+                "stage": "session-close-images-unpublished",
+                "atUtc": "2026-12-01T02:35:57.6977981+00:00",
+                "privateBytes": 1281228800,
+                "osPeakWorkingSetBytes": 1283227648,
+                "managedBytes": 58718816,
+                "imageBytes": 0
+              },
+              {
+                "stage": "session-close-complete",
+                "atUtc": "2026-12-01T02:35:57.8190166+00:00",
+                "privateBytes": 1281712128,
+                "osPeakWorkingSetBytes": 1283227648,
+                "managedBytes": 61978048,
+                "imageBytes": 0
+              }
+            ]
+          },
+          "outputSha256": "8f6ee61bb6298754ac1cf81a409ee870c0a19269c850c36d0effd376a8a46714",
+          "oracleReportSha256": "b832b453fa1055df475aa3475eb61b544b5b835e5230be91d62abeb82f452e9f",
+          "width": 7752,
+          "rows": 5184,
+          "channels": 120559104,
+          "differences": 0,
+          "alphaDifferences": 0,
+          "bits": 64,
+          "orientation": 1,
+          "icc": [
+            {
+              "bytes": 3144,
+              "sha256": "2B3AA1645779A9E634744FAF9B01E9102B0C9B88FD6DECED7934DF86B949AF7E"
+            }
+          ],
+          "actualRgbSha256": "B3D7B9FFD7F37397521E85ACA13A1976A71B1E8893B7C15F5C4DF785C05679EB",
+          "expectedRgbSha256": "B3D7B9FFD7F37397521E85ACA13A1976A71B1E8893B7C15F5C4DF785C05679EB",
+          "rawCalls": 0,
+          "outputFileSHA256": "8f6ee61bb6298754ac1cf81a409ee870c0a19269c850c36d0effd376a8a46714",
+          "outputBytes": 200350372
+        }
+      ],
+      "peakPrivateBytes": 1504288768,
+      "peakSampledWorkingSetBytes": 1283084288,
+      "cumulativeOsPeakWorkingSetBytes": 1283227648
+    },
+    {
+      "round": 3,
+      "samples": 2021,
+      "exports": [
+        {
+          "index": 5,
+          "outputs": 1,
+          "oracleVerified": true,
+          "milestones": {
+            "open": [
+              {
+                "stage": "session-open-empty-workspace",
+                "atUtc": "2026-12-01T02:36:02.3052742+00:00",
+                "privateBytes": 1283301376,
+                "osPeakWorkingSetBytes": 1283227648,
+                "managedBytes": 63917256,
+                "imageBytes": 0
+              },
+              {
+                "stage": "raster-source-before-decode",
+                "atUtc": "2026-12-01T02:36:03.167807+00:00",
+                "privateBytes": 1286590464,
+                "osPeakWorkingSetBytes": 1283227648,
+                "managedBytes": 61367968,
+                "imageBytes": 0
+              },
+              {
+                "stage": "raster-source-before-cache",
+                "atUtc": "2026-12-01T02:36:03.1752868+00:00",
+                "privateBytes": 1286684672,
+                "osPeakWorkingSetBytes": 1283227648,
+                "managedBytes": 61719440,
+                "imageBytes": 241118208
+              },
+              {
+                "stage": "raster-source-after-cache",
+                "atUtc": "2026-12-01T02:36:03.3048344+00:00",
+                "privateBytes": 791490560,
+                "osPeakWorkingSetBytes": 1283227648,
+                "managedBytes": 49430264,
+                "imageBytes": 241118208
+              },
+              {
+                "stage": "exposure-before-writable-bitmap",
+                "atUtc": "2026-12-01T02:36:03.3122658+00:00",
+                "privateBytes": 792559616,
+                "osPeakWorkingSetBytes": 1283227648,
+                "managedBytes": 49930304,
+                "imageBytes": 321490944
+              },
+              {
+                "stage": "exposure-after-writable-bitmap",
+                "atUtc": "2026-12-01T02:36:03.3492443+00:00",
+                "privateBytes": 1276276736,
+                "osPeakWorkingSetBytes": 1283227648,
+                "managedBytes": 51536632,
+                "imageBytes": 321490944
+              },
+              {
+                "stage": "exposure-before-freeze",
+                "atUtc": "2026-12-01T02:36:16.0357886+00:00",
+                "privateBytes": 1272340480,
+                "osPeakWorkingSetBytes": 1283227648,
+                "managedBytes": 66681848,
+                "imageBytes": 321490944
+              },
+              {
+                "stage": "exposure-after-freeze",
+                "atUtc": "2026-12-01T02:36:16.0595752+00:00",
+                "privateBytes": 1110777856,
+                "osPeakWorkingSetBytes": 1283227648,
+                "managedBytes": 67755504,
+                "imageBytes": 321490944
+              },
+              {
+                "stage": "session-open-complete",
+                "atUtc": "2026-12-01T02:36:18.6256877+00:00",
+                "privateBytes": 1476358144,
+                "osPeakWorkingSetBytes": 1283227648,
+                "managedBytes": 88267152,
+                "imageBytes": 0
+              },
+              {
+                "stage": "viewport-actual-100-processed",
+                "atUtc": "2026-12-01T02:36:23.2968295+00:00",
+                "privateBytes": 1361973248,
+                "osPeakWorkingSetBytes": 1283227648,
+                "managedBytes": 101771280,
+                "imageBytes": 321490944
+              }
+            ],
+            "export": [
+              {
+                "stage": "export-dialog-loaded",
+                "atUtc": "2026-12-01T02:36:24.0480587+00:00",
+                "privateBytes": 1361784832,
+                "osPeakWorkingSetBytes": 1283227648,
+                "managedBytes": 98108240,
+                "imageBytes": 0
+              },
+              {
+                "stage": "raster-export-before-row-encode",
+                "atUtc": "2026-12-01T02:36:28.9903497+00:00",
+                "privateBytes": 1351659520,
+                "osPeakWorkingSetBytes": 1283227648,
+                "managedBytes": 103597752,
+                "imageBytes": 0
+              },
+              {
+                "stage": "raster-export-row-frame-ready",
+                "atUtc": "2026-12-01T02:36:28.9971808+00:00",
+                "privateBytes": 1351659520,
+                "osPeakWorkingSetBytes": 1283227648,
+                "managedBytes": 103654872,
+                "imageBytes": 0
+              },
+              {
+                "stage": "raster-export-row-first-block-written",
+                "atUtc": "2026-12-01T02:36:29.0829563+00:00",
+                "privateBytes": 1331900416,
+                "osPeakWorkingSetBytes": 1283227648,
+                "managedBytes": 57235192,
+                "imageBytes": 0
+              },
+              {
+                "stage": "raster-export-row-pixels-written",
+                "atUtc": "2026-12-01T02:36:55.2861182+00:00",
+                "privateBytes": 1331720192,
+                "osPeakWorkingSetBytes": 1283227648,
+                "managedBytes": 58902936,
+                "imageBytes": 0
+              },
+              {
+                "stage": "raster-export-row-frame-committed",
+                "atUtc": "2026-12-01T02:36:55.2922809+00:00",
+                "privateBytes": 1331740672,
+                "osPeakWorkingSetBytes": 1283227648,
+                "managedBytes": 58915848,
+                "imageBytes": 0
+              },
+              {
+                "stage": "raster-export-after-row-encode",
+                "atUtc": "2026-12-01T02:36:55.2977252+00:00",
+                "privateBytes": 1331740672,
+                "osPeakWorkingSetBytes": 1283227648,
+                "managedBytes": 58922480,
+                "imageBytes": 0
+              },
+              {
+                "stage": "export-dialog-preview-detached",
+                "atUtc": "2026-12-01T02:36:58.0842517+00:00",
+                "privateBytes": 1328599040,
+                "osPeakWorkingSetBytes": 1283227648,
+                "managedBytes": 60215184,
+                "imageBytes": 0
+              }
+            ],
+            "close": [
+              {
+                "stage": "session-close-begin",
+                "atUtc": "2026-12-01T02:36:58.7983869+00:00",
+                "privateBytes": 1328549888,
+                "osPeakWorkingSetBytes": 1283227648,
+                "managedBytes": 57542752,
+                "imageBytes": 0
+              },
+              {
+                "stage": "session-close-images-unpublished",
+                "atUtc": "2026-12-01T02:36:59.1203138+00:00",
+                "privateBytes": 1330769920,
+                "osPeakWorkingSetBytes": 1283227648,
+                "managedBytes": 61809280,
+                "imageBytes": 0
+              },
+              {
+                "stage": "session-close-complete",
+                "atUtc": "2026-12-01T02:36:59.2551915+00:00",
+                "privateBytes": 1331437568,
+                "osPeakWorkingSetBytes": 1283227648,
+                "managedBytes": 64610480,
+                "imageBytes": 0
+              }
+            ]
+          },
+          "outputSha256": "8f6ee61bb6298754ac1cf81a409ee870c0a19269c850c36d0effd376a8a46714",
+          "oracleReportSha256": "f0bf0e14044028769f3f19f449019da70c6d09323bd51b117e7c2fb68cd9b396",
+          "width": 7752,
+          "rows": 5184,
+          "channels": 120559104,
+          "differences": 0,
+          "alphaDifferences": 0,
+          "bits": 64,
+          "orientation": 1,
+          "icc": [
+            {
+              "bytes": 3144,
+              "sha256": "2B3AA1645779A9E634744FAF9B01E9102B0C9B88FD6DECED7934DF86B949AF7E"
+            }
+          ],
+          "actualRgbSha256": "B3D7B9FFD7F37397521E85ACA13A1976A71B1E8893B7C15F5C4DF785C05679EB",
+          "expectedRgbSha256": "B3D7B9FFD7F37397521E85ACA13A1976A71B1E8893B7C15F5C4DF785C05679EB",
+          "rawCalls": 0,
+          "outputFileSHA256": "8f6ee61bb6298754ac1cf81a409ee870c0a19269c850c36d0effd376a8a46714",
+          "outputBytes": 200350372
+        },
+        {
+          "index": 6,
+          "outputs": 1,
+          "oracleVerified": true,
+          "milestones": {
+            "open": [
+              {
+                "stage": "session-open-empty-workspace",
+                "atUtc": "2026-12-01T02:37:03.6032265+00:00",
+                "privateBytes": 1334337536,
+                "osPeakWorkingSetBytes": 1283227648,
+                "managedBytes": 63955544,
+                "imageBytes": 0
+              },
+              {
+                "stage": "raster-source-before-decode",
+                "atUtc": "2026-12-01T02:37:04.4746146+00:00",
+                "privateBytes": 1334571008,
+                "osPeakWorkingSetBytes": 1283227648,
+                "managedBytes": 61998352,
+                "imageBytes": 0
+              },
+              {
+                "stage": "raster-source-before-cache",
+                "atUtc": "2026-12-01T02:37:04.48193+00:00",
+                "privateBytes": 1334571008,
+                "osPeakWorkingSetBytes": 1283227648,
+                "managedBytes": 62418728,
+                "imageBytes": 241118208
+              },
+              {
+                "stage": "raster-source-after-cache",
+                "atUtc": "2026-12-01T02:37:04.6029752+00:00",
+                "privateBytes": 813973504,
+                "osPeakWorkingSetBytes": 1283227648,
+                "managedBytes": 49380616,
+                "imageBytes": 241118208
+              },
+              {
+                "stage": "exposure-before-writable-bitmap",
+                "atUtc": "2026-12-01T02:37:04.6090853+00:00",
+                "privateBytes": 815149056,
+                "osPeakWorkingSetBytes": 1283227648,
+                "managedBytes": 49798528,
+                "imageBytes": 321490944
+              },
+              {
+                "stage": "exposure-after-writable-bitmap",
+                "atUtc": "2026-12-01T02:37:04.6516216+00:00",
+                "privateBytes": 1298796544,
+                "osPeakWorkingSetBytes": 1283227648,
+                "managedBytes": 51527832,
+                "imageBytes": 321490944
+              },
+              {
+                "stage": "exposure-before-freeze",
+                "atUtc": "2026-12-01T02:37:17.5718497+00:00",
+                "privateBytes": 1293520896,
+                "osPeakWorkingSetBytes": 1283227648,
+                "managedBytes": 63537312,
+                "imageBytes": 321490944
+              },
+              {
+                "stage": "exposure-after-freeze",
+                "atUtc": "2026-12-01T02:37:17.5940386+00:00",
+                "privateBytes": 1131950080,
+                "osPeakWorkingSetBytes": 1283227648,
+                "managedBytes": 64520144,
+                "imageBytes": 321490944
+              },
+              {
+                "stage": "session-open-complete",
+                "atUtc": "2026-12-01T02:37:20.1488366+00:00",
+                "privateBytes": 1492709376,
+                "osPeakWorkingSetBytes": 1283227648,
+                "managedBytes": 85739904,
+                "imageBytes": 0
+              },
+              {
+                "stage": "viewport-actual-100-processed",
+                "atUtc": "2026-12-01T02:37:24.4061933+00:00",
+                "privateBytes": 1352835072,
+                "osPeakWorkingSetBytes": 1283227648,
+                "managedBytes": 69701648,
+                "imageBytes": 321490944
+              }
+            ],
+            "export": [
+              {
+                "stage": "export-dialog-loaded",
+                "atUtc": "2026-12-01T02:37:25.1880538+00:00",
+                "privateBytes": 1349029888,
+                "osPeakWorkingSetBytes": 1283227648,
+                "managedBytes": 76893920,
+                "imageBytes": 0
+              },
+              {
+                "stage": "raster-export-before-row-encode",
+                "atUtc": "2026-12-01T02:37:30.0865005+00:00",
+                "privateBytes": 1338712064,
+                "osPeakWorkingSetBytes": 1283227648,
+                "managedBytes": 73631152,
+                "imageBytes": 0
+              },
+              {
+                "stage": "raster-export-row-frame-ready",
+                "atUtc": "2026-12-01T02:37:30.0931525+00:00",
+                "privateBytes": 1338716160,
+                "osPeakWorkingSetBytes": 1283227648,
+                "managedBytes": 73680072,
+                "imageBytes": 0
+              },
+              {
+                "stage": "raster-export-row-first-block-written",
+                "atUtc": "2026-12-01T02:37:30.1739216+00:00",
+                "privateBytes": 1339146240,
+                "osPeakWorkingSetBytes": 1283227648,
+                "managedBytes": 77665616,
+                "imageBytes": 0
+              },
+              {
+                "stage": "raster-export-row-pixels-written",
+                "atUtc": "2026-12-01T02:37:56.3225702+00:00",
+                "privateBytes": 1334513664,
+                "osPeakWorkingSetBytes": 1283227648,
+                "managedBytes": 79357608,
+                "imageBytes": 0
+              },
+              {
+                "stage": "raster-export-row-frame-committed",
+                "atUtc": "2026-12-01T02:37:56.328106+00:00",
+                "privateBytes": 1335009280,
+                "osPeakWorkingSetBytes": 1283227648,
+                "managedBytes": 79365832,
+                "imageBytes": 0
+              },
+              {
+                "stage": "raster-export-after-row-encode",
+                "atUtc": "2026-12-01T02:37:56.3335752+00:00",
+                "privateBytes": 1335009280,
+                "osPeakWorkingSetBytes": 1283227648,
+                "managedBytes": 79374056,
+                "imageBytes": 0
+              },
+              {
+                "stage": "export-dialog-preview-detached",
+                "atUtc": "2026-12-01T02:37:59.1973835+00:00",
+                "privateBytes": 1288228864,
+                "osPeakWorkingSetBytes": 1283227648,
+                "managedBytes": 58967312,
+                "imageBytes": 0
+              }
+            ],
+            "close": [
+              {
+                "stage": "session-close-begin",
+                "atUtc": "2026-12-01T02:37:59.9668589+00:00",
+                "privateBytes": 1295761408,
+                "osPeakWorkingSetBytes": 1283227648,
+                "managedBytes": 56775224,
+                "imageBytes": 0
+              },
+              {
+                "stage": "session-close-images-unpublished",
+                "atUtc": "2026-12-01T02:38:00.2865365+00:00",
+                "privateBytes": 1298169856,
+                "osPeakWorkingSetBytes": 1283227648,
+                "managedBytes": 61156280,
+                "imageBytes": 0
+              },
+              {
+                "stage": "session-close-complete",
+                "atUtc": "2026-12-01T02:38:00.4408846+00:00",
+                "privateBytes": 1298800640,
+                "osPeakWorkingSetBytes": 1283227648,
+                "managedBytes": 64246448,
+                "imageBytes": 0
+              }
+            ]
+          },
+          "outputSha256": "8f6ee61bb6298754ac1cf81a409ee870c0a19269c850c36d0effd376a8a46714",
+          "oracleReportSha256": "810cb34660e332bb717da648c06503db1a990268270eec32a0fedb05c72e2dc7",
+          "width": 7752,
+          "rows": 5184,
+          "channels": 120559104,
+          "differences": 0,
+          "alphaDifferences": 0,
+          "bits": 64,
+          "orientation": 1,
+          "icc": [
+            {
+              "bytes": 3144,
+              "sha256": "2B3AA1645779A9E634744FAF9B01E9102B0C9B88FD6DECED7934DF86B949AF7E"
+            }
+          ],
+          "actualRgbSha256": "B3D7B9FFD7F37397521E85ACA13A1976A71B1E8893B7C15F5C4DF785C05679EB",
+          "expectedRgbSha256": "B3D7B9FFD7F37397521E85ACA13A1976A71B1E8893B7C15F5C4DF785C05679EB",
+          "rawCalls": 0,
+          "outputFileSHA256": "8f6ee61bb6298754ac1cf81a409ee870c0a19269c850c36d0effd376a8a46714",
+          "outputBytes": 200350372
+        }
+      ],
+      "peakPrivateBytes": 1540485120,
+      "peakSampledWorkingSetBytes": 1279762432,
+      "cumulativeOsPeakWorkingSetBytes": 1283227648
+    }
+  ],
+  "inputSHA256": "0da1bf38e42b0b76aee28f2b9a0af013ceff4cb9c46102128732d0626d667c6f",
+  "snapshotSourceSHA256": "18f8e09da5ac8b3781a5e2230005e40e7afad5d37e5da6dd0d0fba0724ac8c0f",
+  "filesOnlyOnCompanyMachine": {
+    "uiLogSHA256": "5107bb4870ccee9fc7a54d28bc60c58df4839aa79f71c59bbbdcc69f1b7580c5",
+    "sampleJournalSHA256": "fe01aaf288f814e7adba1bf406934d152598dc3b51139daff1177c80462dc545",
+    "stageJournalSHA256": "8154fb14d56a94dee68f35522efd28d1569f11c63ffadb084f81a1e7b6a72bea",
+    "exitReceiptSHA256": "c4b81a43a3598422fa1ff5f878c532b57f5f1eb8161d76598e5d377136b0ec47"
+  }
+}

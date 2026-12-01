@@ -40,6 +40,27 @@ public sealed class DarkroomDocumentMemoryTests
             }
         }
         Assert.IsFalse(viewport.TryGetVisibleRgb24(original,new Rect(0,0,200,150),new Rect(0,0,200,150),out _,out _));
+        viewport.Measure(new Size(190,130));viewport.Arrange(new Rect(0,0,190,130));
+        viewport.Original=original;viewport.Matched=processed;
+        foreach(var mode in new[]{"原片","仿色结果","左右对比","并排对比"})
+        {
+            viewport.Mode=mode;viewport.Split=.5;viewport.State.SetZoom(1);viewport.State.PanBy(new Vector(7,-3));
+            viewport.Measure(new Size(190,130));viewport.Arrange(new Rect(0,0,190,130));viewport.UpdateLayout();
+            var actual=new RenderTargetBitmap(190,130,96,96,PixelFormats.Pbgra32); actual.Render(viewport);
+            var all=new byte[190*130*4];actual.CopyPixels(all,190*4,0);
+            foreach(int px in new[]{39,147})
+            {
+                const int py=49; bool first=mode=="原片"||(mode is "左右对比" or "并排对比" && px<95);
+                var pane=Views.ColorStudioSampleMapping.Viewport(new Size(190,130),mode=="并排对比",px>=95);
+                var rect=viewport.State.ImageRect(pane);var source=first?original:processed;
+                // Use the ordinary WPF full-image draw as the oracle, including its half-pixel filtering.
+                var old=new DrawingVisual();using(var dc=old.RenderOpen()){dc.PushClip(new RectangleGeometry(pane));dc.DrawImage(source,rect);dc.Pop();}
+                var reference=new RenderTargetBitmap(190,130,96,96,PixelFormats.Pbgra32);reference.Render(old);
+                var expected=new byte[4];reference.CopyPixels(new Int32Rect(px,py,1,1),expected,4,0);
+                var sample=all.Skip((py*190+px)*4).Take(4).ToArray();
+                CollectionAssert.AreEqual(expected,sample,$"{mode} {px},{py} renderer={string.Join(',',sample)} ref={string.Join(',',expected)} viewport={viewport.RenderSize} extent={rect}");
+            }
+        }
         return Task.CompletedTask;
         BitmapSource Make(int bias)
         {
