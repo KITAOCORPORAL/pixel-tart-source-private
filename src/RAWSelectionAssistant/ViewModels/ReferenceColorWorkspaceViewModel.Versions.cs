@@ -28,6 +28,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel
         return true;
     }
     private readonly StudioVersionRepository? _versionRepository;
+    private int _savingEditVersions;
     public RelayCommand RenameEditVersionCommand { get; private set; }=null!;
     public AsyncRelayCommand ArchiveEditVersionCommand { get; private set; }=null!;
     public AsyncRelayCommand SaveEditVersionsCommand { get; private set; }=null!;
@@ -61,13 +62,18 @@ public sealed partial class ReferenceColorWorkspaceViewModel
     public async Task SaveEditVersionsAsync(CancellationToken token=default)
     {
         if(_versionRepository is null)return;
-        if(ActiveTarget is {} active)Editor.CopyCurrentLookTo([active]);
-        foreach(var target in Targets.Where(t=>t.SourceHash is not null))
+        _savingEditVersions++;
+        try
         {
-            await LoadPersistentVersionsAsync(target,token);CaptureEditVersion(target);
-            try{target.VersionCatalog=await _versionRepository.SaveAsync(target.VersionCatalog!,target.EditVersions.ToArray(),target.ActiveEditVersionId,token);target.LoadedCatalogRevision=target.VersionCatalog.Revision;}catch(InvalidOperationException){var remote=await _versionRepository.LoadAsync(target.VersionCatalog!.Identity,token);if(!await ResolveConflictAsync(target,remote,"保存期间其他工作区已修改",token))throw new IOException("已取消，当前参数保留。");if(ReferenceEquals(target,ActiveTarget))await ActivateTargetAsync(target);}
+            if(ActiveTarget is {} active)Editor.CopyCurrentLookTo([active]);
+            foreach(var target in Targets.Where(t=>t.SourceHash is not null))
+            {
+                await LoadPersistentVersionsAsync(target,token);CaptureEditVersion(target);
+                try{target.VersionCatalog=await _versionRepository.SaveAsync(target.VersionCatalog!,target.EditVersions.ToArray(),target.ActiveEditVersionId,token);target.LoadedCatalogRevision=target.VersionCatalog.Revision;}catch(InvalidOperationException){var remote=await _versionRepository.LoadAsync(target.VersionCatalog!.Identity,token);if(!await ResolveConflictAsync(target,remote,"保存期间其他工作区已修改",token))throw new IOException("已取消，当前参数保留。");if(ReferenceEquals(target,ActiveTarget))await ActivateTargetAsync(target);}
+            }
+            StatusText="编辑版本目录已保存";
         }
-        StatusText="编辑版本目录已保存";
+        finally { _savingEditVersions--; }
     }
     public AsyncRelayCommand RelocateTargetCommand { get; private set; } = null!;
     public RelayCommand CreateEditVersionCommand { get; private set; } = null!;

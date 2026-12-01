@@ -595,16 +595,28 @@ public sealed partial class ReferenceColorWorkspaceViewModel : ObservableObject,
         StatusText = "已从联机拍摄带入当前照片和色彩方案；取消或返回不会改写方案。";
     }
 
-    public async Task LoadTargetAsync(string path, Guid? assetId = null, Guid? libraryId = null, string? sourceHash = null)
+    public async Task<bool> LoadTargetAsync(string path, Guid? assetId = null, Guid? libraryId = null, string? sourceHash = null)
     {
         var target = GetOrCreateTarget(path);
         if ((target.LibraryId.HasValue && libraryId.HasValue && target.LibraryId != libraryId) ||
             (target.AssetId.HasValue && assetId.HasValue && target.AssetId != assetId) ||
             (target.SourceHash is not null && sourceHash is not null && !string.Equals(target.SourceHash, sourceHash, StringComparison.OrdinalIgnoreCase)))
-        { target.Status = ReferenceTargetStatus.Failed; target.Error = "路径对应的素材身份已变化，保留原编辑目标"; FailedTarget = target; StatusText = target.Error; return; }
-        if (assetId is not null) target.AssetId = assetId;
-        target.LibraryId = libraryId ?? target.LibraryId;
-        target.SourceHash ??= sourceHash;
+        { target.Status = ReferenceTargetStatus.Failed; target.Error = "路径对应的素材身份已变化，保留原编辑目标"; FailedTarget = target; StatusText = target.Error; return false; }
+        var newAsset = assetId ?? target.AssetId;
+        var newLibrary = libraryId ?? target.LibraryId;
+        if (newLibrary.HasValue && !newAsset.HasValue)
+        { StatusText = "素材身份不完整，保留原编辑目标"; return false; }
+        if ((newLibrary != target.LibraryId || newAsset != target.AssetId) &&
+            (target.EditVersions.Count > 0 || target.VersionCatalog is not null || target.LoadedCatalogRevision is not null))
+        {
+            if (!await AttachEditedTargetToLibraryAsync(target, newLibrary, newAsset, sourceHash)) return false;
+        }
+        else
+        {
+            target.SourceHash ??= sourceHash;
+            target.LibraryId = newLibrary;
+            target.AssetId = newAsset;
+        }
         target.IsSelected = true;
         // RAW thumbnail and activation must share one session-owned master.  Starting both
         // operations concurrently would allow the ??= assignment below to race and decode
@@ -616,23 +628,24 @@ public sealed partial class ReferenceColorWorkspaceViewModel : ObservableObject,
             {
                 try
                 {
-                    if(!await ValidateTargetIdentityAsync(target,CancellationToken.None)){FailedTarget=target;target.Status=ReferenceTargetStatus.Failed;StatusText=target.Error??"素材身份不可用";return;}
+                    if(!await ValidateTargetIdentityAsync(target,CancellationToken.None)){FailedTarget=target;target.Status=ReferenceTargetStatus.Failed;StatusText=target.Error??"素材身份不可用";return false;}
                     target.SourceHash ??= target.ObservedSourceHash;
                     await LoadPersistentVersionsAsync(target,CancellationToken.None);
                 }
                 catch(Exception error)when(error is InvalidDataException or IOException or InvalidOperationException)
-                {FailedTarget=target;target.Status=ReferenceTargetStatus.Failed;target.Error=error.Message;StatusText=error.Message;return;}
+                {FailedTarget=target;target.Status=ReferenceTargetStatus.Failed;target.Error=error.Message;StatusText=error.Message;return false;}
             }
             if (target.Thumbnail is null)
                 await LoadThumbnailAsync(target, CancellationToken.None);
             await ActivateTargetAsync(target);
-            return;
+            return ReferenceEquals(ActiveTarget, target) && target.Status != ReferenceTargetStatus.Failed;
         }
 
         // Reserve activation order before asynchronous thumbnail work can complete out of order.
         var activation = ActivateTargetAsync(target);
         var thumbnail = target.Thumbnail is null ? LoadThumbnailAsync(target, CancellationToken.None) : Task.CompletedTask;
         await Task.WhenAll(activation, thumbnail);
+        return ReferenceEquals(ActiveTarget, target) && target.Status != ReferenceTargetStatus.Failed;
     }
 
     private ReferenceTargetItem GetOrCreateTarget(string path)

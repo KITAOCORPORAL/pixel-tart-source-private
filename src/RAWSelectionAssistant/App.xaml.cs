@@ -739,7 +739,9 @@ public partial class App : Application
                     studioHandler: async resolved =>
                     {
                         if (_mainViewModel is null || resolved.ResolvedPath is null) return;
-                        await _mainViewModel.ReferenceColorPage.LoadTargetAsync(resolved.ResolvedPath, resolved.AssetId, resolved.LibraryId, resolved.ActualContentHash);
+                        var studio = _mainViewModel.ReferenceColorPage;
+                        if (!await studio.LoadTargetAsync(resolved.ResolvedPath, resolved.AssetId, resolved.LibraryId, resolved.ActualContentHash))
+                            throw new IOException(studio.StatusText);
                         _mainViewModel.NavigateCommand.Execute("ReferenceColor");
                     }),
                 portableSettings,

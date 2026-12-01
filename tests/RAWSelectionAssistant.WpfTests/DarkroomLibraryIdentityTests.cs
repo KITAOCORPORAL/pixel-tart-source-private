@@ -1,0 +1,163 @@
+using System.IO;
+using RAWSelectionAssistant.Core.Models;
+using RAWSelectionAssistant.Core.Services.AssetLibrary;
+using RAWSelectionAssistant.Core.Services.Projects;
+using RAWSelectionAssistant.Services;
+using RAWSelectionAssistant.ViewModels;
+using static RAWSelectionAssistant.WpfTests.RuntimeCorrectionWpfTests;
+
+namespace RAWSelectionAssistant.WpfTests;
+
+[TestClass, DoNotParallelize]
+public sealed class DarkroomLibraryIdentityTests
+{
+    private static ColorStudioToolParameter Exposure => ColorStudioToolCatalog.GetParameters(ColorStudioNodeType.BasicTone).Single(p => p.Key == "exposure");
+
+    [TestMethod]
+    public Task AttachLibraryIdentityPreservesAllPathEditsAndDeleteUndoOnPortableReopen() => WithLibrary(async f =>
+    {
+        using var vm = f.Workspace();
+        await vm.LoadTargetAsync(f.Image);
+        var target = vm.ActiveTarget!;
+        Assert.IsNull(target.AssetId);
+        var original = vm.R53Variants.Single(v => v.IsOriginal).Id;
+        var first = target.ActiveEditVersionId!.Value;
+        vm.Editor.SetToolParameter(Exposure, .3);
+        vm.R53VariantRating = 2;
+        await vm.CreateR53VariantAsync(false);
+        var deleted = target.ActiveEditVersionId!.Value;
+        vm.Editor.SetToolParameter(Exposure, .8);
+        vm.R53VariantRating = 4;
+        await vm.DeleteR53VariantAsync();
+        await vm.CreateR53VariantAsync(true);
+        var current = target.ActiveEditVersionId!.Value;
+        vm.Editor.SetToolParameter(Exposure, .5);
+        vm.R53VariantRating = 3;
+        await vm.SaveEditVersionsAsync();
+        var before = await f.Versions.LoadAsync(f.ExternalKey);
+        vm.Editor.SetToolParameter(Exposure, .65);
+
+        Assert.IsTrue(await vm.LoadTargetAsync(f.Image, f.Asset, f.Library, f.Hash), vm.StatusText);
+        Assert.AreSame(target, vm.ActiveTarget);
+        Assert.AreEqual(current, target.ActiveEditVersionId);
+        Assert.AreEqual(.65, vm.Editor.ToolValue(Exposure));
+        Assert.IsTrue(target.EditVersions.Single(v => v.Id == deleted).Archived);
+        AssertBound(target);
+        await vm.UndoR53VariantDeleteAsync();
+        Assert.AreEqual(deleted, target.ActiveEditVersionId);
+        Assert.AreEqual(.8, vm.Editor.ToolValue(Exposure));
+        Assert.AreEqual(4, vm.R53VariantRating);
+        AssertBound(target);
+        await vm.SaveEditVersionsAsync();
+        await vm.SaveSessionAsync(f.Session);
+
+        using var reopened = f.Workspace();
+        await reopened.LoadSessionAsync(f.Session);
+        var restored = reopened.ActiveTarget!;
+        AssertBound(restored);
+        Assert.AreEqual(deleted, restored.ActiveEditVersionId);
+        Assert.IsFalse(restored.EditVersions.Single(v => v.Id == deleted).Archived);
+        Assert.IsTrue(restored.EditVersions.Single(v => v.Id == original).IsOriginal);
+        foreach (var (id, exposure, rating) in new[] { (first, .3, 2), (current, .65, 3), (deleted, .8, 4) })
+        {
+            await reopened.SwitchEditVersionAsync(id);
+            Assert.AreEqual(exposure, reopened.Editor.ToolValue(Exposure));
+            Assert.AreEqual(rating, reopened.R53VariantRating);
+        }
+        var after = await f.Versions.LoadAsync(f.ExternalKey);
+        Assert.AreEqual(before.Revision, after.Revision);
+        Assert.IsTrue(StudioVersionRepository.SameContent(before, after.Versions, after.SelectedId));
+
+        void AssertBound(ReferenceTargetItem item)
+        {
+            CollectionAssert.AreEquivalent(new[] { original, first, deleted, current }, item.EditVersions.Select(v => v.Id).ToArray());
+            foreach (var v in item.EditVersions)
+            {
+                Assert.AreEqual(f.Library, v.LibraryId);
+                Assert.AreEqual(f.Asset, v.AssetId);
+                Assert.IsTrue(string.Equals(f.Hash, v.SourceHash, StringComparison.OrdinalIgnoreCase));
+            }
+        }
+    });
+
+    [TestMethod]
+    public Task OccupiedLibraryCatalogLeavesPathWorkspaceEditableAndBothCatalogsIntact() => WithLibrary(async f =>
+    {
+        using (var libraryWorkspace = f.Workspace())
+        {
+            await libraryWorkspace.LoadTargetAsync(f.Image, f.Asset, f.Library, f.Hash);
+            libraryWorkspace.Editor.SetToolParameter(Exposure, .9);
+            await libraryWorkspace.SaveEditVersionsAsync();
+        }
+        var key = StudioVersionRepository.Identity(f.Library, f.Asset, f.Hash);
+        var before = await f.Versions.LoadAsync(key);
+        Assert.IsNotEmpty(before.Versions);
+        using var vm = f.Workspace();
+        await vm.LoadTargetAsync(f.Image);
+        vm.Editor.SetToolParameter(Exposure, .4);
+        await vm.SaveEditVersionsAsync();
+        var pathBefore = await f.Versions.LoadAsync(f.ExternalKey);
+        var target = vm.ActiveTarget!;
+        var selected = target.ActiveEditVersionId;
+        Assert.IsFalse(await vm.LoadTargetAsync(f.Image, f.Asset, f.Library, f.Hash));
+        StringAssert.Contains(vm.StatusText, "该素材已有独立的编辑版本");
+        Assert.AreSame(target, vm.ActiveTarget);
+        Assert.IsNull(target.LibraryId);
+        Assert.IsNull(target.AssetId);
+        Assert.AreEqual(selected, target.ActiveEditVersionId);
+        Assert.AreEqual(.4, vm.Editor.ToolValue(Exposure));
+        Assert.IsTrue(target.EditVersions.All(v => v.LibraryId is null && v.AssetId is null));
+        await vm.SaveSessionAsync(f.Session);
+        using var reopened = f.Workspace();
+        await reopened.LoadSessionAsync(f.Session);
+        Assert.AreEqual(selected, reopened.ActiveTarget!.ActiveEditVersionId);
+        Assert.AreEqual(.4, reopened.Editor.ToolValue(Exposure));
+        var after = await f.Versions.LoadAsync(key);
+        var pathAfter = await f.Versions.LoadAsync(f.ExternalKey);
+        Assert.AreEqual(before.Revision, after.Revision);
+        Assert.IsTrue(StudioVersionRepository.SameContent(before, after.Versions, after.SelectedId));
+        Assert.AreEqual(pathBefore.Revision, pathAfter.Revision);
+        Assert.IsTrue(StudioVersionRepository.SameContent(pathBefore, pathAfter.Versions, pathAfter.SelectedId));
+    });
+
+    private sealed record Fixture(string Root, string Image, string Database, Guid Library, Guid Asset, string Hash, StudioVersionRepository Versions)
+    {
+        public string Session => Path.Combine(Root, "edits.ptstudio.json");
+        public string ExternalKey => StudioVersionRepository.Identity(null, null, Hash);
+        public ReferenceColorWorkspaceViewModel Workspace() => new(new Dialogs(),
+            assetRepositoryFactory: () => new SqliteAssetLibraryRepository(Database), versionRepository: Versions);
+    }
+
+    private static Task WithLibrary(Func<Fixture, Task> test) => RunSta(async () =>
+    {
+        EnsureTestApplication();
+        var root = Directory.CreateTempSubdirectory("darkroom-library-").FullName;
+        try
+        {
+            var library = await new AssetLibraryContainerService().CreateAsync(Path.Combine(root, "test.ptlibrary"), "Test");
+            var image = Path.Combine(root, "source.png");
+            await File.WriteAllBytesAsync(image, PlanningRichFlowFixture.ReferencePng(1));
+            await using var repo = new SqliteAssetLibraryRepository(library.DatabasePath);
+            var asset = (await repo.ImportWithIdentitiesAsync([new(image, ComputeContentHash: true)])).Items.Single();
+            await test(new(root, image, library.DatabasePath, library.LibraryId, asset.AssetId, asset.ContentHash!,
+                new StudioVersionRepository(Path.Combine(root, "versions"))));
+        }
+        finally { Directory.Delete(root, true); }
+    });
+
+    private sealed class Dialogs : IDialogService
+    {
+        public IReadOnlyList<string> ChooseFiles(string t, string f, bool m) => [];
+        public string? ChooseFolder(string t, string? p = null) => null;
+        public string? ChooseSaveFile(string t, string f, string e, string? n = null) => null;
+        public bool Confirm(string m, string t) => true;
+        public void ShowInfo(string m) { }
+        public void ShowError(string m) => Assert.Fail(m);
+        public IReadOnlyList<string>? ManageQuickTools(IReadOnlyList<string> x) => x;
+        public HelpAction ShowHelp() => HelpAction.None;
+        public void ShowFeedback() { }
+        public RawFileEntry? ChooseRawCandidate(IReadOnlyList<RawFileEntry> x) => null;
+        public bool ShowMediaDetails(MediaSelectionItem i, bool b) => false;
+        public void RevealFile(string p) { }
+    }
+}

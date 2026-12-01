@@ -1,8 +1,80 @@
 using RAWSelectionAssistant.Core.Services.AssetLibrary;
+using RAWSelectionAssistant.Core.Services.Projects;
 using System.Security.Cryptography;
 namespace RAWSelectionAssistant.ViewModels;
 public sealed partial class ReferenceColorWorkspaceViewModel
 {
+    private async Task<bool> AttachEditedTargetToLibraryAsync(ReferenceTargetItem target, Guid? libraryId, Guid? assetId, string? sourceHash)
+    {
+        bool Refuse(string reason)
+        {
+            StatusText = reason + "；原编辑和工作文件保持不变。";
+            return false;
+        }
+
+        if (assetId is not Guid asset || asset == Guid.Empty || libraryId == Guid.Empty)
+            return Refuse("素材库身份不完整，无法关联已有变体");
+        if (IsLoading || IsExporting || IsInstantGenerating || _savingEditVersions != 0)
+            return Refuse("请等待暗室任务完成后再关联素材");
+
+        var previous = (target.Path, target.LibraryId, target.AssetId, target.SourceHash);
+        var expectedHash = previous.SourceHash ?? target.ObservedSourceHash;
+        if (expectedHash is null) return Refuse("找不到已有变体的源照片摘要");
+
+        var revision = _activationRevision;
+        var prospective = new ReferenceTargetItem(previous.Path)
+        {
+            LibraryId = libraryId, AssetId = asset, SourceHash = expectedHash
+        };
+        try
+        {
+            if ((sourceHash is not null && !string.Equals(sourceHash, expectedHash, StringComparison.OrdinalIgnoreCase)) ||
+                !await ValidateTargetIdentityAsync(prospective, CancellationToken.None) ||
+                !string.Equals(Path.GetFullPath(previous.Path), Path.GetFullPath(prospective.Path), StringComparison.OrdinalIgnoreCase))
+                return Refuse(prospective.Error ?? "素材库未解析为当前编辑的同一源照片");
+
+            var hash = previous.SourceHash ?? prospective.ObservedSourceHash!;
+            var oldKey = StudioVersionRepository.Identity(previous.LibraryId, previous.AssetId, hash);
+            var newKey = StudioVersionRepository.Identity(libraryId, asset, hash);
+            var movesCatalog = newKey != oldKey;
+            var catalog = movesCatalog && _versionRepository is not null ? await _versionRepository.LoadAsync(newKey) : target.VersionCatalog;
+            if (movesCatalog && catalog is { Versions.Count: > 0 })
+                return Refuse("该素材已有独立的编辑版本，请保存当前批次后单独打开素材库版本");
+            if (_disposed || IsLoading || IsExporting || IsInstantGenerating || _savingEditVersions != 0 || revision != _activationRevision ||
+                !Targets.Contains(target) || previous != (target.Path, target.LibraryId, target.AssetId, target.SourceHash))
+                return Refuse("关联期间暗室目标已变化，请重试");
+
+            bool BelongsToPrevious(StudioEditVersion version) => version.LibraryId == previous.LibraryId &&
+                version.AssetId == previous.AssetId && (version.SourceHash is null || string.Equals(version.SourceHash, hash, StringComparison.OrdinalIgnoreCase));
+            _r53Deleted.TryGetValue(target.Id, out var deleted);
+            if (!target.EditVersions.All(BelongsToPrevious) || (deleted is not null && !deleted.All(BelongsToPrevious)))
+                return Refuse("已有变体的源身份不一致，无法关联素材");
+
+            // Capture unsaved controls before activation reloads the same target. Keep the
+            // variant and target IDs, including the originals stored for delete undo.
+            if (ReferenceEquals(target, ActiveTarget))
+            {
+                Editor.CopyCurrentLookTo([target]);
+                CaptureEditVersion(target);
+            }
+            StudioEditVersion WithLibraryIdentity(StudioEditVersion version) => version with { LibraryId = libraryId, AssetId = asset, SourceHash = hash };
+            for (var index = 0; index < target.EditVersions.Count; index++)
+                target.EditVersions[index] = WithLibraryIdentity(target.EditVersions[index]);
+            if (deleted is not null) _r53Deleted[target.Id] = new(deleted.Reverse().Select(WithLibraryIdentity));
+            target.SourceHash = hash;
+            target.VersionCatalog = catalog;
+            if (movesCatalog) target.LoadedCatalogRevision = catalog?.Revision;
+            target.LibraryId = libraryId;
+            target.AssetId = asset;
+            ScheduleR53Autosave();
+            return true;
+        }
+        catch (Exception error) when (error is IOException or UnauthorizedAccessException or InvalidDataException or ArgumentException or System.Text.Json.JsonException or Microsoft.Data.Sqlite.SqliteException)
+        {
+            return Refuse("暂时无法验证源照片或读取素材的版本目录");
+        }
+    }
+
     private async Task<bool> ValidateTargetIdentityAsync(ReferenceTargetItem target, CancellationToken token)
     {
         if (target.LibraryId is Guid libraryId && target.AssetId is Guid assetId)

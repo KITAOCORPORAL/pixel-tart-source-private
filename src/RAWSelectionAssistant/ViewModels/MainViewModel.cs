@@ -203,7 +203,11 @@ public sealed partial class MainViewModel : ObservableObject, IShellEscapeServic
             if (TetherPage.SelectedAsset?.Record is { } captured)
             {
                 var link = TetherPage.ResolveLibraryLink is null ? null : await TetherPage.ResolveLibraryLink(captured.Id);
-                await ReferenceColorPage.LoadTargetAsync(captured.ProjectCopyPath ?? captured.SourcePath, link?.AssetId, link?.LibraryId, link?.SourceContentHash).ConfigureAwait(true);
+                if (!await ReferenceColorPage.LoadTargetAsync(captured.ProjectCopyPath ?? captured.SourcePath, link?.AssetId, link?.LibraryId, link?.SourceContentHash).ConfigureAwait(true))
+                {
+                    _dialogService.ShowError(ReferenceColorPage.StatusText);
+                    return;
+                }
             }
             NavigateToSurface("ReferenceColor");
         };
