@@ -27,7 +27,7 @@ public partial class PhotoGradePageView
             if(Keyboard.Modifiers==ModifierKeys.Control&&(e.Key is Key.D1 or Key.D2)){model.R53Professional=e.Key==Key.D2;ApplyR53Layout();EditModes.SelectedIndex=0;e.Handled=true;return;}
             if(Keyboard.Modifiers==ModifierKeys.Shift&&e.Key==Key.H){if(model.Editor.SelectedAdjustmentNode?.Type==ColorStudioNodeType.ColorRange)model.Editor.ShowSelection=!model.Editor.ShowSelection;e.Handled=true;return;}
             if(Keyboard.Modifiers==ModifierKeys.Shift&&e.Key==Key.N){R53ToggleNodes(this,new());e.Handled=true;return;}
-            if(Keyboard.Modifiers==ModifierKeys.Shift&&e.Key==Key.W){activeTool="白平衡吸管";ToolLabel.Text=activeTool;PhotoViewport.Cursor=Cursors.Cross;e.Handled=true;return;}
+            if(Keyboard.Modifiers==ModifierKeys.Shift&&e.Key==Key.W){if(draggingPhotoSplit)EndPhotoPointerDrag();activeTool="白平衡吸管";ToolLabel.Text=activeTool;PhotoViewport.Cursor=Cursors.Cross;e.Handled=true;return;}
             if(Keyboard.Modifiers!=ModifierKeys.None)return;
             if(activeTool=="画笔"&&(e.Key is Key.X or Key.OemOpenBrackets or Key.OemCloseBrackets)){if(e.Key==Key.X)maskErasing=!maskErasing;else maskRadius=Math.Clamp(maskRadius*(e.Key==Key.OemOpenBrackets?.8:1.25),.002,.5);maskPanelRaw=null;ConfigureMaskPanel();e.Handled=true;}
             else if(e.Key==Key.W){if(r54SelectedStill is not null)R54CompareStill(r54SelectedStill);else model.Editor.ViewMode="左右对比";e.Handled=true;}
