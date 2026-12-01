@@ -72,7 +72,10 @@ public sealed partial class ColorStudioImageViewport : FrameworkElement
         void Draw(BitmapSource? image, Rect viewport, Rect clip,BitmapSource? detail=null,bool original=false)
         {
             if (image is null) return;
-            dc.PushClip(new RectangleGeometry(clip));var imageRect=State.ImageRect(viewport);dc.DrawImage(DisplayPixels(image),imageRect);
+            dc.PushClip(new RectangleGeometry(clip));var imageRect=State.ImageRect(viewport);
+            var displayed=DisplayPixels(image);
+            if(TryGetVisibleRgb24(displayed,imageRect,clip,out var pixels,out var destination))dc.DrawImage(pixels,destination);
+            else dc.DrawImage(displayed,imageRect);
             if(!DisplayColorEnabled&&Tiles is {Count:>0})foreach(var tile in Tiles){var r=tile.Region;dc.DrawImage(DisplayPixels(original?tile.Before:tile.After),new Rect(imageRect.Left+r.Left*State.Zoom,imageRect.Top+r.Top*State.Zoom,r.Width*State.Zoom,r.Height*State.Zoom));}
             if((DisplayColorEnabled||Tiles is not {Count:>0})&&detail is not null&&CanPresentDetail(detail)&&!DetailRegion.IsEmpty){var region=DetailRegion;var target=new Rect(imageRect.Left+region.Left*State.Zoom,imageRect.Top+region.Top*State.Zoom,region.Width*State.Zoom,region.Height*State.Zoom);dc.DrawImage(DisplayPixels(detail),target);}dc.Pop();
         }

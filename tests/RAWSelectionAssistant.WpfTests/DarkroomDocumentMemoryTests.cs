@@ -15,6 +15,40 @@ namespace RAWSelectionAssistant.WpfTests;
 [TestClass]
 public sealed class DarkroomDocumentMemoryTests
 {
+    [TestMethod]
+    public Task VisibleRgb24KeepsOriginalPixelCoordinatesAcrossPanAndSplit() => RunSta(() =>
+    {
+        const int width = 2061, height = 2041;
+        var viewport = new Views.ColorStudioImageViewport();
+        var original = Make(0); var processed = Make(31);
+        foreach (var image in new[] { original, processed })
+        foreach (var extent in new[] { new Rect(-12.5,-25.25,width,height), new Rect(-1930,-1970,width,height),new Rect(-754.5,-641.25,width*1.25,height*1.25) })
+        foreach (var clip in new[] { new Rect(0,0,180,120),new Rect(23.5,4,91,62) })
+        {
+            Assert.IsTrue(viewport.TryGetVisibleRgb24(image,extent,clip,out var tile,out var dest));
+            Assert.IsTrue(tile!.IsFrozen); Assert.AreEqual(PixelFormats.Rgb24,tile.Format);
+            Assert.AreEqual(image.DpiX,tile.DpiX); Assert.AreEqual(image.DpiY,tile.DpiY);
+            var x=(int)Math.Round((dest.Left-extent.Left)*width/extent.Width);
+            var y=(int)Math.Round((dest.Top-extent.Top)*height/extent.Height);
+            Assert.IsTrue(dest.Contains(Rect.Intersect(extent,clip)));
+            for(int iy=0;iy<tile.PixelHeight;iy++)
+            {
+                var row=new byte[tile.PixelWidth*3];var expected=new byte[row.Length];
+                tile.CopyPixels(new Int32Rect(0,iy,tile.PixelWidth,1),row,row.Length,0);
+                image.CopyPixels(new Int32Rect(x,y+iy,tile.PixelWidth,1),expected,expected.Length,0);
+                CollectionAssert.AreEqual(expected,row);
+            }
+        }
+        Assert.IsFalse(viewport.TryGetVisibleRgb24(original,new Rect(0,0,200,150),new Rect(0,0,200,150),out _,out _));
+        return Task.CompletedTask;
+        BitmapSource Make(int bias)
+        {
+            var bytes=new byte[width*height*3];
+            for(int y=0;y<height;y++)for(int x=0;x<width;x++)for(int c=0;c<3;c++)bytes[(y*width+x)*3+c]=(byte)(x*3+y*17+c*53+bias);
+            var image=BitmapSource.Create(width,height,96,96,PixelFormats.Rgb24,null,bytes,width*3);image.Freeze();return image;
+        }
+    });
+
     private static ColorAdjustmentStack ExposureStack() => new([
         new(Guid.NewGuid(), ColorStudioNodeType.BasicTone, "Exposure", NumericParameters: new Dictionary<string, double> { ["exposure"] = .1 })
     ], ProcessingVersion: 2);
