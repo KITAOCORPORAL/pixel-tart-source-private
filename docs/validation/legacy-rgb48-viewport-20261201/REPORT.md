@@ -37,6 +37,6 @@
 
 ## 回归与接续
 
-Release `DarkroomDocumentMemoryTests` 六项通过、零跳过；增强同一可见区测试后单跑亦通过（不是第七项）。针对原片/处理图、分数缩放、平移和右下边界，逐行校验实际源像素；在 WPF 的四种实际显示模式下用整图旧画法作对照、采样左右区域。人工鼠标手感未验。[另一个隔离 WPF 探针](SPLIT_BOUNDARIES.json)验证分割 .5→0→1→.5 显色正确；恰好为 0 或 1 时不可见一侧仍被 Drawing 记录引用，短测每次变化约 7 MiB，未观察到整幅纹理分配。长时反复拖动、fit 模式以及相机实拍另验。本次没有增加缓存 UI、安装包或正式发布。
+Release `DarkroomDocumentMemoryTests` 六项通过、零跳过；增强同一可见区测试后单跑亦通过（不是第七项）。针对原片/处理图、分数缩放、平移和右下边界，逐行校验实际源像素；在 WPF 的四种实际显示模式下用整图旧画法作对照、采样左右区域。人工鼠标手感未验。[另一个隔离 WPF 探针](SPLIT_BOUNDARIES.json)验证分割 .5→0→1→.5 显色正确；恰好为 0 或 1 时不可见一侧仍被 Drawing 记录引用，短测每次变化约 7 MiB，未观察到整幅纹理分配。随后以同一产品 DLL 在另一个隔离桌面补测了连续 240 次 100% 平移与分割（73.19 秒）：合成的 7752 × 5184 原片与处理图、一个复用的读回位图，按 .5→0→1→.5 每帧平移，480 个颜色采样全部正确。外部守卫采到 Private 1470.50 MiB、OS 累计峰值 1073.34 MiB；独立渲染回调的最高 Private 为 1471.85 MiB。两者未触发 STOP，进程正常退出。分割端点的 120 帧仍各保留隐藏一侧的 Drawing 引用，中点 120 帧均未保留；这不能推出原生表面已释放。见[补充回执](SUSTAINED_SPLIT_PAN.json)。未用此探针证明公司图或人工拖动；长时实图切换、fit 模式以及相机实拍另验。本次没有增加缓存 UI、安装包或正式发布。
 
-从已有克隆接续：`git fetch origin fix/darkroom-rgb48-reopen-20261130 && git switch --track origin/fix/darkroom-rgb48-reopen-20261130`（若本地同名分支已存在，直接切换）。有授权试材时，参考[普通 EXE 验收工具](../../../tools/CompanyDarkroomReopen20261130/README.md)与[旧缓存受控复现](../../../tools/LegacyExportMemory20261122/DOCUMENT_CYCLE.md)，使用全新输出根；下一项可单独测 100% 对比分割到最左/右并持续平移时的显示与资源峰值。家庭机无需公司文件可先跑合成 WPF 回归。
+从已有克隆接续：`git fetch origin fix/darkroom-rgb48-reopen-20261130 && git switch --track origin/fix/darkroom-rgb48-reopen-20261130`（若本地同名分支已存在，直接切换）。有授权试材时，参考[普通 EXE 验收工具](../../../tools/CompanyDarkroomReopen20261130/README.md)与[旧缓存受控复现](../../../tools/LegacyExportMemory20261122/DOCUMENT_CYCLE.md)，使用全新输出根；下一项可在实际照片工作区独立测「适合窗口 ↔ 100%」切换后拖动分割到两端的显示与资源峰值。家庭机无需公司文件可先跑合成 WPF 回归。

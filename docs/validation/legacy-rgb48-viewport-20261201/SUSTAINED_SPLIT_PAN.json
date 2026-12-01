@@ -1,0 +1,73 @@
+{
+  "validation": "SYNTHETIC_40MP_PRODUCTION_WPF_VIEWPORT_NOT_ORDINARY_EXE",
+  "version": "2.3.0+398bf1b2b8921dff408da1eb2ce0f6b103aa4dc4",
+  "productAssemblySha256": "1b1c98202b6e3e79bd174b80e3428b0b594504fc462c1df304461a5eea3600e3",
+  "probeExeSha256": "b6d4bf562cb6bf62085b296c01e2f7193e5aad7240c04b7c2be3cc08eebeb6c6",
+  "probeSourceSha256": "F7D0FDA93A8B6812BB9AA6B142088A3B100CC0A3B283A46F4E4D32B90DAB2C8E",
+  "guard": {
+    "pid": 55944,
+    "isolatedDesktopInherited": true,
+    "exeSha256": "b6d4bf562cb6bf62085b296c01e2f7193e5aad7240c04b7c2be3cc08eebeb6c6",
+    "assemblySha256": "1b1c98202b6e3e79bd174b80e3428b0b594504fc462c1df304461a5eea3600e3",
+    "elapsedSeconds": 73.19,
+    "samples": 1257,
+    "maxGapMs": 129.0,
+    "peakPrivateBytes": 1541931008,
+    "peakOsWorkingSet": 1125478400,
+    "guardBytes": 2147483648,
+    "stop": null,
+    "exitCode": 0
+  },
+  "renderReportSha256": "BAE12088E7ED338D9238EDFE73C791CA28019CAE94B32270119CDC8CBEF91029",
+  "sampleJournalSha256": "2DBE4B264C0DB97254D8E56581EC05B50CDB8D08CFB254B6FBCA658AA49BA83B",
+  "sourceWidth": 7752,
+  "sourceHeight": 5184,
+  "sourceFormat": "frozen RGB24 pair, contrasting constant colors",
+  "viewportZoom": 1,
+  "rowsVerified": 240,
+  "readbacksVerified": 480,
+  "test": "240 frames: split [.5,0,1,.5] repeated 60 times; pan +/-5 and +/-3 DIP, reversing every 20/14 frames, one reused Pbgra32 render target, two expected color readbacks each frame; 250 ms minimum dwell. No forced GC.",
+  "drawing": [
+    {
+      "split": 0.5,
+      "frames": 120,
+      "withFullOriginal": 0,
+      "withFullProcessed": 0
+    },
+    {
+      "split": 0,
+      "frames": 60,
+      "withFullOriginal": 60,
+      "withFullProcessed": 0
+    },
+    {
+      "split": 1,
+      "frames": 60,
+      "withFullOriginal": 0,
+      "withFullProcessed": 60
+    }
+  ],
+  "renderedQuarters": [
+    {
+      "firstFrame": 0,
+      "lastFrame": 59,
+      "maxPrivateBytesAtRenderedCheckpoint": 1543344128.0
+    },
+    {
+      "firstFrame": 60,
+      "lastFrame": 119,
+      "maxPrivateBytesAtRenderedCheckpoint": 1029931008.0
+    },
+    {
+      "firstFrame": 120,
+      "lastFrame": 179,
+      "maxPrivateBytesAtRenderedCheckpoint": 1015726080.0
+    },
+    {
+      "firstFrame": 180,
+      "lastFrame": 239,
+      "maxPrivateBytesAtRenderedCheckpoint": 1015312384.0
+    }
+  ],
+  "scope": "Private Bytes high water sampled externally; the independently timed frame checkpoints can observe a slightly different maximum. The operating system counter is lifetime peak working set. Synthetic flat colors verify source selection, not pan coordinate parity. Real photos, exports, ICC and mouse input are not claimed for this probe."
+}
