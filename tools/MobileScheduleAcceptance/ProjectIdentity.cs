@@ -10,6 +10,30 @@ using RAWSelectionAssistant.ViewModels;
 
 internal static partial class Program
 {
+    private static async Task SeedProjectPhone()
+    {
+        if (Directory.EnumerateFileSystemEntries(Root).Any()) throw new InvalidOperationException("A fresh synthetic root is required.");
+        var (_, service) = await Services();
+        var projects = new SqliteProjectRepository(new PixelTartDatabase(AppDataPaths.DatabaseFile));
+        var plans = new PlanningProjectStore(Path.Combine(AppDataPaths.DataDirectory, "ProjectPlanning"));
+        var target = Guid.NewGuid();var decoy = Guid.NewGuid();var bookingId = Guid.NewGuid();
+        foreach (var id in new[]{target, decoy})
+        {
+            await projects.UpsertAsync(new PhotoProjectRecord { Id = id, Name = "档期接续 · 同名项目" });
+            await plans.SaveAsync(new PlanningProjectState(id, id==target ? bookingId : null) { Document = new PlanningDocument {
+                Title = id==target ? "预约关联文档 B" : "对照文档 A", Body = id==target ? "合成测试 B" : "合成测试 A" } });
+        }
+        var start=new DateTimeOffset(DateTime.Now.Date.AddDays(1).AddHours(14));
+        var saved=await service.SaveAsync(new ShootBookingDraft {Id=bookingId,ProjectId=target,CreateIfMissing=true,ExpectedRevision=0,
+            MutationId=Guid.NewGuid().ToString(),Title="手机改期 · 测试预约 B",ClientDisplayName="合成客户",StartAt=start,EndAt=start.AddHours(1),
+            TimeZoneId=TimeZoneInfo.Local.Id,ShootingType="Portrait",Status=ShootBookingStatus.Confirmed});
+        Check(saved.Booking?.Revision==1 && saved.Booking.ProjectId==target,"isolated booking is linked to target project at v1");
+        await File.WriteAllTextAsync(Path.Combine(Root,"identity.json"),System.Text.Json.JsonSerializer.Serialize(new{bookingId,target,decoy,
+            targetDocument=(await plans.LoadAsync(target)).Document!.Package!.DocumentId,decoyDocument=(await plans.LoadAsync(decoy)).Document!.Package!.DocumentId,
+            startAtUtc=start.ToUniversalTime(),endAtUtc=start.AddHours(1).ToUniversalTime()},Json));
+        await File.WriteAllTextAsync(Path.Combine(Root,"schedule-owner.key"),Convert.ToHexString(System.Security.Cryptography.RandomNumberGenerator.GetBytes(32)));
+    }
+
     private static async Task ProjectIdentity()
     {
         if (Client.BaseAddress?.IsLoopback != true || !File.Exists(Path.Combine(Root, "seed-receipt.json")))
