@@ -20,3 +20,5 @@ Release STA 测试七项通过、零跳过：一个实际照片页的手势及�
 ## 接续
 
 从已有克隆执行 `git fetch origin && git switch fix/darkroom-rgb48-reopen-20261130`；若没有本地同名分支，用 `git switch --track origin/fix/darkroom-rgb48-reopen-20261130`。空闲前台运行此候选的普通 EXE，用独立根打开一张已授权实图：适合 → 100% → 用抓手平移到角落 → `V` 选择工具、`W` 左右对比 → 以实体鼠标拖到两端再回中间 → 适合。观察中心是否跑位、分割两侧是否残留、连续拖动是否卡顿，同时记录 50 ms Private Bytes、OS 峰值工作集和 STOP。若 `W` 会打开已选剧照，用「文件与编辑操作 → 前后对比方式 → 左右对比」。
+
+公司机已准备[直接打开工作副本的入口与验收步骤](HUMAN_HANDOFF.md)，实体鼠标结果待回填。
