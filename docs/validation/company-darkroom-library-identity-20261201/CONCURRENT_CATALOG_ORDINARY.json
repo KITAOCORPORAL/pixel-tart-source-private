@@ -1,0 +1,215 @@
+{
+  "scope": "Two simultaneous ordinary Windows instances and a fresh ordinary process for reopen; separate runtime roots, local app data and temporary files. Only StudioVersions storage shared through a test-owned junction. UI Automation on non-input desktops; no physical mouse.",
+  "inputs": "Two different synthetic JPEGs with the same filename. Initial catalogs and portable sessions via production Core API, isolated named project through built-in migration. Old-null compatibility case recreates the observed legacy field using the same store. No raw photos, invitations, or credentials.",
+  "guard": {
+    "osPeakWorkingSetBytes": 2147483648,
+    "privateBytes": 2147483648,
+    "intervalMs": 50
+  },
+  "cases": [
+    {
+      "scenario": "red3",
+      "build": "2.3.0+b88bb110d107a5535eae7aced9982710f912e1b1",
+      "exeSha256": "9af09b03b8fd37dd5b5be672258e9da3861529165dbdc1601796cd67c8168f14",
+      "desktopDllSha256": "e955a48bfc4f48b522215cec28288479fcdce180945eb54bb7a2354895eedd7f",
+      "inactiveBSnapshotRevisionAtStart": 1,
+      "sharedBAtStart": 1,
+      "bVersionsAtStart": 2,
+      "afterExternalSave": {
+        "revision": 2,
+        "variantCount": 3
+      },
+      "afterProjectSave": {
+        "sharedBRevision": 2,
+        "embeddedBRevision": null
+      },
+      "afterReopenBeforeExplicitSave": {
+        "sharedBRevision": 2,
+        "embeddedBRevision": null
+      },
+      "afterExplicitSave": {
+        "cancelChosen": false,
+        "externalBVariantRetained": false,
+        "externalVariantStillSelected": false,
+        "conflictShown": false,
+        "bRevision": 3,
+        "bVariantCount": 2
+      },
+      "recovery": {
+        "count": 0
+      },
+      "processes": [
+        {
+          "samples": 734,
+          "exit": 0,
+          "osPeakWorkingSetBytes": 436924416,
+          "peakPrivateBytes": 461565952,
+          "activePhoto": "A",
+          "stop": false,
+          "pid": 54812,
+          "role": "original"
+        },
+        {
+          "samples": 375,
+          "exit": 0,
+          "osPeakWorkingSetBytes": 428785664,
+          "peakPrivateBytes": 456638464,
+          "activePhoto": "B",
+          "stop": false,
+          "pid": 39176,
+          "role": "external"
+        },
+        {
+          "samples": 314,
+          "exit": 0,
+          "osPeakWorkingSetBytes": 388374528,
+          "peakPrivateBytes": 423297024,
+          "activePhoto": "A",
+          "stop": false,
+          "pid": 55960,
+          "role": "reopened"
+        }
+      ]
+    },
+    {
+      "scenario": "green1",
+      "build": "2.3.0+a790d368f500e1b433b77e6d775b91b941f33562",
+      "exeSha256": "05d634df7b4100c4f0bdf8b2c360c00d033a349cbe8afdb99dd39dc83ee2389e",
+      "desktopDllSha256": "56126d29267e6c3ca170ab72614c9238984c16b365abdef113900ad524f736b1",
+      "inactiveBSnapshotRevisionAtStart": 1,
+      "sharedBAtStart": 1,
+      "bVersionsAtStart": 2,
+      "afterExternalSave": {
+        "revision": 2,
+        "variantCount": 3
+      },
+      "afterProjectSave": {
+        "sharedBRevision": 2,
+        "embeddedBRevision": 1
+      },
+      "afterReopenBeforeExplicitSave": {
+        "sharedBRevision": 2,
+        "embeddedBRevision": 1
+      },
+      "afterExplicitSave": {
+        "cancelChosen": true,
+        "externalBVariantRetained": true,
+        "externalVariantStillSelected": true,
+        "conflictShown": true,
+        "bRevision": 2,
+        "bVariantCount": 3
+      },
+      "recovery": {
+        "count": 1,
+        "localVariants": 2,
+        "externalVariants": 3,
+        "externalRevision": 2,
+        "externalSelectedMatches": true,
+        "bBytesIdentical": true,
+        "bSha256BeforeAndAfter": "fd216fd3ee32e5101088bcc70b009cb4b60e1d6f83365a70ada1392c1dbd45e0"
+      },
+      "processes": [
+        {
+          "samples": 510,
+          "exit": 0,
+          "osPeakWorkingSetBytes": 440086528,
+          "peakPrivateBytes": 462053376,
+          "activePhoto": "A",
+          "stop": false,
+          "pid": 49424,
+          "role": "original"
+        },
+        {
+          "samples": 260,
+          "exit": 0,
+          "osPeakWorkingSetBytes": 433070080,
+          "peakPrivateBytes": 468090880,
+          "activePhoto": "B",
+          "stop": false,
+          "pid": 17704,
+          "role": "external"
+        },
+        {
+          "samples": 345,
+          "exit": 0,
+          "osPeakWorkingSetBytes": 421736448,
+          "peakPrivateBytes": 469356544,
+          "activePhoto": "A",
+          "stop": false,
+          "pid": 21272,
+          "role": "reopened"
+        }
+      ]
+    },
+    {
+      "scenario": "green-old-null1",
+      "build": "2.3.0+a790d368f500e1b433b77e6d775b91b941f33562",
+      "exeSha256": "05d634df7b4100c4f0bdf8b2c360c00d033a349cbe8afdb99dd39dc83ee2389e",
+      "desktopDllSha256": "56126d29267e6c3ca170ab72614c9238984c16b365abdef113900ad524f736b1",
+      "inactiveBSnapshotRevisionAtStart": null,
+      "sharedBAtStart": 1,
+      "bVersionsAtStart": 2,
+      "afterExternalSave": {
+        "revision": 2,
+        "variantCount": 3
+      },
+      "afterProjectSave": {
+        "sharedBRevision": 2,
+        "embeddedBRevision": null
+      },
+      "afterReopenBeforeExplicitSave": {
+        "sharedBRevision": 2,
+        "embeddedBRevision": null
+      },
+      "afterExplicitSave": {
+        "cancelChosen": true,
+        "externalBVariantRetained": true,
+        "externalVariantStillSelected": true,
+        "conflictShown": true,
+        "bRevision": 2,
+        "bVariantCount": 3
+      },
+      "recovery": {
+        "count": 1,
+        "localVariants": 2,
+        "externalVariants": 3,
+        "externalRevision": 2,
+        "externalSelectedMatches": true,
+        "bBytesIdentical": true,
+        "bSha256BeforeAndAfter": "d7a17f7de87033ce3ae31bcfb2003018874df74ae54b42cef46b824244a4265a"
+      },
+      "processes": [
+        {
+          "samples": 542,
+          "exit": 0,
+          "osPeakWorkingSetBytes": 431247360,
+          "peakPrivateBytes": 471117824,
+          "activePhoto": "A",
+          "stop": false,
+          "pid": 37360,
+          "role": "original"
+        },
+        {
+          "samples": 305,
+          "exit": 0,
+          "osPeakWorkingSetBytes": 445788160,
+          "peakPrivateBytes": 475168768,
+          "activePhoto": "B",
+          "stop": false,
+          "pid": 12180,
+          "role": "external"
+        },
+        {
+          "samples": 317,
+          "exit": 0,
+          "osPeakWorkingSetBytes": 416817152,
+          "peakPrivateBytes": 428150784,
+          "activePhoto": "A",
+          "stop": false,
+          "pid": 55896,
+          "role": "reopened"
+        }
+      ]
+    }
+  ]
+}
