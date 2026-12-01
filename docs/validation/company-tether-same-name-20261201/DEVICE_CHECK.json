@@ -1,0 +1,22 @@
+{
+  "observedAtUtc": "2026-12-01T06:07:37.4744209Z",
+  "evidenceBase": "710e0b75bbe7e88a648a65f15fb2cee835134c32",
+  "presentDevices": {
+    "source": "Get-PnpDevice -PresentOnly",
+    "count": 171,
+    "sonyUsbVendor054c": 0,
+    "sonyCameraOrA7IVModelNameMatches": 0,
+    "cameraImageOrWpdClass": 0
+  },
+  "localTransferProcessCheck": {
+    "source": "Get-Process -Name (exact names; read-only)",
+    "namesChecked": ["Remote", "ImagingEdgeRemote", "ImagingEdge", "ImagingEdgeDesktop", "ImagingEdgeWebcam", "ImagingEdgeTransfer", "RemoteCameraTool", "CreatorsApp"],
+    "matches": 0
+  },
+  "availability": "No active A7M4 or Sony transfer session established by these local observations. No LAN or camera probe; other transfer programs or network sources were not ruled out.",
+  "hardwareCapture": "NOT_RUN",
+  "cameraToComputerTransfer": "NOT_RUN",
+  "remoteShutter": "NOT_RUN; this build's WatchFolder capability has RemoteShutter=false",
+  "postLandingWatchFolder": "Previously verified by ordinary EXE: see RECEIPT.json; not rerun here.",
+  "nextAction": "When the operator has an A7M4 connected and Sony transfer running, start a new isolated watch session for a named project, release the physical shutter once, and verify that the newly transferred original maps to that project's asset. Record remote shutter separately."
+}
