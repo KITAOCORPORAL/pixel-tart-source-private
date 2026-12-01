@@ -120,6 +120,117 @@ public sealed class DarkroomLibraryIdentityTests
         Assert.IsTrue(StudioVersionRepository.SameContent(pathBefore, pathAfter.Versions, pathAfter.SelectedId));
     });
 
+    [TestMethod]
+    [DataRow("direct-reopen")]
+    [DataRow("save-while-inactive")]
+    [DataRow("legacy-missing-revision")]
+    public Task InactiveSameNameAssetCannotOverwriteAnotherWorkspacesSharedVersion(string scenario) => WithLibrary(async f =>
+    {
+        var sibling = Directory.CreateDirectory(Path.Combine(f.Root, "B"));
+        var pathB = Path.Combine(sibling.FullName, Path.GetFileName(f.Image));
+        await File.WriteAllBytesAsync(pathB, PlanningRichFlowFixture.ReferencePng(2));
+        await using var library = new SqliteAssetLibraryRepository(f.Database);
+        var assetB = (await library.ImportWithIdentitiesAsync([new(pathB, ComputeContentHash: true)])).Items.Single();
+        Assert.AreNotEqual(f.Asset, assetB.AssetId);
+        Assert.AreNotEqual(f.Hash, assetB.ContentHash);
+        var keyB = StudioVersionRepository.Identity(f.Library, assetB.AssetId, assetB.ContentHash!);
+
+        using (var seed = f.Workspace())
+        {
+            Assert.IsTrue(await seed.LoadTargetAsync(f.Image, f.Asset, f.Library, f.Hash));
+            Assert.IsTrue(await seed.LoadTargetAsync(pathB, assetB.AssetId, f.Library, assetB.ContentHash));
+            Rename(seed, "B before external change");
+            Assert.IsTrue(await seed.LoadTargetAsync(f.Image, f.Asset, f.Library, f.Hash));
+            await seed.SaveEditVersionsAsync();
+            await seed.SaveSessionAsync(f.Session);
+        }
+
+        var original = await ColorStudioSessionStore.LoadAsync(f.Session);
+        var storedB = original.Targets.Single(t => t.AssetId == assetB.AssetId);
+        var earlierB = await f.Versions.LoadAsync(keyB);
+        Assert.IsTrue(earlierB.Revision > 0);
+        Assert.AreEqual(earlierB.Revision, storedB.CatalogRevision);
+        var selectedB = earlierB.SelectedId;
+        Assert.AreEqual("B before external change", earlierB.Versions.Single(v => v.Id == selectedB).Name);
+
+        var path = f.Session;
+        if (scenario == "legacy-missing-revision")
+        {
+            path = Path.Combine(f.Root, "legacy.ptstudio.json");
+            await ColorStudioSessionStore.SaveAsync(path, original with
+            {
+                Targets = original.Targets.Select(t => t.AssetId == assetB.AssetId ? t with { CatalogRevision = null } : t).ToArray()
+            });
+        }
+
+        StudioVersionCatalog externalB;
+        using (var first = f.Workspace())
+        {
+            await first.LoadSessionAsync(path);
+            Assert.AreEqual(f.Asset, first.ActiveTarget!.AssetId);
+            Assert.IsNull(first.Targets.Single(t => t.AssetId == assetB.AssetId).VersionCatalog);
+
+            using (var other = f.Workspace())
+            {
+                Assert.IsTrue(await other.LoadTargetAsync(pathB, assetB.AssetId, f.Library, assetB.ContentHash));
+                Rename(other, "B saved by the other workspace");
+                other.Editor.SetToolParameter(Exposure, .85);
+                await other.SaveEditVersionsAsync();
+            }
+            externalB = await f.Versions.LoadAsync(keyB);
+            Assert.IsTrue(externalB.Revision > earlierB.Revision);
+            Assert.AreEqual(selectedB, externalB.SelectedId);
+            Assert.AreEqual("B saved by the other workspace", externalB.Versions.Single(v => v.Id == selectedB).Name);
+
+            if (scenario == "save-while-inactive") await first.SaveSessionAsync(path);
+            AssertSharedB(await f.Versions.LoadAsync(keyB), externalB);
+        }
+
+        using var reopened = f.Workspace();
+        await reopened.LoadSessionAsync(path);
+        Assert.AreEqual(f.Asset, reopened.ActiveTarget!.AssetId);
+        var inactiveB = reopened.Targets.Single(t => t.AssetId == assetB.AssetId);
+        Assert.AreEqual(storedB.Id, inactiveB.Id);
+        Assert.IsNull(inactiveB.VersionCatalog);
+        Assert.AreEqual("B before external change", inactiveB.EditVersions.Single(v => v.Id == selectedB).Name);
+        AssertSharedB(await f.Versions.LoadAsync(keyB), externalB);
+
+        StudioVersionConflict? conflict = null;
+        reopened.ResolveVersionConflict = pending =>
+        {
+            Assert.IsNull(conflict, "Only B should require conflict resolution.");
+            conflict = pending;
+            return Task.FromResult("Cancel");
+        };
+        await reopened.SaveEditVersionsCommand.ExecuteAsync(null);
+        var after = await f.Versions.LoadAsync(keyB);
+        AssertSharedB(after, externalB);
+        Assert.IsNotNull(conflict, "Saving shared versions must report B's stale embedded edit.");
+        Assert.AreEqual(keyB, conflict.Repository.Identity);
+        Assert.AreEqual(externalB.Revision, conflict.Repository.Revision);
+        StringAssert.Contains(reopened.StatusText, "版本保存未完成");
+        Assert.AreEqual("B before external change", inactiveB.EditVersions.Single(v => v.Id == selectedB).Name);
+        Assert.HasCount(1, Directory.EnumerateFiles(Path.Combine(f.Root, "versions"), "*.recovery-*.json"));
+        if (scenario == "save-while-inactive")
+        {
+            var saved = await ColorStudioSessionStore.LoadAsync(path);
+            Assert.AreEqual(earlierB.Revision, saved.Targets.Single(t => t.AssetId == assetB.AssetId).CatalogRevision);
+        }
+
+        static void Rename(ReferenceColorWorkspaceViewModel workspace, string name)
+        {
+            workspace.EditVersionName = name;
+            workspace.RenameEditVersionCommand.Execute(null);
+        }
+
+        static void AssertSharedB(StudioVersionCatalog actual, StudioVersionCatalog expected)
+        {
+            Assert.IsTrue(StudioVersionRepository.SameContent(expected, actual.Versions, actual.SelectedId),
+                $"B's shared edit was replaced: '{actual.Versions.Single(v => v.Id == actual.SelectedId).Name}'.");
+            Assert.AreEqual(expected.Revision, actual.Revision, "These actions must not write B's shared catalog.");
+        }
+    });
+
     private sealed record Fixture(string Root, string Image, string Database, Guid Library, Guid Asset, string Hash, StudioVersionRepository Versions)
     {
         public string Session => Path.Combine(Root, "edits.ptstudio.json");

@@ -42,9 +42,13 @@ public sealed partial class ReferenceColorWorkspaceViewModel
         var catalog=await _versionRepository.LoadAsync(key,token);
         if(target.RestoredSession&&target.EmbeddedVersionsAuthoritative&&target.EditVersions.Count>0)
         {
-            // Portable project is authoritative for its own edit snapshot. Shared repository
-            // remains independent; a later explicit save still compares the frozen revision.
-            target.VersionCatalog=new(key,target.LoadedCatalogRevision??catalog.Revision,target.EditVersions.ToArray(),target.ActiveEditVersionId);
+            // Opening a portable project restores its edits without writing to the shared catalog.
+            // A legacy snapshot without a revision can adopt the current revision only if its
+            // content matches. Otherwise expect an empty catalog so a later save detects a conflict.
+            var snapshot = target.EditVersions.ToArray();
+            var expectedRevision = target.LoadedCatalogRevision ??
+                (StudioVersionRepository.SameContent(catalog, snapshot, target.ActiveEditVersionId) ? catalog.Revision : 0);
+            target.VersionCatalog = new(key, expectedRevision, snapshot, target.ActiveEditVersionId);
             return;
         }
         if(target.LoadedCatalogRevision is long sessionRevision && catalog.Revision!=sessionRevision && target.EditVersions.Count>0 && !StudioVersionRepository.SameContent(catalog,target.EditVersions.ToArray(),target.ActiveEditVersionId)){if(!await ResolveConflictAsync(target,catalog,"会话与仓储修订不同",token))throw new IOException("已取消，恢复快照保留。");return;}
