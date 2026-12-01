@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-01",
+  "status": "PASS_ORDINARY_EXE_SAME_NAME_POST_LANDING_REOPEN",
+  "scope": {
+    "cameraShutter": "NOT_RUN",
+    "remoteShutter": "NOT_RUN",
+    "watchFolder": "PASS",
+    "projectIndexAndLibraryReopen": "PASS",
+    "customerSelection": "SEPARATE_BRANCH"
+  },
+  "version": "2.3.0+05a9291f99f330f7159423616653f09189ccd47a",
+  "exeSha256": "2fd5b5fb234da77b4725da74b04f866ac2575d7833f762061b4782702e4f611a",
+  "dllSha256": "b5decc4e0c68b7df65178638af21625990edca3e7f22d3e9cc9faa2e91592133",
+  "sourceTree": "829426d93baed5bd8797298b585d4ab3e72bdc88",
+  "projectId": "e7f47b31-e381-4341-871b-5db5a72a5454",
+  "projectName": "TETHER-SAME-NAME-20261201",
+  "libraryId": "b9a9e308-6d8c-49a0-8220-bdb94cfb31eb",
+  "assets": [
+    {
+      "input": "A/FRAME.jpg",
+      "sessionId": "533e4af5-6817-42c4-8e35-450698ef8df7",
+      "tetherAssetId": "c85d69ea-edce-43ba-9fba-3a3f7a7e4f9c",
+      "libraryAssetId": "9113a80f-7767-41fb-8eef-a1f0a1eb6c73",
+      "rating": 4,
+      "sha256": "1c07f7b45e9e0593a6cdb9f0f95b60f9e2f983262daf7e570b67249205a7cb46",
+      "bytes": 188199
+    },
+    {
+      "input": "B/FRAME.jpg",
+      "sessionId": "86f0d528-9fa1-4b86-8996-e2c18d689b6f",
+      "tetherAssetId": "4f6badf8-c684-4869-9718-df08c8b8c6b7",
+      "libraryAssetId": "60f428c1-271c-41e7-9cfb-e5631ccdeffc",
+      "rating": 2,
+      "sha256": "e3be4c30b70c10ec7e6965831f4f31cf985db15f919040c692e4a91a180c515c",
+      "bytes": 63400
+    }
+  ],
+  "reopenedScanned": {
+    "jpeg": 2,
+    "raw": 0
+  },
+  "separateInactiveDesktop": true,
+  "processes": [
+    {
+      "stage": "first",
+      "pid": 42512,
+      "ExitCode": 0,
+      "stop": false,
+      "samples": 1568,
+      "peakPrivateBytes": 1447743488,
+      "osPeakWorkingSetBytes": 1451790336
+    },
+    {
+      "stage": "reopen",
+      "pid": 51968,
+      "ExitCode": 0,
+      "stop": false,
+      "samples": 229,
+      "peakPrivateBytes": 415653888,
+      "osPeakWorkingSetBytes": 343117824
+    }
+  ],
+  "localEvidenceSha256": {
+    "ui.log": "19ff783b9ac4f27c9cd84c68a8359014812b130efccf6a198c90f63ec1be7a4b",
+    "landed-A.json": "984cf2197364713dd423d8165fab186c1edc68ec23c897d84399ba934e7d9e7c",
+    "landed-B.json": "84fa1b6e50b838785e023339ca5eed7affe776fc15ceffd1c6589ead4f223f15",
+    "reopened-library.json": "c6540a4db5582802c0584a685bf93e6c2a9580314823174901d75a49c45e8420",
+    "reopened-workflow.json": "4d5edc9779406b0102b266f515e9bc613b959b602bc4f60a040d931708a6d43f"
+  }
+}
