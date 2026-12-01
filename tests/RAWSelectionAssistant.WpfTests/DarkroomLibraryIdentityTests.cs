@@ -231,6 +231,80 @@ public sealed class DarkroomLibraryIdentityTests
         }
     });
 
+    [TestMethod]
+    [DataRow(false)]
+    [DataRow(true)]
+    public Task KeepingLocalRestoresTheSelectedEditEvenWhenItIsNotTheLastVariant(bool multipleLocalDifferences) => WithLibrary(async f =>
+    {
+        Guid selected;
+        StudioEditVersion? additional = null;
+        using (var seed = f.Workspace())
+        {
+            Assert.IsTrue(await seed.LoadTargetAsync(f.Image, f.Asset, f.Library, f.Hash));
+            selected = seed.ActiveTarget!.ActiveEditVersionId!.Value;
+            await seed.SaveEditVersionsAsync();
+            if (multipleLocalDifferences)
+            {
+                seed.Editor.SetToolParameter(Exposure, .65);
+                seed.R53VariantRating = 4;
+                await seed.CreateR53VariantAsync(false);
+                additional = seed.ActiveTarget.EditVersions.Single(v => v.Id == seed.ActiveTarget.ActiveEditVersionId);
+                await seed.SwitchEditVersionAsync(selected);
+            }
+            await seed.SaveSessionAsync(f.Session);
+        }
+
+        var key = StudioVersionRepository.Identity(f.Library, f.Asset, f.Hash);
+        using (var other = f.Workspace())
+        {
+            Assert.IsTrue(await other.LoadTargetAsync(f.Image, f.Asset, f.Library, f.Hash));
+            await other.CreateR53VariantAsync(false);
+            await other.SaveEditVersionsAsync();
+        }
+        var sharedBefore = await f.Versions.LoadAsync(key);
+        Assert.AreNotEqual(selected, sharedBefore.SelectedId);
+        Assert.HasCount(3, sharedBefore.Versions);
+
+        using var vm = f.Workspace();
+        await vm.LoadSessionAsync(f.Session);
+        StudioVersionConflict? conflict = null;
+        vm.ResolveVersionConflict = pending =>
+        {
+            conflict = pending;
+            return Task.FromResult("KeepLocal");
+        };
+        await vm.SaveEditVersionsAsync();
+        Assert.IsNotNull(conflict);
+        Assert.AreEqual(selected, conflict.LocalSelected);
+        var saved = await f.Versions.LoadAsync(key);
+        Assert.IsTrue(StudioVersionRepository.SameContent(sharedBefore, saved.Versions.Take(3).ToArray(), sharedBefore.SelectedId));
+
+        var expected = selected;
+        if (multipleLocalDifferences)
+        {
+            Assert.HasCount(5, saved.Versions);
+            Assert.IsTrue(saved.Versions.Any(v => v.OriginIdentity == key && v.OriginVersionId == additional!.Id));
+            var copy = saved.Versions.Single(v => v.OriginIdentity == key && v.OriginVersionId == selected);
+            Assert.AreEqual(4, copy.Rating);
+            Assert.AreEqual(.65, vm.Editor.ToolValue(Exposure));
+            expected = copy.Id;
+        }
+        else
+        {
+            Assert.IsTrue(StudioVersionRepository.SameContent(sharedBefore, conflict.Local.Append(sharedBefore.Versions[^1]).ToArray(), sharedBefore.SelectedId),
+                "Both local variants must already exist unchanged in the shared catalog.");
+            Assert.HasCount(3, saved.Versions, "An exact match should not create a duplicate.");
+        }
+        Assert.AreEqual(expected, saved.SelectedId);
+        Assert.AreEqual(expected, vm.ActiveTarget!.ActiveEditVersionId);
+        Assert.IsTrue(await vm.FlushR53BeforeCloseAsync());
+
+        using var reopened = f.Workspace();
+        await reopened.LoadSessionAsync(f.Session);
+        Assert.AreEqual(expected, reopened.ActiveTarget!.ActiveEditVersionId);
+        Assert.AreEqual(expected, (await ColorStudioSessionStore.LoadAsync(f.Session)).Targets.Single().ActiveEditVersionId);
+    });
+
     private sealed record Fixture(string Root, string Image, string Database, Guid Library, Guid Asset, string Hash, StudioVersionRepository Versions)
     {
         public string Session => Path.Combine(Root, "edits.ptstudio.json");

@@ -17,4 +17,26 @@ namespace RAWSelectionAssistant.Tests;
     {
         var hash=new string('c',64);var v=Version(Guid.NewGuid(),hash) with{IsOriginal=true,IsMain=true,MainExplicit=true};var local=v with{Name="本地更名"};var result=StudioVersionConflictResolution.PreserveLocalAsNew(new(new("synthetic",1,[v],v.Id),[local],local.Id,"合成冲突"));Assert.HasCount(2,result);Assert.HasCount(1,result.Where(x=>x.IsOriginal));Assert.HasCount(1,result.Where(x=>x.IsMain));Assert.AreEqual(v.Id,result[1].OriginVersionId);
     }
+
+    [TestMethod]
+    public void ConflictRecoveryDoesNotReuseACopyWithAnOlderRatingOrLabel()
+    {
+        var hash = new string('d', 64);
+        var key = StudioVersionRepository.Identity(null, null, hash);
+        var remote = Version(Guid.NewGuid(), hash);
+        var firstLocal = remote with { Rating = 2, ColorLabel = "红" };
+        var first = StudioVersionConflictResolution.PreserveLocalAsNew(new(new(key, 1, [remote], remote.Id), [firstLocal], firstLocal.Id, "conflict"));
+        var previousCopy = first.Single(v => v.Id != remote.Id);
+        var current = new StudioVersionCatalog(key, 2, first, previousCopy.Id);
+        var latestLocal = firstLocal with { Rating = 4, ColorLabel = "蓝" };
+        var updated = StudioVersionConflictResolution.PreserveLocalAsNew(new(current, [latestLocal], latestLocal.Id, "conflict"));
+        Assert.HasCount(3, updated);
+        var newCopy = updated.Single(v => v.Id != remote.Id && v.Id != previousCopy.Id);
+        Assert.AreEqual(latestLocal.Id, newCopy.OriginVersionId);
+        Assert.AreEqual(4, newCopy.Rating);
+        Assert.AreEqual("蓝", newCopy.ColorLabel);
+
+        var repeated = StudioVersionConflictResolution.PreserveLocalAsNew(new(current with { Versions = updated }, [latestLocal], latestLocal.Id, "conflict"));
+        CollectionAssert.AreEqual(updated.Select(v => v.Id).ToArray(), repeated.Select(v => v.Id).ToArray());
+    }
 }

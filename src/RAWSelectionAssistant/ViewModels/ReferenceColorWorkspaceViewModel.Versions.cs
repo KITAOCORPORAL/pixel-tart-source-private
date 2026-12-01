@@ -17,7 +17,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel
         StudioVersionCatalog resolved;
         if(choice=="KeepLocal")
         {
-            var versions=StudioVersionConflictResolution.PreserveLocalAsNew(conflict);var selected=versions.LastOrDefault(v=>!v.Archived)?.Id;
+            var versions = StudioVersionConflictResolution.PreserveLocalAsNew(conflict, out var selected);
             resolved=await _versionRepository.SaveAsync(repository,versions,selected,token);
         }
         else if(choice=="Reload")resolved=await _versionRepository.SaveAsync(repository,repository.Versions,repository.SelectedId,token);
