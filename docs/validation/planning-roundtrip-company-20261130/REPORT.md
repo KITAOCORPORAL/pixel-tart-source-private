@@ -1,8 +1,10 @@
 # 光镜策划工作台：公司协作接续 · 2026-11-30
 
+**2026-12-01 基础列表：** [「服化道与道具」普通 EXE 首发、同机成员修改与双方重开](PROPS_COLLAB_20261201.md)。
+
 **输入法与成员实际进度：** [同一房间 `#cceacedf` 接续](LISTFIX_IME_FOLLOWUP.md)。
 
-**最新：普通 EXE `210cda1a` 已在独立样例 `#cceacedf` 首发并重开同一房间。** [实际身份、三图、证书与输入法状态](LISTFIX_FIRST_PUBLISH.md) · [家庭接续](HOME.md)。下面的同机成员结果属于上一候选，原房间保留。
+**最新：普通 EXE `210cda1a` 已在独立样例 `#cceacedf` 首发并重开同一房间。** [实际身份、三图、证书与输入法状态](LISTFIX_FIRST_PUBLISH.md) · [家庭接续](HOME.md)。下文的旧版通告与批注验收属于上一候选，原房间保留。
 
 **更新：主样例 `#c82822db` 已首发，同机双客户端通过。** [首发证据与审稿原图](FIRST_PUBLISH_FOLLOWUP.md) · [正常 HTTPS 成员验收与信任撤回](MEMBER_ACCEPTANCE.md)。本文其余内容保留为此前回执。
 

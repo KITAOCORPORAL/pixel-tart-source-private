@@ -1,6 +1,6 @@
 # 光镜策划协作：家庭接续
 
-分支 `feature/planning-workbench-layout-20261130`；列表重开修复源码 `210cda1afd6475102338bbb88c66c0355761f13a`。公司用 SDK `10.0.302` 干净构建，五项产物摘要一致。[本版普通 EXE 首发与重开](LISTFIX_FIRST_PUBLISH.md)已通过：隔离样例 `#cceacedf` 创建唯一房间，重开原项目后一步返回同一房间，三张受管参考图均核对。前一候选 `8ea5218f` 的 `#c82822db` 保留；[同机成员验收](MEMBER_ACCEPTANCE.md)的通告、圈选、回复和重开结果属于前一候选。实体 B 和真实中文输入法选字仍待实测。本版没有网页内容回写桌面原生文件。家庭机需有 Windows x64、PowerShell 7.5+、Git、.NET SDK `10.0.302` 和 WebView2 Runtime。
+分支 `feature/planning-workbench-layout-20261130`；列表重开修复源码 `210cda1afd6475102338bbb88c66c0355761f13a`。公司用 SDK `10.0.302` 干净构建，五项产物摘要一致。[本版普通 EXE 首发与重开](LISTFIX_FIRST_PUBLISH.md)已通过：隔离样例 `#cceacedf` 创建唯一房间，重开原项目后一步返回同一房间，三张受管参考图均核对。前一候选 `8ea5218f` 的 `#c82822db` 保留；[同机成员验收](MEMBER_ACCEPTANCE.md)的通告、圈选、回复和重开结果属于前一候选。实体 B 和真实中文输入法选字仍待实测。同一源码另在新隔离样例完成了[服化道与道具的同机成员保存和负责人重开](PROPS_COLLAB_20261201.md)；家庭机不用复验同机道具链。本版没有网页内容回写桌面原生文件。家庭机需有 Windows x64、PowerShell 7.5+、Git、.NET SDK `10.0.302` 和 WebView2 Runtime。
 
 ## 取代码并启动隔离候选
 
