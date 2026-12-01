@@ -1,0 +1,192 @@
+{
+  "status": "PASS_ORDINARY_EXE_CONFIRMED_B_PERSISTS",
+  "sourceVersion": "2.3.0+53a29c1447be6345a13e327ba07a2e9c3f4cd436",
+  "workflowProjectId": "cfd231ea-64dd-4981-856f-491ab9c53ce8",
+  "albumId": "a0df9bfd-72ce-4368-8efc-c23fded083a6",
+  "albumSize": 1,
+  "lockVersion": 1,
+  "lockRevision": 4,
+  "source": {
+    "A": {
+      "photo": {
+        "bytes": 38692,
+        "sha256": "a5254a3cea2e7a66ef7f7ae50c785c4f244a2a7627d1bdfa7efb979947784b1f",
+        "dimensions": [
+          960,
+          640
+        ],
+        "backgroundRGB": [
+          174,
+          24,
+          36
+        ],
+        "decodedRgbSha256": "9cabbdf88e509a7822d2296d149c1627845e25a3b3e377f69367ab765e1312e7",
+        "iccBytes": 0,
+        "iccSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "targetId": "ea2d1040-f21e-474d-866a-bbe951dd40f1",
+      "selected": false,
+      "rating": 4
+    },
+    "B": {
+      "photo": {
+        "bytes": 60229,
+        "sha256": "0ac00f51ae100549d6bb90beb859d8f452368287870037fdf39bf1de66f67aec",
+        "dimensions": [
+          960,
+          640
+        ],
+        "backgroundRGB": [
+          11,
+          93,
+          166
+        ],
+        "decodedRgbSha256": "9da3693b464ef425c6bd513dcd79607709adbda3ec9996f2b374c6360e910db6",
+        "iccBytes": 0,
+        "iccSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "targetId": "25426e76-3877-4a23-ab96-f88305284e41",
+      "selected": true,
+      "rating": 0
+    }
+  },
+  "assets": {
+    "B": {
+      "onlineId": "1f352111-57ef-4dca-8255-b9f9587dd7ed",
+      "targetId": "25426e76-3877-4a23-ab96-f88305284e41",
+      "prepared": {
+        "bytes": 57425,
+        "sha256": "d8a39e8064396ccd0a6281afdcde936b432ba704d2597158995f6a2694458942",
+        "dimensions": [
+          960,
+          640
+        ],
+        "backgroundRGB": [
+          11,
+          93,
+          166
+        ],
+        "decodedRgbSha256": "c97e9a7cc4915dd29f7e315d6f4f88eb2be152b30e6648cc7eacdc237966b583",
+        "iccBytes": 0,
+        "iccSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "proxy": {
+        "bytes": 27000,
+        "sha256": "0507cf9a5cdaf0b0d24361862a333ff7a8ebc6f05d6eaa093460f846a5c8d24b",
+        "dimensions": [
+          960,
+          640
+        ],
+        "backgroundRGB": [
+          11,
+          93,
+          166
+        ],
+        "decodedRgbSha256": "d9b85d072f64cd9e6c223d3d10e36eeb7e8857c3756cd17cc637b46bf6450c4f",
+        "iccBytes": 0,
+        "iccSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "browser": {
+    "count": 1,
+    "ids": [
+      "1f352111-57ef-4dca-8255-b9f9587dd7ed"
+    ],
+    "colors": [
+      [
+        11,
+        93,
+        166
+      ]
+    ],
+    "mobileViewport": [
+      390,
+      844
+    ],
+    "anonymousDesktopChrome": "158.0.8127.38",
+    "locked": true,
+    "realPhone": false
+  },
+  "outputs": [
+    {
+      "phase": "first",
+      "bytes": 41055,
+      "sha256": "890a4328dc61d3b555b5e5827e66b9ef508713995b242e1437c99d0f8279b05c",
+      "dimensions": [
+        960,
+        640
+      ],
+      "backgroundRGB": [
+        11,
+        93,
+        166
+      ],
+      "decodedRgbSha256": "03a08a070a5e76b35ea7a8d24b8009f623ed49044c57e268c89015c25a951404",
+      "iccBytes": 3144,
+      "iccSha256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+      "maeChannelsToSource": {
+        "A": [
+          160.9685,
+          77.5685,
+          128.8817
+        ],
+        "B": [
+          0.352,
+          0.0925,
+          0.3121
+        ]
+      },
+      "exportId": "1ece384a-85e7-45cd-ab56-1aec237904e8",
+      "recipeVersion": "22790f82-3798-4aad-b0fe-95a0fbe38e07"
+    },
+    {
+      "phase": "second",
+      "bytes": 41055,
+      "sha256": "890a4328dc61d3b555b5e5827e66b9ef508713995b242e1437c99d0f8279b05c",
+      "dimensions": [
+        960,
+        640
+      ],
+      "backgroundRGB": [
+        11,
+        93,
+        166
+      ],
+      "decodedRgbSha256": "03a08a070a5e76b35ea7a8d24b8009f623ed49044c57e268c89015c25a951404",
+      "iccBytes": 3144,
+      "iccSha256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+      "maeChannelsToSource": {
+        "A": [
+          160.9685,
+          77.5685,
+          128.8817
+        ],
+        "B": [
+          0.352,
+          0.0925,
+          0.3121
+        ]
+      },
+      "exportId": "2abb01d7-c20e-435d-ad65-80e1e6c33468",
+      "recipeVersion": "22790f82-3798-4aad-b0fe-95a0fbe38e07"
+    }
+  ],
+  "ordinaryProcesses": [
+    {
+      "Id": 42784,
+      "ExitCode": 0,
+      "stopped": false,
+      "peak": 464056320
+    },
+    {
+      "Id": 53108,
+      "ExitCode": 0,
+      "stopped": false,
+      "peak": 470515712
+    }
+  ],
+  "archiveSHA256": "96b1c0672a3530ca67265f1f2bd298f726494f62968aa76edb161afbd6e7b534",
+  "customerSelectionOnPhysicalPhone": false,
+  "fixture": "Synthetic 960x640 red square A, blue circle B; same filenames in two source directories. A rating 4 in seeded Studio workfile, normal product loaded and preserved it."
+}
