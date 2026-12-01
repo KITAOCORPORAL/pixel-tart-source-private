@@ -1,0 +1,123 @@
+{
+  "status": "PASS_PRODUCT_MIXED_PATH_SAVE_AND_REOPEN_IDENTITY",
+  "productVersion": "2.3.0+b88bb110d107a5535eae7aced9982710f912e1b1",
+  "exeSha256": "9af09b03b8fd37dd5b5be672258e9da3861529165dbdc1601796cd67c8168f14",
+  "productDllSha256": "e955a48bfc4f48b522215cec28288479fcdce180945eb54bb7a2354895eedd7f",
+  "processes": [
+    {
+      "mode": "first",
+      "pid": 12304,
+      "exitCode": 0,
+      "stop": false,
+      "sampleCount": 1581,
+      "peakPrivateBytes": 927989760,
+      "osPeakWorkingSetBytes": 946982912,
+      "launchSha256": "77154b33b7016bf46ce6c489da25247f7172e94fab24651ac2b937a5f23a345f",
+      "exitSha256": "9f1ac07075c6a84371b92ef5429f420436576f0d9e496742145bb9c70f163d04",
+      "sampleJournalSha256": "add53062581d9855cc61a3abad31b34aedb26b60bafd1b28f426f8c9b4b2eebd"
+    },
+    {
+      "mode": "mixed",
+      "pid": 40156,
+      "exitCode": 0,
+      "stop": false,
+      "sampleCount": 760,
+      "peakPrivateBytes": 512147456,
+      "osPeakWorkingSetBytes": 498241536,
+      "launchSha256": "8cf70857cdad9608c0836cd79eb6381b2c3c59a32e4b393e051a5044963854f2",
+      "exitSha256": "65e6a4c007a10796b8aa3d97fb3897090145eb58e0045bdf56f35baa92b2b85a",
+      "sampleJournalSha256": "02c1f55424c174ee853e2a2971c28adcd5c694161d65ad558f93189255333b59"
+    },
+    {
+      "mode": "reopen",
+      "pid": 47620,
+      "exitCode": 0,
+      "stop": false,
+      "sampleCount": 202,
+      "peakPrivateBytes": 428531712,
+      "osPeakWorkingSetBytes": 399884288,
+      "launchSha256": "c60fd03fbb3c793ba2d393d9866bae4a2d68297822754cd3d372beafa1a30570",
+      "exitSha256": "3f02213979b9d2c50904c59a8780fd43e689f052b08425ccf61c6d8b58e82f60",
+      "sampleJournalSha256": "a4ffeabeacf045127fe781ef46b736ff1375dac2cfb818bba0aa34c873ba36e4"
+    }
+  ],
+  "workfiles": [
+    {
+      "stage": "indexed",
+      "sha256": "60f4ba61fba08407fd7454908dfa55aeb825ce3664894296fdf5490b6d293d19",
+      "bytes": 8553
+    },
+    {
+      "stage": "promoted",
+      "sha256": "90e6e3c7c19b6f633266eecd48a5b50551106b7a1fb0f62a3f28f837487b7f93",
+      "bytes": 8967
+    },
+    {
+      "stage": "reopened",
+      "sha256": "521fb9e6d14692b3e4fa0a890b45b64d0d8dbba6220961972fc19328a0f0308d",
+      "bytes": 8970
+    }
+  ],
+  "projectId": "328e2f7a-a098-43a5-8e07-340a2394727b",
+  "targets": [
+    {
+      "side": "A",
+      "watchRating": 4,
+      "targetId": "3c7d2aab-16b2-4d2f-9304-aacb8dd8304c",
+      "activeVersionId": "96cd86c1-4f12-2070-76d7-1c1dbe4ed4a1",
+      "assetId": "79eeb457-38a4-48f2-808c-b399ddcf65aa",
+      "libraryId": "9bacc0ae-7ee4-435d-b27e-307afac3cc8f",
+      "actualInputSha256": "a5254a3cea2e7a66ef7f7ae50c785c4f244a2a7627d1bdfa7efb979947784b1f",
+      "boundToRealCard": true,
+      "versionIds": [
+        "230fabf4-61a4-d7b0-4547-e6bb8ee25bf1",
+        "96cd86c1-4f12-2070-76d7-1c1dbe4ed4a1"
+      ],
+      "originalVersionId": "230fabf4-61a4-d7b0-4547-e6bb8ee25bf1",
+      "mainVersionId": "96cd86c1-4f12-2070-76d7-1c1dbe4ed4a1",
+      "onlyChangedVersionFieldsDuringPromotion": [
+        "assetId",
+        "libraryId"
+      ],
+      "versionRecordsEqualAfterReopen": true,
+      "retainedTargetAndActiveVersion": true,
+      "catalogRevisions": [
+        0,
+        0,
+        0
+      ],
+      "differingTargetFieldsAfterReopen": []
+    },
+    {
+      "side": "B",
+      "watchRating": 2,
+      "targetId": "c1b6104a-a634-437c-9ddc-fccb5e0ca413",
+      "activeVersionId": "cf50e287-b1e7-a712-7809-bfb1b3f0c405",
+      "assetId": "6ee2b16e-ddc6-4255-b672-24e9704e7439",
+      "libraryId": "9bacc0ae-7ee4-435d-b27e-307afac3cc8f",
+      "actualInputSha256": "0ac00f51ae100549d6bb90beb859d8f452368287870037fdf39bf1de66f67aec",
+      "boundToRealCard": true,
+      "versionIds": [
+        "41d5c271-2a59-66ef-1c99-311bc69cf48c",
+        "cf50e287-b1e7-a712-7809-bfb1b3f0c405"
+      ],
+      "originalVersionId": "41d5c271-2a59-66ef-1c99-311bc69cf48c",
+      "mainVersionId": "cf50e287-b1e7-a712-7809-bfb1b3f0c405",
+      "onlyChangedVersionFieldsDuringPromotion": [
+        "assetId",
+        "libraryId"
+      ],
+      "versionRecordsEqualAfterReopen": true,
+      "retainedTargetAndActiveVersion": true,
+      "catalogRevisions": [
+        0,
+        0,
+        null
+      ],
+      "differingTargetFieldsAfterReopen": [
+        "catalogRevision"
+      ]
+    }
+  ],
+  "scope": "Private desktop. Watched JPEGs were test fixtures. Three fresh customer-facing EXE PIDs; no phone/network session or device capture. Compared persisted versions and independent GUI card IDs. Catalog revision on inactive second target changed from 0 to null on resave; no claim of byte-identical complete workfiles or nonzero optimistic-concurrency coverage."
+}

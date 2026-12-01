@@ -10,7 +10,7 @@
 
 ## 普通 EXE 复验
 
-在新的独立数据根及非输入桌面运行普通 `2.3.0+b88bb110d107a5535eae7aced9982710f912e1b1`，使用红、蓝两张合成 `FRAME.jpg`。版本、EXE SHA-256 `9af09b03b8fd37dd5b5be672258e9da3861529165dbdc1601796cd67c8168f14` 和桌面 DLL SHA-256 `e955a48bfc4f48b522215cec28288479fcdce180945eb54bb7a2354895eedd7f` 均已核对。
+在新的独立数据根及非输入桌面运行普通 `2.3.0+b88bb110d107a5535eae7aced9982710f912e1b1`，使用红、蓝两张合成 `FRAME.jpg`。版本、EXE SHA-256 `9af09b03b8fd37dd5b5be672258e9da3861529165dbdc1601796cd67c8168f14` 和桌面 DLL SHA-256 `e955a48bfc4f48b522215cec28288479fcdce180945eb54bb7a2354895eedd7f` 均已核对。实际身份、快照摘要与进程读数见[脱敏回执](RECEIPT.json)。
 
 | 独立进程 | 实际步骤 | Private Bytes / OS 峰值工作集 | 双 2 GiB 守卫 / 退出 |
 | --- | --- | --- | --- |
