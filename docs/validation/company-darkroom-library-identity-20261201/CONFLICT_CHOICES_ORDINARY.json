@@ -1,0 +1,980 @@
+{
+  "scope": "Real Windows ordinary EXE with UI Automation on isolated non-input desktops. Separate synthetic same-name A/B fixtures with independent application roots sharing only a test StudioVersions directory. Each case takes the actual conflict choice, closes normally without pressing Save Batch, then reopens and observes the active B variant in a separate process.",
+  "cases": [
+    {
+      "case": "reload-close",
+      "dialogButton": "重新载入仓储",
+      "version": "2.3.0+a790d368f500e1b433b77e6d775b91b941f33562",
+      "exeSha256": "05d634df7b4100c4f0bdf8b2c360c00d033a349cbe8afdb99dd39dc83ee2389e",
+      "desktopDllSha256": "56126d29267e6c3ca170ab72614c9238984c16b365abdef113900ad524f736b1",
+      "input": {
+        "twoDifferentJpegsShareBaseFilename": true,
+        "data": "synthetic",
+        "sourcePhotosUnmodified": true
+      },
+      "initialSharedRevision": 1,
+      "localVersionBeforeChoice": {
+        "id": "9f6adde8-a465-4215-91ae-a3b76662c17a",
+        "name": "Local B proof",
+        "rating": 4,
+        "colorLabel": "蓝",
+        "versions": 2
+      },
+      "externalBeforeChoice": {
+        "revision": 2,
+        "variants": [
+          "7d3aa093-9f12-47ae-8c2e-02a78afa1d55",
+          "9f6adde8-a465-4215-91ae-a3b76662c17a",
+          "6df13158-db93-44ae-a080-2018480502c9"
+        ],
+        "selected": "6df13158-db93-44ae-a080-2018480502c9"
+      },
+      "sharedAfter": {
+        "revision": 3,
+        "variantIds": [
+          "7d3aa093-9f12-47ae-8c2e-02a78afa1d55",
+          "9f6adde8-a465-4215-91ae-a3b76662c17a",
+          "6df13158-db93-44ae-a080-2018480502c9"
+        ],
+        "externalCompleteRecordsPreservedInOrder": true,
+        "selectedId": "6df13158-db93-44ae-a080-2018480502c9",
+        "selectedName": "版本 3",
+        "selectedRating": 0,
+        "selectedColorLabel": null,
+        "selectedCopyOriginVersion": null,
+        "selectedCopyOriginMatchesCatalog": false,
+        "fileSha256Before": "66d333fa3c811e027c509eb82190c1d0fd2c88e8dac82d30485f8981438e1b9d",
+        "fileSha256After": "3a75ea16c3e0f505f398b019b521962c6d0279e0ab83bbf5c559d5ac1150db71"
+      },
+      "recovery": {
+        "fileCount": 1,
+        "repositoryRevision": 2,
+        "remoteVersions": 3,
+        "localVersions": 2,
+        "localSelected": "9f6adde8-a465-4215-91ae-a3b76662c17a",
+        "remoteSelected": "6df13158-db93-44ae-a080-2018480502c9",
+        "unchangedAfterChoice": true,
+        "sha256": "ce0a6319edbbfb69167b17ffeedafd6e056d7b724195e77e26cddd76f82c8c77"
+      },
+      "portableBefore": {
+        "activeTarget": "A",
+        "bRevision": 1,
+        "variantCount": 2,
+        "selectedVariant": "9f6adde8-a465-4215-91ae-a3b76662c17a",
+        "selectedName": "Local B proof",
+        "rating": 4,
+        "colorLabel": "蓝",
+        "fileSha256": "7289ac5e77ec14efa551931983190deb97686d7f7f8c96a819858e2ea732b11e"
+      },
+      "portableImmediateAfter": {
+        "activeTarget": "A",
+        "bRevision": 1,
+        "variantCount": 2,
+        "selectedVariant": "9f6adde8-a465-4215-91ae-a3b76662c17a",
+        "selectedName": "Local B proof",
+        "rating": 4,
+        "colorLabel": "蓝",
+        "fileSha256": "7289ac5e77ec14efa551931983190deb97686d7f7f8c96a819858e2ea732b11e"
+      },
+      "portableAfterNormalCloseWithoutSaveBatch": {
+        "activeTarget": "A",
+        "bRevision": 3,
+        "variantCount": 3,
+        "selectedVariant": "6df13158-db93-44ae-a080-2018480502c9",
+        "selectedName": "版本 3",
+        "rating": 0,
+        "colorLabel": null,
+        "fileSha256": "d1af148fb3f8c74127a7edf48618310ea9de1ed22a3f54ced6f1f834023c3f0a"
+      },
+      "portableAfterIndependentReopenResave": {
+        "activeTarget": "A",
+        "bRevision": 3,
+        "variantCount": 3,
+        "selectedVariant": "6df13158-db93-44ae-a080-2018480502c9",
+        "selectedName": "版本 3",
+        "rating": 0,
+        "colorLabel": null,
+        "fileSha256": "d1af148fb3f8c74127a7edf48618310ea9de1ed22a3f54ced6f1f834023c3f0a"
+      },
+      "guard": {
+        "privateBytesMax": 2147483648,
+        "osPeakWorkingSetBytesMax": 2147483648,
+        "pollDelayMs": 50
+      },
+      "processes": [
+        {
+          "role": "original",
+          "pid": 42784,
+          "exitCode": 0,
+          "STOP": false,
+          "privatePeakBytes": 464261120,
+          "osPeakWorkingSetBytes": 439480320,
+          "samples": 1011
+        },
+        {
+          "role": "external",
+          "pid": 45144,
+          "exitCode": 0,
+          "STOP": false,
+          "privatePeakBytes": 452513792,
+          "osPeakWorkingSetBytes": 404037632,
+          "samples": 555
+        },
+        {
+          "role": "reopened",
+          "pid": 58760,
+          "exitCode": 0,
+          "STOP": false,
+          "privatePeakBytes": 421048320,
+          "osPeakWorkingSetBytes": 396869632,
+          "samples": 642
+        },
+        {
+          "role": "final",
+          "pid": 40460,
+          "exitCode": 0,
+          "STOP": false,
+          "privatePeakBytes": 461070336,
+          "osPeakWorkingSetBytes": 417013760,
+          "samples": 386
+        },
+        {
+          "role": "inspect-B",
+          "pid": 24404,
+          "exitCode": 0,
+          "STOP": false,
+          "privatePeakBytes": 470200320,
+          "osPeakWorkingSetBytes": 441712640,
+          "samples": 538
+        }
+      ],
+      "BSelectionAfterReopen": {
+        "activeTarget": "B",
+        "visibleVersionName": "版本 3",
+        "versionId": "6df13158-db93-44ae-a080-2018480502c9",
+        "persistedSelectedRating": 0,
+        "persistedSelectedColor": null,
+        "sharedBytesStillSame": true
+      }
+    },
+    {
+      "case": "keep-close",
+      "dialogButton": "将本地保留为新版本",
+      "version": "2.3.0+a790d368f500e1b433b77e6d775b91b941f33562",
+      "exeSha256": "05d634df7b4100c4f0bdf8b2c360c00d033a349cbe8afdb99dd39dc83ee2389e",
+      "desktopDllSha256": "56126d29267e6c3ca170ab72614c9238984c16b365abdef113900ad524f736b1",
+      "input": {
+        "twoDifferentJpegsShareBaseFilename": true,
+        "data": "synthetic",
+        "sourcePhotosUnmodified": true
+      },
+      "initialSharedRevision": 1,
+      "localVersionBeforeChoice": {
+        "id": "9bb5e770-25ed-4e1e-9358-83b3487883e7",
+        "name": "Local B proof",
+        "rating": 4,
+        "colorLabel": "蓝",
+        "versions": 2
+      },
+      "externalBeforeChoice": {
+        "revision": 2,
+        "variants": [
+          "35a2e3e2-7734-4b3f-ae0b-be20962c60e4",
+          "9bb5e770-25ed-4e1e-9358-83b3487883e7",
+          "9263389a-11b7-4f79-a8a5-17911dcc4e5c"
+        ],
+        "selected": "9263389a-11b7-4f79-a8a5-17911dcc4e5c"
+      },
+      "sharedAfter": {
+        "revision": 3,
+        "variantIds": [
+          "35a2e3e2-7734-4b3f-ae0b-be20962c60e4",
+          "9bb5e770-25ed-4e1e-9358-83b3487883e7",
+          "9263389a-11b7-4f79-a8a5-17911dcc4e5c",
+          "c15ae598-dc92-4bb6-98f2-c0201d51dc1c"
+        ],
+        "externalCompleteRecordsPreservedInOrder": true,
+        "selectedId": "c15ae598-dc92-4bb6-98f2-c0201d51dc1c",
+        "selectedName": "Local B proof · 本地保留",
+        "selectedRating": 4,
+        "selectedColorLabel": "蓝",
+        "selectedCopyOriginVersion": "9bb5e770-25ed-4e1e-9358-83b3487883e7",
+        "selectedCopyOriginMatchesCatalog": true,
+        "fileSha256Before": "c8ae093de5934005cf1a617929e44af0af7511f3e26e718fe765a169a20001cc",
+        "fileSha256After": "18f33806a0facb980f4ee960dcee9fa445257c8f3217b57bea33f5050643ce12"
+      },
+      "recovery": {
+        "fileCount": 1,
+        "repositoryRevision": 2,
+        "remoteVersions": 3,
+        "localVersions": 2,
+        "localSelected": "9bb5e770-25ed-4e1e-9358-83b3487883e7",
+        "remoteSelected": "9263389a-11b7-4f79-a8a5-17911dcc4e5c",
+        "unchangedAfterChoice": true,
+        "sha256": "2a51452976dcdee395b5511bd66d6fe497368bed4140929430294d19cf4095af"
+      },
+      "portableBefore": {
+        "activeTarget": "A",
+        "bRevision": 1,
+        "variantCount": 2,
+        "selectedVariant": "9bb5e770-25ed-4e1e-9358-83b3487883e7",
+        "selectedName": "Local B proof",
+        "rating": 4,
+        "colorLabel": "蓝",
+        "fileSha256": "eb80ec8c8749c79afb03fc0e6996eafc1c3ddd22661996316ef1e0f669fd564a"
+      },
+      "portableImmediateAfter": {
+        "activeTarget": "A",
+        "bRevision": 1,
+        "variantCount": 2,
+        "selectedVariant": "9bb5e770-25ed-4e1e-9358-83b3487883e7",
+        "selectedName": "Local B proof",
+        "rating": 4,
+        "colorLabel": "蓝",
+        "fileSha256": "eb80ec8c8749c79afb03fc0e6996eafc1c3ddd22661996316ef1e0f669fd564a"
+      },
+      "portableAfterNormalCloseWithoutSaveBatch": {
+        "activeTarget": "A",
+        "bRevision": 3,
+        "variantCount": 4,
+        "selectedVariant": "c15ae598-dc92-4bb6-98f2-c0201d51dc1c",
+        "selectedName": "Local B proof · 本地保留",
+        "rating": 4,
+        "colorLabel": "蓝",
+        "fileSha256": "b09a379b009ca56092c63cf9368f65693887423719e2f05ba5ebb49d22ae4481"
+      },
+      "portableAfterIndependentReopenResave": {
+        "activeTarget": "A",
+        "bRevision": 3,
+        "variantCount": 4,
+        "selectedVariant": "c15ae598-dc92-4bb6-98f2-c0201d51dc1c",
+        "selectedName": "Local B proof · 本地保留",
+        "rating": 4,
+        "colorLabel": "蓝",
+        "fileSha256": "b09a379b009ca56092c63cf9368f65693887423719e2f05ba5ebb49d22ae4481"
+      },
+      "guard": {
+        "privateBytesMax": 2147483648,
+        "osPeakWorkingSetBytesMax": 2147483648,
+        "pollDelayMs": 50
+      },
+      "processes": [
+        {
+          "role": "original",
+          "pid": 56872,
+          "exitCode": 0,
+          "STOP": false,
+          "privatePeakBytes": 462376960,
+          "osPeakWorkingSetBytes": 442261504,
+          "samples": 936
+        },
+        {
+          "role": "external",
+          "pid": 49080,
+          "exitCode": 0,
+          "STOP": false,
+          "privatePeakBytes": 465793024,
+          "osPeakWorkingSetBytes": 430215168,
+          "samples": 451
+        },
+        {
+          "role": "reopened",
+          "pid": 46116,
+          "exitCode": 0,
+          "STOP": false,
+          "privatePeakBytes": 465829888,
+          "osPeakWorkingSetBytes": 441118720,
+          "samples": 687
+        },
+        {
+          "role": "final",
+          "pid": 54336,
+          "exitCode": 0,
+          "STOP": false,
+          "privatePeakBytes": 469127168,
+          "osPeakWorkingSetBytes": 418877440,
+          "samples": 340
+        },
+        {
+          "role": "inspect-B",
+          "pid": 57512,
+          "exitCode": 0,
+          "STOP": false,
+          "privatePeakBytes": 447344640,
+          "osPeakWorkingSetBytes": 429051904,
+          "samples": 564
+        }
+      ],
+      "BSelectionAfterReopen": {
+        "activeTarget": "B",
+        "visibleVersionName": "Local B proof · 本地保留",
+        "versionId": "c15ae598-dc92-4bb6-98f2-c0201d51dc1c",
+        "persistedSelectedRating": 4,
+        "persistedSelectedColor": "蓝",
+        "sharedBytesStillSame": true
+      }
+    },
+    {
+      "case": "identical-keep-exact",
+      "dialogButton": "将本地保留为新版本",
+      "version": "2.3.0+a790d368f500e1b433b77e6d775b91b941f33562",
+      "exeSha256": "05d634df7b4100c4f0bdf8b2c360c00d033a349cbe8afdb99dd39dc83ee2389e",
+      "desktopDllSha256": "56126d29267e6c3ca170ab72614c9238984c16b365abdef113900ad524f736b1",
+      "input": {
+        "twoDifferentJpegsShareBaseFilename": true,
+        "data": "synthetic",
+        "sourcePhotosUnmodified": true
+      },
+      "initialSharedRevision": 1,
+      "localVersionBeforeChoice": {
+        "id": "d89740f0-c27a-4c62-b76c-96b26885d97c",
+        "name": "Initial B",
+        "rating": 0,
+        "colorLabel": null,
+        "versions": 2
+      },
+      "externalBeforeChoice": {
+        "revision": 2,
+        "variants": [
+          "7cd1442c-2ebc-4d4d-b41d-9b8adb401238",
+          "d89740f0-c27a-4c62-b76c-96b26885d97c",
+          "389cc868-8ca0-4591-9359-8765323e6a41"
+        ],
+        "selected": "389cc868-8ca0-4591-9359-8765323e6a41"
+      },
+      "sharedAfter": {
+        "revision": 3,
+        "variantIds": [
+          "7cd1442c-2ebc-4d4d-b41d-9b8adb401238",
+          "d89740f0-c27a-4c62-b76c-96b26885d97c",
+          "389cc868-8ca0-4591-9359-8765323e6a41"
+        ],
+        "externalCompleteRecordsPreservedInOrder": true,
+        "selectedId": "389cc868-8ca0-4591-9359-8765323e6a41",
+        "selectedName": "版本 3",
+        "selectedRating": 0,
+        "selectedColorLabel": null,
+        "selectedCopyOriginVersion": null,
+        "selectedCopyOriginMatchesCatalog": false,
+        "fileSha256Before": "7fbc706cdf4be0c0b4a971cdeb8367405f8512e46dbacb9703bdc6b6552019d1",
+        "fileSha256After": "c867e6c61bab093e5ce1687d3a4ad26cd8ac875861cf3b5a30336e9240a29feb"
+      },
+      "recovery": {
+        "fileCount": 1,
+        "repositoryRevision": 2,
+        "remoteVersions": 3,
+        "localVersions": 2,
+        "localSelected": "d89740f0-c27a-4c62-b76c-96b26885d97c",
+        "remoteSelected": "389cc868-8ca0-4591-9359-8765323e6a41",
+        "unchangedAfterChoice": true,
+        "sha256": "495570149e93d01e99ed9f3d5e3e976b7b1df80d065c187e52c43ff3cc522657"
+      },
+      "portableBefore": {
+        "activeTarget": "A",
+        "bRevision": 1,
+        "variantCount": 2,
+        "selectedVariant": "d89740f0-c27a-4c62-b76c-96b26885d97c",
+        "selectedName": "Initial B",
+        "rating": 0,
+        "colorLabel": null,
+        "fileSha256": "1a1bbb964c34b27468ec65f409338b7bc04c0dcdc856d613767744323dcce737"
+      },
+      "portableImmediateAfter": {
+        "activeTarget": "A",
+        "bRevision": 1,
+        "variantCount": 2,
+        "selectedVariant": "d89740f0-c27a-4c62-b76c-96b26885d97c",
+        "selectedName": "Initial B",
+        "rating": 0,
+        "colorLabel": null,
+        "fileSha256": "1a1bbb964c34b27468ec65f409338b7bc04c0dcdc856d613767744323dcce737"
+      },
+      "portableAfterNormalCloseWithoutSaveBatch": {
+        "activeTarget": "A",
+        "bRevision": 3,
+        "variantCount": 3,
+        "selectedVariant": "389cc868-8ca0-4591-9359-8765323e6a41",
+        "selectedName": "版本 3",
+        "rating": 0,
+        "colorLabel": null,
+        "fileSha256": "b178e020d63eb574c71a3d1ea60a39aff02b5338fc2bb8bfc48ecced8a6aff8b"
+      },
+      "portableAfterIndependentReopenResave": {
+        "activeTarget": "A",
+        "bRevision": 3,
+        "variantCount": 3,
+        "selectedVariant": "389cc868-8ca0-4591-9359-8765323e6a41",
+        "selectedName": "版本 3",
+        "rating": 0,
+        "colorLabel": null,
+        "fileSha256": "b178e020d63eb574c71a3d1ea60a39aff02b5338fc2bb8bfc48ecced8a6aff8b"
+      },
+      "guard": {
+        "privateBytesMax": 2147483648,
+        "osPeakWorkingSetBytesMax": 2147483648,
+        "pollDelayMs": 50
+      },
+      "processes": [
+        {
+          "role": "original",
+          "pid": 54824,
+          "exitCode": 0,
+          "STOP": false,
+          "privatePeakBytes": 438308864,
+          "osPeakWorkingSetBytes": 418144256,
+          "samples": 606
+        },
+        {
+          "role": "external",
+          "pid": 41620,
+          "exitCode": 0,
+          "STOP": false,
+          "privatePeakBytes": 462053376,
+          "osPeakWorkingSetBytes": 423845888,
+          "samples": 325
+        },
+        {
+          "role": "reopened",
+          "pid": 53968,
+          "exitCode": 0,
+          "STOP": false,
+          "privatePeakBytes": 467951616,
+          "osPeakWorkingSetBytes": 427520000,
+          "samples": 463
+        },
+        {
+          "role": "final",
+          "pid": 58228,
+          "exitCode": 0,
+          "STOP": false,
+          "privatePeakBytes": 457740288,
+          "osPeakWorkingSetBytes": 419397632,
+          "samples": 266
+        },
+        {
+          "role": "inspect-B",
+          "pid": 25152,
+          "exitCode": 0,
+          "STOP": false,
+          "privatePeakBytes": 466628608,
+          "osPeakWorkingSetBytes": 440127488,
+          "samples": 430
+        }
+      ],
+      "BSelectionAfterReopen": {
+        "activeTarget": "B",
+        "visibleVersionName": "版本 3",
+        "versionId": "389cc868-8ca0-4591-9359-8765323e6a41",
+        "persistedSelectedRating": 0,
+        "persistedSelectedColor": null,
+        "sharedBytesStillSame": true
+      },
+      "exactOverlapAtChoice": {
+        "count": 2,
+        "localRecordsExactlyPresentInRemote": 2,
+        "localSelectedBefore": "d89740f0-c27a-4c62-b76c-96b26885d97c",
+        "remoteSelectedBefore": "389cc868-8ca0-4591-9359-8765323e6a41",
+        "selectedLocalAfterReopen": false
+      }
+    },
+    {
+      "case": "fixed-reload",
+      "dialogButton": "重新载入仓储",
+      "version": "2.3.0+b8c183015d349acb53b6d92b7061396022528e7e",
+      "exeSha256": "868e1fd24c626e4331fbb5cf705bfc18c3e780c665739d4501d465d88ec835b0",
+      "desktopDllSha256": "690ebf369493cd2c41dd74b3a185c55a59fe9867a044b0aaad4062b1239a9587",
+      "input": {
+        "twoDifferentJpegsShareBaseFilename": true,
+        "data": "synthetic",
+        "sourcePhotosUnmodified": true
+      },
+      "initialSharedRevision": 1,
+      "localVersionBeforeChoice": {
+        "id": "c2845c59-8ca9-4fea-8c0b-567f1e24f380",
+        "name": "Local B proof",
+        "rating": 4,
+        "colorLabel": "蓝",
+        "versions": 2
+      },
+      "externalBeforeChoice": {
+        "revision": 2,
+        "variants": [
+          "ec1bf536-7a28-474e-9478-a0144994570e",
+          "c2845c59-8ca9-4fea-8c0b-567f1e24f380",
+          "a96c8351-7660-4f7e-9148-345d984338ff"
+        ],
+        "selected": "a96c8351-7660-4f7e-9148-345d984338ff"
+      },
+      "sharedAfter": {
+        "revision": 3,
+        "variantIds": [
+          "ec1bf536-7a28-474e-9478-a0144994570e",
+          "c2845c59-8ca9-4fea-8c0b-567f1e24f380",
+          "a96c8351-7660-4f7e-9148-345d984338ff"
+        ],
+        "externalCompleteRecordsPreservedInOrder": true,
+        "selectedId": "a96c8351-7660-4f7e-9148-345d984338ff",
+        "selectedName": "版本 3",
+        "selectedRating": 0,
+        "selectedColorLabel": null,
+        "selectedCopyOriginVersion": null,
+        "selectedCopyOriginMatchesCatalog": false,
+        "fileSha256Before": "5240ffd52d9340b98d68cb4ea4ea0d52f7f60a100466910075c2aa50f18456a1",
+        "fileSha256After": "dc19767f1b087195c4e5f4c7f3053448b4d54168c8d88d7c70c0d8b4398b619b"
+      },
+      "recovery": {
+        "fileCount": 1,
+        "repositoryRevision": 2,
+        "remoteVersions": 3,
+        "localVersions": 2,
+        "localSelected": "c2845c59-8ca9-4fea-8c0b-567f1e24f380",
+        "remoteSelected": "a96c8351-7660-4f7e-9148-345d984338ff",
+        "unchangedAfterChoice": true,
+        "sha256": "4994e83d6172a94dccae20edc15d04d9f4305fde67364c4bfe4c59ad7bb28872"
+      },
+      "portableBefore": {
+        "activeTarget": "A",
+        "bRevision": 1,
+        "variantCount": 2,
+        "selectedVariant": "c2845c59-8ca9-4fea-8c0b-567f1e24f380",
+        "selectedName": "Local B proof",
+        "rating": 4,
+        "colorLabel": "蓝",
+        "fileSha256": "180992c2cd7e568b80b142ac9a160535ea596ac6366f5c7a3b2d94c7ec9d061c"
+      },
+      "portableImmediateAfter": {
+        "activeTarget": "A",
+        "bRevision": 1,
+        "variantCount": 2,
+        "selectedVariant": "c2845c59-8ca9-4fea-8c0b-567f1e24f380",
+        "selectedName": "Local B proof",
+        "rating": 4,
+        "colorLabel": "蓝",
+        "fileSha256": "180992c2cd7e568b80b142ac9a160535ea596ac6366f5c7a3b2d94c7ec9d061c"
+      },
+      "portableAfterNormalCloseWithoutSaveBatch": {
+        "activeTarget": "A",
+        "bRevision": 3,
+        "variantCount": 3,
+        "selectedVariant": "a96c8351-7660-4f7e-9148-345d984338ff",
+        "selectedName": "版本 3",
+        "rating": 0,
+        "colorLabel": null,
+        "fileSha256": "6ba627517561a274f87ab574bd8994980dbccdea49f3f21d0d01e06e43637c6c"
+      },
+      "portableAfterIndependentReopenResave": {
+        "activeTarget": "A",
+        "bRevision": 3,
+        "variantCount": 3,
+        "selectedVariant": "a96c8351-7660-4f7e-9148-345d984338ff",
+        "selectedName": "版本 3",
+        "rating": 0,
+        "colorLabel": null,
+        "fileSha256": "6ba627517561a274f87ab574bd8994980dbccdea49f3f21d0d01e06e43637c6c"
+      },
+      "guard": {
+        "privateBytesMax": 2147483648,
+        "osPeakWorkingSetBytesMax": 2147483648,
+        "pollDelayMs": 50
+      },
+      "processes": [
+        {
+          "role": "original",
+          "pid": 57756,
+          "exitCode": 0,
+          "STOP": false,
+          "privatePeakBytes": 469450752,
+          "osPeakWorkingSetBytes": 439394304,
+          "samples": 825
+        },
+        {
+          "role": "external",
+          "pid": 61108,
+          "exitCode": 0,
+          "STOP": false,
+          "privatePeakBytes": 462135296,
+          "osPeakWorkingSetBytes": 437825536,
+          "samples": 443
+        },
+        {
+          "role": "reopened",
+          "pid": 55932,
+          "exitCode": 0,
+          "STOP": false,
+          "privatePeakBytes": 420384768,
+          "osPeakWorkingSetBytes": 395681792,
+          "samples": 605
+        },
+        {
+          "role": "final",
+          "pid": 54928,
+          "exitCode": 0,
+          "STOP": false,
+          "privatePeakBytes": 429592576,
+          "osPeakWorkingSetBytes": 415219712,
+          "samples": 349
+        },
+        {
+          "role": "inspect-B",
+          "pid": 61816,
+          "exitCode": 0,
+          "STOP": false,
+          "privatePeakBytes": 464244736,
+          "osPeakWorkingSetBytes": 445706240,
+          "samples": 602
+        }
+      ],
+      "BSelectionAfterReopen": {
+        "activeTarget": "B",
+        "visibleVersionName": "版本 3",
+        "versionId": "a96c8351-7660-4f7e-9148-345d984338ff",
+        "persistedSelectedRating": 0,
+        "persistedSelectedColor": null,
+        "sharedBytesStillSame": true
+      },
+      "selectionChecks": {
+        "localRecordsExactlyPresentInRemote": 1,
+        "localRecordCount": 2,
+        "expectedSelectedIdForChoice": "a96c8351-7660-4f7e-9148-345d984338ff",
+        "sharedSelectedMatchesExpected": true,
+        "afterCloseWorkfileHadExpectedSelection": true,
+        "independentReopenHadExpectedSelection": true,
+        "reopenedAndActivatedBHadExpectedSelection": true,
+        "UINameForActiveB": "版本 3"
+      }
+    },
+    {
+      "case": "fixed-keep",
+      "dialogButton": "将本地保留为新版本",
+      "version": "2.3.0+b8c183015d349acb53b6d92b7061396022528e7e",
+      "exeSha256": "868e1fd24c626e4331fbb5cf705bfc18c3e780c665739d4501d465d88ec835b0",
+      "desktopDllSha256": "690ebf369493cd2c41dd74b3a185c55a59fe9867a044b0aaad4062b1239a9587",
+      "input": {
+        "twoDifferentJpegsShareBaseFilename": true,
+        "data": "synthetic",
+        "sourcePhotosUnmodified": true
+      },
+      "initialSharedRevision": 1,
+      "localVersionBeforeChoice": {
+        "id": "413fd664-aaa4-477c-9e00-4f093eeedbf8",
+        "name": "Local B proof",
+        "rating": 4,
+        "colorLabel": "蓝",
+        "versions": 2
+      },
+      "externalBeforeChoice": {
+        "revision": 2,
+        "variants": [
+          "27698d5e-3191-49d5-bd81-eb55f2aebd5a",
+          "413fd664-aaa4-477c-9e00-4f093eeedbf8",
+          "7271053c-b6c2-45b6-b8ee-5d17dd4ec30f"
+        ],
+        "selected": "7271053c-b6c2-45b6-b8ee-5d17dd4ec30f"
+      },
+      "sharedAfter": {
+        "revision": 3,
+        "variantIds": [
+          "27698d5e-3191-49d5-bd81-eb55f2aebd5a",
+          "413fd664-aaa4-477c-9e00-4f093eeedbf8",
+          "7271053c-b6c2-45b6-b8ee-5d17dd4ec30f",
+          "57f0ab54-436a-49f8-9f56-9755a591d256"
+        ],
+        "externalCompleteRecordsPreservedInOrder": true,
+        "selectedId": "57f0ab54-436a-49f8-9f56-9755a591d256",
+        "selectedName": "Local B proof · 本地保留",
+        "selectedRating": 4,
+        "selectedColorLabel": "蓝",
+        "selectedCopyOriginVersion": "413fd664-aaa4-477c-9e00-4f093eeedbf8",
+        "selectedCopyOriginMatchesCatalog": true,
+        "fileSha256Before": "408d93520769068476c92d1b7b15a96df12fc9063898effc976731af1c929688",
+        "fileSha256After": "40c24a1245abd978fbe78908bfb0ab2a0e590ffe6030393234b7ad4b5b90ab49"
+      },
+      "recovery": {
+        "fileCount": 1,
+        "repositoryRevision": 2,
+        "remoteVersions": 3,
+        "localVersions": 2,
+        "localSelected": "413fd664-aaa4-477c-9e00-4f093eeedbf8",
+        "remoteSelected": "7271053c-b6c2-45b6-b8ee-5d17dd4ec30f",
+        "unchangedAfterChoice": true,
+        "sha256": "b613becde36b58d6689232c22f847cfbb5104ebf2efb73450f658dd52906be2a"
+      },
+      "portableBefore": {
+        "activeTarget": "A",
+        "bRevision": 1,
+        "variantCount": 2,
+        "selectedVariant": "413fd664-aaa4-477c-9e00-4f093eeedbf8",
+        "selectedName": "Local B proof",
+        "rating": 4,
+        "colorLabel": "蓝",
+        "fileSha256": "0cad1becdc114a1856ee03039f4253022e503ed42a8713d140a4227c4b0084ba"
+      },
+      "portableImmediateAfter": {
+        "activeTarget": "A",
+        "bRevision": 1,
+        "variantCount": 2,
+        "selectedVariant": "413fd664-aaa4-477c-9e00-4f093eeedbf8",
+        "selectedName": "Local B proof",
+        "rating": 4,
+        "colorLabel": "蓝",
+        "fileSha256": "0cad1becdc114a1856ee03039f4253022e503ed42a8713d140a4227c4b0084ba"
+      },
+      "portableAfterNormalCloseWithoutSaveBatch": {
+        "activeTarget": "A",
+        "bRevision": 3,
+        "variantCount": 4,
+        "selectedVariant": "57f0ab54-436a-49f8-9f56-9755a591d256",
+        "selectedName": "Local B proof · 本地保留",
+        "rating": 4,
+        "colorLabel": "蓝",
+        "fileSha256": "992884f0aa45ecaab7788d73f174921f2be60ffa0e9e0c6d81a2e2aa01185d8a"
+      },
+      "portableAfterIndependentReopenResave": {
+        "activeTarget": "A",
+        "bRevision": 3,
+        "variantCount": 4,
+        "selectedVariant": "57f0ab54-436a-49f8-9f56-9755a591d256",
+        "selectedName": "Local B proof · 本地保留",
+        "rating": 4,
+        "colorLabel": "蓝",
+        "fileSha256": "992884f0aa45ecaab7788d73f174921f2be60ffa0e9e0c6d81a2e2aa01185d8a"
+      },
+      "guard": {
+        "privateBytesMax": 2147483648,
+        "osPeakWorkingSetBytesMax": 2147483648,
+        "pollDelayMs": 50
+      },
+      "processes": [
+        {
+          "role": "original",
+          "pid": 40404,
+          "exitCode": 0,
+          "STOP": false,
+          "privatePeakBytes": 467947520,
+          "osPeakWorkingSetBytes": 439283712,
+          "samples": 820
+        },
+        {
+          "role": "external",
+          "pid": 55984,
+          "exitCode": 0,
+          "STOP": false,
+          "privatePeakBytes": 464310272,
+          "osPeakWorkingSetBytes": 428584960,
+          "samples": 442
+        },
+        {
+          "role": "reopened",
+          "pid": 62668,
+          "exitCode": 0,
+          "STOP": false,
+          "privatePeakBytes": 465256448,
+          "osPeakWorkingSetBytes": 421396480,
+          "samples": 607
+        },
+        {
+          "role": "final",
+          "pid": 23592,
+          "exitCode": 0,
+          "STOP": false,
+          "privatePeakBytes": 465502208,
+          "osPeakWorkingSetBytes": 432295936,
+          "samples": 348
+        },
+        {
+          "role": "inspect-B",
+          "pid": 22848,
+          "exitCode": 0,
+          "STOP": false,
+          "privatePeakBytes": 471691264,
+          "osPeakWorkingSetBytes": 436330496,
+          "samples": 602
+        }
+      ],
+      "BSelectionAfterReopen": {
+        "activeTarget": "B",
+        "visibleVersionName": "Local B proof · 本地保留",
+        "versionId": "57f0ab54-436a-49f8-9f56-9755a591d256",
+        "persistedSelectedRating": 4,
+        "persistedSelectedColor": "蓝",
+        "sharedBytesStillSame": true
+      },
+      "selectionChecks": {
+        "localRecordsExactlyPresentInRemote": 1,
+        "localRecordCount": 2,
+        "expectedSelectedIdForChoice": "57f0ab54-436a-49f8-9f56-9755a591d256",
+        "sharedSelectedMatchesExpected": true,
+        "afterCloseWorkfileHadExpectedSelection": true,
+        "independentReopenHadExpectedSelection": true,
+        "reopenedAndActivatedBHadExpectedSelection": true,
+        "UINameForActiveB": "Local B proof · 本地保留"
+      }
+    },
+    {
+      "case": "fixed-identical",
+      "dialogButton": "将本地保留为新版本",
+      "version": "2.3.0+b8c183015d349acb53b6d92b7061396022528e7e",
+      "exeSha256": "868e1fd24c626e4331fbb5cf705bfc18c3e780c665739d4501d465d88ec835b0",
+      "desktopDllSha256": "690ebf369493cd2c41dd74b3a185c55a59fe9867a044b0aaad4062b1239a9587",
+      "input": {
+        "twoDifferentJpegsShareBaseFilename": true,
+        "data": "synthetic",
+        "sourcePhotosUnmodified": true
+      },
+      "initialSharedRevision": 1,
+      "localVersionBeforeChoice": {
+        "id": "5f2822c7-01f9-4db8-8fa0-c9e251e01d2c",
+        "name": "Initial B",
+        "rating": 0,
+        "colorLabel": null,
+        "versions": 2
+      },
+      "externalBeforeChoice": {
+        "revision": 2,
+        "variants": [
+          "b091b3fd-eacf-4d28-9cea-22a71bb6c970",
+          "5f2822c7-01f9-4db8-8fa0-c9e251e01d2c",
+          "790397c7-5ba3-4ef4-91b8-b8cac394acea"
+        ],
+        "selected": "790397c7-5ba3-4ef4-91b8-b8cac394acea"
+      },
+      "sharedAfter": {
+        "revision": 3,
+        "variantIds": [
+          "b091b3fd-eacf-4d28-9cea-22a71bb6c970",
+          "5f2822c7-01f9-4db8-8fa0-c9e251e01d2c",
+          "790397c7-5ba3-4ef4-91b8-b8cac394acea"
+        ],
+        "externalCompleteRecordsPreservedInOrder": true,
+        "selectedId": "5f2822c7-01f9-4db8-8fa0-c9e251e01d2c",
+        "selectedName": "Initial B",
+        "selectedRating": 0,
+        "selectedColorLabel": null,
+        "selectedCopyOriginVersion": null,
+        "selectedCopyOriginMatchesCatalog": false,
+        "fileSha256Before": "6d4547d96846ca9361f9e418eada47fb9b57bdf87e8a65ed681d5d7819ca4585",
+        "fileSha256After": "890c6e21d999b1384ed68f17d2e23477801f05ada1139498f8ea28273eec4666"
+      },
+      "recovery": {
+        "fileCount": 1,
+        "repositoryRevision": 2,
+        "remoteVersions": 3,
+        "localVersions": 2,
+        "localSelected": "5f2822c7-01f9-4db8-8fa0-c9e251e01d2c",
+        "remoteSelected": "790397c7-5ba3-4ef4-91b8-b8cac394acea",
+        "unchangedAfterChoice": true,
+        "sha256": "ba68aa8b0778c5675c012d91f314c9076d9c94c3ded218a2b40d6e352e51305a"
+      },
+      "portableBefore": {
+        "activeTarget": "A",
+        "bRevision": 1,
+        "variantCount": 2,
+        "selectedVariant": "5f2822c7-01f9-4db8-8fa0-c9e251e01d2c",
+        "selectedName": "Initial B",
+        "rating": 0,
+        "colorLabel": null,
+        "fileSha256": "60ec2f50be6c02fe2597b1597b20e434d27417790e7bbe5539ec1e4fa682f767"
+      },
+      "portableImmediateAfter": {
+        "activeTarget": "A",
+        "bRevision": 1,
+        "variantCount": 2,
+        "selectedVariant": "5f2822c7-01f9-4db8-8fa0-c9e251e01d2c",
+        "selectedName": "Initial B",
+        "rating": 0,
+        "colorLabel": null,
+        "fileSha256": "60ec2f50be6c02fe2597b1597b20e434d27417790e7bbe5539ec1e4fa682f767"
+      },
+      "portableAfterNormalCloseWithoutSaveBatch": {
+        "activeTarget": "A",
+        "bRevision": 3,
+        "variantCount": 3,
+        "selectedVariant": "5f2822c7-01f9-4db8-8fa0-c9e251e01d2c",
+        "selectedName": "Initial B",
+        "rating": 0,
+        "colorLabel": null,
+        "fileSha256": "c14c594d11e379713797f7aa2e4f39d40ae91208c694246e3c787de6694c2ca1"
+      },
+      "portableAfterIndependentReopenResave": {
+        "activeTarget": "A",
+        "bRevision": 3,
+        "variantCount": 3,
+        "selectedVariant": "5f2822c7-01f9-4db8-8fa0-c9e251e01d2c",
+        "selectedName": "Initial B",
+        "rating": 0,
+        "colorLabel": null,
+        "fileSha256": "c14c594d11e379713797f7aa2e4f39d40ae91208c694246e3c787de6694c2ca1"
+      },
+      "guard": {
+        "privateBytesMax": 2147483648,
+        "osPeakWorkingSetBytesMax": 2147483648,
+        "pollDelayMs": 50
+      },
+      "processes": [
+        {
+          "role": "original",
+          "pid": 50336,
+          "exitCode": 0,
+          "STOP": false,
+          "privatePeakBytes": 470945792,
+          "osPeakWorkingSetBytes": 443793408,
+          "samples": 780
+        },
+        {
+          "role": "external",
+          "pid": 61928,
+          "exitCode": 0,
+          "STOP": false,
+          "privatePeakBytes": 461111296,
+          "osPeakWorkingSetBytes": 436826112,
+          "samples": 421
+        },
+        {
+          "role": "reopened",
+          "pid": 62552,
+          "exitCode": 0,
+          "STOP": false,
+          "privatePeakBytes": 437248000,
+          "osPeakWorkingSetBytes": 419999744,
+          "samples": 568
+        },
+        {
+          "role": "final",
+          "pid": 59404,
+          "exitCode": 0,
+          "STOP": false,
+          "privatePeakBytes": 460283904,
+          "osPeakWorkingSetBytes": 417976320,
+          "samples": 250
+        },
+        {
+          "role": "inspect-B",
+          "pid": 40308,
+          "exitCode": 0,
+          "STOP": false,
+          "privatePeakBytes": 444858368,
+          "osPeakWorkingSetBytes": 427413504,
+          "samples": 507
+        }
+      ],
+      "BSelectionAfterReopen": {
+        "activeTarget": "B",
+        "visibleVersionName": "Initial B",
+        "versionId": "5f2822c7-01f9-4db8-8fa0-c9e251e01d2c",
+        "persistedSelectedRating": 0,
+        "persistedSelectedColor": null,
+        "sharedBytesStillSame": true
+      },
+      "selectionChecks": {
+        "localRecordsExactlyPresentInRemote": 2,
+        "localRecordCount": 2,
+        "expectedSelectedIdForChoice": "5f2822c7-01f9-4db8-8fa0-c9e251e01d2c",
+        "sharedSelectedMatchesExpected": true,
+        "afterCloseWorkfileHadExpectedSelection": true,
+        "independentReopenHadExpectedSelection": true,
+        "reopenedAndActivatedBHadExpectedSelection": true,
+        "UINameForActiveB": "Initial B"
+      }
+    }
+  ]
+}
