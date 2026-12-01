@@ -1,0 +1,246 @@
+{
+  "status": "PASS_ORDINARY_EXE_CONFIRMED_B_PERSISTS",
+  "sourceVersion": "2.3.0+53a29c1447be6345a13e327ba07a2e9c3f4cd436",
+  "workflowProjectId": "de6cc5a2-f60b-4371-bcc1-4737edafcb31",
+  "albumId": "4c3627f0-68a5-4dd1-8f7f-11892fa8d57b",
+  "albumSize": 2,
+  "lockVersion": 1,
+  "lockRevision": 5,
+  "source": {
+    "A": {
+      "photo": {
+        "bytes": 38692,
+        "sha256": "a5254a3cea2e7a66ef7f7ae50c785c4f244a2a7627d1bdfa7efb979947784b1f",
+        "dimensions": [
+          960,
+          640
+        ],
+        "backgroundRGB": [
+          174,
+          24,
+          36
+        ],
+        "decodedRgbSha256": "9cabbdf88e509a7822d2296d149c1627845e25a3b3e377f69367ab765e1312e7",
+        "iccBytes": 0,
+        "iccSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "targetId": "2e7f516b-99da-485e-a6bc-d15b71d90b24",
+      "selected": false,
+      "rating": 4
+    },
+    "B": {
+      "photo": {
+        "bytes": 60229,
+        "sha256": "0ac00f51ae100549d6bb90beb859d8f452368287870037fdf39bf1de66f67aec",
+        "dimensions": [
+          960,
+          640
+        ],
+        "backgroundRGB": [
+          11,
+          93,
+          166
+        ],
+        "decodedRgbSha256": "9da3693b464ef425c6bd513dcd79607709adbda3ec9996f2b374c6360e910db6",
+        "iccBytes": 0,
+        "iccSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "targetId": "3d892ae5-48f5-41f1-b75b-c034d74efe37",
+      "selected": true,
+      "rating": 0
+    }
+  },
+  "assets": {
+    "A": {
+      "onlineId": "5df5d80f-b68c-4a24-989b-2b3defe0bde2",
+      "targetId": "2e7f516b-99da-485e-a6bc-d15b71d90b24",
+      "prepared": {
+        "bytes": 15214,
+        "sha256": "3e49cae3f59e955d04e805bd58a86539dc95f3c2fdc0a078738c9da794450f3d",
+        "dimensions": [
+          960,
+          640
+        ],
+        "backgroundRGB": [
+          174,
+          24,
+          36
+        ],
+        "decodedRgbSha256": "a3001dcdde19f42de40142534850ad5409c320b9d9cc5a6df8ab49331c8efe7e",
+        "iccBytes": 0,
+        "iccSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "proxy": {
+        "bytes": 20749,
+        "sha256": "11bee699de4f2dadc1e82fd618dd2f3278998e95dda7db4cb1896c5c7fcfe25d",
+        "dimensions": [
+          960,
+          640
+        ],
+        "backgroundRGB": [
+          174,
+          24,
+          36
+        ],
+        "decodedRgbSha256": "f326e7c85e587c3937dc8e55dd318ea0650f50e5a04ee813dbd7124cd2c17c2e",
+        "iccBytes": 0,
+        "iccSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "B": {
+      "onlineId": "325de4d7-379e-4418-bbb4-d75e7f9690b5",
+      "targetId": "3d892ae5-48f5-41f1-b75b-c034d74efe37",
+      "prepared": {
+        "bytes": 57425,
+        "sha256": "d8a39e8064396ccd0a6281afdcde936b432ba704d2597158995f6a2694458942",
+        "dimensions": [
+          960,
+          640
+        ],
+        "backgroundRGB": [
+          11,
+          93,
+          166
+        ],
+        "decodedRgbSha256": "c97e9a7cc4915dd29f7e315d6f4f88eb2be152b30e6648cc7eacdc237966b583",
+        "iccBytes": 0,
+        "iccSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "proxy": {
+        "bytes": 27000,
+        "sha256": "0507cf9a5cdaf0b0d24361862a333ff7a8ebc6f05d6eaa093460f846a5c8d24b",
+        "dimensions": [
+          960,
+          640
+        ],
+        "backgroundRGB": [
+          11,
+          93,
+          166
+        ],
+        "decodedRgbSha256": "d9b85d072f64cd9e6c223d3d10e36eeb7e8857c3756cd17cc637b46bf6450c4f",
+        "iccBytes": 0,
+        "iccSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "desktopReadOnlyPreflightBeforeHuman": {
+    "count": 2,
+    "ids": [
+      "5df5d80f-b68c-4a24-989b-2b3defe0bde2",
+      "325de4d7-379e-4418-bbb4-d75e7f9690b5"
+    ],
+    "colors": [
+      [
+        174,
+        24,
+        36
+      ],
+      [
+        11,
+        93,
+        166
+      ]
+    ],
+    "mobileViewport": [
+      390,
+      844
+    ],
+    "anonymousDesktopChrome": "158.0.8127.38",
+    "locked": false,
+    "realPhone": false,
+    "BImageId": "325de4d7-379e-4418-bbb4-d75e7f9690b5",
+    "AImageId": "5df5d80f-b68c-4a24-989b-2b3defe0bde2"
+  },
+  "outputs": [
+    {
+      "phase": "first",
+      "bytes": 41055,
+      "sha256": "890a4328dc61d3b555b5e5827e66b9ef508713995b242e1437c99d0f8279b05c",
+      "dimensions": [
+        960,
+        640
+      ],
+      "backgroundRGB": [
+        11,
+        93,
+        166
+      ],
+      "decodedRgbSha256": "03a08a070a5e76b35ea7a8d24b8009f623ed49044c57e268c89015c25a951404",
+      "iccBytes": 3144,
+      "iccSha256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+      "maeChannelsToSource": {
+        "A": [
+          160.9685,
+          77.5685,
+          128.8817
+        ],
+        "B": [
+          0.352,
+          0.0925,
+          0.3121
+        ]
+      },
+      "exportId": "56173730-d6c1-4de3-b6d5-87abad2b4ae8",
+      "recipeVersion": "c0c9b67e-071b-4fd2-a1e8-528fb91c6b9f"
+    },
+    {
+      "phase": "second",
+      "bytes": 41055,
+      "sha256": "890a4328dc61d3b555b5e5827e66b9ef508713995b242e1437c99d0f8279b05c",
+      "dimensions": [
+        960,
+        640
+      ],
+      "backgroundRGB": [
+        11,
+        93,
+        166
+      ],
+      "decodedRgbSha256": "03a08a070a5e76b35ea7a8d24b8009f623ed49044c57e268c89015c25a951404",
+      "iccBytes": 3144,
+      "iccSha256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+      "maeChannelsToSource": {
+        "A": [
+          160.9685,
+          77.5685,
+          128.8817
+        ],
+        "B": [
+          0.352,
+          0.0925,
+          0.3121
+        ]
+      },
+      "exportId": "448f09e2-1438-4025-86b2-5136a4ad979c",
+      "recipeVersion": "c0c9b67e-071b-4fd2-a1e8-528fb91c6b9f"
+    }
+  ],
+  "ordinaryProcesses": [
+    {
+      "Id": 46044,
+      "ExitCode": 0,
+      "stopped": false,
+      "peak": 432484352
+    },
+    {
+      "Id": 18088,
+      "ExitCode": 0,
+      "stopped": false,
+      "peak": 418422784
+    }
+  ],
+  "archiveSHA256": "1d454e653af45a5cfa60dcda73abe57c164dc6b0e2b5a1bdead9f53075d8d78b",
+  "customerSelectionOnPhysicalPhone": true,
+  "deviceEvidence": "Human directly reports iPhone Safari confirmation. Server locked the matching new album; user agent and OS version not recorded.",
+  "fixture": "Synthetic 960x640 red square A, blue circle B; same filenames in two source directories. A rating 4 in seeded Studio workfile, normal product loaded and preserved it.",
+  "confirmedAtUtc": "2026-12-01T04:17:48.2757457+00:00",
+  "clientImageChoices": {
+    "5df5d80f-b68c-4a24-989b-2b3defe0bde2": false,
+    "325de4d7-379e-4418-bbb4-d75e7f9690b5": true
+  },
+  "selectionConfirmedOnce": true,
+  "sourceOfDevice": "User report: iPhone Safari. Server receipt is independent; no device model/OS attestation.",
+  "selectionPageWritesByVerifier": 0,
+  "archivedSelectionItems": 2
+}
