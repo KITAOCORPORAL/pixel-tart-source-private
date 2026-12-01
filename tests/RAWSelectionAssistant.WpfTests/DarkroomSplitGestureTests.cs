@@ -65,6 +65,20 @@ public sealed class DarkroomSplitGestureTests
                     Assert.AreEqual(expected, editor.SplitPosition, 1e-8);
                 }
                 page.ClearPhotoPointerDrag();
+                foreach (var edge in new[] { -.1, 1.1 })
+                {
+                    page.BeginPhotoPointerDrag(At(.5), () => true);
+                    Assert.IsTrue(page.MovePhotoSplitDrag(At(edge), true, true));
+                    page.ClearPhotoPointerDrag();
+                    Sample(view); // Lay out and draw the endpoint before checking the next hit.
+                    var insideHandle = new Point(edge < 0 ? 2 : size.Width - 2, size.Height / 2);
+                    Assert.AreSame(view, VisualTreeHelper.HitTest(view, insideHandle)?.VisualHit,
+                        $"WPF must hit the drawn handle just inside the viewport edge {edge}");
+                    page.BeginPhotoPointerDrag(insideHandle, () => true);
+                    Assert.IsTrue(page.MovePhotoSplitDrag(At(.5), true, true));
+                    Assert.AreEqual(.5, editor.SplitPosition, 1e-8);
+                    page.ClearPhotoPointerDrag();
+                }
                 Assert.IsFalse(page.MovePhotoSplitDrag(At(.9), true, true));
                 foreach (var (button, ownsCapture) in new[] { (false, true), (true, false) })
                 {
