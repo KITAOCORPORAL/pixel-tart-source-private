@@ -42,17 +42,38 @@ public sealed partial class MainViewModel
   if(rejection is not null){StatusMessage=rejection;return false;}
   var workflowId=ReferenceColorPage.WorkflowProjectId!.Value;
   var requestedName=ProjectName.Trim();
-  if(paths.Count==0||paths.Select(Path.GetFileName).Distinct(StringComparer.OrdinalIgnoreCase).Count()!=paths.Count)throw new InvalidOperationException("所选编辑结果存在同名冲突，请先分开处理，未创建相册。");
+  if(paths.Count==0){StatusMessage="没有可送选的照片。";return false;}
   if(!await SaveCurrentProjectAsync())return false;
   rejection=ValidateSelectionPreparation(workflowId);
   if(rejection is not null||ProjectName.Trim()!=requestedName){StatusMessage=rejection??"准备期间项目名已改变，请重试";return false;}
-  var folder=Path.Combine(AppDataPaths.OnlineSelectionDirectory,"Prepared",workflowId.ToString("N"),Guid.NewGuid().ToString("N"));Directory.CreateDirectory(folder);
-  var durable=new List<string>();
-  foreach(var source in paths){var destination=Path.Combine(folder,Path.GetFileName(source));File.Copy(source,destination,false);if(File.Exists(source+".kitao-export.json"))File.Copy(source+".kitao-export.json",destination+".kitao-export.json",false);durable.Add(destination);}
+  var folder=Path.Combine(AppDataPaths.OnlineSelectionDirectory,"Prepared",workflowId.ToString("N"),Guid.NewGuid().ToString("N"));
+  var durable=await CopyPreparedStudioTargetsAsync(paths,folder);
   OnlineSelectionPage.ProjectName=requestedName;OnlineSelectionPage.ClientName="客户";OnlineSelectionPage.TargetCountText=durable.Count.ToString();
   var created=await OnlineSelectionPage.CreateForWorkflowAsync(durable,workflowId);
   if(!created.Succeeded){StatusMessage=created.Message;return false;}
   NavigateToSurface("OnlineSelection");return true;
+ }
+ internal static async Task<IReadOnlyList<string>> CopyPreparedStudioTargetsAsync(IReadOnlyList<string> paths,string newBatchDirectory)
+ {
+  var targets=new HashSet<Guid>();
+  var plan=new List<(string Source,string Destination)>();
+  foreach(var source in paths)
+  {
+   await using var stream=File.OpenRead(source+".kitao-export.json");
+   var receipt=await JsonSerializer.DeserializeAsync<StudioExportReceipt>(stream);
+   if(receipt?.StudioTargetId is not Guid id||id==Guid.Empty||!targets.Add(id)||receipt.CompletionState!="Completed"||string.IsNullOrEmpty(receipt.SourceHash))
+    throw new InvalidDataException("送选结果身份无效，未创建相册。");
+   var name=Path.GetFileName(source);
+   if(string.IsNullOrEmpty(name)||name is "." or "..")throw new InvalidDataException("送选文件名无效。");
+   plan.Add((source,Path.Combine(newBatchDirectory,id.ToString("N"),name)));
+  }
+  foreach(var item in plan)
+  {
+   Directory.CreateDirectory(Path.GetDirectoryName(item.Destination)!);
+   File.Copy(item.Source,item.Destination,false);
+   File.Copy(item.Source+".kitao-export.json",item.Destination+".kitao-export.json",false);
+  }
+  return plan.Select(item=>item.Destination).ToArray();
  }
  private async Task<Guid> AcceptOnlineSelectionWorkflowAsync(SelectionProject selection,SelectionFinalResult result,IReadOnlyList<SelectionAsset> assets,string archive)
  {
