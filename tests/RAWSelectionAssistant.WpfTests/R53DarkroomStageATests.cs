@@ -163,12 +163,18 @@ namespace RAWSelectionAssistant.WpfTests;
             var panel = (FrameworkElement)view.FindName("RightPanel");
             var rail = (FrameworkElement)view.FindName("R53ParameterRail");
             var toggle = VisibleButton(view, b => Equals(b.ToolTip, "参数面板"));
+            var coveredCompact = false;
+            var coveredWideBelowOldCutoff = false;
             foreach (var width in new[] { 1399d, 1400d, 1439d, 1440d })
             {
                 view.Width = width;
                 shell.UpdateLayout();
-                Assert.AreEqual(width, view.ActualWidth, .01);
-                var initiallyOpen = width >= 1400;
+                // The rendered size is rounded to a physical pixel at the current DPI.
+                double actualWidth = view.ActualWidth;
+                Assert.AreEqual(width, actualWidth, 1 / VisualTreeHelper.GetDpi(view).DpiScaleX);
+                var initiallyOpen = actualWidth >= 1400;
+                coveredCompact |= !initiallyOpen;
+                coveredWideBelowOldCutoff |= initiallyOpen && actualWidth < 1440;
                 Assert.AreEqual(initiallyOpen, panel.IsVisible, $"Default at {width} DIP");
                 Assert.AreEqual(!initiallyOpen, rail.IsVisible);
                 Button OpenPanel() => VisibleButton(rail, b => AutomationProperties.GetName(b) == "打开参数面板");
@@ -181,6 +187,7 @@ namespace RAWSelectionAssistant.WpfTests;
                 Assert.AreEqual(initiallyOpen, panel.IsVisible, $"Second click at {width} DIP");
                 Assert.AreEqual(!initiallyOpen, rail.IsVisible);
             }
+            Assert.IsTrue(coveredCompact && coveredWideBelowOldCutoff, "Cover both layout regions on the actual DPI");
         }
         finally
         {
