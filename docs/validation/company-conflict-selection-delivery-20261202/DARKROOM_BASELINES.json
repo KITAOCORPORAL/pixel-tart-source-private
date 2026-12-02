@@ -1,0 +1,288 @@
+{
+  "cases": [
+    {
+      "scenario": "default-01",
+      "ordinaryVersion": "2.3.0+b8c183015d349acb53b6d92b7061396022528e7e",
+      "projectId": "82d09680-6176-445f-9f12-2756c77c24df",
+      "libraryId": "1dc3d6e9-175c-4a66-9b4c-23147a4084a4",
+      "assetIds": {
+        "A": "be438b11-89da-4217-a8e6-348bd85db8b7",
+        "B": "376b2251-d181-40b6-a0e9-03f0b2649081"
+      },
+      "darkroomTargetIds": {
+        "A": "c503c593-e6e7-4ade-80c4-fd43cb108512",
+        "B": "a764bb8f-71b2-4fdd-a0da-b5b70b006940"
+      },
+      "bothSourcesNamed": "FRAME.jpg",
+      "sourceFileSha256": {
+        "A": "a5254a3cea2e7a66ef7f7ae50c785c4f244a2a7627d1bdfa7efb979947784b1f",
+        "B": "0ac00f51ae100549d6bb90beb859d8f452368287870037fdf39bf1de66f67aec"
+      },
+      "libraryRating": {
+        "A": 4,
+        "B": 2
+      },
+      "localBeforeKeep": {
+        "id": "b3e303df-175b-4a56-8a32-f25d18e34ecc",
+        "exposureEV": 1.25
+      },
+      "externalWorkspace": {
+        "activeVariant": "4e68d21b-dbc4-466c-af99-f99cec85971c",
+        "exposureEV": -1.5,
+        "revision": 2
+      },
+      "sharedAfterDialog": {
+        "choice": "将本地保留为新版本",
+        "revision": 3,
+        "active": "0c450520-1e91-42c5-8f32-7a979ef93e64",
+        "name": "Local B proof · 本地保留",
+        "exposureEV": 1.25,
+        "origin": "b3e303df-175b-4a56-8a32-f25d18e34ecc",
+        "main": "b3e303df-175b-4a56-8a32-f25d18e34ecc",
+        "mainExplicit": false,
+        "mainExposureEV": -1.5
+      },
+      "recovery": {
+        "repositoryRevision": 2,
+        "localCount": 2,
+        "externalCount": 3
+      },
+      "portableReopen": {
+        "activePhoto": "A",
+        "activeBVersion": "0c450520-1e91-42c5-8f32-7a979ef93e64",
+        "catalogRevision": 3,
+        "sourceHash": "0ac00f51ae100549d6bb90beb859d8f452368287870037fdf39bf1de66f67aec",
+        "activeBExposureEV": 1.25,
+        "bothPhotosReadyToSend": true
+      },
+      "ordinaryControlExports": {
+        "external": {
+          "decodedRasterSha256": "e90a6e820bcdc364be13727b69fede257f54c653bf9880eda0ccfe4bd2298469",
+          "fileSha256": "67efba33dbdf0db56ed616df8c707367ec7dc8e6e8efcbea0102d74c87245cef",
+          "width": 960,
+          "height": 640,
+          "meanRGB": [
+            11.889383138020833,
+            59.39048665364583,
+            105.86600260416667
+          ],
+          "receiptVersion": "4e68d21b-dbc4-466c-af99-f99cec85971c",
+          "receiptSourceSha256": "0ac00f51ae100549d6bb90beb859d8f452368287870037fdf39bf1de66f67aec",
+          "receiptAssetId": "376b2251-d181-40b6-a0e9-03f0b2649081",
+          "format": "JPEG"
+        },
+        "local": {
+          "decodedRasterSha256": "0b47e17e2e7b665679f958fe396cd589a8feafd6889f18e4fa8e2940f0705d44",
+          "fileSha256": "1330e39e6df1eaeefb5785467929ff2de6217cea14dec77b57e72b269a5863fc",
+          "width": 960,
+          "height": 640,
+          "meanRGB": [
+            30.917037760416665,
+            137.23086751302083,
+            230.06234700520832
+          ],
+          "receiptVersion": "0c450520-1e91-42c5-8f32-7a979ef93e64",
+          "receiptSourceSha256": "0ac00f51ae100549d6bb90beb859d8f452368287870037fdf39bf1de66f67aec",
+          "receiptAssetId": "376b2251-d181-40b6-a0e9-03f0b2649081",
+          "format": "JPEG"
+        }
+      },
+      "controlMeanAbsoluteRGB": [
+        19.0276806640625,
+        77.840380859375,
+        124.19634440104167
+      ],
+      "controlsIdenticalDecoded": false,
+      "preparationEvidence": "Synthetic JPEG files with distinct content. Isolated named workflow records imported by the application, real SQLite .ptlibrary assets; initial version/session prepared using production storage APIs. Actual external ordinary EXE adds variant and saves; original ordinary EXE resolves KeepLocal. Normal close without Save Batch followed by independent ordinary reopen. Controls use visible export command, one B per control. Private source paths not included.",
+      "controlCaveat": "A control-local export describes observed generic selected-target output; in explicit-main case it intentionally demonstrates main versus active, and must not be used as retained-active pixel oracle.",
+      "guardByteLimits": {
+        "private": 2147483648,
+        "osPeakWorkingSet": 2147483648
+      },
+      "processes": [
+        {
+          "role": "original",
+          "pid": 25952,
+          "exitCode": 0,
+          "STOP": false,
+          "peakPrivateBytes": 446558208,
+          "osPeakWorkingSetBytes": 436473856
+        },
+        {
+          "role": "external",
+          "pid": 61584,
+          "exitCode": 0,
+          "STOP": false,
+          "peakPrivateBytes": 425402368,
+          "osPeakWorkingSetBytes": 449388544
+        },
+        {
+          "role": "reopened",
+          "pid": 7136,
+          "exitCode": 0,
+          "STOP": false,
+          "peakPrivateBytes": 440647680,
+          "osPeakWorkingSetBytes": 417345536
+        },
+        {
+          "role": "final",
+          "pid": 8644,
+          "exitCode": 0,
+          "STOP": false,
+          "peakPrivateBytes": 437243904,
+          "osPeakWorkingSetBytes": 408268800
+        },
+        {
+          "role": "local-control",
+          "pid": 33316,
+          "exitCode": 0,
+          "STOP": false,
+          "peakPrivateBytes": 431435776,
+          "osPeakWorkingSetBytes": 455454720
+        }
+      ]
+    },
+    {
+      "scenario": "explicit-01",
+      "ordinaryVersion": "2.3.0+b8c183015d349acb53b6d92b7061396022528e7e",
+      "projectId": "7256747a-89b9-43d1-95b8-f4e9c2089133",
+      "libraryId": "b793cdf5-1461-4e57-a1e5-896efeac70d7",
+      "assetIds": {
+        "A": "dc3803ce-f6b2-4e3c-8822-9ff90539977b",
+        "B": "a0c01b45-63f2-4a5b-a4f0-2aabd45a43ec"
+      },
+      "darkroomTargetIds": {
+        "A": "21f67dc2-af21-4889-bbec-f603033ef795",
+        "B": "778a4e74-d793-4e31-87df-7f6a75c6a77e"
+      },
+      "bothSourcesNamed": "FRAME.jpg",
+      "sourceFileSha256": {
+        "A": "a5254a3cea2e7a66ef7f7ae50c785c4f244a2a7627d1bdfa7efb979947784b1f",
+        "B": "0ac00f51ae100549d6bb90beb859d8f452368287870037fdf39bf1de66f67aec"
+      },
+      "libraryRating": {
+        "A": 4,
+        "B": 2
+      },
+      "localBeforeKeep": {
+        "id": "bae9e965-2c2a-4646-97fc-c487e5b5bd9b",
+        "exposureEV": 1.25
+      },
+      "externalWorkspace": {
+        "activeVariant": "cfff654c-ab1a-4d25-b262-46200c0e719d",
+        "exposureEV": -1.5,
+        "revision": 2
+      },
+      "sharedAfterDialog": {
+        "choice": "将本地保留为新版本",
+        "revision": 3,
+        "active": "bb65833e-7cd0-4bc4-a600-4940cab321b9",
+        "name": "Local B proof · 本地保留",
+        "exposureEV": 1.25,
+        "origin": "bae9e965-2c2a-4646-97fc-c487e5b5bd9b",
+        "main": "bae9e965-2c2a-4646-97fc-c487e5b5bd9b",
+        "mainExplicit": true,
+        "mainExposureEV": -1.5
+      },
+      "recovery": {
+        "repositoryRevision": 2,
+        "localCount": 2,
+        "externalCount": 3
+      },
+      "portableReopen": {
+        "activePhoto": "A",
+        "activeBVersion": "bb65833e-7cd0-4bc4-a600-4940cab321b9",
+        "catalogRevision": 3,
+        "sourceHash": "0ac00f51ae100549d6bb90beb859d8f452368287870037fdf39bf1de66f67aec",
+        "activeBExposureEV": 1.25,
+        "bothPhotosReadyToSend": true
+      },
+      "ordinaryControlExports": {
+        "external": {
+          "decodedRasterSha256": "e90a6e820bcdc364be13727b69fede257f54c653bf9880eda0ccfe4bd2298469",
+          "fileSha256": "67efba33dbdf0db56ed616df8c707367ec7dc8e6e8efcbea0102d74c87245cef",
+          "width": 960,
+          "height": 640,
+          "meanRGB": [
+            11.889383138020833,
+            59.39048665364583,
+            105.86600260416667
+          ],
+          "receiptVersion": "bae9e965-2c2a-4646-97fc-c487e5b5bd9b",
+          "receiptSourceSha256": "0ac00f51ae100549d6bb90beb859d8f452368287870037fdf39bf1de66f67aec",
+          "receiptAssetId": "a0c01b45-63f2-4a5b-a4f0-2aabd45a43ec",
+          "format": "JPEG"
+        },
+        "local": {
+          "decodedRasterSha256": "e90a6e820bcdc364be13727b69fede257f54c653bf9880eda0ccfe4bd2298469",
+          "fileSha256": "67efba33dbdf0db56ed616df8c707367ec7dc8e6e8efcbea0102d74c87245cef",
+          "width": 960,
+          "height": 640,
+          "meanRGB": [
+            11.889383138020833,
+            59.39048665364583,
+            105.86600260416667
+          ],
+          "receiptVersion": "bae9e965-2c2a-4646-97fc-c487e5b5bd9b",
+          "receiptSourceSha256": "0ac00f51ae100549d6bb90beb859d8f452368287870037fdf39bf1de66f67aec",
+          "receiptAssetId": "a0c01b45-63f2-4a5b-a4f0-2aabd45a43ec",
+          "format": "JPEG"
+        }
+      },
+      "controlMeanAbsoluteRGB": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "controlsIdenticalDecoded": true,
+      "preparationEvidence": "Synthetic JPEG files with distinct content. Isolated named workflow records imported by the application, real SQLite .ptlibrary assets; initial version/session prepared using production storage APIs. Actual external ordinary EXE adds variant and saves; original ordinary EXE resolves KeepLocal. Normal close without Save Batch followed by independent ordinary reopen. Controls use visible export command, one B per control. Private source paths not included.",
+      "controlCaveat": "A control-local export describes observed generic selected-target output; in explicit-main case it intentionally demonstrates main versus active, and must not be used as retained-active pixel oracle.",
+      "guardByteLimits": {
+        "private": 2147483648,
+        "osPeakWorkingSet": 2147483648
+      },
+      "processes": [
+        {
+          "role": "original",
+          "pid": 22580,
+          "exitCode": 0,
+          "STOP": false,
+          "peakPrivateBytes": 464392192,
+          "osPeakWorkingSetBytes": 440508416
+        },
+        {
+          "role": "external",
+          "pid": 59388,
+          "exitCode": 0,
+          "STOP": false,
+          "peakPrivateBytes": 429993984,
+          "osPeakWorkingSetBytes": 466739200
+        },
+        {
+          "role": "reopened",
+          "pid": 30796,
+          "exitCode": 0,
+          "STOP": false,
+          "peakPrivateBytes": 434151424,
+          "osPeakWorkingSetBytes": 407912448
+        },
+        {
+          "role": "final",
+          "pid": 42936,
+          "exitCode": 0,
+          "STOP": false,
+          "peakPrivateBytes": 423931904,
+          "osPeakWorkingSetBytes": 406777856
+        },
+        {
+          "role": "local-control",
+          "pid": 28960,
+          "exitCode": 0,
+          "STOP": false,
+          "peakPrivateBytes": 442372096,
+          "osPeakWorkingSetBytes": 468029440
+        }
+      ]
+    }
+  ]
+}

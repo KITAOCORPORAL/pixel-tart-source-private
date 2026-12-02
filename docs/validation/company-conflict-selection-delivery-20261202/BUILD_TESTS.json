@@ -1,0 +1,75 @@
+{
+  "source": "a532f94316bcd31ca674c54311a790b121170ec2",
+  "productVersion": "2.3.0+a532f94316bcd31ca674c54311a790b121170ec2",
+  "exeSha256": "472e11dbb645697c158fef6eca2cae1795ab18aa1106d366b7fb9123cb867f41",
+  "dllSha256": "13cc78c78dce2dc2d1ee5e461e03ac3415ecde3a1beaf1d50c5b2fb5f5b1c87e",
+  "sdk": "10.0.302",
+  "platform": "Windows x64",
+  "configuration": "Release",
+  "suites": [
+    {
+      "suite": "WPF selection and stored version",
+      "passed": 16,
+      "failed": 0,
+      "skipped": 0,
+      "tests": [
+        "CustomerExportRejectsMissingConfirmedPhotoAndDoesNotUseManualSelectionForEmptyResult",
+        "CustomerSeesActiveEditAndReceivesThosePixelsAfterSameIdEditAndReopen",
+        "DistinctNamesStillSelectOnlyBAndDirectImportsUseTheExactSource",
+        "FailedCustomerExportRetriesOriginalConfirmationButRejectsChangedSnapshotWithSameId",
+        "InvalidRemoteResultDoesNotReplaceSavedConfirmation (\"asset\")",
+        "InvalidRemoteResultDoesNotReplaceSavedConfirmation (\"lock\")",
+        "InvalidRemoteResultDoesNotReplaceSavedConfirmation (\"project\")",
+        "InvalidRemoteResultDoesNotReplaceSavedConfirmation (\"revision\")",
+        "InvalidRemoteResultDoesNotReplaceSavedConfirmation (\"time\")",
+        "InvalidRemoteResultDoesNotReplaceSavedConfirmation (\"version\")",
+        "RejectedPreparedHandoffIsAtomicForMissingSnapshotsWrongProjectsAndChangedPixels",
+        "RejectedSendUsesVisibleExistingDialogBeforeAnyRenderOrHandoff",
+        "SameNamedPublishedTargetsSurviveNewBatchesAndReturnOneCustomerChoice",
+        "SyncedOldWorkFileInspectsItsExactAlbumBeforePermittingUntypedExport",
+        "ValidConfirmedKnownIdsPersistAfterValidation",
+        "WorkFilePreservesSeparateConfirmedSnapshotAndRejectsCrossProjectOrSourceBindings"
+      ]
+    },
+    {
+      "suite": "WPF ordinary explicit main",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "tests": [
+        "MainVariantOutputAndDebouncedExistingSessionSaveUseSharedPipeline"
+      ]
+    },
+    {
+      "suite": "Core version and selection persistence",
+      "passed": 23,
+      "failed": 0,
+      "skipped": 0,
+      "tests": [
+        "BatchUndoOnlyContainsSuccesses",
+        "CasJournalUndoRedoAndBackgroundCannotOverwriteUserValues",
+        "CatalogPersistsOriginalMainRatingAndNodeLockWithoutChangingPixelParameters",
+        "CategorySyncPreservesMultipleRangesAndUnselectedNodesWithoutDuplicateIds",
+        "ConflictRecoveryClonesNeverCreateSecondOriginalOrMain",
+        "ConflictRecoveryDoesNotReuseACopyWithAnOlderRatingOrLabel",
+        "ContinuousCasUndoRedoUsesUpdatedVersionFences",
+        "CrossLibraryCopyIsExplicitIdempotentAndKeepsOrigin",
+        "DifferentSelectionCannotOverwriteExistingWorkflowIdentity",
+        "ExistingFreeProjectKeepsOneOriginalSourceAfterSelectionReturn",
+        "InvalidOriginalDeleteAndTwoMainsRejectWithoutChangingCatalog",
+        "LayoutRoundTripPreservesWidthsModesAndOldFilesRemainCompatible",
+        "LocalUndoAfterForeignEditDoesNotReviveOlderHistory",
+        "ManagedArtifactRecoveryRejectsTamperingAndIsRepeatable",
+        "OneSelectionCannotCreateASecondWorkflowProject",
+        "RecoveryRejectsForeignArtifactAndCancelOnlyDeletesOwnedBytes",
+        "RepeatedReturnDoesNotAddManagedSourceAndPreservesOtherUserSources",
+        "ReverseIdentitySurvivesRepositoryReopenAndOrdinarySave",
+        "SessionRejectsDuplicateTargetIdentityBeforeReplacingCurrentDocument",
+        "SessionRoundTripPreservesTargetsSelectionFiltersEngineAndProtectsAssetMetadata",
+        "SimilarUserPathOutsideManagedProjectBoundaryIsNotRemoved",
+        "StandaloneOnlineSelectionCanStillEstablishItsInitialSource",
+        "VersionConflictKeepsBothHistoriesAndCasRejectsStaleResolution"
+      ]
+    }
+  ]
+}
