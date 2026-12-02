@@ -1,0 +1,116 @@
+{
+  "status": "PASS_WATCH_TO_DESKTOP_CLIENT_TO_REOPEN_EXPORT",
+  "project": "04c93a75-e99a-404b-8eee-a8acea18f8ef",
+  "album": "70e3f08e-1d2d-4467-80d2-7f13e72b1961",
+  "version": 1,
+  "revision": 5,
+  "confirmedUtc": "2026-12-01T07:32:10.6248344+00:00",
+  "browser": "158.0.8127.38",
+  "browserViewport": [
+    1100,
+    780
+  ],
+  "physicalCamera": "NOT_RUN",
+  "physicalPhone": "NOT_RUN",
+  "archiveSHA256": "bb0b7bd80c0fdb42c1ffc8aaf260a305ea2afd5228ccaf497904c2c064396521",
+  "assets": {
+    "A": {
+      "tetherId": "1449258b-d737-4ac7-8914-4e3422637aa8",
+      "watchSession": "6c612c0e-42c5-494f-99d4-7ceb5e321a54",
+      "libraryId": "3e12d21b-5add-4ad9-909d-a507ba3da5c4",
+      "assetId": "30097124-bc65-41ff-85e6-47aeb396501c",
+      "sourceSHA256": "a5254a3cea2e7a66ef7f7ae50c785c4f244a2a7627d1bdfa7efb979947784b1f",
+      "rating": 4,
+      "studioTargetId": "f6767d33-e8bf-4d97-8f6a-494c0458e869",
+      "editVersion": "96cd86c1-4f12-2070-76d7-1c1dbe4ed4a1",
+      "onlineImage": "16b3bb10-a006-4234-b849-54e968864103",
+      "clientSelected": false
+    },
+    "B": {
+      "tetherId": "7162187b-450d-4817-9f86-88e8b451c75a",
+      "watchSession": "9c942353-858b-4773-8337-a9d055dafdee",
+      "libraryId": "3e12d21b-5add-4ad9-909d-a507ba3da5c4",
+      "assetId": "18745b4b-58d9-4659-aaaf-750fab15e894",
+      "sourceSHA256": "0ac00f51ae100549d6bb90beb859d8f452368287870037fdf39bf1de66f67aec",
+      "rating": 2,
+      "studioTargetId": "c5657e02-333e-41d7-8a4e-6e58d204de5f",
+      "editVersion": "cf50e287-b1e7-a712-7809-bfb1b3f0c405",
+      "onlineImage": "c266f333-9960-4141-9743-2187231965ad",
+      "clientSelected": true
+    }
+  },
+  "outputs": [
+    {
+      "phase": "first",
+      "exportId": "8fefe8a1-f860-4c8b-a939-c0c6bb45bd79",
+      "jpegBytes": 41055,
+      "sha256": "890a4328dc61d3b555b5e5827e66b9ef508713995b242e1437c99d0f8279b05c",
+      "decodedRGB": "03a08a070a5e76b35ea7a8d24b8009f623ed49044c57e268c89015c25a951404",
+      "dimensions": [
+        960,
+        640
+      ],
+      "iccBytes": 3144,
+      "iccSHA256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+      "meanAbsoluteRGBToSource": {
+        "A": [
+          160.9685,
+          77.5685,
+          128.8817
+        ],
+        "B": [
+          0.352,
+          0.0925,
+          0.3121
+        ]
+      }
+    },
+    {
+      "phase": "second",
+      "exportId": "ae11476a-b9df-4ca6-a464-36fb656192a3",
+      "jpegBytes": 41055,
+      "sha256": "890a4328dc61d3b555b5e5827e66b9ef508713995b242e1437c99d0f8279b05c",
+      "decodedRGB": "03a08a070a5e76b35ea7a8d24b8009f623ed49044c57e268c89015c25a951404",
+      "dimensions": [
+        960,
+        640
+      ],
+      "iccBytes": 3144,
+      "iccSHA256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+      "meanAbsoluteRGBToSource": {
+        "A": [
+          160.9685,
+          77.5685,
+          128.8817
+        ],
+        "B": [
+          0.352,
+          0.0925,
+          0.3121
+        ]
+      }
+    }
+  ],
+  "processes": [
+    {
+      "step": "first",
+      "pid": 58072,
+      "version": "2.3.0+53a29c1447be6345a13e327ba07a2e9c3f4cd436",
+      "exeSHA256": "2b1d98665a2126b990373c770e2305734c48b6978aa74d0b4471e2ba11b14f63",
+      "exitCode": 0,
+      "privatePeak": 1138536448,
+      "workingSetPeak": 1140174848,
+      "stop": false
+    },
+    {
+      "step": "reopen",
+      "pid": 52972,
+      "version": "2.3.0+53a29c1447be6345a13e327ba07a2e9c3f4cd436",
+      "exeSHA256": "2b1d98665a2126b990373c770e2305734c48b6978aa74d0b4471e2ba11b14f63",
+      "exitCode": 0,
+      "privatePeak": 435228672,
+      "workingSetPeak": 448413696,
+      "stop": false
+    }
+  ]
+}
