@@ -1,0 +1,84 @@
+{
+  "status": "LEGACY_EXPORT_SAFELY_BLOCKED_NEW_SAME_PROJECT_CONFIRMATION_CANNOT_SYNC",
+  "source": "a532f94316bcd31ca674c54311a790b121170ec2",
+  "exeSHA256": "472e11dbb645697c158fef6eca2cae1795ab18aa1106d366b7fb9123cb867f41",
+  "dllSHA256": "13cc78c78dce2dc2d1ee5e461e03ac3415ecde3a1beaf1d50c5b2fb5f5b1c87e",
+  "projectId": "7256747a-89b9-43d1-95b8-f4e9c2089133",
+  "oldAlbum": {
+    "id": "7fb7f558-d00d-4aac-8541-aa9437304e99",
+    "version": 1,
+    "revision": 5,
+    "locked": true,
+    "canonicalCloudRecordUnchanged": true,
+    "desktopLockedResultUnchanged": true,
+    "archiveSHA256": "0e34026858cf8b56b3f3f813e0f003f7797fa7c4e28f2e50952170cbec867c04",
+    "confirmedB": "84a31466-8d5b-47f5-b5c0-e2a26520da79"
+  },
+  "newAlbum": {
+    "id": "cb266297-f77c-4f3c-9544-978e4bd22b50",
+    "version": 1,
+    "revision": 4,
+    "locked": true,
+    "onlyB": "ae9e7016-a08d-41c3-8c0b-c02cdde23b44",
+    "freshRenderVersion": "bb65833e-7cd0-4bc4-a600-4940cab321b9",
+    "freshPreparedWorkflowId": "7256747a-89b9-43d1-95b8-f4e9c2089133",
+    "browserPreviewMAEToRetained": 0.3579085286458333
+  },
+  "normalMenuOffscreen": false,
+  "oldExportMessage": "此工作文件尚无客户确认的冻结版本。请打开对应锁定相册，重新同步后再导出；旧送选回执无法验证时不会改用当前主变体。",
+  "newSyncMessage": "结果同步未完成，已确认结果和原片保留：归片项目关联不属于此选片项目，未覆盖。请核对相册后重新同步。",
+  "newExportMessage": "归片项目关联不属于此选片项目，未覆盖。请核对相册后重新同步。",
+  "oldSelectionAndRenderStateUnchanged": true,
+  "savedBlockReason": "归片项目关联不属于此选片项目，未覆盖。请核对相册后重新同步。",
+  "priorOutputHistory": [
+    {
+      "phase": "first",
+      "task": "4546e6a7-0316-4929-8258-4184391a76f3",
+      "targetVersion": "bae9e965-2c2a-4646-97fc-c487e5b5bd9b",
+      "imageSHA256": "67efba33dbdf0db56ed616df8c707367ec7dc8e6e8efcbea0102d74c87245cef",
+      "sidecarSHA256": "86236d9b3f85007d41c53d95b0461b4ae5af9223220ab8dab8e848f6a4d82d8c",
+      "managedTaskSHA256": "86236d9b3f85007d41c53d95b0461b4ae5af9223220ab8dab8e848f6a4d82d8c"
+    },
+    {
+      "phase": "second",
+      "task": "474579ce-f2b0-411f-9024-b8fd34d0101e",
+      "targetVersion": "bae9e965-2c2a-4646-97fc-c487e5b5bd9b",
+      "imageSHA256": "67efba33dbdf0db56ed616df8c707367ec7dc8e6e8efcbea0102d74c87245cef",
+      "sidecarSHA256": "64a5f1369eeb958f59f5f5fb7871179d59bc9ff22000aeee337ac1818582f2bc",
+      "managedTaskSHA256": "64a5f1369eeb958f59f5f5fb7871179d59bc9ff22000aeee337ac1818582f2bc"
+    }
+  ],
+  "targets": {
+    "A": {
+      "targetId": "21f67dc2-af21-4889-bbec-f603033ef795",
+      "assetId": "dc3803ce-f6b2-4e3c-8822-9ff90539977b",
+      "activeVersion": "61a97e0d-a4b7-418a-bbd5-83e8ddb4fa8e",
+      "sourceSHA256": "a5254a3cea2e7a66ef7f7ae50c785c4f244a2a7627d1bdfa7efb979947784b1f",
+      "rating": 4,
+      "selected": false,
+      "variantStateCanonicalSHA256": "ecf15cdd990a5ed0b556b52375f23f951606bfa0542704fe8c253ff004837a1f"
+    },
+    "B": {
+      "targetId": "778a4e74-d793-4e31-87df-7f6a75c6a77e",
+      "assetId": "a0c01b45-63f2-4a5b-a4f0-2aabd45a43ec",
+      "activeVersion": "bb65833e-7cd0-4bc4-a600-4940cab321b9",
+      "sourceSHA256": "0ac00f51ae100549d6bb90beb859d8f452368287870037fdf39bf1de66f67aec",
+      "rating": 2,
+      "selected": true,
+      "variantStateCanonicalSHA256": "b8fb0075891f26d48741bd50b1ad0f08d57c89dafe36bc78f3a0fb4137c8a3c6"
+    }
+  },
+  "newExportCount": 0,
+  "workfileDonorSHA256": "715d976980871989a040e292c107a17f1b7de058d7cc1b0333e679243e0cabc5",
+  "workfileAfterRejectionSHA256": "5a28529df26e10b792c8a2e6393ee02d2459283d62612c8f3a79076d0c8e9c0f",
+  "productProcess": {
+    "Id": 24344,
+    "ExitCode": 0,
+    "stop": false,
+    "samples": 1050,
+    "peakPrivateBytes": 547602432,
+    "osPeakWorkingSetBytes": 554795008
+  },
+  "client": "fresh desktop Chrome",
+  "realPhone": false
+}

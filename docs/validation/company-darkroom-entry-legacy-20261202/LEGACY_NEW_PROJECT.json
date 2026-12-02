@@ -1,0 +1,84 @@
+{
+  "status": "SEPARATE_PROJECT_REBUILT_SINGLE_EXPOSURE_CONFIRMED_AND_DELIVERED",
+  "sourceSHA": "a532f94316bcd31ca674c54311a790b121170ec2",
+  "originalProject": "7256747a-89b9-43d1-95b8-f4e9c2089133",
+  "newProject": "e9818bd4-52fe-435c-8c24-cdcadf6882ca",
+  "newProjectNamed": true,
+  "oldPortableCopyWithNewProject": {
+    "productLoggedReason": "工作文件不属于指定项目。",
+    "stage": "08 Workspace",
+    "code": "PT-START-0008",
+    "startupReachedWorkspace": false,
+    "capturedVisibleDialog": false,
+    "processExitCode": 0
+  },
+  "sourceContentUnchangedSHA256": "0ac00f51ae100549d6bb90beb859d8f452368287870037fdf39bf1de66f67aec",
+  "oldRenderVersion": "bb65833e-7cd0-4bc4-a600-4940cab321b9",
+  "newTarget": "acb6fbab-14e2-41dc-80e4-82ed6c4e6256",
+  "newRenderVersion": "cf50e287-b1e7-a712-7809-bfb1b3f0c405",
+  "oldProjectEdited": false,
+  "oldProjectCopiedEditsAutomatically": false,
+  "historyAndRatingsTransferred": false,
+  "newReconstructedEffect": {
+    "before": 0,
+    "after": 1.25,
+    "id": "CompactStudioSlider-BasicTone-exposure"
+  },
+  "newAlbum": {
+    "id": "1725545b-ce64-4490-99f2-251c143914cd",
+    "version": 1,
+    "revision": 4,
+    "locked": true,
+    "onlyBOnlineId": "be63156d-626a-4757-a253-d8d30d6ea545",
+    "browserProxyMeanRGBToPriorRetained": 0.3579085286458333
+  },
+  "normalVisibleExportMenuCount": 2,
+  "outputs": [
+    {
+      "phase": "first",
+      "target": "acb6fbab-14e2-41dc-80e4-82ed6c4e6256",
+      "version": "cf50e287-b1e7-a712-7809-bfb1b3f0c405",
+      "taskId": "77b1cb7a-2f34-424e-b6e9-7401bb89f6c9",
+      "imageSHA256": "1330e39e6df1eaeefb5785467929ff2de6217cea14dec77b57e72b269a5863fc",
+      "rgbSHA256": "0b47e17e2e7b665679f958fe396cd589a8feafd6889f18e4fa8e2940f0705d44",
+      "meanAbsoluteErrorRGBToPriorRetained": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "phase": "second",
+      "target": "acb6fbab-14e2-41dc-80e4-82ed6c4e6256",
+      "version": "cf50e287-b1e7-a712-7809-bfb1b3f0c405",
+      "taskId": "3c4346e6-d358-4ebf-81c4-dfbd493826e7",
+      "imageSHA256": "1330e39e6df1eaeefb5785467929ff2de6217cea14dec77b57e72b269a5863fc",
+      "rgbSHA256": "0b47e17e2e7b665679f958fe396cd589a8feafd6889f18e4fa8e2940f0705d44",
+      "meanAbsoluteErrorRGBToPriorRetained": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "processes": [
+    {
+      "step": "newproject",
+      "pid": 64948,
+      "peakPrivate": 675176448,
+      "peakWorkingSet": 673476608,
+      "exit": 0,
+      "stop": false
+    },
+    {
+      "step": "deliver_only",
+      "pid": 27304,
+      "peakPrivate": 453582848,
+      "peakWorkingSet": 455659520,
+      "exit": 0,
+      "stop": false
+    }
+  ],
+  "originalFileSHA256": "715d976980871989a040e292c107a17f1b7de058d7cc1b0333e679243e0cabc5",
+  "newFileSHA256": "01d9faac848515f4880d59b32b355580c4f605611387716e59e3e75177261aba"
+}

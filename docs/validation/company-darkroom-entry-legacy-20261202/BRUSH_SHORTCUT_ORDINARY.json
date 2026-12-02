@@ -1,0 +1,118 @@
+{
+  "feature": "PhotoGradePage ordinary B brush keyboard routing",
+  "verifiedDate": "2026-12-02",
+  "userRoute": "Open the synthetic single-target project through ordinary studio resume, then invoke 新照片调色页 V1. Initial mode 选择. Focus 前后对比, press H, B down, B up, ], [, backslash twice. Refocus toolbar, press V, focus 搜索资源, type b. Close normally.",
+  "inputMethod": "Two fresh named noninput Windows desktops, never switched to screen. UI Automation verified toolbar/search focus; native focus HWND checked before every targeted WM_KEYDOWN/WM_KEYUP; H and literal text are independent controls. No physical input.",
+  "syntheticJpegSha256": "0ac00f51ae100549d6bb90beb859d8f452368287870037fdf39bf1de66f67aec",
+  "syntheticFixture": "960 x 640 RGB JPEG. Single selected target; seeded BasicTone exposure +1.25 in active version Initial A; no strokes drawn.",
+  "driverSourceSha256": "9967ee0e7b35ba410068a8a77743c22f7a45d8ccd26e301d46133646b50602f2",
+  "driverDllSha256": "1509135a2100de177d898ab60429b7f8e39742e8e15237908a12ad5cffb02b01",
+  "memoryLimitBytesEach": 2147483648,
+  "rows": [
+    {
+      "phase": "before",
+      "productSourceCommit": "a532f94316bcd31ca674c54311a790b121170ec2",
+      "productVersion": "2.3.0+a532f94316bcd31ca674c54311a790b121170ec2",
+      "exeSha256": "472e11dbb645697c158fef6eca2cae1795ab18aa1106d366b7fb9123cb867f41",
+      "dllSha256": "13cc78c78dce2dc2d1ee5e461e03ac3415ecde3a1beaf1d50c5b2fb5f5b1c87e",
+      "appProcessId": 66228,
+      "nativeWindowOwnedAndFocused": true,
+      "toolbarHadKeyboardFocus": true,
+      "initialTool": "选择",
+      "afterH": "抓手",
+      "whileBDown": "抓手",
+      "afterBUp": "抓手",
+      "maskSizeBeforeCloseThenOpenBracket": [
+        null,
+        null,
+        null
+      ],
+      "maskSizeVisible": false,
+      "maskSizeSliderEnabled": null,
+      "afterBackslashToolLabels": [
+        "抓手",
+        "抓手"
+      ],
+      "searchFieldHadKeyboardFocus": true,
+      "textBeforeAndAfter": [
+        "",
+        "b"
+      ],
+      "toolBeforeAndAfterText": [
+        "选择",
+        "选择"
+      ],
+      "exposureBeforeAndAfter": [
+        "1.25",
+        "1.25"
+      ],
+      "afterExitSession": {
+        "activeVersionStillInitialA": true,
+        "nodeCount": 1,
+        "exposure": 1.25,
+        "noLocalMask": true
+      },
+      "normalExit": true,
+      "watchdogTriggered": false,
+      "memorySamples": 834,
+      "peakPrivateBytes": 452861952,
+      "osPeakWorkingSetBytes": 412311552,
+      "keyboardReceiptSha256": "3065a49cff241fe942cf6127b1ca2179fad68ebb9af34d7c0ca622baf07febd4"
+    },
+    {
+      "phase": "after",
+      "productSourceCommit": "1a87c4b7ad1769221369d7af807ce2b0e662c79d",
+      "productVersion": "2.3.0+1a87c4b7ad1769221369d7af807ce2b0e662c79d",
+      "exeSha256": "f4b46809b891e814136f5f61e621472692d1c6cbde39a455c4c8f66703aa9c3c",
+      "dllSha256": "b6a31c368549436f9887e06d3b75dc3c6fa7d30a2d6061a817d98f60260438b9",
+      "appProcessId": 48316,
+      "nativeWindowOwnedAndFocused": true,
+      "toolbarHadKeyboardFocus": true,
+      "initialTool": "选择",
+      "afterH": "抓手",
+      "whileBDown": "画笔 · 局部蒙版",
+      "afterBUp": "画笔 · 局部蒙版",
+      "maskSizeBeforeCloseThenOpenBracket": [
+        0.08,
+        0.1,
+        0.08000000000000002
+      ],
+      "maskSizeVisible": true,
+      "maskSizeSliderEnabled": false,
+      "afterBackslashToolLabels": [
+        "画笔 · 局部蒙版",
+        "画笔 · 局部蒙版"
+      ],
+      "searchFieldHadKeyboardFocus": true,
+      "textBeforeAndAfter": [
+        "",
+        "b"
+      ],
+      "toolBeforeAndAfterText": [
+        "选择",
+        "选择"
+      ],
+      "exposureBeforeAndAfter": [
+        "1.25",
+        "1.25"
+      ],
+      "afterExitSession": {
+        "activeVersionStillInitialA": true,
+        "nodeCount": 1,
+        "exposure": 1.25,
+        "noLocalMask": true
+      },
+      "normalExit": true,
+      "watchdogTriggered": false,
+      "memorySamples": 935,
+      "peakPrivateBytes": 439369728,
+      "osPeakWorkingSetBytes": 440250368,
+      "keyboardReceiptSha256": "9b8f8c7334132e51ea806e5bb5a157859c92351cf956c2d4a8a8d236179ca1a6"
+    }
+  ],
+  "limitations": [
+    "On the private desktop PrintWindow returned all-black viewport samples, including both backslash states. Ordinary tool labels alone do not prove original/processed pixels. The routed WPF test covers effective mode separately.",
+    "In ordinary builds local compositing is disabled; the mask size display changed on bracket keys, but this does not certify paint output.",
+    "No physical keyboard, mouse, private company photographs, or active user desktop involved."
+  ]
+}

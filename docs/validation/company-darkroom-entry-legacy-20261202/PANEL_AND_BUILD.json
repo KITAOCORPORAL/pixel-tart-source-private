@@ -1,0 +1,311 @@
+{
+  "frozenRelease": {
+    "source": "1a87c4b7ad1769221369d7af807ce2b0e662c79d",
+    "productVersion": "2.3.0+1a87c4b7ad1769221369d7af807ce2b0e662c79d",
+    "exeSha256": "f4b46809b891e814136f5f61e621472692d1c6cbde39a455c4c8f66703aa9c3c",
+    "dllSha256": "b6a31c368549436f9887e06d3b75dc3c6fa7d30a2d6061a817d98f60260438b9",
+    "sdk": "10.0.302",
+    "configuration": "Release",
+    "runtime": "win-x64",
+    "ordinary": true
+  },
+  "unitTestSource": "a8895f0f20cad10f5e8e4d0baf0753da1d935374",
+  "unitTests": [
+    {
+      "suite": "R53DarkroomStageATests",
+      "total": 12,
+      "passed": 12,
+      "failed": 0,
+      "notExecuted": 0
+    },
+    {
+      "suite": "ConfirmedStudioSelectionTests + CustomerConfirmedRenderTests",
+      "total": 8,
+      "passed": 8,
+      "failed": 0,
+      "notExecuted": 0
+    }
+  ],
+  "ordinaryPanel": {
+    "input": "UI Automation invoked real, on-screen-in-their-own-desktop WPF buttons in a separate non-input Windows desktop using a synthetic JPEG, one isolated runtime root per run.",
+    "measurement": "Physical size via DPI-aware GetWindowRect/GetClientRect, Windows 144 DPI. Bounds in the wide cases are of the comparison button, not the full viewport. WPF covers viewport width and position independently.",
+    "breakpointObservation": "Same driver waits for two consecutive coherent UIA observations after each click on the before/after boundary and compact control. Two older diagnostic snapshots were excluded from the paired measurement.",
+    "memoryStopBytesEach": 2147483648,
+    "runs": [
+      {
+        "case": "before-edge-1460",
+        "productSource": "a532f94316bcd31ca674c54311a790b121170ec2",
+        "productVersion": "2.3.0+a532f94316bcd31ca674c54311a790b121170ec2",
+        "exeSha256": "472e11dbb645697c158fef6eca2cae1795ab18aa1106d366b7fb9123cb867f41",
+        "dllSha256": "13cc78c78dce2dc2d1ee5e461e03ac3415ecde3a1beaf1d50c5b2fb5f5b1c87e",
+        "state": {
+          "mode": "boundary",
+          "metrics": {
+            "title": "Kitao Studio 光镜",
+            "windowWidthPx": 2190,
+            "windowHeightPx": 1268,
+            "nativeClientWidthPx": 2190,
+            "nativeClientHeightPx": 1268,
+            "dpi": 144,
+            "scalingPercent": 150,
+            "windowWidthDip": 1460,
+            "nativeClientWidthDip": 1460
+          },
+          "initial": true,
+          "railInitial": false,
+          "initialBounds": [
+            2072,
+            65,
+            39,
+            36
+          ],
+          "afterOne": true,
+          "railOne": false,
+          "afterTwo": true,
+          "railTwo": false,
+          "firstClickFlipped": false,
+          "secondClickRestored": false,
+          "secondClickName": "参数面板"
+        },
+        "process": {
+          "Id": 33368,
+          "ExitCode": 0,
+          "stop": false,
+          "samples": 810,
+          "peakPrivateBytes": 429641728,
+          "osPeakWorkingSetBytes": 410308608
+        }
+      },
+      {
+        "case": "after-edge-1460",
+        "productSource": "1a87c4b7ad1769221369d7af807ce2b0e662c79d",
+        "productVersion": "2.3.0+1a87c4b7ad1769221369d7af807ce2b0e662c79d",
+        "exeSha256": "f4b46809b891e814136f5f61e621472692d1c6cbde39a455c4c8f66703aa9c3c",
+        "dllSha256": "b6a31c368549436f9887e06d3b75dc3c6fa7d30a2d6061a817d98f60260438b9",
+        "state": {
+          "mode": "boundary",
+          "metrics": {
+            "title": "Kitao Studio 光镜",
+            "windowWidthPx": 2190,
+            "windowHeightPx": 1268,
+            "nativeClientWidthPx": 2190,
+            "nativeClientHeightPx": 1268,
+            "dpi": 144,
+            "scalingPercent": 150,
+            "windowWidthDip": 1460,
+            "nativeClientWidthDip": 1460
+          },
+          "initial": true,
+          "railInitial": false,
+          "initialBounds": [
+            2072,
+            65,
+            39,
+            36
+          ],
+          "afterOne": false,
+          "railOne": true,
+          "afterTwo": true,
+          "railTwo": false,
+          "firstClickFlipped": true,
+          "secondClickRestored": true,
+          "secondClickName": "打开参数面板"
+        },
+        "process": {
+          "Id": 59556,
+          "ExitCode": 0,
+          "stop": false,
+          "samples": 773,
+          "peakPrivateBytes": 436682752,
+          "osPeakWorkingSetBytes": 404774912
+        }
+      },
+      {
+        "case": "after-compact-1410",
+        "productSource": "1a87c4b7ad1769221369d7af807ce2b0e662c79d",
+        "productVersion": "2.3.0+1a87c4b7ad1769221369d7af807ce2b0e662c79d",
+        "exeSha256": "f4b46809b891e814136f5f61e621472692d1c6cbde39a455c4c8f66703aa9c3c",
+        "dllSha256": "b6a31c368549436f9887e06d3b75dc3c6fa7d30a2d6061a817d98f60260438b9",
+        "state": {
+          "mode": "boundary",
+          "metrics": {
+            "title": "Kitao Studio 光镜",
+            "windowWidthPx": 2115,
+            "windowHeightPx": 1268,
+            "nativeClientWidthPx": 2115,
+            "nativeClientHeightPx": 1268,
+            "dpi": 144,
+            "scalingPercent": 150,
+            "windowWidthDip": 1410,
+            "nativeClientWidthDip": 1410
+          },
+          "initial": false,
+          "railInitial": true,
+          "initialBounds": [
+            1997,
+            65,
+            39,
+            36
+          ],
+          "afterOne": true,
+          "railOne": false,
+          "afterTwo": false,
+          "railTwo": true,
+          "firstClickFlipped": true,
+          "secondClickRestored": true,
+          "secondClickName": "参数面板"
+        },
+        "process": {
+          "Id": 22112,
+          "ExitCode": 0,
+          "stop": false,
+          "samples": 711,
+          "peakPrivateBytes": 434810880,
+          "osPeakWorkingSetBytes": 416776192
+        }
+      },
+      {
+        "case": "before-wide-1690",
+        "productSource": "a532f94316bcd31ca674c54311a790b121170ec2",
+        "productVersion": "2.3.0+a532f94316bcd31ca674c54311a790b121170ec2",
+        "exeSha256": "472e11dbb645697c158fef6eca2cae1795ab18aa1106d366b7fb9123cb867f41",
+        "dllSha256": "13cc78c78dce2dc2d1ee5e461e03ac3415ecde3a1beaf1d50c5b2fb5f5b1c87e",
+        "state": {
+          "mode": "wide",
+          "metrics": {
+            "title": "Kitao Studio 光镜",
+            "windowWidthPx": 2535,
+            "windowHeightPx": 1268,
+            "nativeClientWidthPx": 2535,
+            "nativeClientHeightPx": 1268,
+            "dpi": 144,
+            "scalingPercent": 150,
+            "windowWidthDip": 1690,
+            "nativeClientWidthDip": 1690
+          },
+          "initial": true,
+          "railInitial": false,
+          "inspectorMetrics": {
+            "title": "光镜 · 专注色彩检查 · 返回主图",
+            "windowWidthPx": 930,
+            "windowHeightPx": 810,
+            "nativeClientWidthPx": 908,
+            "nativeClientHeightPx": 754,
+            "dpi": 144,
+            "scalingPercent": 150,
+            "windowWidthDip": 620,
+            "nativeClientWidthDip": 605.3333333333334
+          },
+          "owned": true,
+          "mainStillEnabled": true,
+          "compareButtonBefore": [
+            1989,
+            1033,
+            95,
+            36
+          ],
+          "openCompare": [
+            1989,
+            1033,
+            95,
+            36
+          ],
+          "afterReturn": [
+            1989,
+            1033,
+            95,
+            36
+          ],
+          "closedViaReturn": true,
+          "collapsed": {
+            "visible3D": false,
+            "visibleRail": true
+          },
+          "restoredVisible3D": true,
+          "restoredVisibleRail": false,
+          "invokedGenerateFromCurrentImageButton": true,
+          "pointCloudPixelsVerified": false
+        },
+        "process": {
+          "Id": 60444,
+          "ExitCode": 0,
+          "stop": false,
+          "samples": 649,
+          "peakPrivateBytes": 440971264,
+          "osPeakWorkingSetBytes": 435769344
+        }
+      },
+      {
+        "case": "after-wide-1690",
+        "productSource": "1a87c4b7ad1769221369d7af807ce2b0e662c79d",
+        "productVersion": "2.3.0+1a87c4b7ad1769221369d7af807ce2b0e662c79d",
+        "exeSha256": "f4b46809b891e814136f5f61e621472692d1c6cbde39a455c4c8f66703aa9c3c",
+        "dllSha256": "b6a31c368549436f9887e06d3b75dc3c6fa7d30a2d6061a817d98f60260438b9",
+        "state": {
+          "mode": "wide",
+          "metrics": {
+            "title": "Kitao Studio 光镜",
+            "windowWidthPx": 2535,
+            "windowHeightPx": 1268,
+            "nativeClientWidthPx": 2535,
+            "nativeClientHeightPx": 1268,
+            "dpi": 144,
+            "scalingPercent": 150,
+            "windowWidthDip": 1690,
+            "nativeClientWidthDip": 1690
+          },
+          "initial": true,
+          "railInitial": false,
+          "inspectorMetrics": {
+            "title": "光镜 · 专注色彩检查 · 返回主图",
+            "windowWidthPx": 930,
+            "windowHeightPx": 810,
+            "nativeClientWidthPx": 908,
+            "nativeClientHeightPx": 754,
+            "dpi": 144,
+            "scalingPercent": 150,
+            "windowWidthDip": 620,
+            "nativeClientWidthDip": 605.3333333333334
+          },
+          "owned": true,
+          "mainStillEnabled": true,
+          "compareButtonBefore": [
+            1989,
+            1033,
+            95,
+            36
+          ],
+          "openCompare": [
+            1989,
+            1033,
+            95,
+            36
+          ],
+          "afterReturn": [
+            1989,
+            1033,
+            95,
+            36
+          ],
+          "closedViaReturn": true,
+          "collapsed": {
+            "visible3D": false,
+            "visibleRail": true
+          },
+          "restoredVisible3D": true,
+          "restoredVisibleRail": false,
+          "invokedGenerateFromCurrentImageButton": true,
+          "pointCloudPixelsVerified": false
+        },
+        "process": {
+          "Id": 65164,
+          "ExitCode": 0,
+          "stop": false,
+          "samples": 640,
+          "peakPrivateBytes": 441835520,
+          "osPeakWorkingSetBytes": 444055552
+        }
+      }
+    ]
+  }
+}
