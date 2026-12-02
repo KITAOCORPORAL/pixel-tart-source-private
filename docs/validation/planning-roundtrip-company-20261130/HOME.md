@@ -2,7 +2,7 @@
 
 **本轮回家第一步：** fetch 下方分支，在工作树双击[北窗主光离线 HTML](NORTH_WINDOW_LIGHT_REVIEW_20261202.html)，点「北窗主光」，再把右上样例切成「旧房间缺字段」。[同角度前后对照图](media/north-window-light-before-after-20261202.png)和[本轮回执](NORTH_WINDOW_LIGHT_REVIEW_20261202.md)均在仓库内；看稿不用复制公司房间。
 
-**2026-12-02 公司断点更新：** `#f5770f0c` 已首次发布并完成同机三表换序和灯位读回，[查看结果与同项目截图](CROSS_TABLE_LIGHT_20261202.md)。回家先 fetch 此分支、打开[已有镜头关联审稿页](SHOT_LINK_REVIEW_20261201.html)审三张表的显示；不用为同机断点再建一间房。若家里有获准的第二台电脑，按下文用家庭自己的独立样例补设备双机；公司本地数据与成员凭据不会随 Git 同步。
+**同项目既有验收：** `#f5770f0c` 已首次发布并完成同机三表换序和灯位读回，[查看结果与同项目截图](CROSS_TABLE_LIGHT_20261202.md)。[当天时间表](NORTH_WINDOW_LIGHT_REVIEW_20261202.md#timeline)也保留正确关联，但从通告不能直接打开镜头；可一并参考[已有镜头关联审稿页](SHOT_LINK_REVIEW_20261201.html)。不用为这些同机结果再建房。若家里有获准的第二台电脑，按下文用家庭自己的独立样例补设备双机；公司本地数据与成员凭据不会随 Git 同步。
 
 分支 `feature/planning-workbench-layout-20261130`；列表重开修复源码 `210cda1afd6475102338bbb88c66c0355761f13a`。公司用 SDK `10.0.302` 干净构建，五项产物摘要一致。[本版普通 EXE 首发与重开](LISTFIX_FIRST_PUBLISH.md)已通过：隔离样例 `#cceacedf` 创建唯一房间，重开原项目后一步返回同一房间，三张受管参考图均核对。前一候选 `8ea5218f` 的 `#c82822db` 保留；[同机成员验收](MEMBER_ACCEPTANCE.md)的通告、圈选、回复和重开结果属于前一候选。实体 B 和真实中文输入法选字仍待实测。同一源码另在新隔离样例完成了[服化道与道具的同机成员保存和负责人重开](PROPS_COLLAB_20261201.md)，以及[人员到场与备注的同机协作](CREW_COLLAB_20261201.md)与[设备数量改动的同机协作](GEAR_COLLAB_20261201.md)；家庭机可直接用设备补实体双机。本版没有网页内容回写桌面原生文件。家庭机需有 Windows x64、PowerShell 7.5+、Git、.NET SDK `10.0.302` 和 WebView2 Runtime。
 
