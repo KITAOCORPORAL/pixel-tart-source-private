@@ -43,6 +43,20 @@ public sealed partial class ReferenceColorWorkspaceViewModel
             try { await LoadSessionAsync(path); } catch (Exception error) when (error is IOException or UnauthorizedAccessException or ArgumentException or System.Text.Json.JsonException or InvalidOperationException) { StatusText = StudioLocalizationService.Current.Format("SessionOpenFailed", error.Message); }
         }, _ => !IsLoading && !IsExporting);
     }
+    public Guid? ConfirmedCustomerAlbumId { get; private set; }
+    public Guid[] ConfirmedCustomerTargetIds { get; private set; } = [];
+    public string? CustomerSelectionExportBlockReason { get; private set; }
+
+    internal void UpdateCustomerSelectionState(Guid? albumId,string? blockReason)
+    {
+        if(blockReason is null)ConfirmedCustomerTargetIds=albumId is null?[]:Targets.Where(t=>t.ConfirmedCustomerVersion is not null).Select(t=>t.Id).ToArray();
+        ConfirmedCustomerAlbumId=albumId;
+        CustomerSelectionExportBlockReason=blockReason;
+        ScheduleR53Autosave();
+        ExportCustomerSelectionCommand.RaiseCanExecuteChanged();
+        RetryFailedExportCommand.RaiseCanExecuteChanged();
+    }
+
     private readonly SemaphoreSlim _projectSaveGate=new(1,1);
     public async Task SaveSessionAsync(string path,CancellationToken token=default)
     {
@@ -60,8 +74,8 @@ public sealed partial class ReferenceColorWorkspaceViewModel
         var document = new ColorStudioSessionDocument(Targets.Select(item => new ColorStudioSessionTarget(item.Id, item.Path, item.AssetId, item.IsSelected,
             item.AppliedLookSnapshot, item.ColorAdjustmentStackSnapshot, item.FilmSettingsSnapshot, item.EngineSnapshot, item.ExecutionModeSnapshot,
             item.AssetId is null ? item.Rating : null, item.AssetId is null ? item.ColorLabel : null, item.LibraryId, item.SourceHash, item.EditVersions.ToArray(), item.ActiveEditVersionId,
-            item.VersionCatalog?.Revision ?? item.LoadedCatalogRevision, item.RawDefinition, item.RawInput){VariantsExpanded=item.VariantsExpanded}).ToArray(), ActiveTarget?.Id, FilterScope, MinimumRating, ColorLabelFilter,
-            Layout: Layout with { AuxiliaryOpen = Editor.ContextRailOpen }){EmbeddedVersionsAuthoritative=true,WorkflowProjectId=WorkflowProjectId};
+            item.VersionCatalog?.Revision ?? item.LoadedCatalogRevision, item.RawDefinition, item.RawInput){VariantsExpanded=item.VariantsExpanded,ConfirmedCustomerVersion=item.ConfirmedCustomerVersion}).ToArray(), ActiveTarget?.Id, FilterScope, MinimumRating, ColorLabelFilter,
+            Layout: Layout with { AuxiliaryOpen = Editor.ContextRailOpen }){EmbeddedVersionsAuthoritative=true,WorkflowProjectId=WorkflowProjectId,ConfirmedCustomerAlbumId=ConfirmedCustomerAlbumId,ConfirmedCustomerTargetIds=ConfirmedCustomerAlbumId.HasValue?ConfirmedCustomerTargetIds.ToArray():null,CustomerSelectionExportBlockReason=CustomerSelectionExportBlockReason};
         path=Path.GetFullPath(path);
         if(Targets.Any(t=>string.Equals(Path.GetFullPath(t.Path),path,StringComparison.OrdinalIgnoreCase)))throw new IOException("不能将工作文件保存到源照片路径。");
         // Session embeds its versions as one portable snapshot. Repository persistence is an
@@ -123,7 +137,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel
 
         var restored = staged?.Targets.ToArray() ?? document.Targets.Select(item => new ReferenceTargetItem(item.Path, item.Id)
         {
-            RawDefinition=item.RawDefinition,RawInput=item.RawInput,RestoredSession=true,EmbeddedVersionsAuthoritative=document.EmbeddedVersionsAuthoritative, AssetId = item.AssetId, LibraryId = item.LibraryId, SourceHash = item.SourceHash, IsSelected = item.Selected, AppliedLookSnapshot = item.Look, ColorAdjustmentStackSnapshot = item.Stack,
+            ConfirmedCustomerVersion=item.ConfirmedCustomerVersion,RawDefinition=item.RawDefinition,RawInput=item.RawInput,RestoredSession=true,EmbeddedVersionsAuthoritative=document.EmbeddedVersionsAuthoritative, AssetId = item.AssetId, LibraryId = item.LibraryId, SourceHash = item.SourceHash, IsSelected = item.Selected, AppliedLookSnapshot = item.Look, ColorAdjustmentStackSnapshot = item.Stack,
             FilmSettingsSnapshot = item.Film, EngineSnapshot = item.Engine, ExecutionModeSnapshot = item.ExecutionMode,
             Rating = item.AssetId is null ? item.SessionRating ?? 0 : 0, ColorLabel = item.AssetId is null ? item.SessionColorLabel : null
         }).ToArray();
@@ -131,7 +145,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel
         if(ActiveTarget is{} current)Editor.CopyCurrentLookTo([current]);
         var history=Editor.CaptureSessionHistory();var oldEditorSource=Editor.CapturePreparedSource();var oldSourceCache=_sourceCache.ToArray();
         var oldTargets=Targets.ToArray();var oldActive=ActiveTarget;var oldImage=Editor.MatchedImage;var oldSource=Editor.SourceImage;var oldSize=Editor.SourcePixelSize;var oldIndependent=Editor.IndependentRawMode;var oldEnabled=Editor.Enabled;var oldView=Editor.ViewMode;
-        var oldFilter=FilterScope;var oldRating=MinimumRating;var oldLabel=ColorLabelFilter;var oldLayout=Layout;var oldSession=SessionPath;var oldWorkflow=WorkflowProjectId;var oldAux=Editor.ContextRailOpen;var oldFailed=FailedTarget;var oldEngine=Editor.MatchEngine;var oldMode=Editor.MatchV4ExecutionMode;
+        var oldFilter=FilterScope;var oldRating=MinimumRating;var oldLabel=ColorLabelFilter;var oldLayout=Layout;var oldSession=SessionPath;var oldWorkflow=WorkflowProjectId;var oldCustomerAlbum=ConfirmedCustomerAlbumId;var oldCustomerTargets=ConfirmedCustomerTargetIds;var oldCustomerBlock=CustomerSelectionExportBlockReason;var oldAux=Editor.ContextRailOpen;var oldFailed=FailedTarget;var oldEngine=Editor.MatchEngine;var oldMode=Editor.MatchV4ExecutionMode;
         _sessionLoading = true; OnPropertyChanged(nameof(IsLoading)); RefreshSyncAvailability();
         try
         {
@@ -182,7 +196,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel
             token.ThrowIfCancellationRequested();if(active.Status==ReferenceTargetStatus.Failed)throw new InvalidDataException(active.Error??"项目激活失败");
         }
         else { TargetImage = null; TargetName = "尚未选择待调色照片"; Editor.ApplyTargetSnapshot(null,null,null,false); await Editor.SetSourceAsync(null, null, token); }
-        WorkflowProjectId=document.WorkflowProjectId; NotifyR53Variants(); RefreshFilmstrip(); SessionPath = Path.GetFullPath(path); OnPropertyChanged(nameof(SessionPath));OnPropertyChanged(nameof(ExplicitSdrDisplayColor));OnPropertyChanged(nameof(ManualMonitorProfile));NotifyColorState();
+        WorkflowProjectId=document.WorkflowProjectId;ConfirmedCustomerAlbumId=document.ConfirmedCustomerAlbumId;ConfirmedCustomerTargetIds=document.ConfirmedCustomerTargetIds??[];CustomerSelectionExportBlockReason=document.CustomerSelectionExportBlockReason; NotifyR53Variants(); RefreshFilmstrip(); SessionPath = Path.GetFullPath(path); OnPropertyChanged(nameof(SessionPath));OnPropertyChanged(nameof(ExplicitSdrDisplayColor));OnPropertyChanged(nameof(ManualMonitorProfile));NotifyColorState();
         _batchUndo.Clear();_batchRedo.Clear();RaiseBatchHistory();
         SetStatus("SessionRestored", restored.Length, missing);
         if(staged is not null)
@@ -205,7 +219,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel
             _sourceCache.Clear();foreach(var cached in oldSourceCache)_sourceCache.AddLast(cached);
             Targets.Clear();foreach(var item in oldTargets)Targets.Add(item);
             FailedTarget=oldFailed;Editor.RestoreTargetEngine(oldEngine,oldMode);
-            FilterScope=oldFilter;MinimumRating=oldRating;ColorLabelFilter=oldLabel;Layout=oldLayout;Editor.ContextRailOpen=oldAux;SessionPath=oldSession;WorkflowProjectId=oldWorkflow;
+            FilterScope=oldFilter;MinimumRating=oldRating;ColorLabelFilter=oldLabel;Layout=oldLayout;Editor.ContextRailOpen=oldAux;SessionPath=oldSession;WorkflowProjectId=oldWorkflow;ConfirmedCustomerAlbumId=oldCustomerAlbum;ConfirmedCustomerTargetIds=oldCustomerTargets;CustomerSelectionExportBlockReason=oldCustomerBlock;
             _applyingActiveSnapshot=true;
             if(oldActive is not null)
             {

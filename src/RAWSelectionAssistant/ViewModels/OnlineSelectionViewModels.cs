@@ -409,7 +409,7 @@ public sealed partial class OnlineSelectionProjectViewModel : ObservableObject
             if(WorkflowHandoff is not null&&FinalResult.IsLocked){var workflowId=await WorkflowHandoff(Project,FinalResult,Assets.Select(x=>x.ToModel()).ToArray(),archiveDirectory).ConfigureAwait(true);Project=Project with{WorkflowProjectId=workflowId};StatusText=result.State==SelectionSyncState.Completed?"客户结果已归档并返回对应归片项目；未执行复制。":"客户结果已归档并返回对应归片项目；RAW 匹配仍需确认，未执行复制。";}
             await SaveAsync(cancellationToken).ConfigureAwait(true);
         }
-        catch(Exception error)when(error is System.IO.IOException or UnauthorizedAccessException or InvalidOperationException){StatusText="结果同步未完成，已确认结果和原片保留："+error.Message;}
+        catch(Exception error)when(error is System.IO.IOException or System.IO.InvalidDataException or UnauthorizedAccessException or InvalidOperationException or ArgumentException or System.Text.Json.JsonException){StatusText="结果同步未完成，已确认结果和原片保留："+error.Message;}
         finally { IsBusy = false; }
     }
 
@@ -617,6 +617,7 @@ public sealed class OnlineSelectionViewModel : ObservableObject
     public string ProjectSearch { get => _projectSearch; set { if (SetProperty(ref _projectSearch, value)) ProjectsView.Refresh(); } }
     public string StatusFilter { get => _statusFilter; set { if (SetProperty(ref _statusFilter, value)) ProjectsView.Refresh(); } }
     public IReadOnlyList<string> StatusFilters { get; } = ["全部项目", "准备中", "待客户选择", "客户选择中", "已完成", "已关闭", "已归档"];
+    internal Task<SelectionWorkspaceSnapshot> LoadSelectionProvenanceAsync() => _store.LoadAsync();
     public OnlineSelectionProjectViewModel ProjectPage { get; }
     public IOnlineSelectionProvider Provider => _provider;
     public string ServiceStatusText => _provider.IsConfigured ? "在线服务已配置" : "在线选片服务尚未配置";

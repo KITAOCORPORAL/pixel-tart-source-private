@@ -7,7 +7,11 @@ public sealed record ColorStudioSessionTarget(Guid Id, string Path, Guid? AssetI
     ReferenceLook? Look, ColorAdjustmentStack? Stack, PixelTartFilmSettings? Film,
     ColorStudioMatchEngine Engine = ColorStudioMatchEngine.Stable, MatchV4ExecutionMode ExecutionMode = MatchV4ExecutionMode.Auto,
     int? SessionRating = null, string? SessionColorLabel = null, Guid? LibraryId = null, string? SourceHash = null, IReadOnlyList<StudioEditVersion>? EditVersions = null, Guid? ActiveEditVersionId = null,long? CatalogRevision=null,ProfessionalRawDefinition? RawDefinition=null,ProfessionalRawContract? RawInput=null)
-{public bool VariantsExpanded {get;init;}}
+{
+    public bool VariantsExpanded {get;init;}
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public StudioConfirmedVersionBinding? ConfirmedCustomerVersion { get; init; }
+}
 
 
 public sealed record ColorStudioLayout(double AuxiliaryWidth = 290, double EditingWidth = 340,
@@ -73,12 +77,31 @@ public sealed record ColorStudioSessionDocument(IReadOnlyList<ColorStudioSession
     [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
     public bool EmbeddedVersionsAuthoritative {get;init;}
     public Guid? WorkflowProjectId { get; init; }
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public Guid? ConfirmedCustomerAlbumId { get; init; }
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public Guid[]? ConfirmedCustomerTargetIds { get; init; }
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public string? CustomerSelectionExportBlockReason { get; init; }
+    internal static void ValidateEditDefinition(StudioEditVersion version)
+    {
+        if(string.IsNullOrWhiteSpace(version.Name) || !Enum.IsDefined(version.Engine) || !Enum.IsDefined(version.Mode))throw new InvalidDataException("编辑版本参数无效。");version.FilmBackend?.Validate();if(version.FilmBackend is{} backend&&(backend.SourceSha256!=version.SourceHash||backend.SourceVariantId!=version.OriginVersionId||version.Stack?.Nodes.Any(n=>n.Id==backend.RequestId&&n.Type==ColorStudioNodeType.Film&&n.SystemLocked&&n.FilmSettings is{} settings&&System.Text.Json.JsonSerializer.Serialize(settings)==backend.ParametersJson)!=true))throw new InvalidDataException("胶片结果变体与冻结后端契约不一致。");version.Stack?.Normalize(); version.Film?.Validate();version.RawDefinition?.Validate();if(version.RawDefinition is not null && (version.Look is not null || version.Stack is not null || version.Film is not null))throw new InvalidDataException("专业 RAW 版本包含旧调整。");
+    }
+
     public ColorStudioSessionDocument Normalize()
     {
         if(WorkflowProjectId==Guid.Empty)throw new InvalidDataException("工作文件归片项目身份无效。");
         if (Version != 1 || Targets is null || Targets.Count > 10000) throw new InvalidDataException("不支持的 Color Studio 工作文件版本或照片数量。");
         if (Targets.Any(x => x is null || x.Id == Guid.Empty || string.IsNullOrWhiteSpace(x.Path)) || Targets.Select(x => x.Id).Distinct().Count() != Targets.Count)
             throw new InvalidDataException("工作文件中包含无效或重复的照片身份。");
+        if (ConfirmedCustomerAlbumId == Guid.Empty || (CustomerSelectionExportBlockReason is not null && string.IsNullOrWhiteSpace(CustomerSelectionExportBlockReason)) ||
+            (ConfirmedCustomerAlbumId is not null || CustomerSelectionExportBlockReason is not null) && WorkflowProjectId is null ||
+            ConfirmedCustomerAlbumId is null && Targets.Any(t=>t.ConfirmedCustomerVersion is not null))
+            throw new InvalidDataException("工作文件缺少有效的客户确认身份。");
+        if (ConfirmedCustomerAlbumId.HasValue != (ConfirmedCustomerTargetIds is not null) ||
+            ConfirmedCustomerTargetIds is {} ids && (ids.Length > 10000 || ids.Contains(Guid.Empty) || ids.Distinct().Count()!=ids.Length ||
+                Targets.Any(t=>t.ConfirmedCustomerVersion is not null && !ids.Contains(t.Id))))
+            throw new InvalidDataException("工作文件中的客户确认目标清单无效。");
         if (ActiveTargetId is Guid active && Targets.All(x => x.Id != active)) throw new InvalidDataException("当前照片不在工作文件中。");
         if (Targets.Any(x => x.LibraryId == Guid.Empty || (x.LibraryId.HasValue && !x.AssetId.HasValue) ||
             (x.SourceHash is not null && (x.SourceHash.Trim().Length != 64 || !x.SourceHash.Trim().All(Uri.IsHexDigit)))))
@@ -102,7 +125,8 @@ public sealed record ColorStudioSessionDocument(IReadOnlyList<ColorStudioSession
             if(target.RawDefinition is not null && (target.Look is not null || target.Stack is not null || target.Film is not null))throw new InvalidDataException("专业 RAW 定义不能混合旧调整栈。");
             if(target.EditVersions?.FirstOrDefault(v=>v.Id==target.ActiveEditVersionId) is {} selected && System.Text.Json.JsonSerializer.Serialize(selected.RawDefinition)!=System.Text.Json.JsonSerializer.Serialize(target.RawDefinition))throw new InvalidDataException("会话活动版本与 RAW 定义不一致。");
             if (target.EditVersions is { } versions && (versions.Select(v=>v.Id).Distinct().Count()!=versions.Count || versions.Any(v=>v.Id==Guid.Empty || v.LibraryId!=target.LibraryId || v.AssetId!=target.AssetId || v.SourceHash!=target.SourceHash) || (target.ActiveEditVersionId is Guid activeVersion && !versions.Any(v=>v.Id==activeVersion)))) throw new InvalidDataException("编辑版本身份无效。");
-            foreach(var version in target.EditVersions ?? []) { if(string.IsNullOrWhiteSpace(version.Name) || !Enum.IsDefined(version.Engine) || !Enum.IsDefined(version.Mode))throw new InvalidDataException("编辑版本参数无效。");version.FilmBackend?.Validate();if(version.FilmBackend is{} backend&&(backend.SourceSha256!=version.SourceHash||backend.SourceVariantId!=version.OriginVersionId||version.Stack?.Nodes.Any(n=>n.Id==backend.RequestId&&n.Type==ColorStudioNodeType.Film&&n.SystemLocked&&n.FilmSettings is{} settings&&System.Text.Json.JsonSerializer.Serialize(settings)==backend.ParametersJson)!=true))throw new InvalidDataException("胶片结果变体与冻结后端契约不一致。");version.Stack?.Normalize(); version.Film?.Validate();version.RawDefinition?.Validate();if(version.RawDefinition is not null && (version.Look is not null || version.Stack is not null || version.Film is not null))throw new InvalidDataException("专业 RAW 版本包含旧调整。"); }
+            foreach(var version in target.EditVersions ?? []) ValidateEditDefinition(version);
+            target.ConfirmedCustomerVersion?.ValidateFor(WorkflowProjectId, target.Id, target.LibraryId, target.AssetId, target.SourceHash);
         }
         return this with { Targets = targets, MinimumRating = Math.Clamp(MinimumRating, 0, 5), Layout = Layout?.Normalize() };
     }

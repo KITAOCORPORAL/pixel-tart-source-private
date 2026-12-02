@@ -196,6 +196,7 @@ public sealed partial class MainViewModel : ObservableObject, IShellEscapeServic
         if (PublishingPage is not null) ReferenceColorPage.OpenPublishing = paths => { PublishingPage.AddFiles(paths); Navigate("Publishing"); };
         EditIndexedProjectCommand=new AsyncRelayCommand(_=>EditIndexedProjectAsync(),_=>!IsBusy&&Sources.Count>0);
         ReferenceColorPage.OpenOnlineSelection=PrepareCurrentProjectSelectionAsync;
+        ReferenceColorPage.ValidateLegacyCustomerSelection=ValidateLegacyCustomerSelectionAsync;
         ReferenceColorPage.ValidateOnlineSelection = id => Task.FromResult(ValidateSelectionPreparation(id));
         if (TetherPage is not null) TetherPage.ReferenceMode.FullEditorRequested += async (_, _) =>
         {
