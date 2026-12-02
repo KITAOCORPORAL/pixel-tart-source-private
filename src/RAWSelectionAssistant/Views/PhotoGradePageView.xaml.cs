@@ -95,7 +95,7 @@ public partial class PhotoGradePageView:UserControl
  private void CompareMenu(object sender,RoutedEventArgs e){if(model is null)return;var m=CreateComparisonMenu();m.PlacementTarget=(UIElement)sender;m.IsOpen=true;}
  private void ShowVariants(object sender,RoutedEventArgs e)=>EditModes.SelectedIndex=4;
  private void ShowAdjust(object sender,RoutedEventArgs e)=>EditModes.SelectedIndex=0;
- private void TogglePanel(object sender,RoutedEventArgs e){if(EditModes.SelectedIndex==1){EditModes.SelectedIndex=0;}var open=RightPanel.Visibility!=Visibility.Visible;if(ActualWidth<1440)r53CompactPanelOpen=open;else r53WidePanelOpen=open;ApplyR53Layout();SavePanelLayout();}
+ private void TogglePanel(object sender,RoutedEventArgs e){if(EditModes.SelectedIndex==1){EditModes.SelectedIndex=0;}var open=RightPanel.Visibility!=Visibility.Visible;if(IsR53Compact(R53PageWidth-R53RailWidth))r53CompactPanelOpen=open;else r53WidePanelOpen=open;ApplyR53Layout();SavePanelLayout();}
  private void SelectTool(object sender,RoutedEventArgs e){if(cropPanel is not null)cropPanel.Visibility=Visibility.Collapsed;CropOverlay.Children.Clear();CancelMaskStroke();activeTool="选择";ToolLabel.Text=activeTool;PhotoViewport.Cursor=Cursors.Arrow;DrawMaskOverlay();}
  private void HandTool(object sender,RoutedEventArgs e){CancelMaskStroke();activeTool="抓手";ToolLabel.Text=activeTool;PhotoViewport.Cursor=Cursors.Hand;DrawMaskOverlay();}
  private void ZoomTool(object sender,RoutedEventArgs e){CancelMaskStroke();activeTool="缩放";ToolLabel.Text=activeTool;PhotoViewport.Cursor=Cursors.Cross;DrawMaskOverlay();}

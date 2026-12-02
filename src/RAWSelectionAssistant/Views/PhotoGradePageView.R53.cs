@@ -31,13 +31,12 @@ public partial class PhotoGradePageView
             if(Keyboard.Modifiers!=ModifierKeys.None)return;
             if(activeTool=="画笔"&&(e.Key is Key.X or Key.OemOpenBrackets or Key.OemCloseBrackets)){if(e.Key==Key.X)maskErasing=!maskErasing;else maskRadius=Math.Clamp(maskRadius*(e.Key==Key.OemOpenBrackets?.8:1.25),.002,.5);maskPanelRaw=null;ConfigureMaskPanel();e.Handled=true;}
             else if(e.Key==Key.W){if(r54SelectedStill is not null)R54CompareStill(r54SelectedStill);else model.Editor.ViewMode="左右对比";e.Handled=true;}
-            else if(e.Key==Key.B&&activeTool!="画笔"){r53CompareHeld=true;model.Editor.HoldOriginal(true);e.Handled=true;}
             else if(ExecuteR53PointerShortcut(e.Key)){e.Handled=true;}
             else if(e.Key==Key.F2&&FilmstripArea.IsKeyboardFocusWithin){await model.CreateR53VariantAsync(true);e.Handled=true;}
             else if(e.Key==Key.F3&&FilmstripArea.IsKeyboardFocusWithin){await model.CreateR53VariantAsync(false);e.Handled=true;}
             else if(e.Key==Key.Escape){CancelMaskStroke();if(model.Editor.IsSampling)model.Editor.CancelSamplingCommand.Execute(null);r53MultiWindow?.Close();closeR53Inspection?.Invoke();e.Handled=true;}
         };
-        PreviewKeyUp+=(_,e)=>{if(e.Key==Key.Space&&ViewingMode)viewingTable!.ReleaseSpaceForTest();if(e.Key==Key.B&&r53CompareHeld){ReleaseR53Compare();e.Handled=true;}};
+        PreviewKeyUp+=(_,e)=>{if(e.Key==Key.Space&&ViewingMode)viewingTable!.ReleaseSpaceForTest();};
         Loaded+=(_,_)=>{var window=Window.GetWindow(this);ApplyR53Layout();if(ReferenceEquals(window,r53Owner))return;if(r53Owner is not null)r53Owner.Deactivated-=R53WindowDeactivated;r53Owner=window;if(r53Owner is not null)r53Owner.Deactivated+=R53WindowDeactivated;};
         Unloaded+=(_,_)=>{ReleaseR53Compare();closeR53Inspection?.Invoke();if(r53Owner is not null)r53Owner.Deactivated-=R53WindowDeactivated;r53Owner=null;};
     }
@@ -45,25 +44,37 @@ public partial class PhotoGradePageView
     {
         if(model is null)return false;
         if(key==Key.V){SelectTool(this,new());return true;}if(key==Key.H){HandTool(this,new());return true;}if(key==Key.Z){ZoomTool(this,new());return true;}if(key==Key.C){CropTool(this,new());return true;}
-        if(key==Key.B&&activeTool=="画笔"){R53Brush(this,new());return true;}
+        if(key==Key.B){if(activeTool!="画笔")R53Brush(this,new());return true;}
         if(key==Key.Oem5){model.Editor.ViewMode=model.Editor.ViewMode=="原片"?"仿色结果":"原片";return true;}
         return false;
     }
+    private double R53PageWidth
+    {
+        get
+        {
+            var width=ActualWidth>0?ActualWidth:Width;
+            return double.IsFinite(width)&&width>0?width:1200;
+        }
+    }
+    private double R53RailWidth => Window.GetWindow(this) is MainWindow?0:40;
+    private static bool IsR53Compact(double clientWidth) => clientWidth<1400;
+
     internal void ApplyR53Layout()
     {
         if(R53Resources is null)return;
         // Width here is the page client width in DIP, already excluding the host rail.
-        var width=ActualWidth>0?ActualWidth:Width;if(!double.IsFinite(width)||width<=0)width=1200;
+        var width=R53PageWidth;
         var professional=model?.R53Professional==true;var film=EditModes.SelectedIndex==1;
         if(ActualWidth>0&&!r54DefaultSized){r53NodesCollapsed=model?.Layout.R54GraphCollapsed??(width<=1366);r54DefaultSized=true;}
         PaperPickerSection.SetCurrentValue(VisibilityProperty,Visibility.Collapsed);
         if(film&&r53ResourceTab!="即时胶片"){r53ResourceTab="即时胶片";RenderR53Resources();}
         var hosted=Window.GetWindow(this) is MainWindow;
         if(hosted&&System.Windows.Shell.WindowChrome.GetWindowChrome(Window.GetWindow(this)) is{} chrome)chrome.CaptionHeight=24;
-        R53AppRailColumn.Width=new GridLength(hosted?0:40);AppRail.Visibility=hosted?Visibility.Collapsed:Visibility.Visible;
-        var client=width-(hosted?0:40);var resources=r53ResourcesRequested&&client>=1160;
+        var rail=R53RailWidth;
+        R53AppRailColumn.Width=new GridLength(rail);AppRail.Visibility=hosted?Visibility.Collapsed:Visibility.Visible;
+        var client=width-rail;var resources=r53ResourcesRequested&&client>=1160;
         ResourceColumn.Width=new GridLength(resources?264:0);R53Resources.Visibility=resources?Visibility.Visible:Visibility.Collapsed;
-        var compact=client<1400;var open=film|| (compact?r53CompactPanelOpen:r53WidePanelOpen);var overlay=compact&&client<864;
+        var compact=IsR53Compact(client);var open=film|| (compact?r53CompactPanelOpen:r53WidePanelOpen);var overlay=compact&&client<864;
         // Film recipe stays full height, including beside the bottom strips. On narrow clients
         // explicitly opened panes dock when >=560 DIP remains; otherwise use a recoverable drawer.
         SetPanelOpen(open);

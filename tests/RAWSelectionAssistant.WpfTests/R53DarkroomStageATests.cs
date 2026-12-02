@@ -1,9 +1,13 @@
 using System.IO;
 using System.Text.Json;
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using System.Windows.Threading;
 using RAWSelectionAssistant.Core.Models;
 using RAWSelectionAssistant.Core.Services.AssetLibrary.VisualAnalysis;
 using RAWSelectionAssistant.Core.Services.Projects;
@@ -48,16 +52,156 @@ namespace RAWSelectionAssistant.WpfTests;
         foreach(var width in new[]{1100d,1366d,1600d}){view.Measure(new Size(width,900));view.Arrange(new Rect(0,0,width,900));view.UpdateLayout();view.ApplyR53Layout();Assert.AreEqual(width>=1200?Visibility.Visible:Visibility.Collapsed,((Border)view.FindName("R53Resources")).Visibility);}
         vm.R53Professional=true;view.ApplyR53Layout();Assert.AreEqual(Visibility.Visible,((Border)view.FindName("R53SerialNodes")).Visibility);Assert.IsTrue(Grid.GetRow((Border)view.FindName("FilmstripArea"))>Grid.GetRow((Border)view.FindName("R53SerialNodes")));view.DataContext=null;await Task.CompletedTask;
     });
-    [TestMethod]public Task BrushAndCompareShortcutHaveSingleNonConflictingMeaning()=>RunSta(async()=>
+    [TestMethod]
+    public Task BrushAndCompareShortcutHaveSingleNonConflictingMeaning() => RunSta(async () =>
     {
-        EnsureTestApplication();using var vm=new ReferenceColorWorkspaceViewModel(new Dialogs(Path.GetTempPath()));var view=new PhotoGradePageView{DataContext=vm};vm.Editor.ViewMode="仿色结果";Assert.IsTrue(view.ExecuteR53PointerShortcut(System.Windows.Input.Key.B));Assert.AreEqual("仿色结果",vm.Editor.ViewMode);Assert.IsTrue(((TextBlock)view.FindName("ToolLabel")).Text.StartsWith("画笔"));Assert.IsTrue(view.ExecuteR53PointerShortcut(System.Windows.Input.Key.Oem5));Assert.AreEqual("原片",vm.Editor.ViewMode);Assert.IsTrue(view.ExecuteR53PointerShortcut(System.Windows.Input.Key.Oem5));Assert.AreEqual("仿色结果",vm.Editor.ViewMode);view.DataContext=null;await Task.CompletedTask;
+        EnsureTestApplication();
+        var root = Path.Combine(Path.GetTempPath(), "r53-key-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(root);
+        using var vm = new ReferenceColorWorkspaceViewModel(new Dialogs(root));
+        var view = new PhotoGradePageView { DataContext = vm };
+        var window = new Window { Width = 1520, Height = 820, Content = view, ShowInTaskbar = false, ShowActivated = false };
+        try
+        {
+            await vm.LoadTargetAsync(Image(root));
+            vm.Editor.SetToolParameter(Exposure, .5);
+            await Render(vm);
+            vm.Editor.ViewMode = "仿色结果";
+            window.Show();
+            await view.Dispatcher.InvokeAsync(() => { }, DispatcherPriority.ApplicationIdle);
+            var origin = (Button)view.FindName("R53HoldCompare");
+            var label = (TextBlock)view.FindName("ToolLabel");
+            var viewport = (ColorStudioImageViewport)view.FindName("PhotoViewport");
+            bool KeyEvent(Key key, RoutedEvent routedEvent)
+            {
+                var input = new KeyEventArgs(Keyboard.PrimaryDevice, PresentationSource.FromVisual(origin)!, 0, key) { RoutedEvent = routedEvent };
+                origin.RaiseEvent(input);
+                return input.Handled;
+            }
+            Assert.AreEqual("选择", label.Text);
+            Assert.IsTrue(KeyEvent(Key.B, Keyboard.PreviewKeyDownEvent));
+            Assert.AreEqual("画笔 · 局部蒙版", label.Text);
+            Assert.AreEqual("仿色结果", viewport.Mode);
+            KeyEvent(Key.B, Keyboard.PreviewKeyUpEvent);
+            Assert.AreEqual("画笔 · 局部蒙版", label.Text);
+            Assert.AreEqual("仿色结果", viewport.Mode);
+            Assert.IsTrue(KeyEvent(Key.Oem5, Keyboard.PreviewKeyDownEvent));
+            Assert.AreEqual("原片", viewport.Mode);
+            Assert.IsTrue(KeyEvent(Key.Oem5, Keyboard.PreviewKeyDownEvent));
+            Assert.AreEqual("仿色结果", viewport.Mode);
+            Assert.AreEqual(.5, vm.Editor.ToolValue(Exposure));
+        }
+        finally { window.Close(); view.DataContext = null; Directory.Delete(root, true); }
     });
-    [TestMethod]public Task WideInspectorReserves420DipAndReleasesItsOwnerSubscription()=>RunSta(async()=>
+
+    [TestMethod]
+    public Task WideInspectorOpensOwnedNonmodalWithoutMovingImageAndReopens() => RunSta(async () =>
     {
-        EnsureTestApplication();using var vm=new ReferenceColorWorkspaceViewModel(new Dialogs(Path.GetTempPath()));var view=new PhotoGradePageView{DataContext=vm};view.Measure(new Size(1920,920));view.Arrange(new Rect(0,0,1920,920));view.UpdateLayout();
-        var method=typeof(PhotoGradePageView).GetMethod("R53Inspect3D",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic)!;method.Invoke(view,[view,new RoutedEventArgs()]);view.UpdateLayout();var dock=(Border)view.FindName("R53InspectDock");Assert.AreEqual(Visibility.Visible,dock.Visibility);Assert.IsTrue(dock.ActualWidth>=420);Assert.IsTrue(((FrameworkElement)view.FindName("ViewerArea")).ActualWidth>=560);
-        method.Invoke(view,[view,new RoutedEventArgs()]);Assert.AreEqual(Visibility.Collapsed,dock.Visibility);view.DataContext=null;await Task.CompletedTask;
+        EnsureTestApplication();
+        using var vm = new ReferenceColorWorkspaceViewModel(new Dialogs(Path.GetTempPath()));
+        var view = new PhotoGradePageView { DataContext = vm };
+        var owner = new Window { Width = 1920, Height = 920, Content = view, WindowStyle = WindowStyle.None,
+            ResizeMode = ResizeMode.NoResize, ShowInTaskbar = false, ShowActivated = false };
+        try
+        {
+            owner.Show();
+            await owner.Dispatcher.InvokeAsync(() => { }, DispatcherPriority.ContextIdle);
+            var image = (ColorStudioImageViewport)view.FindName("PhotoViewport");
+            Rect Bounds() => image.TransformToAncestor(view).TransformBounds(new Rect(image.RenderSize));
+            var baseline = Bounds();
+            Assert.IsTrue(baseline.Width >= 560 && baseline.Height > 0);
+            var entry = VisibleButton(view, b => Equals(b.Content, "3D 色彩"));
+            Window? previous = null;
+            for (var i = 0; i < 2; i++)
+            {
+                // A modal regression pumps the queued operation before Click returns.
+                bool returned = false, enteredNestedFrame = false;
+                var probe = owner.Dispatcher.BeginInvoke(DispatcherPriority.ContextIdle, new Action(() =>
+                {
+                    if (returned) return;
+                    enteredNestedFrame = true;
+                    foreach (var child in owner.OwnedWindows.Cast<Window>().ToArray()) child.Close();
+                }));
+                try { Click(entry); } finally { returned = true; probe.Abort(); }
+                Assert.IsFalse(enteredNestedFrame, "Opening the inspector blocked the main window");
+                var inspector = owner.OwnedWindows.Cast<Window>().Single();
+                Assert.AreSame(owner, inspector.Owner);
+                Assert.IsTrue(inspector.IsVisible);
+                Assert.AreNotSame(previous, inspector);
+                inspector.UpdateLayout();
+                owner.UpdateLayout();
+                var cloud = Descendants<ColorSpace3DViewport>(inspector).Single();
+                Assert.IsTrue(cloud.IsVisible && cloud.ActualWidth >= 420);
+                Assert.AreEqual(baseline, Bounds(), "The main image moved or shrank while its inspector was open");
+                Click(VisibleButton(inspector, b => Equals(b.Content, "返回主图")));
+                Assert.IsFalse(inspector.IsVisible);
+                Assert.AreEqual(0, owner.OwnedWindows.Count);
+                owner.UpdateLayout();
+                Assert.AreEqual(baseline, Bounds());
+                previous = inspector;
+            }
+        }
+        finally
+        {
+            foreach (var child in owner.OwnedWindows.Cast<Window>().ToArray()) child.Close();
+            owner.Close();
+            view.DataContext = null;
+        }
     });
+
+    [TestMethod]
+    public Task ParameterPanelUsesTheSameBreakpointForLayoutAndBothVisibleButtons() => RunSta(async () =>
+    {
+        EnsureTestApplication();
+        using var vm = new ReferenceColorWorkspaceViewModel(new Dialogs(Path.GetTempPath()));
+        var view = new PhotoGradePageView { DataContext = vm, HorizontalAlignment = HorizontalAlignment.Left, Width = 1399 };
+        var shell = new MainWindow { Width = 1480, Height = 820, Content = view, ShowInTaskbar = false, ShowActivated = false };
+        try
+        {
+            shell.Show();
+            await shell.Dispatcher.InvokeAsync(() => { }, DispatcherPriority.ContextIdle);
+            var panel = (FrameworkElement)view.FindName("RightPanel");
+            var rail = (FrameworkElement)view.FindName("R53ParameterRail");
+            var toggle = VisibleButton(view, b => Equals(b.ToolTip, "参数面板"));
+            foreach (var width in new[] { 1399d, 1400d, 1439d, 1440d })
+            {
+                view.Width = width;
+                shell.UpdateLayout();
+                Assert.AreEqual(width, view.ActualWidth, .01);
+                var initiallyOpen = width >= 1400;
+                Assert.AreEqual(initiallyOpen, panel.IsVisible, $"Default at {width} DIP");
+                Assert.AreEqual(!initiallyOpen, rail.IsVisible);
+                Button OpenPanel() => VisibleButton(rail, b => AutomationProperties.GetName(b) == "打开参数面板");
+                Click(initiallyOpen ? toggle : OpenPanel());
+                shell.UpdateLayout();
+                Assert.AreEqual(!initiallyOpen, panel.IsVisible, $"First click at {width} DIP");
+                Assert.AreEqual(initiallyOpen, rail.IsVisible);
+                Click(initiallyOpen ? OpenPanel() : toggle);
+                shell.UpdateLayout();
+                Assert.AreEqual(initiallyOpen, panel.IsVisible, $"Second click at {width} DIP");
+                Assert.AreEqual(!initiallyOpen, rail.IsVisible);
+            }
+        }
+        finally
+        {
+            shell.Close();
+            await shell.Dispatcher.InvokeAsync(() => { }, DispatcherPriority.ApplicationIdle);
+            view.DataContext = null;
+        }
+    });
+
+    private static Button VisibleButton(DependencyObject root, Func<Button, bool> predicate) => Descendants<Button>(root)
+        .Single(b => b.IsVisible && b.IsEnabled && predicate(b));
+    private static void Click(Button button) => button.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent, button));
+    private static IEnumerable<T> Descendants<T>(DependencyObject root) where T : DependencyObject
+    {
+        for (var i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
+        {
+            var child = VisualTreeHelper.GetChild(root, i);
+            if (child is T found) yield return found;
+            foreach (var descendant in Descendants<T>(child)) yield return descendant;
+        }
+    }
     [TestMethod]public Task MainVariantOutputAndDebouncedExistingSessionSaveUseSharedPipeline()=>RunSta(async()=>
     {
         EnsureTestApplication();var root=Path.Combine(Path.GetTempPath(),"r53-main-auto-"+Guid.NewGuid().ToString("N"));Directory.CreateDirectory(root);
