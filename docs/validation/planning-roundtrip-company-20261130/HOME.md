@@ -1,6 +1,8 @@
 # 光镜策划协作：家庭接续
 
-**本轮回家第一步：** fetch 下方分支，在工作树双击[北窗主光离线 HTML](NORTH_WINDOW_LIGHT_REVIEW_20261202.html)，点「北窗主光」，再把右上样例切成「旧房间缺字段」。[同角度前后对照图](media/north-window-light-before-after-20261202.png)和[本轮回执](NORTH_WINDOW_LIGHT_REVIEW_20261202.md)均在仓库内；看稿不用复制公司房间。
+**回家第一步（2026-12-03）：** fetch 下方分支，保留同目录 `media/`，打开[从通告找分镜](TIMELINE_SHOT_REVIEW_20261203.html)。搜 `06` 或 `细节 · 衣领纹理`，从第二行点分镜并返回，再看原行和搜索词；[本轮回执与对照实图](TIMELINE_SHOT_REVIEW_20261203.md)。公司下一步是从原项目的负责人团队窗口读场地许可，无需再改值或建房。
+
+**灯位审稿：** 打开[北窗主光离线 HTML](NORTH_WINDOW_LIGHT_REVIEW_20261202.html)，点「北窗主光」，再把右上样例切成「旧房间缺字段」。[同角度前后对照图](media/north-window-light-before-after-20261202.png)和[灯位回执](NORTH_WINDOW_LIGHT_REVIEW_20261202.md)均在仓库内；看稿不用复制公司房间。
 
 **同项目既有验收：** `#f5770f0c` 已首次发布并完成同机三表换序和灯位读回，[查看结果与同项目截图](CROSS_TABLE_LIGHT_20261202.md)。[当天时间表](NORTH_WINDOW_LIGHT_REVIEW_20261202.md#timeline)也保留正确关联，但从通告不能直接打开镜头；可一并参考[已有镜头关联审稿页](SHOT_LINK_REVIEW_20261201.html)。不用为这些同机结果再建房。若家里有获准的第二台电脑，按下文用家庭自己的独立样例补设备双机；公司本地数据与成员凭据不会随 Git 同步。
 
