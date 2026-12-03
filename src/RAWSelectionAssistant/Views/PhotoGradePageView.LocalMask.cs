@@ -45,13 +45,14 @@ public partial class PhotoGradePageView
         {
             if (maskPoints.Count > 0 && (editor?.SelectedNodeEditable != true || selectedId != maskNode ||
                 model?.ActiveTarget?.Id != maskTarget || model?.ActiveTarget?.ActiveEditVersionId != maskVariant)) CancelMaskStroke();
+            SynchronizeBrushDrawing();
             UpdateExposureBrushFeedback();
             DrawMaskOverlay();
         }
-        else if (activeTool == "画笔" && ViewModels.TetherReferenceModeViewModel.ExposureBrushCandidateAvailable &&
-            e.PropertyName == nameof(editor.EffectiveViewMode))
+        else if (ViewModels.TetherReferenceModeViewModel.ExposureBrushCandidateAvailable &&
+            e.PropertyName is (nameof(editor.ExposureBrushRefinedStamp) or nameof(editor.EffectiveViewMode) or
+                nameof(editor.MatchedImage) or nameof(editor.SourceImage) or nameof(editor.SourcePixelSize) or nameof(editor.IsSettled) or nameof(editor.State)))
         {
-            CheckExposureBrushGeometry();
             OnExposureBrushPreviewChanged();
         }
     }

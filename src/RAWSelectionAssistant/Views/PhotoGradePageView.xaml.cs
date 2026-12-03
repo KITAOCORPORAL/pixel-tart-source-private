@@ -14,6 +14,7 @@ public partial class PhotoGradePageView:UserControl
   InitializeComponent();
   PhotoViewport.PreferDisplayedDimensions=true;
   PhotoViewport.State.Changed+=(_,_)=>{CheckExposureBrushGeometry();DrawGuides();DrawMaskOverlay();RequestVisiblePhotoDetail();};
+  PhotoViewport.MatchedDrawingChanged+=(_,_)=>QueueBrushDrawingFeedback();
   AddHandler(Expander.ExpandedEvent,new RoutedEventHandler(SectionExpanded));
   AddHandler(Expander.CollapsedEvent,new RoutedEventHandler(SectionCollapsed));
   InitializePanelLayout();InitializeR53();InitializeR55Tray();
@@ -38,7 +39,7 @@ public partial class PhotoGradePageView:UserControl
   if(model is not null){PropertyChangedEventManager.AddHandler(model,Changed,string.Empty);PropertyChangedEventManager.AddHandler(model.Editor,MaskEditorChanged,string.Empty);PropertyChangedEventManager.AddHandler(model.Editor,R54EditorChanged,string.Empty);}
   PhotoViewport.LostMouseCapture-=MaskCaptureLost;PhotoViewport.LostMouseCapture+=MaskCaptureLost;
 
-  RestorePanelLayout();model?.QueueFramePhotoPreviews();AttachR54Graph();Refresh();UpdateZones();ApplyR53Layout();RenderR53Resources();ConfigureMaskPanel();UpdateExposureBrushFeedback();
+  RestorePanelLayout();model?.QueueFramePhotoPreviews();AttachR54Graph();Refresh();UpdateZones();ApplyR53Layout();RenderR53Resources();ConfigureMaskPanel();SynchronizeBrushDrawing();UpdateExposureBrushFeedback();
  }
  private void Detach(bool cancel)
  {
@@ -47,7 +48,7 @@ public partial class PhotoGradePageView:UserControl
   ReleaseR53Compare();closeR53Inspection?.Invoke();
   if(model is not null){PropertyChangedEventManager.RemoveHandler(model,Changed,string.Empty);if(cancel){model.CancelFramePhotoPreviews();model.ExitInstantPresentationForLifecycle();}}
 
-  model=null;
+  PhotoViewport.RequestMatchedDraw(null);model=null;
  }
  private void UpdateZones()
  {

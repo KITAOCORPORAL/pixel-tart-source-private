@@ -126,7 +126,7 @@ public sealed partial class TetherReferenceModeViewModel : ObservableObject, IDi
     {
         CancelDetailPreviewRequest();
         _stoppedEditRevision = _scheduledEditRevision;
-        Interlocked.Increment(ref _revision);
+        Interlocked.Increment(ref _revision); RetireBrushRefinedFrame();
         if (!IsBusy) return;
         State = ProcessingState.Cancelling; StatusText = "正在停止…";
         _render?.Cancel();
@@ -769,7 +769,7 @@ public sealed partial class TetherReferenceModeViewModel : ObservableObject, IDi
         if (!ReferenceEquals(_frozenRawMaster, frozenRawMaster)) { _frozenRawMaster = frozenRawMaster; _matchV4Session = null; _matchV4SessionKey = null; }
         ResetDetailPreview();
         _presetPreviewNode = null; NotifyPresetPreview();
-        _render?.Cancel(); Interlocked.Increment(ref _revision);
+        _render?.Cancel(); Interlocked.Increment(ref _revision); RetireBrushRefinedFrame();
         _assetId = assetId; _source = source; _interactiveSource = source is null ? null : CreateInteractiveProxy(source, 800); OnPropertyChanged(nameof(SourceImage)); OnPropertyChanged(nameof(SourcePixelSize)); MatchedImage = null; ApplyCommand.RaiseCanExecuteChanged(); ExportCubeCommand.RaiseCanExecuteChanged();
         RaiseViewProperties();
         if (render && (_allowReferenceManagement || ApplyToFollowing) && Enabled && source is not null) await RenderAsync(token);
@@ -786,7 +786,7 @@ public sealed partial class TetherReferenceModeViewModel : ObservableObject, IDi
     {
         token.ThrowIfCancellationRequested();
         ResetDetailPreview();_presetPreviewNode=null;NotifyPresetPreview();
-        _render?.Cancel();Interlocked.Increment(ref _revision);
+        _render?.Cancel();Interlocked.Increment(ref _revision);RetireBrushRefinedFrame();
         _assetId=assetId;_source=prepared.Source;_interactiveSource=prepared.InteractiveSource;
         _rawPreviewMaster=prepared.Raw;_interactiveRawMaster=prepared.InteractiveRaw;
         _frozenRawMaster=prepared.Frozen;_matchV4Session=null;_matchV4SessionKey=null;
@@ -796,7 +796,10 @@ public sealed partial class TetherReferenceModeViewModel : ObservableObject, IDi
         ApplyCommand.RaiseCanExecuteChanged();ExportCubeCommand.RaiseCanExecuteChanged();RaiseViewProperties();
     }
     internal void AdoptPreparedSource(TetherReferenceModeViewModel prepared,Guid? assetId,CancellationToken token)
-        =>RestorePreparedSource(prepared.CapturePreparedSource(),assetId,token);
+    {
+        RestorePreparedSource(prepared.CapturePreparedSource(),assetId,token);
+        AdoptBrushRefinedFrame(prepared,token);
+    }
 
     public void SetResponsiveContext(bool compact)
     {
@@ -1004,6 +1007,7 @@ public sealed partial class TetherReferenceModeViewModel : ObservableObject, IDi
         // Discrete edits and high-quality work invalidate/cancel immediately.
         if (_editTransactionBefore is null || State == ProcessingState.RenderingHighQuality)
         { Interlocked.Increment(ref _revision); _render?.Cancel(); }
+        RetireBrushRefinedFrame();
         // One serial, latest-input pump. Restarting a debounce on every mouse
         // movement starved preview during a continuous curve/slider gesture.
         // Coalesce pending edits while a proxy frame is computing; do not
@@ -1038,11 +1042,14 @@ public sealed partial class TetherReferenceModeViewModel : ObservableObject, IDi
     {
         if(IndependentRawMode)return;
         var source = interactive ? _interactiveSource ?? _source : _source; var look = SelectedLook; var asset = _assetId;
-        var stack = AdjustmentStack.Nodes.Count > 0 ? AdjustmentStack.DeepClone() : AdjustmentStack;
+        var recipe = AdjustmentStack;
+        var stack = recipe.Nodes.Count > 0 ? recipe.DeepClone() : recipe;
         if (_presetPreviewNode is { } presetPreview){if(stack.Graph is not null){_presetPreviewNode=null;NotifyPresetPreview();StatusText="图路由不使用旧预设临时追加路径；原图路由保留。";}else stack = stack with { Nodes = [.. stack.Nodes, presetPreview] };}
         var film = FilmSettings with { };
         _render?.Cancel();
         var revision = Interlocked.Increment(ref _revision);
+        var brushInput = CaptureBrushRenderInput(revision, interactive, source, recipe, look, film);
+        RetireBrushRefinedFrame();
         if (!Enabled || source is null || (look is null && stack.Nodes.Count == 0)) { Interlocked.Exchange(ref _busyRenderRevision, 0); State = ProcessingState.Idle; MatchedImage = null; StatusText = !Enabled ? "现场监看仿色未开启。" : source is null ? "请选择待调色照片。" : "请添加参考图片或选择色彩方案。"; RaiseViewProperties(); return; }
         // Reference bitmap identity plus the complete frozen processing inputs prevents stale reuse.
         // Custom postprocessors and mutable/high-precision masters are deliberately not cached here.
@@ -1062,7 +1069,8 @@ public sealed partial class TetherReferenceModeViewModel : ObservableObject, IDi
         if (cached.Result is not null)
         {
             Interlocked.Exchange(ref _busyRenderRevision, 0);
-            MatchedImage = cached.Result; HasError = false; State = ProcessingState.Idle; StatusText = "预览已就绪。"; RaiseViewProperties(); return;
+            MatchedImage = cached.Result; PublishBrushRefinedFrame(brushInput, cached.Result, outer);
+            HasError = false; State = ProcessingState.Idle; StatusText = "预览已就绪。"; RaiseViewProperties(); return;
         }
         _render?.Dispose(); _render = CancellationTokenSource.CreateLinkedTokenSource(outer, _lifetime.Token);
         var renderToken = _render.Token;
@@ -1121,7 +1129,8 @@ public sealed partial class TetherReferenceModeViewModel : ObservableObject, IDi
                 NativeRenderedOrder = stack.Nodes.Select(node => node.Name).ToArray();
                 NativeRenderedNodeIds = stack.Nodes.Select(node => node.Id).ToArray();
             }
-            MatchedImage = image; StatusText = "现场监看仿色已更新；RAW/JPEG 源文件未修改。"; RaiseViewProperties();
+            MatchedImage = image; PublishBrushRefinedFrame(brushInput, image, renderToken);
+            StatusText = "现场监看仿色已更新；RAW/JPEG 源文件未修改。"; RaiseViewProperties();
         }
         catch (OperationCanceledException) { if (revision == Volatile.Read(ref _revision)) { State = ProcessingState.Cancelled; StatusText = "已停止处理。"; } }
         catch (NotSupportedException) { if (revision == Volatile.Read(ref _revision)) { State = ProcessingState.Failed; HasError = true; MatchedImage = previousFrame; StatusText = IsMatchV4Beta && !SupportsExperimentalV4Stack(stack, film) ? "V4 Beta 尚不支持完整调整栈，请切换稳定 V3 引擎；已保留上一张有效预览。" : "当前 V4 Beta 需要可用的高精度源与参考图；已保留上一张有效预览。"; RaiseViewProperties(); } }
@@ -1233,7 +1242,7 @@ public sealed partial class TetherReferenceModeViewModel : ObservableObject, IDi
         OnPropertyChanged(nameof(StatusText));
     }
     private void OnLanguageChanged(object? sender, PropertyChangedEventArgs args) => OnPropertyChanged(nameof(StatusText));
-    public void Dispose(){PropertyChangedEventManager.RemoveHandler(StudioLocalizationService.Current, OnLanguageChanged, nameof(StudioLocalizationService.Language));Interlocked.Increment(ref _revision);_lifetime.Cancel();_lifetime.Dispose();_render?.Cancel();_render?.Dispose();_previewCache.Clear();_source=null;_interactiveSource=null;_rawPreviewMaster=null;_interactiveRawMaster=null;_frozenRawMaster=null;_fullRawDisplay=null;_matchV4Session=null;MatchedImage=null;ClearIndependentDetail();}
+    public void Dispose(){PropertyChangedEventManager.RemoveHandler(StudioLocalizationService.Current, OnLanguageChanged, nameof(StudioLocalizationService.Language));Interlocked.Increment(ref _revision);_brushRefinedFrame=null;_lifetime.Cancel();_lifetime.Dispose();_render?.Cancel();_render?.Dispose();_previewCache.Clear();_source=null;_interactiveSource=null;_rawPreviewMaster=null;_interactiveRawMaster=null;_frozenRawMaster=null;_fullRawDisplay=null;_matchV4Session=null;MatchedImage=null;ClearIndependentDetail();}
 }
 
 public sealed record ReferenceSourceCategory(string Label, string? Kind);

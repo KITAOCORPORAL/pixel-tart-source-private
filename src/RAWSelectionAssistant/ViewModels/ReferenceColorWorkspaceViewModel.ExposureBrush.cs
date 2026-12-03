@@ -24,7 +24,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel
                 string.Equals(cached.SourceHash, sourceHash, StringComparison.OrdinalIgnoreCase))) return null;
 
         reason = "照片正在处理，请等处理结束后再绘制。";
-        if (!PhotoGradeRasterToolsEnabled) return null;
+        if (!PhotoGradeRasterToolsEnabled || Editor.EditTargetIdentity != variant || !ReferenceEquals(Editor.SourceImage, TargetImage)) return null;
 
         // The photo-page undo buttons give generated variants priority over layer edits.
         // Keep this candidate out of that mixed history until it has one ordered history.

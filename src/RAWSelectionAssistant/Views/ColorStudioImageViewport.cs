@@ -25,6 +25,26 @@ public sealed partial class ColorStudioImageViewport : FrameworkElement
     public BitmapSource? DetailOriginal {get=>(BitmapSource?)GetValue(DetailOriginalProperty);set=>SetValue(DetailOriginalProperty,value);}
     public BitmapSource? DetailMatched {get=>(BitmapSource?)GetValue(DetailMatchedProperty);set=>SetValue(DetailMatchedProperty,value);}
     public Rect DetailRegion {get=>(Rect)GetValue(DetailRegionProperty);set=>SetValue(DetailRegionProperty,value);}
+    private object? _matchedDrawRequest;
+    private WeakReference<BitmapSource>? _matchedDrawImage;
+    internal object? MatchedDrawStamp { get; private set; }
+    internal Rect MatchedDrawRect { get; private set; } = Rect.Empty;
+    internal event EventHandler? MatchedDrawingChanged;
+
+    internal void RequestMatchedDraw(object? stamp, BitmapSource? image = null)
+    {
+        if (ReferenceEquals(_matchedDrawRequest, stamp)) return;
+        _matchedDrawRequest = stamp;
+        _matchedDrawImage = image is null ? null : new(image);
+        InvalidateVisual();
+    }
+
+    private void RecordMatchedDraw(object? stamp, Rect imageRect)
+    {
+        if (ReferenceEquals(MatchedDrawStamp, stamp) && MatchedDrawRect == imageRect) return;
+        MatchedDrawStamp = stamp; MatchedDrawRect = imageRect;
+        MatchedDrawingChanged?.Invoke(this, EventArgs.Empty);
+    }
     public Rect VisibleSourceRegion()
     {
         var viewport=ColorStudioSampleMapping.Viewport(RenderSize,Mode=="并排对比",false);var image=State.ImageRect(viewport);
@@ -66,7 +86,8 @@ public sealed partial class ColorStudioImageViewport : FrameworkElement
     protected override void OnRender(DrawingContext dc)
     {
         base.OnRender(dc);
-        if (Original is null && Matched is null || ActualWidth <= 0 || ActualHeight <= 0) return;
+        if (Original is null && Matched is null || ActualWidth <= 0 || ActualHeight <= 0)
+        { RecordMatchedDraw(null, Rect.Empty); return; }
         var full = new Rect(RenderSize);
         var brush = TryFindResource("TextValueBrush") as Brush ?? Brushes.Gray;
         void Draw(BitmapSource? image, Rect viewport, Rect clip,BitmapSource? detail=null,bool original=false)
@@ -90,5 +111,11 @@ public sealed partial class ColorStudioImageViewport : FrameworkElement
             dc.DrawRoundedRectangle(brush, null, new Rect(x - 4, ActualHeight / 2 - 15, 8, 30), 4, 4);
         }
         else Draw(Mode is "仿色结果" or "仿色" ? Matched ?? Original : Original, full, full,Mode is "仿色结果" or "仿色"?DetailMatched:DetailOriginal,Mode is not ("仿色结果" or "仿色"));
+
+        var drawn = _matchedDrawRequest is not null && Mode is ("仿色结果" or "仿色") &&
+            Matched is { } matched && CanPresentDetail(matched) &&
+            _matchedDrawImage?.TryGetTarget(out var expected) == true && ReferenceEquals(expected, matched) &&
+            Tiles is not { Count: > 0 } && DetailMatched is null ? _matchedDrawRequest : null;
+        RecordMatchedDraw(drawn, drawn is null ? Rect.Empty : State.ImageRect(full));
     }
 }
