@@ -14,24 +14,47 @@ public sealed class ColorStudioRenderPipeline
 
     public ColorStudioRenderResult Render(HighBitDepthImageBuffer source, AssetVisualAnalysisResult analysis, ReferenceLook? reference, ColorAdjustmentStack stack, CancellationToken token = default, bool captureNodeDiagnostics = true, ReadOnlyMemory<byte> alpha = default,FilmTileCoordinates? tile = null,IReadOnlyDictionary<Guid,Func<double,double,double>>? compiledMasks=null)
     {
-        ArgumentNullException.ThrowIfNull(source); var normalized = stack.Normalize(); var current = normalized.Graph?.Version==2?source:source.Clone(); var precisionStages = new List<string>(PrecisionTrace.ProfessionalDefault.Stages);
+        ArgumentNullException.ThrowIfNull(source);
+        var normalized = stack.Normalize();
+        if (normalized.Graph?.Version != 2)
+            return RenderOwnedSerial(source.Clone(), analysis, reference, normalized, token, captureNodeDiagnostics, alpha, tile, compiledMasks);
+
         var outputs = new List<VisualPixelBuffer>(normalized.Nodes.Count); var inputs = new Dictionary<Guid, VisualPixelBuffer>();
-        if(normalized.Graph?.Version==2)
+        var current = StudioGraphRenderer.Render(source,normalized,(input,node)=>ApplyHighPrecision(input,node,reference,analysis,token,alpha,tile),token,tile,masks:compiledMasks,diagnostics:captureNodeDiagnostics?(id,input,output)=>{inputs[id]=input.ToVisualRgb24(token);outputs.Add(output.ToVisualRgb24(token));}:null);
+        return new(current.ToVisualRgb24(token),outputs,new ColorPipelineDescriptor(InputInterpretation:"HighPrecision sRGB",WorkingRepresentation:normalized.WorkingSpace,OutputEncoding:"sRGB display adapter"),inputs,current,new PrecisionTrace(new List<string>(PrecisionTrace.ProfessionalDefault.Stages)));
+    }
+
+    // Takes ownership of current. Successful output transfers it to the caller; a
+    // failed node, diagnostic conversion or final display conversion releases it here.
+    private ColorStudioRenderResult RenderOwnedSerial(HighBitDepthImageBuffer current, AssetVisualAnalysisResult analysis,
+        ReferenceLook? reference, ColorAdjustmentStack normalized, CancellationToken token, bool captureNodeDiagnostics,
+        ReadOnlyMemory<byte> alpha, FilmTileCoordinates? tile = null, IReadOnlyDictionary<Guid,Func<double,double,double>>? compiledMasks = null)
+    {
+        try
         {
-            current=StudioGraphRenderer.Render(source,normalized,(input,node)=>ApplyHighPrecision(input,node,reference,analysis,token,alpha,tile),token,tile,masks:compiledMasks,diagnostics:captureNodeDiagnostics?(id,input,output)=>{inputs[id]=input.ToVisualRgb24(token);outputs.Add(output.ToVisualRgb24(token));}:null);
-            return new(current.ToVisualRgb24(token),outputs,new ColorPipelineDescriptor(InputInterpretation:"HighPrecision sRGB",WorkingRepresentation:normalized.WorkingSpace,OutputEncoding:"sRGB display adapter"),inputs,current,new PrecisionTrace(precisionStages));
+            var outputs = new List<VisualPixelBuffer>(normalized.Nodes.Count); var inputs = new Dictionary<Guid, VisualPixelBuffer>();
+            foreach (var node in StudioGraphRouting.Nodes(normalized).Where(item => item.Enabled))
+            {
+                token.ThrowIfCancellationRequested();
+                if (captureNodeDiagnostics) inputs[node.Id] = current.ToVisualRgb24();
+                if (StudioLayerComposite.Active(node) && node.Opacity == 0)
+                {
+                    if (captureNodeDiagnostics) outputs.Add(current.ToVisualRgb24());
+                    continue;
+                }
+                var effect = ApplyHighPrecision(current, node, reference, analysis, token, alpha, tile);
+                HighBitDepthImageBuffer next;
+                try { next = StudioLayerComposite.Apply(current, effect, node, token, tile, compiledMask: compiledMasks?.GetValueOrDefault(node.Id)); }
+                catch { effect.Dispose(); throw; }
+                if (!ReferenceEquals(next, effect)) effect.Dispose();
+                current.Dispose();
+                current = next;
+                if (captureNodeDiagnostics) outputs.Add(current.ToVisualRgb24());
+            }
+            var descriptor = new ColorPipelineDescriptor(InputInterpretation: "HighPrecision sRGB", WorkingRepresentation: normalized.WorkingSpace, OutputEncoding: "sRGB display adapter");
+            return new(current.ToVisualRgb24(token), outputs, descriptor, inputs, current, new PrecisionTrace(new List<string>(PrecisionTrace.ProfessionalDefault.Stages)));
         }
-        foreach (var node in StudioGraphRouting.Nodes(normalized).Where(item => item.Enabled))
-        {
-            token.ThrowIfCancellationRequested(); if (captureNodeDiagnostics) inputs[node.Id] = current.ToVisualRgb24();
-            if(StudioLayerComposite.Active(node)&&node.Opacity==0){if(captureNodeDiagnostics)outputs.Add(current.ToVisualRgb24());continue;}
-            var input=current;var effect=ApplyHighPrecision(input,node,reference,analysis,token,alpha,tile);
-            current=StudioLayerComposite.Apply(input,effect,node,token,tile,compiledMask:compiledMasks?.GetValueOrDefault(node.Id));
-            if(!ReferenceEquals(current,effect))effect.Dispose();input.Dispose();
-            if (captureNodeDiagnostics) outputs.Add(current.ToVisualRgb24());
-        }
-        var descriptor = new ColorPipelineDescriptor(InputInterpretation: "HighPrecision sRGB", WorkingRepresentation: normalized.WorkingSpace, OutputEncoding: "sRGB display adapter");
-        return new(current.ToVisualRgb24(token), outputs, descriptor, inputs, current, new PrecisionTrace(precisionStages));
+        catch { current.Dispose(); throw; }
     }
 
     public static HighBitDepthImageBuffer ApplyPointEffect(HighBitDepthImageBuffer source,ColorAdjustmentStackNode node,CancellationToken token=default)
@@ -115,7 +138,14 @@ public sealed class ColorStudioRenderPipeline
     {
         var normalized = stack.Normalize();
         if (normalized.Graph?.Version==2 || normalized.Nodes.Any(n=>StudioLayerComposite.Active(n)) || normalized.ProcessingVersion == 2 || normalized.Nodes.Any(node => ColorStudioToolCatalog.IsTool(node.Type) || Parameter(node, "range_version", 1) >= 2))
-            return Render(HighBitDepthImageBuffer.FromVisualRgb24(source), analysis, reference, normalized, token, captureNodeDiagnostics, source.Alpha);
+        {
+            // Graph routing borrows its master. The serial renderer, however, can
+            // consume this fresh, private promotion rather than cloning its RGB plane.
+            if (normalized.Graph?.Version == 2)
+                return Render(HighBitDepthImageBuffer.FromVisualRgb24(source), analysis, reference, normalized, token, captureNodeDiagnostics, source.Alpha);
+            token.ThrowIfCancellationRequested();
+            return RenderOwnedSerial(HighBitDepthImageBuffer.FromVisualRgb24(source), analysis, reference, normalized, token, captureNodeDiagnostics, source.Alpha);
+        }
         // Version 1 keeps the historical per-node RGB24 quantization of saved JPEG/PNG schemes.
         // New precision is explicit state, so merely opening an old project cannot alter its pixels.
         var current = new VisualPixelBuffer(source.Width, source.Height, source.Rgb24.ToArray());
