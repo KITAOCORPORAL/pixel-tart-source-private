@@ -1,0 +1,101 @@
+{
+  "method": "QPC elapsed to first observed WPF composition callback whose retained ImageDrawing matches the full frame later accepted at ordinary native down (same current target/variant/node/exposure/object). Observed samples are wall-clock times for these runs only, not a latency guarantee nor measurement of OS compositor/screen presentation; target/variant action may include UI Automation Invoke/Select round-trip. No forced update or direct product method called.",
+  "runs": {
+    "immediate": {
+      "msFromInputActionEnqueuedOrStarted": 2669.853,
+      "msAfterActualRejectedDown": 2608.663,
+      "msBetweenActualQuickAndCurrentRefinedDraw": 2447.542,
+      "actualDrawnObject": 53018581,
+      "size": [
+        4800,
+        1680
+      ],
+      "target": "debb631f-90b0-4267-a8fa-7e89e9f42dfd",
+      "variant": "c1fb9f87-d318-44e2-8cb0-5f1a169a4249",
+      "sourceEquivalentPointError": [
+        0.0,
+        0.0
+      ]
+    },
+    "heldFastAcrossRefinement": {
+      "msFromInputActionEnqueuedOrStarted": 2546.556,
+      "msAfterActualRejectedDown": 2047.199,
+      "msBetweenActualQuickAndCurrentRefinedDraw": 2377.308,
+      "actualDrawnObject": 29678436,
+      "size": [
+        4800,
+        1680
+      ],
+      "target": "b527b78a-1a15-473d-b532-17fa75dbba7b",
+      "variant": "7d5dfac4-d144-4905-9fa7-3f425bb5ad1d",
+      "sourceEquivalentPointError": [
+        0.0,
+        0.0
+      ]
+    },
+    "targetSwitch": {
+      "msFromInputActionEnqueuedOrStarted": 4637.756,
+      "msAfterActualRejectedDown": 2572.092,
+      "msBetweenActualQuickAndCurrentRefinedDraw": null,
+      "actualDrawnObject": 56880457,
+      "size": [
+        4920,
+        1722
+      ],
+      "target": "ad902d5d-3ded-4cf1-bc5a-9222df795b59",
+      "variant": "94997221-f260-4ed8-90ae-73ca83f65ede",
+      "sourceEquivalentPointError": [
+        0.0,
+        0.0
+      ]
+    },
+    "variantSwitch": {
+      "msFromInputActionEnqueuedOrStarted": 4176.218,
+      "msAfterActualRejectedDown": 2074.375,
+      "msBetweenActualQuickAndCurrentRefinedDraw": null,
+      "actualDrawnObject": 62646476,
+      "size": [
+        4800,
+        1680
+      ],
+      "target": "3a1de04a-1048-4da2-8a80-c0cfd5f2df6e",
+      "variant": "9483dfa0-ba27-4881-8d4f-b4f99af7d34a",
+      "sourceEquivalentPointError": [
+        0.0,
+        0.0
+      ]
+    },
+    "zoomPan": {
+      "msFromInputActionEnqueuedOrStarted": 2470.651,
+      "msAfterActualRejectedDown": 1956.855,
+      "msBetweenActualQuickAndCurrentRefinedDraw": 2307.612,
+      "actualDrawnObject": 29678436,
+      "size": [
+        4800,
+        1680
+      ],
+      "target": "f9933c92-77b5-4e28-9bc6-dcd0a74a9970",
+      "variant": "d200dc82-efa4-45f6-8987-d974be25d204",
+      "sourceEquivalentPointError": [
+        0.0,
+        0.0
+      ]
+    },
+    "zoomPanBothAxes": {
+      "msFromInputActionEnqueuedOrStarted": 2449.41,
+      "msAfterActualRejectedDown": 1931.123,
+      "msBetweenActualQuickAndCurrentRefinedDraw": 2284.626,
+      "actualDrawnObject": 29678436,
+      "size": [
+        4800,
+        1680
+      ],
+      "target": "548ca187-e495-40ca-880c-f0eb91298603",
+      "variant": "04837be5-83c0-4234-ac81-400c4195e6d9",
+      "sourceEquivalentPointError": [
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

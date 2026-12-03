@@ -1,0 +1,6229 @@
+{
+  "schema": 1,
+  "productSource": "5b0966b2b53a48f0adf23095015832ee3ecbc5c3",
+  "scope": "Independent candidate (Release for win-x64); WholeAppDiagnosticBuild and PhotographerTrialBuild false. Native Windows messages targeting the ordinary executable in an isolated non-input Windows desktop. No physical input. Except for high-memory unobserved run, a .NET startup hook is read-only and records WPF real retained drawing layers, not a screen capture.",
+  "coordinateEvidence": "WPF input position at PreviewMouseDown divided by actual drawn ImageDrawing.Rect; compared against normalized committed points at the same event. Source-pixel errors use actual synthetic source dimensions. Four sampled grayscale locations distinguish A/B and exposure. Outputs were independently decoded and compared to expected source regions; matching one-stroke before/after cases also used full-image RGB comparison.",
+  "before": {
+    "immediate": {
+      "source": "2.3.0-exposure-brush-candidate+a80436f49afb0144aa1150ff7ca6830c0fd00594",
+      "exeSha": "8fb740c18ef22aa1fff9d75f905862fff955adaf9e2c25744164e1d21dfb4a25",
+      "dllSha": "2e12721fbcfdadbec2856825e14e5cc2d9a25e5e2e36f56b46a31d6684636eac",
+      "runSummarySHA256": "8900f33cbfdc3cd8964cf59e45b934077df273648ad5b7bbe578ec2b2eaeff67",
+      "observerJournalSHA256": "43040f316704693600289bbd4e030acee4fa38c94f16fa588eb02c54b456adf6",
+      "timelineSHA256": "7391bb4dd9c577ac31efcc5507f30fad786b62654244527fd1c31e8679cd3810",
+      "scope": "ordinary Windows process with read-only retained drawing observer",
+      "windowDpi": 144,
+      "initial": {
+        "target": "54f4d778-ab01-423b-b678-09f3cb5f2bf9",
+        "version": "44745f44-1513-4b91-b2d6-0a8ac8b34a08",
+        "node": "b4d97d99-a887-48b3-ab1d-47646ff794e7",
+        "exposure": 0.5,
+        "capture": false,
+        "qpc": 7925284526560,
+        "boundPixels": [
+          4800,
+          1680
+        ],
+        "boundObject": 30528939,
+        "drawn": [
+          {
+            "size": [
+              4800,
+              1680
+            ],
+            "object": 30528939,
+            "rgb": [
+              203,
+              64,
+              159,
+              64
+            ],
+            "rect": [
+              0,
+              163.3,
+              964,
+              337.4
+            ]
+          }
+        ],
+        "pointer": null
+      },
+      "cases": {
+        "exposure-A": {
+          "buttonDownLatencyMs": 90.061,
+          "actualAtDown": {
+            "target": "54f4d778-ab01-423b-b678-09f3cb5f2bf9",
+            "version": "44745f44-1513-4b91-b2d6-0a8ac8b34a08",
+            "node": "b4d97d99-a887-48b3-ab1d-47646ff794e7",
+            "exposure": 0.6,
+            "capture": false,
+            "qpc": 7925453008532,
+            "boundPixels": [
+              4800,
+              1680
+            ],
+            "boundObject": 30528939,
+            "drawn": [
+              {
+                "size": [
+                  4800,
+                  1680
+                ],
+                "object": 30528939,
+                "rgb": [
+                  203,
+                  64,
+                  159,
+                  64
+                ],
+                "rect": [
+                  0,
+                  163.3,
+                  964,
+                  337.4
+                ]
+              }
+            ],
+            "pointer": null
+          },
+          "actualAfterDown": {
+            "target": "54f4d778-ab01-423b-b678-09f3cb5f2bf9",
+            "version": "44745f44-1513-4b91-b2d6-0a8ac8b34a08",
+            "node": "b4d97d99-a887-48b3-ab1d-47646ff794e7",
+            "exposure": 0.6,
+            "capture": true,
+            "qpc": 7925453066347,
+            "boundPixels": [
+              4800,
+              1680
+            ],
+            "boundObject": 30528939,
+            "drawn": [
+              {
+                "size": [
+                  4800,
+                  1680
+                ],
+                "object": 30528939,
+                "rgb": [
+                  203,
+                  64,
+                  159,
+                  64
+                ],
+                "rect": [
+                  0,
+                  163.3,
+                  964,
+                  337.4
+                ]
+              }
+            ],
+            "pointer": null
+          },
+          "publishedThroughRelease": [
+            {
+              "ms": 94.159,
+              "width": 800,
+              "drawn": [
+                {
+                  "width": 800,
+                  "gray": [
+                    206,
+                    66,
+                    163,
+                    66
+                  ]
+                }
+              ],
+              "capture": true
+            },
+            {
+              "ms": 285.394,
+              "width": 800,
+              "drawn": [
+                {
+                  "width": 800,
+                  "gray": [
+                    206,
+                    66,
+                    163,
+                    66
+                  ]
+                }
+              ],
+              "capture": false
+            },
+            {
+              "ms": 549.785,
+              "width": 800,
+              "drawn": [
+                {
+                  "width": 800,
+                  "gray": [
+                    190,
+                    54,
+                    143,
+                    60
+                  ]
+                }
+              ],
+              "capture": false
+            }
+          ],
+          "heldMovesCapture": [],
+          "feedbackAfterRelease": "已应用 1 笔局部曝光。可撤销。",
+          "startErrorSourcePixels": null,
+          "projectState": {
+            "project": "1f9ca492-67e1-45fa-b691-d5510f6d8c4e",
+            "activeTarget": "54f4d778-ab01-423b-b678-09f3cb5f2bf9",
+            "selected": [
+              "54f4d778-ab01-423b-b678-09f3cb5f2bf9"
+            ],
+            "versions": [
+              {
+                "target": "54f4d778-ab01-423b-b678-09f3cb5f2bf9",
+                "image": "A-grid.jpg",
+                "activeVersion": "44745f44-1513-4b91-b2d6-0a8ac8b34a08",
+                "variant": "44745f44-1513-4b91-b2d6-0a8ac8b34a08",
+                "label": "A-grid first",
+                "nodes": [
+                  {
+                    "node": "b4d97d99-a887-48b3-ab1d-47646ff794e7",
+                    "EV": 0.6,
+                    "strokes": [
+                      {
+                        "points": 6,
+                        "first": {
+                          "x": 0.3008298755186722,
+                          "y": 0.51778304682869
+                        },
+                        "last": {
+                          "x": 0.4004149377593361,
+                          "y": 0.51778304682869
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "target": "54f4d778-ab01-423b-b678-09f3cb5f2bf9",
+                "image": "A-grid.jpg",
+                "activeVersion": "44745f44-1513-4b91-b2d6-0a8ac8b34a08",
+                "variant": "cd21641d-6f26-4be1-a35b-7e8f6d839589",
+                "label": "A-grid alternate",
+                "nodes": [
+                  {
+                    "node": "43d49d27-4cf9-4610-b0aa-60ba0226092b",
+                    "EV": -0.5,
+                    "strokes": []
+                  }
+                ]
+              },
+              {
+                "target": "946f1e8d-0cf2-4f33-ad5c-d9ec72b8581e",
+                "image": "B-grid.jpg",
+                "activeVersion": "57b8d018-1acf-43ff-a17f-2722a9da7503",
+                "variant": "57b8d018-1acf-43ff-a17f-2722a9da7503",
+                "label": "B-grid first",
+                "nodes": [
+                  {
+                    "node": "71dc8b11-aaa4-4902-a4e2-081e473182b3",
+                    "EV": 1,
+                    "strokes": []
+                  }
+                ]
+              },
+              {
+                "target": "946f1e8d-0cf2-4f33-ad5c-d9ec72b8581e",
+                "image": "B-grid.jpg",
+                "activeVersion": "57b8d018-1acf-43ff-a17f-2722a9da7503",
+                "variant": "8d25c519-e37d-44be-b6e0-dd4ecb7f52fa",
+                "label": "B-grid alternate",
+                "nodes": [
+                  {
+                    "node": "072939e9-c138-4678-aa69-088b75bb5d2f",
+                    "EV": -1,
+                    "strokes": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "retry-settled": {
+          "buttonDownLatencyMs": 31.608,
+          "actualAtDown": {
+            "target": "54f4d778-ab01-423b-b678-09f3cb5f2bf9",
+            "version": "44745f44-1513-4b91-b2d6-0a8ac8b34a08",
+            "node": "b4d97d99-a887-48b3-ab1d-47646ff794e7",
+            "exposure": 0.6,
+            "capture": false,
+            "qpc": 7925521617660,
+            "boundPixels": [
+              4800,
+              1680
+            ],
+            "boundObject": 30210345,
+            "drawn": [
+              {
+                "size": [
+                  4800,
+                  1680
+                ],
+                "object": 30210345,
+                "rgb": [
+                  190,
+                  54,
+                  143,
+                  60
+                ],
+                "rect": [
+                  0,
+                  163.3,
+                  964,
+                  337.4
+                ]
+              }
+            ],
+            "pointer": null
+          },
+          "actualAfterDown": {
+            "target": "54f4d778-ab01-423b-b678-09f3cb5f2bf9",
+            "version": "44745f44-1513-4b91-b2d6-0a8ac8b34a08",
+            "node": "b4d97d99-a887-48b3-ab1d-47646ff794e7",
+            "exposure": 0.6,
+            "capture": true,
+            "qpc": 7925521631651,
+            "boundPixels": [
+              4800,
+              1680
+            ],
+            "boundObject": 30210345,
+            "drawn": [
+              {
+                "size": [
+                  4800,
+                  1680
+                ],
+                "object": 30210345,
+                "rgb": [
+                  190,
+                  54,
+                  143,
+                  60
+                ],
+                "rect": [
+                  0,
+                  163.3,
+                  964,
+                  337.4
+                ]
+              }
+            ],
+            "pointer": null
+          },
+          "publishedThroughRelease": [
+            {
+              "ms": 287.409,
+              "width": 4800,
+              "drawn": [
+                {
+                  "width": 4800,
+                  "gray": [
+                    190,
+                    54,
+                    143,
+                    60
+                  ]
+                }
+              ],
+              "capture": false
+            },
+            {
+              "ms": 434.198,
+              "width": 800,
+              "drawn": [
+                {
+                  "width": 800,
+                  "gray": [
+                    190,
+                    54,
+                    143,
+                    63
+                  ]
+                }
+              ],
+              "capture": false
+            }
+          ],
+          "heldMovesCapture": [],
+          "feedbackAfterRelease": "已应用 1 笔局部曝光。可撤销。",
+          "startErrorSourcePixels": null,
+          "projectState": {
+            "project": "1f9ca492-67e1-45fa-b691-d5510f6d8c4e",
+            "activeTarget": "54f4d778-ab01-423b-b678-09f3cb5f2bf9",
+            "selected": [
+              "54f4d778-ab01-423b-b678-09f3cb5f2bf9"
+            ],
+            "versions": [
+              {
+                "target": "54f4d778-ab01-423b-b678-09f3cb5f2bf9",
+                "image": "A-grid.jpg",
+                "activeVersion": "44745f44-1513-4b91-b2d6-0a8ac8b34a08",
+                "variant": "44745f44-1513-4b91-b2d6-0a8ac8b34a08",
+                "label": "A-grid first",
+                "nodes": [
+                  {
+                    "node": "b4d97d99-a887-48b3-ab1d-47646ff794e7",
+                    "EV": 0.6,
+                    "strokes": [
+                      {
+                        "points": 6,
+                        "first": {
+                          "x": 0.3008298755186722,
+                          "y": 0.51778304682869
+                        },
+                        "last": {
+                          "x": 0.4004149377593361,
+                          "y": 0.51778304682869
+                        }
+                      },
+                      {
+                        "points": 6,
+                        "first": {
+                          "x": 0.3008298755186722,
+                          "y": 0.51778304682869
+                        },
+                        "last": {
+                          "x": 0.4004149377593361,
+                          "y": 0.51778304682869
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "target": "54f4d778-ab01-423b-b678-09f3cb5f2bf9",
+                "image": "A-grid.jpg",
+                "activeVersion": "44745f44-1513-4b91-b2d6-0a8ac8b34a08",
+                "variant": "cd21641d-6f26-4be1-a35b-7e8f6d839589",
+                "label": "A-grid alternate",
+                "nodes": [
+                  {
+                    "node": "43d49d27-4cf9-4610-b0aa-60ba0226092b",
+                    "EV": -0.5,
+                    "strokes": []
+                  }
+                ]
+              },
+              {
+                "target": "946f1e8d-0cf2-4f33-ad5c-d9ec72b8581e",
+                "image": "B-grid.jpg",
+                "activeVersion": "57b8d018-1acf-43ff-a17f-2722a9da7503",
+                "variant": "57b8d018-1acf-43ff-a17f-2722a9da7503",
+                "label": "B-grid first",
+                "nodes": [
+                  {
+                    "node": "71dc8b11-aaa4-4902-a4e2-081e473182b3",
+                    "EV": 1,
+                    "strokes": []
+                  }
+                ]
+              },
+              {
+                "target": "946f1e8d-0cf2-4f33-ad5c-d9ec72b8581e",
+                "image": "B-grid.jpg",
+                "activeVersion": "57b8d018-1acf-43ff-a17f-2722a9da7503",
+                "variant": "8d25c519-e37d-44be-b6e0-dd4ecb7f52fa",
+                "label": "B-grid alternate",
+                "nodes": [
+                  {
+                    "node": "072939e9-c138-4678-aa69-088b75bb5d2f",
+                    "EV": -1,
+                    "strokes": []
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "reopenSameAsSaved": true,
+      "exports": [
+        {
+          "output": "A-grid_仿色.jpg",
+          "pixels": [
+            4800,
+            1680
+          ],
+          "sample7x7": [
+            [
+              190.0,
+              190.0,
+              190.0
+            ],
+            [
+              54.0,
+              54.0,
+              54.0
+            ],
+            [
+              143.0,
+              143.0,
+              143.0
+            ],
+            [
+              63.0,
+              63.0,
+              63.0
+            ]
+          ],
+          "task": "9f7b58cb-8c66-497c-85b7-5684aa3d1c11",
+          "variant": "44745f44-1513-4b91-b2d6-0a8ac8b34a08",
+          "source": "63c4518268e70b642b3bc535b86820fb284baaef2f74f66ff5a92a79be3ef4c0",
+          "hash": "ce626dc3151951f3b3318b7baa5013ec67f3ff7866ca69a63387b73f50a370d2",
+          "sidecarHashOK": true
+        }
+      ],
+      "guards": {
+        "ordinary-exit": {
+          "ExitCode": 0,
+          "stop": false,
+          "peakPrivateBytes": 1715494912,
+          "osPeakWorkingSetBytes": 1632677888,
+          "samples": 650
+        },
+        "reopen-exit": {
+          "ExitCode": 0,
+          "stop": false,
+          "peakPrivateBytes": 1079656448,
+          "osPeakWorkingSetBytes": 1113030656,
+          "samples": 402
+        }
+      }
+    },
+    "held-fast": {
+      "source": "2.3.0-exposure-brush-candidate+a80436f49afb0144aa1150ff7ca6830c0fd00594",
+      "exeSha": "8fb740c18ef22aa1fff9d75f905862fff955adaf9e2c25744164e1d21dfb4a25",
+      "dllSha": "2e12721fbcfdadbec2856825e14e5cc2d9a25e5e2e36f56b46a31d6684636eac",
+      "runSummarySHA256": "4134b17f4f56f5acc5194669e764056fa6e4200f68e10caf5897838b95cef357",
+      "observerJournalSHA256": "30860ea8cdbcdd9d3a338ae10f5cc9c09314833642b112d8cfc0ea84b7d2fe19",
+      "timelineSHA256": "4298e82644e4b840d1ba8da84bb2dcd899058d51c6bd90c959d7cf576d6029fc",
+      "scope": "ordinary Windows process with read-only retained drawing observer",
+      "windowDpi": 144,
+      "initial": {
+        "target": "3ebb2f5b-f370-4f06-86ab-c829c4591ff7",
+        "version": "2294edc2-bba9-4b9c-afb2-76aa0179ae94",
+        "node": "e1750aca-131f-451f-8017-b6ac8fff3a6c",
+        "exposure": 0.5,
+        "capture": false,
+        "qpc": 7928489483613,
+        "boundPixels": [
+          4800,
+          1680
+        ],
+        "boundObject": 30528939,
+        "drawn": [
+          {
+            "size": [
+              4800,
+              1680
+            ],
+            "object": 30528939,
+            "rgb": [
+              203,
+              64,
+              159,
+              64
+            ],
+            "rect": [
+              0,
+              163.3,
+              964,
+              337.4
+            ]
+          }
+        ],
+        "pointer": null
+      },
+      "cases": {
+        "exposure-A": {
+          "buttonDownLatencyMs": 493.233,
+          "actualAtDown": {
+            "target": "3ebb2f5b-f370-4f06-86ab-c829c4591ff7",
+            "version": "2294edc2-bba9-4b9c-afb2-76aa0179ae94",
+            "node": "e1750aca-131f-451f-8017-b6ac8fff3a6c",
+            "exposure": 0.6,
+            "capture": false,
+            "qpc": 7928668076648,
+            "boundPixels": [
+              800,
+              280
+            ],
+            "boundObject": 54600995,
+            "drawn": [
+              {
+                "size": [
+                  800,
+                  280
+                ],
+                "object": 54600995,
+                "rgb": [
+                  206,
+                  66,
+                  163,
+                  66
+                ],
+                "rect": [
+                  0,
+                  163.3,
+                  964,
+                  337.4
+                ]
+              }
+            ],
+            "pointer": [
+              290,
+              338,
+              0.3008298755186722,
+              0.51778304682869
+            ]
+          },
+          "actualAfterDown": {
+            "target": "3ebb2f5b-f370-4f06-86ab-c829c4591ff7",
+            "version": "2294edc2-bba9-4b9c-afb2-76aa0179ae94",
+            "node": "e1750aca-131f-451f-8017-b6ac8fff3a6c",
+            "exposure": 0.6,
+            "capture": true,
+            "qpc": 7928668129462,
+            "boundPixels": [
+              800,
+              280
+            ],
+            "boundObject": 54600995,
+            "drawn": [
+              {
+                "size": [
+                  800,
+                  280
+                ],
+                "object": 54600995,
+                "rgb": [
+                  206,
+                  66,
+                  163,
+                  66
+                ],
+                "rect": [
+                  0,
+                  163.3,
+                  964,
+                  337.4
+                ]
+              }
+            ],
+            "pointer": [
+              290,
+              338,
+              0.3008298755186722,
+              0.51778304682869
+            ]
+          },
+          "publishedThroughRelease": [
+            {
+              "ms": 2059.105,
+              "width": 4800,
+              "drawn": [
+                {
+                  "width": 4800,
+                  "gray": [
+                    206,
+                    66,
+                    163,
+                    66
+                  ]
+                }
+              ],
+              "capture": true
+            },
+            {
+              "ms": 5200.416,
+              "width": 4800,
+              "drawn": [
+                {
+                  "width": 4800,
+                  "gray": [
+                    206,
+                    66,
+                    163,
+                    66
+                  ]
+                }
+              ],
+              "capture": false
+            },
+            {
+              "ms": 5341.566,
+              "width": 800,
+              "drawn": [
+                {
+                  "width": 800,
+                  "gray": [
+                    190,
+                    54,
+                    143,
+                    60
+                  ]
+                }
+              ],
+              "capture": false
+            }
+          ],
+          "heldMovesCapture": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "feedbackAfterRelease": "已应用 1 笔局部曝光。可撤销。",
+          "startErrorSourcePixels": [
+            0.0,
+            0.0
+          ],
+          "projectState": {
+            "project": "8a16b0f4-982c-4b1b-a5f2-1382daa57d45",
+            "activeTarget": "3ebb2f5b-f370-4f06-86ab-c829c4591ff7",
+            "selected": [
+              "3ebb2f5b-f370-4f06-86ab-c829c4591ff7"
+            ],
+            "versions": [
+              {
+                "target": "3ebb2f5b-f370-4f06-86ab-c829c4591ff7",
+                "image": "A-grid.jpg",
+                "activeVersion": "2294edc2-bba9-4b9c-afb2-76aa0179ae94",
+                "variant": "2294edc2-bba9-4b9c-afb2-76aa0179ae94",
+                "label": "A-grid first",
+                "nodes": [
+                  {
+                    "node": "e1750aca-131f-451f-8017-b6ac8fff3a6c",
+                    "EV": 0.6,
+                    "strokes": [
+                      {
+                        "points": 18,
+                        "first": {
+                          "x": 0.3008298755186722,
+                          "y": 0.51778304682869
+                        },
+                        "last": {
+                          "x": 0.4004149377593361,
+                          "y": 0.51778304682869
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "target": "3ebb2f5b-f370-4f06-86ab-c829c4591ff7",
+                "image": "A-grid.jpg",
+                "activeVersion": "2294edc2-bba9-4b9c-afb2-76aa0179ae94",
+                "variant": "128386da-7c46-40e6-a2ad-3e8f6e608600",
+                "label": "A-grid alternate",
+                "nodes": [
+                  {
+                    "node": "a6ef84b7-2568-4592-bc81-08c0e1997908",
+                    "EV": -0.5,
+                    "strokes": []
+                  }
+                ]
+              },
+              {
+                "target": "54bf813e-957f-4a28-a4a8-f363925b6139",
+                "image": "B-grid.jpg",
+                "activeVersion": "e83b13b7-6017-47cb-a858-1bbb51ab95a2",
+                "variant": "e83b13b7-6017-47cb-a858-1bbb51ab95a2",
+                "label": "B-grid first",
+                "nodes": [
+                  {
+                    "node": "cd0b81f2-2906-4b0d-8599-b2134ccdea1c",
+                    "EV": 1,
+                    "strokes": []
+                  }
+                ]
+              },
+              {
+                "target": "54bf813e-957f-4a28-a4a8-f363925b6139",
+                "image": "B-grid.jpg",
+                "activeVersion": "e83b13b7-6017-47cb-a858-1bbb51ab95a2",
+                "variant": "785863da-6ffe-42bb-98e0-c12f0887c11e",
+                "label": "B-grid alternate",
+                "nodes": [
+                  {
+                    "node": "68bef629-a18a-4b77-bac3-56a6c19452d0",
+                    "EV": -1,
+                    "strokes": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "retry-settled": {
+          "buttonDownLatencyMs": 33.056,
+          "actualAtDown": {
+            "target": "3ebb2f5b-f370-4f06-86ab-c829c4591ff7",
+            "version": "2294edc2-bba9-4b9c-afb2-76aa0179ae94",
+            "node": "e1750aca-131f-451f-8017-b6ac8fff3a6c",
+            "exposure": 0.6,
+            "capture": false,
+            "qpc": 7928788437029,
+            "boundPixels": [
+              4800,
+              1680
+            ],
+            "boundObject": 21883925,
+            "drawn": [
+              {
+                "size": [
+                  4800,
+                  1680
+                ],
+                "object": 21883925,
+                "rgb": [
+                  190,
+                  54,
+                  143,
+                  60
+                ],
+                "rect": [
+                  0,
+                  163.3,
+                  964,
+                  337.4
+                ]
+              }
+            ],
+            "pointer": [
+              290,
+              338,
+              0.3008298755186722,
+              0.51778304682869
+            ]
+          },
+          "actualAfterDown": {
+            "target": "3ebb2f5b-f370-4f06-86ab-c829c4591ff7",
+            "version": "2294edc2-bba9-4b9c-afb2-76aa0179ae94",
+            "node": "e1750aca-131f-451f-8017-b6ac8fff3a6c",
+            "exposure": 0.6,
+            "capture": true,
+            "qpc": 7928788454365,
+            "boundPixels": [
+              4800,
+              1680
+            ],
+            "boundObject": 21883925,
+            "drawn": [
+              {
+                "size": [
+                  4800,
+                  1680
+                ],
+                "object": 21883925,
+                "rgb": [
+                  190,
+                  54,
+                  143,
+                  60
+                ],
+                "rect": [
+                  0,
+                  163.3,
+                  964,
+                  337.4
+                ]
+              }
+            ],
+            "pointer": [
+              290,
+              338,
+              0.3008298755186722,
+              0.51778304682869
+            ]
+          },
+          "publishedThroughRelease": [
+            {
+              "ms": 302.787,
+              "width": 4800,
+              "drawn": [
+                {
+                  "width": 4800,
+                  "gray": [
+                    190,
+                    54,
+                    143,
+                    60
+                  ]
+                }
+              ],
+              "capture": false
+            },
+            {
+              "ms": 453.536,
+              "width": 800,
+              "drawn": [
+                {
+                  "width": 800,
+                  "gray": [
+                    190,
+                    54,
+                    143,
+                    63
+                  ]
+                }
+              ],
+              "capture": false
+            }
+          ],
+          "heldMovesCapture": [],
+          "feedbackAfterRelease": "已应用 1 笔局部曝光。可撤销。",
+          "startErrorSourcePixels": [
+            0.0,
+            0.0
+          ],
+          "projectState": {
+            "project": "8a16b0f4-982c-4b1b-a5f2-1382daa57d45",
+            "activeTarget": "3ebb2f5b-f370-4f06-86ab-c829c4591ff7",
+            "selected": [
+              "3ebb2f5b-f370-4f06-86ab-c829c4591ff7"
+            ],
+            "versions": [
+              {
+                "target": "3ebb2f5b-f370-4f06-86ab-c829c4591ff7",
+                "image": "A-grid.jpg",
+                "activeVersion": "2294edc2-bba9-4b9c-afb2-76aa0179ae94",
+                "variant": "2294edc2-bba9-4b9c-afb2-76aa0179ae94",
+                "label": "A-grid first",
+                "nodes": [
+                  {
+                    "node": "e1750aca-131f-451f-8017-b6ac8fff3a6c",
+                    "EV": 0.6,
+                    "strokes": [
+                      {
+                        "points": 18,
+                        "first": {
+                          "x": 0.3008298755186722,
+                          "y": 0.51778304682869
+                        },
+                        "last": {
+                          "x": 0.4004149377593361,
+                          "y": 0.51778304682869
+                        }
+                      },
+                      {
+                        "points": 6,
+                        "first": {
+                          "x": 0.3008298755186722,
+                          "y": 0.51778304682869
+                        },
+                        "last": {
+                          "x": 0.4004149377593361,
+                          "y": 0.51778304682869
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "target": "3ebb2f5b-f370-4f06-86ab-c829c4591ff7",
+                "image": "A-grid.jpg",
+                "activeVersion": "2294edc2-bba9-4b9c-afb2-76aa0179ae94",
+                "variant": "128386da-7c46-40e6-a2ad-3e8f6e608600",
+                "label": "A-grid alternate",
+                "nodes": [
+                  {
+                    "node": "a6ef84b7-2568-4592-bc81-08c0e1997908",
+                    "EV": -0.5,
+                    "strokes": []
+                  }
+                ]
+              },
+              {
+                "target": "54bf813e-957f-4a28-a4a8-f363925b6139",
+                "image": "B-grid.jpg",
+                "activeVersion": "e83b13b7-6017-47cb-a858-1bbb51ab95a2",
+                "variant": "e83b13b7-6017-47cb-a858-1bbb51ab95a2",
+                "label": "B-grid first",
+                "nodes": [
+                  {
+                    "node": "cd0b81f2-2906-4b0d-8599-b2134ccdea1c",
+                    "EV": 1,
+                    "strokes": []
+                  }
+                ]
+              },
+              {
+                "target": "54bf813e-957f-4a28-a4a8-f363925b6139",
+                "image": "B-grid.jpg",
+                "activeVersion": "e83b13b7-6017-47cb-a858-1bbb51ab95a2",
+                "variant": "785863da-6ffe-42bb-98e0-c12f0887c11e",
+                "label": "B-grid alternate",
+                "nodes": [
+                  {
+                    "node": "68bef629-a18a-4b77-bac3-56a6c19452d0",
+                    "EV": -1,
+                    "strokes": []
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "reopenSameAsSaved": true,
+      "exports": [
+        {
+          "output": "A-grid_仿色.jpg",
+          "pixels": [
+            4800,
+            1680
+          ],
+          "sample7x7": [
+            [
+              190.0,
+              190.0,
+              190.0
+            ],
+            [
+              54.0,
+              54.0,
+              54.0
+            ],
+            [
+              143.0,
+              143.0,
+              143.0
+            ],
+            [
+              63.0,
+              63.0,
+              63.0
+            ]
+          ],
+          "task": "e93e40d8-e06b-475b-a507-ace5674725c3",
+          "variant": "2294edc2-bba9-4b9c-afb2-76aa0179ae94",
+          "source": "63c4518268e70b642b3bc535b86820fb284baaef2f74f66ff5a92a79be3ef4c0",
+          "hash": "ce626dc3151951f3b3318b7baa5013ec67f3ff7866ca69a63387b73f50a370d2",
+          "sidecarHashOK": true
+        }
+      ],
+      "guards": {
+        "ordinary-exit": {
+          "ExitCode": 0,
+          "stop": false,
+          "peakPrivateBytes": 1735786496,
+          "osPeakWorkingSetBytes": 1631891456,
+          "samples": 753
+        },
+        "reopen-exit": {
+          "ExitCode": 0,
+          "stop": false,
+          "peakPrivateBytes": 1080193024,
+          "osPeakWorkingSetBytes": 1113251840,
+          "samples": 431
+        }
+      }
+    },
+    "switch-target": {
+      "source": "2.3.0-exposure-brush-candidate+a80436f49afb0144aa1150ff7ca6830c0fd00594",
+      "exeSha": "8fb740c18ef22aa1fff9d75f905862fff955adaf9e2c25744164e1d21dfb4a25",
+      "dllSha": "2e12721fbcfdadbec2856825e14e5cc2d9a25e5e2e36f56b46a31d6684636eac",
+      "runSummarySHA256": "754ee7b48bd902571ef5c37ea1488f37bd0c55256a055c31d228693d6ca8722f",
+      "observerJournalSHA256": "df9e42824589f7b5575b6ed158db72a32582c439bef530957b1dd8fd488a0002",
+      "timelineSHA256": "7391ad4810d539cfa482fb1e60e0787618e72151e594cacb321b6d12d01ee83f",
+      "scope": "ordinary Windows process with read-only retained drawing observer",
+      "windowDpi": 144,
+      "initial": {
+        "target": "e136c5f6-17c9-4cad-a973-9eb0673faccd",
+        "version": "46073417-bc42-4591-a765-f2742cbcd6ab",
+        "node": "24286d12-336c-45ec-bafd-0e104d596739",
+        "exposure": 0.5,
+        "capture": false,
+        "qpc": 7924221659650,
+        "boundPixels": [
+          4800,
+          1680
+        ],
+        "boundObject": 22020807,
+        "drawn": [
+          {
+            "size": [
+              4800,
+              1680
+            ],
+            "object": 22020807,
+            "rgb": [
+              203,
+              64,
+              159,
+              64
+            ],
+            "rect": [
+              0,
+              163.3,
+              964,
+              337.4
+            ]
+          }
+        ],
+        "pointer": null
+      },
+      "cases": {
+        "target-B": {
+          "buttonDownLatencyMs": 2059.421,
+          "actualAtDown": {
+            "target": "e136c5f6-17c9-4cad-a973-9eb0673faccd",
+            "version": "46073417-bc42-4591-a765-f2742cbcd6ab",
+            "node": "24286d12-336c-45ec-bafd-0e104d596739",
+            "exposure": 0.5,
+            "capture": false,
+            "qpc": 7924336053893,
+            "boundPixels": [
+              4800,
+              1680
+            ],
+            "boundObject": 22020807,
+            "drawn": [
+              {
+                "size": [
+                  4800,
+                  1680
+                ],
+                "object": 22020807,
+                "rgb": [
+                  203,
+                  64,
+                  159,
+                  64
+                ],
+                "rect": [
+                  0,
+                  163.3,
+                  964,
+                  337.4
+                ]
+              }
+            ],
+            "pointer": null
+          },
+          "actualAfterDown": {
+            "target": "e136c5f6-17c9-4cad-a973-9eb0673faccd",
+            "version": "46073417-bc42-4591-a765-f2742cbcd6ab",
+            "node": "24286d12-336c-45ec-bafd-0e104d596739",
+            "exposure": 0.5,
+            "capture": false,
+            "qpc": 7924336482878,
+            "boundPixels": [
+              4800,
+              1680
+            ],
+            "boundObject": 22020807,
+            "drawn": [
+              {
+                "size": [
+                  4800,
+                  1680
+                ],
+                "object": 22020807,
+                "rgb": [
+                  203,
+                  64,
+                  159,
+                  64
+                ],
+                "rect": [
+                  0,
+                  163.3,
+                  964,
+                  337.4
+                ]
+              }
+            ],
+            "pointer": null
+          },
+          "publishedThroughRelease": [
+            {
+              "ms": 245.705,
+              "width": null,
+              "drawn": [
+                {
+                  "width": 4920,
+                  "gray": [
+                    38,
+                    83,
+                    169,
+                    83
+                  ]
+                }
+              ],
+              "capture": false
+            }
+          ],
+          "heldMovesCapture": [],
+          "feedbackAfterRelease": "照片正在处理，请等处理结束后再绘制。",
+          "startErrorSourcePixels": null,
+          "projectState": {
+            "project": "b05d7c47-d6ca-4d2a-927b-ce9502761b27",
+            "activeTarget": "d5e3146f-6776-4aa5-8849-550648b224cd",
+            "selected": [
+              "d5e3146f-6776-4aa5-8849-550648b224cd"
+            ],
+            "versions": [
+              {
+                "target": "e136c5f6-17c9-4cad-a973-9eb0673faccd",
+                "image": "A-grid.jpg",
+                "activeVersion": "46073417-bc42-4591-a765-f2742cbcd6ab",
+                "variant": "46073417-bc42-4591-a765-f2742cbcd6ab",
+                "label": "A-grid first",
+                "nodes": [
+                  {
+                    "node": "24286d12-336c-45ec-bafd-0e104d596739",
+                    "EV": 0.5,
+                    "strokes": []
+                  }
+                ]
+              },
+              {
+                "target": "e136c5f6-17c9-4cad-a973-9eb0673faccd",
+                "image": "A-grid.jpg",
+                "activeVersion": "46073417-bc42-4591-a765-f2742cbcd6ab",
+                "variant": "70c9f7fe-bdb0-4587-b4fd-d21767bef666",
+                "label": "A-grid alternate",
+                "nodes": [
+                  {
+                    "node": "01611e06-dcbb-4d72-aac3-483b9bd32528",
+                    "EV": -0.5,
+                    "strokes": []
+                  }
+                ]
+              },
+              {
+                "target": "d5e3146f-6776-4aa5-8849-550648b224cd",
+                "image": "B-grid.jpg",
+                "activeVersion": "cfac94c4-f308-468e-b54f-0f9f213253c0",
+                "variant": "cfac94c4-f308-468e-b54f-0f9f213253c0",
+                "label": "B-grid first",
+                "nodes": [
+                  {
+                    "node": "ee61dcef-a251-4e46-a8b4-334361aa325c",
+                    "EV": 1,
+                    "strokes": []
+                  }
+                ]
+              },
+              {
+                "target": "d5e3146f-6776-4aa5-8849-550648b224cd",
+                "image": "B-grid.jpg",
+                "activeVersion": "cfac94c4-f308-468e-b54f-0f9f213253c0",
+                "variant": "722efd87-a1f1-410e-8027-2d85185c27a9",
+                "label": "B-grid alternate",
+                "nodes": [
+                  {
+                    "node": "725504f5-5bd2-4269-92b1-7dbec3f42ca2",
+                    "EV": -1,
+                    "strokes": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "retry-settled": {
+          "buttonDownLatencyMs": 31.173,
+          "actualAtDown": {
+            "target": "d5e3146f-6776-4aa5-8849-550648b224cd",
+            "version": "cfac94c4-f308-468e-b54f-0f9f213253c0",
+            "node": "ee61dcef-a251-4e46-a8b4-334361aa325c",
+            "exposure": 1,
+            "capture": false,
+            "qpc": 7924405711906,
+            "boundPixels": [
+              4920,
+              1722
+            ],
+            "boundObject": 28133141,
+            "drawn": [
+              {
+                "size": [
+                  4920,
+                  1722
+                ],
+                "object": 28133141,
+                "rgb": [
+                  55,
+                  111,
+                  199,
+                  111
+                ],
+                "rect": [
+                  0,
+                  163.3,
+                  964,
+                  337.4
+                ]
+              }
+            ],
+            "pointer": null
+          },
+          "actualAfterDown": {
+            "target": "d5e3146f-6776-4aa5-8849-550648b224cd",
+            "version": "cfac94c4-f308-468e-b54f-0f9f213253c0",
+            "node": "ee61dcef-a251-4e46-a8b4-334361aa325c",
+            "exposure": 1,
+            "capture": true,
+            "qpc": 7924405738587,
+            "boundPixels": [
+              4920,
+              1722
+            ],
+            "boundObject": 28133141,
+            "drawn": [
+              {
+                "size": [
+                  4920,
+                  1722
+                ],
+                "object": 28133141,
+                "rgb": [
+                  55,
+                  111,
+                  199,
+                  111
+                ],
+                "rect": [
+                  0,
+                  163.3,
+                  964,
+                  337.4
+                ]
+              }
+            ],
+            "pointer": null
+          },
+          "publishedThroughRelease": [
+            {
+              "ms": 287.597,
+              "width": 4920,
+              "drawn": [
+                {
+                  "width": 4920,
+                  "gray": [
+                    55,
+                    111,
+                    199,
+                    111
+                  ]
+                }
+              ],
+              "capture": false
+            },
+            {
+              "ms": 436.328,
+              "width": 800,
+              "drawn": [
+                {
+                  "width": 800,
+                  "gray": [
+                    38,
+                    83,
+                    169,
+                    97
+                  ]
+                }
+              ],
+              "capture": false
+            }
+          ],
+          "heldMovesCapture": [],
+          "feedbackAfterRelease": "已应用 1 笔局部曝光。可撤销。",
+          "startErrorSourcePixels": null,
+          "projectState": {
+            "project": "b05d7c47-d6ca-4d2a-927b-ce9502761b27",
+            "activeTarget": "d5e3146f-6776-4aa5-8849-550648b224cd",
+            "selected": [
+              "d5e3146f-6776-4aa5-8849-550648b224cd"
+            ],
+            "versions": [
+              {
+                "target": "e136c5f6-17c9-4cad-a973-9eb0673faccd",
+                "image": "A-grid.jpg",
+                "activeVersion": "46073417-bc42-4591-a765-f2742cbcd6ab",
+                "variant": "46073417-bc42-4591-a765-f2742cbcd6ab",
+                "label": "A-grid first",
+                "nodes": [
+                  {
+                    "node": "24286d12-336c-45ec-bafd-0e104d596739",
+                    "EV": 0.5,
+                    "strokes": []
+                  }
+                ]
+              },
+              {
+                "target": "e136c5f6-17c9-4cad-a973-9eb0673faccd",
+                "image": "A-grid.jpg",
+                "activeVersion": "46073417-bc42-4591-a765-f2742cbcd6ab",
+                "variant": "70c9f7fe-bdb0-4587-b4fd-d21767bef666",
+                "label": "A-grid alternate",
+                "nodes": [
+                  {
+                    "node": "01611e06-dcbb-4d72-aac3-483b9bd32528",
+                    "EV": -0.5,
+                    "strokes": []
+                  }
+                ]
+              },
+              {
+                "target": "d5e3146f-6776-4aa5-8849-550648b224cd",
+                "image": "B-grid.jpg",
+                "activeVersion": "cfac94c4-f308-468e-b54f-0f9f213253c0",
+                "variant": "cfac94c4-f308-468e-b54f-0f9f213253c0",
+                "label": "B-grid first",
+                "nodes": [
+                  {
+                    "node": "ee61dcef-a251-4e46-a8b4-334361aa325c",
+                    "EV": 1,
+                    "strokes": [
+                      {
+                        "points": 6,
+                        "first": {
+                          "x": 0.3008298755186722,
+                          "y": 0.51778304682869
+                        },
+                        "last": {
+                          "x": 0.4004149377593361,
+                          "y": 0.51778304682869
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "target": "d5e3146f-6776-4aa5-8849-550648b224cd",
+                "image": "B-grid.jpg",
+                "activeVersion": "cfac94c4-f308-468e-b54f-0f9f213253c0",
+                "variant": "722efd87-a1f1-410e-8027-2d85185c27a9",
+                "label": "B-grid alternate",
+                "nodes": [
+                  {
+                    "node": "725504f5-5bd2-4269-92b1-7dbec3f42ca2",
+                    "EV": -1,
+                    "strokes": []
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "reopenSameAsSaved": true,
+      "exports": [
+        {
+          "output": "B-grid_仿色.jpg",
+          "pixels": [
+            4920,
+            1722
+          ],
+          "sample7x7": [
+            [
+              38.0,
+              38.0,
+              38.0
+            ],
+            [
+              83.0,
+              83.0,
+              83.0
+            ],
+            [
+              169.0,
+              169.0,
+              169.0
+            ],
+            [
+              97.0,
+              97.0,
+              97.0
+            ]
+          ],
+          "task": "49557209-6a33-4b54-b335-d8b68321de93",
+          "variant": "cfac94c4-f308-468e-b54f-0f9f213253c0",
+          "source": "f09a7bb28375c645d8ecaa9e5e8f78734b3538389ebdce01820a2fcf22c0ac94",
+          "hash": "bf03be3ec5324453f20c31132364f7163cebf06afc6e4d33e11a2143d00dea54",
+          "sidecarHashOK": true
+        }
+      ],
+      "guards": {
+        "ordinary-exit": {
+          "ExitCode": 0,
+          "stop": false,
+          "peakPrivateBytes": 1888198656,
+          "osPeakWorkingSetBytes": 1803411456,
+          "samples": 567
+        },
+        "reopen-exit": {
+          "ExitCode": 0,
+          "stop": false,
+          "peakPrivateBytes": 1081311232,
+          "osPeakWorkingSetBytes": 1111465984,
+          "samples": 406
+        }
+      }
+    },
+    "switch-variant": {
+      "source": "2.3.0-exposure-brush-candidate+a80436f49afb0144aa1150ff7ca6830c0fd00594",
+      "exeSha": "8fb740c18ef22aa1fff9d75f905862fff955adaf9e2c25744164e1d21dfb4a25",
+      "dllSha": "2e12721fbcfdadbec2856825e14e5cc2d9a25e5e2e36f56b46a31d6684636eac",
+      "runSummarySHA256": "4a44a3d4ad0ac876d745748528e8460b1051cd1c27fe5617481ee1f30bb60ca0",
+      "observerJournalSHA256": "d4e78ab0bb8ccdd881b8224db47dfaa9b7ab985c909c90bc6b3560ef2ce440a7",
+      "timelineSHA256": "a11829d54b4159ef2807f81adbab7687ea3e10b03c3bfe62546766260cd0611c",
+      "scope": "ordinary Windows process with read-only retained drawing observer",
+      "windowDpi": 144,
+      "initial": {
+        "target": "c2a935ab-0b54-4701-8a0b-89b3f8e6f62b",
+        "version": "5c694203-a2c4-4393-bb5a-f7c819c2ed1f",
+        "node": "8a3146d1-8c6b-4f64-ac3a-f533c57ec6a4",
+        "exposure": 0.5,
+        "capture": false,
+        "qpc": 7926064537365,
+        "boundPixels": [
+          4800,
+          1680
+        ],
+        "boundObject": 30528939,
+        "drawn": [
+          {
+            "size": [
+              4800,
+              1680
+            ],
+            "object": 30528939,
+            "rgb": [
+              203,
+              64,
+              159,
+              64
+            ],
+            "rect": [
+              0,
+              163.3,
+              964,
+              337.4
+            ]
+          }
+        ],
+        "pointer": null
+      },
+      "cases": {
+        "variant-A": {
+          "buttonDownLatencyMs": 2137.076,
+          "actualAtDown": {
+            "target": "c2a935ab-0b54-4701-8a0b-89b3f8e6f62b",
+            "version": "b8ce439f-893f-4fd6-a3ca-f80d3aff25da",
+            "node": "5a32f6e5-75c1-4a78-b83c-5164e9838819",
+            "exposure": -0.5,
+            "capture": false,
+            "qpc": 7926242048407,
+            "boundPixels": null,
+            "boundObject": null,
+            "drawn": [
+              {
+                "size": [
+                  4800,
+                  1680
+                ],
+                "object": 30528939,
+                "rgb": [
+                  203,
+                  64,
+                  159,
+                  64
+                ],
+                "rect": [
+                  0,
+                  163.3,
+                  964,
+                  337.4
+                ]
+              }
+            ],
+            "pointer": null
+          },
+          "actualAfterDown": {
+            "target": "c2a935ab-0b54-4701-8a0b-89b3f8e6f62b",
+            "version": "b8ce439f-893f-4fd6-a3ca-f80d3aff25da",
+            "node": "5a32f6e5-75c1-4a78-b83c-5164e9838819",
+            "exposure": -0.5,
+            "capture": false,
+            "qpc": 7926242082678,
+            "boundPixels": null,
+            "boundObject": null,
+            "drawn": [
+              {
+                "size": [
+                  4800,
+                  1680
+                ],
+                "object": 30528939,
+                "rgb": [
+                  203,
+                  64,
+                  159,
+                  64
+                ],
+                "rect": [
+                  0,
+                  163.3,
+                  964,
+                  337.4
+                ]
+              }
+            ],
+            "pointer": null
+          },
+          "publishedThroughRelease": [
+            {
+              "ms": 40.44,
+              "width": null,
+              "drawn": [
+                {
+                  "width": 4800,
+                  "gray": [
+                    190,
+                    54,
+                    143,
+                    54
+                  ]
+                }
+              ],
+              "capture": false
+            }
+          ],
+          "heldMovesCapture": [],
+          "feedbackAfterRelease": "照片正在处理，请等处理结束后再绘制。",
+          "startErrorSourcePixels": null,
+          "projectState": {
+            "project": "76cf8d13-831b-4db2-aec1-9b3e3da2a37f",
+            "activeTarget": "c2a935ab-0b54-4701-8a0b-89b3f8e6f62b",
+            "selected": [
+              "c2a935ab-0b54-4701-8a0b-89b3f8e6f62b"
+            ],
+            "versions": [
+              {
+                "target": "c2a935ab-0b54-4701-8a0b-89b3f8e6f62b",
+                "image": "A-grid.jpg",
+                "activeVersion": "b8ce439f-893f-4fd6-a3ca-f80d3aff25da",
+                "variant": "5c694203-a2c4-4393-bb5a-f7c819c2ed1f",
+                "label": "A-grid first",
+                "nodes": [
+                  {
+                    "node": "8a3146d1-8c6b-4f64-ac3a-f533c57ec6a4",
+                    "EV": 0.5,
+                    "strokes": []
+                  }
+                ]
+              },
+              {
+                "target": "c2a935ab-0b54-4701-8a0b-89b3f8e6f62b",
+                "image": "A-grid.jpg",
+                "activeVersion": "b8ce439f-893f-4fd6-a3ca-f80d3aff25da",
+                "variant": "b8ce439f-893f-4fd6-a3ca-f80d3aff25da",
+                "label": "A-grid alternate",
+                "nodes": [
+                  {
+                    "node": "5a32f6e5-75c1-4a78-b83c-5164e9838819",
+                    "EV": -0.5,
+                    "strokes": []
+                  }
+                ]
+              },
+              {
+                "target": "fd79ad7d-046b-4533-89a9-183e7cd46c88",
+                "image": "B-grid.jpg",
+                "activeVersion": "2a3c5ecb-35f7-4e0a-9948-52bad404a395",
+                "variant": "2a3c5ecb-35f7-4e0a-9948-52bad404a395",
+                "label": "B-grid first",
+                "nodes": [
+                  {
+                    "node": "c0ec20aa-efd6-42aa-b327-c3112a2a6305",
+                    "EV": 1,
+                    "strokes": []
+                  }
+                ]
+              },
+              {
+                "target": "fd79ad7d-046b-4533-89a9-183e7cd46c88",
+                "image": "B-grid.jpg",
+                "activeVersion": "2a3c5ecb-35f7-4e0a-9948-52bad404a395",
+                "variant": "c91f5ece-79be-4c0e-93ff-092cffe74d23",
+                "label": "B-grid alternate",
+                "nodes": [
+                  {
+                    "node": "0a47dcf1-fe88-44ad-b787-07e5cefdb291",
+                    "EV": -1,
+                    "strokes": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "retry-settled": {
+          "buttonDownLatencyMs": 29.057,
+          "actualAtDown": {
+            "target": "c2a935ab-0b54-4701-8a0b-89b3f8e6f62b",
+            "version": "b8ce439f-893f-4fd6-a3ca-f80d3aff25da",
+            "node": "5a32f6e5-75c1-4a78-b83c-5164e9838819",
+            "exposure": -0.5,
+            "capture": false,
+            "qpc": 7926318095042,
+            "boundPixels": [
+              4800,
+              1680
+            ],
+            "boundObject": 66657844,
+            "drawn": [
+              {
+                "size": [
+                  4800,
+                  1680
+                ],
+                "object": 66657844,
+                "rgb": [
+                  163,
+                  45,
+                  122,
+                  45
+                ],
+                "rect": [
+                  0,
+                  163.3,
+                  964,
+                  337.4
+                ]
+              }
+            ],
+            "pointer": null
+          },
+          "actualAfterDown": {
+            "target": "c2a935ab-0b54-4701-8a0b-89b3f8e6f62b",
+            "version": "b8ce439f-893f-4fd6-a3ca-f80d3aff25da",
+            "node": "5a32f6e5-75c1-4a78-b83c-5164e9838819",
+            "exposure": -0.5,
+            "capture": true,
+            "qpc": 7926318123105,
+            "boundPixels": [
+              4800,
+              1680
+            ],
+            "boundObject": 66657844,
+            "drawn": [
+              {
+                "size": [
+                  4800,
+                  1680
+                ],
+                "object": 66657844,
+                "rgb": [
+                  163,
+                  45,
+                  122,
+                  45
+                ],
+                "rect": [
+                  0,
+                  163.3,
+                  964,
+                  337.4
+                ]
+              }
+            ],
+            "pointer": null
+          },
+          "publishedThroughRelease": [
+            {
+              "ms": 303.544,
+              "width": 4800,
+              "drawn": [
+                {
+                  "width": 4800,
+                  "gray": [
+                    163,
+                    45,
+                    122,
+                    45
+                  ]
+                }
+              ],
+              "capture": false
+            },
+            {
+              "ms": 453.205,
+              "width": 800,
+              "drawn": [
+                {
+                  "width": 800,
+                  "gray": [
+                    190,
+                    54,
+                    143,
+                    49
+                  ]
+                }
+              ],
+              "capture": false
+            }
+          ],
+          "heldMovesCapture": [],
+          "feedbackAfterRelease": "已应用 1 笔局部曝光。可撤销。",
+          "startErrorSourcePixels": null,
+          "projectState": {
+            "project": "76cf8d13-831b-4db2-aec1-9b3e3da2a37f",
+            "activeTarget": "c2a935ab-0b54-4701-8a0b-89b3f8e6f62b",
+            "selected": [
+              "c2a935ab-0b54-4701-8a0b-89b3f8e6f62b"
+            ],
+            "versions": [
+              {
+                "target": "c2a935ab-0b54-4701-8a0b-89b3f8e6f62b",
+                "image": "A-grid.jpg",
+                "activeVersion": "b8ce439f-893f-4fd6-a3ca-f80d3aff25da",
+                "variant": "5c694203-a2c4-4393-bb5a-f7c819c2ed1f",
+                "label": "A-grid first",
+                "nodes": [
+                  {
+                    "node": "8a3146d1-8c6b-4f64-ac3a-f533c57ec6a4",
+                    "EV": 0.5,
+                    "strokes": []
+                  }
+                ]
+              },
+              {
+                "target": "c2a935ab-0b54-4701-8a0b-89b3f8e6f62b",
+                "image": "A-grid.jpg",
+                "activeVersion": "b8ce439f-893f-4fd6-a3ca-f80d3aff25da",
+                "variant": "b8ce439f-893f-4fd6-a3ca-f80d3aff25da",
+                "label": "A-grid alternate",
+                "nodes": [
+                  {
+                    "node": "5a32f6e5-75c1-4a78-b83c-5164e9838819",
+                    "EV": -0.5,
+                    "strokes": [
+                      {
+                        "points": 6,
+                        "first": {
+                          "x": 0.3008298755186722,
+                          "y": 0.51778304682869
+                        },
+                        "last": {
+                          "x": 0.4004149377593361,
+                          "y": 0.51778304682869
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "target": "fd79ad7d-046b-4533-89a9-183e7cd46c88",
+                "image": "B-grid.jpg",
+                "activeVersion": "2a3c5ecb-35f7-4e0a-9948-52bad404a395",
+                "variant": "2a3c5ecb-35f7-4e0a-9948-52bad404a395",
+                "label": "B-grid first",
+                "nodes": [
+                  {
+                    "node": "c0ec20aa-efd6-42aa-b327-c3112a2a6305",
+                    "EV": 1,
+                    "strokes": []
+                  }
+                ]
+              },
+              {
+                "target": "fd79ad7d-046b-4533-89a9-183e7cd46c88",
+                "image": "B-grid.jpg",
+                "activeVersion": "2a3c5ecb-35f7-4e0a-9948-52bad404a395",
+                "variant": "c91f5ece-79be-4c0e-93ff-092cffe74d23",
+                "label": "B-grid alternate",
+                "nodes": [
+                  {
+                    "node": "0a47dcf1-fe88-44ad-b787-07e5cefdb291",
+                    "EV": -1,
+                    "strokes": []
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "reopenSameAsSaved": true,
+      "exports": [
+        {
+          "output": "A-grid_仿色.jpg",
+          "pixels": [
+            4800,
+            1680
+          ],
+          "sample7x7": [
+            [
+              190.0,
+              190.0,
+              190.0
+            ],
+            [
+              54.0,
+              54.0,
+              54.0
+            ],
+            [
+              143.0,
+              143.0,
+              143.0
+            ],
+            [
+              49.0,
+              49.0,
+              49.0
+            ]
+          ],
+          "task": "166e6962-44ca-44bd-9072-5e38eb57e24c",
+          "variant": "b8ce439f-893f-4fd6-a3ca-f80d3aff25da",
+          "source": "63c4518268e70b642b3bc535b86820fb284baaef2f74f66ff5a92a79be3ef4c0",
+          "hash": "d71d98e3e13e0c3f54c32a39a3b03d2149a4028d351bb16bdf3e42b4753b9fa5",
+          "sidecarHashOK": true
+        }
+      ],
+      "guards": {
+        "ordinary-exit": {
+          "ExitCode": 0,
+          "stop": false,
+          "peakPrivateBytes": 1805398016,
+          "osPeakWorkingSetBytes": 1658925056,
+          "samples": 675
+        },
+        "reopen-exit": {
+          "ExitCode": 0,
+          "stop": false,
+          "peakPrivateBytes": 1086738432,
+          "osPeakWorkingSetBytes": 1117818880,
+          "samples": 414
+        }
+      }
+    }
+  },
+  "after": {
+    "immediate": {
+      "source": "2.3.0+5b0966b2b53a48f0adf23095015832ee3ecbc5c3",
+      "exeSha": "8514ef3853ee830101138e2672580a3651d23e803eeb0bf6204099996bb1761e",
+      "dllSha": "003e1d572bd2296a5cdc13fab044da27ed21139d30cd0201df9825362984c5b0",
+      "runSummarySHA256": "54b26bdc7a85dcfcb7705eb5ac0546baee2d5758e6e9ee4fd1c0c876649e04a1",
+      "observerJournalSHA256": "2fa9f9910dbda3447517ebf942a281bef37599e7de220c15870588f71f1702ba",
+      "timelineSHA256": "fae9b697acc9c87128e634398e0c2de0a685b4fc940bdea051c8fde392ffae37",
+      "scope": "ordinary Windows process with read-only retained drawing observer",
+      "windowDpi": 144,
+      "initial": {
+        "target": "debb631f-90b0-4267-a8fa-7e89e9f42dfd",
+        "version": "c1fb9f87-d318-44e2-8cb0-5f1a169a4249",
+        "node": "31494382-1d88-4502-bc8d-a12359231c8f",
+        "exposure": 0.5,
+        "capture": false,
+        "qpc": 7953277113998,
+        "boundPixels": [
+          4800,
+          1680
+        ],
+        "boundObject": 22020807,
+        "drawn": [
+          {
+            "size": [
+              4800,
+              1680
+            ],
+            "object": 22020807,
+            "rgb": [
+              203,
+              64,
+              159,
+              64
+            ],
+            "rect": [
+              0,
+              163.3,
+              964,
+              337.4
+            ]
+          }
+        ],
+        "pointer": null
+      },
+      "cases": {
+        "exposure-A": {
+          "buttonDownLatencyMs": 61.19,
+          "actualAtDown": {
+            "target": "debb631f-90b0-4267-a8fa-7e89e9f42dfd",
+            "version": "c1fb9f87-d318-44e2-8cb0-5f1a169a4249",
+            "node": "31494382-1d88-4502-bc8d-a12359231c8f",
+            "exposure": 0.6,
+            "capture": false,
+            "qpc": 7953514304669,
+            "boundPixels": [
+              4800,
+              1680
+            ],
+            "boundObject": 22020807,
+            "drawn": [
+              {
+                "size": [
+                  4800,
+                  1680
+                ],
+                "object": 22020807,
+                "rgb": [
+                  203,
+                  64,
+                  159,
+                  64
+                ],
+                "rect": [
+                  0,
+                  163.3,
+                  964,
+                  337.4
+                ]
+              }
+            ],
+            "pointer": [
+              290,
+              338,
+              0.3008298755186722,
+              0.51778304682869
+            ]
+          },
+          "actualAfterDown": {
+            "target": "debb631f-90b0-4267-a8fa-7e89e9f42dfd",
+            "version": "c1fb9f87-d318-44e2-8cb0-5f1a169a4249",
+            "node": "31494382-1d88-4502-bc8d-a12359231c8f",
+            "exposure": 0.6,
+            "capture": false,
+            "qpc": 7953514395398,
+            "boundPixels": [
+              4800,
+              1680
+            ],
+            "boundObject": 22020807,
+            "drawn": [
+              {
+                "size": [
+                  4800,
+                  1680
+                ],
+                "object": 22020807,
+                "rgb": [
+                  203,
+                  64,
+                  159,
+                  64
+                ],
+                "rect": [
+                  0,
+                  163.3,
+                  964,
+                  337.4
+                ]
+              }
+            ],
+            "pointer": [
+              290,
+              338,
+              0.3008298755186722,
+              0.51778304682869
+            ]
+          },
+          "publishedThroughRelease": [
+            {
+              "ms": 161.122,
+              "width": 800,
+              "drawn": [
+                {
+                  "width": 800,
+                  "gray": [
+                    206,
+                    66,
+                    163,
+                    66
+                  ]
+                }
+              ],
+              "capture": false
+            },
+            {
+              "ms": 2608.663,
+              "width": 4800,
+              "drawn": [
+                {
+                  "width": 4800,
+                  "gray": [
+                    206,
+                    66,
+                    163,
+                    66
+                  ]
+                }
+              ],
+              "capture": false
+            }
+          ],
+          "heldMovesCapture": [],
+          "feedbackAfterRelease": "请等当前调整的精细预览显示后，再绘制局部曝光。",
+          "startErrorSourcePixels": null,
+          "projectState": {
+            "project": "ff8e3e9d-7648-4c58-b152-19323c37cf82",
+            "activeTarget": "debb631f-90b0-4267-a8fa-7e89e9f42dfd",
+            "selected": [
+              "debb631f-90b0-4267-a8fa-7e89e9f42dfd"
+            ],
+            "versions": [
+              {
+                "target": "debb631f-90b0-4267-a8fa-7e89e9f42dfd",
+                "image": "A-grid.jpg",
+                "activeVersion": "c1fb9f87-d318-44e2-8cb0-5f1a169a4249",
+                "variant": "c1fb9f87-d318-44e2-8cb0-5f1a169a4249",
+                "label": "A-grid first",
+                "nodes": [
+                  {
+                    "node": "31494382-1d88-4502-bc8d-a12359231c8f",
+                    "EV": 0.6,
+                    "strokes": []
+                  }
+                ]
+              },
+              {
+                "target": "debb631f-90b0-4267-a8fa-7e89e9f42dfd",
+                "image": "A-grid.jpg",
+                "activeVersion": "c1fb9f87-d318-44e2-8cb0-5f1a169a4249",
+                "variant": "76c0a7bc-11aa-41fe-af03-ed5d3f3e2e85",
+                "label": "A-grid alternate",
+                "nodes": [
+                  {
+                    "node": "3aecb859-baf2-4aab-a51a-1eaa854d1f72",
+                    "EV": -0.5,
+                    "strokes": []
+                  }
+                ]
+              },
+              {
+                "target": "8435f08c-0a5f-4beb-8185-9e390c0e5d10",
+                "image": "B-grid.jpg",
+                "activeVersion": "e623b740-8320-483a-a031-d499385b0ac3",
+                "variant": "e623b740-8320-483a-a031-d499385b0ac3",
+                "label": "B-grid first",
+                "nodes": [
+                  {
+                    "node": "7787e19c-858f-44f5-a5f7-b0885c8f546e",
+                    "EV": 1,
+                    "strokes": []
+                  }
+                ]
+              },
+              {
+                "target": "8435f08c-0a5f-4beb-8185-9e390c0e5d10",
+                "image": "B-grid.jpg",
+                "activeVersion": "e623b740-8320-483a-a031-d499385b0ac3",
+                "variant": "2a0284ec-38b4-46e6-8414-05a8a2f6a1d4",
+                "label": "B-grid alternate",
+                "nodes": [
+                  {
+                    "node": "501e155b-69c8-498c-9dc1-887221f52cfb",
+                    "EV": -1,
+                    "strokes": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "retry-settled": {
+          "buttonDownLatencyMs": 46.123,
+          "actualAtDown": {
+            "target": "debb631f-90b0-4267-a8fa-7e89e9f42dfd",
+            "version": "c1fb9f87-d318-44e2-8cb0-5f1a169a4249",
+            "node": "31494382-1d88-4502-bc8d-a12359231c8f",
+            "exposure": 0.6,
+            "capture": false,
+            "qpc": 7953617367926,
+            "boundPixels": [
+              4800,
+              1680
+            ],
+            "boundObject": 53018581,
+            "drawn": [
+              {
+                "size": [
+                  4800,
+                  1680
+                ],
+                "object": 53018581,
+                "rgb": [
+                  206,
+                  66,
+                  163,
+                  66
+                ],
+                "rect": [
+                  0,
+                  163.3,
+                  964,
+                  337.4
+                ]
+              }
+            ],
+            "pointer": [
+              290,
+              338,
+              0.3008298755186722,
+              0.51778304682869
+            ]
+          },
+          "actualAfterDown": {
+            "target": "debb631f-90b0-4267-a8fa-7e89e9f42dfd",
+            "version": "c1fb9f87-d318-44e2-8cb0-5f1a169a4249",
+            "node": "31494382-1d88-4502-bc8d-a12359231c8f",
+            "exposure": 0.6,
+            "capture": true,
+            "qpc": 7953617413894,
+            "boundPixels": [
+              4800,
+              1680
+            ],
+            "boundObject": 53018581,
+            "drawn": [
+              {
+                "size": [
+                  4800,
+                  1680
+                ],
+                "object": 53018581,
+                "rgb": [
+                  206,
+                  66,
+                  163,
+                  66
+                ],
+                "rect": [
+                  0,
+                  163.3,
+                  964,
+                  337.4
+                ]
+              }
+            ],
+            "pointer": [
+              290,
+              338,
+              0.3008298755186722,
+              0.51778304682869
+            ]
+          },
+          "publishedThroughRelease": [
+            {
+              "ms": 280.29,
+              "width": 4800,
+              "drawn": [
+                {
+                  "width": 4800,
+                  "gray": [
+                    206,
+                    66,
+                    163,
+                    66
+                  ]
+                }
+              ],
+              "capture": false
+            },
+            {
+              "ms": 426.171,
+              "width": 800,
+              "drawn": [
+                {
+                  "width": 800,
+                  "gray": [
+                    190,
+                    54,
+                    143,
+                    60
+                  ]
+                }
+              ],
+              "capture": false
+            },
+            {
+              "ms": 2851.231,
+              "width": 4800,
+              "drawn": [
+                {
+                  "width": 4800,
+                  "gray": [
+                    190,
+                    54,
+                    143,
+                    60
+                  ]
+                }
+              ],
+              "capture": false
+            }
+          ],
+          "heldMovesCapture": [],
+          "feedbackAfterRelease": "已应用 1 笔局部曝光。可撤销。",
+          "startErrorSourcePixels": [
+            0.0,
+            0.0
+          ],
+          "projectState": {
+            "project": "ff8e3e9d-7648-4c58-b152-19323c37cf82",
+            "activeTarget": "debb631f-90b0-4267-a8fa-7e89e9f42dfd",
+            "selected": [
+              "debb631f-90b0-4267-a8fa-7e89e9f42dfd"
+            ],
+            "versions": [
+              {
+                "target": "debb631f-90b0-4267-a8fa-7e89e9f42dfd",
+                "image": "A-grid.jpg",
+                "activeVersion": "c1fb9f87-d318-44e2-8cb0-5f1a169a4249",
+                "variant": "c1fb9f87-d318-44e2-8cb0-5f1a169a4249",
+                "label": "A-grid first",
+                "nodes": [
+                  {
+                    "node": "31494382-1d88-4502-bc8d-a12359231c8f",
+                    "EV": 0.6,
+                    "strokes": [
+                      {
+                        "points": 6,
+                        "first": {
+                          "x": 0.3008298755186722,
+                          "y": 0.51778304682869
+                        },
+                        "last": {
+                          "x": 0.4004149377593361,
+                          "y": 0.51778304682869
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "target": "debb631f-90b0-4267-a8fa-7e89e9f42dfd",
+                "image": "A-grid.jpg",
+                "activeVersion": "c1fb9f87-d318-44e2-8cb0-5f1a169a4249",
+                "variant": "76c0a7bc-11aa-41fe-af03-ed5d3f3e2e85",
+                "label": "A-grid alternate",
+                "nodes": [
+                  {
+                    "node": "3aecb859-baf2-4aab-a51a-1eaa854d1f72",
+                    "EV": -0.5,
+                    "strokes": []
+                  }
+                ]
+              },
+              {
+                "target": "8435f08c-0a5f-4beb-8185-9e390c0e5d10",
+                "image": "B-grid.jpg",
+                "activeVersion": "e623b740-8320-483a-a031-d499385b0ac3",
+                "variant": "e623b740-8320-483a-a031-d499385b0ac3",
+                "label": "B-grid first",
+                "nodes": [
+                  {
+                    "node": "7787e19c-858f-44f5-a5f7-b0885c8f546e",
+                    "EV": 1,
+                    "strokes": []
+                  }
+                ]
+              },
+              {
+                "target": "8435f08c-0a5f-4beb-8185-9e390c0e5d10",
+                "image": "B-grid.jpg",
+                "activeVersion": "e623b740-8320-483a-a031-d499385b0ac3",
+                "variant": "2a0284ec-38b4-46e6-8414-05a8a2f6a1d4",
+                "label": "B-grid alternate",
+                "nodes": [
+                  {
+                    "node": "501e155b-69c8-498c-9dc1-887221f52cfb",
+                    "EV": -1,
+                    "strokes": []
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "reopenSameAsSaved": true,
+      "exports": [
+        {
+          "output": "A-grid_仿色.jpg",
+          "pixels": [
+            4800,
+            1680
+          ],
+          "sample7x7": [
+            [
+              190.0,
+              190.0,
+              190.0
+            ],
+            [
+              54.0,
+              54.0,
+              54.0
+            ],
+            [
+              143.0,
+              143.0,
+              143.0
+            ],
+            [
+              60.0,
+              60.0,
+              60.0
+            ]
+          ],
+          "task": "e92e12cc-b1d8-4580-907a-cd1ccfd42c16",
+          "variant": "c1fb9f87-d318-44e2-8cb0-5f1a169a4249",
+          "source": "63c4518268e70b642b3bc535b86820fb284baaef2f74f66ff5a92a79be3ef4c0",
+          "hash": "a2a81933c2a2a3b99de85cddd72aa1b547e3454852a2c222a81475e0b590997c",
+          "sidecarHashOK": true
+        }
+      ],
+      "guards": {
+        "ordinary-exit": {
+          "ExitCode": 0,
+          "stop": false,
+          "peakPrivateBytes": 1026084864,
+          "osPeakWorkingSetBytes": 988168192,
+          "samples": 843
+        },
+        "reopen-exit": {
+          "ExitCode": 0,
+          "stop": false,
+          "peakPrivateBytes": 952328192,
+          "osPeakWorkingSetBytes": 987844608,
+          "samples": 415
+        }
+      }
+    },
+    "held-fast": {
+      "source": "2.3.0+5b0966b2b53a48f0adf23095015832ee3ecbc5c3",
+      "exeSha": "8514ef3853ee830101138e2672580a3651d23e803eeb0bf6204099996bb1761e",
+      "dllSha": "003e1d572bd2296a5cdc13fab044da27ed21139d30cd0201df9825362984c5b0",
+      "runSummarySHA256": "f9f6021dd16074258ce36a4cd6acfc8c0d38f812c744dae1f97e6ceb026f9280",
+      "observerJournalSHA256": "49274c0de0d79cc09ca6f47d845ee6143f1e7b7fe4d06aa0d34a705a20f477cb",
+      "timelineSHA256": "360b6bf39a856f1beb9cc9a28a626c1aa56f8988610528be7bf843af92ac22ae",
+      "scope": "ordinary Windows process with read-only retained drawing observer",
+      "windowDpi": 144,
+      "initial": {
+        "target": "b527b78a-1a15-473d-b532-17fa75dbba7b",
+        "version": "7d5dfac4-d144-4905-9fa7-3f425bb5ad1d",
+        "node": "6687f1e7-ca97-4f79-a87b-1a34ab78c7bc",
+        "exposure": 0.5,
+        "capture": false,
+        "qpc": 7954071099603,
+        "boundPixels": [
+          4800,
+          1680
+        ],
+        "boundObject": 22020807,
+        "drawn": [
+          {
+            "size": [
+              4800,
+              1680
+            ],
+            "object": 22020807,
+            "rgb": [
+              203,
+              64,
+              159,
+              64
+            ],
+            "rect": [
+              0,
+              163.3,
+              964,
+              337.4
+            ]
+          }
+        ],
+        "pointer": null
+      },
+      "cases": {
+        "exposure-A": {
+          "buttonDownLatencyMs": 499.357,
+          "actualAtDown": {
+            "target": "b527b78a-1a15-473d-b532-17fa75dbba7b",
+            "version": "7d5dfac4-d144-4905-9fa7-3f425bb5ad1d",
+            "node": "6687f1e7-ca97-4f79-a87b-1a34ab78c7bc",
+            "exposure": 0.6,
+            "capture": false,
+            "qpc": 7954239365304,
+            "boundPixels": [
+              800,
+              280
+            ],
+            "boundObject": 60984499,
+            "drawn": [
+              {
+                "size": [
+                  800,
+                  280
+                ],
+                "object": 60984499,
+                "rgb": [
+                  206,
+                  66,
+                  163,
+                  66
+                ],
+                "rect": [
+                  0,
+                  163.3,
+                  964,
+                  337.4
+                ]
+              }
+            ],
+            "pointer": [
+              290,
+              338,
+              0.3008298755186722,
+              0.51778304682869
+            ]
+          },
+          "actualAfterDown": {
+            "target": "b527b78a-1a15-473d-b532-17fa75dbba7b",
+            "version": "7d5dfac4-d144-4905-9fa7-3f425bb5ad1d",
+            "node": "6687f1e7-ca97-4f79-a87b-1a34ab78c7bc",
+            "exposure": 0.6,
+            "capture": false,
+            "qpc": 7954239397490,
+            "boundPixels": [
+              800,
+              280
+            ],
+            "boundObject": 60984499,
+            "drawn": [
+              {
+                "size": [
+                  800,
+                  280
+                ],
+                "object": 60984499,
+                "rgb": [
+                  206,
+                  66,
+                  163,
+                  66
+                ],
+                "rect": [
+                  0,
+                  163.3,
+                  964,
+                  337.4
+                ]
+              }
+            ],
+            "pointer": [
+              290,
+              338,
+              0.3008298755186722,
+              0.51778304682869
+            ]
+          },
+          "publishedThroughRelease": [
+            {
+              "ms": 2047.199,
+              "width": 4800,
+              "drawn": [
+                {
+                  "width": 4800,
+                  "gray": [
+                    206,
+                    66,
+                    163,
+                    66
+                  ]
+                }
+              ],
+              "capture": false
+            }
+          ],
+          "heldMovesCapture": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "feedbackAfterRelease": "在照片上拖动画笔，松手应用局部曝光。",
+          "startErrorSourcePixels": null,
+          "projectState": {
+            "project": "90c9b6f9-f70f-4b43-8760-9b329628f22b",
+            "activeTarget": "b527b78a-1a15-473d-b532-17fa75dbba7b",
+            "selected": [
+              "b527b78a-1a15-473d-b532-17fa75dbba7b"
+            ],
+            "versions": [
+              {
+                "target": "b527b78a-1a15-473d-b532-17fa75dbba7b",
+                "image": "A-grid.jpg",
+                "activeVersion": "7d5dfac4-d144-4905-9fa7-3f425bb5ad1d",
+                "variant": "7d5dfac4-d144-4905-9fa7-3f425bb5ad1d",
+                "label": "A-grid first",
+                "nodes": [
+                  {
+                    "node": "6687f1e7-ca97-4f79-a87b-1a34ab78c7bc",
+                    "EV": 0.6,
+                    "strokes": []
+                  }
+                ]
+              },
+              {
+                "target": "b527b78a-1a15-473d-b532-17fa75dbba7b",
+                "image": "A-grid.jpg",
+                "activeVersion": "7d5dfac4-d144-4905-9fa7-3f425bb5ad1d",
+                "variant": "8ba45351-d9d4-402a-bb2c-e3a988b0a23e",
+                "label": "A-grid alternate",
+                "nodes": [
+                  {
+                    "node": "8691cec3-c7d3-441a-9650-e5caf1177312",
+                    "EV": -0.5,
+                    "strokes": []
+                  }
+                ]
+              },
+              {
+                "target": "97ef877c-9eb8-4042-91d3-f5b303258e0b",
+                "image": "B-grid.jpg",
+                "activeVersion": "66ab71f7-2b79-44cb-ad15-5df204dd81d4",
+                "variant": "66ab71f7-2b79-44cb-ad15-5df204dd81d4",
+                "label": "B-grid first",
+                "nodes": [
+                  {
+                    "node": "c1a8de60-fff4-4edf-80ac-04260946d316",
+                    "EV": 1,
+                    "strokes": []
+                  }
+                ]
+              },
+              {
+                "target": "97ef877c-9eb8-4042-91d3-f5b303258e0b",
+                "image": "B-grid.jpg",
+                "activeVersion": "66ab71f7-2b79-44cb-ad15-5df204dd81d4",
+                "variant": "369d38b6-3aa0-4422-b049-b2e389ba3fcc",
+                "label": "B-grid alternate",
+                "nodes": [
+                  {
+                    "node": "c0787a3d-0ff0-41e9-bafa-96412b89994f",
+                    "EV": -1,
+                    "strokes": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "retry-settled": {
+          "buttonDownLatencyMs": 28.982,
+          "actualAtDown": {
+            "target": "b527b78a-1a15-473d-b532-17fa75dbba7b",
+            "version": "7d5dfac4-d144-4905-9fa7-3f425bb5ad1d",
+            "node": "6687f1e7-ca97-4f79-a87b-1a34ab78c7bc",
+            "exposure": 0.6,
+            "capture": false,
+            "qpc": 7954363041663,
+            "boundPixels": [
+              4800,
+              1680
+            ],
+            "boundObject": 29678436,
+            "drawn": [
+              {
+                "size": [
+                  4800,
+                  1680
+                ],
+                "object": 29678436,
+                "rgb": [
+                  206,
+                  66,
+                  163,
+                  66
+                ],
+                "rect": [
+                  0,
+                  163.3,
+                  964,
+                  337.4
+                ]
+              }
+            ],
+            "pointer": [
+              290,
+              338,
+              0.3008298755186722,
+              0.51778304682869
+            ]
+          },
+          "actualAfterDown": {
+            "target": "b527b78a-1a15-473d-b532-17fa75dbba7b",
+            "version": "7d5dfac4-d144-4905-9fa7-3f425bb5ad1d",
+            "node": "6687f1e7-ca97-4f79-a87b-1a34ab78c7bc",
+            "exposure": 0.6,
+            "capture": true,
+            "qpc": 7954363071539,
+            "boundPixels": [
+              4800,
+              1680
+            ],
+            "boundObject": 29678436,
+            "drawn": [
+              {
+                "size": [
+                  4800,
+                  1680
+                ],
+                "object": 29678436,
+                "rgb": [
+                  206,
+                  66,
+                  163,
+                  66
+                ],
+                "rect": [
+                  0,
+                  163.3,
+                  964,
+                  337.4
+                ]
+              }
+            ],
+            "pointer": [
+              290,
+              338,
+              0.3008298755186722,
+              0.51778304682869
+            ]
+          },
+          "publishedThroughRelease": [
+            {
+              "ms": 301.176,
+              "width": 4800,
+              "drawn": [
+                {
+                  "width": 4800,
+                  "gray": [
+                    206,
+                    66,
+                    163,
+                    66
+                  ]
+                }
+              ],
+              "capture": false
+            },
+            {
+              "ms": 506.989,
+              "width": 800,
+              "drawn": [
+                {
+                  "width": 800,
+                  "gray": [
+                    190,
+                    54,
+                    143,
+                    60
+                  ]
+                }
+              ],
+              "capture": false
+            }
+          ],
+          "heldMovesCapture": [],
+          "feedbackAfterRelease": "已应用 1 笔局部曝光。可撤销。",
+          "startErrorSourcePixels": [
+            0.0,
+            0.0
+          ],
+          "projectState": {
+            "project": "90c9b6f9-f70f-4b43-8760-9b329628f22b",
+            "activeTarget": "b527b78a-1a15-473d-b532-17fa75dbba7b",
+            "selected": [
+              "b527b78a-1a15-473d-b532-17fa75dbba7b"
+            ],
+            "versions": [
+              {
+                "target": "b527b78a-1a15-473d-b532-17fa75dbba7b",
+                "image": "A-grid.jpg",
+                "activeVersion": "7d5dfac4-d144-4905-9fa7-3f425bb5ad1d",
+                "variant": "7d5dfac4-d144-4905-9fa7-3f425bb5ad1d",
+                "label": "A-grid first",
+                "nodes": [
+                  {
+                    "node": "6687f1e7-ca97-4f79-a87b-1a34ab78c7bc",
+                    "EV": 0.6,
+                    "strokes": [
+                      {
+                        "points": 6,
+                        "first": {
+                          "x": 0.3008298755186722,
+                          "y": 0.51778304682869
+                        },
+                        "last": {
+                          "x": 0.4004149377593361,
+                          "y": 0.51778304682869
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "target": "b527b78a-1a15-473d-b532-17fa75dbba7b",
+                "image": "A-grid.jpg",
+                "activeVersion": "7d5dfac4-d144-4905-9fa7-3f425bb5ad1d",
+                "variant": "8ba45351-d9d4-402a-bb2c-e3a988b0a23e",
+                "label": "A-grid alternate",
+                "nodes": [
+                  {
+                    "node": "8691cec3-c7d3-441a-9650-e5caf1177312",
+                    "EV": -0.5,
+                    "strokes": []
+                  }
+                ]
+              },
+              {
+                "target": "97ef877c-9eb8-4042-91d3-f5b303258e0b",
+                "image": "B-grid.jpg",
+                "activeVersion": "66ab71f7-2b79-44cb-ad15-5df204dd81d4",
+                "variant": "66ab71f7-2b79-44cb-ad15-5df204dd81d4",
+                "label": "B-grid first",
+                "nodes": [
+                  {
+                    "node": "c1a8de60-fff4-4edf-80ac-04260946d316",
+                    "EV": 1,
+                    "strokes": []
+                  }
+                ]
+              },
+              {
+                "target": "97ef877c-9eb8-4042-91d3-f5b303258e0b",
+                "image": "B-grid.jpg",
+                "activeVersion": "66ab71f7-2b79-44cb-ad15-5df204dd81d4",
+                "variant": "369d38b6-3aa0-4422-b049-b2e389ba3fcc",
+                "label": "B-grid alternate",
+                "nodes": [
+                  {
+                    "node": "c0787a3d-0ff0-41e9-bafa-96412b89994f",
+                    "EV": -1,
+                    "strokes": []
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "reopenSameAsSaved": true,
+      "exports": [
+        {
+          "output": "A-grid_仿色.jpg",
+          "pixels": [
+            4800,
+            1680
+          ],
+          "sample7x7": [
+            [
+              190.0,
+              190.0,
+              190.0
+            ],
+            [
+              54.0,
+              54.0,
+              54.0
+            ],
+            [
+              143.0,
+              143.0,
+              143.0
+            ],
+            [
+              60.0,
+              60.0,
+              60.0
+            ]
+          ],
+          "task": "8e3afc0e-7342-4300-924a-b46194d435bd",
+          "variant": "7d5dfac4-d144-4905-9fa7-3f425bb5ad1d",
+          "source": "63c4518268e70b642b3bc535b86820fb284baaef2f74f66ff5a92a79be3ef4c0",
+          "hash": "a2a81933c2a2a3b99de85cddd72aa1b547e3454852a2c222a81475e0b590997c",
+          "sidecarHashOK": true
+        }
+      ],
+      "guards": {
+        "ordinary-exit": {
+          "ExitCode": 0,
+          "stop": false,
+          "peakPrivateBytes": 1038864384,
+          "osPeakWorkingSetBytes": 1004306432,
+          "samples": 689
+        },
+        "reopen-exit": {
+          "ExitCode": 0,
+          "stop": false,
+          "peakPrivateBytes": 970919936,
+          "osPeakWorkingSetBytes": 1008840704,
+          "samples": 432
+        }
+      }
+    },
+    "switch-target": {
+      "source": "2.3.0+5b0966b2b53a48f0adf23095015832ee3ecbc5c3",
+      "exeSha": "8514ef3853ee830101138e2672580a3651d23e803eeb0bf6204099996bb1761e",
+      "dllSha": "003e1d572bd2296a5cdc13fab044da27ed21139d30cd0201df9825362984c5b0",
+      "runSummarySHA256": "a2a89cdb4b2cfc084e8aae036c552f33bacf0d33949f92c8edb067b802266cd6",
+      "observerJournalSHA256": "4f97abadd6a94c6cb4bcd3c46e065890ff90f8a80cc80f0a1a97f50891d9304f",
+      "timelineSHA256": "774dde494732c2a14e2924f1bf09bd4677a3f8cce5d7517bf4604737581185d1",
+      "scope": "ordinary Windows process with read-only retained drawing observer",
+      "windowDpi": 144,
+      "initial": {
+        "target": "90bd3fbb-599b-4d44-b0ea-594ff8a3accb",
+        "version": "04475b00-a898-4f64-9e76-62e72eb736e3",
+        "node": "4fff9673-2fd2-455c-a282-99614f98d81b",
+        "exposure": 0.5,
+        "capture": false,
+        "qpc": 7954842716008,
+        "boundPixels": [
+          4800,
+          1680
+        ],
+        "boundObject": 30528939,
+        "drawn": [
+          {
+            "size": [
+              4800,
+              1680
+            ],
+            "object": 30528939,
+            "rgb": [
+              203,
+              64,
+              159,
+              64
+            ],
+            "rect": [
+              0,
+              163.3,
+              964,
+              337.4
+            ]
+          }
+        ],
+        "pointer": null
+      },
+      "cases": {
+        "target-B": {
+          "buttonDownLatencyMs": 2065.664,
+          "actualAtDown": {
+            "target": "90bd3fbb-599b-4d44-b0ea-594ff8a3accb",
+            "version": "04475b00-a898-4f64-9e76-62e72eb736e3",
+            "node": "4fff9673-2fd2-455c-a282-99614f98d81b",
+            "exposure": 0.5,
+            "capture": false,
+            "qpc": 7954952374567,
+            "boundPixels": [
+              4800,
+              1680
+            ],
+            "boundObject": 30528939,
+            "drawn": [
+              {
+                "size": [
+                  4800,
+                  1680
+                ],
+                "object": 30528939,
+                "rgb": [
+                  203,
+                  64,
+                  159,
+                  64
+                ],
+                "rect": [
+                  0,
+                  163.3,
+                  964,
+                  337.4
+                ]
+              }
+            ],
+            "pointer": [
+              290,
+              338,
+              0.3008298755186722,
+              0.51778304682869
+            ]
+          },
+          "actualAfterDown": {
+            "target": "90bd3fbb-599b-4d44-b0ea-594ff8a3accb",
+            "version": "04475b00-a898-4f64-9e76-62e72eb736e3",
+            "node": "4fff9673-2fd2-455c-a282-99614f98d81b",
+            "exposure": 0.5,
+            "capture": false,
+            "qpc": 7954952432337,
+            "boundPixels": [
+              4800,
+              1680
+            ],
+            "boundObject": 30528939,
+            "drawn": [
+              {
+                "size": [
+                  4800,
+                  1680
+                ],
+                "object": 30528939,
+                "rgb": [
+                  203,
+                  64,
+                  159,
+                  64
+                ],
+                "rect": [
+                  0,
+                  163.3,
+                  964,
+                  337.4
+                ]
+              }
+            ],
+            "pointer": [
+              290,
+              338,
+              0.3008298755186722,
+              0.51778304682869
+            ]
+          },
+          "publishedThroughRelease": [
+            {
+              "ms": 222.519,
+              "width": null,
+              "drawn": [
+                {
+                  "width": 4920,
+                  "gray": [
+                    38,
+                    83,
+                    169,
+                    83
+                  ]
+                }
+              ],
+              "capture": false
+            }
+          ],
+          "heldMovesCapture": [],
+          "feedbackAfterRelease": "照片正在处理，请等处理结束后再绘制。",
+          "startErrorSourcePixels": null,
+          "projectState": {
+            "project": "386f6d5a-7e24-4ef1-a447-338033b298d5",
+            "activeTarget": "ad902d5d-3ded-4cf1-bc5a-9222df795b59",
+            "selected": [
+              "ad902d5d-3ded-4cf1-bc5a-9222df795b59"
+            ],
+            "versions": [
+              {
+                "target": "90bd3fbb-599b-4d44-b0ea-594ff8a3accb",
+                "image": "A-grid.jpg",
+                "activeVersion": "04475b00-a898-4f64-9e76-62e72eb736e3",
+                "variant": "04475b00-a898-4f64-9e76-62e72eb736e3",
+                "label": "A-grid first",
+                "nodes": [
+                  {
+                    "node": "4fff9673-2fd2-455c-a282-99614f98d81b",
+                    "EV": 0.5,
+                    "strokes": []
+                  }
+                ]
+              },
+              {
+                "target": "90bd3fbb-599b-4d44-b0ea-594ff8a3accb",
+                "image": "A-grid.jpg",
+                "activeVersion": "04475b00-a898-4f64-9e76-62e72eb736e3",
+                "variant": "0ed9cb80-684f-4a07-9e1f-9af4f506a9e9",
+                "label": "A-grid alternate",
+                "nodes": [
+                  {
+                    "node": "ec582fdb-8ae7-4517-86d6-8a95c973a9b4",
+                    "EV": -0.5,
+                    "strokes": []
+                  }
+                ]
+              },
+              {
+                "target": "ad902d5d-3ded-4cf1-bc5a-9222df795b59",
+                "image": "B-grid.jpg",
+                "activeVersion": "94997221-f260-4ed8-90ae-73ca83f65ede",
+                "variant": "94997221-f260-4ed8-90ae-73ca83f65ede",
+                "label": "B-grid first",
+                "nodes": [
+                  {
+                    "node": "1599b420-8b09-4a79-8f7c-ec50fefde9d3",
+                    "EV": 1,
+                    "strokes": []
+                  }
+                ]
+              },
+              {
+                "target": "ad902d5d-3ded-4cf1-bc5a-9222df795b59",
+                "image": "B-grid.jpg",
+                "activeVersion": "94997221-f260-4ed8-90ae-73ca83f65ede",
+                "variant": "6c9a4263-83f7-4110-8fb5-e98b4f263a57",
+                "label": "B-grid alternate",
+                "nodes": [
+                  {
+                    "node": "cae90ca7-d117-4e99-b04a-08918286dbeb",
+                    "EV": -1,
+                    "strokes": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "retry-settled": {
+          "buttonDownLatencyMs": 31.784,
+          "actualAtDown": {
+            "target": "ad902d5d-3ded-4cf1-bc5a-9222df795b59",
+            "version": "94997221-f260-4ed8-90ae-73ca83f65ede",
+            "node": "1599b420-8b09-4a79-8f7c-ec50fefde9d3",
+            "exposure": 1,
+            "capture": false,
+            "qpc": 7955026811496,
+            "boundPixels": [
+              4920,
+              1722
+            ],
+            "boundObject": 56880457,
+            "drawn": [
+              {
+                "size": [
+                  4920,
+                  1722
+                ],
+                "object": 56880457,
+                "rgb": [
+                  55,
+                  111,
+                  199,
+                  111
+                ],
+                "rect": [
+                  0,
+                  163.3,
+                  964,
+                  337.4
+                ]
+              }
+            ],
+            "pointer": [
+              290,
+              338,
+              0.3008298755186722,
+              0.51778304682869
+            ]
+          },
+          "actualAfterDown": {
+            "target": "ad902d5d-3ded-4cf1-bc5a-9222df795b59",
+            "version": "94997221-f260-4ed8-90ae-73ca83f65ede",
+            "node": "1599b420-8b09-4a79-8f7c-ec50fefde9d3",
+            "exposure": 1,
+            "capture": true,
+            "qpc": 7955026841745,
+            "boundPixels": [
+              4920,
+              1722
+            ],
+            "boundObject": 56880457,
+            "drawn": [
+              {
+                "size": [
+                  4920,
+                  1722
+                ],
+                "object": 56880457,
+                "rgb": [
+                  55,
+                  111,
+                  199,
+                  111
+                ],
+                "rect": [
+                  0,
+                  163.3,
+                  964,
+                  337.4
+                ]
+              }
+            ],
+            "pointer": [
+              290,
+              338,
+              0.3008298755186722,
+              0.51778304682869
+            ]
+          },
+          "publishedThroughRelease": [
+            {
+              "ms": 309.326,
+              "width": 4920,
+              "drawn": [
+                {
+                  "width": 4920,
+                  "gray": [
+                    55,
+                    111,
+                    199,
+                    111
+                  ]
+                }
+              ],
+              "capture": false
+            },
+            {
+              "ms": 440.748,
+              "width": 800,
+              "drawn": [
+                {
+                  "width": 800,
+                  "gray": [
+                    38,
+                    83,
+                    169,
+                    97
+                  ]
+                }
+              ],
+              "capture": false
+            }
+          ],
+          "heldMovesCapture": [],
+          "feedbackAfterRelease": "已应用 1 笔局部曝光。可撤销。",
+          "startErrorSourcePixels": [
+            0.0,
+            0.0
+          ],
+          "projectState": {
+            "project": "386f6d5a-7e24-4ef1-a447-338033b298d5",
+            "activeTarget": "ad902d5d-3ded-4cf1-bc5a-9222df795b59",
+            "selected": [
+              "ad902d5d-3ded-4cf1-bc5a-9222df795b59"
+            ],
+            "versions": [
+              {
+                "target": "90bd3fbb-599b-4d44-b0ea-594ff8a3accb",
+                "image": "A-grid.jpg",
+                "activeVersion": "04475b00-a898-4f64-9e76-62e72eb736e3",
+                "variant": "04475b00-a898-4f64-9e76-62e72eb736e3",
+                "label": "A-grid first",
+                "nodes": [
+                  {
+                    "node": "4fff9673-2fd2-455c-a282-99614f98d81b",
+                    "EV": 0.5,
+                    "strokes": []
+                  }
+                ]
+              },
+              {
+                "target": "90bd3fbb-599b-4d44-b0ea-594ff8a3accb",
+                "image": "A-grid.jpg",
+                "activeVersion": "04475b00-a898-4f64-9e76-62e72eb736e3",
+                "variant": "0ed9cb80-684f-4a07-9e1f-9af4f506a9e9",
+                "label": "A-grid alternate",
+                "nodes": [
+                  {
+                    "node": "ec582fdb-8ae7-4517-86d6-8a95c973a9b4",
+                    "EV": -0.5,
+                    "strokes": []
+                  }
+                ]
+              },
+              {
+                "target": "ad902d5d-3ded-4cf1-bc5a-9222df795b59",
+                "image": "B-grid.jpg",
+                "activeVersion": "94997221-f260-4ed8-90ae-73ca83f65ede",
+                "variant": "94997221-f260-4ed8-90ae-73ca83f65ede",
+                "label": "B-grid first",
+                "nodes": [
+                  {
+                    "node": "1599b420-8b09-4a79-8f7c-ec50fefde9d3",
+                    "EV": 1,
+                    "strokes": [
+                      {
+                        "points": 6,
+                        "first": {
+                          "x": 0.3008298755186722,
+                          "y": 0.51778304682869
+                        },
+                        "last": {
+                          "x": 0.4004149377593361,
+                          "y": 0.51778304682869
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "target": "ad902d5d-3ded-4cf1-bc5a-9222df795b59",
+                "image": "B-grid.jpg",
+                "activeVersion": "94997221-f260-4ed8-90ae-73ca83f65ede",
+                "variant": "6c9a4263-83f7-4110-8fb5-e98b4f263a57",
+                "label": "B-grid alternate",
+                "nodes": [
+                  {
+                    "node": "cae90ca7-d117-4e99-b04a-08918286dbeb",
+                    "EV": -1,
+                    "strokes": []
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "reopenSameAsSaved": true,
+      "exports": [
+        {
+          "output": "B-grid_仿色.jpg",
+          "pixels": [
+            4920,
+            1722
+          ],
+          "sample7x7": [
+            [
+              38.0,
+              38.0,
+              38.0
+            ],
+            [
+              83.0,
+              83.0,
+              83.0
+            ],
+            [
+              169.0,
+              169.0,
+              169.0
+            ],
+            [
+              97.0,
+              97.0,
+              97.0
+            ]
+          ],
+          "task": "c9dcd4cf-ac2b-4006-bccc-de8e276d21e6",
+          "variant": "94997221-f260-4ed8-90ae-73ca83f65ede",
+          "source": "f09a7bb28375c645d8ecaa9e5e8f78734b3538389ebdce01820a2fcf22c0ac94",
+          "hash": "bf03be3ec5324453f20c31132364f7163cebf06afc6e4d33e11a2143d00dea54",
+          "sidecarHashOK": true
+        }
+      ],
+      "guards": {
+        "ordinary-exit": {
+          "ExitCode": 0,
+          "stop": false,
+          "peakPrivateBytes": 1181126656,
+          "osPeakWorkingSetBytes": 1099718656,
+          "samples": 588
+        },
+        "reopen-exit": {
+          "ExitCode": 0,
+          "stop": false,
+          "peakPrivateBytes": 967720960,
+          "osPeakWorkingSetBytes": 1002627072,
+          "samples": 437
+        }
+      }
+    },
+    "switch-variant": {
+      "source": "2.3.0+5b0966b2b53a48f0adf23095015832ee3ecbc5c3",
+      "exeSha": "8514ef3853ee830101138e2672580a3651d23e803eeb0bf6204099996bb1761e",
+      "dllSha": "003e1d572bd2296a5cdc13fab044da27ed21139d30cd0201df9825362984c5b0",
+      "runSummarySHA256": "32a91ec92f1b69cb8d0e23706b33407b02a2092584782f7a40248dae5a646339",
+      "observerJournalSHA256": "e5b0cfa2bbdbb01ea60eac5ba946a86f061dacabc8235c55d0db06ef50ed7a67",
+      "timelineSHA256": "5cffcb4e27bf80106396ca1aae5cc94230d9dcba326376b484f4a9dc49f4d86a",
+      "scope": "ordinary Windows process with read-only retained drawing observer",
+      "windowDpi": 144,
+      "initial": {
+        "target": "3a1de04a-1048-4da2-8a80-c0cfd5f2df6e",
+        "version": "fe7042c1-6679-4d01-8cf0-61a749dd824d",
+        "node": "232d1e06-8b85-4822-bfa5-ee3210b1cdb4",
+        "exposure": 0.5,
+        "capture": false,
+        "qpc": 7955495113095,
+        "boundPixels": [
+          4800,
+          1680
+        ],
+        "boundObject": 30528939,
+        "drawn": [
+          {
+            "size": [
+              4800,
+              1680
+            ],
+            "object": 30528939,
+            "rgb": [
+              203,
+              64,
+              159,
+              64
+            ],
+            "rect": [
+              0,
+              163.3,
+              964,
+              337.4
+            ]
+          }
+        ],
+        "pointer": null
+      },
+      "cases": {
+        "variant-A": {
+          "buttonDownLatencyMs": 2101.843,
+          "actualAtDown": {
+            "target": "3a1de04a-1048-4da2-8a80-c0cfd5f2df6e",
+            "version": "9483dfa0-ba27-4881-8d4f-b4f99af7d34a",
+            "node": "33177cd2-fcbd-4d88-901e-32ab3f03b3e6",
+            "exposure": -0.5,
+            "capture": false,
+            "qpc": 7955661202573,
+            "boundPixels": null,
+            "boundObject": null,
+            "drawn": [
+              {
+                "size": [
+                  4800,
+                  1680
+                ],
+                "object": 30528939,
+                "rgb": [
+                  203,
+                  64,
+                  159,
+                  64
+                ],
+                "rect": [
+                  0,
+                  163.3,
+                  964,
+                  337.4
+                ]
+              }
+            ],
+            "pointer": [
+              290,
+              338,
+              0.3008298755186722,
+              0.51778304682869
+            ]
+          },
+          "actualAfterDown": {
+            "target": "3a1de04a-1048-4da2-8a80-c0cfd5f2df6e",
+            "version": "9483dfa0-ba27-4881-8d4f-b4f99af7d34a",
+            "node": "33177cd2-fcbd-4d88-901e-32ab3f03b3e6",
+            "exposure": -0.5,
+            "capture": false,
+            "qpc": 7955661304858,
+            "boundPixels": null,
+            "boundObject": null,
+            "drawn": [
+              {
+                "size": [
+                  4800,
+                  1680
+                ],
+                "object": 30528939,
+                "rgb": [
+                  203,
+                  64,
+                  159,
+                  64
+                ],
+                "rect": [
+                  0,
+                  163.3,
+                  964,
+                  337.4
+                ]
+              }
+            ],
+            "pointer": [
+              290,
+              338,
+              0.3008298755186722,
+              0.51778304682869
+            ]
+          },
+          "publishedThroughRelease": [
+            {
+              "ms": 80.14,
+              "width": null,
+              "drawn": [
+                {
+                  "width": 4800,
+                  "gray": [
+                    190,
+                    54,
+                    143,
+                    54
+                  ]
+                }
+              ],
+              "capture": false
+            }
+          ],
+          "heldMovesCapture": [],
+          "feedbackAfterRelease": "照片正在处理，请等处理结束后再绘制。本笔未应用。",
+          "startErrorSourcePixels": null,
+          "projectState": {
+            "project": "b3333db5-e01a-4b94-8273-33f4627b1674",
+            "activeTarget": "3a1de04a-1048-4da2-8a80-c0cfd5f2df6e",
+            "selected": [
+              "3a1de04a-1048-4da2-8a80-c0cfd5f2df6e"
+            ],
+            "versions": [
+              {
+                "target": "3a1de04a-1048-4da2-8a80-c0cfd5f2df6e",
+                "image": "A-grid.jpg",
+                "activeVersion": "9483dfa0-ba27-4881-8d4f-b4f99af7d34a",
+                "variant": "fe7042c1-6679-4d01-8cf0-61a749dd824d",
+                "label": "A-grid first",
+                "nodes": [
+                  {
+                    "node": "232d1e06-8b85-4822-bfa5-ee3210b1cdb4",
+                    "EV": 0.5,
+                    "strokes": []
+                  }
+                ]
+              },
+              {
+                "target": "3a1de04a-1048-4da2-8a80-c0cfd5f2df6e",
+                "image": "A-grid.jpg",
+                "activeVersion": "9483dfa0-ba27-4881-8d4f-b4f99af7d34a",
+                "variant": "9483dfa0-ba27-4881-8d4f-b4f99af7d34a",
+                "label": "A-grid alternate",
+                "nodes": [
+                  {
+                    "node": "33177cd2-fcbd-4d88-901e-32ab3f03b3e6",
+                    "EV": -0.5,
+                    "strokes": []
+                  }
+                ]
+              },
+              {
+                "target": "89c5ca03-b178-475f-a86b-48d937ca3745",
+                "image": "B-grid.jpg",
+                "activeVersion": "85c7c0fb-1569-4af3-b2d3-03dad4df8302",
+                "variant": "85c7c0fb-1569-4af3-b2d3-03dad4df8302",
+                "label": "B-grid first",
+                "nodes": [
+                  {
+                    "node": "a0ed1536-a27b-4476-b9f0-fda51aef4d97",
+                    "EV": 1,
+                    "strokes": []
+                  }
+                ]
+              },
+              {
+                "target": "89c5ca03-b178-475f-a86b-48d937ca3745",
+                "image": "B-grid.jpg",
+                "activeVersion": "85c7c0fb-1569-4af3-b2d3-03dad4df8302",
+                "variant": "b39f5571-a9a9-4155-98b0-e9edb4e25998",
+                "label": "B-grid alternate",
+                "nodes": [
+                  {
+                    "node": "0497f733-39dd-4d55-97ec-2f65ca7347d6",
+                    "EV": -1,
+                    "strokes": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "retry-settled": {
+          "buttonDownLatencyMs": 30.014,
+          "actualAtDown": {
+            "target": "3a1de04a-1048-4da2-8a80-c0cfd5f2df6e",
+            "version": "9483dfa0-ba27-4881-8d4f-b4f99af7d34a",
+            "node": "33177cd2-fcbd-4d88-901e-32ab3f03b3e6",
+            "exposure": -0.5,
+            "capture": false,
+            "qpc": 7955730584202,
+            "boundPixels": [
+              4800,
+              1680
+            ],
+            "boundObject": 62646476,
+            "drawn": [
+              {
+                "size": [
+                  4800,
+                  1680
+                ],
+                "object": 62646476,
+                "rgb": [
+                  163,
+                  45,
+                  122,
+                  45
+                ],
+                "rect": [
+                  0,
+                  163.3,
+                  964,
+                  337.4
+                ]
+              }
+            ],
+            "pointer": [
+              290,
+              338,
+              0.3008298755186722,
+              0.51778304682869
+            ]
+          },
+          "actualAfterDown": {
+            "target": "3a1de04a-1048-4da2-8a80-c0cfd5f2df6e",
+            "version": "9483dfa0-ba27-4881-8d4f-b4f99af7d34a",
+            "node": "33177cd2-fcbd-4d88-901e-32ab3f03b3e6",
+            "exposure": -0.5,
+            "capture": true,
+            "qpc": 7955730617347,
+            "boundPixels": [
+              4800,
+              1680
+            ],
+            "boundObject": 62646476,
+            "drawn": [
+              {
+                "size": [
+                  4800,
+                  1680
+                ],
+                "object": 62646476,
+                "rgb": [
+                  163,
+                  45,
+                  122,
+                  45
+                ],
+                "rect": [
+                  0,
+                  163.3,
+                  964,
+                  337.4
+                ]
+              }
+            ],
+            "pointer": [
+              290,
+              338,
+              0.3008298755186722,
+              0.51778304682869
+            ]
+          },
+          "publishedThroughRelease": [
+            {
+              "ms": 301.204,
+              "width": 4800,
+              "drawn": [
+                {
+                  "width": 4800,
+                  "gray": [
+                    163,
+                    45,
+                    122,
+                    45
+                  ]
+                }
+              ],
+              "capture": false
+            },
+            {
+              "ms": 453.156,
+              "width": 800,
+              "drawn": [
+                {
+                  "width": 800,
+                  "gray": [
+                    190,
+                    54,
+                    143,
+                    49
+                  ]
+                }
+              ],
+              "capture": false
+            }
+          ],
+          "heldMovesCapture": [],
+          "feedbackAfterRelease": "已应用 1 笔局部曝光。可撤销。",
+          "startErrorSourcePixels": [
+            0.0,
+            0.0
+          ],
+          "projectState": {
+            "project": "b3333db5-e01a-4b94-8273-33f4627b1674",
+            "activeTarget": "3a1de04a-1048-4da2-8a80-c0cfd5f2df6e",
+            "selected": [
+              "3a1de04a-1048-4da2-8a80-c0cfd5f2df6e"
+            ],
+            "versions": [
+              {
+                "target": "3a1de04a-1048-4da2-8a80-c0cfd5f2df6e",
+                "image": "A-grid.jpg",
+                "activeVersion": "9483dfa0-ba27-4881-8d4f-b4f99af7d34a",
+                "variant": "fe7042c1-6679-4d01-8cf0-61a749dd824d",
+                "label": "A-grid first",
+                "nodes": [
+                  {
+                    "node": "232d1e06-8b85-4822-bfa5-ee3210b1cdb4",
+                    "EV": 0.5,
+                    "strokes": []
+                  }
+                ]
+              },
+              {
+                "target": "3a1de04a-1048-4da2-8a80-c0cfd5f2df6e",
+                "image": "A-grid.jpg",
+                "activeVersion": "9483dfa0-ba27-4881-8d4f-b4f99af7d34a",
+                "variant": "9483dfa0-ba27-4881-8d4f-b4f99af7d34a",
+                "label": "A-grid alternate",
+                "nodes": [
+                  {
+                    "node": "33177cd2-fcbd-4d88-901e-32ab3f03b3e6",
+                    "EV": -0.5,
+                    "strokes": [
+                      {
+                        "points": 6,
+                        "first": {
+                          "x": 0.3008298755186722,
+                          "y": 0.51778304682869
+                        },
+                        "last": {
+                          "x": 0.4004149377593361,
+                          "y": 0.51778304682869
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "target": "89c5ca03-b178-475f-a86b-48d937ca3745",
+                "image": "B-grid.jpg",
+                "activeVersion": "85c7c0fb-1569-4af3-b2d3-03dad4df8302",
+                "variant": "85c7c0fb-1569-4af3-b2d3-03dad4df8302",
+                "label": "B-grid first",
+                "nodes": [
+                  {
+                    "node": "a0ed1536-a27b-4476-b9f0-fda51aef4d97",
+                    "EV": 1,
+                    "strokes": []
+                  }
+                ]
+              },
+              {
+                "target": "89c5ca03-b178-475f-a86b-48d937ca3745",
+                "image": "B-grid.jpg",
+                "activeVersion": "85c7c0fb-1569-4af3-b2d3-03dad4df8302",
+                "variant": "b39f5571-a9a9-4155-98b0-e9edb4e25998",
+                "label": "B-grid alternate",
+                "nodes": [
+                  {
+                    "node": "0497f733-39dd-4d55-97ec-2f65ca7347d6",
+                    "EV": -1,
+                    "strokes": []
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "reopenSameAsSaved": true,
+      "exports": [
+        {
+          "output": "A-grid_仿色.jpg",
+          "pixels": [
+            4800,
+            1680
+          ],
+          "sample7x7": [
+            [
+              190.0,
+              190.0,
+              190.0
+            ],
+            [
+              54.0,
+              54.0,
+              54.0
+            ],
+            [
+              143.0,
+              143.0,
+              143.0
+            ],
+            [
+              49.0,
+              49.0,
+              49.0
+            ]
+          ],
+          "task": "fae1c909-bbcd-4d34-86f5-b1e118ed62fc",
+          "variant": "9483dfa0-ba27-4881-8d4f-b4f99af7d34a",
+          "source": "63c4518268e70b642b3bc535b86820fb284baaef2f74f66ff5a92a79be3ef4c0",
+          "hash": "d71d98e3e13e0c3f54c32a39a3b03d2149a4028d351bb16bdf3e42b4753b9fa5",
+          "sidecarHashOK": true
+        }
+      ],
+      "guards": {
+        "ordinary-exit": {
+          "ExitCode": 0,
+          "stop": false,
+          "peakPrivateBytes": 1033859072,
+          "osPeakWorkingSetBytes": 978911232,
+          "samples": 645
+        },
+        "reopen-exit": {
+          "ExitCode": 0,
+          "stop": false,
+          "peakPrivateBytes": 949272576,
+          "osPeakWorkingSetBytes": 985464832,
+          "samples": 386
+        }
+      }
+    },
+    "zoom-pan": {
+      "source": "2.3.0+5b0966b2b53a48f0adf23095015832ee3ecbc5c3",
+      "exeSha": "8514ef3853ee830101138e2672580a3651d23e803eeb0bf6204099996bb1761e",
+      "dllSha": "003e1d572bd2296a5cdc13fab044da27ed21139d30cd0201df9825362984c5b0",
+      "runSummarySHA256": "626a90d98ebf2aa460c4a1090a669e6c6eac3af21f680c30f21aebbef2386730",
+      "observerJournalSHA256": "cc450823361be20cc84538249c845dda5d445ff239c342e7aca48ba5bf75ce7d",
+      "timelineSHA256": "c97edc2c6f13b9b14923436f6761b70565049b647343b16a0d4bfe0ca5650f23",
+      "scope": "ordinary Windows process with read-only retained drawing observer",
+      "windowDpi": 144,
+      "initial": {
+        "target": "f9933c92-77b5-4e28-9bc6-dcd0a74a9970",
+        "version": "d200dc82-efa4-45f6-8987-d974be25d204",
+        "node": "1c120924-9c28-4d8e-b574-64fdc54db2fe",
+        "exposure": 0.5,
+        "capture": false,
+        "qpc": 7956807457765,
+        "boundPixels": [
+          4800,
+          1680
+        ],
+        "boundObject": 30528939,
+        "drawn": [
+          {
+            "size": [
+              4800,
+              1680
+            ],
+            "object": 30528939,
+            "rgb": [
+              203,
+              64,
+              159,
+              64
+            ],
+            "rect": [
+              0,
+              163.3,
+              964,
+              337.4
+            ]
+          }
+        ],
+        "pointer": null
+      },
+      "cases": {
+        "exposure-A": {
+          "buttonDownLatencyMs": 513.795,
+          "actualAtDown": {
+            "target": "f9933c92-77b5-4e28-9bc6-dcd0a74a9970",
+            "version": "d200dc82-efa4-45f6-8987-d974be25d204",
+            "node": "1c120924-9c28-4d8e-b574-64fdc54db2fe",
+            "exposure": 0.6,
+            "capture": false,
+            "qpc": 7957103968764,
+            "boundPixels": [
+              800,
+              280
+            ],
+            "boundObject": 34846496,
+            "drawn": [
+              {
+                "size": [
+                  800,
+                  280
+                ],
+                "object": 34846496,
+                "rgb": [
+                  206,
+                  66,
+                  163,
+                  66
+                ],
+                "rect": [
+                  -363.4062499999999,
+                  2.507812500000057,
+                  1882.8124999999998,
+                  658.9843749999999
+                ]
+              }
+            ],
+            "pointer": [
+              135.33333333333331,
+              158.66666666666666,
+              0.2648907330567081,
+              0.23696897846275433
+            ]
+          },
+          "actualAfterDown": {
+            "target": "f9933c92-77b5-4e28-9bc6-dcd0a74a9970",
+            "version": "d200dc82-efa4-45f6-8987-d974be25d204",
+            "node": "1c120924-9c28-4d8e-b574-64fdc54db2fe",
+            "exposure": 0.6,
+            "capture": false,
+            "qpc": 7957103990296,
+            "boundPixels": [
+              800,
+              280
+            ],
+            "boundObject": 34846496,
+            "drawn": [
+              {
+                "size": [
+                  800,
+                  280
+                ],
+                "object": 34846496,
+                "rgb": [
+                  206,
+                  66,
+                  163,
+                  66
+                ],
+                "rect": [
+                  -363.4062499999999,
+                  2.507812500000057,
+                  1882.8124999999998,
+                  658.9843749999999
+                ]
+              }
+            ],
+            "pointer": [
+              135.33333333333331,
+              158.66666666666666,
+              0.2648907330567081,
+              0.23696897846275433
+            ]
+          },
+          "publishedThroughRelease": [
+            {
+              "ms": 1956.855,
+              "width": 4800,
+              "drawn": [
+                {
+                  "width": 4800,
+                  "gray": [
+                    206,
+                    66,
+                    163,
+                    66
+                  ]
+                }
+              ],
+              "capture": false
+            }
+          ],
+          "heldMovesCapture": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "feedbackAfterRelease": "在照片上拖动画笔，松手应用局部曝光。",
+          "startErrorSourcePixels": null,
+          "projectState": {
+            "project": "998fd0e7-c73b-4e57-984d-b0db93f4ec8a",
+            "activeTarget": "f9933c92-77b5-4e28-9bc6-dcd0a74a9970",
+            "selected": [
+              "f9933c92-77b5-4e28-9bc6-dcd0a74a9970"
+            ],
+            "versions": [
+              {
+                "target": "f9933c92-77b5-4e28-9bc6-dcd0a74a9970",
+                "image": "A-grid.jpg",
+                "activeVersion": "d200dc82-efa4-45f6-8987-d974be25d204",
+                "variant": "d200dc82-efa4-45f6-8987-d974be25d204",
+                "label": "A-grid first",
+                "nodes": [
+                  {
+                    "node": "1c120924-9c28-4d8e-b574-64fdc54db2fe",
+                    "EV": 0.6,
+                    "strokes": []
+                  }
+                ]
+              },
+              {
+                "target": "f9933c92-77b5-4e28-9bc6-dcd0a74a9970",
+                "image": "A-grid.jpg",
+                "activeVersion": "d200dc82-efa4-45f6-8987-d974be25d204",
+                "variant": "1c1b734f-a656-4626-894f-c2646284db30",
+                "label": "A-grid alternate",
+                "nodes": [
+                  {
+                    "node": "12fabb41-c7a9-4abb-9508-87081a05861e",
+                    "EV": -0.5,
+                    "strokes": []
+                  }
+                ]
+              },
+              {
+                "target": "b2161664-9ee1-4607-86ff-8e9f995d95d7",
+                "image": "B-grid.jpg",
+                "activeVersion": "65fac21d-4ab1-4ff7-8e29-5ddabc98d315",
+                "variant": "65fac21d-4ab1-4ff7-8e29-5ddabc98d315",
+                "label": "B-grid first",
+                "nodes": [
+                  {
+                    "node": "a919a5ea-364b-47a1-9130-7204b0df233b",
+                    "EV": 1,
+                    "strokes": []
+                  }
+                ]
+              },
+              {
+                "target": "b2161664-9ee1-4607-86ff-8e9f995d95d7",
+                "image": "B-grid.jpg",
+                "activeVersion": "65fac21d-4ab1-4ff7-8e29-5ddabc98d315",
+                "variant": "093756a5-6b95-44e8-ac3b-24b7c135db8a",
+                "label": "B-grid alternate",
+                "nodes": [
+                  {
+                    "node": "56e06c24-e9f9-4908-8c63-a031f55e61ba",
+                    "EV": -1,
+                    "strokes": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "retry-settled": {
+          "buttonDownLatencyMs": 35.072,
+          "actualAtDown": {
+            "target": "f9933c92-77b5-4e28-9bc6-dcd0a74a9970",
+            "version": "d200dc82-efa4-45f6-8987-d974be25d204",
+            "node": "1c120924-9c28-4d8e-b574-64fdc54db2fe",
+            "exposure": 0.6,
+            "capture": false,
+            "qpc": 7957218722302,
+            "boundPixels": [
+              4800,
+              1680
+            ],
+            "boundObject": 29678436,
+            "drawn": [
+              {
+                "size": [
+                  4800,
+                  1680
+                ],
+                "object": 29678436,
+                "rgb": [
+                  206,
+                  66,
+                  163,
+                  66
+                ],
+                "rect": [
+                  -363.4062499999999,
+                  2.507812500000057,
+                  1882.8124999999998,
+                  658.9843749999999
+                ]
+              }
+            ],
+            "pointer": [
+              135.33333333333331,
+              158.66666666666666,
+              0.2648907330567081,
+              0.23696897846275433
+            ]
+          },
+          "actualAfterDown": {
+            "target": "f9933c92-77b5-4e28-9bc6-dcd0a74a9970",
+            "version": "d200dc82-efa4-45f6-8987-d974be25d204",
+            "node": "1c120924-9c28-4d8e-b574-64fdc54db2fe",
+            "exposure": 0.6,
+            "capture": true,
+            "qpc": 7957218745191,
+            "boundPixels": [
+              4800,
+              1680
+            ],
+            "boundObject": 29678436,
+            "drawn": [
+              {
+                "size": [
+                  4800,
+                  1680
+                ],
+                "object": 29678436,
+                "rgb": [
+                  206,
+                  66,
+                  163,
+                  66
+                ],
+                "rect": [
+                  -363.4062499999999,
+                  2.507812500000057,
+                  1882.8124999999998,
+                  658.9843749999999
+                ]
+              }
+            ],
+            "pointer": [
+              135.33333333333331,
+              158.66666666666666,
+              0.2648907330567081,
+              0.23696897846275433
+            ]
+          },
+          "publishedThroughRelease": [
+            {
+              "ms": 264.077,
+              "width": 4800,
+              "drawn": [
+                {
+                  "width": 4800,
+                  "gray": [
+                    206,
+                    66,
+                    163,
+                    66
+                  ]
+                }
+              ],
+              "capture": false
+            },
+            {
+              "ms": 408.607,
+              "width": 800,
+              "drawn": [
+                {
+                  "width": 800,
+                  "gray": [
+                    190,
+                    54,
+                    143,
+                    54
+                  ]
+                }
+              ],
+              "capture": false
+            }
+          ],
+          "heldMovesCapture": [],
+          "feedbackAfterRelease": "已应用 1 笔局部曝光。可撤销。",
+          "startErrorSourcePixels": [
+            0.0,
+            0.0
+          ],
+          "projectState": {
+            "project": "998fd0e7-c73b-4e57-984d-b0db93f4ec8a",
+            "activeTarget": "f9933c92-77b5-4e28-9bc6-dcd0a74a9970",
+            "selected": [
+              "f9933c92-77b5-4e28-9bc6-dcd0a74a9970"
+            ],
+            "versions": [
+              {
+                "target": "f9933c92-77b5-4e28-9bc6-dcd0a74a9970",
+                "image": "A-grid.jpg",
+                "activeVersion": "d200dc82-efa4-45f6-8987-d974be25d204",
+                "variant": "d200dc82-efa4-45f6-8987-d974be25d204",
+                "label": "A-grid first",
+                "nodes": [
+                  {
+                    "node": "1c120924-9c28-4d8e-b574-64fdc54db2fe",
+                    "EV": 0.6,
+                    "strokes": [
+                      {
+                        "points": 7,
+                        "first": {
+                          "x": 0.2648907330567081,
+                          "y": 0.23696897846275433
+                        },
+                        "last": {
+                          "x": 0.2903845089903181,
+                          "y": 0.2572021339656194
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "target": "f9933c92-77b5-4e28-9bc6-dcd0a74a9970",
+                "image": "A-grid.jpg",
+                "activeVersion": "d200dc82-efa4-45f6-8987-d974be25d204",
+                "variant": "1c1b734f-a656-4626-894f-c2646284db30",
+                "label": "A-grid alternate",
+                "nodes": [
+                  {
+                    "node": "12fabb41-c7a9-4abb-9508-87081a05861e",
+                    "EV": -0.5,
+                    "strokes": []
+                  }
+                ]
+              },
+              {
+                "target": "b2161664-9ee1-4607-86ff-8e9f995d95d7",
+                "image": "B-grid.jpg",
+                "activeVersion": "65fac21d-4ab1-4ff7-8e29-5ddabc98d315",
+                "variant": "65fac21d-4ab1-4ff7-8e29-5ddabc98d315",
+                "label": "B-grid first",
+                "nodes": [
+                  {
+                    "node": "a919a5ea-364b-47a1-9130-7204b0df233b",
+                    "EV": 1,
+                    "strokes": []
+                  }
+                ]
+              },
+              {
+                "target": "b2161664-9ee1-4607-86ff-8e9f995d95d7",
+                "image": "B-grid.jpg",
+                "activeVersion": "65fac21d-4ab1-4ff7-8e29-5ddabc98d315",
+                "variant": "093756a5-6b95-44e8-ac3b-24b7c135db8a",
+                "label": "B-grid alternate",
+                "nodes": [
+                  {
+                    "node": "56e06c24-e9f9-4908-8c63-a031f55e61ba",
+                    "EV": -1,
+                    "strokes": []
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "reopenSameAsSaved": true,
+      "exports": [
+        {
+          "output": "A-grid_仿色.jpg",
+          "pixels": [
+            4800,
+            1680
+          ],
+          "sample7x7": [
+            [
+              190.0,
+              190.0,
+              190.0
+            ],
+            [
+              54.0,
+              54.0,
+              54.0
+            ],
+            [
+              143.0,
+              143.0,
+              143.0
+            ],
+            [
+              54.0,
+              54.0,
+              54.0
+            ]
+          ],
+          "task": "fd04af43-8b81-48b6-a059-891cef5398d0",
+          "variant": "d200dc82-efa4-45f6-8987-d974be25d204",
+          "source": "63c4518268e70b642b3bc535b86820fb284baaef2f74f66ff5a92a79be3ef4c0",
+          "hash": "63e63541d42200205bb070e873357a53bc08d0db1b8b3e407dd289d0f6110077",
+          "sidecarHashOK": true
+        }
+      ],
+      "guards": {
+        "ordinary-exit": {
+          "ExitCode": 0,
+          "stop": false,
+          "peakPrivateBytes": 1021931520,
+          "osPeakWorkingSetBytes": 977231872,
+          "samples": 900
+        },
+        "reopen-exit": {
+          "ExitCode": 0,
+          "stop": false,
+          "peakPrivateBytes": 955387904,
+          "osPeakWorkingSetBytes": 990375936,
+          "samples": 397
+        }
+      },
+      "zoomPan": [
+        {
+          "got": true,
+          "dx": 144,
+          "dy": 60,
+          "dpi": 144
+        }
+      ]
+    },
+    "zoom-pan-both-axes": {
+      "source": "2.3.0+5b0966b2b53a48f0adf23095015832ee3ecbc5c3",
+      "exeSha": "8514ef3853ee830101138e2672580a3651d23e803eeb0bf6204099996bb1761e",
+      "dllSha": "003e1d572bd2296a5cdc13fab044da27ed21139d30cd0201df9825362984c5b0",
+      "runSummarySHA256": "5ccfeedce05d329483725eb9860eb0344a6e46807c6bb1065e4afa4b5409183d",
+      "observerJournalSHA256": "0c8feb148e4750a11ffb0c92e209a8f65f4c3b3a43e0ddaafe1a866cce26c707",
+      "timelineSHA256": "da9abcced390f4960263e1979d41864af1d0b1d2153788f965475ee44d3ee0f5",
+      "scope": "ordinary Windows process with read-only retained drawing observer",
+      "windowDpi": 144,
+      "initial": {
+        "target": "548ca187-e495-40ca-880c-f0eb91298603",
+        "version": "04837be5-83c0-4234-ac81-400c4195e6d9",
+        "node": "494cce51-2d59-4ef9-a122-b44073a159a7",
+        "exposure": 0.5,
+        "capture": false,
+        "qpc": 7959929509711,
+        "boundPixels": [
+          4800,
+          1680
+        ],
+        "boundObject": 22020807,
+        "drawn": [
+          {
+            "size": [
+              4800,
+              1680
+            ],
+            "object": 22020807,
+            "rgb": [
+              203,
+              64,
+              159,
+              64
+            ],
+            "rect": [
+              0,
+              163.3,
+              964,
+              337.4
+            ]
+          }
+        ],
+        "pointer": null
+      },
+      "cases": {
+        "exposure-A": {
+          "buttonDownLatencyMs": 518.287,
+          "actualAtDown": {
+            "target": "548ca187-e495-40ca-880c-f0eb91298603",
+            "version": "04837be5-83c0-4234-ac81-400c4195e6d9",
+            "node": "494cce51-2d59-4ef9-a122-b44073a159a7",
+            "exposure": 0.6,
+            "capture": false,
+            "qpc": 7960253709158,
+            "boundPixels": [
+              800,
+              280
+            ],
+            "boundObject": 34846496,
+            "drawn": [
+              {
+                "size": [
+                  800,
+                  280
+                ],
+                "object": 34846496,
+                "rgb": [
+                  206,
+                  66,
+                  163,
+                  66
+                ],
+                "rect": [
+                  -598.7578124999998,
+                  -39.86523437499994,
+                  2353.5156249999995,
+                  823.7304687499999
+                ]
+              }
+            ],
+            "pointer": [
+              135.33333333333331,
+              158.66666666666666,
+              0.31191258644536646,
+              0.24101560956332735
+            ]
+          },
+          "actualAfterDown": {
+            "target": "548ca187-e495-40ca-880c-f0eb91298603",
+            "version": "04837be5-83c0-4234-ac81-400c4195e6d9",
+            "node": "494cce51-2d59-4ef9-a122-b44073a159a7",
+            "exposure": 0.6,
+            "capture": false,
+            "qpc": 7960253721932,
+            "boundPixels": [
+              800,
+              280
+            ],
+            "boundObject": 34846496,
+            "drawn": [
+              {
+                "size": [
+                  800,
+                  280
+                ],
+                "object": 34846496,
+                "rgb": [
+                  206,
+                  66,
+                  163,
+                  66
+                ],
+                "rect": [
+                  -598.7578124999998,
+                  -39.86523437499994,
+                  2353.5156249999995,
+                  823.7304687499999
+                ]
+              }
+            ],
+            "pointer": [
+              135.33333333333331,
+              158.66666666666666,
+              0.31191258644536646,
+              0.24101560956332735
+            ]
+          },
+          "publishedThroughRelease": [
+            {
+              "ms": 1931.123,
+              "width": 4800,
+              "drawn": [
+                {
+                  "width": 4800,
+                  "gray": [
+                    206,
+                    66,
+                    163,
+                    66
+                  ]
+                }
+              ],
+              "capture": false
+            }
+          ],
+          "heldMovesCapture": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "feedbackAfterRelease": "在照片上拖动画笔，松手应用局部曝光。",
+          "startErrorSourcePixels": null,
+          "projectState": {
+            "project": "285da96b-598c-4eae-b75b-1f3e4e734da3",
+            "activeTarget": "548ca187-e495-40ca-880c-f0eb91298603",
+            "selected": [
+              "548ca187-e495-40ca-880c-f0eb91298603"
+            ],
+            "versions": [
+              {
+                "target": "548ca187-e495-40ca-880c-f0eb91298603",
+                "image": "A-grid.jpg",
+                "activeVersion": "04837be5-83c0-4234-ac81-400c4195e6d9",
+                "variant": "04837be5-83c0-4234-ac81-400c4195e6d9",
+                "label": "A-grid first",
+                "nodes": [
+                  {
+                    "node": "494cce51-2d59-4ef9-a122-b44073a159a7",
+                    "EV": 0.6,
+                    "strokes": []
+                  }
+                ]
+              },
+              {
+                "target": "548ca187-e495-40ca-880c-f0eb91298603",
+                "image": "A-grid.jpg",
+                "activeVersion": "04837be5-83c0-4234-ac81-400c4195e6d9",
+                "variant": "4b4cd83a-60b0-43db-9e5e-7f63d7d1868d",
+                "label": "A-grid alternate",
+                "nodes": [
+                  {
+                    "node": "0578a305-3d4e-476a-b783-d6132f912906",
+                    "EV": -0.5,
+                    "strokes": []
+                  }
+                ]
+              },
+              {
+                "target": "b027678d-49cb-4059-bacc-fdcedc316852",
+                "image": "B-grid.jpg",
+                "activeVersion": "b6a78990-99e7-474f-a2c3-c477cf1678c6",
+                "variant": "b6a78990-99e7-474f-a2c3-c477cf1678c6",
+                "label": "B-grid first",
+                "nodes": [
+                  {
+                    "node": "a20d688c-6a40-481d-8584-8e7b55dbcc63",
+                    "EV": 1,
+                    "strokes": []
+                  }
+                ]
+              },
+              {
+                "target": "b027678d-49cb-4059-bacc-fdcedc316852",
+                "image": "B-grid.jpg",
+                "activeVersion": "b6a78990-99e7-474f-a2c3-c477cf1678c6",
+                "variant": "a09f4f51-9a2c-47b7-afff-339012abe75b",
+                "label": "B-grid alternate",
+                "nodes": [
+                  {
+                    "node": "93bfd790-c31f-44b0-b4b1-90c2a0ed158f",
+                    "EV": -1,
+                    "strokes": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "retry-settled": {
+          "buttonDownLatencyMs": 30.443,
+          "actualAtDown": {
+            "target": "548ca187-e495-40ca-880c-f0eb91298603",
+            "version": "04837be5-83c0-4234-ac81-400c4195e6d9",
+            "node": "494cce51-2d59-4ef9-a122-b44073a159a7",
+            "exposure": 0.6,
+            "capture": false,
+            "qpc": 7960367160078,
+            "boundPixels": [
+              4800,
+              1680
+            ],
+            "boundObject": 29678436,
+            "drawn": [
+              {
+                "size": [
+                  4800,
+                  1680
+                ],
+                "object": 29678436,
+                "rgb": [
+                  206,
+                  66,
+                  163,
+                  66
+                ],
+                "rect": [
+                  -598.7578124999998,
+                  -39.86523437499994,
+                  2353.5156249999995,
+                  823.7304687499999
+                ]
+              }
+            ],
+            "pointer": [
+              135.33333333333331,
+              158.66666666666666,
+              0.31191258644536646,
+              0.24101560956332735
+            ]
+          },
+          "actualAfterDown": {
+            "target": "548ca187-e495-40ca-880c-f0eb91298603",
+            "version": "04837be5-83c0-4234-ac81-400c4195e6d9",
+            "node": "494cce51-2d59-4ef9-a122-b44073a159a7",
+            "exposure": 0.6,
+            "capture": true,
+            "qpc": 7960367187494,
+            "boundPixels": [
+              4800,
+              1680
+            ],
+            "boundObject": 29678436,
+            "drawn": [
+              {
+                "size": [
+                  4800,
+                  1680
+                ],
+                "object": 29678436,
+                "rgb": [
+                  206,
+                  66,
+                  163,
+                  66
+                ],
+                "rect": [
+                  -598.7578124999998,
+                  -39.86523437499994,
+                  2353.5156249999995,
+                  823.7304687499999
+                ]
+              }
+            ],
+            "pointer": [
+              135.33333333333331,
+              158.66666666666666,
+              0.31191258644536646,
+              0.24101560956332735
+            ]
+          },
+          "publishedThroughRelease": [
+            {
+              "ms": 291.398,
+              "width": 4800,
+              "drawn": [
+                {
+                  "width": 4800,
+                  "gray": [
+                    206,
+                    66,
+                    163,
+                    66
+                  ]
+                }
+              ],
+              "capture": false
+            },
+            {
+              "ms": 442.782,
+              "width": 800,
+              "drawn": [
+                {
+                  "width": 800,
+                  "gray": [
+                    190,
+                    54,
+                    143,
+                    54
+                  ]
+                }
+              ],
+              "capture": false
+            }
+          ],
+          "heldMovesCapture": [],
+          "feedbackAfterRelease": "已应用 1 笔局部曝光。可撤销。",
+          "startErrorSourcePixels": [
+            0.0,
+            0.0
+          ],
+          "projectState": {
+            "project": "285da96b-598c-4eae-b75b-1f3e4e734da3",
+            "activeTarget": "548ca187-e495-40ca-880c-f0eb91298603",
+            "selected": [
+              "548ca187-e495-40ca-880c-f0eb91298603"
+            ],
+            "versions": [
+              {
+                "target": "548ca187-e495-40ca-880c-f0eb91298603",
+                "image": "A-grid.jpg",
+                "activeVersion": "04837be5-83c0-4234-ac81-400c4195e6d9",
+                "variant": "04837be5-83c0-4234-ac81-400c4195e6d9",
+                "label": "A-grid first",
+                "nodes": [
+                  {
+                    "node": "494cce51-2d59-4ef9-a122-b44073a159a7",
+                    "EV": 0.6,
+                    "strokes": [
+                      {
+                        "points": 7,
+                        "first": {
+                          "x": 0.31191258644536646,
+                          "y": 0.24101560956332735
+                        },
+                        "last": {
+                          "x": 0.33230760719225444,
+                          "y": 0.2572021339656194
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "target": "548ca187-e495-40ca-880c-f0eb91298603",
+                "image": "A-grid.jpg",
+                "activeVersion": "04837be5-83c0-4234-ac81-400c4195e6d9",
+                "variant": "4b4cd83a-60b0-43db-9e5e-7f63d7d1868d",
+                "label": "A-grid alternate",
+                "nodes": [
+                  {
+                    "node": "0578a305-3d4e-476a-b783-d6132f912906",
+                    "EV": -0.5,
+                    "strokes": []
+                  }
+                ]
+              },
+              {
+                "target": "b027678d-49cb-4059-bacc-fdcedc316852",
+                "image": "B-grid.jpg",
+                "activeVersion": "b6a78990-99e7-474f-a2c3-c477cf1678c6",
+                "variant": "b6a78990-99e7-474f-a2c3-c477cf1678c6",
+                "label": "B-grid first",
+                "nodes": [
+                  {
+                    "node": "a20d688c-6a40-481d-8584-8e7b55dbcc63",
+                    "EV": 1,
+                    "strokes": []
+                  }
+                ]
+              },
+              {
+                "target": "b027678d-49cb-4059-bacc-fdcedc316852",
+                "image": "B-grid.jpg",
+                "activeVersion": "b6a78990-99e7-474f-a2c3-c477cf1678c6",
+                "variant": "a09f4f51-9a2c-47b7-afff-339012abe75b",
+                "label": "B-grid alternate",
+                "nodes": [
+                  {
+                    "node": "93bfd790-c31f-44b0-b4b1-90c2a0ed158f",
+                    "EV": -1,
+                    "strokes": []
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "reopenSameAsSaved": true,
+      "exports": [
+        {
+          "output": "A-grid_仿色.jpg",
+          "pixels": [
+            4800,
+            1680
+          ],
+          "sample7x7": [
+            [
+              190.0,
+              190.0,
+              190.0
+            ],
+            [
+              54.0,
+              54.0,
+              54.0
+            ],
+            [
+              143.0,
+              143.0,
+              143.0
+            ],
+            [
+              54.0,
+              54.0,
+              54.0
+            ]
+          ],
+          "task": "72f441f1-0e8a-4fa4-8625-a294707253df",
+          "variant": "04837be5-83c0-4234-ac81-400c4195e6d9",
+          "source": "63c4518268e70b642b3bc535b86820fb284baaef2f74f66ff5a92a79be3ef4c0",
+          "hash": "f210f4d6673654e9255575ef4fc72cf9020c9d038e15bd90776604e9481238c4",
+          "sidecarHashOK": true
+        }
+      ],
+      "guards": {
+        "ordinary-exit": {
+          "ExitCode": 0,
+          "stop": false,
+          "peakPrivateBytes": 1013882880,
+          "osPeakWorkingSetBytes": 1002397696,
+          "samples": 950
+        },
+        "reopen-exit": {
+          "ExitCode": 0,
+          "stop": false,
+          "peakPrivateBytes": 951943168,
+          "osPeakWorkingSetBytes": 983257088,
+          "samples": 469
+        }
+      },
+      "zoomPan": [
+        {
+          "got": true,
+          "clicks": 4,
+          "dx": 144,
+          "dy": 60,
+          "dpi": 144
+        }
+      ]
+    }
+  },
+  "sameLargeRecheck": [
+    {
+      "run": "baseline-a804-01",
+      "observed": false,
+      "dimensions": [
+        [
+          4500,
+          3000
+        ],
+        [
+          5040,
+          3360
+        ]
+      ],
+      "thresholdBytes": 2147483648,
+      "firstStop": null,
+      "journalSha256": "5d1ab79e554e1395c80d01af87d088cfd85c13375cfabcc156aedd2e3f781748",
+      "initial": {
+        "Id": 61692,
+        "ExitCode": 0,
+        "stop": false,
+        "samples": 878,
+        "peakPrivateBytes": 1834385408,
+        "osPeakWorkingSetBytes": 1651175424
+      },
+      "reopen": null
+    },
+    {
+      "run": "baseline-a804-02",
+      "observed": false,
+      "dimensions": [
+        [
+          4500,
+          3000
+        ],
+        [
+          5040,
+          3360
+        ]
+      ],
+      "thresholdBytes": 2147483648,
+      "firstStop": null,
+      "journalSha256": "dc3e90de35cedde7b82d1487ae7def43bf3389c77f6361cdb511ac10a3817b5f",
+      "initial": {
+        "Id": 62376,
+        "ExitCode": 0,
+        "stop": false,
+        "samples": 835,
+        "peakPrivateBytes": 1864519680,
+        "osPeakWorkingSetBytes": 1694261248
+      },
+      "reopen": null
+    },
+    {
+      "run": "baseline-a804-03",
+      "observed": false,
+      "dimensions": [
+        [
+          4500,
+          3000
+        ],
+        [
+          5040,
+          3360
+        ]
+      ],
+      "thresholdBytes": 2147483648,
+      "firstStop": {
+        "elapsedMs": 24692,
+        "phase": "open visible photo grade in ordinary",
+        "privateBytes": 2166599680,
+        "osPeakWorkingSetBytes": 1957335040
+      },
+      "journalSha256": "998d88e5da2352c4971ca96a7048892e4de975437bf28d7071b8f1aee68f1aae",
+      "initial": {
+        "Id": 40712,
+        "ExitCode": -1,
+        "stop": true,
+        "samples": 394,
+        "peakPrivateBytes": 2166599680,
+        "osPeakWorkingSetBytes": 1957335040
+      },
+      "reopen": null
+    },
+    {
+      "run": "final-5b09-same-large05",
+      "observed": false,
+      "dimensions": [
+        [
+          4500,
+          3000
+        ],
+        [
+          5040,
+          3360
+        ]
+      ],
+      "thresholdBytes": 2147483648,
+      "firstStop": null,
+      "journalSha256": "f77a25a7874dc38b705d814ec93407c08ae12cc0230a7d57c46b0ccafa83a41b",
+      "initial": {
+        "Id": 71248,
+        "ExitCode": 0,
+        "stop": false,
+        "samples": 567,
+        "peakPrivateBytes": 1887477760,
+        "osPeakWorkingSetBytes": 1687539712
+      },
+      "reopen": {
+        "Id": 39128,
+        "ExitCode": 0,
+        "stop": false,
+        "samples": 475,
+        "peakPrivateBytes": 1608466432,
+        "osPeakWorkingSetBytes": 1600888832
+      },
+      "reopenEqualsSaved": true,
+      "export": [
+        {
+          "output": "B-grid_仿色.jpg",
+          "pixels": [
+            5040,
+            3360
+          ],
+          "sample7x7": [
+            [
+              38.0,
+              38.0,
+              38.0
+            ],
+            [
+              83.0,
+              83.0,
+              83.0
+            ],
+            [
+              169.0,
+              169.0,
+              169.0
+            ],
+            [
+              97.0,
+              97.0,
+              97.0
+            ]
+          ],
+          "task": "3d1a3c19-76ab-48b3-a44f-38c04e3b6998",
+          "variant": "d89aaae8-3a1e-466a-a810-541fa3144a9c",
+          "source": "51149d8abfe9d72996958da6c7d65a364915c79cbf02d684bd56cd5ccf5c7e5b",
+          "hash": "be85e7bd8604f1efe5c57a9e904d3a3026b9d28b36a838ed5c3d022fbdd04bd3",
+          "sidecarHashOK": true
+        }
+      ],
+      "strokeCounts": {
+        "target-B": [
+          {
+            "target": "3f776f4f-d13c-41d1-85a4-0db20668eab4",
+            "counts": {
+              "67bf71fc-7578-ffc8-67fa-359b19799aec": 0,
+              "66806c82-7c80-49b0-9cc4-27596ea82b35": 0,
+              "21ed81e3-f883-44b7-8dd3-76a286f83032": 0
+            }
+          },
+          {
+            "target": "2246b90a-7a3e-4f77-98ce-b90d02da6dd5",
+            "counts": {
+              "ffde6337-7dab-dc85-3281-853205025321": 0,
+              "d89aaae8-3a1e-466a-a810-541fa3144a9c": 0,
+              "d6201176-e791-443f-b92d-2b1a41b89c2c": 0
+            }
+          }
+        ],
+        "retry-settled": [
+          {
+            "target": "3f776f4f-d13c-41d1-85a4-0db20668eab4",
+            "counts": {
+              "67bf71fc-7578-ffc8-67fa-359b19799aec": 0,
+              "66806c82-7c80-49b0-9cc4-27596ea82b35": 0,
+              "21ed81e3-f883-44b7-8dd3-76a286f83032": 0
+            }
+          },
+          {
+            "target": "2246b90a-7a3e-4f77-98ce-b90d02da6dd5",
+            "counts": {
+              "ffde6337-7dab-dc85-3281-853205025321": 0,
+              "d89aaae8-3a1e-466a-a810-541fa3144a9c": 1,
+              "d6201176-e791-443f-b92d-2b1a41b89c2c": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "run": "final-5b09-same-large07",
+      "observed": false,
+      "dimensions": [
+        [
+          4500,
+          3000
+        ],
+        [
+          5040,
+          3360
+        ]
+      ],
+      "thresholdBytes": 2147483648,
+      "firstStop": null,
+      "journalSha256": "5dc7ef0614220ea2d95ed7ce3f1c96a973075589eb9f0106e0f44fae015a98c9",
+      "initial": {
+        "Id": 59800,
+        "ExitCode": 0,
+        "stop": false,
+        "samples": 554,
+        "peakPrivateBytes": 1865920512,
+        "osPeakWorkingSetBytes": 1673854976
+      },
+      "reopen": {
+        "Id": 64188,
+        "ExitCode": 0,
+        "stop": false,
+        "samples": 463,
+        "peakPrivateBytes": 1608294400,
+        "osPeakWorkingSetBytes": 1593413632
+      },
+      "reopenEqualsSaved": true,
+      "export": [
+        {
+          "output": "B-grid_仿色.jpg",
+          "pixels": [
+            5040,
+            3360
+          ],
+          "sample7x7": [
+            [
+              38.0,
+              38.0,
+              38.0
+            ],
+            [
+              83.0,
+              83.0,
+              83.0
+            ],
+            [
+              169.0,
+              169.0,
+              169.0
+            ],
+            [
+              97.0,
+              97.0,
+              97.0
+            ]
+          ],
+          "task": "b0440da5-09e3-41de-98d3-c9e5d5fa4a8f",
+          "variant": "f8252416-30f5-4b5a-91f0-34cb073c2a63",
+          "source": "51149d8abfe9d72996958da6c7d65a364915c79cbf02d684bd56cd5ccf5c7e5b",
+          "hash": "be85e7bd8604f1efe5c57a9e904d3a3026b9d28b36a838ed5c3d022fbdd04bd3",
+          "sidecarHashOK": true
+        }
+      ],
+      "strokeCounts": {
+        "target-B": [
+          {
+            "target": "4b13f9de-8102-4502-aa66-698d66797076",
+            "counts": {
+              "c06ede31-aa99-6f92-ce1e-4b6ed7adc759": 0,
+              "c9dbf0af-d824-45ef-a15d-7309f7706478": 0,
+              "84399c26-547a-4c0e-bea1-555fce78cad8": 0
+            }
+          },
+          {
+            "target": "56e2c7bf-f96c-4100-a167-d6398c6ca21f",
+            "counts": {
+              "ccdedeae-854f-7740-8d41-0b1deb0e3084": 0,
+              "f8252416-30f5-4b5a-91f0-34cb073c2a63": 0,
+              "fe31efea-4f93-4ff8-a066-735f45da8ffc": 0
+            }
+          }
+        ],
+        "retry-settled": [
+          {
+            "target": "4b13f9de-8102-4502-aa66-698d66797076",
+            "counts": {
+              "c06ede31-aa99-6f92-ce1e-4b6ed7adc759": 0,
+              "c9dbf0af-d824-45ef-a15d-7309f7706478": 0,
+              "84399c26-547a-4c0e-bea1-555fce78cad8": 0
+            }
+          },
+          {
+            "target": "56e2c7bf-f96c-4100-a167-d6398c6ca21f",
+            "counts": {
+              "ccdedeae-854f-7740-8d41-0b1deb0e3084": 0,
+              "f8252416-30f5-4b5a-91f0-34cb073c2a63": 1,
+              "fe31efea-4f93-4ff8-a066-735f45da8ffc": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "run": "final-5b09-same-large08",
+      "observed": false,
+      "dimensions": [
+        [
+          4500,
+          3000
+        ],
+        [
+          5040,
+          3360
+        ]
+      ],
+      "thresholdBytes": 2147483648,
+      "firstStop": null,
+      "journalSha256": "038b8291faf8c740ca8565577ffb3ff1f9f34ea56389c8a369e6cf7648935682",
+      "initial": {
+        "Id": 36908,
+        "ExitCode": 0,
+        "stop": false,
+        "samples": 552,
+        "peakPrivateBytes": 1885761536,
+        "osPeakWorkingSetBytes": 1684152320
+      },
+      "reopen": {
+        "Id": 68988,
+        "ExitCode": 0,
+        "stop": false,
+        "samples": 475,
+        "peakPrivateBytes": 1600655360,
+        "osPeakWorkingSetBytes": 1591619584
+      },
+      "reopenEqualsSaved": true,
+      "export": [
+        {
+          "output": "B-grid_仿色.jpg",
+          "pixels": [
+            5040,
+            3360
+          ],
+          "sample7x7": [
+            [
+              38.0,
+              38.0,
+              38.0
+            ],
+            [
+              83.0,
+              83.0,
+              83.0
+            ],
+            [
+              169.0,
+              169.0,
+              169.0
+            ],
+            [
+              97.0,
+              97.0,
+              97.0
+            ]
+          ],
+          "task": "a978ae17-6320-4164-99c0-8cd4ee3a629e",
+          "variant": "9b03ebc5-7f25-4980-8282-d3b5960e3717",
+          "source": "51149d8abfe9d72996958da6c7d65a364915c79cbf02d684bd56cd5ccf5c7e5b",
+          "hash": "be85e7bd8604f1efe5c57a9e904d3a3026b9d28b36a838ed5c3d022fbdd04bd3",
+          "sidecarHashOK": true
+        }
+      ],
+      "strokeCounts": {
+        "target-B": [
+          {
+            "target": "e3ca6eea-acd5-461e-97d0-29f962f1edba",
+            "counts": {
+              "5750c802-d329-c847-3595-4db3d529d734": 0,
+              "d075faa8-33a1-4917-b93c-6a800e4756da": 0,
+              "6b4a99c4-7d18-45f2-897c-a578cf4c4485": 0
+            }
+          },
+          {
+            "target": "0cd67267-e278-49fb-a860-aaac6ca464ab",
+            "counts": {
+              "d6de6ee2-82aa-932a-3fcf-1a1066007aaf": 0,
+              "9b03ebc5-7f25-4980-8282-d3b5960e3717": 0,
+              "febbd905-0bdd-41cb-bc3e-a295cbeadec5": 0
+            }
+          }
+        ],
+        "retry-settled": [
+          {
+            "target": "e3ca6eea-acd5-461e-97d0-29f962f1edba",
+            "counts": {
+              "5750c802-d329-c847-3595-4db3d529d734": 0,
+              "d075faa8-33a1-4917-b93c-6a800e4756da": 0,
+              "6b4a99c4-7d18-45f2-897c-a578cf4c4485": 0
+            }
+          },
+          {
+            "target": "0cd67267-e278-49fb-a860-aaac6ca464ab",
+            "counts": {
+              "d6de6ee2-82aa-932a-3fcf-1a1066007aaf": 0,
+              "9b03ebc5-7f25-4980-8282-d3b5960e3717": 1,
+              "febbd905-0bdd-41cb-bc3e-a295cbeadec5": 0
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "harness": {
+    "driver": "4ea0a921fdd6d2019458e34891c6b69c97738d4b17ff30d285f982ae7727dda9",
+    "zoomDriver": "a63faf418990682b1e3afc845e9e6fbe73c47fa1b9bc02ea5a525e7f21d8ca1c",
+    "observer": "7a6fb2c769141db4d004045af503b697a1258dadc21ebe7a5aafec04f976a55f",
+    "postprocess": "42fbdb90a2ea25406acf6f6f6931035dc784fde822af005b66f0d67b03d3ae93",
+    "referenceFixtureGenerator": "ace80fdcd3657e01fab9ad8c3e020dd6497462dc9e9d00fa02abd81dd149ce43"
+  },
+  "fixtureGroups": {
+    "acceptance": [
+      {
+        "name": "A-grid",
+        "dimensions": [
+          4800,
+          1680
+        ],
+        "sha256": "63c4518268e70b642b3bc535b86820fb284baaef2f74f66ff5a92a79be3ef4c0",
+        "left": 54,
+        "right": 143,
+        "topLeft": 190
+      },
+      {
+        "name": "B-grid",
+        "dimensions": [
+          4920,
+          1722
+        ],
+        "sha256": "f09a7bb28375c645d8ecaa9e5e8f78734b3538389ebdce01820a2fcf22c0ac94",
+        "left": 83,
+        "right": 169,
+        "topLeft": 38
+      }
+    ],
+    "sameAssetsAsOriginalStop": [
+      {
+        "name": "A-grid",
+        "dimensions": [
+          4500,
+          3000
+        ],
+        "sha256": "0e4d24592b9280b17d8e2120a3887bd85b4326f0bf86dba356b71b59ae4e4ac8",
+        "left": 54,
+        "right": 143,
+        "topLeft": 190
+      },
+      {
+        "name": "B-grid",
+        "dimensions": [
+          5040,
+          3360
+        ],
+        "sha256": "51149d8abfe9d72996958da6c7d65a364915c79cbf02d684bd56cd5ccf5c7e5b",
+        "left": 83,
+        "right": 169,
+        "topLeft": 38
+      }
+    ]
+  },
+  "fullRgbComparison": {
+    "target": {
+      "equivalent": true,
+      "sourceMatch": true,
+      "paramsMatch": true,
+      "fullMasksMatch": true,
+      "strokes": [
+        1,
+        1
+      ],
+      "preVariant": "cfac94c4-f308-468e-b54f-0f9f213253c0",
+      "postVariant": "94997221-f260-4ed8-90ae-73ca83f65ede",
+      "size": [
+        4920,
+        1722
+      ],
+      "maxAbsRGB": [
+        0,
+        0,
+        0
+      ],
+      "nonzeroPixelCount": 0,
+      "sameEncodedFile": true,
+      "encodedSHA256": [
+        "bf03be3ec5324453f20c31132364f7163cebf06afc6e4d33e11a2143d00dea54",
+        "bf03be3ec5324453f20c31132364f7163cebf06afc6e4d33e11a2143d00dea54"
+      ],
+      "sourceSHA256": "f09a7bb28375c645d8ecaa9e5e8f78734b3538389ebdce01820a2fcf22c0ac94"
+    },
+    "alternate": {
+      "equivalent": true,
+      "sourceMatch": true,
+      "paramsMatch": true,
+      "fullMasksMatch": true,
+      "strokes": [
+        1,
+        1
+      ],
+      "preVariant": "b8ce439f-893f-4fd6-a3ca-f80d3aff25da",
+      "postVariant": "9483dfa0-ba27-4881-8d4f-b4f99af7d34a",
+      "size": [
+        4800,
+        1680
+      ],
+      "maxAbsRGB": [
+        0,
+        0,
+        0
+      ],
+      "nonzeroPixelCount": 0,
+      "sameEncodedFile": true,
+      "encodedSHA256": [
+        "d71d98e3e13e0c3f54c32a39a3b03d2149a4028d351bb16bdf3e42b4753b9fa5",
+        "d71d98e3e13e0c3f54c32a39a3b03d2149a4028d351bb16bdf3e42b4753b9fa5"
+      ],
+      "sourceSHA256": "63c4518268e70b642b3bc535b86820fb284baaef2f74f66ff5a92a79be3ef4c0"
+    },
+    "immediate": {
+      "equivalent": false,
+      "sourceMatch": true,
+      "paramsMatch": true,
+      "fullMasksMatch": false,
+      "strokes": [
+        2,
+        1
+      ],
+      "preVariant": "44745f44-1513-4b91-b2d6-0a8ac8b34a08",
+      "postVariant": "c1fb9f87-d318-44e2-8cb0-5f1a169a4249",
+      "reason": "Different number of strokes; before/after export max error comparison inapplicable."
+    },
+    "held-fast": {
+      "equivalent": false,
+      "sourceMatch": true,
+      "paramsMatch": true,
+      "fullMasksMatch": false,
+      "strokes": [
+        2,
+        1
+      ],
+      "preVariant": "2294edc2-bba9-4b9c-afb2-76aa0179ae94",
+      "postVariant": "7d5dfac4-d144-4905-9fa7-3f425bb5ad1d",
+      "reason": "Different number of strokes; before/after export max error comparison inapplicable."
+    }
+  },
+  "observedPreviewTiming": {
+    "method": "QPC elapsed to first observed WPF composition callback whose retained ImageDrawing matches the full frame later accepted at ordinary native down (same current target/variant/node/exposure/object). Observed samples are wall-clock times for these runs only, not a latency guarantee nor measurement of OS compositor/screen presentation; target/variant action may include UI Automation Invoke/Select round-trip. No forced update or direct product method called.",
+    "runs": {
+      "immediate": {
+        "msFromInputActionEnqueuedOrStarted": 2669.853,
+        "msAfterActualRejectedDown": 2608.663,
+        "msBetweenActualQuickAndCurrentRefinedDraw": 2447.542,
+        "actualDrawnObject": 53018581,
+        "size": [
+          4800,
+          1680
+        ],
+        "target": "debb631f-90b0-4267-a8fa-7e89e9f42dfd",
+        "variant": "c1fb9f87-d318-44e2-8cb0-5f1a169a4249",
+        "sourceEquivalentPointError": [
+          0.0,
+          0.0
+        ]
+      },
+      "heldFastAcrossRefinement": {
+        "msFromInputActionEnqueuedOrStarted": 2546.556,
+        "msAfterActualRejectedDown": 2047.199,
+        "msBetweenActualQuickAndCurrentRefinedDraw": 2377.308,
+        "actualDrawnObject": 29678436,
+        "size": [
+          4800,
+          1680
+        ],
+        "target": "b527b78a-1a15-473d-b532-17fa75dbba7b",
+        "variant": "7d5dfac4-d144-4905-9fa7-3f425bb5ad1d",
+        "sourceEquivalentPointError": [
+          0.0,
+          0.0
+        ]
+      },
+      "targetSwitch": {
+        "msFromInputActionEnqueuedOrStarted": 4637.756,
+        "msAfterActualRejectedDown": 2572.092,
+        "msBetweenActualQuickAndCurrentRefinedDraw": null,
+        "actualDrawnObject": 56880457,
+        "size": [
+          4920,
+          1722
+        ],
+        "target": "ad902d5d-3ded-4cf1-bc5a-9222df795b59",
+        "variant": "94997221-f260-4ed8-90ae-73ca83f65ede",
+        "sourceEquivalentPointError": [
+          0.0,
+          0.0
+        ]
+      },
+      "variantSwitch": {
+        "msFromInputActionEnqueuedOrStarted": 4176.218,
+        "msAfterActualRejectedDown": 2074.375,
+        "msBetweenActualQuickAndCurrentRefinedDraw": null,
+        "actualDrawnObject": 62646476,
+        "size": [
+          4800,
+          1680
+        ],
+        "target": "3a1de04a-1048-4da2-8a80-c0cfd5f2df6e",
+        "variant": "9483dfa0-ba27-4881-8d4f-b4f99af7d34a",
+        "sourceEquivalentPointError": [
+          0.0,
+          0.0
+        ]
+      },
+      "zoomPan": {
+        "msFromInputActionEnqueuedOrStarted": 2470.651,
+        "msAfterActualRejectedDown": 1956.855,
+        "msBetweenActualQuickAndCurrentRefinedDraw": 2307.612,
+        "actualDrawnObject": 29678436,
+        "size": [
+          4800,
+          1680
+        ],
+        "target": "f9933c92-77b5-4e28-9bc6-dcd0a74a9970",
+        "variant": "d200dc82-efa4-45f6-8987-d974be25d204",
+        "sourceEquivalentPointError": [
+          0.0,
+          0.0
+        ]
+      },
+      "zoomPanBothAxes": {
+        "msFromInputActionEnqueuedOrStarted": 2449.41,
+        "msAfterActualRejectedDown": 1931.123,
+        "msBetweenActualQuickAndCurrentRefinedDraw": 2284.626,
+        "actualDrawnObject": 29678436,
+        "size": [
+          4800,
+          1680
+        ],
+        "target": "548ca187-e495-40ca-880c-f0eb91298603",
+        "variant": "04837be5-83c0-4234-ac81-400c4195e6d9",
+        "sourceEquivalentPointError": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "sourceAndDeliveredRegions": {
+    "final-5b09-held02": {
+      "sourceSize": [
+        4800,
+        1680
+      ],
+      "samples": [
+        {
+          "name": "strokeMid",
+          "normalized": [
+            0.3506224066390041,
+            0.51778304682869
+          ],
+          "box7x7": [
+            1679,
+            866,
+            1686,
+            873
+          ],
+          "originalMean": [
+            54.0,
+            54.0,
+            54.0
+          ],
+          "exportMean": [
+            60.0,
+            60.0,
+            60.0
+          ]
+        },
+        {
+          "name": "leftOutside",
+          "normalized": [
+            0.36,
+            0.74
+          ],
+          "box7x7": [
+            1725,
+            1240,
+            1732,
+            1247
+          ],
+          "originalMean": [
+            54.0,
+            54.0,
+            54.0
+          ],
+          "exportMean": [
+            54.0,
+            54.0,
+            54.0
+          ]
+        },
+        {
+          "name": "rightOutside",
+          "normalized": [
+            0.75,
+            0.55
+          ],
+          "box7x7": [
+            3597,
+            921,
+            3604,
+            928
+          ],
+          "originalMean": [
+            143.0,
+            143.0,
+            143.0
+          ],
+          "exportMean": [
+            143.0,
+            143.0,
+            143.0
+          ]
+        }
+      ]
+    },
+    "final-5b09-immediate01": {
+      "sourceSize": [
+        4800,
+        1680
+      ],
+      "samples": [
+        {
+          "name": "strokeMid",
+          "normalized": [
+            0.3506224066390041,
+            0.51778304682869
+          ],
+          "box7x7": [
+            1679,
+            866,
+            1686,
+            873
+          ],
+          "originalMean": [
+            54.0,
+            54.0,
+            54.0
+          ],
+          "exportMean": [
+            60.0,
+            60.0,
+            60.0
+          ]
+        },
+        {
+          "name": "leftOutside",
+          "normalized": [
+            0.36,
+            0.74
+          ],
+          "box7x7": [
+            1725,
+            1240,
+            1732,
+            1247
+          ],
+          "originalMean": [
+            54.0,
+            54.0,
+            54.0
+          ],
+          "exportMean": [
+            54.0,
+            54.0,
+            54.0
+          ]
+        },
+        {
+          "name": "rightOutside",
+          "normalized": [
+            0.75,
+            0.55
+          ],
+          "box7x7": [
+            3597,
+            921,
+            3604,
+            928
+          ],
+          "originalMean": [
+            143.0,
+            143.0,
+            143.0
+          ],
+          "exportMean": [
+            143.0,
+            143.0,
+            143.0
+          ]
+        }
+      ]
+    },
+    "final-5b09-same-large05": {
+      "sourceSize": [
+        5040,
+        3360
+      ],
+      "samples": [
+        {
+          "name": "strokeMid",
+          "normalized": [
+            0.3506224066390041,
+            0.5197095435684647
+          ],
+          "box7x7": [
+            1764,
+            1743,
+            1771,
+            1750
+          ],
+          "originalMean": [
+            83.0,
+            83.0,
+            83.0
+          ],
+          "exportMean": [
+            97.0,
+            97.0,
+            97.0
+          ]
+        },
+        {
+          "name": "leftOutside",
+          "normalized": [
+            0.36,
+            0.74
+          ],
+          "box7x7": [
+            1811,
+            2483,
+            1818,
+            2490
+          ],
+          "originalMean": [
+            83.0,
+            83.0,
+            83.0
+          ],
+          "exportMean": [
+            83.0,
+            83.0,
+            83.0
+          ]
+        },
+        {
+          "name": "rightOutside",
+          "normalized": [
+            0.75,
+            0.55
+          ],
+          "box7x7": [
+            3777,
+            1845,
+            3784,
+            1852
+          ],
+          "originalMean": [
+            169.0,
+            169.0,
+            169.0
+          ],
+          "exportMean": [
+            169.0,
+            169.0,
+            169.0
+          ]
+        }
+      ]
+    },
+    "final-5b09-same-large07": {
+      "sourceSize": [
+        5040,
+        3360
+      ],
+      "samples": [
+        {
+          "name": "strokeMid",
+          "normalized": [
+            0.3506224066390041,
+            0.5197095435684647
+          ],
+          "box7x7": [
+            1764,
+            1743,
+            1771,
+            1750
+          ],
+          "originalMean": [
+            83.0,
+            83.0,
+            83.0
+          ],
+          "exportMean": [
+            97.0,
+            97.0,
+            97.0
+          ]
+        },
+        {
+          "name": "leftOutside",
+          "normalized": [
+            0.36,
+            0.74
+          ],
+          "box7x7": [
+            1811,
+            2483,
+            1818,
+            2490
+          ],
+          "originalMean": [
+            83.0,
+            83.0,
+            83.0
+          ],
+          "exportMean": [
+            83.0,
+            83.0,
+            83.0
+          ]
+        },
+        {
+          "name": "rightOutside",
+          "normalized": [
+            0.75,
+            0.55
+          ],
+          "box7x7": [
+            3777,
+            1845,
+            3784,
+            1852
+          ],
+          "originalMean": [
+            169.0,
+            169.0,
+            169.0
+          ],
+          "exportMean": [
+            169.0,
+            169.0,
+            169.0
+          ]
+        }
+      ]
+    },
+    "final-5b09-same-large08": {
+      "sourceSize": [
+        5040,
+        3360
+      ],
+      "samples": [
+        {
+          "name": "strokeMid",
+          "normalized": [
+            0.3506224066390041,
+            0.5197095435684647
+          ],
+          "box7x7": [
+            1764,
+            1743,
+            1771,
+            1750
+          ],
+          "originalMean": [
+            83.0,
+            83.0,
+            83.0
+          ],
+          "exportMean": [
+            97.0,
+            97.0,
+            97.0
+          ]
+        },
+        {
+          "name": "leftOutside",
+          "normalized": [
+            0.36,
+            0.74
+          ],
+          "box7x7": [
+            1811,
+            2483,
+            1818,
+            2490
+          ],
+          "originalMean": [
+            83.0,
+            83.0,
+            83.0
+          ],
+          "exportMean": [
+            83.0,
+            83.0,
+            83.0
+          ]
+        },
+        {
+          "name": "rightOutside",
+          "normalized": [
+            0.75,
+            0.55
+          ],
+          "box7x7": [
+            3777,
+            1845,
+            3784,
+            1852
+          ],
+          "originalMean": [
+            169.0,
+            169.0,
+            169.0
+          ],
+          "exportMean": [
+            169.0,
+            169.0,
+            169.0
+          ]
+        }
+      ]
+    },
+    "final-5b09-target03": {
+      "sourceSize": [
+        4920,
+        1722
+      ],
+      "samples": [
+        {
+          "name": "strokeMid",
+          "normalized": [
+            0.3506224066390041,
+            0.51778304682869
+          ],
+          "box7x7": [
+            1722,
+            888,
+            1729,
+            895
+          ],
+          "originalMean": [
+            83.0,
+            83.0,
+            83.0
+          ],
+          "exportMean": [
+            97.0,
+            97.0,
+            97.0
+          ]
+        },
+        {
+          "name": "leftOutside",
+          "normalized": [
+            0.36,
+            0.74
+          ],
+          "box7x7": [
+            1768,
+            1271,
+            1775,
+            1278
+          ],
+          "originalMean": [
+            83.0,
+            83.0,
+            83.0
+          ],
+          "exportMean": [
+            83.0,
+            83.0,
+            83.0
+          ]
+        },
+        {
+          "name": "rightOutside",
+          "normalized": [
+            0.75,
+            0.55
+          ],
+          "box7x7": [
+            3687,
+            944,
+            3694,
+            951
+          ],
+          "originalMean": [
+            169.0,
+            169.0,
+            169.0
+          ],
+          "exportMean": [
+            169.0,
+            169.0,
+            169.0
+          ]
+        }
+      ]
+    },
+    "final-5b09-variant04": {
+      "sourceSize": [
+        4800,
+        1680
+      ],
+      "samples": [
+        {
+          "name": "strokeMid",
+          "normalized": [
+            0.3506224066390041,
+            0.51778304682869
+          ],
+          "box7x7": [
+            1679,
+            866,
+            1686,
+            873
+          ],
+          "originalMean": [
+            54.0,
+            54.0,
+            54.0
+          ],
+          "exportMean": [
+            49.0,
+            49.0,
+            49.0
+          ]
+        },
+        {
+          "name": "leftOutside",
+          "normalized": [
+            0.36,
+            0.74
+          ],
+          "box7x7": [
+            1725,
+            1240,
+            1732,
+            1247
+          ],
+          "originalMean": [
+            54.0,
+            54.0,
+            54.0
+          ],
+          "exportMean": [
+            54.0,
+            54.0,
+            54.0
+          ]
+        },
+        {
+          "name": "rightOutside",
+          "normalized": [
+            0.75,
+            0.55
+          ],
+          "box7x7": [
+            3597,
+            921,
+            3604,
+            928
+          ],
+          "originalMean": [
+            143.0,
+            143.0,
+            143.0
+          ],
+          "exportMean": [
+            143.0,
+            143.0,
+            143.0
+          ]
+        }
+      ]
+    },
+    "final-5b09-zoom06": {
+      "sourceSize": [
+        4800,
+        1680
+      ],
+      "samples": [
+        {
+          "name": "strokeMid",
+          "normalized": [
+            0.2776376210235131,
+            0.24708555621418687
+          ],
+          "box7x7": [
+            1329,
+            412,
+            1336,
+            419
+          ],
+          "originalMean": [
+            54.0,
+            54.0,
+            54.0
+          ],
+          "exportMean": [
+            60.0,
+            60.0,
+            60.0
+          ]
+        },
+        {
+          "name": "leftOutside",
+          "normalized": [
+            0.36,
+            0.74
+          ],
+          "box7x7": [
+            1725,
+            1240,
+            1732,
+            1247
+          ],
+          "originalMean": [
+            54.0,
+            54.0,
+            54.0
+          ],
+          "exportMean": [
+            54.0,
+            54.0,
+            54.0
+          ]
+        },
+        {
+          "name": "rightOutside",
+          "normalized": [
+            0.75,
+            0.55
+          ],
+          "box7x7": [
+            3597,
+            921,
+            3604,
+            928
+          ],
+          "originalMean": [
+            143.0,
+            143.0,
+            143.0
+          ],
+          "exportMean": [
+            143.0,
+            143.0,
+            143.0
+          ]
+        }
+      ],
+      "pan": {
+        "requestedScreenPixels": [
+          144,
+          60
+        ],
+        "measuredDrawingRectangleDisplacementDip": [
+          96.0,
+          0.0
+        ],
+        "zoom": 1.953125,
+        "windowDpi": 144,
+        "verticalClamped": true,
+        "fromRect": [
+          -459.4062499999999,
+          2.507812500000057,
+          1882.8124999999998,
+          658.9843749999999
+        ],
+        "toRect": [
+          -363.4062499999999,
+          2.507812500000057,
+          1882.8124999999998,
+          658.9843749999999
+        ]
+      }
+    },
+    "final-5b09-zoom4-09": {
+      "sourceSize": [
+        4800,
+        1680
+      ],
+      "samples": [
+        {
+          "name": "strokeMid",
+          "normalized": [
+            0.3221100968188104,
+            0.24910887176447338
+          ],
+          "box7x7": [
+            1543,
+            415,
+            1550,
+            422
+          ],
+          "originalMean": [
+            54.0,
+            54.0,
+            54.0
+          ],
+          "exportMean": [
+            60.0,
+            60.0,
+            60.0
+          ]
+        },
+        {
+          "name": "leftOutside",
+          "normalized": [
+            0.36,
+            0.74
+          ],
+          "box7x7": [
+            1725,
+            1240,
+            1732,
+            1247
+          ],
+          "originalMean": [
+            54.0,
+            54.0,
+            54.0
+          ],
+          "exportMean": [
+            54.0,
+            54.0,
+            54.0
+          ]
+        },
+        {
+          "name": "rightOutside",
+          "normalized": [
+            0.75,
+            0.55
+          ],
+          "box7x7": [
+            3597,
+            921,
+            3604,
+            928
+          ],
+          "originalMean": [
+            143.0,
+            143.0,
+            143.0
+          ],
+          "exportMean": [
+            143.0,
+            143.0,
+            143.0
+          ]
+        }
+      ],
+      "pan": {
+        "requestedScreenPixels": [
+          144,
+          60
+        ],
+        "measuredDrawingRectangleDisplacementDip": [
+          96.0,
+          40.0
+        ],
+        "zoom": 2.44140625,
+        "windowDpi": 144,
+        "verticalClamped": false,
+        "fromRect": [
+          -694.7578124999998,
+          -79.86523437499994,
+          2353.5156249999995,
+          823.7304687499999
+        ],
+        "toRect": [
+          -598.7578124999998,
+          -39.86523437499994,
+          2353.5156249999995,
+          823.7304687499999
+        ]
+      }
+    }
+  }
+}

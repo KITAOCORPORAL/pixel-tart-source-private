@@ -1,0 +1,51 @@
+{
+  "sourceCommit": "5b0966b2b53a48f0adf23095015832ee3ecbc5c3",
+  "build": "ordinary Windows x64 Release; ExposureBrushCandidateBuild=true; WholeAppDiagnosticBuild=false; PhotographerTrialBuild=false",
+  "productVersion": "2.3.0+5b0966b2b53a48f0adf23095015832ee3ecbc5c3",
+  "exeSHA256": "8514ef3853ee830101138e2672580a3651d23e803eeb0bf6204099996bb1761e",
+  "dllSHA256": "003e1d572bd2296a5cdc13fab044da27ed21139d30cd0201df9825362984c5b0",
+  "coreSHA256": "2b7bc6d53061b75379e2ca775176f5d1db098e3799a5af721e356f8fc2f8cff8",
+  "isolatedTests": {
+    "candidateWpf": {
+      "executed": 14,
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0,
+      "trxSHA256": "3d3bd0f51a193cf1fed0d0b674ac3e2f09358eec79023c2438cc84eadea7813e"
+    },
+    "defaultWpf": {
+      "executed": 14,
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0,
+      "trxSHA256": "544cb80bace63343b2a9dd1050c5466fc8d9b991f36dc1591e52917976c81628"
+    },
+    "defaultRasterCache": {
+      "executed": 8,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "trxSHA256": "1de52138c1f6094fc22af3b6db43f01711a346b4f3dbcb1dc343dbfa9a867206"
+    },
+    "defaultPreparedPreview": {
+      "executed": 18,
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0,
+      "trxSHA256": "f79d888c47c797dce1fe184fc02c08893cd1250d820aa0d3b2d870ec0e76d73a"
+    },
+    "serialRasterOwnershipAndNoOpPrecision": {
+      "executed": 10,
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0,
+      "trxSHA256": "0907d8e28fb8bd5f4471dd3072b4f12368777e33024890e854b61259bea93ac6"
+    }
+  },
+  "machineEvidenceSHA256": {
+    "BASELINE_PUBLIC.json": "557ac217d878fdf62f26589086d236e93bb3b3cfefe13e4b8c74b1bc7d116f27",
+    "FINAL_PUBLIC.json": "99a2aa5416a3b85c70ce2fcf2355dd932cbc5aa5b30bca2efd92b2e9bf000082",
+    "PIXEL_EQUIVALENCE.json": "c44a75b36972ba2a03068d9e09aac4c8c2313a4e06b37a01c11af216f58a429d",
+    "PREVIEW_TIMINGS.json": "6dbdfe5e44023bfbe2da4e910bc3b888fee7d001f534f23c7026a333887fbbae"
+  }
+}

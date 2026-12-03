@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "status": "ENTRIES_PREPARED_PHYSICAL_ACCEPTANCE_NOT_RUN",
+  "checkedUtc": "2026-12-03T07:19:16+00:00",
+  "scope": "Two separate ordinary builds; the brush shortcut opens the prior first-stroke candidate, not a build of any later preview change.",
+  "brush": {
+    "sourceCommit": "a80436f49afb0144aa1150ff7ca6830c0fd00594",
+    "localShortcutName": "打开光镜画笔验收.lnk",
+    "shortcutSHA256": "bfebe8d1c0618e7f4c10fce0b3a518e1402c7a4b5ff98e4c5f1b8d8eaee8e0bd",
+    "fixture": "Synthetic JPEG; current and selected edit have no local mask, with +1.25 EV exposure.",
+    "operatorTask": "The photographer draws once in the darker region, releases near the edge, then zooms and pans before drawing again. The coordinator handles launch, save, reopen, comparison of stored positions and cleanup.",
+    "workfileUnchangedAtRecheck": true,
+    "onSiteGuardExitRecordsFound": 0
+  },
+  "split": {
+    "sourceCommit": "a4a56567fc74eedbc948f30fb4ccad80548f54f7",
+    "localShortcutName": "打开实图分割线验收.lnk",
+    "shortcutSHA256": "0291195ec721ae2a47a20c24648008234657f9f80ee62865ab2d62220181ae17",
+    "guardSHA256": "904a9db422b3be8863e93b7955f7dbb7efe6026bce34d7e5a08a1519d38e5104",
+    "preparation": "Verified the authorized TIFF copy and the frozen single-target workfile; used the product project repository and session store to bind a new isolated project. Read back identical edits and target count; only the photo path and project association changed.",
+    "preflight": "Verified executable and DLL identity, bound workfile and the active console/default input desktop. Workfile remained unchanged at recheck.",
+    "settingsWhenOpened": "Manual setup: Fit, then 100%, then Before/After comparison > left/right. No viewport preset was applied.",
+    "operatorTask": "Drag left, release and move without pressing; re-grab to the right, release, then return to centre. Note pan, release, edge colour, residual image or stalls; close the test window.",
+    "onSiteGuardLaunchDirectoriesFound": 0
+  },
+  "guardPolicy": {
+    "sampleIntervalMs": 50,
+    "stopAtPrivateBytes": 2147483648,
+    "stopAtOsPeakWorkingSetBytes": 2147483648,
+    "recordsFinalPeaksOnExit": true
+  },
+  "fieldObservation": {
+    "newWindowsStartedByAgent": 0,
+    "physicalInputSimulated": false,
+    "reasonNotStarted": "Fresh input was observed on the shared foreground desktop before launch. The foreground was left available; the identity of the person using it was not established.",
+    "matchingFieldProcessesAtRecheck": 0,
+    "photographerFeedbackReceived": false,
+    "physicalGestureResults": null,
+    "physicalRunMemoryPeaks": null,
+    "finalPrelaunchCheck": {
+      "checkedUtc": "2026-12-03T07:29:27.042274+00:00",
+      "activeConsoleUnlockedAndOnDefaultInputDesktop": true,
+      "idleSeconds": 0.0,
+      "matchingBrushProcessCount": 0,
+      "verifiedInitialStrokeCount": 0,
+      "shortcutInvoked": false,
+      "reason": "Fresh physical desktop input was observed at the final prelaunch check."
+    }
+  },
+  "devices": {
+    "mobileShortcutName": "打开手机演示入口.lnk",
+    "priorMobileReceiptCommit": "13ae3b6ab8417a4c8726e2636987fa37196c5e99",
+    "mobileShortcutPresentAtRecheck": true,
+    "newPhysicalPhoneObservation": false,
+    "priorA7M4ReceiptCommit": "30eb26f67ca82946ed3bf4ef4c2711bbcdfc4be8",
+    "recognizedA7M4NamedPresentDevicesAtRecheck": 0,
+    "newA7M4TransferReadyEvidence": false,
+    "newPhysicalShutterObservation": false
+  }
+}

@@ -1,0 +1,2178 @@
+{
+  "immediateOldExposure": {
+    "evidenceSHA": "8900f33cbfdc3cd8964cf59e45b934077df273648ad5b7bbe578ec2b2eaeff67",
+    "observerSHA": "43040f316704693600289bbd4e030acee4fa38c94f16fa588eb02c54b456adf6",
+    "build": "2.3.0-exposure-brush-candidate+a80436f49afb0144aa1150ff7ca6830c0fd00594",
+    "exe": "8fb740c18ef22aa1fff9d75f905862fff955adaf9e2c25744164e1d21dfb4a25",
+    "dll": "2e12721fbcfdadbec2856825e14e5cc2d9a25e5e2e36f56b46a31d6684636eac",
+    "first": {
+      "t": 7925284526560,
+      "kind": "composition",
+      "target": "54f4d778-ab01-423b-b678-09f3cb5f2bf9",
+      "version": "44745f44-1513-4b91-b2d6-0a8ac8b34a08",
+      "node": "b4d97d99-a887-48b3-ab1d-47646ff794e7",
+      "exposure": 0.5,
+      "capture": false,
+      "pointer": null,
+      "bound": {
+        "id": 30528939,
+        "size": [
+          4800,
+          1680
+        ],
+        "rgb": [
+          203,
+          64,
+          159,
+          64
+        ]
+      },
+      "drawings": [
+        {
+          "rect": [
+            0,
+            163.3,
+            964,
+            337.4
+          ],
+          "image": {
+            "id": 30528939,
+            "size": [
+              4800,
+              1680
+            ],
+            "rgb": [
+              203,
+              64,
+              159,
+              64
+            ]
+          }
+        }
+      ]
+    },
+    "cases": {
+      "exposure-A": {
+        "prompt": "已应用 1 笔局部曝光。可撤销。",
+        "actualBefore": {
+          "t": 7925453008532,
+          "kind": "native-preview-down",
+          "target": "54f4d778-ab01-423b-b678-09f3cb5f2bf9",
+          "version": "44745f44-1513-4b91-b2d6-0a8ac8b34a08",
+          "node": "b4d97d99-a887-48b3-ab1d-47646ff794e7",
+          "exposure": 0.6,
+          "capture": false,
+          "pointer": null,
+          "bound": {
+            "id": 30528939,
+            "size": [
+              4800,
+              1680
+            ],
+            "rgb": [
+              203,
+              64,
+              159,
+              64
+            ]
+          },
+          "drawings": [
+            {
+              "rect": [
+                0,
+                163.3,
+                964,
+                337.4
+              ],
+              "image": {
+                "id": 30528939,
+                "size": [
+                  4800,
+                  1680
+                ],
+                "rgb": [
+                  203,
+                  64,
+                  159,
+                  64
+                ]
+              }
+            }
+          ]
+        },
+        "actualAfter": {
+          "t": 7925453066347,
+          "kind": "native-post-down",
+          "target": "54f4d778-ab01-423b-b678-09f3cb5f2bf9",
+          "version": "44745f44-1513-4b91-b2d6-0a8ac8b34a08",
+          "node": "b4d97d99-a887-48b3-ab1d-47646ff794e7",
+          "exposure": 0.6,
+          "capture": true,
+          "pointer": null,
+          "bound": {
+            "id": 30528939,
+            "size": [
+              4800,
+              1680
+            ],
+            "rgb": [
+              203,
+              64,
+              159,
+              64
+            ]
+          },
+          "drawings": [
+            {
+              "rect": [
+                0,
+                163.3,
+                964,
+                337.4
+              ],
+              "image": {
+                "id": 30528939,
+                "size": [
+                  4800,
+                  1680
+                ],
+                "rgb": [
+                  203,
+                  64,
+                  159,
+                  64
+                ]
+              }
+            }
+          ]
+        },
+        "observedNext": [
+          {
+            "msSinceDown": 94.1585,
+            "size": [
+              800,
+              280
+            ],
+            "matched": [
+              206,
+              66,
+              163,
+              66
+            ],
+            "captured": true
+          },
+          {
+            "msSinceDown": 285.3942,
+            "size": [
+              800,
+              280
+            ],
+            "matched": [
+              206,
+              66,
+              163,
+              66
+            ],
+            "captured": false
+          },
+          {
+            "msSinceDown": 549.7847,
+            "size": [
+              800,
+              280
+            ],
+            "matched": [
+              190,
+              54,
+              143,
+              60
+            ],
+            "captured": false
+          }
+        ],
+        "startErrorSourcePixels": null,
+        "project": "1f9ca492-67e1-45fa-b691-d5510f6d8c4e",
+        "activeTarget": "54f4d778-ab01-423b-b678-09f3cb5f2bf9",
+        "allVersions": [
+          {
+            "target": "54f4d778-ab01-423b-b678-09f3cb5f2bf9",
+            "file": "A-grid.jpg",
+            "selected": true,
+            "activeVersion": "44745f44-1513-4b91-b2d6-0a8ac8b34a08",
+            "id": "c8beffb3-e13e-7f4a-8776-69da4c90efac",
+            "recipe": "原始",
+            "nodes": []
+          },
+          {
+            "target": "54f4d778-ab01-423b-b678-09f3cb5f2bf9",
+            "file": "A-grid.jpg",
+            "selected": true,
+            "activeVersion": "44745f44-1513-4b91-b2d6-0a8ac8b34a08",
+            "id": "44745f44-1513-4b91-b2d6-0a8ac8b34a08",
+            "recipe": "A-grid first",
+            "nodes": [
+              {
+                "id": "b4d97d99-a887-48b3-ab1d-47646ff794e7",
+                "ev": 0.6,
+                "strokes": [
+                  {
+                    "points": 6,
+                    "first": {
+                      "x": 0.3008298755186722,
+                      "y": 0.51778304682869
+                    },
+                    "last": {
+                      "x": 0.4004149377593361,
+                      "y": 0.51778304682869
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "target": "54f4d778-ab01-423b-b678-09f3cb5f2bf9",
+            "file": "A-grid.jpg",
+            "selected": true,
+            "activeVersion": "44745f44-1513-4b91-b2d6-0a8ac8b34a08",
+            "id": "cd21641d-6f26-4be1-a35b-7e8f6d839589",
+            "recipe": "A-grid alternate",
+            "nodes": [
+              {
+                "id": "43d49d27-4cf9-4610-b0aa-60ba0226092b",
+                "ev": -0.5,
+                "strokes": []
+              }
+            ]
+          },
+          {
+            "target": "946f1e8d-0cf2-4f33-ad5c-d9ec72b8581e",
+            "file": "B-grid.jpg",
+            "selected": false,
+            "activeVersion": "57b8d018-1acf-43ff-a17f-2722a9da7503",
+            "id": "e8d41ffb-29e6-e9e1-fd9a-bc0e9c7ade21",
+            "recipe": "原始",
+            "nodes": []
+          },
+          {
+            "target": "946f1e8d-0cf2-4f33-ad5c-d9ec72b8581e",
+            "file": "B-grid.jpg",
+            "selected": false,
+            "activeVersion": "57b8d018-1acf-43ff-a17f-2722a9da7503",
+            "id": "57b8d018-1acf-43ff-a17f-2722a9da7503",
+            "recipe": "B-grid first",
+            "nodes": [
+              {
+                "id": "71dc8b11-aaa4-4902-a4e2-081e473182b3",
+                "ev": 1,
+                "strokes": []
+              }
+            ]
+          },
+          {
+            "target": "946f1e8d-0cf2-4f33-ad5c-d9ec72b8581e",
+            "file": "B-grid.jpg",
+            "selected": false,
+            "activeVersion": "57b8d018-1acf-43ff-a17f-2722a9da7503",
+            "id": "8d25c519-e37d-44be-b6e0-dd4ecb7f52fa",
+            "recipe": "B-grid alternate",
+            "nodes": [
+              {
+                "id": "072939e9-c138-4678-aa69-088b75bb5d2f",
+                "ev": -1,
+                "strokes": []
+              }
+            ]
+          }
+        ]
+      },
+      "retry-settled": {
+        "prompt": "已应用 1 笔局部曝光。可撤销。",
+        "actualBefore": {
+          "t": 7925521617660,
+          "kind": "native-preview-down",
+          "target": "54f4d778-ab01-423b-b678-09f3cb5f2bf9",
+          "version": "44745f44-1513-4b91-b2d6-0a8ac8b34a08",
+          "node": "b4d97d99-a887-48b3-ab1d-47646ff794e7",
+          "exposure": 0.6,
+          "capture": false,
+          "pointer": null,
+          "bound": {
+            "id": 30210345,
+            "size": [
+              4800,
+              1680
+            ],
+            "rgb": [
+              190,
+              54,
+              143,
+              60
+            ]
+          },
+          "drawings": [
+            {
+              "rect": [
+                0,
+                163.3,
+                964,
+                337.4
+              ],
+              "image": {
+                "id": 30210345,
+                "size": [
+                  4800,
+                  1680
+                ],
+                "rgb": [
+                  190,
+                  54,
+                  143,
+                  60
+                ]
+              }
+            }
+          ]
+        },
+        "actualAfter": {
+          "t": 7925521631651,
+          "kind": "native-post-down",
+          "target": "54f4d778-ab01-423b-b678-09f3cb5f2bf9",
+          "version": "44745f44-1513-4b91-b2d6-0a8ac8b34a08",
+          "node": "b4d97d99-a887-48b3-ab1d-47646ff794e7",
+          "exposure": 0.6,
+          "capture": true,
+          "pointer": null,
+          "bound": {
+            "id": 30210345,
+            "size": [
+              4800,
+              1680
+            ],
+            "rgb": [
+              190,
+              54,
+              143,
+              60
+            ]
+          },
+          "drawings": [
+            {
+              "rect": [
+                0,
+                163.3,
+                964,
+                337.4
+              ],
+              "image": {
+                "id": 30210345,
+                "size": [
+                  4800,
+                  1680
+                ],
+                "rgb": [
+                  190,
+                  54,
+                  143,
+                  60
+                ]
+              }
+            }
+          ]
+        },
+        "observedNext": [
+          {
+            "msSinceDown": 434.1978,
+            "size": [
+              800,
+              280
+            ],
+            "matched": [
+              190,
+              54,
+              143,
+              63
+            ],
+            "captured": false
+          }
+        ],
+        "startErrorSourcePixels": null,
+        "project": "1f9ca492-67e1-45fa-b691-d5510f6d8c4e",
+        "activeTarget": "54f4d778-ab01-423b-b678-09f3cb5f2bf9",
+        "allVersions": [
+          {
+            "target": "54f4d778-ab01-423b-b678-09f3cb5f2bf9",
+            "file": "A-grid.jpg",
+            "selected": true,
+            "activeVersion": "44745f44-1513-4b91-b2d6-0a8ac8b34a08",
+            "id": "c8beffb3-e13e-7f4a-8776-69da4c90efac",
+            "recipe": "原始",
+            "nodes": []
+          },
+          {
+            "target": "54f4d778-ab01-423b-b678-09f3cb5f2bf9",
+            "file": "A-grid.jpg",
+            "selected": true,
+            "activeVersion": "44745f44-1513-4b91-b2d6-0a8ac8b34a08",
+            "id": "44745f44-1513-4b91-b2d6-0a8ac8b34a08",
+            "recipe": "A-grid first",
+            "nodes": [
+              {
+                "id": "b4d97d99-a887-48b3-ab1d-47646ff794e7",
+                "ev": 0.6,
+                "strokes": [
+                  {
+                    "points": 6,
+                    "first": {
+                      "x": 0.3008298755186722,
+                      "y": 0.51778304682869
+                    },
+                    "last": {
+                      "x": 0.4004149377593361,
+                      "y": 0.51778304682869
+                    }
+                  },
+                  {
+                    "points": 6,
+                    "first": {
+                      "x": 0.3008298755186722,
+                      "y": 0.51778304682869
+                    },
+                    "last": {
+                      "x": 0.4004149377593361,
+                      "y": 0.51778304682869
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "target": "54f4d778-ab01-423b-b678-09f3cb5f2bf9",
+            "file": "A-grid.jpg",
+            "selected": true,
+            "activeVersion": "44745f44-1513-4b91-b2d6-0a8ac8b34a08",
+            "id": "cd21641d-6f26-4be1-a35b-7e8f6d839589",
+            "recipe": "A-grid alternate",
+            "nodes": [
+              {
+                "id": "43d49d27-4cf9-4610-b0aa-60ba0226092b",
+                "ev": -0.5,
+                "strokes": []
+              }
+            ]
+          },
+          {
+            "target": "946f1e8d-0cf2-4f33-ad5c-d9ec72b8581e",
+            "file": "B-grid.jpg",
+            "selected": false,
+            "activeVersion": "57b8d018-1acf-43ff-a17f-2722a9da7503",
+            "id": "e8d41ffb-29e6-e9e1-fd9a-bc0e9c7ade21",
+            "recipe": "原始",
+            "nodes": []
+          },
+          {
+            "target": "946f1e8d-0cf2-4f33-ad5c-d9ec72b8581e",
+            "file": "B-grid.jpg",
+            "selected": false,
+            "activeVersion": "57b8d018-1acf-43ff-a17f-2722a9da7503",
+            "id": "57b8d018-1acf-43ff-a17f-2722a9da7503",
+            "recipe": "B-grid first",
+            "nodes": [
+              {
+                "id": "71dc8b11-aaa4-4902-a4e2-081e473182b3",
+                "ev": 1,
+                "strokes": []
+              }
+            ]
+          },
+          {
+            "target": "946f1e8d-0cf2-4f33-ad5c-d9ec72b8581e",
+            "file": "B-grid.jpg",
+            "selected": false,
+            "activeVersion": "57b8d018-1acf-43ff-a17f-2722a9da7503",
+            "id": "8d25c519-e37d-44be-b6e0-dd4ecb7f52fa",
+            "recipe": "B-grid alternate",
+            "nodes": [
+              {
+                "id": "072939e9-c138-4678-aa69-088b75bb5d2f",
+                "ev": -1,
+                "strokes": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "reopenMatchesSaved": true,
+    "exports": [
+      {
+        "output": "A-grid_仿色.jpg",
+        "pixels": [
+          4800,
+          1680
+        ],
+        "sample7x7": [
+          [
+            190.0,
+            190.0,
+            190.0
+          ],
+          [
+            54.0,
+            54.0,
+            54.0
+          ],
+          [
+            143.0,
+            143.0,
+            143.0
+          ],
+          [
+            63.0,
+            63.0,
+            63.0
+          ]
+        ],
+        "task": "9f7b58cb-8c66-497c-85b7-5684aa3d1c11",
+        "variant": "44745f44-1513-4b91-b2d6-0a8ac8b34a08",
+        "source": "63c4518268e70b642b3bc535b86820fb284baaef2f74f66ff5a92a79be3ef4c0",
+        "hash": "ce626dc3151951f3b3318b7baa5013ec67f3ff7866ca69a63387b73f50a370d2",
+        "sidecarHashOK": true
+      }
+    ],
+    "totals": {
+      "ordinary-exit": {
+        "ExitCode": 0,
+        "stop": false,
+        "samples": 650,
+        "peakPrivateBytes": 1715494912,
+        "osPeakWorkingSetBytes": 1632677888
+      },
+      "reopen-exit": {
+        "ExitCode": 0,
+        "stop": false,
+        "samples": 402,
+        "peakPrivateBytes": 1079656448,
+        "osPeakWorkingSetBytes": 1113030656
+      }
+    }
+  },
+  "fastHeldAcrossRefinement": {
+    "evidenceSHA": "4134b17f4f56f5acc5194669e764056fa6e4200f68e10caf5897838b95cef357",
+    "observerSHA": "30860ea8cdbcdd9d3a338ae10f5cc9c09314833642b112d8cfc0ea84b7d2fe19",
+    "build": "2.3.0-exposure-brush-candidate+a80436f49afb0144aa1150ff7ca6830c0fd00594",
+    "exe": "8fb740c18ef22aa1fff9d75f905862fff955adaf9e2c25744164e1d21dfb4a25",
+    "dll": "2e12721fbcfdadbec2856825e14e5cc2d9a25e5e2e36f56b46a31d6684636eac",
+    "first": {
+      "t": 7928489483613,
+      "kind": "composition",
+      "target": "3ebb2f5b-f370-4f06-86ab-c829c4591ff7",
+      "version": "2294edc2-bba9-4b9c-afb2-76aa0179ae94",
+      "node": "e1750aca-131f-451f-8017-b6ac8fff3a6c",
+      "exposure": 0.5,
+      "capture": false,
+      "pointer": null,
+      "bound": {
+        "id": 30528939,
+        "size": [
+          4800,
+          1680
+        ],
+        "rgb": [
+          203,
+          64,
+          159,
+          64
+        ]
+      },
+      "drawings": [
+        {
+          "rect": [
+            0,
+            163.3,
+            964,
+            337.4
+          ],
+          "image": {
+            "id": 30528939,
+            "size": [
+              4800,
+              1680
+            ],
+            "rgb": [
+              203,
+              64,
+              159,
+              64
+            ]
+          }
+        }
+      ]
+    },
+    "cases": {
+      "exposure-A": {
+        "prompt": "已应用 1 笔局部曝光。可撤销。",
+        "actualBefore": {
+          "t": 7928668076648,
+          "kind": "native-preview-down",
+          "target": "3ebb2f5b-f370-4f06-86ab-c829c4591ff7",
+          "version": "2294edc2-bba9-4b9c-afb2-76aa0179ae94",
+          "node": "e1750aca-131f-451f-8017-b6ac8fff3a6c",
+          "exposure": 0.6,
+          "capture": false,
+          "pointer": [
+            290,
+            338,
+            0.3008298755186722,
+            0.51778304682869
+          ],
+          "bound": {
+            "id": 54600995,
+            "size": [
+              800,
+              280
+            ],
+            "rgb": [
+              206,
+              66,
+              163,
+              66
+            ]
+          },
+          "drawings": [
+            {
+              "rect": [
+                0,
+                163.3,
+                964,
+                337.4
+              ],
+              "image": {
+                "id": 54600995,
+                "size": [
+                  800,
+                  280
+                ],
+                "rgb": [
+                  206,
+                  66,
+                  163,
+                  66
+                ]
+              }
+            }
+          ]
+        },
+        "actualAfter": {
+          "t": 7928668129462,
+          "kind": "native-post-down",
+          "target": "3ebb2f5b-f370-4f06-86ab-c829c4591ff7",
+          "version": "2294edc2-bba9-4b9c-afb2-76aa0179ae94",
+          "node": "e1750aca-131f-451f-8017-b6ac8fff3a6c",
+          "exposure": 0.6,
+          "capture": true,
+          "pointer": [
+            290,
+            338,
+            0.3008298755186722,
+            0.51778304682869
+          ],
+          "bound": {
+            "id": 54600995,
+            "size": [
+              800,
+              280
+            ],
+            "rgb": [
+              206,
+              66,
+              163,
+              66
+            ]
+          },
+          "drawings": [
+            {
+              "rect": [
+                0,
+                163.3,
+                964,
+                337.4
+              ],
+              "image": {
+                "id": 54600995,
+                "size": [
+                  800,
+                  280
+                ],
+                "rgb": [
+                  206,
+                  66,
+                  163,
+                  66
+                ]
+              }
+            }
+          ]
+        },
+        "observedNext": [
+          {
+            "msSinceDown": 2059.1046,
+            "size": [
+              4800,
+              1680
+            ],
+            "matched": [
+              206,
+              66,
+              163,
+              66
+            ],
+            "captured": true
+          },
+          {
+            "msSinceDown": 5200.4159,
+            "size": [
+              4800,
+              1680
+            ],
+            "matched": [
+              206,
+              66,
+              163,
+              66
+            ],
+            "captured": false
+          },
+          {
+            "msSinceDown": 5341.566,
+            "size": [
+              800,
+              280
+            ],
+            "matched": [
+              190,
+              54,
+              143,
+              60
+            ],
+            "captured": false
+          }
+        ],
+        "startErrorSourcePixels": [
+          0.0,
+          0.0
+        ],
+        "project": "8a16b0f4-982c-4b1b-a5f2-1382daa57d45",
+        "activeTarget": "3ebb2f5b-f370-4f06-86ab-c829c4591ff7",
+        "allVersions": [
+          {
+            "target": "3ebb2f5b-f370-4f06-86ab-c829c4591ff7",
+            "file": "A-grid.jpg",
+            "selected": true,
+            "activeVersion": "2294edc2-bba9-4b9c-afb2-76aa0179ae94",
+            "id": "6049fb73-2d28-8428-18d0-3c84075b92a3",
+            "recipe": "原始",
+            "nodes": []
+          },
+          {
+            "target": "3ebb2f5b-f370-4f06-86ab-c829c4591ff7",
+            "file": "A-grid.jpg",
+            "selected": true,
+            "activeVersion": "2294edc2-bba9-4b9c-afb2-76aa0179ae94",
+            "id": "2294edc2-bba9-4b9c-afb2-76aa0179ae94",
+            "recipe": "A-grid first",
+            "nodes": [
+              {
+                "id": "e1750aca-131f-451f-8017-b6ac8fff3a6c",
+                "ev": 0.6,
+                "strokes": [
+                  {
+                    "points": 18,
+                    "first": {
+                      "x": 0.3008298755186722,
+                      "y": 0.51778304682869
+                    },
+                    "last": {
+                      "x": 0.4004149377593361,
+                      "y": 0.51778304682869
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "target": "3ebb2f5b-f370-4f06-86ab-c829c4591ff7",
+            "file": "A-grid.jpg",
+            "selected": true,
+            "activeVersion": "2294edc2-bba9-4b9c-afb2-76aa0179ae94",
+            "id": "128386da-7c46-40e6-a2ad-3e8f6e608600",
+            "recipe": "A-grid alternate",
+            "nodes": [
+              {
+                "id": "a6ef84b7-2568-4592-bc81-08c0e1997908",
+                "ev": -0.5,
+                "strokes": []
+              }
+            ]
+          },
+          {
+            "target": "54bf813e-957f-4a28-a4a8-f363925b6139",
+            "file": "B-grid.jpg",
+            "selected": false,
+            "activeVersion": "e83b13b7-6017-47cb-a858-1bbb51ab95a2",
+            "id": "c40d83ab-7d70-86e1-69dc-877ed7521c3a",
+            "recipe": "原始",
+            "nodes": []
+          },
+          {
+            "target": "54bf813e-957f-4a28-a4a8-f363925b6139",
+            "file": "B-grid.jpg",
+            "selected": false,
+            "activeVersion": "e83b13b7-6017-47cb-a858-1bbb51ab95a2",
+            "id": "e83b13b7-6017-47cb-a858-1bbb51ab95a2",
+            "recipe": "B-grid first",
+            "nodes": [
+              {
+                "id": "cd0b81f2-2906-4b0d-8599-b2134ccdea1c",
+                "ev": 1,
+                "strokes": []
+              }
+            ]
+          },
+          {
+            "target": "54bf813e-957f-4a28-a4a8-f363925b6139",
+            "file": "B-grid.jpg",
+            "selected": false,
+            "activeVersion": "e83b13b7-6017-47cb-a858-1bbb51ab95a2",
+            "id": "785863da-6ffe-42bb-98e0-c12f0887c11e",
+            "recipe": "B-grid alternate",
+            "nodes": [
+              {
+                "id": "68bef629-a18a-4b77-bac3-56a6c19452d0",
+                "ev": -1,
+                "strokes": []
+              }
+            ]
+          }
+        ]
+      },
+      "retry-settled": {
+        "prompt": "已应用 1 笔局部曝光。可撤销。",
+        "actualBefore": {
+          "t": 7928788437029,
+          "kind": "native-preview-down",
+          "target": "3ebb2f5b-f370-4f06-86ab-c829c4591ff7",
+          "version": "2294edc2-bba9-4b9c-afb2-76aa0179ae94",
+          "node": "e1750aca-131f-451f-8017-b6ac8fff3a6c",
+          "exposure": 0.6,
+          "capture": false,
+          "pointer": [
+            290,
+            338,
+            0.3008298755186722,
+            0.51778304682869
+          ],
+          "bound": {
+            "id": 21883925,
+            "size": [
+              4800,
+              1680
+            ],
+            "rgb": [
+              190,
+              54,
+              143,
+              60
+            ]
+          },
+          "drawings": [
+            {
+              "rect": [
+                0,
+                163.3,
+                964,
+                337.4
+              ],
+              "image": {
+                "id": 21883925,
+                "size": [
+                  4800,
+                  1680
+                ],
+                "rgb": [
+                  190,
+                  54,
+                  143,
+                  60
+                ]
+              }
+            }
+          ]
+        },
+        "actualAfter": {
+          "t": 7928788454365,
+          "kind": "native-post-down",
+          "target": "3ebb2f5b-f370-4f06-86ab-c829c4591ff7",
+          "version": "2294edc2-bba9-4b9c-afb2-76aa0179ae94",
+          "node": "e1750aca-131f-451f-8017-b6ac8fff3a6c",
+          "exposure": 0.6,
+          "capture": true,
+          "pointer": [
+            290,
+            338,
+            0.3008298755186722,
+            0.51778304682869
+          ],
+          "bound": {
+            "id": 21883925,
+            "size": [
+              4800,
+              1680
+            ],
+            "rgb": [
+              190,
+              54,
+              143,
+              60
+            ]
+          },
+          "drawings": [
+            {
+              "rect": [
+                0,
+                163.3,
+                964,
+                337.4
+              ],
+              "image": {
+                "id": 21883925,
+                "size": [
+                  4800,
+                  1680
+                ],
+                "rgb": [
+                  190,
+                  54,
+                  143,
+                  60
+                ]
+              }
+            }
+          ]
+        },
+        "observedNext": [
+          {
+            "msSinceDown": 453.5361,
+            "size": [
+              800,
+              280
+            ],
+            "matched": [
+              190,
+              54,
+              143,
+              63
+            ],
+            "captured": false
+          }
+        ],
+        "startErrorSourcePixels": [
+          0.0,
+          0.0
+        ],
+        "project": "8a16b0f4-982c-4b1b-a5f2-1382daa57d45",
+        "activeTarget": "3ebb2f5b-f370-4f06-86ab-c829c4591ff7",
+        "allVersions": [
+          {
+            "target": "3ebb2f5b-f370-4f06-86ab-c829c4591ff7",
+            "file": "A-grid.jpg",
+            "selected": true,
+            "activeVersion": "2294edc2-bba9-4b9c-afb2-76aa0179ae94",
+            "id": "6049fb73-2d28-8428-18d0-3c84075b92a3",
+            "recipe": "原始",
+            "nodes": []
+          },
+          {
+            "target": "3ebb2f5b-f370-4f06-86ab-c829c4591ff7",
+            "file": "A-grid.jpg",
+            "selected": true,
+            "activeVersion": "2294edc2-bba9-4b9c-afb2-76aa0179ae94",
+            "id": "2294edc2-bba9-4b9c-afb2-76aa0179ae94",
+            "recipe": "A-grid first",
+            "nodes": [
+              {
+                "id": "e1750aca-131f-451f-8017-b6ac8fff3a6c",
+                "ev": 0.6,
+                "strokes": [
+                  {
+                    "points": 18,
+                    "first": {
+                      "x": 0.3008298755186722,
+                      "y": 0.51778304682869
+                    },
+                    "last": {
+                      "x": 0.4004149377593361,
+                      "y": 0.51778304682869
+                    }
+                  },
+                  {
+                    "points": 6,
+                    "first": {
+                      "x": 0.3008298755186722,
+                      "y": 0.51778304682869
+                    },
+                    "last": {
+                      "x": 0.4004149377593361,
+                      "y": 0.51778304682869
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "target": "3ebb2f5b-f370-4f06-86ab-c829c4591ff7",
+            "file": "A-grid.jpg",
+            "selected": true,
+            "activeVersion": "2294edc2-bba9-4b9c-afb2-76aa0179ae94",
+            "id": "128386da-7c46-40e6-a2ad-3e8f6e608600",
+            "recipe": "A-grid alternate",
+            "nodes": [
+              {
+                "id": "a6ef84b7-2568-4592-bc81-08c0e1997908",
+                "ev": -0.5,
+                "strokes": []
+              }
+            ]
+          },
+          {
+            "target": "54bf813e-957f-4a28-a4a8-f363925b6139",
+            "file": "B-grid.jpg",
+            "selected": false,
+            "activeVersion": "e83b13b7-6017-47cb-a858-1bbb51ab95a2",
+            "id": "c40d83ab-7d70-86e1-69dc-877ed7521c3a",
+            "recipe": "原始",
+            "nodes": []
+          },
+          {
+            "target": "54bf813e-957f-4a28-a4a8-f363925b6139",
+            "file": "B-grid.jpg",
+            "selected": false,
+            "activeVersion": "e83b13b7-6017-47cb-a858-1bbb51ab95a2",
+            "id": "e83b13b7-6017-47cb-a858-1bbb51ab95a2",
+            "recipe": "B-grid first",
+            "nodes": [
+              {
+                "id": "cd0b81f2-2906-4b0d-8599-b2134ccdea1c",
+                "ev": 1,
+                "strokes": []
+              }
+            ]
+          },
+          {
+            "target": "54bf813e-957f-4a28-a4a8-f363925b6139",
+            "file": "B-grid.jpg",
+            "selected": false,
+            "activeVersion": "e83b13b7-6017-47cb-a858-1bbb51ab95a2",
+            "id": "785863da-6ffe-42bb-98e0-c12f0887c11e",
+            "recipe": "B-grid alternate",
+            "nodes": [
+              {
+                "id": "68bef629-a18a-4b77-bac3-56a6c19452d0",
+                "ev": -1,
+                "strokes": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "reopenMatchesSaved": true,
+    "exports": [
+      {
+        "output": "A-grid_仿色.jpg",
+        "pixels": [
+          4800,
+          1680
+        ],
+        "sample7x7": [
+          [
+            190.0,
+            190.0,
+            190.0
+          ],
+          [
+            54.0,
+            54.0,
+            54.0
+          ],
+          [
+            143.0,
+            143.0,
+            143.0
+          ],
+          [
+            63.0,
+            63.0,
+            63.0
+          ]
+        ],
+        "task": "e93e40d8-e06b-475b-a507-ace5674725c3",
+        "variant": "2294edc2-bba9-4b9c-afb2-76aa0179ae94",
+        "source": "63c4518268e70b642b3bc535b86820fb284baaef2f74f66ff5a92a79be3ef4c0",
+        "hash": "ce626dc3151951f3b3318b7baa5013ec67f3ff7866ca69a63387b73f50a370d2",
+        "sidecarHashOK": true
+      }
+    ],
+    "totals": {
+      "ordinary-exit": {
+        "ExitCode": 0,
+        "stop": false,
+        "samples": 753,
+        "peakPrivateBytes": 1735786496,
+        "osPeakWorkingSetBytes": 1631891456
+      },
+      "reopen-exit": {
+        "ExitCode": 0,
+        "stop": false,
+        "samples": 431,
+        "peakPrivateBytes": 1080193024,
+        "osPeakWorkingSetBytes": 1113251840
+      }
+    }
+  },
+  "switchTarget": {
+    "evidenceSHA": "754ee7b48bd902571ef5c37ea1488f37bd0c55256a055c31d228693d6ca8722f",
+    "observerSHA": "df9e42824589f7b5575b6ed158db72a32582c439bef530957b1dd8fd488a0002",
+    "build": "2.3.0-exposure-brush-candidate+a80436f49afb0144aa1150ff7ca6830c0fd00594",
+    "exe": "8fb740c18ef22aa1fff9d75f905862fff955adaf9e2c25744164e1d21dfb4a25",
+    "dll": "2e12721fbcfdadbec2856825e14e5cc2d9a25e5e2e36f56b46a31d6684636eac",
+    "first": {
+      "t": 7924221659650,
+      "kind": "composition",
+      "target": "e136c5f6-17c9-4cad-a973-9eb0673faccd",
+      "version": "46073417-bc42-4591-a765-f2742cbcd6ab",
+      "node": "24286d12-336c-45ec-bafd-0e104d596739",
+      "exposure": 0.5,
+      "capture": false,
+      "pointer": null,
+      "bound": {
+        "id": 22020807,
+        "size": [
+          4800,
+          1680
+        ],
+        "rgb": [
+          203,
+          64,
+          159,
+          64
+        ]
+      },
+      "drawings": [
+        {
+          "rect": [
+            0,
+            163.3,
+            964,
+            337.4
+          ],
+          "image": {
+            "id": 22020807,
+            "size": [
+              4800,
+              1680
+            ],
+            "rgb": [
+              203,
+              64,
+              159,
+              64
+            ]
+          }
+        }
+      ]
+    },
+    "cases": {
+      "target-B": {
+        "prompt": "照片正在处理，请等处理结束后再绘制。",
+        "actualBefore": {
+          "t": 7924336053893,
+          "kind": "native-preview-down",
+          "target": "e136c5f6-17c9-4cad-a973-9eb0673faccd",
+          "version": "46073417-bc42-4591-a765-f2742cbcd6ab",
+          "node": "24286d12-336c-45ec-bafd-0e104d596739",
+          "exposure": 0.5,
+          "capture": false,
+          "pointer": null,
+          "bound": {
+            "id": 22020807,
+            "size": [
+              4800,
+              1680
+            ],
+            "rgb": [
+              203,
+              64,
+              159,
+              64
+            ]
+          },
+          "drawings": [
+            {
+              "rect": [
+                0,
+                163.3,
+                964,
+                337.4
+              ],
+              "image": {
+                "id": 22020807,
+                "size": [
+                  4800,
+                  1680
+                ],
+                "rgb": [
+                  203,
+                  64,
+                  159,
+                  64
+                ]
+              }
+            }
+          ]
+        },
+        "actualAfter": {
+          "t": 7924336482878,
+          "kind": "native-post-down",
+          "target": "e136c5f6-17c9-4cad-a973-9eb0673faccd",
+          "version": "46073417-bc42-4591-a765-f2742cbcd6ab",
+          "node": "24286d12-336c-45ec-bafd-0e104d596739",
+          "exposure": 0.5,
+          "capture": false,
+          "pointer": null,
+          "bound": {
+            "id": 22020807,
+            "size": [
+              4800,
+              1680
+            ],
+            "rgb": [
+              203,
+              64,
+              159,
+              64
+            ]
+          },
+          "drawings": [
+            {
+              "rect": [
+                0,
+                163.3,
+                964,
+                337.4
+              ],
+              "image": {
+                "id": 22020807,
+                "size": [
+                  4800,
+                  1680
+                ],
+                "rgb": [
+                  203,
+                  64,
+                  159,
+                  64
+                ]
+              }
+            }
+          ]
+        },
+        "observedNext": [
+          {
+            "msSinceDown": 245.7052,
+            "size": null,
+            "matched": null,
+            "captured": false
+          }
+        ],
+        "startErrorSourcePixels": null,
+        "project": "b05d7c47-d6ca-4d2a-927b-ce9502761b27",
+        "activeTarget": "d5e3146f-6776-4aa5-8849-550648b224cd",
+        "allVersions": [
+          {
+            "target": "e136c5f6-17c9-4cad-a973-9eb0673faccd",
+            "file": "A-grid.jpg",
+            "selected": false,
+            "activeVersion": "46073417-bc42-4591-a765-f2742cbcd6ab",
+            "id": "a9f302c3-b9d4-07ff-2087-bc0d19aa3fec",
+            "recipe": "原始",
+            "nodes": []
+          },
+          {
+            "target": "e136c5f6-17c9-4cad-a973-9eb0673faccd",
+            "file": "A-grid.jpg",
+            "selected": false,
+            "activeVersion": "46073417-bc42-4591-a765-f2742cbcd6ab",
+            "id": "46073417-bc42-4591-a765-f2742cbcd6ab",
+            "recipe": "A-grid first",
+            "nodes": [
+              {
+                "id": "24286d12-336c-45ec-bafd-0e104d596739",
+                "ev": 0.5,
+                "strokes": []
+              }
+            ]
+          },
+          {
+            "target": "e136c5f6-17c9-4cad-a973-9eb0673faccd",
+            "file": "A-grid.jpg",
+            "selected": false,
+            "activeVersion": "46073417-bc42-4591-a765-f2742cbcd6ab",
+            "id": "70c9f7fe-bdb0-4587-b4fd-d21767bef666",
+            "recipe": "A-grid alternate",
+            "nodes": [
+              {
+                "id": "01611e06-dcbb-4d72-aac3-483b9bd32528",
+                "ev": -0.5,
+                "strokes": []
+              }
+            ]
+          },
+          {
+            "target": "d5e3146f-6776-4aa5-8849-550648b224cd",
+            "file": "B-grid.jpg",
+            "selected": true,
+            "activeVersion": "cfac94c4-f308-468e-b54f-0f9f213253c0",
+            "id": "34d38697-dd07-c454-1bc6-8b3a06961af5",
+            "recipe": "原始",
+            "nodes": []
+          },
+          {
+            "target": "d5e3146f-6776-4aa5-8849-550648b224cd",
+            "file": "B-grid.jpg",
+            "selected": true,
+            "activeVersion": "cfac94c4-f308-468e-b54f-0f9f213253c0",
+            "id": "cfac94c4-f308-468e-b54f-0f9f213253c0",
+            "recipe": "B-grid first",
+            "nodes": [
+              {
+                "id": "ee61dcef-a251-4e46-a8b4-334361aa325c",
+                "ev": 1,
+                "strokes": []
+              }
+            ]
+          },
+          {
+            "target": "d5e3146f-6776-4aa5-8849-550648b224cd",
+            "file": "B-grid.jpg",
+            "selected": true,
+            "activeVersion": "cfac94c4-f308-468e-b54f-0f9f213253c0",
+            "id": "722efd87-a1f1-410e-8027-2d85185c27a9",
+            "recipe": "B-grid alternate",
+            "nodes": [
+              {
+                "id": "725504f5-5bd2-4269-92b1-7dbec3f42ca2",
+                "ev": -1,
+                "strokes": []
+              }
+            ]
+          }
+        ]
+      },
+      "retry-settled": {
+        "prompt": "已应用 1 笔局部曝光。可撤销。",
+        "actualBefore": {
+          "t": 7924405711906,
+          "kind": "native-preview-down",
+          "target": "d5e3146f-6776-4aa5-8849-550648b224cd",
+          "version": "cfac94c4-f308-468e-b54f-0f9f213253c0",
+          "node": "ee61dcef-a251-4e46-a8b4-334361aa325c",
+          "exposure": 1,
+          "capture": false,
+          "pointer": null,
+          "bound": {
+            "id": 28133141,
+            "size": [
+              4920,
+              1722
+            ],
+            "rgb": [
+              55,
+              111,
+              199,
+              111
+            ]
+          },
+          "drawings": [
+            {
+              "rect": [
+                0,
+                163.3,
+                964,
+                337.4
+              ],
+              "image": {
+                "id": 28133141,
+                "size": [
+                  4920,
+                  1722
+                ],
+                "rgb": [
+                  55,
+                  111,
+                  199,
+                  111
+                ]
+              }
+            }
+          ]
+        },
+        "actualAfter": {
+          "t": 7924405738587,
+          "kind": "native-post-down",
+          "target": "d5e3146f-6776-4aa5-8849-550648b224cd",
+          "version": "cfac94c4-f308-468e-b54f-0f9f213253c0",
+          "node": "ee61dcef-a251-4e46-a8b4-334361aa325c",
+          "exposure": 1,
+          "capture": true,
+          "pointer": null,
+          "bound": {
+            "id": 28133141,
+            "size": [
+              4920,
+              1722
+            ],
+            "rgb": [
+              55,
+              111,
+              199,
+              111
+            ]
+          },
+          "drawings": [
+            {
+              "rect": [
+                0,
+                163.3,
+                964,
+                337.4
+              ],
+              "image": {
+                "id": 28133141,
+                "size": [
+                  4920,
+                  1722
+                ],
+                "rgb": [
+                  55,
+                  111,
+                  199,
+                  111
+                ]
+              }
+            }
+          ]
+        },
+        "observedNext": [
+          {
+            "msSinceDown": 436.3284,
+            "size": [
+              800,
+              280
+            ],
+            "matched": [
+              38,
+              83,
+              169,
+              97
+            ],
+            "captured": false
+          }
+        ],
+        "startErrorSourcePixels": null,
+        "project": "b05d7c47-d6ca-4d2a-927b-ce9502761b27",
+        "activeTarget": "d5e3146f-6776-4aa5-8849-550648b224cd",
+        "allVersions": [
+          {
+            "target": "e136c5f6-17c9-4cad-a973-9eb0673faccd",
+            "file": "A-grid.jpg",
+            "selected": false,
+            "activeVersion": "46073417-bc42-4591-a765-f2742cbcd6ab",
+            "id": "a9f302c3-b9d4-07ff-2087-bc0d19aa3fec",
+            "recipe": "原始",
+            "nodes": []
+          },
+          {
+            "target": "e136c5f6-17c9-4cad-a973-9eb0673faccd",
+            "file": "A-grid.jpg",
+            "selected": false,
+            "activeVersion": "46073417-bc42-4591-a765-f2742cbcd6ab",
+            "id": "46073417-bc42-4591-a765-f2742cbcd6ab",
+            "recipe": "A-grid first",
+            "nodes": [
+              {
+                "id": "24286d12-336c-45ec-bafd-0e104d596739",
+                "ev": 0.5,
+                "strokes": []
+              }
+            ]
+          },
+          {
+            "target": "e136c5f6-17c9-4cad-a973-9eb0673faccd",
+            "file": "A-grid.jpg",
+            "selected": false,
+            "activeVersion": "46073417-bc42-4591-a765-f2742cbcd6ab",
+            "id": "70c9f7fe-bdb0-4587-b4fd-d21767bef666",
+            "recipe": "A-grid alternate",
+            "nodes": [
+              {
+                "id": "01611e06-dcbb-4d72-aac3-483b9bd32528",
+                "ev": -0.5,
+                "strokes": []
+              }
+            ]
+          },
+          {
+            "target": "d5e3146f-6776-4aa5-8849-550648b224cd",
+            "file": "B-grid.jpg",
+            "selected": true,
+            "activeVersion": "cfac94c4-f308-468e-b54f-0f9f213253c0",
+            "id": "34d38697-dd07-c454-1bc6-8b3a06961af5",
+            "recipe": "原始",
+            "nodes": []
+          },
+          {
+            "target": "d5e3146f-6776-4aa5-8849-550648b224cd",
+            "file": "B-grid.jpg",
+            "selected": true,
+            "activeVersion": "cfac94c4-f308-468e-b54f-0f9f213253c0",
+            "id": "cfac94c4-f308-468e-b54f-0f9f213253c0",
+            "recipe": "B-grid first",
+            "nodes": [
+              {
+                "id": "ee61dcef-a251-4e46-a8b4-334361aa325c",
+                "ev": 1,
+                "strokes": [
+                  {
+                    "points": 6,
+                    "first": {
+                      "x": 0.3008298755186722,
+                      "y": 0.51778304682869
+                    },
+                    "last": {
+                      "x": 0.4004149377593361,
+                      "y": 0.51778304682869
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "target": "d5e3146f-6776-4aa5-8849-550648b224cd",
+            "file": "B-grid.jpg",
+            "selected": true,
+            "activeVersion": "cfac94c4-f308-468e-b54f-0f9f213253c0",
+            "id": "722efd87-a1f1-410e-8027-2d85185c27a9",
+            "recipe": "B-grid alternate",
+            "nodes": [
+              {
+                "id": "725504f5-5bd2-4269-92b1-7dbec3f42ca2",
+                "ev": -1,
+                "strokes": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "reopenMatchesSaved": true,
+    "exports": [
+      {
+        "output": "B-grid_仿色.jpg",
+        "pixels": [
+          4920,
+          1722
+        ],
+        "sample7x7": [
+          [
+            38.0,
+            38.0,
+            38.0
+          ],
+          [
+            83.0,
+            83.0,
+            83.0
+          ],
+          [
+            169.0,
+            169.0,
+            169.0
+          ],
+          [
+            97.0,
+            97.0,
+            97.0
+          ]
+        ],
+        "task": "49557209-6a33-4b54-b335-d8b68321de93",
+        "variant": "cfac94c4-f308-468e-b54f-0f9f213253c0",
+        "source": "f09a7bb28375c645d8ecaa9e5e8f78734b3538389ebdce01820a2fcf22c0ac94",
+        "hash": "bf03be3ec5324453f20c31132364f7163cebf06afc6e4d33e11a2143d00dea54",
+        "sidecarHashOK": true
+      }
+    ],
+    "totals": {
+      "ordinary-exit": {
+        "ExitCode": 0,
+        "stop": false,
+        "samples": 567,
+        "peakPrivateBytes": 1888198656,
+        "osPeakWorkingSetBytes": 1803411456
+      },
+      "reopen-exit": {
+        "ExitCode": 0,
+        "stop": false,
+        "samples": 406,
+        "peakPrivateBytes": 1081311232,
+        "osPeakWorkingSetBytes": 1111465984
+      }
+    }
+  },
+  "switchVariant": {
+    "evidenceSHA": "4a44a3d4ad0ac876d745748528e8460b1051cd1c27fe5617481ee1f30bb60ca0",
+    "observerSHA": "d4e78ab0bb8ccdd881b8224db47dfaa9b7ab985c909c90bc6b3560ef2ce440a7",
+    "build": "2.3.0-exposure-brush-candidate+a80436f49afb0144aa1150ff7ca6830c0fd00594",
+    "exe": "8fb740c18ef22aa1fff9d75f905862fff955adaf9e2c25744164e1d21dfb4a25",
+    "dll": "2e12721fbcfdadbec2856825e14e5cc2d9a25e5e2e36f56b46a31d6684636eac",
+    "first": {
+      "t": 7926064537365,
+      "kind": "composition",
+      "target": "c2a935ab-0b54-4701-8a0b-89b3f8e6f62b",
+      "version": "5c694203-a2c4-4393-bb5a-f7c819c2ed1f",
+      "node": "8a3146d1-8c6b-4f64-ac3a-f533c57ec6a4",
+      "exposure": 0.5,
+      "capture": false,
+      "pointer": null,
+      "bound": {
+        "id": 30528939,
+        "size": [
+          4800,
+          1680
+        ],
+        "rgb": [
+          203,
+          64,
+          159,
+          64
+        ]
+      },
+      "drawings": [
+        {
+          "rect": [
+            0,
+            163.3,
+            964,
+            337.4
+          ],
+          "image": {
+            "id": 30528939,
+            "size": [
+              4800,
+              1680
+            ],
+            "rgb": [
+              203,
+              64,
+              159,
+              64
+            ]
+          }
+        }
+      ]
+    },
+    "cases": {
+      "variant-A": {
+        "prompt": "照片正在处理，请等处理结束后再绘制。",
+        "actualBefore": {
+          "t": 7926242048407,
+          "kind": "native-preview-down",
+          "target": "c2a935ab-0b54-4701-8a0b-89b3f8e6f62b",
+          "version": "b8ce439f-893f-4fd6-a3ca-f80d3aff25da",
+          "node": "5a32f6e5-75c1-4a78-b83c-5164e9838819",
+          "exposure": -0.5,
+          "capture": false,
+          "pointer": null,
+          "bound": null,
+          "drawings": [
+            {
+              "rect": [
+                0,
+                163.3,
+                964,
+                337.4
+              ],
+              "image": {
+                "id": 30528939,
+                "size": [
+                  4800,
+                  1680
+                ],
+                "rgb": [
+                  203,
+                  64,
+                  159,
+                  64
+                ]
+              }
+            }
+          ]
+        },
+        "actualAfter": {
+          "t": 7926242082678,
+          "kind": "native-post-down",
+          "target": "c2a935ab-0b54-4701-8a0b-89b3f8e6f62b",
+          "version": "b8ce439f-893f-4fd6-a3ca-f80d3aff25da",
+          "node": "5a32f6e5-75c1-4a78-b83c-5164e9838819",
+          "exposure": -0.5,
+          "capture": false,
+          "pointer": null,
+          "bound": null,
+          "drawings": [
+            {
+              "rect": [
+                0,
+                163.3,
+                964,
+                337.4
+              ],
+              "image": {
+                "id": 30528939,
+                "size": [
+                  4800,
+                  1680
+                ],
+                "rgb": [
+                  203,
+                  64,
+                  159,
+                  64
+                ]
+              }
+            }
+          ]
+        },
+        "observedNext": [
+          {
+            "msSinceDown": 40.4404,
+            "size": null,
+            "matched": null,
+            "captured": false
+          }
+        ],
+        "startErrorSourcePixels": null,
+        "project": "76cf8d13-831b-4db2-aec1-9b3e3da2a37f",
+        "activeTarget": "c2a935ab-0b54-4701-8a0b-89b3f8e6f62b",
+        "allVersions": [
+          {
+            "target": "c2a935ab-0b54-4701-8a0b-89b3f8e6f62b",
+            "file": "A-grid.jpg",
+            "selected": true,
+            "activeVersion": "b8ce439f-893f-4fd6-a3ca-f80d3aff25da",
+            "id": "822f8607-01dd-d2dd-3001-4efd36887cda",
+            "recipe": "原始",
+            "nodes": []
+          },
+          {
+            "target": "c2a935ab-0b54-4701-8a0b-89b3f8e6f62b",
+            "file": "A-grid.jpg",
+            "selected": true,
+            "activeVersion": "b8ce439f-893f-4fd6-a3ca-f80d3aff25da",
+            "id": "5c694203-a2c4-4393-bb5a-f7c819c2ed1f",
+            "recipe": "A-grid first",
+            "nodes": [
+              {
+                "id": "8a3146d1-8c6b-4f64-ac3a-f533c57ec6a4",
+                "ev": 0.5,
+                "strokes": []
+              }
+            ]
+          },
+          {
+            "target": "c2a935ab-0b54-4701-8a0b-89b3f8e6f62b",
+            "file": "A-grid.jpg",
+            "selected": true,
+            "activeVersion": "b8ce439f-893f-4fd6-a3ca-f80d3aff25da",
+            "id": "b8ce439f-893f-4fd6-a3ca-f80d3aff25da",
+            "recipe": "A-grid alternate",
+            "nodes": [
+              {
+                "id": "5a32f6e5-75c1-4a78-b83c-5164e9838819",
+                "ev": -0.5,
+                "strokes": []
+              }
+            ]
+          },
+          {
+            "target": "fd79ad7d-046b-4533-89a9-183e7cd46c88",
+            "file": "B-grid.jpg",
+            "selected": false,
+            "activeVersion": "2a3c5ecb-35f7-4e0a-9948-52bad404a395",
+            "id": "bcccc1a7-de5a-2036-38a0-f20247f9d7bc",
+            "recipe": "原始",
+            "nodes": []
+          },
+          {
+            "target": "fd79ad7d-046b-4533-89a9-183e7cd46c88",
+            "file": "B-grid.jpg",
+            "selected": false,
+            "activeVersion": "2a3c5ecb-35f7-4e0a-9948-52bad404a395",
+            "id": "2a3c5ecb-35f7-4e0a-9948-52bad404a395",
+            "recipe": "B-grid first",
+            "nodes": [
+              {
+                "id": "c0ec20aa-efd6-42aa-b327-c3112a2a6305",
+                "ev": 1,
+                "strokes": []
+              }
+            ]
+          },
+          {
+            "target": "fd79ad7d-046b-4533-89a9-183e7cd46c88",
+            "file": "B-grid.jpg",
+            "selected": false,
+            "activeVersion": "2a3c5ecb-35f7-4e0a-9948-52bad404a395",
+            "id": "c91f5ece-79be-4c0e-93ff-092cffe74d23",
+            "recipe": "B-grid alternate",
+            "nodes": [
+              {
+                "id": "0a47dcf1-fe88-44ad-b787-07e5cefdb291",
+                "ev": -1,
+                "strokes": []
+              }
+            ]
+          }
+        ]
+      },
+      "retry-settled": {
+        "prompt": "已应用 1 笔局部曝光。可撤销。",
+        "actualBefore": {
+          "t": 7926318095042,
+          "kind": "native-preview-down",
+          "target": "c2a935ab-0b54-4701-8a0b-89b3f8e6f62b",
+          "version": "b8ce439f-893f-4fd6-a3ca-f80d3aff25da",
+          "node": "5a32f6e5-75c1-4a78-b83c-5164e9838819",
+          "exposure": -0.5,
+          "capture": false,
+          "pointer": null,
+          "bound": {
+            "id": 66657844,
+            "size": [
+              4800,
+              1680
+            ],
+            "rgb": [
+              163,
+              45,
+              122,
+              45
+            ]
+          },
+          "drawings": [
+            {
+              "rect": [
+                0,
+                163.3,
+                964,
+                337.4
+              ],
+              "image": {
+                "id": 66657844,
+                "size": [
+                  4800,
+                  1680
+                ],
+                "rgb": [
+                  163,
+                  45,
+                  122,
+                  45
+                ]
+              }
+            }
+          ]
+        },
+        "actualAfter": {
+          "t": 7926318123105,
+          "kind": "native-post-down",
+          "target": "c2a935ab-0b54-4701-8a0b-89b3f8e6f62b",
+          "version": "b8ce439f-893f-4fd6-a3ca-f80d3aff25da",
+          "node": "5a32f6e5-75c1-4a78-b83c-5164e9838819",
+          "exposure": -0.5,
+          "capture": true,
+          "pointer": null,
+          "bound": {
+            "id": 66657844,
+            "size": [
+              4800,
+              1680
+            ],
+            "rgb": [
+              163,
+              45,
+              122,
+              45
+            ]
+          },
+          "drawings": [
+            {
+              "rect": [
+                0,
+                163.3,
+                964,
+                337.4
+              ],
+              "image": {
+                "id": 66657844,
+                "size": [
+                  4800,
+                  1680
+                ],
+                "rgb": [
+                  163,
+                  45,
+                  122,
+                  45
+                ]
+              }
+            }
+          ]
+        },
+        "observedNext": [
+          {
+            "msSinceDown": 453.2054,
+            "size": [
+              800,
+              280
+            ],
+            "matched": [
+              190,
+              54,
+              143,
+              49
+            ],
+            "captured": false
+          }
+        ],
+        "startErrorSourcePixels": null,
+        "project": "76cf8d13-831b-4db2-aec1-9b3e3da2a37f",
+        "activeTarget": "c2a935ab-0b54-4701-8a0b-89b3f8e6f62b",
+        "allVersions": [
+          {
+            "target": "c2a935ab-0b54-4701-8a0b-89b3f8e6f62b",
+            "file": "A-grid.jpg",
+            "selected": true,
+            "activeVersion": "b8ce439f-893f-4fd6-a3ca-f80d3aff25da",
+            "id": "822f8607-01dd-d2dd-3001-4efd36887cda",
+            "recipe": "原始",
+            "nodes": []
+          },
+          {
+            "target": "c2a935ab-0b54-4701-8a0b-89b3f8e6f62b",
+            "file": "A-grid.jpg",
+            "selected": true,
+            "activeVersion": "b8ce439f-893f-4fd6-a3ca-f80d3aff25da",
+            "id": "5c694203-a2c4-4393-bb5a-f7c819c2ed1f",
+            "recipe": "A-grid first",
+            "nodes": [
+              {
+                "id": "8a3146d1-8c6b-4f64-ac3a-f533c57ec6a4",
+                "ev": 0.5,
+                "strokes": []
+              }
+            ]
+          },
+          {
+            "target": "c2a935ab-0b54-4701-8a0b-89b3f8e6f62b",
+            "file": "A-grid.jpg",
+            "selected": true,
+            "activeVersion": "b8ce439f-893f-4fd6-a3ca-f80d3aff25da",
+            "id": "b8ce439f-893f-4fd6-a3ca-f80d3aff25da",
+            "recipe": "A-grid alternate",
+            "nodes": [
+              {
+                "id": "5a32f6e5-75c1-4a78-b83c-5164e9838819",
+                "ev": -0.5,
+                "strokes": [
+                  {
+                    "points": 6,
+                    "first": {
+                      "x": 0.3008298755186722,
+                      "y": 0.51778304682869
+                    },
+                    "last": {
+                      "x": 0.4004149377593361,
+                      "y": 0.51778304682869
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "target": "fd79ad7d-046b-4533-89a9-183e7cd46c88",
+            "file": "B-grid.jpg",
+            "selected": false,
+            "activeVersion": "2a3c5ecb-35f7-4e0a-9948-52bad404a395",
+            "id": "bcccc1a7-de5a-2036-38a0-f20247f9d7bc",
+            "recipe": "原始",
+            "nodes": []
+          },
+          {
+            "target": "fd79ad7d-046b-4533-89a9-183e7cd46c88",
+            "file": "B-grid.jpg",
+            "selected": false,
+            "activeVersion": "2a3c5ecb-35f7-4e0a-9948-52bad404a395",
+            "id": "2a3c5ecb-35f7-4e0a-9948-52bad404a395",
+            "recipe": "B-grid first",
+            "nodes": [
+              {
+                "id": "c0ec20aa-efd6-42aa-b327-c3112a2a6305",
+                "ev": 1,
+                "strokes": []
+              }
+            ]
+          },
+          {
+            "target": "fd79ad7d-046b-4533-89a9-183e7cd46c88",
+            "file": "B-grid.jpg",
+            "selected": false,
+            "activeVersion": "2a3c5ecb-35f7-4e0a-9948-52bad404a395",
+            "id": "c91f5ece-79be-4c0e-93ff-092cffe74d23",
+            "recipe": "B-grid alternate",
+            "nodes": [
+              {
+                "id": "0a47dcf1-fe88-44ad-b787-07e5cefdb291",
+                "ev": -1,
+                "strokes": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "reopenMatchesSaved": true,
+    "exports": [
+      {
+        "output": "A-grid_仿色.jpg",
+        "pixels": [
+          4800,
+          1680
+        ],
+        "sample7x7": [
+          [
+            190.0,
+            190.0,
+            190.0
+          ],
+          [
+            54.0,
+            54.0,
+            54.0
+          ],
+          [
+            143.0,
+            143.0,
+            143.0
+          ],
+          [
+            49.0,
+            49.0,
+            49.0
+          ]
+        ],
+        "task": "166e6962-44ca-44bd-9072-5e38eb57e24c",
+        "variant": "b8ce439f-893f-4fd6-a3ca-f80d3aff25da",
+        "source": "63c4518268e70b642b3bc535b86820fb284baaef2f74f66ff5a92a79be3ef4c0",
+        "hash": "d71d98e3e13e0c3f54c32a39a3b03d2149a4028d351bb16bdf3e42b4753b9fa5",
+        "sidecarHashOK": true
+      }
+    ],
+    "totals": {
+      "ordinary-exit": {
+        "ExitCode": 0,
+        "stop": false,
+        "samples": 675,
+        "peakPrivateBytes": 1805398016,
+        "osPeakWorkingSetBytes": 1658925056
+      },
+      "reopen-exit": {
+        "ExitCode": 0,
+        "stop": false,
+        "samples": 414,
+        "peakPrivateBytes": 1086738432,
+        "osPeakWorkingSetBytes": 1117818880
+      }
+    }
+  },
+  "largeSourceStop": {
+    "dimensions": [
+      [
+        4500,
+        3000
+      ],
+      [
+        5040,
+        3360
+      ]
+    ],
+    "mode": "Synthetic classic A/B large source switch; no capture on first attempt; stop after refusal, before new workfile state could be confirmed.",
+    "guard": {
+      "elapsedMs": 24692,
+      "phase": "open visible photo grade in ordinary",
+      "privateBytes": 2166599680,
+      "osPeakWorkingSetBytes": 1957335040
+    },
+    "exit": {
+      "Id": 40712,
+      "ExitCode": -1,
+      "stop": true,
+      "samples": 394,
+      "peakPrivateBytes": 2166599680,
+      "osPeakWorkingSetBytes": 1957335040
+    },
+    "rawSamplesSHA256": "998d88e5da2352c4971ca96a7048892e4de975437bf28d7071b8f1aee68f1aae",
+    "successfulSameFixtures": [
+      {
+        "Id": 61692,
+        "ExitCode": 0,
+        "stop": false,
+        "samples": 878,
+        "peakPrivateBytes": 1834385408,
+        "osPeakWorkingSetBytes": 1651175424
+      },
+      {
+        "Id": 62376,
+        "ExitCode": 0,
+        "stop": false,
+        "samples": 835,
+        "peakPrivateBytes": 1864519680,
+        "osPeakWorkingSetBytes": 1694261248
+      }
+    ],
+    "sampledMaxPrivateBytesBy4s": [
+      871612416,
+      1029554176,
+      1233805312,
+      1151229952,
+      1257267200,
+      1964535808,
+      2166599680
+    ]
+  },
+  "measurement": "Ordinary Release + public .NET StartupHook observer, read only; observations at PreviewMouseDown and post MouseDown. VisualTreeHelper.GetDrawing(viewport) recursively reports actual retained ImageDrawings; 4 local samples (3 gray locators plus brush interior). Rejected PrintWindow or window DC readback was not used. Synthetic assets, isolated non-input Windows desktop."
+}
