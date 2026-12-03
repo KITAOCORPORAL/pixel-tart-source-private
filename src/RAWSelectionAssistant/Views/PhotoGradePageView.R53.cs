@@ -27,9 +27,9 @@ public partial class PhotoGradePageView
             if(Keyboard.Modifiers==ModifierKeys.Control&&(e.Key is Key.D1 or Key.D2)){model.R53Professional=e.Key==Key.D2;ApplyR53Layout();EditModes.SelectedIndex=0;e.Handled=true;return;}
             if(Keyboard.Modifiers==ModifierKeys.Shift&&e.Key==Key.H){if(model.Editor.SelectedAdjustmentNode?.Type==ColorStudioNodeType.ColorRange)model.Editor.ShowSelection=!model.Editor.ShowSelection;e.Handled=true;return;}
             if(Keyboard.Modifiers==ModifierKeys.Shift&&e.Key==Key.N){R53ToggleNodes(this,new());e.Handled=true;return;}
-            if(Keyboard.Modifiers==ModifierKeys.Shift&&e.Key==Key.W){activeTool="白平衡吸管";ToolLabel.Text=activeTool;PhotoViewport.Cursor=Cursors.Cross;e.Handled=true;return;}
+            if(Keyboard.Modifiers==ModifierKeys.Shift&&e.Key==Key.W){CancelMaskStroke();SetBrushFeedback(null);activeTool="白平衡吸管";ToolLabel.Text=activeTool;PhotoViewport.Cursor=Cursors.Cross;e.Handled=true;return;}
             if(Keyboard.Modifiers!=ModifierKeys.None)return;
-            if(activeTool=="画笔"&&(e.Key is Key.X or Key.OemOpenBrackets or Key.OemCloseBrackets)){if(e.Key==Key.X)maskErasing=!maskErasing;else maskRadius=Math.Clamp(maskRadius*(e.Key==Key.OemOpenBrackets?.8:1.25),.002,.5);maskPanelRaw=null;ConfigureMaskPanel();e.Handled=true;}
+            if(model.Editor.LocalCompositeEditingAvailable&&activeTool=="画笔"&&(e.Key is Key.X or Key.OemOpenBrackets or Key.OemCloseBrackets)){if(e.Key==Key.X)maskErasing=!maskErasing;else maskRadius=Math.Clamp(maskRadius*(e.Key==Key.OemOpenBrackets?.8:1.25),.002,.5);maskPanelRaw=null;ConfigureMaskPanel();e.Handled=true;}
             else if(e.Key==Key.W){if(r54SelectedStill is not null)R54CompareStill(r54SelectedStill);else model.Editor.ViewMode="左右对比";e.Handled=true;}
             else if(ExecuteR53PointerShortcut(e.Key)){e.Handled=true;}
             else if(e.Key==Key.F2&&FilmstripArea.IsKeyboardFocusWithin){await model.CreateR53VariantAsync(true);e.Handled=true;}
@@ -44,7 +44,7 @@ public partial class PhotoGradePageView
     {
         if(model is null)return false;
         if(key==Key.V){SelectTool(this,new());return true;}if(key==Key.H){HandTool(this,new());return true;}if(key==Key.Z){ZoomTool(this,new());return true;}if(key==Key.C){CropTool(this,new());return true;}
-        if(key==Key.B){if(activeTool!="画笔")R53Brush(this,new());return true;}
+        if(key==Key.B){if(activeTool!="画笔")R53Brush(this,new());else if(exposureBrushGesture is null)UpdateExposureBrushFeedback();return true;}
         if(key==Key.Oem5){model.Editor.ViewMode=model.Editor.ViewMode=="原片"?"仿色结果":"原片";return true;}
         return false;
     }
@@ -120,7 +120,22 @@ public partial class PhotoGradePageView
         var window=new Window{Title="光镜 · 资源",Owner=Window.GetWindow(this),Width=340,Height=550,Content=panel,Background=Background};r53ResourceWindow=window;
         window.Closed+=(_,_)=>{r53ResourceWindow=null;r53NarrowResourceContent=null;RenderR53Resources();};RenderR53Resources();window.Show();search.Focus();
     }
-    private void R53Brush(object s,RoutedEventArgs e){CancelMaskStroke();if(model is not null)model.Editor.ViewMode="仿色结果";activeTool="画笔";PhotoViewport.Cursor=Cursors.Cross;ToolLabel.Text="画笔 · 局部蒙版";ToolHint.Text="在当前图层绘制 · 锁定图层不可改";EditModes.SelectedIndex=2;DrawMaskOverlay();}
+    private void R53Brush(object s,RoutedEventArgs e)
+    {
+        if(model is null)return;
+        if(!model.Editor.LocalCompositeEditingAvailable&&!TetherReferenceModeViewModel.ExposureBrushCandidateAvailable)
+        {
+            SetBrushFeedback(ReferenceColorWorkspaceViewModel.BrushUnavailable);
+            return;
+        }
+        CancelMaskStroke();
+        if(cropPanel is not null)cropPanel.Visibility=Visibility.Collapsed;
+        if(model.Editor.IsSampling)model.Editor.CancelSamplingCommand.Execute(null);
+        model.Editor.ViewMode="仿色结果";
+        activeTool="画笔";PhotoViewport.Cursor=Cursors.Cross;ToolLabel.Text="画笔 · 局部蒙版";
+        ToolHint.Text="在当前图层绘制 · 锁定图层不可改";EditModes.SelectedIndex=2;
+        UpdateExposureBrushFeedback();DrawMaskOverlay();
+    }
     private void R53CompareDown(object s,MouseButtonEventArgs e){if(model is null)return;r53CompareHeld=true;model.Editor.HoldOriginal(true);R53HoldCompare.CaptureMouse();e.Handled=true;}
     private void R53CompareUp(object s,MouseButtonEventArgs e){R53CompareLost(s,e);R53HoldCompare.ReleaseMouseCapture();e.Handled=true;}
     private void R53CompareLost(object s,MouseEventArgs e){ReleaseR53Compare();}

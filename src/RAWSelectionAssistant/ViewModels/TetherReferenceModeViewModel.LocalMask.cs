@@ -22,8 +22,44 @@ public sealed partial class TetherReferenceModeViewModel
     {
         if(!LocalCompositeEditingAvailable)return;
         if(SelectedAdjustmentNode is not {} selected||!SelectedNodeEditable){StatusText="请选择可编辑图层，锁定层不能绘制蒙版。";return;}
-        var mask=selected.LocalMask??new StudioLocalMask([]);if(mask.Strokes.Count>=2000||mask.Strokes.Sum(s=>s.Points.Count)+stroke.Points.Count>100000){StatusText="蒙版已达到2,000笔或100,000点限制，本笔未提交；请撤销或清空后继续。";return;}var changed=mask with{Strokes=mask.Strokes.Append(stroke.Freeze()).ToArray()};
-        ChangeStack(nodes=>nodes.Select(n=>n.Id==selected.Id?n with{CompositeVersion=Math.Max(1,n.CompositeVersion),LocalMask=changed.Freeze()}:n).ToArray());OnPropertyChanged(nameof(SelectedAdjustmentNode));
+        AppendMaskStroke(selected, stroke);
+    }
+
+    // This opt-in uses the existing display-sRGB V1 stroke and never enables the full layer controls.
+    internal static bool ExposureBrushCandidateAvailable =>
+#if EXPOSURE_BRUSH_CANDIDATE
+        true;
+#else
+        false;
+#endif
+    internal bool IsCandidateExposureNode(ColorAdjustmentStackNode? node) =>
+        ExposureBrushCandidateAvailable && !ReadOnlyTarget && !RawLocalEditing && !IndependentRawMode &&
+        !LinearDocumentEditing && AdjustmentStack.Graph is null &&
+        node is { Type: ColorStudioNodeType.BasicTone, Enabled: true, IsLocked: false, WideToolVersion: 0,
+            CompositeVersion: 0 or 1, Blend: StudioLayerBlend.Normal, Opacity: 1 } &&
+        (node.LocalMask is null || node.LocalMask is { Version: 1, Inverted: false } mask && mask.Strokes.All(s => !s.Erase)) &&
+        node.NumericParameters.TryGetValue("exposure", out var exposure) && double.IsFinite(exposure) && exposure != 0 &&
+        node.NumericParameters.All(item => item.Key == "exposure" || item.Value == 0);
+
+    internal bool TryAddExposureBrushStroke(ColorAdjustmentStackNode expected, IReadOnlyList<StudioMaskPoint> points) =>
+        ReferenceEquals(SelectedAdjustmentNode, expected) && IsCandidateExposureNode(expected) &&
+        AppendMaskStroke(expected, CreateExposureBrushStroke(points));
+
+    internal static StudioMaskStroke CreateExposureBrushStroke(IReadOnlyList<StudioMaskPoint> points) =>
+        new(points, Radius: .08, Feather: .5, Flow: .5, Density: 1);
+
+    private bool AppendMaskStroke(ColorAdjustmentStackNode selected, StudioMaskStroke stroke)
+    {
+        var mask = selected.LocalMask ?? new StudioLocalMask([]);
+        if (mask.Strokes.Count >= 2000 || mask.Strokes.Sum(s => s.Points.Count) + stroke.Points.Count > 100000)
+        {
+            StatusText = "蒙版已达到 2,000 笔或 100,000 点限制，本笔未应用。";
+            return false;
+        }
+        var changed = mask with { Strokes = mask.Strokes.Append(stroke.Freeze()).ToArray() };
+        ChangeStack(nodes => nodes.Select(n => n.Id == selected.Id
+            ? n with { CompositeVersion = Math.Max(1, n.CompositeVersion), LocalMask = changed } : n).ToArray());
+        return AdjustmentStack.Nodes.FirstOrDefault(n => n.Id == selected.Id)?.LocalMask?.Strokes.Count == changed.Strokes.Count;
     }
     public void ClearLocalMask(){if(!LocalCompositeEditingAvailable)return;if(SelectedAdjustmentNode is {} node)ChangeStack(nodes=>nodes.Select(n=>n.Id==node.Id?n with{CompositeVersion=Math.Max(1,n.CompositeVersion),LocalMask=new StudioLocalMask([])}:n).ToArray());}
     public void InvertLocalMask(){if(!LocalCompositeEditingAvailable)return;if(SelectedAdjustmentNode is {} node)ChangeStack(nodes=>nodes.Select(n=>n.Id==node.Id?n with{CompositeVersion=Math.Max(1,n.CompositeVersion),LocalMask=(node.LocalMask??new StudioLocalMask([])) with{Inverted=!(node.LocalMask?.Inverted??false)}}:n).ToArray());}

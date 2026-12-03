@@ -18,7 +18,7 @@ using static RAWSelectionAssistant.WpfTests.RuntimeCorrectionWpfTests;
 namespace RAWSelectionAssistant.WpfTests;
 [TestClass][DoNotParallelize]public sealed class R53DarkroomStageATests
 {
-    static string Image(string root){var p=Path.Combine(root,"synthetic.png");StudioQuickExport.Encode(BitmapSource.Create(32,24,96,96,PixelFormats.Rgb24,null,Enumerable.Repeat((byte)90,32*24*3).ToArray(),32*3),p,p,StudioExportFormat.Png);return p;}
+    static string Image(string root,bool jpeg=false){var p=Path.Combine(root,jpeg?"synthetic.jpg":"synthetic.png");StudioQuickExport.Encode(BitmapSource.Create(32,24,96,96,PixelFormats.Rgb24,null,Enumerable.Repeat((byte)90,32*24*3).ToArray(),32*3),p,p,jpeg?StudioExportFormat.Jpeg:StudioExportFormat.Png);return p;}
     static ColorStudioToolParameter Exposure=>ColorStudioToolCatalog.GetParameters(ColorStudioNodeType.BasicTone).Single(p=>p.Key=="exposure");
     static async Task Render(ReferenceColorWorkspaceViewModel vm){await vm.Editor.ApplyCommand.ExecuteAsync(null);await vm.AnalysisWork;}
     static byte[] Pixels(BitmapSource image){var rgb=new FormatConvertedBitmap(image,PixelFormats.Rgb24,null,0);var b=new byte[rgb.PixelWidth*rgb.PixelHeight*3];rgb.CopyPixels(b,rgb.PixelWidth*3,0);return b;}
@@ -63,8 +63,9 @@ namespace RAWSelectionAssistant.WpfTests;
         var window = new Window { Width = 1520, Height = 820, Content = view, ShowInTaskbar = false, ShowActivated = false };
         try
         {
-            await vm.LoadTargetAsync(Image(root));
+            await vm.LoadTargetAsync(Image(root,jpeg:true));
             vm.Editor.SetToolParameter(Exposure, .5);
+            vm.Editor.SelectedAdjustmentNode=vm.Editor.ToolNode(ColorStudioNodeType.BasicTone);
             await Render(vm);
             vm.Editor.ViewMode = "仿色结果";
             window.Show();
@@ -72,6 +73,8 @@ namespace RAWSelectionAssistant.WpfTests;
             var origin = (Button)view.FindName("R53HoldCompare");
             var label = (TextBlock)view.FindName("ToolLabel");
             var viewport = (ColorStudioImageViewport)view.FindName("PhotoViewport");
+            var feedback = (TextBlock)view.FindName("BrushFeedbackText");
+            var brushEnabled = vm.Editor.LocalCompositeEditingAvailable || TetherReferenceModeViewModel.ExposureBrushCandidateAvailable;
             bool KeyEvent(Key key, RoutedEvent routedEvent)
             {
                 var input = new KeyEventArgs(Keyboard.PrimaryDevice, PresentationSource.FromVisual(origin)!, 0, key) { RoutedEvent = routedEvent };
@@ -80,10 +83,16 @@ namespace RAWSelectionAssistant.WpfTests;
             }
             Assert.AreEqual("选择", label.Text);
             Assert.IsTrue(KeyEvent(Key.B, Keyboard.PreviewKeyDownEvent));
-            Assert.AreEqual("画笔 · 局部蒙版", label.Text);
+            Assert.AreEqual(brushEnabled ? "画笔 · 局部蒙版" : "选择", label.Text);
+            if (!vm.Editor.LocalCompositeEditingAvailable)
+            {
+                Assert.IsTrue(feedback.IsVisible, "The brush must explain availability without waiting for a click in the photo.");
+                StringAssert.Contains(feedback.Text, brushEnabled ? "松手应用局部曝光" : "此版本不能新画局部蒙版");
+                Assert.IsNull(vm.Editor.SelectedAdjustmentNode?.LocalMask, "Selecting the brush must not write a stroke.");
+            }
             Assert.AreEqual("仿色结果", viewport.Mode);
             KeyEvent(Key.B, Keyboard.PreviewKeyUpEvent);
-            Assert.AreEqual("画笔 · 局部蒙版", label.Text);
+            Assert.AreEqual(brushEnabled ? "画笔 · 局部蒙版" : "选择", label.Text);
             Assert.AreEqual("仿色结果", viewport.Mode);
             Assert.IsTrue(KeyEvent(Key.Oem5, Keyboard.PreviewKeyDownEvent));
             Assert.AreEqual("原片", viewport.Mode);

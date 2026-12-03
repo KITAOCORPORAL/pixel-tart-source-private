@@ -17,19 +17,21 @@ public partial class PhotoGradePageView
     }
     private bool BeginMask(Point screen)
     {
-        if(activeTool!="画笔"||model is null)return false;if(!model.Editor.LocalCompositeEditingAvailable){ToolHint.Text="局部蒙版尚未通过发行验证。";return true;}if(model.IsProfessionalRaw&&!model.LocalOutputEditing&&!model.IsLightPrintLocked){ToolHint.Text="此历史配方尚不支持通用局部层；线性RAW基础版本可直接编辑。";return true;}if(!model.Editor.SelectedNodeEditable||model.Editor.SelectedAdjustmentNode is null){ToolHint.Text="选择可编辑图层后绘制；原始变体/锁定层只读。";return true;}
+        if(activeTool!="画笔"||model is null)return false;
+        if(!model.Editor.LocalCompositeEditingAvailable){BeginExposureBrush(screen);return true;}
+        if(model.IsProfessionalRaw&&!model.LocalOutputEditing&&!model.IsLightPrintLocked){ToolHint.Text="此历史配方尚不支持通用局部层；线性RAW基础版本可直接编辑。";return true;}if(!model.Editor.SelectedNodeEditable||model.Editor.SelectedAdjustmentNode is null){ToolHint.Text="选择可编辑图层后绘制；原始变体/锁定层只读。";return true;}
         var existing=model.Editor.SelectedAdjustmentNode.LocalMask;if(existing is not null&&(existing.Strokes.Count>=2000||existing.Strokes.Sum(s=>s.Points.Count)>=100000)){ToolHint.Text="蒙版达到2,000笔或100,000点限制，请撤销或清空后继续。";return true;}var point=MaskPosition(screen);if(point is null)return true;maskTarget=model.ActiveTarget?.Id;maskVariant=model.ActiveTarget?.ActiveEditVersionId;maskNode=model.Editor.SelectedAdjustmentNode.Id;maskPoints.Clear();maskPoints.Add(new(point.Value.X,point.Value.Y));PhotoViewport.CaptureMouse();DrawMaskOverlay();return true;
     }
     private bool MoveMask(Point screen)
-    {if(activeTool!="画笔"||maskPoints.Count==0)return false;var point=MaskPosition(screen);if(point is null){EndMask();ToolHint.Text="笔迹已在图像边界结束；重新按下继续绘制。";return true;}if(point is{} p){var last=maskPoints[^1];if(maskPoints.Count>=20000||(model?.Editor.SelectedAdjustmentNode?.LocalMask?.Strokes.Sum(s=>s.Points.Count)??0)+maskPoints.Count>=100000){ToolHint.Text="本笔已达到20,000点限制，请松开后继续新笔迹。";return true;}if(Math.Abs(last.X-p.X)+Math.Abs(last.Y-p.Y)>.0001)maskPoints.Add(new(p.X,p.Y));}DrawMaskOverlay();return true;}
+    {if(exposureBrushGesture is not null){MoveExposureBrush(screen);return true;}if(activeTool!="画笔"||maskPoints.Count==0)return false;var point=MaskPosition(screen);if(point is null){EndMask();ToolHint.Text="笔迹已在图像边界结束；重新按下继续绘制。";return true;}if(point is{} p){var last=maskPoints[^1];if(maskPoints.Count>=20000||(model?.Editor.SelectedAdjustmentNode?.LocalMask?.Strokes.Sum(s=>s.Points.Count)??0)+maskPoints.Count>=100000){ToolHint.Text="本笔已达到20,000点限制，请松开后继续新笔迹。";return true;}if(Math.Abs(last.X-p.X)+Math.Abs(last.Y-p.Y)>.0001)maskPoints.Add(new(p.X,p.Y));}DrawMaskOverlay();return true;}
     private bool EndMask()
     {
         if(maskPoints.Count==0)return false;try{if(model?.ActiveTarget is{} active&&active.Id==maskTarget&&active.ActiveEditVersionId==maskVariant&&model.Editor.SelectedAdjustmentNode?.Id==maskNode){model.Editor.AddMaskStroke(new(maskPoints.ToArray(),maskRadius,maskFeather,maskFlow,maskDensity,maskErasing));if(model.Editor.StatusText.Contains("限制"))ToolHint.Text=model.Editor.StatusText;}}finally{maskPoints.Clear();PhotoViewport.ReleaseMouseCapture();DrawMaskOverlay();}return true;
     }
-    private void CancelMaskStroke(){StopMaskOverlay();maskPoints.Clear();if(PhotoViewport.IsMouseCaptured)PhotoViewport.ReleaseMouseCapture();}
-    private void MaskCaptureLost(object sender,MouseEventArgs e){maskPoints.Clear();DrawMaskOverlay();}
+    private void CancelMaskStroke(){AbortExposureBrush();StopMaskOverlay();maskPoints.Clear();if(PhotoViewport.IsMouseCaptured)PhotoViewport.ReleaseMouseCapture();}
+    private void MaskCaptureLost(object sender,MouseEventArgs e){if(!PhotoViewport.IsMouseCaptured)AbortExposureBrush();maskPoints.Clear();DrawMaskOverlay();}
     private Guid? overlayNodeContext;
-    private void MaskEditorChanged(object? sender,System.ComponentModel.PropertyChangedEventArgs e){var selectedId=model?.Editor.SelectedAdjustmentNode?.Id;if(selectedId!=overlayNodeContext){overlayNodeContext=selectedId;StopMaskOverlay();MaskOverlayCanvas.Children.Clear();}if(e.PropertyName is nameof(RAWSelectionAssistant.ViewModels.TetherReferenceModeViewModel.SelectedAdjustmentNode) or nameof(RAWSelectionAssistant.ViewModels.TetherReferenceModeViewModel.AdjustmentStack) or nameof(RAWSelectionAssistant.ViewModels.TetherReferenceModeViewModel.SelectedNodeEditable)){if(maskPoints.Count>0&&(model?.Editor.SelectedNodeEditable!=true||model?.Editor.SelectedAdjustmentNode?.Id!=maskNode||model?.ActiveTarget?.Id!=maskTarget||model?.ActiveTarget?.ActiveEditVersionId!=maskVariant))CancelMaskStroke();DrawMaskOverlay();}}
+    private void MaskEditorChanged(object? sender,System.ComponentModel.PropertyChangedEventArgs e){var selectedId=model?.Editor.SelectedAdjustmentNode?.Id;if(selectedId!=overlayNodeContext){overlayNodeContext=selectedId;StopMaskOverlay();MaskOverlayCanvas.Children.Clear();}if(e.PropertyName is nameof(RAWSelectionAssistant.ViewModels.TetherReferenceModeViewModel.SelectedAdjustmentNode) or nameof(RAWSelectionAssistant.ViewModels.TetherReferenceModeViewModel.AdjustmentStack) or nameof(RAWSelectionAssistant.ViewModels.TetherReferenceModeViewModel.SelectedNodeEditable)){if(maskPoints.Count>0&&(model?.Editor.SelectedNodeEditable!=true||model?.Editor.SelectedAdjustmentNode?.Id!=maskNode||model?.ActiveTarget?.Id!=maskTarget||model?.ActiveTarget?.ActiveEditVersionId!=maskVariant))CancelMaskStroke();UpdateExposureBrushFeedback();DrawMaskOverlay();}else if(e.PropertyName==nameof(RAWSelectionAssistant.ViewModels.TetherReferenceModeViewModel.EffectiveViewMode)&&exposureBrushGesture is not null)CheckExposureBrushGeometry();}
     private Guid? maskTargetContext,maskVariantContext;
     private bool? maskPanelRaw;private bool? maskPanelAvailable;
     private void ConfigureMaskPanel()
@@ -54,10 +56,11 @@ public partial class PhotoGradePageView
     }
     private void RefreshMaskOverlay()
     {
-        if(!maskOverlay||activeTool!="画笔"||model?.Editor.SelectedAdjustmentNode is not{} node){StopMaskOverlay();MaskOverlayCanvas.Children.Clear();return;}
+        if(!maskOverlay||activeTool!="画笔"||model?.Editor.SelectedAdjustmentNode is not{} node||
+            (!model.Editor.LocalCompositeEditingAvailable&&exposureBrushGesture is null)){StopMaskOverlay();MaskOverlayCanvas.Children.Clear();return;}
         var rect=PhotoViewport.State.ImageRect(new Rect(PhotoViewport.RenderSize));if(rect.IsEmpty||rect.Width<=0||rect.Height<=0)return;
         var revision=overlayRevision;var target=model.ActiveTarget?.Id;var variant=model.ActiveTarget?.ActiveEditVersionId;var selected=node.Id;var offset=PhotoViewport.TranslatePoint(new Point(),MaskOverlayCanvas);
-        var mask=node.LocalMask??new StudioLocalMask([]);if(maskPoints.Count>0)mask=mask with{Strokes=mask.Strokes.Append(new StudioMaskStroke(maskPoints.ToArray(),maskRadius,maskFeather,maskFlow,maskDensity,maskErasing)).ToArray()};try{mask=mask.Freeze();}catch(InvalidDataException error){ToolHint.Text=error.Message;return;}
+        var mask=node.LocalMask??new StudioLocalMask([]);if(exposureBrushGesture is {} gesture)mask=mask with{Strokes=mask.Strokes.Append(ViewModels.TetherReferenceModeViewModel.CreateExposureBrushStroke(gesture.Points.ToArray())).ToArray()};else if(maskPoints.Count>0)mask=mask with{Strokes=mask.Strokes.Append(new StudioMaskStroke(maskPoints.ToArray(),maskRadius,maskFeather,maskFlow,maskDensity,maskErasing)).ToArray()};try{mask=mask.Freeze();}catch(InvalidDataException error){ToolHint.Text=error.Message;return;}
         int w=Math.Max(1,Math.Min(768,(int)Math.Ceiling(rect.Width))),h=Math.Max(1,Math.Min(768,(int)Math.Ceiling(w*rect.Height/rect.Width)));
         if(rect.Height>rect.Width){h=Math.Min(768,(int)Math.Ceiling(rect.Height));w=Math.Max(1,(int)Math.Round(h*rect.Width/rect.Height));}
         // Only scalar geometry crosses threads. No per-pixel WPF reads or 768x768 object graph on the input thread.
@@ -68,6 +71,7 @@ public partial class PhotoGradePageView
             return StudioMaskRaster.Alpha(snapshot.Mask,snapshot.Aspect,snapshot.Width,snapshot.Height,token,(u,v)=>{bool valid=true;if(snapshot.Crop is not null){var p=StudioMaskCoordinates.FromViewport(u,v,0,0,1,1,snapshot.Crop,snapshot.Zoom,snapshot.CenterX,snapshot.CenterY);valid=p is not null;if(p is not null){u=p.X;v=p.Y;}}if(snapshot.Geometry is not null)(u,v)=snapshot.Geometry.SourceTuple(u,v,snapshot.Aspect);return(u,v,valid);});
         },token),(serial,snapshot,pixels)=>{
             if(model?.ActiveTarget?.Id!=snapshot.Target||model?.ActiveTarget?.ActiveEditVersionId!=snapshot.Variant||model?.Editor.SelectedAdjustmentNode?.Id!=snapshot.Node||model?.ActiveTarget?.RawDefinition?.Geometry!=snapshot.Geometry||PhotoViewport.State.ImageRect(new Rect(PhotoViewport.RenderSize))!=snapshot.Rect)return;
+            if(model?.Editor.LocalCompositeEditingAvailable!=true&&exposureBrushGesture is null)return;
             var bitmap=System.Windows.Media.Imaging.BitmapSource.Create(snapshot.Width,snapshot.Height,96,96,PixelFormats.Pbgra32,null,pixels,snapshot.Width*4);bitmap.Freeze();var image=new Image{Source=bitmap,Width=snapshot.Rect.Width,Height=snapshot.Rect.Height,IsHitTestVisible=false};Canvas.SetLeft(image,snapshot.Rect.Left+snapshot.Offset.X);Canvas.SetTop(image,snapshot.Rect.Top+snapshot.Offset.Y);MaskOverlayCanvas.Children.Clear();MaskOverlayCanvas.Children.Add(image);MaskOverlayPublishedFrames++;MaskOverlayPublishedRevision=snapshot.Revision;
         },error=>ToolHint.Text="覆盖预览未更新："+error.Message);
         overlayQueue.Submit(new(mask,aspect,w,h,crop,zoom,cx,cy,geometry,rect,offset,target,variant,selected,revision));MaskOverlayWork=overlayQueue.Work;
