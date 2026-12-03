@@ -1,0 +1,222 @@
+{
+  "scope": "External WPF test host, not the ordinary executable or physical input. Three inputs: diagnostic production assembly stroke, fresh diagnostic replay with extra event observations, fresh ordinary production assembly negative control. No product source changes.",
+  "baseProductSource": "1a87c4b7ad1769221369d7af807ce2b0e662c79d",
+  "fixture": {
+    "jpegSha256": "f225f458908648a1c17925cbb9cd96988a43b24e15a94678c9231e3dcee2e507",
+    "dimensions": [
+      960,
+      640
+    ],
+    "initialWorkfileSha256": "bc48edb9deff7fac66f8f910628d2cc4172138b9f1c32c5ca8cc53a294cc6b20",
+    "initialLocalMask": null,
+    "exposureEV": 1.25,
+    "exposureProvenance": "Existing ordinary Core fixture seeded an editable BasicTone +1.25 EV node, without a mask. No physical UI slider movement is claimed during these host runs.",
+    "project": "7225f61d-9865-4e24-8d5d-760ae40dcadd",
+    "target": "479adc51-e525-4740-9e79-28fa54db7404",
+    "activeVariant": "64a60768-0123-4f22-8b4c-47aff345f5e2"
+  },
+  "inputIsolation": {
+    "nonInputDesktops": true,
+    "desktopSwitched": false,
+    "nativeWindowMessageOrPhysicalDevice": false,
+    "inputPosition": "Mouse.PrimaryDevice internal WPF _inputSource and _lastPosition temporarily provided in each dedicated process. Checked event.GetPosition(PhotoViewport) against intended point within one device pixel before routing. Restored WPF device state afterwards.",
+    "dispatchedEvents": [
+      "UIElement.MouseLeftButtonDownEvent",
+      "Mouse.MouseMoveEvent",
+      "UIElement.MouseLeftButtonUpEvent"
+    ],
+    "producerRouting": [
+      {
+        "name": "down",
+        "wantedX": 0.24,
+        "wantedY": 0.5,
+        "actualX": 0.240177909562639,
+        "actualY": 0.5005559673832468,
+        "Handled": true,
+        "viewportCaptured": false
+      },
+      {
+        "name": "move",
+        "wantedX": 0.36,
+        "wantedY": 0.5,
+        "actualX": 0.3602668643439585,
+        "actualY": 0.5005559673832468,
+        "Handled": true,
+        "viewportCaptured": false
+      },
+      {
+        "name": "up",
+        "wantedX": 0.36,
+        "wantedY": 0.5,
+        "actualX": 0.3602668643439585,
+        "actualY": 0.5005559673832468,
+        "Handled": true,
+        "viewportCaptured": false
+      }
+    ],
+    "actualHooks": "PhotoGradePageView.xaml PhotoViewport -> PhotoDown / PhotoMove / PhotoUp -> BeginMask / MoveMask / EndMask (then production Editor.AddMaskStroke). Host never called any of these handlers or mask methods directly.",
+    "capture": "Product BeginMask calls CaptureMouse; viewport.IsMouseCaptured=false after all dispatches. Native capture and cross-window drags were not verified.",
+    "focus": {
+      "event": "Keyboard.PreviewKeyDownEvent / B",
+      "eventSource": "PhotoViewport (ColorStudioImageViewport)",
+      "observedToolLabel": "画笔 · 局部蒙版",
+      "keyboardFocus": "producer did not set or measure focus; matched diagnostic replay measured null before/after Keyboard.Focus(viewport), focus attempt returned null; still handled because routed explicitly to viewport. No system keyboard input."
+    }
+  },
+  "diagnosticProducer": {
+    "pid": 63496,
+    "dllSha256": "f07877728cd729fac21e056ae515619a2c70eee6bb450da23941a435eb003cc8",
+    "hostSourceSha256": "d22095e0cef388c0ec5e7918a47cc62f94f1f10d2e6f114fe39ed678217dbf9c",
+    "hostDllSha256": "dd984ee36e2d01e4849cf230086ba5d51fa62c988b4d6930e9c04a9eab8ab59f",
+    "save": "Same ReferenceColorWorkspaceViewModel that owned the active control called SaveSessionAsync once after mouse release. Production ColorStudioSessionStore.LoadAsync then verified same active edit version and exact mask in both active version stack and target stack. No test-side insertion of strokes.",
+    "workfileHashAtSave": "f4349335d72720f51f76272db17b10e07a90d35f19a3bdf7bf276cb09b0f3635",
+    "savedMask": {
+      "Strokes": [
+        {
+          "Points": [
+            {
+              "X": 0.240177909562639,
+              "Y": 0.5005559673832468
+            },
+            {
+              "X": 0.3602668643439585,
+              "Y": 0.5005559673832468
+            }
+          ],
+          "Radius": 0.08,
+          "Feather": 0.5,
+          "Flow": 0.5,
+          "Density": 1,
+          "Erase": false
+        }
+      ],
+      "Inverted": false,
+      "Version": 1
+    },
+    "exitCode": 0,
+    "shutdown": "View detached, WPF window closed, app shut down, no watchdog stop.",
+    "guard": {
+      "priv": 264384512,
+      "ws": 285503488,
+      "n": 58
+    }
+  },
+  "diagnosticReplay": {
+    "pid": 47300,
+    "sameStrokeDefinition": true,
+    "keyboardObserved": {
+      "previousFocusedElement": null,
+      "actualFocusedElement": null,
+      "viewportHeldKeyboardFocus": false,
+      "keyboardFocusCouldBeSet": false,
+      "actualSource": "ColorStudioImageViewport",
+      "handled": true,
+      "viewportName": "PhotoViewport",
+      "submittedDirectlyToViewport": true
+    },
+    "events": [
+      {
+        "name": "down",
+        "actualRoutedSource": "ColorStudioImageViewport",
+        "actualX": 0.240177909562639,
+        "actualY": 0.5005559673832468,
+        "Handled": true,
+        "viewportCaptured": false,
+        "wpfWindowInputHitTestResult": "ColorStudioImageViewport",
+        "wpfWindowInputHitEqualsViewport": true
+      },
+      {
+        "name": "move",
+        "actualRoutedSource": "ColorStudioImageViewport",
+        "actualX": 0.3602668643439585,
+        "actualY": 0.5005559673832468,
+        "Handled": true,
+        "viewportCaptured": false,
+        "wpfWindowInputHitTestResult": "ColorStudioImageViewport",
+        "wpfWindowInputHitEqualsViewport": true
+      },
+      {
+        "name": "up",
+        "actualRoutedSource": "ColorStudioImageViewport",
+        "actualX": 0.3602668643439585,
+        "actualY": 0.5005559673832468,
+        "Handled": true,
+        "viewportCaptured": false,
+        "wpfWindowInputHitTestResult": "ColorStudioImageViewport",
+        "wpfWindowInputHitEqualsViewport": true
+      }
+    ],
+    "exitCode": 0,
+    "guard": {
+      "priv": 277618688,
+      "ws": 291135488,
+      "n": 55
+    }
+  },
+  "ordinaryHostControl": {
+    "pid": 37020,
+    "dllSha256": "b6a31c368549436f9887e06d3b75dc3c6fa7d30a2d6061a817d98f60260438b9",
+    "sameInitialWorkfile": true,
+    "sameInputSitesVerified": true,
+    "keyboard": {
+      "previousFocusedElement": null,
+      "actualFocusedElement": null,
+      "viewportHeldKeyboardFocus": false,
+      "keyboardFocusCouldBeSet": false,
+      "actualSource": "ColorStudioImageViewport",
+      "handled": true,
+      "viewportName": "PhotoViewport",
+      "submittedDirectlyToViewport": true
+    },
+    "result": "画笔 · 局部蒙版",
+    "localCompositeAvailable": false,
+    "toolHintText": "局部蒙版尚未通过发行验证。",
+    "hintVisibility": "Collapsed",
+    "savedMask": null,
+    "handledDownMoveUp": [
+      true,
+      false,
+      false
+    ],
+    "exitCode": 0,
+    "guard": {
+      "priv": 268038144,
+      "ws": 274890752,
+      "n": 61
+    }
+  },
+  "ordinaryExeFollowup": {
+    "description": "Separate normal EXE opens exact diagnostic-saved file and uses quick export; demonstrates downstream reading/rendering, not new painting.",
+    "dllSha256": "b6a31c368549436f9887e06d3b75dc3c6fa7d30a2d6061a817d98f60260438b9",
+    "process": {
+      "Id": 65212,
+      "ExitCode": 0,
+      "stop": false,
+      "samples": 405,
+      "peakPrivateBytes": 440741888,
+      "osPeakWorkingSetBytes": 471986176
+    },
+    "paintControlOutputSha256": "af58d8489d22c2ea8bc8c29e9c0e2ec0d593bf22bc43b666f433311770b45d07",
+    "cleanControlOutputSha256": "dda716c3ce5dfeaacfc22478f96bb379684b6edd2a0a08d90f08a44ce2347374",
+    "insideMeanRGBPaintedVsClean": [
+      94,
+      77
+    ],
+    "insideRectangle": [
+      264,
+      304,
+      312,
+      336
+    ],
+    "outsideMeanRGBPaintedVsClean": [
+      161,
+      161
+    ],
+    "outsideRectangle": [
+      696,
+      304,
+      744,
+      336
+    ]
+  }
+}

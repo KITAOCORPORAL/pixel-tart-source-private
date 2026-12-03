@@ -1,0 +1,56 @@
+{
+  "sourceCommit": "1a87c4b7ad1769221369d7af807ce2b0e662c79d",
+  "baseDocumentationCommit": "6a23abd42bdc397cc3e696c1a8ac613bacb8eb2f",
+  "ordinaryExe": {
+    "build": "2.3.0+1a87c4b7ad1769221369d7af807ce2b0e662c79d",
+    "exeSha256": "f4b46809b891e814136f5f61e621472692d1c6cbde39a455c4c8f66703aa9c3c",
+    "dllSha256": "b6a31c368549436f9887e06d3b75dc3c6fa7d30a2d6061a817d98f60260438b9",
+    "syntheticProject": "909b0b2a-30c4-4708-8f9d-54e3f2a4f61c",
+    "target": "6136850e-66f4-4d4e-8853-75920c332731",
+    "activeVariant": "0e88b993-dd35-48e1-af20-96d298a31309",
+    "sourceJpegSha256": "f225f458908648a1c17925cbb9cd96988a43b24e15a94678c9231e3dcee2e507",
+    "keyboardFocusTarget": "前后对比",
+    "keyboardInput": "B (synthetic keyboard input to the isolated EXE)",
+    "resultingTool": "画笔 · 局部蒙版",
+    "brushSizeControlEnabled": false,
+    "exposureChangedThroughVisibleControlEV": [0, 1.25],
+    "pointerInput": "Owner-checked WM_MOUSEMOVE / WM_LBUTTONDOWN / WM_MOUSEMOVE / WM_LBUTTONUP on an isolated desktop; no physical input",
+    "requestedSourceLineXYXY": [230, 320, 346, 320],
+    "capturedAfterDown": false,
+    "capturedAfterUp": false,
+    "beforePointerSavedMask": null,
+    "afterPointerSavedMask": null,
+    "afterNormalCloseSavedMask": null,
+    "afterNormalCloseExposureEV": 1.25,
+    "afterNormalCloseSnapshotSha256": "b3fe8df9c89c173c5d62729ffc745cfb5cc4548c1e687cb79ccf8ea5f14a76b2",
+    "guard": {
+      "pid": 35560,
+      "exitCode": 0,
+      "stop": false,
+      "samples": 917,
+      "peakPrivateBytes": 490967040,
+      "osPeakWorkingSetBytes": 492765184
+    }
+  },
+  "releasedEditingGate": {
+    "originCommit": "f2fbefed4093a487460863cd3e735755528aa358",
+    "availability": "WHOLE_APP_DIAGNOSTIC enables LocalCompositeEditingAvailable. Both the viewport entry and editor stroke write use that flag.",
+    "ordinaryWpfHostNegativeControl": "BRUSH_ROUTED_EVIDENCE.json#ordinaryHostControl",
+    "blockHintText": "局部蒙版尚未通过发行验证。",
+    "blockHintVisibleInHost": false,
+    "ordinaryPhysicalStrokeVerified": false
+  },
+  "priorRealPhotoSplitConsole": {
+    "presetCommit": "923cab0aff1a899d27e699b2b7dca43fc1a47734",
+    "oldWindowStillRunning": false,
+    "pid": 41016,
+    "photographerOperationVerified": false,
+    "exitReceiptSha256": "bfc871c31f4133e180fad7e3a6fba1ac85be0e93a8e1471dc6df5aacf5458116",
+    "exitCode": 0,
+    "samples": 2853454,
+    "peakPrivateBytes": 1723293696,
+    "osPeakWorkingSetBytes": 1612718080,
+    "stop": false,
+    "forcedGc": false
+  }
+}

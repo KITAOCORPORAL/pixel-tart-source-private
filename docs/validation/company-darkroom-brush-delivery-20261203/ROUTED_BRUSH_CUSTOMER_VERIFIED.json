@@ -1,0 +1,887 @@
+{
+  "project": "7225f61d-9865-4e24-8d5d-760ae40dcadd",
+  "targetB": "479adc51-e525-4740-9e79-28fa54db7404",
+  "activeVersion": "64a60768-0123-4f22-8b4c-47aff345f5e2",
+  "sourceSHA256": "f225f458908648a1c17925cbb9cd96988a43b24e15a94678c9231e3dcee2e507",
+  "album": "a058d682-ede3-4290-aa15-12ece04cdd73",
+  "customerLock": {
+    "version": 1,
+    "revision": 4,
+    "images": 1,
+    "confirmedImage": "56441ab8-b06d-494a-959d-2c03233659b9"
+  },
+  "productVersion": "2.3.0+1a87c4b7ad1769221369d7af807ce2b0e662c79d",
+  "maskCount": 1,
+  "strokeCount": 1,
+  "pointCount": 2,
+  "orderedMaskSHA256": "f8fe1fc84c3c3b13b2e9674073a7c8d8b0dd961f6b9a82fed70d897c4812213e",
+  "rawFrozenVersionSHA256": "5ff9aba79001f161029a57c3ca2de1f1c0f3cdaffe1b2db53d680283918494b6",
+  "beforeWorkfileSHA256": "f4349335d72720f51f76272db17b10e07a90d35f19a3bdf7bf276cb09b0f3635",
+  "afterWorkfileSHA256": "c207999ed8ae86857fd0b6fee0897dcbab4f228edb0e1d5ca8d29ea1fd53aba2",
+  "controlPaintedSHA256": "af58d8489d22c2ea8bc8c29e9c0e2ec0d593bf22bc43b666f433311770b45d07",
+  "controlCleanSHA256": "dda716c3ce5dfeaacfc22478f96bb379684b6edd2a0a08d90f08a44ce2347374",
+  "prepared": {
+    "imageSize": [
+      960,
+      640
+    ],
+    "decodedRGB": "58d8071783a45922e77f93bdbdd22fe90d2eea63637d0a2af69acca1b081e96e",
+    "wholeVsPaint": {
+      "mean": 0.004238,
+      "meanRGB": [
+        0.004238,
+        0.004238,
+        0.004238
+      ],
+      "maxRGB": [
+        7,
+        7,
+        7
+      ]
+    },
+    "wholeVsClean": {
+      "mean": 0.381965,
+      "meanRGB": [
+        0.381965,
+        0.381965,
+        0.381965
+      ],
+      "maxRGB": [
+        17,
+        17,
+        17
+      ]
+    },
+    "regions": {
+      "inside": {
+        "sourceXYXY": [
+          248,
+          303,
+          310,
+          337
+        ],
+        "comparisonSize": [
+          62,
+          34
+        ],
+        "paintVsClean": {
+          "mean": 17.0,
+          "meanRGB": [
+            17.0,
+            17.0,
+            17.0
+          ],
+          "maxRGB": [
+            17,
+            17,
+            17
+          ]
+        },
+        "vsPaint": {
+          "mean": 0.0,
+          "meanRGB": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "maxRGB": [
+            0,
+            0,
+            0
+          ]
+        },
+        "vsClean": {
+          "mean": 17.0,
+          "meanRGB": [
+            17.0,
+            17.0,
+            17.0
+          ],
+          "maxRGB": [
+            17,
+            17,
+            17
+          ]
+        },
+        "decodedRGB": "d32b9be108e5c0255337f2f7a70f0511721befefc87e988a2a3f58f401b00787"
+      },
+      "outside": {
+        "sourceXYXY": [
+          140,
+          132,
+          180,
+          167
+        ],
+        "comparisonSize": [
+          40,
+          35
+        ],
+        "paintVsClean": {
+          "mean": 0.0,
+          "meanRGB": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "maxRGB": [
+            0,
+            0,
+            0
+          ]
+        },
+        "vsPaint": {
+          "mean": 0.0,
+          "meanRGB": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "maxRGB": [
+            0,
+            0,
+            0
+          ]
+        },
+        "vsClean": {
+          "mean": 0.0,
+          "meanRGB": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "maxRGB": [
+            0,
+            0,
+            0
+          ]
+        },
+        "decodedRGB": "9eaf4ae2f8963d3472f92d84d60c2f404b518ff2475f1d769285cbc1719961ed"
+      },
+      "outsideRight": {
+        "sourceXYXY": [
+          680,
+          293,
+          720,
+          328
+        ],
+        "comparisonSize": [
+          40,
+          35
+        ],
+        "paintVsClean": {
+          "mean": 0.0,
+          "meanRGB": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "maxRGB": [
+            0,
+            0,
+            0
+          ]
+        },
+        "vsPaint": {
+          "mean": 0.0,
+          "meanRGB": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "maxRGB": [
+            0,
+            0,
+            0
+          ]
+        },
+        "vsClean": {
+          "mean": 0.0,
+          "meanRGB": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "maxRGB": [
+            0,
+            0,
+            0
+          ]
+        },
+        "decodedRGB": "232b8eb4b28d24572f77d5c537cfcc1cc90b4f7220db07b8b032a5989bffa491"
+      }
+    }
+  },
+  "browser": {
+    "album": "a058d682-ede3-4290-aa15-12ece04cdd73",
+    "onlineImageIds": [
+      "56441ab8-b06d-494a-959d-2c03233659b9"
+    ],
+    "confirmedImageId": "56441ab8-b06d-494a-959d-2c03233659b9",
+    "targetB": "479adc51-e525-4740-9e79-28fa54db7404",
+    "allTargets": {
+      "56441ab8-b06d-494a-959d-2c03233659b9": "479adc51-e525-4740-9e79-28fa54db7404"
+    },
+    "locked": true,
+    "desktopChrome": "158.0.8127.38",
+    "isPhone": false,
+    "jpegSHA256": "e634ee973e3670d2b2712a1b81fbeebd3e11204a47d791c6f7a1203516896f67",
+    "canvasRGBA": "e41946029982bb5a17d1e87d4cbb204a34e8e6ceaa34adf55ebe3566ec7966e7",
+    "metrics": {
+      "imageSize": [
+        960,
+        640
+      ],
+      "decodedRGB": "189fed05a71d07110bd8ceb3dfd793ad33887c49a74550fd9877e55153aa2c64",
+      "wholeVsPaint": {
+        "mean": 0.015046,
+        "meanRGB": [
+          0.015046,
+          0.015046,
+          0.015046
+        ],
+        "maxRGB": [
+          10,
+          10,
+          10
+        ]
+      },
+      "wholeVsClean": {
+        "mean": 0.390418,
+        "meanRGB": [
+          0.390418,
+          0.390418,
+          0.390418
+        ],
+        "maxRGB": [
+          18,
+          18,
+          18
+        ]
+      },
+      "regions": {
+        "inside": {
+          "sourceXYXY": [
+            248,
+            303,
+            310,
+            337
+          ],
+          "comparisonSize": [
+            62,
+            34
+          ],
+          "paintVsClean": {
+            "mean": 17.0,
+            "meanRGB": [
+              17.0,
+              17.0,
+              17.0
+            ],
+            "maxRGB": [
+              17,
+              17,
+              17
+            ]
+          },
+          "vsPaint": {
+            "mean": 0.0,
+            "meanRGB": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "maxRGB": [
+              0,
+              0,
+              0
+            ]
+          },
+          "vsClean": {
+            "mean": 17.0,
+            "meanRGB": [
+              17.0,
+              17.0,
+              17.0
+            ],
+            "maxRGB": [
+              17,
+              17,
+              17
+            ]
+          },
+          "decodedRGB": "d32b9be108e5c0255337f2f7a70f0511721befefc87e988a2a3f58f401b00787"
+        },
+        "outside": {
+          "sourceXYXY": [
+            140,
+            132,
+            180,
+            167
+          ],
+          "comparisonSize": [
+            40,
+            35
+          ],
+          "paintVsClean": {
+            "mean": 0.0,
+            "meanRGB": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "maxRGB": [
+              0,
+              0,
+              0
+            ]
+          },
+          "vsPaint": {
+            "mean": 0.0,
+            "meanRGB": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "maxRGB": [
+              0,
+              0,
+              0
+            ]
+          },
+          "vsClean": {
+            "mean": 0.0,
+            "meanRGB": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "maxRGB": [
+              0,
+              0,
+              0
+            ]
+          },
+          "decodedRGB": "9eaf4ae2f8963d3472f92d84d60c2f404b518ff2475f1d769285cbc1719961ed"
+        },
+        "outsideRight": {
+          "sourceXYXY": [
+            680,
+            293,
+            720,
+            328
+          ],
+          "comparisonSize": [
+            40,
+            35
+          ],
+          "paintVsClean": {
+            "mean": 0.0,
+            "meanRGB": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "maxRGB": [
+              0,
+              0,
+              0
+            ]
+          },
+          "vsPaint": {
+            "mean": 0.0,
+            "meanRGB": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "maxRGB": [
+              0,
+              0,
+              0
+            ]
+          },
+          "vsClean": {
+            "mean": 0.0,
+            "meanRGB": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "maxRGB": [
+              0,
+              0,
+              0
+            ]
+          },
+          "decodedRGB": "232b8eb4b28d24572f77d5c537cfcc1cc90b4f7220db07b8b032a5989bffa491"
+        }
+      }
+    }
+  },
+  "outputs": [
+    {
+      "phase": "first",
+      "taskId": "c19dd7d7-386f-4fef-8371-db1ab428cdf4",
+      "editVersionId": "64a60768-0123-4f22-8b4c-47aff345f5e2",
+      "sha256": "af58d8489d22c2ea8bc8c29e9c0e2ec0d593bf22bc43b666f433311770b45d07",
+      "metrics": {
+        "imageSize": [
+          960,
+          640
+        ],
+        "decodedRGB": "c0b558a686027f2a24d9d4175ee89f8c5892aaca452a638196d4b2a0d1b58af5",
+        "wholeVsPaint": {
+          "mean": 0.0,
+          "meanRGB": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "maxRGB": [
+            0,
+            0,
+            0
+          ]
+        },
+        "wholeVsClean": {
+          "mean": 0.379813,
+          "meanRGB": [
+            0.379813,
+            0.379813,
+            0.379813
+          ],
+          "maxRGB": [
+            18,
+            18,
+            18
+          ]
+        },
+        "regions": {
+          "inside": {
+            "sourceXYXY": [
+              248,
+              303,
+              310,
+              337
+            ],
+            "comparisonSize": [
+              62,
+              34
+            ],
+            "paintVsClean": {
+              "mean": 17.0,
+              "meanRGB": [
+                17.0,
+                17.0,
+                17.0
+              ],
+              "maxRGB": [
+                17,
+                17,
+                17
+              ]
+            },
+            "vsPaint": {
+              "mean": 0.0,
+              "meanRGB": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "maxRGB": [
+                0,
+                0,
+                0
+              ]
+            },
+            "vsClean": {
+              "mean": 17.0,
+              "meanRGB": [
+                17.0,
+                17.0,
+                17.0
+              ],
+              "maxRGB": [
+                17,
+                17,
+                17
+              ]
+            },
+            "decodedRGB": "d32b9be108e5c0255337f2f7a70f0511721befefc87e988a2a3f58f401b00787"
+          },
+          "outside": {
+            "sourceXYXY": [
+              140,
+              132,
+              180,
+              167
+            ],
+            "comparisonSize": [
+              40,
+              35
+            ],
+            "paintVsClean": {
+              "mean": 0.0,
+              "meanRGB": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "maxRGB": [
+                0,
+                0,
+                0
+              ]
+            },
+            "vsPaint": {
+              "mean": 0.0,
+              "meanRGB": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "maxRGB": [
+                0,
+                0,
+                0
+              ]
+            },
+            "vsClean": {
+              "mean": 0.0,
+              "meanRGB": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "maxRGB": [
+                0,
+                0,
+                0
+              ]
+            },
+            "decodedRGB": "9eaf4ae2f8963d3472f92d84d60c2f404b518ff2475f1d769285cbc1719961ed"
+          },
+          "outsideRight": {
+            "sourceXYXY": [
+              680,
+              293,
+              720,
+              328
+            ],
+            "comparisonSize": [
+              40,
+              35
+            ],
+            "paintVsClean": {
+              "mean": 0.0,
+              "meanRGB": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "maxRGB": [
+                0,
+                0,
+                0
+              ]
+            },
+            "vsPaint": {
+              "mean": 0.0,
+              "meanRGB": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "maxRGB": [
+                0,
+                0,
+                0
+              ]
+            },
+            "vsClean": {
+              "mean": 0.0,
+              "meanRGB": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "maxRGB": [
+                0,
+                0,
+                0
+              ]
+            },
+            "decodedRGB": "232b8eb4b28d24572f77d5c537cfcc1cc90b4f7220db07b8b032a5989bffa491"
+          }
+        }
+      }
+    },
+    {
+      "phase": "second",
+      "taskId": "6ee1a381-92ac-47e2-94cf-d1a5cbfb80ce",
+      "editVersionId": "64a60768-0123-4f22-8b4c-47aff345f5e2",
+      "sha256": "af58d8489d22c2ea8bc8c29e9c0e2ec0d593bf22bc43b666f433311770b45d07",
+      "metrics": {
+        "imageSize": [
+          960,
+          640
+        ],
+        "decodedRGB": "c0b558a686027f2a24d9d4175ee89f8c5892aaca452a638196d4b2a0d1b58af5",
+        "wholeVsPaint": {
+          "mean": 0.0,
+          "meanRGB": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "maxRGB": [
+            0,
+            0,
+            0
+          ]
+        },
+        "wholeVsClean": {
+          "mean": 0.379813,
+          "meanRGB": [
+            0.379813,
+            0.379813,
+            0.379813
+          ],
+          "maxRGB": [
+            18,
+            18,
+            18
+          ]
+        },
+        "regions": {
+          "inside": {
+            "sourceXYXY": [
+              248,
+              303,
+              310,
+              337
+            ],
+            "comparisonSize": [
+              62,
+              34
+            ],
+            "paintVsClean": {
+              "mean": 17.0,
+              "meanRGB": [
+                17.0,
+                17.0,
+                17.0
+              ],
+              "maxRGB": [
+                17,
+                17,
+                17
+              ]
+            },
+            "vsPaint": {
+              "mean": 0.0,
+              "meanRGB": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "maxRGB": [
+                0,
+                0,
+                0
+              ]
+            },
+            "vsClean": {
+              "mean": 17.0,
+              "meanRGB": [
+                17.0,
+                17.0,
+                17.0
+              ],
+              "maxRGB": [
+                17,
+                17,
+                17
+              ]
+            },
+            "decodedRGB": "d32b9be108e5c0255337f2f7a70f0511721befefc87e988a2a3f58f401b00787"
+          },
+          "outside": {
+            "sourceXYXY": [
+              140,
+              132,
+              180,
+              167
+            ],
+            "comparisonSize": [
+              40,
+              35
+            ],
+            "paintVsClean": {
+              "mean": 0.0,
+              "meanRGB": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "maxRGB": [
+                0,
+                0,
+                0
+              ]
+            },
+            "vsPaint": {
+              "mean": 0.0,
+              "meanRGB": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "maxRGB": [
+                0,
+                0,
+                0
+              ]
+            },
+            "vsClean": {
+              "mean": 0.0,
+              "meanRGB": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "maxRGB": [
+                0,
+                0,
+                0
+              ]
+            },
+            "decodedRGB": "9eaf4ae2f8963d3472f92d84d60c2f404b518ff2475f1d769285cbc1719961ed"
+          },
+          "outsideRight": {
+            "sourceXYXY": [
+              680,
+              293,
+              720,
+              328
+            ],
+            "comparisonSize": [
+              40,
+              35
+            ],
+            "paintVsClean": {
+              "mean": 0.0,
+              "meanRGB": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "maxRGB": [
+                0,
+                0,
+                0
+              ]
+            },
+            "vsPaint": {
+              "mean": 0.0,
+              "meanRGB": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "maxRGB": [
+                0,
+                0,
+                0
+              ]
+            },
+            "vsClean": {
+              "mean": 0.0,
+              "meanRGB": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "maxRGB": [
+                0,
+                0,
+                0
+              ]
+            },
+            "decodedRGB": "232b8eb4b28d24572f77d5c537cfcc1cc90b4f7220db07b8b032a5989bffa491"
+          }
+        }
+      }
+    }
+  ],
+  "processes": [
+    {
+      "step": "retained_delivery",
+      "pid": 8340,
+      "exeSHA256": "f4b46809b891e814136f5f61e621472692d1c6cbde39a455c4c8f66703aa9c3c",
+      "dllSHA256": "b6a31c368549436f9887e06d3b75dc3c6fa7d30a2d6061a817d98f60260438b9",
+      "peakPrivate": 436396032,
+      "peakWorkingSet": 480874496,
+      "stop": false,
+      "exit": 0
+    },
+    {
+      "step": "reopen",
+      "pid": 54888,
+      "exeSHA256": "f4b46809b891e814136f5f61e621472692d1c6cbde39a455c4c8f66703aa9c3c",
+      "dllSHA256": "b6a31c368549436f9887e06d3b75dc3c6fa7d30a2d6061a817d98f60260438b9",
+      "peakPrivate": 444735488,
+      "peakWorkingSet": 460673024,
+      "stop": false,
+      "exit": 0
+    }
+  ],
+  "provenance": {
+    "authoring": "Diagnostic product WPF view in external test host; isolated desktop; test sets WPF device's internal input source and logical pointer position. Events raised on actual viewport; no physical/device/OS pointer.",
+    "delivery": "Unmodified ordinary Release EXE on a byte-for-byte copy of the pre-confirmation diagnostic-saved file and copied isolated workflow project; fresh loopback service and actual separate desktop Chrome.",
+    "exactPaintedControl": "Exact independent ordinary quick export of this specific saved diagnostic-routed brush shape; not the separate programmatic Core fixture.",
+    "diagnosticSourceCommit": "1a87c4b7ad1769221369d7af807ce2b0e662c79d",
+    "diagnosticAssemblyVersion": "2.3.0.0",
+    "diagnosticProductDLL": "f07877728cd729fac21e056ae515619a2c70eee6bb450da23941a435eb003cc8",
+    "diagnosticSavedFileSHA256": "f4349335d72720f51f76272db17b10e07a90d35f19a3bdf7bf276cb09b0f3635",
+    "initiallyHadMask": false,
+    "donorUnchanged": true
+  },
+  "brush": {
+    "exposureEV": 1.25,
+    "stroke": {
+      "points": [
+        {
+          "x": 0.240177909562639,
+          "y": 0.5005559673832468
+        },
+        {
+          "x": 0.3602668643439585,
+          "y": 0.5005559673832468
+        }
+      ],
+      "radius": 0.08,
+      "feather": 0.5,
+      "flow": 0.5,
+      "density": 1,
+      "erase": false
+    },
+    "sourceRGBMeans": {
+      "inside": [
+        77.0,
+        77.0,
+        77.0
+      ],
+      "outside": [
+        77.0,
+        77.0,
+        77.0
+      ],
+      "outsideRight": [
+        161.0,
+        161.0,
+        161.0
+      ]
+    }
+  }
+}
