@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "result": "PASS",
+  "scope": "Final candidate first-stroke customer delivery on synthetic JPEG; ordinary desktop processes and actual headless desktop Chrome.",
+  "sourceCommit": "a80436f49afb0144aa1150ff7ca6830c0fd00594",
+  "buildManifestSHA256": "25b80ffdfc8b2da2aca8b48f231ba6f08fdc57110ae585b44f9a326152cb1362",
+  "exeSHA256": "8fb740c18ef22aa1fff9d75f905862fff955adaf9e2c25744164e1d21dfb4a25",
+  "dllSHA256": "2e12721fbcfdadbec2856825e14e5cc2d9a25e5e2e36f56b46a31d6684636eac",
+  "sourceReceiptSHA256": "80f43c5c31af4ada73a3e2333a5cb0695676cdef9e6507bcaa62ef776132af9e",
+  "detailedReceiptSHA256": "23008c98571f9ea931e960d3fb54848b229f06ac582f670be30dde710f7b111e",
+  "fixture": {
+    "projectId": "e44e3f15-7263-4426-9ba3-d9556f85213b",
+    "targetId": "8c75eddb-5d43-415f-ba19-cba66ecd5e6c",
+    "activeEditVersionId": "f47b5470-e151-46ed-a8bd-94aa1c37e86f",
+    "photoAssetId": null,
+    "sourcePhotoSHA256": "f225f458908648a1c17925cbb9cd96988a43b24e15a94678c9231e3dcee2e507",
+    "sizePixels": [
+      960,
+      640
+    ],
+    "strokeCount": 1,
+    "pointCount": 9,
+    "orderedMasksSHA256": "ea71219af73ead34873a3a31a5c062ea02a8a1968e5d909cef80b87852a45116",
+    "frozenVersionSHA256": "e1d6e1a9e42b2cb5126564a3b2e4984dcccfa5858b3ef85c5862cdac46a7ed3a",
+    "savedWorkfileSHA256": "37a25bb0291e8fe26fc237aba6772d6fcf9edf0ea2ac195281220bb4c96fa9fd",
+    "syncedAndReopenedWorkfileSHA256": "1a422236576f5830cca40b4b9051617782d5f9b4420665523291efc0f8e596ee"
+  },
+  "customer": {
+    "albumId": "bd00f134-82c1-47b8-b3a5-9694d787d616",
+    "confirmedOnlineImageId": "7e427c42-b4aa-4492-88aa-020b8567ed65",
+    "locked": true,
+    "imageCount": 1,
+    "revision": 4,
+    "chromeVersion": "158.0.8127.38",
+    "servedJpegSHA256": "0dde6bb2e2a7e607b68984fb7b757e728d155a31eda8956e2cb82c910fc54704",
+    "canvasRGBASHA256": "7e3b041a2276564c95b88bfe11fc59ff05973f7f571b89907db34d1755574a97"
+  },
+  "roiCoordinates": "Source pixels, zero-based, half-open rectangles [left,top,right,bottom].",
+  "regions": {
+    "inside": {
+      "xyxy": [
+        264,
+        304,
+        312,
+        336
+      ],
+      "sourceMeanRGB": [
+        77.0,
+        77.0,
+        77.0
+      ],
+      "zeroExposureControlMeanRGB": [
+        77.0,
+        77.0,
+        77.0
+      ],
+      "paintedControlMeanRGB": [
+        94.0,
+        94.0,
+        94.0
+      ],
+      "servedJpegMeanRGB": [
+        94.0,
+        94.0,
+        94.0
+      ],
+      "browserCanvasMeanRGB": [
+        94,
+        94,
+        94
+      ]
+    },
+    "outsideRight": {
+      "xyxy": [
+        696,
+        304,
+        744,
+        336
+      ],
+      "sourceMeanRGB": [
+        161.0,
+        161.0,
+        161.0
+      ],
+      "zeroExposureControlMeanRGB": [
+        161.0,
+        161.0,
+        161.0
+      ],
+      "paintedControlMeanRGB": [
+        161.0,
+        161.0,
+        161.0
+      ],
+      "servedJpegMeanRGB": [
+        161.0,
+        161.0,
+        161.0
+      ],
+      "browserCanvasMeanRGB": [
+        161,
+        161,
+        161
+      ]
+    },
+    "outsideLeft": {
+      "xyxy": [
+        140,
+        132,
+        180,
+        167
+      ],
+      "sourceMeanRGB": [
+        77.0,
+        77.0,
+        77.0
+      ],
+      "zeroExposureControlMeanRGB": [
+        77.0,
+        77.0,
+        77.0
+      ],
+      "paintedControlMeanRGB": [
+        77.0,
+        77.0,
+        77.0
+      ],
+      "servedJpegMeanRGB": [
+        77.0,
+        77.0,
+        77.0
+      ],
+      "browserCanvasMeanRGB": [
+        77,
+        77,
+        77
+      ]
+    }
+  },
+  "ordinaryControlOrigins": {
+    "painted": {
+      "managedTaskId": "395ced2d-c101-4e62-ad2d-85c62b52d68a",
+      "editVersionId": "f47b5470-e151-46ed-a8bd-94aa1c37e86f",
+      "sourceHash": "f225f458908648a1c17925cbb9cd96988a43b24e15a94678c9231e3dcee2e507",
+      "jpegSHA256": "78f7a4d56a1848f3970005d75dc2fd71281811f43b00482b411cd80dd10a45be"
+    },
+    "clean": {
+      "managedTaskId": "9722406d-d157-4da7-bd60-c44c4d819e93",
+      "editVersionId": "f7d57c52-1d5f-45d0-80fd-d793bf2abc66",
+      "sourceHash": "f225f458908648a1c17925cbb9cd96988a43b24e15a94678c9231e3dcee2e507",
+      "jpegSHA256": "dda716c3ce5dfeaacfc22478f96bb379684b6edd2a0a08d90f08a44ce2347374"
+    }
+  },
+  "ordinaryExports": [
+    {
+      "phase": "first",
+      "taskId": "6f75592f-1650-4851-bca6-b9782f4f0b92",
+      "fileSHA256": "78f7a4d56a1848f3970005d75dc2fd71281811f43b00482b411cd80dd10a45be",
+      "wholeImageMaxAbsErrorRGB": [
+        0,
+        0,
+        0
+      ],
+      "sampledPeakPrivateBytes": 440156160,
+      "osPeakWorkingSetBytes": 483311616,
+      "exitCode": 0,
+      "guardTriggered": false
+    },
+    {
+      "phase": "second",
+      "taskId": "9aac528e-5c2f-4101-87db-6d6d1763cd7b",
+      "fileSHA256": "78f7a4d56a1848f3970005d75dc2fd71281811f43b00482b411cd80dd10a45be",
+      "wholeImageMaxAbsErrorRGB": [
+        0,
+        0,
+        0
+      ],
+      "sampledPeakPrivateBytes": 437555200,
+      "osPeakWorkingSetBytes": 462688256,
+      "exitCode": 0,
+      "guardTriggered": false
+    }
+  ],
+  "guardLimitBytes": 2147483648,
+  "distinctProcesses": true,
+  "limits": {
+    "physicalInputTested": false,
+    "realMobileDeviceTested": false,
+    "largeImageStressTestedByThisReceipt": false,
+    "fullNoMaskCustomerWorkflowRerunOnFinal": false,
+    "noMaskHistoricalComparisonSource": "eea0cb725ffae7973520429e3066f83c8349972c",
+    "noMaskHistoricalComparisonReceiptSHA256": "f68a4c40fb0b01b003070818b1038b9229e6172024bd416d294269a9cf624acc"
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "a80436f49afb0144aa1150ff7ca6830c0fd00594",
+  "status": "LAUNCHER_SMOKE_PASS_PHYSICAL_INPUT_NOT_RUN",
+  "entry": {
+    "userFacingShortcut": "打开光镜画笔验收.lnk",
+    "shortcutTargetFilename": "Start-Photographer.cmd",
+    "identityFilesSHA256": {
+      "Start-Photographer.cmd": "74b9df2224a1385e17a925278f20f3a5ca04285c8dade25fe702f6a036e44e94",
+      "start.ps1": "1e419286d0a6e93f88957cbc97b82617b8e638b908104c4a4821d535a309cc48",
+      "打开光镜画笔验收.lnk": "bfebe8d1c0618e7f4c10fce0b3a518e1402c7a4b5ff98e4c5f1b8d8eaee8e0bd"
+    },
+    "exeSHA256": "8fb740c18ef22aa1fff9d75f905862fff955adaf9e2c25744164e1d21dfb4a25",
+    "dllSHA256": "2e12721fbcfdadbec2856825e14e5cc2d9a25e5e2e36f56b46a31d6684636eac",
+    "sourceImageSHA256": "f225f458908648a1c17925cbb9cd96988a43b24e15a94678c9231e3dcee2e507",
+    "sourceImageSizePixels": [
+      960,
+      640
+    ],
+    "fieldWorkfileLeftUnused": true
+  },
+  "launcherTest": {
+    "method": "Byte-identical CMD and PowerShell scripts on a throwaway private Windows desktop, isolated synthetic workfile and project root; verified the window belongs to the pinned candidate. Windows PowerShell computes identity using the built-in .NET SHA-256 implementation.",
+    "title": "Kitao Studio 光镜",
+    "workspaceProjectId": "e44e3f15-7263-4426-9ba3-d9556f85213b",
+    "activeTargetId": "8c75eddb-5d43-415f-ba19-cba66ecd5e6c",
+    "activeEditVersionId": "f47b5470-e151-46ed-a8bd-94aa1c37e86f",
+    "displayDPI": 144,
+    "exposureEV": 1.25,
+    "initialStrokeCount": 0,
+    "strokeCountAfterClose": 0,
+    "afterBTool": "画笔 · 局部蒙版",
+    "afterBFeedback": "在照片上拖动画笔，松手应用局部曝光。",
+    "closedNormally": true,
+    "launcherExitCode": 0,
+    "guardLimitBytes": 2147483648,
+    "physicalInput": false,
+    "runs": [
+      {
+        "moduleSearchPathEnvironment": "native child inherits unmodified Codex PowerShell 7 module path",
+        "driverExitCode": 0,
+        "rawGuardSHA256": "f1307e4a97aa419ef1f6b5c67dc5d1246fb5ef797ae7d5214ffa6e18df12614d",
+        "guard": {
+          "exitCode": 0,
+          "guardReached": false,
+          "samples": 227,
+          "peakPrivateBytes": 439963648,
+          "peakWorkingSetBytes": 404414464
+        }
+      },
+      {
+        "moduleSearchPathEnvironment": "system Windows PowerShell module search path",
+        "driverExitCode": 0,
+        "rawGuardSHA256": "e7d847f23a459a2777cb86ebb5afa8e17fde0e9f2c0324036d3a66b4d96b58f1",
+        "guard": {
+          "exitCode": 0,
+          "guardReached": false,
+          "samples": 221,
+          "peakPrivateBytes": 441524224,
+          "peakWorkingSetBytes": 404668416
+        }
+      }
+    ],
+    "rawLauncherReceiptSHA256": "9f8bf3f1d384cb6b4c23e8f67f14b589e338695fb1bb9f3913f1ded5d6d9e60b",
+    "explorerDoubleClickTested": false
+  },
+  "realPhotoSplit": {
+    "previousPresetCommit": "923cab0aff1a899d27e699b2b7dca43fc1a47734",
+    "previousExeSource": "a4a56567fc74eedbc948f30fb4ccad80548f54f7",
+    "previousExitSHA256": "bfc871c31f4133e180fad7e3a6fba1ac85be0e93a8e1471dc6df5aacf5458116",
+    "previousExitSummary": {
+      "exitCode": 0,
+      "stop": null,
+      "peakPrivateBytes": 1723293696,
+      "osPeakWorkingSetBytes": 1612718080,
+      "samples": 2853454,
+      "maxSampleGapMs": 1045.1,
+      "forcedGc": false
+    },
+    "previousBoundWorkfileChanged": true,
+    "currentBoundWorkfileSHA256": "97b18f5d7f43f97006fe94d43f0918e246ff90a632419d4282656e429ccfe28c",
+    "verifiedFrozenSingleTargetWorkfileSHA256": "c07bc6c339f31105a1724f5753a19514dee24a30bde2955bb2e0959b10bd8c98",
+    "previousWorkfileTargetCount": 1,
+    "currentBoundTargetCount": 2,
+    "physicalInput": false,
+    "status": "WAITING_FOR_PHOTOGRAPHER; OLD PRESET MUST NOT BE REUSED IN PLACE"
+  },
+  "mobileDemonstration": {
+    "receiptCommit": "13ae3b6ab8417a4c8726e2636987fa37196c5e99",
+    "shortcutFilename": "打开手机演示入口.lnk",
+    "reusedExistingQrCodes": true,
+    "customerLinksIncluded": false
+  },
+  "alpha7IV": {
+    "newTransferReadyEvidence": false,
+    "physicalShutterTested": false
+  },
+  "legacyAlbumRelink": "AWAITING_REVIEW"
+}

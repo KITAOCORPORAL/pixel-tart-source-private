@@ -1,0 +1,593 @@
+{
+  "schemaVersion": 1,
+  "scope": "Synthetic JPEG, ordinary complete Windows EXEs on private noninput Windows desktops. Product-owned native mouse capture, targeted Windows input and real UI Automation; no physical input and no editor insertion API.",
+  "build": {
+    "sourceCommit": "a80436f49afb0144aa1150ff7ca6830c0fd00594",
+    "productVersion": "2.3.0-exposure-brush-candidate+a80436f49afb0144aa1150ff7ca6830c0fd00594",
+    "configuration": "Release win-x64 self-contained",
+    "exposureBrushCandidateBuild": true,
+    "wholeAppDiagnosticBuild": false,
+    "photographerTrialBuild": false,
+    "exeSHA256": "8fb740c18ef22aa1fff9d75f905862fff955adaf9e2c25744164e1d21dfb4a25",
+    "dllSHA256": "2e12721fbcfdadbec2856825e14e5cc2d9a25e5e2e36f56b46a31d6684636eac",
+    "coreSHA256": "94d70e84591372cba6118039692293460d96626aec9596e38aa9e29a28636c16"
+  },
+  "productDefaultBuild": {
+    "sourceCommit": "a80436f49afb0144aa1150ff7ca6830c0fd00594",
+    "productVersion": "2.3.0+a80436f49afb0144aa1150ff7ca6830c0fd00594",
+    "configuration": "Release win-x64 self-contained",
+    "exposureBrushCandidateBuild": false,
+    "wholeAppDiagnosticBuild": false,
+    "photographerTrialBuild": false,
+    "exeSHA256": "2543c1319c62133a9177556b3f565fb42328fb692f9bbde9b6f76b468bbf3856",
+    "dllSHA256": "d3513d48750e54137f020b4339bd46f6069ee4e9b12503a46bec95707016ac49",
+    "coreSHA256": "7465dd75461f32b9c0213ca6a438588e4196be8f71f715936914a7e0b3b30893"
+  },
+  "rawReceiptsSHA256": {
+    "buildIdentity": "25b80ffdfc8b2da2aca8b48f231ba6f08fdc57110ae585b44f9a326152cb1362",
+    "defaultBuildIdentity": "5fbbebbbbcf2271945ec56bc8df6cd5df375340a8e44e192acba499e5f094077",
+    "containerAndStroke": "daa5926989bfde6047fbd95bfb39125abad9f148ee5f6aa13b1ade98bd8bc096",
+    "focusOutsideAndZoom": "ad78c59e02159f462d12750a5110d8650b9cc303015e2fce02bc6638a4340302",
+    "lightTableInterruption": "12f61320394a1264512403cf437df67e490304010c185bf0156beb613621b4ea",
+    "defaultFeedback": "cc6d04be251e6fdd1fd05f7c557e7d1fe117fa5a17b50b0a70aa83b736531804",
+    "defaultExit": "a6b98cf63f19f7042cf9e2698776307774a390d9a5e1f7886e7303e2a3991c38",
+    "historicalBeforeAndEarlierCandidate": "f7ac5d6fa5f1107c1dd384f0ac397df3e490bc78025a8e4ded1c94d0c6f86cf3"
+  },
+  "syntheticFixture": {
+    "fixture": "synthetic only",
+    "inputDimensions": [
+      960,
+      640
+    ],
+    "decodedRgbSha256": "aa98741583606cb1fcdbf10ee8ec9e63a90e25d6152f52984ead6b4c719ce9e2",
+    "decodedRgbIdentical": true,
+    "jpeg": {
+      "filename": "brush-source.jpg",
+      "sha256": "f225f458908648a1c17925cbb9cd96988a43b24e15a94678c9231e3dcee2e507",
+      "magic": "ffd8ffe000104a46"
+    },
+    "disguisedPng": {
+      "filename": "png-as-jpg.jpg",
+      "sha256": "562988cdd724f966c03c873b74cffaed20c54b71bf5c2743945a937d6245f08d",
+      "magic": "89504e470d0a1a0a",
+      "sourceNameSuppliedToProduct": "FRAME.jpg",
+      "container": "PNG"
+    }
+  },
+  "firstStroke": {
+    "case": {
+      "product": {
+        "source": "2.3.0-exposure-brush-candidate+a80436f49afb0144aa1150ff7ca6830c0fd00594",
+        "exeSha256": "8fb740c18ef22aa1fff9d75f905862fff955adaf9e2c25744164e1d21dfb4a25",
+        "desktopDllSha256": "2e12721fbcfdadbec2856825e14e5cc2d9a25e5e2e36f56b46a31d6684636eac",
+        "exitCode": 0,
+        "guardTriggered": false,
+        "privatePeakBytes": 594685952,
+        "osPeakWorkingSetBytes": 624025600,
+        "observations": 1193
+      },
+      "sourceFilename": "FRAME.jpg",
+      "normalizedExtension": ".jpg",
+      "container": "JPEG",
+      "actualSourceSha256": "f225f458908648a1c17925cbb9cd96988a43b24e15a94678c9231e3dcee2e507",
+      "persistedTargetAndVersionSourceSha256": "f225f458908648a1c17925cbb9cd96988a43b24e15a94678c9231e3dcee2e507",
+      "decodedRgbSha256": "aa98741583606cb1fcdbf10ee8ec9e63a90e25d6152f52984ead6b4c719ce9e2",
+      "workflowProjectId": "e44e3f15-7263-4426-9ba3-d9556f85213b",
+      "targetId": "8c75eddb-5d43-415f-ba19-cba66ecd5e6c",
+      "variantId": "f47b5470-e151-46ed-a8bd-94aa1c37e86f",
+      "exposureEV": 1.25,
+      "visibleOnB": "在照片上拖动画笔，松手应用局部曝光。",
+      "visibleOnDown": "正在绘制局部曝光。松手应用。",
+      "visibleOnUp": "已应用 1 笔局部曝光。可撤销。",
+      "captureSequence": [
+        false,
+        true,
+        false
+      ],
+      "savedStrokes": 1,
+      "savedPoints": 9,
+      "openedAndSaved": true,
+      "physicalMouse": false
+    },
+    "windowDPI": 144,
+    "requestedSourceLineXYXY": [
+      230,
+      320,
+      346,
+      320
+    ],
+    "normalizedSourceMask": {
+      "Strokes": [
+        {
+          "Points": [
+            {
+              "X": 0.23997233748271085,
+              "Y": 0.4989626556016597
+            },
+            {
+              "X": 0.2551867219917012,
+              "Y": 0.4989626556016597
+            },
+            {
+              "X": 0.27040110650069155,
+              "Y": 0.4989626556016597
+            },
+            {
+              "X": 0.2856154910096818,
+              "Y": 0.4989626556016597
+            },
+            {
+              "X": 0.3008298755186722,
+              "Y": 0.4989626556016597
+            },
+            {
+              "X": 0.3153526970954357,
+              "Y": 0.4989626556016597
+            },
+            {
+              "X": 0.33056708160442594,
+              "Y": 0.4989626556016597
+            },
+            {
+              "X": 0.34578146611341626,
+              "Y": 0.4989626556016597
+            },
+            {
+              "X": 0.36099585062240663,
+              "Y": 0.4989626556016597
+            }
+          ],
+          "Radius": 0.08,
+          "Feather": 0.5,
+          "Flow": 0.5,
+          "Density": 1,
+          "Erase": false
+        }
+      ],
+      "Inverted": false,
+      "Version": 1
+    },
+    "before": {
+      "Project": "e44e3f15-7263-4426-9ba3-d9556f85213b",
+      "Target": "8c75eddb-5d43-415f-ba19-cba66ecd5e6c",
+      "Selected": true,
+      "Version": "f47b5470-e151-46ed-a8bd-94aa1c37e86f",
+      "Exposure": 1.25,
+      "Opacity": 1,
+      "CompositeVersion": 0,
+      "Mask": null,
+      "SourceHash": "f225f458908648a1c17925cbb9cd96988a43b24e15a94678c9231e3dcee2e507"
+    },
+    "undo": {
+      "Project": "e44e3f15-7263-4426-9ba3-d9556f85213b",
+      "Target": "8c75eddb-5d43-415f-ba19-cba66ecd5e6c",
+      "Selected": true,
+      "Version": "f47b5470-e151-46ed-a8bd-94aa1c37e86f",
+      "Exposure": 1.25,
+      "Opacity": 1,
+      "CompositeVersion": 0,
+      "Mask": null,
+      "SourceHash": "f225f458908648a1c17925cbb9cd96988a43b24e15a94678c9231e3dcee2e507"
+    },
+    "redoAndReopenMatchCompleteAfterState": true,
+    "exactOrderedMasksSHA256": "ea71219af73ead34873a3a31a5c062ea02a8a1968e5d909cef80b87852a45116",
+    "savedWorkfileSHA256": "37a25bb0291e8fe26fc237aba6772d6fcf9edf0ea2ac195281220bb4c96fa9fd",
+    "originalSourceUnchangedSHA256": "f225f458908648a1c17925cbb9cd96988a43b24e15a94678c9231e3dcee2e507",
+    "reopenedProcess": {
+      "source": "2.3.0-exposure-brush-candidate+a80436f49afb0144aa1150ff7ca6830c0fd00594",
+      "exeSha256": "8fb740c18ef22aa1fff9d75f905862fff955adaf9e2c25744164e1d21dfb4a25",
+      "desktopDllSha256": "2e12721fbcfdadbec2856825e14e5cc2d9a25e5e2e36f56b46a31d6684636eac",
+      "exitCode": 0,
+      "guardTriggered": false,
+      "privatePeakBytes": 452268032,
+      "osPeakWorkingSetBytes": 460775424,
+      "observations": 328
+    },
+    "controlProcess": {
+      "source": "2.3.0-exposure-brush-candidate+a80436f49afb0144aa1150ff7ca6830c0fd00594",
+      "exeSha256": "8fb740c18ef22aa1fff9d75f905862fff955adaf9e2c25744164e1d21dfb4a25",
+      "desktopDllSha256": "2e12721fbcfdadbec2856825e14e5cc2d9a25e5e2e36f56b46a31d6684636eac",
+      "exitCode": 0,
+      "guardTriggered": false,
+      "privatePeakBytes": 476901376,
+      "osPeakWorkingSetBytes": 547700736,
+      "observations": 777
+    },
+    "outputsSHA256": {
+      "painted": "78f7a4d56a1848f3970005d75dc2fd71281811f43b00482b411cd80dd10a45be",
+      "reopened": "78f7a4d56a1848f3970005d75dc2fd71281811f43b00482b411cd80dd10a45be",
+      "clean": "dda716c3ce5dfeaacfc22478f96bb379684b6edd2a0a08d90f08a44ce2347374",
+      "wholeImageExposure": "bc00e5f7c73b5db3b10dc3695613ea2a6ba071a423a58fa123ed212f726c7d5f"
+    },
+    "roiCoordinates": "Zero-based, half-open source pixel rectangles [left,top,right,bottom].",
+    "pixelRegions": {
+      "inside": {
+        "box": [
+          264,
+          304,
+          312,
+          336
+        ],
+        "meanRGB": {
+          "painted": [
+            94.0,
+            94.0,
+            94.0
+          ],
+          "reopened": [
+            94.0,
+            94.0,
+            94.0
+          ],
+          "clean": [
+            77.0,
+            77.0,
+            77.0
+          ],
+          "wholeImageExposure": [
+            111.0,
+            111.0,
+            111.0
+          ]
+        },
+        "absoluteMaxVsClean": [
+          17,
+          17,
+          17
+        ]
+      },
+      "outside-light": {
+        "box": [
+          696,
+          304,
+          744,
+          336
+        ],
+        "meanRGB": {
+          "painted": [
+            161.0,
+            161.0,
+            161.0
+          ],
+          "reopened": [
+            161.0,
+            161.0,
+            161.0
+          ],
+          "clean": [
+            161.0,
+            161.0,
+            161.0
+          ],
+          "wholeImageExposure": [
+            199.0,
+            199.0,
+            199.0
+          ]
+        },
+        "absoluteMaxVsClean": [
+          0,
+          0,
+          0
+        ]
+      },
+      "outside-dark": {
+        "box": [
+          264,
+          424,
+          312,
+          456
+        ],
+        "meanRGB": {
+          "painted": [
+            77.0,
+            77.0,
+            77.0
+          ],
+          "reopened": [
+            77.0,
+            77.0,
+            77.0
+          ],
+          "clean": [
+            77.0,
+            77.0,
+            77.0
+          ],
+          "wholeImageExposure": [
+            111.0,
+            111.0,
+            111.0
+          ]
+        },
+        "absoluteMaxVsClean": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "finalInteraction": {
+    "scope": "Final opt-in non-diagnostic complete Windows EXE, isolated noninput desktop, private synthetic image only. UI Automation and window-targeted Windows mouse/key messages. No SendInput or physical user input. Native capture/focus read from product GUI thread. Temporary joined input-queue L-button state only while hand-panning, restored. Product source and original first-stroke workfile untouched.",
+    "sourceCommit": "a80436f49afb0144aa1150ff7ca6830c0fd00594",
+    "productVersion": "2.3.0-exposure-brush-candidate+a80436f49afb0144aa1150ff7ca6830c0fd00594",
+    "exeSha256": "8fb740c18ef22aa1fff9d75f905862fff955adaf9e2c25744164e1d21dfb4a25",
+    "dllSha256": "2e12721fbcfdadbec2856825e14e5cc2d9a25e5e2e36f56b46a31d6684636eac",
+    "testDriverSha256": "5b6e9395323cbd488893d10a6956b9a22279e21b01123d1589b694f51867af73",
+    "windowDpi": 144,
+    "sourceJpegSize": [
+      960,
+      640
+    ],
+    "sourceJpegSha256": "f225f458908648a1c17925cbb9cd96988a43b24e15a94678c9231e3dcee2e507",
+    "seedFirstStrokeFileSha256": "37a25bb0291e8fe26fc237aba6772d6fcf9edf0ea2ac195281220bb4c96fa9fd",
+    "activeEditVersionId": "f47b5470-e151-46ed-a8bd-94aa1c37e86f",
+    "studioTargetId": "8c75eddb-5d43-415f-ba19-cba66ecd5e6c",
+    "projectId": "e44e3f15-7263-4426-9ba3-d9556f85213b",
+    "exposureEV": 1.25,
+    "focusLoss": {
+      "checkedTargetHeldNativeCaptureBeforeFocusChange": true,
+      "focusChangedToSeparatePrivateTestWindow": true,
+      "nativeCaptureHandleAfterFocusLost": 0,
+      "visibleAfterFocusLost": "画笔操作已取消，本笔未应用。",
+      "exactFormerStrokeStateUnchanged": true,
+      "savedCountBeforeAfter": [
+        1,
+        1
+      ]
+    },
+    "outsideRelease": {
+      "nativeCaptureAfterDown": true,
+      "nativeCaptureAfterLeavingPhoto": false,
+      "nativeCaptureAfterUp": false,
+      "visibleFeedback": "已应用 1 笔（截至照片边界）。可撤销。",
+      "savedCountBeforeAfter": [
+        1,
+        2
+      ],
+      "lastStrokeSourcePoints": [
+        {
+          "X": 0.5006915629322268,
+          "Y": 0.4994813278008298
+        },
+        {
+          "X": 0.5318118948824343,
+          "Y": 0.4994813278008298
+        }
+      ],
+      "earlierStrokeUnchanged": true
+    },
+    "remap": {
+      "fitInitiallyInvoked": true,
+      "zoomMultiplierPerClick": 1.25,
+      "zoomClickCount": 3,
+      "zoomRelativeToFit": 1.953125,
+      "handPanPhysicalPixels": [
+        144,
+        60
+      ],
+      "handCaptured": true,
+      "expectedBrushStartNormalized": [
+        0.44904768486523844,
+        0.468154803040774
+      ],
+      "actualBrushStartNormalized": [
+        0.4493665283540802,
+        0.4678672199170124
+      ],
+      "absoluteSourcePixelError": [
+        0.30608974928808763,
+        0.18405319920741903
+      ],
+      "actualStroke": [
+        {
+          "X": 0.4493665283540802,
+          "Y": 0.4678672199170124
+        },
+        {
+          "X": 0.4617593360995851,
+          "Y": 0.4678672199170124
+        }
+      ],
+      "savedCountBeforeAfter": [
+        2,
+        3
+      ],
+      "previousTwoStrokesUnchanged": true,
+      "fitInvokedAgainBeforeNormalClose": true
+    },
+    "processGuard": {
+      "exitCode": 0,
+      "guardTriggered": false,
+      "privatePeakBytes": 643006464,
+      "osPeakWorkingSetBytes": 595664896,
+      "observations": 907
+    }
+  },
+  "switchToLightTable": {
+    "source": "2.3.0-exposure-brush-candidate+a80436f49afb0144aa1150ff7ca6830c0fd00594",
+    "dllSHA256": "2e12721fbcfdadbec2856825e14e5cc2d9a25e5e2e36f56b46a31d6684636eac",
+    "exeSHA256": "8fb740c18ef22aa1fff9d75f905862fff955adaf9e2c25744164e1d21dfb4a25",
+    "method": "targeted native WPF HWND WM_MOUSE messages with capture; private joined keyboard queue Ctrl modifier, native L key down/up then restored; visible table and return button",
+    "visibleDuringDraft": "正在绘制局部曝光。松手应用。",
+    "keyboardSwitch": "Ctrl+L while product captured entire pointer gesture and before button up",
+    "visibleTableAndReturnObserved": true,
+    "nativeCaptureDuringStroke": true,
+    "nativeCaptureAfterSwitch": false,
+    "visibleAfterReturning": "画笔操作已取消，本笔未应用。",
+    "targetId": "8c75eddb-5d43-415f-ba19-cba66ecd5e6c",
+    "versionId": "f47b5470-e151-46ed-a8bd-94aa1c37e86f",
+    "strokeCountBeforeAfter": [
+      1,
+      1
+    ],
+    "exactOrderedMaskAndOtherEditStateUnchanged": true,
+    "normalExit": {
+      "ExitCode": 0,
+      "stop": false,
+      "samples": 482,
+      "peakPrivateBytes": 444604416,
+      "osPeakWorkingSetBytes": 414171136
+    },
+    "physicalInput": false
+  },
+  "disguisedPngBefore": {
+    "product": {
+      "source": "2.3.0-exposure-brush-candidate+eea0cb725ffae7973520429e3066f83c8349972c",
+      "exeSha256": "40ff880e2956e2226d72ec9d867feba1b70445b0c7f9fd8e88c49d6ad90db881",
+      "desktopDllSha256": "6f7d97beef198b7041c8e60e4d722fe39e6505489937042deb575df55689eae7",
+      "exitCode": 0,
+      "guardTriggered": false,
+      "privatePeakBytes": 591679488,
+      "osPeakWorkingSetBytes": 583856128,
+      "observations": 751
+    },
+    "sourceFilename": "FRAME.jpg",
+    "normalizedExtension": ".jpg",
+    "container": "PNG",
+    "actualSourceSha256": "562988cdd724f966c03c873b74cffaed20c54b71bf5c2743945a937d6245f08d",
+    "persistedTargetAndVersionSourceSha256": "562988cdd724f966c03c873b74cffaed20c54b71bf5c2743945a937d6245f08d",
+    "decodedRgbSha256": "aa98741583606cb1fcdbf10ee8ec9e63a90e25d6152f52984ead6b4c719ce9e2",
+    "workflowProjectId": "d4a3e3b6-59df-42a4-afcb-30c4aa2a3dfe",
+    "targetId": "00228093-0a6c-457f-8b58-979877690ce4",
+    "variantId": "89e4c373-ff08-43f6-b076-06739bd282cf",
+    "exposureEV": 1.25,
+    "visibleOnB": "在照片上拖动画笔，松手应用局部曝光。",
+    "visibleOnDown": "正在绘制局部曝光。松手应用。",
+    "visibleOnUp": "已应用 1 笔局部曝光。可撤销。",
+    "captureSequence": [
+      false,
+      true,
+      false
+    ],
+    "savedStrokes": 1,
+    "savedPoints": 9,
+    "openedAndSaved": true,
+    "physicalMouse": false
+  },
+  "disguisedPngAfter": {
+    "product": {
+      "source": "2.3.0-exposure-brush-candidate+a80436f49afb0144aa1150ff7ca6830c0fd00594",
+      "exeSha256": "8fb740c18ef22aa1fff9d75f905862fff955adaf9e2c25744164e1d21dfb4a25",
+      "desktopDllSha256": "2e12721fbcfdadbec2856825e14e5cc2d9a25e5e2e36f56b46a31d6684636eac",
+      "exitCode": 0,
+      "guardTriggered": false,
+      "privatePeakBytes": 478056448,
+      "osPeakWorkingSetBytes": 466497536,
+      "observations": 952
+    },
+    "sourceFilename": "FRAME.jpg",
+    "normalizedExtension": ".jpg",
+    "container": "PNG",
+    "actualSourceSha256": "562988cdd724f966c03c873b74cffaed20c54b71bf5c2743945a937d6245f08d",
+    "persistedTargetAndVersionSourceSha256": "562988cdd724f966c03c873b74cffaed20c54b71bf5c2743945a937d6245f08d",
+    "decodedRgbSha256": "aa98741583606cb1fcdbf10ee8ec9e63a90e25d6152f52984ead6b4c719ce9e2",
+    "workflowProjectId": "3e9851ff-e581-4d23-89a0-e4f765785fcc",
+    "targetId": "3c286f13-1b2e-4bb5-940b-35c67473d797",
+    "variantId": "ef263aa5-9dc7-497f-bb49-e1d8cd9897cf",
+    "exposureEV": 1.25,
+    "visibleOnB": "请打开 JPEG 的可编辑变体再使用曝光画笔。",
+    "visibleOnDown": "请打开 JPEG 的可编辑变体再使用曝光画笔。",
+    "visibleOnUp": "请打开 JPEG 的可编辑变体再使用曝光画笔。",
+    "captureSequence": [
+      false,
+      false,
+      false
+    ],
+    "savedStrokes": 0,
+    "savedPoints": 0,
+    "openedAndSaved": true,
+    "physicalMouse": false
+  },
+  "releaseDefaultFeedback": {
+    "triggerKeys": "B from the photo-area comparison control",
+    "bText": "此版本不能新画局部蒙版。已有笔迹仍可预览和导出。",
+    "bTool": "选择",
+    "initialTool": "选择",
+    "buttonText": "此版本不能新画局部蒙版。已有笔迹仍可预览和导出。",
+    "clickTool": "选择",
+    "afterImageClick": null,
+    "hintWidth": 396,
+    "hintHeight": 21,
+    "existingExposureEV": 1.25,
+    "activeVariant": "1e88422d-25a2-4274-92d0-d34ed924c7d2",
+    "newMaskWritten": false,
+    "physicalInput": false
+  },
+  "releaseDefaultExit": {
+    "ExitCode": 0,
+    "stop": false,
+    "samples": 581,
+    "peakPrivateBytes": 589033472,
+    "osPeakWorkingSetBytes": 538615808
+  },
+  "historicalOrdinaryBefore": {
+    "sourceCommit": "1a87c4b7ad1769221369d7af807ce2b0e662c79d",
+    "process": {
+      "exeSHA256": "f4b46809b891e814136f5f61e621472692d1c6cbde39a455c4c8f66703aa9c3c",
+      "desktopDllSHA256": "b6a31c368549436f9887e06d3b75dc3c6fa7d30a2d6061a817d98f60260438b9",
+      "version": "2.3.0+1a87c4b7ad1769221369d7af807ce2b0e662c79d",
+      "exit": 0,
+      "guardStopped": false,
+      "privatePeakBytes": 588988416,
+      "osPeakWorkingSetBytes": 523046912,
+      "samples": 469
+    },
+    "visibleToolAndControls": {
+      "tool": "画笔 · 局部蒙版",
+      "visibleHint": null,
+      "sizeEnabled": false,
+      "size": 0.08
+    },
+    "visibleHintAfterAttempt": null,
+    "savedStrokes": 0,
+    "nativeCaptureTaken": false,
+    "originOfOffscreenHintCheck": "historical ordinary WPF host; no visible hint in ordinary EXE"
+  },
+  "focusedWpfTestRuns": [
+    {
+      "group": "R53DarkroomStageATests",
+      "configuration": "candidate",
+      "passed": 13,
+      "total": 13,
+      "failed": 0,
+      "trxSHA256": "4fe46bd73d7283c882e7574f27a185b7cfa56e3c76742a260ce793bf5a8cde00"
+    },
+    {
+      "group": "ConfirmedStudioSelectionTests",
+      "configuration": "default-off",
+      "passed": 5,
+      "total": 5,
+      "failed": 0,
+      "trxSHA256": "cdcd14540ae19ea262eb549012a7340d378f7cc95381d8e38e66b659d0228155"
+    },
+    {
+      "group": "CustomerConfirmedRenderTests",
+      "configuration": "default-off",
+      "passed": 3,
+      "total": 3,
+      "failed": 0,
+      "trxSHA256": "03a21db5216af5140d9c2ab51da9036f0ce65ad822fe147be75ba539f3f667e3"
+    },
+    {
+      "group": "R53DarkroomStageATests",
+      "configuration": "default-off",
+      "passed": 13,
+      "total": 13,
+      "failed": 0,
+      "trxSHA256": "e6bd13b151c6a4b490d870724a29c31b45e2ffcb4161412327d9ac970d197739"
+    },
+    {
+      "group": "RasterPreviewNativeCacheTests",
+      "configuration": "default-off",
+      "passed": 8,
+      "total": 8,
+      "failed": 0,
+      "trxSHA256": "d284b6372787b3a4594d6eb91b13c1d3ae0b7dfcc4d79a0873510b3a87f8249d"
+    }
+  ],
+  "releaseStatus": "ISOLATED_CANDIDATE_ONLY",
+  "physicalMouseStatus": "NOT_RUN",
+  "guardThresholdBytes": 2147483648
+}

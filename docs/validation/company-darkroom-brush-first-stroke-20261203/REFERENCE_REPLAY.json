@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "performedUtc": "2026-12-03T04:24:16.837549+00:00",
+  "status": "SCALAR_REPLAY_PASS; END_TO_END_STROKE_NOT_TESTED",
+  "input": "Synthetic scalar parameters only; no photograph or customer information.",
+  "productRepositoryHead": "a80436f49afb0144aa1150ff7ca6830c0fd00594",
+  "darktable": {
+    "pin": "be9171cf8bb2feab8bd115efd9b96a4ce7103039",
+    "upstreamBrushSourceSHA256": "64a6aec7736fc2aeec94e34044f44f3fa2cfa61f75e0ddc129583c1764a0fb7d",
+    "upstreamFalloffVerifiedInHarnessExceptRestrictQualifier": true,
+    "cli": "hardness density per stdin row; fixed ray (0,0) to (99,0), not a movable input stroke",
+    "cases": 15,
+    "samplesPerCase": 100,
+    "comparisonIndices": "0..98 inclusive as in archived comparator; sample 99 emitted but excluded",
+    "maxAbsDifferenceFromContinuousRadialFormula": 0.04000002899999994,
+    "all15ArchivedErrorMetricsReproduced": true,
+    "example": {
+      "input": [
+        0.75,
+        1
+      ],
+      "emitted_samples": 100,
+      "indices": [
+        0,
+        74,
+        75,
+        76,
+        80,
+        97,
+        98,
+        99
+      ],
+      "actual": [
+        1.0,
+        1.0,
+        0.959999979,
+        0.920000017,
+        0.75999999,
+        0.0799999833,
+        0.0400000215,
+        0.0
+      ],
+      "max_abs_error_0_through_98": 0.04000002899999994
+    }
+  },
+  "gimp": {
+    "pin": "a77e8fd05d3d08a58650531a3700100f6a3216b7",
+    "upstreamPaintAndEraseSourceUnchangedAtPin": true,
+    "cli": "mode previous_weight coverage opacity; isolated re-expression of scalar updates, not the GIMP paint engine",
+    "modes": [
+      "stipple",
+      "constant",
+      "erase"
+    ],
+    "cases": 144,
+    "grid": "3 modes x 4 previous weights x 4 coverages x 3 opacities",
+    "maxAbsDeltaFromArchivedOutputs": 0.0,
+    "maxAbsDeltaFromCorrespondingScalarExpressions": 0.0,
+    "examples": [
+      {
+        "input": [
+          0,
+          0.2,
+          0.75,
+          0.5
+        ],
+        "out": 0.5
+      },
+      {
+        "input": [
+          1,
+          0.2,
+          0.75,
+          0.5
+        ],
+        "out": 0.3125
+      },
+      {
+        "input": [
+          2,
+          0.2,
+          0.75,
+          0.5
+        ],
+        "out": 0.125
+      }
+    ],
+    "archivedNarrativeDiscrepancy": "MASK_REFERENCE.md says 192; archived JSON and generator contain 144, all 144 replayed."
+  },
+  "artifactsSHA256": {
+    "darktable-falloff.c": "a85c2d7003be861c374ec6d80eca2032da09faba8ec0b97a034bd69f37060449",
+    "darktable-falloff.exe": "40d0819d26500e78cf0f4264e70c8abafb932a6fe928bd6415e042e351b6877c",
+    "gimp-mask.c": "b2dd59e5fe0b505e0ae368dcb23f8d495a643b78ea765bdb95f31bf3b84c7c76",
+    "gimp-mask.exe": "6e3b1af6c239561b480d927c9b39f67a32ae748a25840e5b7d0ba17ab4ce7b1f",
+    "run_mask_references.py": "89976fd150d7cebf2a2b3cb9426da029ff32058e6d55196922d19ca43afe5ad3",
+    "MASK_REFERENCE_RESULT.json": "1d7e32e6193ba1b09f8f31e5eb47781d08ea84a1307fd0820601be13ee883d42"
+  },
+  "missingComparison": "Neither CLI accepts a user XY polyline with timing, image dimensions, source projection and stroke parameters and independently emits a complete 2D alpha raster. No same-path reference map for endpoints, turns, self-overlap, multi-stroke composition or transforms was computed. Pressure/dab behavior is outside product V1; no equivalence asserted. The absence of that comparison is a scope limitation, not measured color error or a camera calibration result.",
+  "rawReplayReceiptSHA256": "aa1a3c8a0877e28f9e18d02c7d2946f8c60e1e4435f1cbc3a0df196e575063e6"
+}
