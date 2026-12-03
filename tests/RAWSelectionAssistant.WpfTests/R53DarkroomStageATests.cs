@@ -104,6 +104,45 @@ namespace RAWSelectionAssistant.WpfTests;
     });
 
     [TestMethod]
+    public Task ExposureBrushDoesNotTakeOverGeneratedVariantUndoOrRedo() => RunSta(async () =>
+    {
+        EnsureTestApplication();
+        var root = Path.Combine(Path.GetTempPath(), "r53-exposure-brush-history-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(root);
+        try
+        {
+            using var vm = new ReferenceColorWorkspaceViewModel(new Dialogs(root));
+            await vm.LoadTargetAsync(Image(root, jpeg: true));
+            vm.Editor.SetToolParameter(Exposure, 1.25);
+            vm.Editor.SelectedAdjustmentNode = vm.Editor.ToolNode(ColorStudioNodeType.BasicTone);
+            var raster = vm.ActiveTarget!.ActiveEditVersionId!.Value;
+            if (TetherReferenceModeViewModel.ExposureBrushCandidateAvailable)
+                Assert.IsNotNull(vm.GetExposureBrushTarget(out _), "An ordinary editable JPEG exposure fits the candidate");
+            await vm.ApplySrgbExposureCommand.ExecuteAsync(null);
+            var generated = vm.ActiveTarget.ActiveEditVersionId!.Value;
+            Assert.AreNotEqual(raster, generated, "The competing history must be populated by a real completed edit");
+            await vm.SwitchEditVersionAsync(raster);
+            vm.Editor.SelectedAdjustmentNode = vm.Editor.ToolNode(ColorStudioNodeType.BasicTone);
+            Assert.IsNull(vm.GetExposureBrushTarget(out var reason));
+            if (TetherReferenceModeViewModel.ExposureBrushCandidateAvailable) StringAssert.Contains(reason, "生成变体的撤销或重做记录");
+            await vm.PhotoGradeUndoCommand.ExecuteAsync(null);
+            Assert.AreEqual(raster, vm.ActiveTarget.ActiveEditVersionId);
+            Assert.IsNull(vm.GetExposureBrushTarget(out reason));
+            if (TetherReferenceModeViewModel.ExposureBrushCandidateAvailable) StringAssert.Contains(reason, "生成变体的撤销或重做记录");
+
+            var path = Path.Combine(root, "history.ptstudio.json");
+            await vm.SaveSessionAsync(path);
+            using var reopened = new ReferenceColorWorkspaceViewModel(new Dialogs(root));
+            await reopened.LoadSessionAsync(path);
+            reopened.Editor.SelectedAdjustmentNode = reopened.Editor.ToolNode(ColorStudioNodeType.BasicTone);
+            Assert.AreEqual(raster, reopened.ActiveTarget!.ActiveEditVersionId);
+            Assert.IsTrue(reopened.ActiveTarget.EditVersions.Any(v => v.Id == generated), "Reopen retains the generated variant");
+            if (TetherReferenceModeViewModel.ExposureBrushCandidateAvailable) Assert.IsNotNull(reopened.GetExposureBrushTarget(out _));
+        }
+        finally { Directory.Delete(root, true); }
+    });
+
+    [TestMethod]
     public Task WideInspectorOpensOwnedNonmodalWithoutMovingImageAndReopens() => RunSta(async () =>
     {
         EnsureTestApplication();

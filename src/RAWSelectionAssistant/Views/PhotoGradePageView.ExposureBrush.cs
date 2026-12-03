@@ -11,6 +11,7 @@ public partial class PhotoGradePageView
         Rect ImageRect, Size ViewportSize, int PointLimit, List<StudioMaskPoint> Points);
 
     private ExposureBrushGesture? exposureBrushGesture;
+    private const string BrushPreviewPending = "请等调整后单图预览就绪，再绘制局部曝光。";
 
     private void SetBrushFeedback(string? text)
     {
@@ -32,6 +33,11 @@ public partial class PhotoGradePageView
 
         var target = model.GetExposureBrushTarget(out var reason);
         var count = target?.Node.LocalMask?.Strokes.Count ?? 0;
+        if (target is not null && !ShowingBrushEdit())
+        {
+            SetBrushFeedback(BrushPreviewPending);
+            return;
+        }
         SetBrushFeedback(target is null ? reason : count == 0 ? "在照片上拖动画笔，松手应用局部曝光。"
             : $"当前曝光蒙版：{count} 笔。可继续绘制或撤销。");
     }
@@ -68,7 +74,8 @@ public partial class PhotoGradePageView
     private StudioMaskPoint? ExposureBrushPoint(Point screen) =>
         new Rect(PhotoViewport.RenderSize).Contains(screen) && MaskPosition(screen) is { } point ? new(point.X, point.Y) : null;
 
-    private bool ShowingBrushEdit() => model?.Editor.EffectiveViewMode is "仿色" or "仿色结果";
+    private bool ShowingBrushEdit() => !ViewingMode && PhotoViewport.Matched is not null &&
+        model?.Editor.EffectiveViewMode is "仿色" or "仿色结果";
 
     private Rect BrushImageRect() => PhotoViewport.State.ImageRect(new Rect(PhotoViewport.RenderSize));
 
@@ -82,6 +89,18 @@ public partial class PhotoGradePageView
     private void CheckExposureBrushGeometry()
     {
         if (exposureBrushGesture is { } gesture && !BrushGeometryIsCurrent(gesture)) AbortExposureBrush();
+    }
+
+    private void OnExposureBrushPreviewChanged()
+    {
+        // Let the viewport bindings receive the new matched frame first. Preserve a
+        // just-shown commit/cancel notice through the normal render that follows it.
+        _ = Dispatcher.InvokeAsync(() =>
+        {
+            CheckExposureBrushGeometry();
+            if (exposureBrushGesture is null && (BrushFeedbackText.Text == BrushPreviewPending || !ShowingBrushEdit()))
+                UpdateExposureBrushFeedback();
+        }, System.Windows.Threading.DispatcherPriority.Loaded);
     }
 
     private void MoveExposureBrush(Point screen)

@@ -31,7 +31,30 @@ public partial class PhotoGradePageView
     private void CancelMaskStroke(){AbortExposureBrush();StopMaskOverlay();maskPoints.Clear();if(PhotoViewport.IsMouseCaptured)PhotoViewport.ReleaseMouseCapture();}
     private void MaskCaptureLost(object sender,MouseEventArgs e){if(!PhotoViewport.IsMouseCaptured)AbortExposureBrush();maskPoints.Clear();DrawMaskOverlay();}
     private Guid? overlayNodeContext;
-    private void MaskEditorChanged(object? sender,System.ComponentModel.PropertyChangedEventArgs e){var selectedId=model?.Editor.SelectedAdjustmentNode?.Id;if(selectedId!=overlayNodeContext){overlayNodeContext=selectedId;StopMaskOverlay();MaskOverlayCanvas.Children.Clear();}if(e.PropertyName is nameof(RAWSelectionAssistant.ViewModels.TetherReferenceModeViewModel.SelectedAdjustmentNode) or nameof(RAWSelectionAssistant.ViewModels.TetherReferenceModeViewModel.AdjustmentStack) or nameof(RAWSelectionAssistant.ViewModels.TetherReferenceModeViewModel.SelectedNodeEditable)){if(maskPoints.Count>0&&(model?.Editor.SelectedNodeEditable!=true||model?.Editor.SelectedAdjustmentNode?.Id!=maskNode||model?.ActiveTarget?.Id!=maskTarget||model?.ActiveTarget?.ActiveEditVersionId!=maskVariant))CancelMaskStroke();UpdateExposureBrushFeedback();DrawMaskOverlay();}else if(e.PropertyName==nameof(RAWSelectionAssistant.ViewModels.TetherReferenceModeViewModel.EffectiveViewMode)&&exposureBrushGesture is not null)CheckExposureBrushGeometry();}
+    private void MaskEditorChanged(object? sender,System.ComponentModel.PropertyChangedEventArgs e)
+    {
+        var editor = model?.Editor;
+        var selectedId = editor?.SelectedAdjustmentNode?.Id;
+        if (selectedId != overlayNodeContext)
+        {
+            overlayNodeContext = selectedId;
+            StopMaskOverlay();
+            MaskOverlayCanvas.Children.Clear();
+        }
+        if (e.PropertyName is nameof(editor.SelectedAdjustmentNode) or nameof(editor.AdjustmentStack) or nameof(editor.SelectedNodeEditable))
+        {
+            if (maskPoints.Count > 0 && (editor?.SelectedNodeEditable != true || selectedId != maskNode ||
+                model?.ActiveTarget?.Id != maskTarget || model?.ActiveTarget?.ActiveEditVersionId != maskVariant)) CancelMaskStroke();
+            UpdateExposureBrushFeedback();
+            DrawMaskOverlay();
+        }
+        else if (activeTool == "画笔" && ViewModels.TetherReferenceModeViewModel.ExposureBrushCandidateAvailable &&
+            e.PropertyName == nameof(editor.EffectiveViewMode))
+        {
+            CheckExposureBrushGeometry();
+            OnExposureBrushPreviewChanged();
+        }
+    }
     private Guid? maskTargetContext,maskVariantContext;
     private bool? maskPanelRaw;private bool? maskPanelAvailable;
     private void ConfigureMaskPanel()

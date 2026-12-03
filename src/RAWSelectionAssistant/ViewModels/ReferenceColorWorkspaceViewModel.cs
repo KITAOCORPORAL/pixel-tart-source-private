@@ -26,7 +26,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel : ObservableObject,
     private ReferenceTargetItem? _activeTarget;
     private long _activationRevision;
     private CancellationTokenSource? _activationCancellation;
-    private readonly LinkedList<(string Path, long Stamp, string? SourceHash, BitmapSource Image)> _sourceCache = new();
+    private readonly LinkedList<(string Path, long Stamp, string? SourceHash, BitmapSource Image, bool IsJpeg)> _sourceCache = new();
     private int _loadingActivations;
     private CancellationTokenSource? _exportCancellation;
     private int _exportCompleted;
@@ -794,14 +794,14 @@ public sealed partial class ReferenceColorWorkspaceViewModel : ObservableObject,
         var image = await Task.Run(() =>
         {
             token.ThrowIfCancellationRequested();
-            var decoded = StudioQuickExport.LoadPreviewSource(path);
-            token.ThrowIfCancellationRequested(); return decoded;
+            var decoded = StudioQuickExport.LoadPreviewSource(path, out var isJpeg);
+            token.ThrowIfCancellationRequested(); return (Decoded: decoded, IsJpeg: isJpeg);
         }, token);
-        _sourceCache.AddFirst((path, stamp, sourceHash, image));
+        _sourceCache.AddFirst((path, stamp, sourceHash, image.Decoded, image.IsJpeg));
         // Bound cached decoded sources. Exports continue to use frozen target inputs.
         while (_sourceCache.Count > 3 || (_sourceCache.Count > 1 && _sourceCache.Sum(item => (long)item.Image.PixelWidth * item.Image.PixelHeight * 4) > 128L * 1024 * 1024))
             _sourceCache.RemoveLast();
-        return image;
+        return image.Decoded;
     }
 
     public void Dispose()

@@ -14,6 +14,7 @@ public partial class PhotoGradePageView
  internal async Task ToggleViewingTableAsync()
  {
   if(viewingTable is not null){ExitViewingTable();return;}if(model is null)return;
+  AbortExposureBrush();
   var table=new StudioViewingTableView(model);viewingTable=table;table.ReturnRequested+=ExitViewingTable;
   viewingHost=new Grid{Background=Background};viewingHost.RowDefinitions.Add(new RowDefinition());viewingHost.RowDefinitions.Add(new RowDefinition{Height=new GridLength(114)});viewingHost.Children.Add(table);Grid.SetColumn(viewingHost,1);Grid.SetColumnSpan(viewingHost,4);Panel.SetZIndex(viewingHost,50);
   stripParent=(Panel)FilmstripArea.Parent;stripIndex=stripParent.Children.IndexOf(FilmstripArea);stripParent.Children.Remove(FilmstripArea);Grid.SetRow(FilmstripArea,1);Grid.SetColumn(FilmstripArea,0);Grid.SetColumnSpan(FilmstripArea,1);viewingHost.Children.Add(FilmstripArea);R53MainLayout.Children.Add(viewingHost);

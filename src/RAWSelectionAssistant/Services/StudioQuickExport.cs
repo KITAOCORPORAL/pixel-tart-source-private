@@ -35,9 +35,11 @@ public static class StudioQuickExport
         };
         var transformed=new TransformedBitmap(image,new MatrixTransform(matrix));transformed.Freeze();return transformed;
     }
-    public static BitmapSource Load(string path, int? maximumPixelEdge = null) => LoadCore(path, maximumPixelEdge, false);
+    public static BitmapSource Load(string path, int? maximumPixelEdge = null) => LoadCore(path, maximumPixelEdge, false, out _);
 
-    public static BitmapSource LoadPreviewSource(string path) => LoadCore(path, null, true);
+    public static BitmapSource LoadPreviewSource(string path) => LoadPreviewSource(path, out _);
+
+    internal static BitmapSource LoadPreviewSource(string path, out bool isJpeg) => LoadCore(path, null, true, out isJpeg);
 
     // Export receipts only need the encoded header. Re-decoding and detaching a
     // full frame here overlaps the still-visible source and the encoder buffers.
@@ -50,11 +52,13 @@ public static class StudioQuickExport
     }
 
 
-    private static BitmapSource LoadCore(string path, int? maximumPixelEdge, bool nativePreviewCache)
+    private static BitmapSource LoadCore(string path, int? maximumPixelEdge, bool nativePreviewCache, out bool isJpeg)
     {
         using var file=File.OpenRead(path);
         // Decode on demand while the stream is open; detachment below materializes the final raster.
-        var frame=BitmapDecoder.Create(file,BitmapCreateOptions.PreservePixelFormat,BitmapCacheOption.None).Frames[0];
+        var decoder=BitmapDecoder.Create(file,BitmapCreateOptions.PreservePixelFormat,BitmapCacheOption.None);
+        isJpeg=decoder is JpegBitmapDecoder;
+        var frame=decoder.Frames[0];
         var orientation=ReadOrientation(frame);
         BitmapSource result=frame;
         if(frame.ColorContexts is {Count:>0})
