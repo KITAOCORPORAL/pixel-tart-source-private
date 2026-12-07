@@ -1,0 +1,4 @@
+# Evidence SHA-256 values refer to these original bytes.
+*.json -text whitespace=cr-at-eol
+replay/* -text whitespace=cr-at-eol
+replay/mask_render.py whitespace=cr-at-eol,-blank-at-eof

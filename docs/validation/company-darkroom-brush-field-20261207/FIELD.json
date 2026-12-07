@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-07",
+  "scope": "Ordinary darkroom candidate deployment and physical acceptance boundary on the company Windows desktop; no planning surfaces or device writes.",
+  "previousReviewedReceipt": "75f2d8cf3211ace6e3e0ee5bcebc22086f511b6b",
+  "candidate": {
+    "sourceCommit": "5b0966b2b53a48f0adf23095015832ee3ecbc5c3",
+    "productVersion": "2.3.0+5b0966b2b53a48f0adf23095015832ee3ecbc5c3",
+    "build": "ordinary Windows x64 Release; ExposureBrushCandidateBuild=true; WholeAppDiagnosticBuild=false; PhotographerTrialBuild=false",
+    "exeSHA256": "8514ef3853ee830101138e2672580a3651d23e803eeb0bf6204099996bb1761e",
+    "dllSHA256": "003e1d572bd2296a5cdc13fab044da27ed21139d30cd0201df9825362984c5b0",
+    "coreSHA256": "2b7bc6d53061b75379e2ca775176f5d1db098e3799a5af721e356f8fc2f8cff8",
+    "defaultReleaseBrushSettingChanged": false
+  },
+  "deployment": {
+    "scope": "Current desktop user's Desktop known folder; distinct from the original entries.",
+    "shortcutName": "打开光镜画笔验收（5b0966b2）.lnk",
+    "shortcutSHA256": "4ac7f9032465d08a131aa49ab32f942bf1dcbdc0bc5508ab8bc75c18d03e3ff0",
+    "launcherName": "Start-Photographer.cmd",
+    "launcherSHA256": "74b9df2224a1385e17a925278f20f3a5ca04285c8dade25fe702f6a036e44e94",
+    "isolatedGuardSHA256": "62541293c0d57c36cf0f46dd1e45c136687efaf1221db5ceacc81548d2d68a81",
+    "originalDesktopShortcutUnchanged": true,
+    "originalZeroStrokeShortcutAndFileUnchanged": true,
+    "desktopShortcutStartedOrdinaryExeOnDec4": true,
+    "launchRecordSHA256": "d80b2c3cf055851d75b5ba9636a8452a1eaf104d13d77e300eef698d2aa0ebd7",
+    "processPathCreationAndIsolatedWorkflowVerifiedOnDec7": true,
+    "sameProcessAsOriginalDeployment": true,
+    "guardParentRunning": true,
+    "guardLimits": {
+      "targetSampleIntervalMs": 50,
+      "stopAtPrivateBytes": 2147483648,
+      "stopAtOsPeakWorkingSetBytes": 2147483648,
+      "forcedGc": false
+    }
+  },
+  "jpeg": {
+    "source": "960 x 640 synthetic fixture FRAME.jpg",
+    "sourceSHA256": "f225f458908648a1c17925cbb9cd96988a43b24e15a94678c9231e3dcee2e507",
+    "displayedMainVariant": "Brush test B",
+    "verifiedExposureEV": 1.4,
+    "preStrokeSavedSnapshotSHA256": "7d1e36bc21ef4f88edc5e2cb518ff401099b8953de0ea1c8078361d40ac6420b",
+    "observedSavedStrokeCount": 0,
+    "refinedStateReadFromAccessibility": true,
+    "currentToolAtLastObservation": "选择",
+    "displayDpi": 144,
+    "screenshotStatus": "NOT_CAPTURED; Windows window capture returned timeouts; indexed brush click returned coordinate input geometry is unavailable",
+    "physicalPhotographerAcceptance": "WAITING_FOR_WINDOW_SETUP_HANDOFF",
+    "physicalEarlyInput": null,
+    "physicalNearEdgeReleaseAndEmptyMove": null,
+    "physicalZoomPanStroke": null,
+    "physicalSaveReopenExport": null,
+    "finalGuardExitRecord": null
+  },
+  "tiff": {
+    "status": "PREFLIGHT_PASS; PHYSICAL_DRAG_NOT_RUN",
+    "sourceCommit": "a4a56567fc74eedbc948f30fb4ccad80548f54f7",
+    "dimensions": [7752, 5184],
+    "bitsPerChannel": 16,
+    "sameTiffBytesAsAuthorizedCopy": true,
+    "singleTargetBindingVerified": true,
+    "frozenWorkfileSHA256": "c07bc6c339f31105a1724f5753a19514dee24a30bde2955bb2e0959b10bd8c98",
+    "isolatedBindingSHA256": "d95f56c6d4e077129dc78a4bc3ceafb4f39bb2c940baac97a6d010a40909101b",
+    "shortcutName": "打开实图分割线验收.lnk",
+    "shortcutSHA256": "0291195ec721ae2a47a20c24648008234657f9f80ee62865ab2d62220181ae17",
+    "guardSHA256": "904a9db422b3be8863e93b7955f7dbb7efe6026bce34d7e5a08a1519d38e5104",
+    "exeSHA256": "7de871e700b758f5cab21a616b1d1063899972214c9a144c0456c3723a6c486f",
+    "dllSHA256": "5219c802812beedc6d4cdc1ece932301ba24c9a283d9fd84834152b3e2eaa79a",
+    "newPhysicalRunDirectories": 0,
+    "thisVisitPeakPrivateBytes": null,
+    "thisVisitOsPeakWorkingSetBytes": null
+  },
+  "devices": {
+    "priorPhonePairEntryPresent": true,
+    "newPhysicalIPhoneResult": null,
+    "observedA7M4TransferReady": false,
+    "newPhysicalShutterResult": null
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "result": "OPEN; no validated independent same-stroke 2D alpha raster comparison located among the production receipts and pinned research harnesses inspected",
+  "commonInputSHA256": "f5a54a9466dcdd8c6cbfd6f9842c4f6072949edc90660b632c80d9d3e18b86a4",
+  "productHeadAudited": "75f2d8cf3211ace6e3e0ee5bcebc22086f511b6b",
+  "currentProductSourcesUnchangedSinceFixture": true,
+  "fixtureReceiptSHA256": "67df9db6b170937ae00800002eefc4ed711f25ae8a44ba0dd352137f40affab1",
+  "originalReleaseGatesSHA256": "3d9d29e4d128d7a813f14d2ce84a0c71f9ddc1a3c8e24516cd7a37249c075bda",
+  "archivedScalarResultsSHA256": "1d7e32e6193ba1b09f8f31e5eb47781d08ea84a1307fd0820601be13ee883d42",
+  "verifiedHarnessSHA256": {
+    "darktable-falloff.c": "a85c2d7003be861c374ec6d80eca2032da09faba8ec0b97a034bd69f37060449",
+    "darktable-falloff.exe": "40d0819d26500e78cf0f4264e70c8abafb932a6fe928bd6415e042e351b6877c",
+    "gimp-mask.c": "b2dd59e5fe0b505e0ae368dcb23f8d495a643b78ea765bdb95f31bf3b84c7c76",
+    "gimp-mask.exe": "6e3b1af6c239561b480d927c9b39f67a32ae748a25840e5b7d0ba17ab4ce7b1f",
+    "run_mask_references.py": "89976fd150d7cebf2a2b3cb9426da029ff32058e6d55196922d19ca43afe5ad3",
+    "MASK_REFERENCE_RESULT.json": "1d7e32e6193ba1b09f8f31e5eb47781d08ea84a1307fd0820601be13ee883d42"
+  },
+  "darktable": {
+    "pin": "be9171cf8bb2feab8bd115efd9b96a4ce7103039",
+    "version": "5.2.1",
+    "source": "src/develop/masks/brush.c",
+    "checkedOutSourceSHA256": "c501079ea583f3e2dbfbf0749314a4251b510d2bf7cf13a28e5864a29c0abcea",
+    "nativeFunction": "_brush_get_mask(module,piece,form,...); upstream uses _brush_get_pts_border() and module->dev and pixelpipe geometry before rasterization. Present in sparse checkout, not called by current reference CLI.",
+    "CLI": "two float parameters hardness/density, computes fixed ray (0,0)->(99,0) using upstream _brush_falloff, returns exactly 100 samples; no input XY or canvas width/height",
+    "cases": 15,
+    "radialSamplesPerCase": 100,
+    "archivedComparedIndices": "0..98 inclusive",
+    "maxRadialDiffVsArchivedContinuousFormula": 0.04000002899999994,
+    "allArchivedMetricsReproduced": true,
+    "example": {
+      "input": [
+        0.75,
+        1
+      ],
+      "indices": [
+        0,
+        74,
+        75,
+        99
+      ],
+      "actual": [
+        1.0,
+        1.0,
+        0.959999979,
+        0.0
+      ]
+    },
+    "stdinSHA256": "d350d9fc3b833c446d01e2097284809ccc4ac8e586fdb3faaf102e23e326a832",
+    "stdoutSHA256": "bde2114eda389496f65c825a70c8282477640bc1bd6c2224c494295420bb0b91"
+  },
+  "gimp": {
+    "pin": "a77e8fd05d3d08a58650531a3700100f6a3216b7",
+    "version": "3.0.6",
+    "sourceFingerprints": {
+      "app/paint/gimppaintcore-stroke.c": "3d47b1aac7d1e633c31b134c9fbe8f9235bbeb4ac425fc1d566f05b476ffe139",
+      "app/paint/gimppaintbrush.c": "3fc611701629564f931efdf687d2586a0f41655a7cfcf68311dd2c7d21d10d85",
+      "app/paint/gimppaintcore-loops.cc": "d7c105fcde93ba56553915d0a5d6ebe9651760fb6e0b3abf8aabed584b9c2e81",
+      "app/operations/layer-modes/gimpoperationerase.c": "e45a559fe5fc19a2d67ddb45de766e6bd1980a4ed738a9eec13630a94f407871"
+    },
+    "nativeFunction": "gimp_paint_core_stroke() validates a real drawable/image, paint core, paint options; initializes stroke, paint motion and interpolates each GimpCoords before finishing. Present in sparse checkout; current scalar harness does not call it.",
+    "CLI": "4 input scalars mode, previousWeight, suppliedCoverage, opacity -> 1 scalar; it assumes coverage, never constructs coverage from an XY path",
+    "cases": 144,
+    "actualMaxAbsVsArchived": 0.0,
+    "scalarExample": {
+      "mode_previous_coverage_opacity": [
+        0,
+        0.2,
+        0.75,
+        0.5
+      ],
+      "actual": 0.5
+    },
+    "stdinSHA256": "4ca67bdbd50bf8ebcaf316a356c74fb2a95973239a4d1f4a6b7ab45874dcdef5",
+    "stdoutSHA256": "e3d10631b42eec8c5621cbd1c20df64bf2f69b91bee35ad0d2991ffcfbba4501"
+  },
+  "unavailableMeasurements": {
+    "validIndependent2DMaps": 0,
+    "validCenterTransitionOutsideError": null,
+    "fullMapMaxError": null,
+    "differenceImage": null
+  },
+  "whyProductIsNotOracle": "StudioLocalMask.Compile uses segment distance and a V1 per-stroke recurrence; output from itself, a copy of that recurrence, or final JPEG intensity cannot independently validate brush geometry or the complete alpha map. Existing blend checks compare 1200 blend scalar cases, not this mask.",
+  "nextComparison": "Fixture and proposed coordinates supplied with no expected values. Supply a headless pinned upstream darktable render and a headless pinned upstream GIMP paint-core render on the same correctly mapped canvas; archive raw uncomposited alpha, configuration, transform, output hashes, center/transition/outside samples, entire-map error/locations and tolerances. Explicitly document non-equivalent continuous dab vs V1 once-per-stroke semantics; then extend to bent/self-crossing strokes, overlap and transformed coordinates before a general release claim."
+}

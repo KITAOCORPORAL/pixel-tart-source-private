@@ -1,0 +1,75 @@
+{
+  "size": [
+    960,
+    640
+  ],
+  "coordinateBasis": "upright normalized pre-output-crop source XY; radius fraction of shorter source dimension",
+  "mask": {
+    "Strokes": [
+      {
+        "Points": [
+          {
+            "X": 0.23997233748271085,
+            "Y": 0.4989626556016597
+          },
+          {
+            "X": 0.2551867219917012,
+            "Y": 0.4989626556016597
+          },
+          {
+            "X": 0.27040110650069155,
+            "Y": 0.4989626556016597
+          },
+          {
+            "X": 0.2856154910096818,
+            "Y": 0.4989626556016597
+          },
+          {
+            "X": 0.3008298755186722,
+            "Y": 0.4989626556016597
+          },
+          {
+            "X": 0.3153526970954357,
+            "Y": 0.4989626556016597
+          },
+          {
+            "X": 0.33056708160442594,
+            "Y": 0.4989626556016597
+          },
+          {
+            "X": 0.34578146611341626,
+            "Y": 0.4989626556016597
+          },
+          {
+            "X": 0.36099585062240663,
+            "Y": 0.4989626556016597
+          }
+        ],
+        "Radius": 0.08,
+        "Feather": 0.5,
+        "Flow": 0.5,
+        "Density": 1,
+        "Erase": false
+      }
+    ],
+    "Inverted": false,
+    "Version": 1
+  },
+  "archivedMaskIdentitySHA256": "ea71219af73ead34873a3a31a5c062ea02a8a1968e5d909cef80b87852a45116",
+  "scope": "one real ordinary-candidate authored synthetic straight stroke; use only as common input, no expected alpha map bundled",
+  "sampleProbePlanZeroBasedPixelXY": {
+    "center": [
+      288,
+      319
+    ],
+    "featherTransition": [
+      288,
+      357
+    ],
+    "outside": [
+      288,
+      385
+    ]
+  },
+  "outputContract": "one uncomposited 960x640 2D numeric coverage map per engine and product, explicit scalar type and byte order, pixel centers, background zero. Compare maps and probe values only after independently deriving radius, feather/hardness, spacing, flow, opacity and accumulated overlaps for each engine; do not copy product alpha as expected."
+}

@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "status": "PARTIAL_INDEPENDENT_2D_OPEN_SPLINE_RESEARCH; TWO_COMPLETE_BRUSH_ENGINE_RELEASE_GATE_OPEN",
+  "purpose": "Independent comparison for the archived 9-point straight synthetic gesture. Blender rasterizes an open non-filled feathered spline. This is not a replay of native Blender texture-paint dabs and not a substitute for the two pinned full brush engines.",
+  "upstream": {
+    "name": "Blender",
+    "version": "5.2.3 LTS",
+    "buildDate": "2026-10-22",
+    "commit": "e13b728c6880d3084d9d57c30031ed5df8b39dee",
+    "executableSHA256": "9d5df7a9ac2a7c5085aa0669700021bfa5c5e92de167a2510b0d0942c34deab0",
+    "license": "Blender program: GPL-2.0-or-later; individual files carry SPDX notices. No upstream implementation code or application binary distributed here.",
+    "renderPath": [
+      "source/blender/nodes/composite/nodes/node_composite_mask.cc: MaskOperation::execute -> cached_masks.get (domain, pixel aspect, feather, motion blur disabled)",
+      "source/blender/blenkernel/intern/mask_rasterize.cc: native unfilled open spline, feather strips on both sides, cap ends, aspect correction, sample and layer composite"
+    ],
+    "installedAndExecuted": true,
+    "freshFactoryProfileEachRun": true,
+    "networkDuringRendering": false,
+    "headless": true,
+    "pinnedSourceFileSHA256": {
+      "source/blender/nodes/composite/nodes/node_composite_mask.cc": "a72534271d5f3b998041aa19626b86049861cba3fce17fb544e30fde0af11400",
+      "source/blender/blenkernel/intern/mask_rasterize.cc": "39a99f196883c0448f503c7a7b4451e33924cf6e7efcaebb33a2f1e38cb6a2ab"
+    }
+  },
+  "fixtureSHA256": "f5a54a9466dcdd8c6cbfd6f9842c4f6072949edc90660b632c80d9d3e18b86a4",
+  "product": {
+    "source": "5b0966b2b53a48f0adf23095015832ee3ecbc5c3",
+    "actualCoreSHA256": "2b7bc6d53061b75379e2ca775176f5d1db098e3799a5af721e356f8fc2f8cff8",
+    "sideUnderTest": "Freeze + Compile on the real StudioLocalMask from frozen product DLL; evaluate native 960x640 square-pixel centers per production StudioLayerComposite.cs. Did not generate the reference or fit curves."
+  },
+  "parameters": {
+    "dimensions": [
+      960,
+      640
+    ],
+    "maskV1": "once-per-stroke; radius .08 of min dimension=51.2 px; feather .5 implies inner plateau to 25.6 px; flow .5; density 1; background 0; no erase or inversion",
+    "blender": "Open, non-filled, noncyclic spline; 9 vector handle controls; linear layer falloff and weight interpolation, symmetric radius 51.2px / 960 units, layer opacity .5, zero background; no motion blur. This fixes equal radius/peak for a one-stroke study. It does NOT implement a V1 half-radius plateau or its flow/density/overlap/pressure law. No pixelwise shaping or color grading done to force agreement.",
+    "coords": "normalized upright input x,y -> Blender isotropic mask(x, .5 + (.5-y)*640/960). Float EXR channel R is the native compositing-node Mask scalar packed as R=G=B with carrier alpha 1.0 at all pixels (asserted). Blender image row 0 is bottom; flip rows once to source top-left. No JPEG, display conversion, composited brightness or carrier alpha used.",
+    "rawFormat": "Little-endian IEEE-754 32-bit float scalar per pixel, 640 rows from top, row-major x increasing. Every raw array is 2457600 bytes."
+  },
+  "mapSHA256": {
+    "canonical-a": "baebba957dae29565044c2011aff5353427040704709da2db55beaade3308b98",
+    "canonical-b": "baebba957dae29565044c2011aff5353427040704709da2db55beaade3308b98",
+    "offaxis-up": "e15f55e494d4e75f1196f238ecf06250db923c4b68af6aacd21cf8409d495f50",
+    "unit-opacity": "caf8d7d7cfff0a9a8a6693aa52d38a330d26c9e90c50c0623986368132463aac",
+    "empty-map": "54f980b5b3be8ce80cb6490c527e38d681deade50f239f2cb7d23cf9d0108c37",
+    "product-V1": "fd6bec94f520ed33db653d216dbdb1cde7dfbacf585d1380029adfbce080160f"
+  },
+  "controls": {
+    "repeatNativeProcessExactMap": true,
+    "noMaskMaxAbs": 0.0,
+    "unitLayerTimesHalfMatchesEntireNativeHalfLayerMaxAbs": 0.0,
+    "originalBboxAtWeightGreaterThan0_001": [
+      179,
+      268,
+      397,
+      369
+    ],
+    "asymmetricUpBySource70_4pxBbox": [
+      179,
+      198,
+      397,
+      299
+    ],
+    "probeOffAxisAt288_249": 0.49449291825294495,
+    "offAxisAtOldCenter288_319": 0.0,
+    "originalAt288_249": 0.0,
+    "nativeAlphaNotManuallyCreated": true
+  },
+  "sampled": {
+    "center": {
+      "xy": [
+        288,
+        319
+      ],
+      "blender": 0.4983992576599121,
+      "product": 0.5,
+      "absoluteDelta": 0.0016007423400878906
+    },
+    "featherTransition": {
+      "xy": [
+        288,
+        357
+      ],
+      "blender": 0.1273057758808136,
+      "product": 0.2546113133430481,
+      "absoluteDelta": 0.1273055374622345
+    },
+    "outside": {
+      "xy": [
+        288,
+        385
+      ],
+      "blender": 0.0,
+      "product": 0.0,
+      "absoluteDelta": 0.0
+    }
+  },
+  "fullMapComparison": {
+    "pixels": 614400,
+    "maxAbs": 0.25039470195770264,
+    "oneMaxXY": [
+      209,
+      304
+    ],
+    "meanAbs": 0.0041015411953444075,
+    "rms": 0.02615065838523705,
+    "unionOfNonzeroSamples": 20209,
+    "meanAbsOnNonzeroUnion": 0.12469626950465654,
+    "toleranceOrReleaseDecision": null,
+    "interpretation": "Different transition at the same outer radius and nominal peak: V1 has inner flat feather plateau; Blender open spline fades from centerline. This observed discrepancy is not a measured product bug or a pass against V1 semantics."
+  },
+  "repro": {
+    "blender": "blender --background --factory-startup --disable-autoexec --offline-mode --threads 1 --python mask_render.py -- canonical-a (repeat for canonical-b, offaxis-up, unit-opacity, empty-map in distinct processes); execute from a writable independent copy",
+    "product": "Build ProductMap.csproj with full path -p:ProductCoreDll=... for the specified frozen Core DLL. Run generated reader with STRAIGHT_STROKE_INPUT.json and product-V1.f32 as positional arguments.",
+    "comparison": "python compare_maps.py (NumPy); archives include full raw arrays and replay scripts, not the Blender binary.",
+    "scriptsSHA256": {
+      "mask_render.py": "dfe69361b2f2ad25cb9c5d326892ad817639f342b4c2e87b43c4e8ab434eb527",
+      "ProductMap.cs": "19f3b6e252468b4fcd88933a5db890e752a63adead56d7a6aceb235f65efbd1b",
+      "ProductMap.csproj": "ee72147d4038f121e7fe7a6290a65b93898b958f0f38d878517b0e9813153b62"
+    }
+  },
+  "remaining": [
+    "The existing darktable/GIMP CLIs cover fixed radial or scalar cases only. Both pinned full brush engine replays with the same XY and raw numeric map remain missing.",
+    "No bent/self-intersection/multiple stroke or pressure equivalence claimed. Additional engine-specific parameter and coordinate validation is required.",
+    "Installed Blender direct image_paint operator exposed a stroke collection and poll succeeded after tool setup on a background image editor, but the uninitialized View2D returned invalid coordinates and the independent paint probe terminated inside its undo path. No image-paint output counted.",
+    "No physical mouse, photographer, foreground window or interactive application input used."
+  ],
+  "strictDiagnosticOnly": {
+    "exactEqualityAll614400Pixels": false,
+    "pixelsWithNonzeroAbsoluteDelta": 20209,
+    "centerExact": false,
+    "transitionExact": false,
+    "outsideExact": true,
+    "scientificReleasePass": false,
+    "note": "Exact tests describe measured disagreement for non-equivalent engines; no release threshold was selected or fitted."
+  }
+}
