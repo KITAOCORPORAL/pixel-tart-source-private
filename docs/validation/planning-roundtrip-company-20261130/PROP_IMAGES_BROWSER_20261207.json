@@ -1,0 +1,87 @@
+{
+  "status": "PASS",
+  "project": "43807c07-5c38-462b-92cf-a0898c70958b",
+  "mode": "isolated loopback HTTPS; two independent browser identities",
+  "checks": [
+    {
+      "name": "old rows without assetIds render before any image upload"
+    },
+    {
+      "name": "owner and member join by distinct ordinary product routes"
+    },
+    {
+      "name": "failed batch: no links, no uploaded assets, retry remains available"
+    },
+    {
+      "name": "one success plus lost server acknowledgement: row still private draft"
+    },
+    {
+      "name": "unmount/remount via actual search restores retry on its original record only"
+    },
+    {
+      "name": "retry preserves per-file IDs and byte-exact portrait and landscape images",
+      "ids": [
+        "ddb447ca-5ab3-4c5b-945a-67356a373985",
+        "6ae1b486-3429-457a-945a-572d595e6d49"
+      ]
+    },
+    {
+      "name": "A saved; B reopened same ordered IDs; all old fields, shot and control row retained"
+    },
+    {
+      "name": "nested preview closes by backdrop / Esc only; focus, scroll and pending member text retained"
+    },
+    {
+      "name": "independent profile restarts and 390px member original view; B note and A images persisted"
+    },
+    {
+      "name": "B uploads two new assets; A opens both originals, clicks actual outside area and returns to same record, focus and scroll",
+      "memberIds": [
+        "8ce7d7f6-ac92-4505-848a-c394d9a6b209",
+        "5b678ae4-1880-4478-b47a-0f3cf64a7865"
+      ],
+      "dimensions": [
+        [
+          960,
+          1440
+        ],
+        [
+          864,
+          288
+        ]
+      ],
+      "digests": [
+        "b769be46993d13344b80393f4d6460c0bba41d22987ab7431d4e7b0afdefcbf8",
+        "1d6bdfc76f401978e4f15973597b158217f37fd20d41628a259a0cb9a2ba8515"
+      ]
+    },
+    {
+      "name": "both browser processes fully reopened after B upload; both records, roles, paired IDs and original bytes retained"
+    },
+    {
+      "name": "31+2 rejects before upload; 31+1 reaches 32; 33rd creates no orphan; 20:1 original fully fits narrow member viewport",
+      "source": [
+        1600,
+        80
+      ],
+      "rendered": [
+        365.9375,
+        18.296875
+      ]
+    }
+  ],
+  "images": [
+    {
+      "name": "02_Autumn_fashion.jpg",
+      "w": 960,
+      "h": 1440,
+      "digest": "0884ecc7c547fa1f8c6505fac4dc5ec18ef08e437b224e6937a17d124ebea169"
+    },
+    {
+      "name": "03_Hair_in_wind.jpg",
+      "w": 960,
+      "h": 640,
+      "digest": "1212a14c1dc4dd873c81fd3fe76b370fac4be95f8a11d84eaec68fc9f5400107"
+    }
+  ]
+}

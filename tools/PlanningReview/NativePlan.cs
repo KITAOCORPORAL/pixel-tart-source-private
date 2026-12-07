@@ -89,7 +89,7 @@ public sealed class NativePlan(string root)
                 var wb=restored.State; Need(wb.Pages.Count<=200 && wb.Pages.All(p=>p.Id!=Guid.Empty&&p.Version>0) && wb.Pages.Select(p=>p.Id).Distinct().Count()==wb.Pages.Count,"工作台页面身份重复或无效");
                 Need(wb.ShotDetails.Select(d=>d.Id).Distinct().Count()==wb.ShotDetails.Count&&wb.ShotDetails.All(d=>book.Blocks.Any(b=>b.Id==d.Id&&b.Kind=="shot")),"工作台分镜身份不匹配");
                 // Validate live page structures against retained assets, including historic removed assets.
-                foreach(var page in wb.Pages)WorkSchema.Page(book,page.Kind,page.Data,allowRemovedAssets:true);
+                foreach(var page in wb.Pages)WorkSchema.Page(book,page.Kind,page.Data,allowRemovedAssets:true,section:page.Section);
                 Need(restored.Threads.All(t=>t.Anchor.PageId is {} pageId && wb.Pages.Any(p=>p.Id==pageId)) && !restored.Threads.Select(t=>t.Id).Concat(book.Threads.Select(t=>t.Id)).GroupBy(id=>id).Any(g=>g.Count()>1),"工作台批注身份无效");
                 book.Workbench=wb;book.Threads.AddRange(restored.Threads);
             }

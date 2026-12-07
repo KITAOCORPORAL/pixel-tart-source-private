@@ -7,6 +7,7 @@ namespace PlanningReview;
 // Only structured content is persisted; no submitted HTML, URLs or file paths are interpreted.
 internal static class WorkSchema
 {
+    internal static bool IsPropTable(string kind,string section)=>kind=="table" && section is "props" or "props-copy";
     static void Keys(JsonElement v,string names){Need(v.ValueKind==JsonValueKind.Object,"需要对象");var allowed=names.Split(' ').ToHashSet(StringComparer.Ordinal);var used=new HashSet<string>();foreach(var p in v.EnumerateObject())Need(allowed.Contains(p.Name)&&used.Add(p.Name),"无效或重复的字段："+p.Name);}
     static JsonElement Require(JsonElement v,string name){Need(v.TryGetProperty(name,out var value),"缺少字段："+name);return value;}
     static JsonElement[] Arr(JsonElement v,string key,int limit){var a=Require(v,key);Need(a.ValueKind==JsonValueKind.Array&&a.GetArrayLength()<=limit,"集合超限："+key);return a.EnumerateArray().ToArray();}
@@ -45,14 +46,27 @@ internal static class WorkSchema
             }
         }
     }
-    public static void Page(Notebook book,string kind,JsonElement d,bool allowRemovedAssets=false)
+    public static void Page(Notebook book,string kind,JsonElement d,bool allowRemovedAssets=false,string section="",IReadOnlyDictionary<Guid,JsonElement>? previousPropAssets=null)
     {
         Need(d.GetRawText().Length<=400000,"单页内容超限");var ids=new HashSet<Guid>();
         switch(kind)
         {
             case "doc": Keys(d,"paragraphs assetIds");if(d.TryGetProperty("assetIds",out _)){var refs=new HashSet<Guid>(); foreach(var a in Arr(d,"assetIds",100)){Guid id=Guid.Empty;Need(a.ValueKind==JsonValueKind.String && a.TryGetGuid(out id)&&refs.Add(id),"正文参考图身份无效");Asset(book,id,allowRemovedAssets);}}foreach(var p in Arr(d,"paragraphs",1000))Paragraph(book,p,ids,allowRemovedAssets,true);break;
             case "table": Keys(d,"columns rows");var cols=new HashSet<string>(StringComparer.Ordinal);foreach(var c in Arr(d,"columns",40)){Keys(c,"key label");var key=Str(Require(c,"key"),64);Need(Regex.IsMatch(key,"^[A-Za-z0-9_-]+$")&&key is not ("__proto__" or "prototype" or "constructor")&&cols.Add(key),"列标识无效或重复");Short(Str(Require(c,"label"),100),100);} Need(cols.Count>0,"至少需要一列");
-                foreach(var row in Arr(d,"rows",1000)){Keys(row,"id cells");Need(ids.Add(Id(row)),"行身份重复");var cells=Require(row,"cells");Need(cells.ValueKind==JsonValueKind.Object,"缺少表格单元");var seen=new HashSet<string>();foreach(var cell in cells.EnumerateObject()){Need(cols.Contains(cell.Name)&&seen.Add(cell.Name),"未知或重复的列");Str(cell.Value,12000);}}break;
+                foreach(var row in Arr(d,"rows",1000)){Keys(row,IsPropTable(kind,section)?"id cells assetIds":"id cells");var rowId=Id(row);Need(ids.Add(rowId),"行身份重复");
+                    if(row.TryGetProperty("assetIds",out _))
+                    {
+                        var unique=new HashSet<Guid>();
+                        var retained=previousPropAssets!=null && previousPropAssets.TryGetValue(rowId,out var previous)
+                            ? previous.EnumerateArray().Select(v=>v.GetGuid()).ToHashSet() : null;
+                        foreach(var entry in Arr(row,"assetIds",32))
+                        {
+                            Guid assetId=default;
+                            Need(entry.ValueKind==JsonValueKind.String && entry.TryGetGuid(out assetId) && assetId!=Guid.Empty && unique.Add(assetId),"道具行参考图身份无效或重复");
+                            Asset(book,assetId,allowRemovedAssets || retained?.Contains(assetId)==true);
+                        }
+                    }
+                    var cells=Require(row,"cells");Need(cells.ValueKind==JsonValueKind.Object,"缺少表格单元");var seen=new HashSet<string>();foreach(var cell in cells.EnumerateObject()){Need(cols.Contains(cell.Name)&&seen.Add(cell.Name),"未知或重复的列");Str(cell.Value,12000);}}break;
             case "canvas": Keys(d,"width height objects");Range(d,"width",100,8000);Range(d,"height",100,8000);foreach(var o in Arr(d,"objects",600)){
                 Keys(o,"id kind x y w h rotate rotation group groupId assetId text fill color size shape crop marks align stroke strokeWidth opacity lineHeight");Need(ids.Add(Id(o)),"对象身份重复");var k=Str(Require(o,"kind"),12);Need(k is "image" or "text" or "shape" or "line" or "arrow","未知画布对象");
                 foreach(var c in new[]{"x","y"})Num(Require(o,c),-16000,16000);foreach(var c in new[]{"w","h"})Num(Require(o,c),0,16000);Range(o,"rotate",-3600,3600);Range(o,"rotation",-3600,3600);Range(o,"size",8,126);Range(o,"strokeWidth",0,100);Range(o,"opacity",0,1);if(o.TryGetProperty("lineHeight",out _)){Need(k=="text","行高只适用于文字对象");Range(o,"lineHeight",1,3);}Choice(o,"shape","rect","ellipse");Choice(o,"align","left","center","right");

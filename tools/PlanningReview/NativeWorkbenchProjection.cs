@@ -21,7 +21,7 @@ internal static class NativeWorkbenchProjection
         object R(PlanningResource r,params (string,object?)[] cells)=>Row(r.Id,[("name",r.Name),("notes",r.Notes),("shots",string.Join(", ",r.ShotIds)),("archive",r.Archived?"已归档":"活动"),..cells]);
         static string Leaf(string? s)=>Path.GetFileName((s??"").Replace('\\','/'));
         static string SafeSource(string s)=>Path.IsPathFullyQualified(s)||s.Contains('\\')||s.Contains('/')?Leaf(s):s;
-        void Add(string key,string title,string kind,object data){var p=new WorkPage{Id=Key("page:"+key),Kind=kind,Title=title,Section=key,Data=Workbench.Enc(data),Notices=notices.Where(n=>n.Section==NoticeSection(key)).ToList()};WorkSchema.Page(book,kind,p.Data);wb.Pages.Add(p);}
+        void Add(string key,string title,string kind,object data){var p=new WorkPage{Id=Key("page:"+key),Kind=kind,Title=title,Section=key,Data=Workbench.Enc(data),Notices=notices.Where(n=>n.Section==NoticeSection(key)).ToList()};WorkSchema.Page(book,kind,p.Data,section:key);wb.Pages.Add(p);}
         void Table(string key,string title,string names,IEnumerable<object> rows){var cols=names.Split(' ').Select(c=>c.Split('=')).Select(c=>new {key=c[0],label=c[1]}).ToArray();Add(key,title,"table",new {columns=cols,rows=rows.ToArray()});}
         object Para(string key,string text)=>new {id=Key(key),type="p",text};
         object RichPara(PlanningShareRichBlock block,string key)

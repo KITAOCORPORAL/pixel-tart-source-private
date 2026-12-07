@@ -98,6 +98,19 @@ public sealed class Workbench
             else if(updated.Kind=="canvas" && a.ObjectId is {} placement){var obj=Item(updated,placement);if(obj==null||!IsImage(obj.Value)||Asset(obj.Value)!=a.Target)a.Detached=true;}
         }
     }
+    static JsonElement PreserveOmittedPropAssets(JsonElement data,Dictionary<Guid,JsonElement> existing)
+    {
+        var rows=data.GetProperty("rows");
+        if(!rows.EnumerateArray().Any(row=>!row.TryGetProperty("assetIds",out _) && existing.ContainsKey(row.GetProperty("id").GetGuid())))return data;
+        var copy=System.Text.Json.Nodes.JsonNode.Parse(data.GetRawText())!.AsObject();
+        foreach(var row in copy["rows"]!.AsArray())
+        {
+            var item=row!.AsObject();
+            if(!item.ContainsKey("assetIds") && existing.TryGetValue(item["id"]!.GetValue<Guid>(),out var refs))
+                item["assetIds"]=System.Text.Json.Nodes.JsonNode.Parse(refs.GetRawText());
+        }
+        var merged=Enc(copy);Need(merged.GetRawText().Length<=400000,"单页内容超限");return merged;
+    }
     public void Apply(Notebook book,Edit edit,Action<string,string> conflict)
     {
         var page=Pages.Find(p=>p.Id==edit.Target);
@@ -106,12 +119,23 @@ public sealed class Workbench
             case "wbPageAdd":
                 Need(Pages.Count<200&&!Pages.Any(p=>p.Id==edit.Id),"页面数量超限或身份重复",409);
                 var kind=edit.Kind??"doc"; var blank=Empty(kind);var data=edit.Data??blank;
-                WorkSchema.Page(book,kind,data);Pages.Add(new(){Id=edit.Id,Kind=kind,Section=edit.Section==null?"":Short(edit.Section,40),Title=Short(edit.Text,120),Data=data});PageOrderVersion++;break;
+                WorkSchema.Page(book,kind,data,section:edit.Section??"");Pages.Add(new(){Id=edit.Id,Kind=kind,Section=edit.Section==null?"":Short(edit.Section,40),Title=Short(edit.Text,120),Data=data});PageOrderVersion++;break;
             case "wbPageSet":case "wbPageDelete":case "wbPageRestore":
                 Need(page!=null,"页面不存在",404);
                 if(page!.Version!=edit.Base || page.Archived!=(edit.Action=="wbPageRestore")){conflict(Summary(page),Enc(new {edit.Text,edit.Data}).GetRawText());break;}
                 var modified=new WorkPage{Id=page.Id,Kind=page.Kind,Section=edit.Section==null?page.Section:Short(edit.Section,40),Title=edit.Text.Length==0?page.Title:Short(edit.Text,120),Notices=page.Notices,Version=page.Version+1,Data=edit.Data??page.Data,Archived=edit.Action=="wbPageDelete"};
-                if(edit.Action=="wbPageSet")WorkSchema.Page(book,page.Kind,modified.Data);
+                if(WorkSchema.IsPropTable(page.Kind,page.Section) && !WorkSchema.IsPropTable(page.Kind,modified.Section))
+                    Need(!page.Data.GetProperty("rows").EnumerateArray().Any(r=>r.TryGetProperty("assetIds",out var refs) && refs.GetArrayLength()>0),"含配图的道具页不能改为其他分区");
+                if(edit.Action=="wbPageSet")
+                {
+                    var oldRefs=WorkSchema.IsPropTable(page.Kind,page.Section) && WorkSchema.IsPropTable(page.Kind,modified.Section)
+                        ? page.Data.GetProperty("rows").EnumerateArray().Where(r=>r.TryGetProperty("assetIds",out _)).ToDictionary(r=>r.GetProperty("id").GetGuid(),r=>r.GetProperty("assetIds")) : null;
+                    WorkSchema.Page(book,page.Kind,modified.Data,section:modified.Section,previousPropAssets:oldRefs);
+                    // An older editor may submit only id/cells. Omission is not an unlink operation.
+                    if(oldRefs is {Count:>0} && edit.Data!=null)
+                        modified.Data=PreserveOmittedPropAssets(modified.Data,oldRefs);
+                }
+                else Need(edit.Data==null && edit.Section==null,"归档和恢复不修改页面内容");
                 TrackPage(book,page,modified);Pages[Pages.IndexOf(page)]=modified;if(edit.Action!="wbPageSet")PageOrderVersion++;break;
             case "wbPageMove":
                 if(PageOrderVersion!=edit.Base||page==null||page.Archived||edit.Target==edit.After||edit.After!=Guid.Empty&&!Pages.Any(p=>p.Id==edit.After&&!p.Archived)) {conflict(string.Join(",",Pages.Where(p=>!p.Archived).Select(p=>p.Id)),edit.After.ToString());break;}

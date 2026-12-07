@@ -19,6 +19,15 @@ python ./tools/PlanningReview/seed_workbench.py "$delivery/private-review" --pho
 
 `accept_workbench.py`、`accept_workbench_supplement.py`、`accept_workbench_collar.py` 应使用独立空白 QA 实例、浏览器配置与输出目录。参看[桌面到线上对照](../../docs/validation/planning-workbench-pilot-20261127/DESKTOP-COVERAGE.md)和[最终验收](../../docs/validation/planning-workbench-pilot-20261127/final-browser/README.md)。
 
+**服化道条目配图。** 用 [accept_prop_images.py](accept_prop_images.py) 启动全新回环 HTTPS 发布房间，[浏览器脚本](accept_prop_images.cjs) 经两个独立系统 Chrome 配置验证双向保存及完整重开。仅用仓库内的 [CC0 样片](../PlanningShareFixture/ApprovedSamples/LICENSE.md)，以及临时生成并明确标识的 960×1440 全身服装图（帽顶至长靴鞋底）和 864×288 横向领针细节图。准备 Python 3、Node.js（可解析 `playwright` 或已设置进程级 `NODE_PATH`）、Chrome、OpenSSL 和 .NET 10。先将本版本服务发布到独立目录：
+
+```powershell
+dotnet publish tools/PlanningReview/PlanningReview.csproj -c Release -o $serviceDirectory
+python tools/PlanningReview/accept_prop_images.py --dotnet $dotnetExe --dll "$serviceDirectory/PlanningReview.dll" --openssl $opensslExe --chrome $chromeExe --output $newPrivateDirectory
+```
+
+`--output` 必须是全新、私有的目录；脚本不接收现有端口、房间、账号或证书。它确定两个方向的图片身份和原始字节，检查打开大图后用空白或 Esc 返回时原行、滚动位置、焦点和详情草稿，模拟第一张发送失败与第二张已入库但应答丢失，检查重试不重复资源。结果为 `PROP_IMAGES_BROWSER.json`，其中 `status=PASS` 才表示全部完成。`owner-member-upload-props.png` 与 `owner-member-pin-original.png` 是负责人查看成员所传两图的列表和领针原图；另有窄窗截图。输出目录也包含私有测试身份和短期私钥，不应整目录提交。这是同机浏览器产品链，不证明普通 EXE、WebView2 或实体双机。
+
 ## 原批注审稿试点
 
 本目录托管一份隔离的策划副本。负责人可先在专业模式给选中文字、分镜卡和图片区域添加批注；从「项目成员」升级后，项目、讨论与素材的 ID 不变。成员席位统一由 `Rules.MemberSeats` 配置，当前为 3，另有 1 名负责人。待领邀请占一个席位，取消、过期或移除成员释放席位。换电脑使用个人迁移码；签名由服务从身份确定。邀请、迁移码及本地身份密钥不得放入版本库。
