@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light"><title>光镜 · 策划中心审稿</title>
+<link rel="stylesheet" href="prototype.css"><script defer src="prototype.js"></script>
+</head>
+<body>
+<a class="skip" href="#workspace">跳到当前页面</a>
+<header class="appbar">
+  <button class="icon-btn nav-toggle" id="nav-toggle" type="button" title="项目目录" aria-label="项目目录" aria-expanded="false"></button>
+  <button class="brand" id="home" type="button" aria-label="回到项目首页"><span class="brand-mark" aria-hidden="true">光</span><span class="brand-word">光镜<span>策划中心</span></span></button>
+  <div class="toolbar-divider"></div>
+  <button class="project-trigger" id="project-picker" type="button" aria-haspopup="dialog"><span>秋冬服装型录</span><span class="down" aria-hidden="true"></span></button>
+  <div class="app-actions"><span class="source-tag" id="active-source">团队稿 · 审稿副本</span><button class="icon-btn" type="button" id="inspector-toggle" title="显示详情" aria-label="显示详情" aria-expanded="false"></button></div>
+</header>
+<div class="layout" id="layout">
+  <nav class="rail" id="rail" aria-label="项目内导航"></nav>
+  <button type="button" class="veil" id="veil" aria-label="收起项目目录" hidden></button>
+  <main class="workspace" id="workspace" tabindex="-1"><div class="content" id="content"></div></main>
+  <aside class="inspector" id="inspector" aria-label="选中对象详情" hidden></aside>
+</div>
+<dialog id="modal" class="dialog"></dialog>
+<dialog id="lightbox" class="lightbox" aria-label="查看大图">
+  <button type="button" class="light-close" aria-label="关闭大图"><span aria-hidden="true">×</span></button>
+  <img alt=""><div class="light-label" aria-hidden="true"></div>
+</dialog>
+<div class="sr" id="announce" role="status" aria-live="polite"></div>
+<noscript>请打开 JavaScript 后重载此离线审稿。</noscript>
+</body>
+</html>

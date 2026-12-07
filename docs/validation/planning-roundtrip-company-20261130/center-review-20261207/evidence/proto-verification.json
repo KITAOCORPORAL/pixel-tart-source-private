@@ -1,0 +1,557 @@
+{
+  "status": "PASS",
+  "scope": "File URL, offscreen private browser contexts; CSS equivalent scale tests do not represent physical laptop or changing Windows settings.",
+  "checks": [
+    {
+      "label": "Same-name picker distinguishes/selects local and team source without using a GitHub account"
+    },
+    {
+      "label": "Portrait and landscape originals; photo click stays open; actual blank area and Esc dismiss, focus/scroll/unsubmitted note preserved; true empty state compact",
+      "original": [
+        719,
+        1080,
+        612,
+        919
+      ],
+      "detail": [
+        380,
+        213
+      ],
+      "scroll": 0
+    },
+    {
+      "label": "Shot → 北窗主光 → native source → same shot: missing team fields distinct from published attachment, angles and shot reference"
+    },
+    {
+      "label": "Call → 06 → reference, annotation, same coat → shot → originally selected 10:00 call",
+      "window": "desktop",
+      "scroll": 0,
+      "restoredQuery": "06",
+      "record": "ec60e0ca-f2f3-49e1-a1dd-ae9249971872",
+      "call": "8eae5099-9495-4334-bf9d-90cc9ccffc21"
+    },
+    {
+      "label": "Selected source/purpose and including internal notes before downloading demo HTML",
+      "purposeCount": 3,
+      "sourceCount": 2,
+      "clientDownloadExcludesNotes": true,
+      "includesExistingDiscussion": true,
+      "fileBytes": 1703
+    },
+    {
+      "label": "1366: select the coat name, read its inspector and Esc to exact entry point",
+      "scrollBefore": 244,
+      "scrollAfter": 244,
+      "actualFocus": "coat-name"
+    },
+    {
+      "label": "Call → 06 → reference, annotation, same coat → shot → originally selected 10:00 call",
+      "window": "notebook",
+      "scroll": 0,
+      "restoredQuery": "06",
+      "record": "ec60e0ca-f2f3-49e1-a1dd-ae9249971872",
+      "call": "8eae5099-9495-4334-bf9d-90cc9ccffc21"
+    },
+    {
+      "label": "Call → 06 → reference, annotation, same coat → shot → originally selected 10:00 call",
+      "window": "125%-equivalent",
+      "scroll": 0,
+      "restoredQuery": "06",
+      "record": "ec60e0ca-f2f3-49e1-a1dd-ae9249971872",
+      "call": "8eae5099-9495-4334-bf9d-90cc9ccffc21"
+    },
+    {
+      "label": "Call → 06 → reference, annotation, same coat → shot → originally selected 10:00 call",
+      "window": "150%-equivalent",
+      "scroll": 0,
+      "restoredQuery": "06",
+      "record": "ec60e0ca-f2f3-49e1-a1dd-ae9249971872",
+      "call": "8eae5099-9495-4334-bf9d-90cc9ccffc21"
+    },
+    {
+      "label": "Call → 06 → reference, annotation, same coat → shot → originally selected 10:00 call",
+      "window": "narrow",
+      "scroll": 43,
+      "restoredQuery": "06",
+      "record": "ec60e0ca-f2f3-49e1-a1dd-ae9249971872",
+      "call": "8eae5099-9495-4334-bf9d-90cc9ccffc21"
+    },
+    {
+      "label": "Short viewport: actual nonzero scroll, keyboard focus and draft survive lightbox open/close",
+      "scroll": 282
+    },
+    {
+      "label": "Call → 06 → reference, annotation, same coat → shot → originally selected 10:00 call",
+      "window": "short-scroll-test",
+      "scroll": 50,
+      "restoredQuery": "06",
+      "record": "ec60e0ca-f2f3-49e1-a1dd-ae9249971872",
+      "call": "8eae5099-9495-4334-bf9d-90cc9ccffc21"
+    }
+  ],
+  "windows": [
+    {
+      "label": "desktop",
+      "area": "home",
+      "window": [
+        1920,
+        1000
+      ],
+      "DPR": 1,
+      "visualViewportScale": 1,
+      "rootOverflow": 0,
+      "workspaceOverflow": 0,
+      "workspaceWidth": 1698,
+      "contentWidth": 1440,
+      "railWidth": 222,
+      "asideWidth": 0,
+      "photos": [],
+      "smallestCommonControl": 37
+    },
+    {
+      "label": "desktop",
+      "area": "props",
+      "window": [
+        1920,
+        1000
+      ],
+      "DPR": 1,
+      "visualViewportScale": 1,
+      "rootOverflow": 0,
+      "workspaceOverflow": 0,
+      "workspaceWidth": 1698,
+      "contentWidth": 1440,
+      "railWidth": 222,
+      "asideWidth": 0,
+      "photos": [
+        {
+          "natural": [
+            719,
+            1080
+          ],
+          "box": [
+            306,
+            308
+          ],
+          "fit": "contain"
+        },
+        {
+          "natural": [
+            380,
+            213
+          ],
+          "box": [
+            245,
+            137
+          ],
+          "fit": "contain"
+        }
+      ],
+      "smallestCommonControl": 26
+    },
+    {
+      "label": "desktop",
+      "area": "shot",
+      "window": [
+        1920,
+        1000
+      ],
+      "DPR": 1,
+      "visualViewportScale": 1,
+      "rootOverflow": 0,
+      "workspaceOverflow": 0,
+      "workspaceWidth": 1698,
+      "contentWidth": 1440,
+      "railWidth": 222,
+      "asideWidth": 0,
+      "photos": [
+        {
+          "natural": [
+            960,
+            1440
+          ],
+          "box": [
+            654,
+            460
+          ],
+          "fit": "contain"
+        }
+      ],
+      "smallestCommonControl": 26
+    },
+    {
+      "label": "notebook",
+      "area": "props",
+      "window": [
+        1366,
+        680
+      ],
+      "DPR": 1,
+      "visualViewportScale": 1,
+      "rootOverflow": 0,
+      "workspaceOverflow": 0,
+      "workspaceWidth": 1144,
+      "contentWidth": 1129,
+      "railWidth": 222,
+      "asideWidth": 0,
+      "photos": [
+        {
+          "natural": [
+            719,
+            1080
+          ],
+          "box": [
+            306,
+            308
+          ],
+          "fit": "contain"
+        },
+        {
+          "natural": [
+            380,
+            213
+          ],
+          "box": [
+            245,
+            137
+          ],
+          "fit": "contain"
+        }
+      ],
+      "smallestCommonControl": 26
+    },
+    {
+      "label": "notebook",
+      "area": "shot",
+      "window": [
+        1366,
+        680
+      ],
+      "DPR": 1,
+      "visualViewportScale": 1,
+      "rootOverflow": 0,
+      "workspaceOverflow": 0,
+      "workspaceWidth": 1144,
+      "contentWidth": 1129,
+      "railWidth": 222,
+      "asideWidth": 0,
+      "photos": [
+        {
+          "natural": [
+            960,
+            1440
+          ],
+          "box": [
+            499,
+            313
+          ],
+          "fit": "contain"
+        }
+      ],
+      "smallestCommonControl": 26
+    },
+    {
+      "label": "125%-equivalent",
+      "area": "props",
+      "window": [
+        1536,
+        800
+      ],
+      "DPR": 1.25,
+      "visualViewportScale": 1,
+      "rootOverflow": 0,
+      "workspaceOverflow": 0,
+      "workspaceWidth": 1314,
+      "contentWidth": 1299,
+      "railWidth": 222,
+      "asideWidth": 0,
+      "photos": [
+        {
+          "natural": [
+            719,
+            1080
+          ],
+          "box": [
+            306,
+            308
+          ],
+          "fit": "contain"
+        },
+        {
+          "natural": [
+            380,
+            213
+          ],
+          "box": [
+            245,
+            137
+          ],
+          "fit": "contain"
+        }
+      ],
+      "smallestCommonControl": 26
+    },
+    {
+      "label": "125%-equivalent",
+      "area": "shot",
+      "window": [
+        1536,
+        800
+      ],
+      "DPR": 1.25,
+      "visualViewportScale": 1,
+      "rootOverflow": 0,
+      "workspaceOverflow": 0,
+      "workspaceWidth": 1314,
+      "contentWidth": 1299,
+      "railWidth": 222,
+      "asideWidth": 0,
+      "photos": [
+        {
+          "natural": [
+            960,
+            1440
+          ],
+          "box": [
+            581,
+            368
+          ],
+          "fit": "contain"
+        }
+      ],
+      "smallestCommonControl": 26
+    },
+    {
+      "label": "150%-equivalent",
+      "area": "props",
+      "window": [
+        1280,
+        667
+      ],
+      "DPR": 1.5,
+      "visualViewportScale": 1,
+      "rootOverflow": 0,
+      "workspaceOverflow": 0,
+      "workspaceWidth": 1058,
+      "contentWidth": 1043,
+      "railWidth": 222,
+      "asideWidth": 0,
+      "photos": [
+        {
+          "natural": [
+            719,
+            1080
+          ],
+          "box": [
+            306,
+            305
+          ],
+          "fit": "contain"
+        },
+        {
+          "natural": [
+            380,
+            213
+          ],
+          "box": [
+            245,
+            137
+          ],
+          "fit": "contain"
+        }
+      ],
+      "smallestCommonControl": 26
+    },
+    {
+      "label": "150%-equivalent",
+      "area": "shot",
+      "window": [
+        1280,
+        667
+      ],
+      "DPR": 1.5,
+      "visualViewportScale": 1,
+      "rootOverflow": 0,
+      "workspaceOverflow": 0,
+      "workspaceWidth": 1058,
+      "contentWidth": 1043,
+      "railWidth": 222,
+      "asideWidth": 0,
+      "photos": [
+        {
+          "natural": [
+            960,
+            1440
+          ],
+          "box": [
+            457,
+            307
+          ],
+          "fit": "contain"
+        }
+      ],
+      "smallestCommonControl": 26
+    },
+    {
+      "label": "narrow",
+      "area": "props",
+      "window": [
+        640,
+        520
+      ],
+      "DPR": 1,
+      "visualViewportScale": 1,
+      "rootOverflow": 0,
+      "workspaceOverflow": 0,
+      "workspaceWidth": 640,
+      "contentWidth": 625,
+      "railWidth": 0,
+      "asideWidth": 0,
+      "photos": [
+        {
+          "natural": [
+            719,
+            1080
+          ],
+          "box": [
+            226,
+            190
+          ],
+          "fit": "contain"
+        },
+        {
+          "natural": [
+            380,
+            213
+          ],
+          "box": [
+            245,
+            137
+          ],
+          "fit": "contain"
+        }
+      ],
+      "smallestCommonControl": 26
+    },
+    {
+      "label": "narrow",
+      "area": "shot",
+      "window": [
+        640,
+        520
+      ],
+      "DPR": 1,
+      "visualViewportScale": 1,
+      "rootOverflow": 0,
+      "workspaceOverflow": 0,
+      "workspaceWidth": 640,
+      "contentWidth": 625,
+      "railWidth": 0,
+      "asideWidth": 0,
+      "photos": [
+        {
+          "natural": [
+            960,
+            1440
+          ],
+          "box": [
+            265,
+            270
+          ],
+          "fit": "contain"
+        }
+      ],
+      "smallestCommonControl": 26
+    },
+    {
+      "label": "short-scroll-test",
+      "area": "props",
+      "window": [
+        640,
+        290
+      ],
+      "DPR": 1,
+      "visualViewportScale": 1,
+      "rootOverflow": 0,
+      "workspaceOverflow": 0,
+      "workspaceWidth": 640,
+      "contentWidth": 625,
+      "railWidth": 0,
+      "asideWidth": 0,
+      "photos": [
+        {
+          "natural": [
+            719,
+            1080
+          ],
+          "box": [
+            226,
+            190
+          ],
+          "fit": "contain"
+        },
+        {
+          "natural": [
+            380,
+            213
+          ],
+          "box": [
+            245,
+            137
+          ],
+          "fit": "contain"
+        }
+      ],
+      "smallestCommonControl": 26
+    },
+    {
+      "label": "short-scroll-test",
+      "area": "shot",
+      "window": [
+        640,
+        290
+      ],
+      "DPR": 1,
+      "visualViewportScale": 1,
+      "rootOverflow": 0,
+      "workspaceOverflow": 0,
+      "workspaceWidth": 640,
+      "contentWidth": 625,
+      "railWidth": 0,
+      "asideWidth": 0,
+      "photos": [
+        {
+          "natural": [
+            960,
+            1440
+          ],
+          "box": [
+            265,
+            260
+          ],
+          "fit": "contain"
+        }
+      ],
+      "smallestCommonControl": 26
+    }
+  ],
+  "networkRequests": [],
+  "errors": [],
+  "images": [
+    "proto-home.png",
+    "proto-props.png",
+    "proto-original.png",
+    "proto-original-detail.png",
+    "proto-shot.png",
+    "proto-delivery.png",
+    "proto-delivery-contents.png",
+    "proto-notebook-props.png",
+    "proto-notebook-shot.png",
+    "proto-comparison.png"
+  ],
+  "sha256": {
+    "index.html": "16313eb7990d5a87f6a9277c09cbe72b18358cdf63b1f95ce05248369ca67264",
+    "prototype.css": "3992be2d4211c5c27c3241cd523b5362a364c4fe182593e8a1e4e4c9bfe2c08c",
+    "prototype.js": "6681b5a5b76964e69fd44cd425cfca0416b0ad84fab34b7c11dd2b248703f922"
+  }
+}
