@@ -1,0 +1,61 @@
+{
+  "width": 960,
+  "height": 640,
+  "source": "FRAME.jpg",
+  "sourceSha256": "f225f458908648a1c17925cbb9cd96988a43b24e15a94678c9231e3dcee2e507",
+  "coordinates": "Zero-based source pixel centers. Convert (x,y) to ((x+0.5)/width,(y+0.5)/height).",
+  "exposureEv": 1.4,
+  "brush": {"radius": 0.08, "feather": 0.5, "flow": 0.5, "density": 1},
+  "cases": [
+    {
+      "name": "collar",
+      "strokes": [{"erase": false, "points": [[180,160],[250,220],[320,280],[396,208],[472,160]]}],
+      "probes": [
+        {"role":"corner", "xy":[320,280], "weight":0.5},
+        {"role":"incoming segment", "xy":[215,190], "weight":0.5},
+        {"role":"outgoing segment", "xy":[358,244], "weight":0.5},
+        {"role":"feather", "xy":[320,318], "weight":0.2578125},
+        {"role":"outside", "xy":[320,350], "weight":0}
+      ]
+    },
+    {
+      "name": "self-crossing",
+      "strokes": [{"erase":false, "points":[[160,180],[400,420],[160,420],[400,180]]}],
+      "probes": [
+        {"role":"intersection within one stroke", "xy":[280,300], "weight":0.5},
+        {"role":"single pass", "xy":[200,220], "weight":0.5},
+        {"role":"feather", "xy":[280,458], "weight":0.2578125},
+        {"role":"outside", "xy":[280,490], "weight":0}
+      ]
+    },
+    {
+      "name": "overlap",
+      "strokes": [
+        {"erase":false,"points":[[160,300],[420,300]]},
+        {"erase":false,"points":[[330,300],[560,300]]}
+      ],
+      "probes": [
+        {"role":"overlap", "xy":[375,300], "weight":0.75},
+        {"role":"first only", "xy":[250,300], "weight":0.5},
+        {"role":"second only", "xy":[530,300], "weight":0.5},
+        {"role":"overlap feather", "xy":[375,338], "weight":0.44915771484375},
+        {"role":"outside", "xy":[375,370], "weight":0}
+      ]
+    },
+    {
+      "name":"local-erase",
+      "strokes":[
+        {"erase":false,"points":[[160,300],[560,300]]},
+        {"erase":true,"points":[[360,235],[360,365]]}
+      ],
+      "probes":[
+        {"role":"erased center", "xy":[360,300], "weight":0.25},
+        {"role":"erase feather on paint", "xy":[398,300], "weight":0.37109375},
+        {"role":"intact paint", "xy":[250,300], "weight":0.5},
+        {"role":"original feather", "xy":[250,338], "weight":0.2578125},
+        {"role":"erase over empty", "xy":[360,235], "weight":0},
+        {"role":"outside", "xy":[250,370], "weight":0}
+      ]
+    }
+  ]
+}

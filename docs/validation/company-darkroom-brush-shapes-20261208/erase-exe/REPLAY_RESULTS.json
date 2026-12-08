@@ -1,0 +1,83 @@
+{
+  "sourceBaseline": "5ed4a5dfc1f90b6d9bf6f2fa7ea78212e8c41d49",
+  "productSourceDelta": "none",
+  "originalReceiptSha256": "201e541e09370f3c62b9ec334844fe4773361d0e1dc9da06d83e115d6cf6bce2",
+  "runs": [
+    {
+      "run": "ui-pinned-repo-driver-02",
+      "mode": "archived diagnostic build",
+      "exeSha256": "8ecabf7174d2030b39579c248d87d3aff7bb109c6077968b3fb51191d3f48366",
+      "appDllSha256": "d588cf73dc58717e547de2fa880eeb4cfc0921564290eff6bc03dcaa39214969",
+      "coreDllSha256": "ba26856f72c8cb503ef9e50916f93fe0429eab2633cd09c55ea77557692293cb",
+      "outputReceiptSha256": "868673468d5f110abaf5e5afb537ab8c97ebb0221e4938ffddf65d9e7d801e60",
+      "allFiveJpegAndRgbHashesMatchOriginal": true,
+      "unchangedPixelsBeyondEraserPlusOneMcu": 582782,
+      "maxRgbDifferenceBeyondEraserPlusOneMcu": 0,
+      "reopenedRgbSha256": "bd39e66496918e4daab78eb4b0af30d461b0495da17c3ac5186d2060bd0433ff",
+      "processes": {
+        "controls": {
+          "Id": 21904,
+          "ExitCode": 0,
+          "stop": false,
+          "samples": 365,
+          "peakPrivateBytes": 533258240,
+          "osPeakWorkingSetBytes": 545816576
+        },
+        "paint": {
+          "Id": 35400,
+          "ExitCode": 0,
+          "stop": false,
+          "samples": 676,
+          "peakPrivateBytes": 533848064,
+          "osPeakWorkingSetBytes": 559460352
+        },
+        "reopen": {
+          "Id": 31920,
+          "ExitCode": 0,
+          "stop": false,
+          "samples": 347,
+          "peakPrivateBytes": 441966592,
+          "osPeakWorkingSetBytes": 453873664
+        }
+      }
+    },
+    {
+      "run": "ui-rebuilt-repo-driver-02",
+      "mode": "rebuilt from checkout, Release win-x64 WholeAppDiagnosticBuild=true",
+      "exeSha256": "8ecabf7174d2030b39579c248d87d3aff7bb109c6077968b3fb51191d3f48366",
+      "appDllSha256": "d588cf73dc58717e547de2fa880eeb4cfc0921564290eff6bc03dcaa39214969",
+      "coreDllSha256": "cd70a8ab9186f5ff5aac7f03ae0b99ad42a8622292d2cd31c1c9fb740bf7dd12",
+      "outputReceiptSha256": "54e19e869dff32e0c039e50367d63c488201778625bb11d1c12b78f10275d1ad",
+      "allFiveJpegAndRgbHashesMatchOriginal": true,
+      "unchangedPixelsBeyondEraserPlusOneMcu": 582782,
+      "maxRgbDifferenceBeyondEraserPlusOneMcu": 0,
+      "reopenedRgbSha256": "bd39e66496918e4daab78eb4b0af30d461b0495da17c3ac5186d2060bd0433ff",
+      "processes": {
+        "controls": {
+          "Id": 35636,
+          "ExitCode": 0,
+          "stop": false,
+          "samples": 394,
+          "peakPrivateBytes": 539897856,
+          "osPeakWorkingSetBytes": 547684352
+        },
+        "paint": {
+          "Id": 33484,
+          "ExitCode": 0,
+          "stop": false,
+          "samples": 837,
+          "peakPrivateBytes": 541061120,
+          "osPeakWorkingSetBytes": 584413184
+        },
+        "reopen": {
+          "Id": 37916,
+          "ExitCode": 0,
+          "stop": false,
+          "samples": 320,
+          "peakPrivateBytes": 447180800,
+          "osPeakWorkingSetBytes": 448573440
+        }
+      }
+    }
+  ]
+}

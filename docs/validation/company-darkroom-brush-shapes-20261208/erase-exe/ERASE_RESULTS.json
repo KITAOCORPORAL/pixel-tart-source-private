@@ -1,0 +1,313 @@
+{
+  "case": "local-erase",
+  "scope": "WholeAppDiagnosticBuild=true; Windows Release x64 full MainWindow. Isolated private Windows desktop, directed B/X and native mouse messages. Synthetic JPEG. No physical input.",
+  "windowTitle": "光镜 · 完整范围诊断预览 · 未完成验证 / 不能发行",
+  "exeSha256": "8ecabf7174d2030b39579c248d87d3aff7bb109c6077968b3fb51191d3f48366",
+  "appDllSha256": "d588cf73dc58717e547de2fa880eeb4cfc0921564290eff6bc03dcaa39214969",
+  "coreDllSha256": "ba26856f72c8cb503ef9e50916f93fe0429eab2633cd09c55ea77557692293cb",
+  "source": {
+    "projectId": "672b0251-f859-434e-ba0f-88f066c4dd48",
+    "targetId": "9ca376a6-116d-47b0-b994-d320ac0d9012",
+    "versionId": "a2eea1ae-8228-451a-8411-fd477e822faa",
+    "nodeId": "21f1dd3c-7695-4ffa-a152-3568539b9d87",
+    "sourceSha256": "f225f458908648a1c17925cbb9cd96988a43b24e15a94678c9231e3dcee2e507",
+    "width": 960,
+    "height": 640,
+    "hasSeededMask": false,
+    "seededExposure": 0
+  },
+  "afterErase": {
+    "Project": "672b0251-f859-434e-ba0f-88f066c4dd48",
+    "Target": "9ca376a6-116d-47b0-b994-d320ac0d9012",
+    "Selected": true,
+    "Version": "a2eea1ae-8228-451a-8411-fd477e822faa",
+    "Exposure": 1.4,
+    "Opacity": 1,
+    "CompositeVersion": 1,
+    "Mask": {
+      "Strokes": [
+        {
+          "Points": [
+            {
+              "X": 0.1673582295988935,
+              "Y": 0.46887966804979253
+            },
+            {
+              "X": 0.5843706777316735,
+              "Y": 0.46887966804979253
+            }
+          ],
+          "Radius": 0.08,
+          "Feather": 0.5,
+          "Flow": 0.5,
+          "Density": 1,
+          "Erase": false
+        },
+        {
+          "Points": [
+            {
+              "X": 0.3762102351313969,
+              "Y": 0.36721991701244805
+            },
+            {
+              "X": 0.3762102351313969,
+              "Y": 0.5705394190871369
+            }
+          ],
+          "Radius": 0.08,
+          "Feather": 0.5,
+          "Flow": 0.5,
+          "Density": 1,
+          "Erase": true
+        }
+      ],
+      "Inverted": false,
+      "Version": 1
+    },
+    "SourceHash": "f225f458908648a1c17925cbb9cd96988a43b24e15a94678c9231e3dcee2e507"
+  },
+  "pointErrorsInSourcePixels": [
+    [
+      [
+        0.16390041493775698,
+        -0.41701244813276617
+      ],
+      [
+        0.4958506224065786,
+        -0.41701244813276617
+      ]
+    ],
+    [
+      [
+        0.6618257261410463,
+        -0.4792531120332342
+      ],
+      [
+        0.6618257261410463,
+        -0.35477178423241185
+      ]
+    ]
+  ],
+  "observedUndoRedoAndRestartMatch": true,
+  "unchangedPixelsBeyondEraserPlusOneMcu": 582782,
+  "maxRgbDifferenceBeyondEraserPlusOneMcu": 0,
+  "exports": {
+    "zero": {
+      "jpegSha256": "dda716c3ce5dfeaacfc22478f96bb379684b6edd2a0a08d90f08a44ce2347374",
+      "decodedRgbSha256": "e174e146e71c4a9438cb463933038b22d7587f0ffdb75ed0de2f7436e9489f42",
+      "recipeFingerprint": "C4152E4C91C4B729D2AC5AF70261AE8AC0414B858BA84BEA3B141AD3E7D89632"
+    },
+    "global": {
+      "jpegSha256": "ae4fd4d731ab5ca09d3658d9228f69a764ae69a2ade539311fec66b9fcd4b021",
+      "decodedRgbSha256": "763bcb8b7bb9ade67f5bb86fa1e9499bbb784f50dba7b82d4ff884dc307feadc",
+      "recipeFingerprint": "6CF5EFFB955112AC4259C142CA8A8897CA91F72F117F58B08B93041FAFD9CA36"
+    },
+    "paint-only": {
+      "jpegSha256": "476d1cd511b573784d3fdf38a53bcef6233b9255b6d234761a07cf46cbed0b22",
+      "decodedRgbSha256": "69762b9e11b7643123722288f2bc12a7465e690a4825b0fe51e3506bebb37139",
+      "recipeFingerprint": "AEAF9510FB9C478C4755F65A06B2943930AEDC9E79323004D76BCEECC51A46EB"
+    },
+    "erased": {
+      "jpegSha256": "4e3878452979b45b910a7ade836ee6ec65e15dc83ee40158f51e9b08a011f954",
+      "decodedRgbSha256": "bd39e66496918e4daab78eb4b0af30d461b0495da17c3ac5186d2060bd0433ff",
+      "recipeFingerprint": "2F2F9174BE63B1DF5436695ED9AF4A72E35AD1CF8E746C97230575111A5AC89E"
+    },
+    "reopen": {
+      "jpegSha256": "4e3878452979b45b910a7ade836ee6ec65e15dc83ee40158f51e9b08a011f954",
+      "decodedRgbSha256": "bd39e66496918e4daab78eb4b0af30d461b0495da17c3ac5186d2060bd0433ff",
+      "recipeFingerprint": "2F2F9174BE63B1DF5436695ED9AF4A72E35AD1CF8E746C97230575111A5AC89E"
+    }
+  },
+  "samples": [
+    {
+      "role": "erased center",
+      "xy": [
+        360,
+        300
+      ],
+      "zeroRgb": [
+        77,
+        77,
+        77
+      ],
+      "globalRgb": [
+        116,
+        116,
+        116
+      ],
+      "beforeEraseRgb": [
+        96,
+        96,
+        96
+      ],
+      "afterEraseRgb": [
+        87,
+        87,
+        87
+      ]
+    },
+    {
+      "role": "erase feather on paint",
+      "xy": [
+        398,
+        300
+      ],
+      "zeroRgb": [
+        77,
+        77,
+        77
+      ],
+      "globalRgb": [
+        116,
+        116,
+        116
+      ],
+      "beforeEraseRgb": [
+        96,
+        96,
+        96
+      ],
+      "afterEraseRgb": [
+        91,
+        91,
+        91
+      ]
+    },
+    {
+      "role": "intact paint",
+      "xy": [
+        250,
+        300
+      ],
+      "zeroRgb": [
+        77,
+        77,
+        77
+      ],
+      "globalRgb": [
+        116,
+        116,
+        116
+      ],
+      "beforeEraseRgb": [
+        96,
+        96,
+        96
+      ],
+      "afterEraseRgb": [
+        96,
+        96,
+        96
+      ]
+    },
+    {
+      "role": "original feather",
+      "xy": [
+        250,
+        338
+      ],
+      "zeroRgb": [
+        77,
+        77,
+        77
+      ],
+      "globalRgb": [
+        116,
+        116,
+        116
+      ],
+      "beforeEraseRgb": [
+        87,
+        87,
+        87
+      ],
+      "afterEraseRgb": [
+        87,
+        87,
+        87
+      ]
+    },
+    {
+      "role": "erase over empty",
+      "xy": [
+        360,
+        235
+      ],
+      "zeroRgb": [
+        77,
+        77,
+        77
+      ],
+      "globalRgb": [
+        116,
+        116,
+        116
+      ],
+      "beforeEraseRgb": [
+        77,
+        77,
+        77
+      ],
+      "afterEraseRgb": [
+        77,
+        77,
+        77
+      ]
+    },
+    {
+      "role": "outside",
+      "xy": [
+        250,
+        370
+      ],
+      "zeroRgb": [
+        77,
+        77,
+        77
+      ],
+      "globalRgb": [
+        116,
+        116,
+        116
+      ],
+      "beforeEraseRgb": [
+        77,
+        77,
+        77
+      ],
+      "afterEraseRgb": [
+        77,
+        77,
+        77
+      ]
+    }
+  ],
+  "guardLimitsBytesEach": 2147483648,
+  "targetSampleMs": 50,
+  "processes": {
+    "controls": {
+      "Id": 32952,
+      "ExitCode": 0,
+      "stop": false,
+      "samples": 453,
+      "peakPrivateBytes": 541868032,
+      "osPeakWorkingSetBytes": 558927872
+    },
+    "paint": {
+      "Id": 31996,
+      "ExitCode": 0,
+      "stop": false,
+      "samples": 834,
+      "peakPrivateBytes": 618242048,
+      "osPeakWorkingSetBytes": 640446464
+    },
+    "reopen": {
+      "Id": 34740,
+      "ExitCode": 0,
+      "stop": false,
+      "samples": 370,
+      "peakPrivateBytes": 432168960,
+      "osPeakWorkingSetBytes": 463511552
+    }
+  }
+}

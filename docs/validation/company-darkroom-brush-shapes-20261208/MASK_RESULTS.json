@@ -1,0 +1,588 @@
+{
+  "sourceSha256": "f225f458908648a1c17925cbb9cd96988a43b24e15a94678c9231e3dcee2e507",
+  "fixtureSha256": "0613baed3f0b7980e38b75e791029a8f6d8a986a21fec1a197dd1f5a116c2ddd",
+  "frozenCoreSha256": "2b7bc6d53061b75379e2ca775176f5d1db098e3799a5af721e356f8fc2f8cff8",
+  "straightControlReproducedSha256": "fd6bec94f520ed33db653d216dbdb1cde7dfbacf585d1380029adfbce080160f",
+  "wpfBuilds": {
+    "candidate": {
+      "buildVersion": "2.3.0",
+      "appDllSha256": "e1d148177a8f6a26f5bb0ffd3a9c49957edbf2e443165b47340a4c6bc86157c3",
+      "coreDllSha256": "b0db94f9a36678632a5684c21c5ef7e0bd93358afdc0f981d4bac90913b3b371"
+    },
+    "diagnostic": {
+      "buildVersion": "2.3.0",
+      "appDllSha256": "d588cf73dc58717e547de2fa880eeb4cfc0921564290eff6bc03dcaa39214969",
+      "coreDllSha256": "ba26856f72c8cb503ef9e50916f93fe0429eab2633cd09c55ea77557692293cb"
+    }
+  },
+  "runtimeScope": "Offscreen WPF product command and session tests. ExposureBrushCandidateBuild only authors positive JPEG exposure strokes. WholeAppDiagnosticBuild authors V1 local erase. Coverage is frozen Core output; RGB24 is the separately rendered WPF exposure frame.",
+  "cases": [
+    {
+      "case": "collar",
+      "wpfBuildsPassed": [
+        "candidate",
+        "diagnostic"
+      ],
+      "undoRedoFramePairsPerBuild": 1,
+      "reopenChecks": [
+        "photo",
+        "active variant",
+        "source SHA256",
+        "all stroke fields",
+        "full RGB24 frame",
+        "full float32 coverage"
+      ],
+      "comparedPixels": 614400,
+      "maxAbsoluteErrorVsPixelSpaceGeometry": 1.4865948583242528e-08,
+      "fullCoverageFloat32LeSha256": "19c1255e67b1d9646d1072a0c4a5501cd6b0e4b8560893a30a3e60c801f75fc6",
+      "fullFrameRgb24Sha256": "a8030eecacf812f5e087d6069ae626554000b9e4608aaa70ae64534f85d5a6e7",
+      "samples": [
+        {
+          "role": "corner",
+          "xy": [
+            320,
+            280
+          ],
+          "expectedWeight": 0.5,
+          "actualWeight": 0.5,
+          "zeroEvRgb": [
+            77,
+            77,
+            77
+          ],
+          "globalEvRgb": [
+            116,
+            116,
+            116
+          ],
+          "localEvRgb": [
+            96,
+            96,
+            96
+          ]
+        },
+        {
+          "role": "incoming segment",
+          "xy": [
+            215,
+            190
+          ],
+          "expectedWeight": 0.5,
+          "actualWeight": 0.5,
+          "zeroEvRgb": [
+            77,
+            77,
+            77
+          ],
+          "globalEvRgb": [
+            116,
+            116,
+            116
+          ],
+          "localEvRgb": [
+            96,
+            96,
+            96
+          ]
+        },
+        {
+          "role": "outgoing segment",
+          "xy": [
+            358,
+            244
+          ],
+          "expectedWeight": 0.5,
+          "actualWeight": 0.5,
+          "zeroEvRgb": [
+            77,
+            77,
+            77
+          ],
+          "globalEvRgb": [
+            116,
+            116,
+            116
+          ],
+          "localEvRgb": [
+            96,
+            96,
+            96
+          ]
+        },
+        {
+          "role": "feather",
+          "xy": [
+            320,
+            318
+          ],
+          "expectedWeight": 0.2578125,
+          "actualWeight": 0.2578124999999999,
+          "zeroEvRgb": [
+            77,
+            77,
+            77
+          ],
+          "globalEvRgb": [
+            116,
+            116,
+            116
+          ],
+          "localEvRgb": [
+            87,
+            87,
+            87
+          ]
+        },
+        {
+          "role": "outside",
+          "xy": [
+            320,
+            350
+          ],
+          "expectedWeight": 0,
+          "actualWeight": 0,
+          "zeroEvRgb": [
+            77,
+            77,
+            77
+          ],
+          "globalEvRgb": [
+            116,
+            116,
+            116
+          ],
+          "localEvRgb": [
+            77,
+            77,
+            77
+          ]
+        }
+      ]
+    },
+    {
+      "case": "self-crossing",
+      "wpfBuildsPassed": [
+        "candidate",
+        "diagnostic"
+      ],
+      "undoRedoFramePairsPerBuild": 1,
+      "reopenChecks": [
+        "photo",
+        "active variant",
+        "source SHA256",
+        "all stroke fields",
+        "full RGB24 frame",
+        "full float32 coverage"
+      ],
+      "comparedPixels": 614400,
+      "maxAbsoluteErrorVsPixelSpaceGeometry": 1.4865948583242528e-08,
+      "fullCoverageFloat32LeSha256": "bb94b3b9dd509adddbc2abab44e13f79307b6ea5d4d2303035a68fa7b2b2b47e",
+      "fullFrameRgb24Sha256": "b2bb856d824ad725b39efb4db0084208a03f6eb3e3c489616996674d3e2b8733",
+      "samples": [
+        {
+          "role": "intersection within one stroke",
+          "xy": [
+            280,
+            300
+          ],
+          "expectedWeight": 0.5,
+          "actualWeight": 0.5,
+          "zeroEvRgb": [
+            77,
+            77,
+            77
+          ],
+          "globalEvRgb": [
+            116,
+            116,
+            116
+          ],
+          "localEvRgb": [
+            96,
+            96,
+            96
+          ]
+        },
+        {
+          "role": "single pass",
+          "xy": [
+            200,
+            220
+          ],
+          "expectedWeight": 0.5,
+          "actualWeight": 0.5,
+          "zeroEvRgb": [
+            77,
+            77,
+            77
+          ],
+          "globalEvRgb": [
+            116,
+            116,
+            116
+          ],
+          "localEvRgb": [
+            96,
+            96,
+            96
+          ]
+        },
+        {
+          "role": "feather",
+          "xy": [
+            280,
+            458
+          ],
+          "expectedWeight": 0.2578125,
+          "actualWeight": 0.25781249999999917,
+          "zeroEvRgb": [
+            77,
+            77,
+            77
+          ],
+          "globalEvRgb": [
+            116,
+            116,
+            116
+          ],
+          "localEvRgb": [
+            87,
+            87,
+            87
+          ]
+        },
+        {
+          "role": "outside",
+          "xy": [
+            280,
+            490
+          ],
+          "expectedWeight": 0,
+          "actualWeight": 0,
+          "zeroEvRgb": [
+            77,
+            77,
+            77
+          ],
+          "globalEvRgb": [
+            116,
+            116,
+            116
+          ],
+          "localEvRgb": [
+            77,
+            77,
+            77
+          ]
+        }
+      ]
+    },
+    {
+      "case": "overlap",
+      "wpfBuildsPassed": [
+        "candidate",
+        "diagnostic"
+      ],
+      "undoRedoFramePairsPerBuild": 2,
+      "reopenChecks": [
+        "photo",
+        "active variant",
+        "source SHA256",
+        "all stroke fields",
+        "full RGB24 frame",
+        "full float32 coverage"
+      ],
+      "comparedPixels": 614400,
+      "maxAbsoluteErrorVsPixelSpaceGeometry": 2.9787779354251143e-08,
+      "fullCoverageFloat32LeSha256": "90138d5fda720011619e4cf1f543d43c8308ffac93cef59a99fb468ea0ccc392",
+      "fullFrameRgb24Sha256": "91bd40243ea8a5e607bb4dc7b13602d2ec0cde7d409a6937b96960c3f6db0aac",
+      "samples": [
+        {
+          "role": "overlap",
+          "xy": [
+            375,
+            300
+          ],
+          "expectedWeight": 0.75,
+          "actualWeight": 0.75,
+          "zeroEvRgb": [
+            77,
+            77,
+            77
+          ],
+          "globalEvRgb": [
+            116,
+            116,
+            116
+          ],
+          "localEvRgb": [
+            106,
+            106,
+            106
+          ]
+        },
+        {
+          "role": "first only",
+          "xy": [
+            250,
+            300
+          ],
+          "expectedWeight": 0.5,
+          "actualWeight": 0.5,
+          "zeroEvRgb": [
+            77,
+            77,
+            77
+          ],
+          "globalEvRgb": [
+            116,
+            116,
+            116
+          ],
+          "localEvRgb": [
+            96,
+            96,
+            96
+          ]
+        },
+        {
+          "role": "second only",
+          "xy": [
+            530,
+            300
+          ],
+          "expectedWeight": 0.5,
+          "actualWeight": 0.5,
+          "zeroEvRgb": [
+            161,
+            161,
+            161
+          ],
+          "globalEvRgb": [
+            202,
+            202,
+            202
+          ],
+          "localEvRgb": [
+            182,
+            182,
+            182
+          ]
+        },
+        {
+          "role": "overlap feather",
+          "xy": [
+            375,
+            338
+          ],
+          "expectedWeight": 0.44915771484375,
+          "actualWeight": 0.44915771484374983,
+          "zeroEvRgb": [
+            77,
+            77,
+            77
+          ],
+          "globalEvRgb": [
+            116,
+            116,
+            116
+          ],
+          "localEvRgb": [
+            95,
+            95,
+            95
+          ]
+        },
+        {
+          "role": "outside",
+          "xy": [
+            375,
+            370
+          ],
+          "expectedWeight": 0,
+          "actualWeight": 0,
+          "zeroEvRgb": [
+            77,
+            77,
+            77
+          ],
+          "globalEvRgb": [
+            116,
+            116,
+            116
+          ],
+          "localEvRgb": [
+            77,
+            77,
+            77
+          ]
+        }
+      ]
+    },
+    {
+      "case": "local-erase",
+      "wpfBuildsPassed": [
+        "diagnostic"
+      ],
+      "undoRedoFramePairsPerBuild": 2,
+      "reopenChecks": [
+        "photo",
+        "active variant",
+        "source SHA256",
+        "all stroke fields",
+        "full RGB24 frame",
+        "full float32 coverage"
+      ],
+      "comparedPixels": 614400,
+      "maxAbsoluteErrorVsPixelSpaceGeometry": 1.4865948583242528e-08,
+      "fullCoverageFloat32LeSha256": "828525b0651b92d46eafefa1c06ee4b2905f27faf44396f9aa861c41a95149bc",
+      "fullFrameRgb24Sha256": "0cfa52ef1546c2f8afa514c05f6d0e4860e86b8809bfc10da200a1e83f69229a",
+      "samples": [
+        {
+          "role": "erased center",
+          "xy": [
+            360,
+            300
+          ],
+          "expectedWeight": 0.25,
+          "actualWeight": 0.25,
+          "zeroEvRgb": [
+            77,
+            77,
+            77
+          ],
+          "globalEvRgb": [
+            116,
+            116,
+            116
+          ],
+          "localEvRgb": [
+            87,
+            87,
+            87
+          ]
+        },
+        {
+          "role": "erase feather on paint",
+          "xy": [
+            398,
+            300
+          ],
+          "expectedWeight": 0.37109375,
+          "actualWeight": 0.3710937499999997,
+          "zeroEvRgb": [
+            77,
+            77,
+            77
+          ],
+          "globalEvRgb": [
+            116,
+            116,
+            116
+          ],
+          "localEvRgb": [
+            91,
+            91,
+            91
+          ]
+        },
+        {
+          "role": "intact paint",
+          "xy": [
+            250,
+            300
+          ],
+          "expectedWeight": 0.5,
+          "actualWeight": 0.5,
+          "zeroEvRgb": [
+            77,
+            77,
+            77
+          ],
+          "globalEvRgb": [
+            116,
+            116,
+            116
+          ],
+          "localEvRgb": [
+            96,
+            96,
+            96
+          ]
+        },
+        {
+          "role": "original feather",
+          "xy": [
+            250,
+            338
+          ],
+          "expectedWeight": 0.2578125,
+          "actualWeight": 0.2578124999999999,
+          "zeroEvRgb": [
+            77,
+            77,
+            77
+          ],
+          "globalEvRgb": [
+            116,
+            116,
+            116
+          ],
+          "localEvRgb": [
+            87,
+            87,
+            87
+          ]
+        },
+        {
+          "role": "erase over empty",
+          "xy": [
+            360,
+            235
+          ],
+          "expectedWeight": 0,
+          "actualWeight": 0,
+          "zeroEvRgb": [
+            77,
+            77,
+            77
+          ],
+          "globalEvRgb": [
+            116,
+            116,
+            116
+          ],
+          "localEvRgb": [
+            77,
+            77,
+            77
+          ]
+        },
+        {
+          "role": "outside",
+          "xy": [
+            250,
+            370
+          ],
+          "expectedWeight": 0,
+          "actualWeight": 0,
+          "zeroEvRgb": [
+            77,
+            77,
+            77
+          ],
+          "globalEvRgb": [
+            116,
+            116,
+            116
+          ],
+          "localEvRgb": [
+            77,
+            77,
+            77
+          ]
+        }
+      ]
+    }
+  ]
+}
