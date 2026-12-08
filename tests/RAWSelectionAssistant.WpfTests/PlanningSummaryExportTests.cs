@@ -2,6 +2,7 @@ using System.IO;
 using System.Security.Cryptography;
 using System.Text.Json;
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Documents;
 using DocumentFormat.OpenXml.Packaging;
@@ -62,17 +63,63 @@ public sealed class PlanningSummaryExportTests
  {
   EnsureTestApplication();using var f=await PlanningFoundationWpfTests.Fixture.Create();var dialogs=new SummaryDialogs();var vm=new PlanningCenterViewModel(f.Projects,f.Bookings,dialogs,f.Shots,f.Planning);await vm.LoadAsync(f.Id);
   var view=new PlanningCenterView{DataContext=vm};view.Measure(new Size(1400,900));view.Arrange(new Rect(0,0,1400,900));view.UpdateLayout();
-  var method=typeof(PlanningCenterView).GetMethod("ExportPlanningSummaryFromViewAsync",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance)!;
-  dialogs.Path=Path.Combine(f.Root,"ui-summary.docx");await (Task)method.Invoke(view,null)!;Assert.IsTrue(File.Exists(dialogs.Path));Assert.AreEqual(1,dialogs.Infos.Count);Assert.IsTrue(dialogs.LastTitle.Contains("15区汇总"));StringAssert.Contains(Read(dialogs.Path),"本区未填写内容。");
+  dialogs.Path=Path.Combine(f.Root,"ui-summary.docx");await OpenLocalDeliveryPreview(view,"ExportPlanningSummaryFromViewAsync");
+  Assert.IsFalse(File.Exists(dialogs.Path));
+  var source=(TextBlock)FindLocalDeliveryControl(view,"PlanningLocalDeliverySource");
+  Assert.AreEqual("来自这台电脑的本地稿",source.Text);
+  var paper=(FlowDocumentScrollViewer)FindLocalDeliveryControl(view,"PlanningLocalDeliveryPaper");
+  StringAssert.Contains(new TextRange(paper.Document.ContentStart,paper.Document.ContentEnd).Text,"本区未填写内容。");
+  ClickLocalExport(view);
+  Assert.IsTrue(File.Exists(dialogs.Path));Assert.AreEqual(1,dialogs.Infos.Count);StringAssert.Contains(dialogs.LastTitle,"15 区汇总");
+  StringAssert.Contains(Read(dialogs.Path),"本区未填写内容。");StringAssert.Contains(Read(dialogs.Path),source.Text);
   using(var pkg=WordprocessingDocument.Open(dialogs.Path,false))Assert.AreEqual(15,pkg.MainDocumentPart!.Document.Body!.Elements<W.Paragraph>().Count(p=>p.ParagraphProperties?.ParagraphStyleId?.Val?.Value=="Heading1"));
-  var original=File.ReadAllBytes(dialogs.Path);dialogs.Path=null;await (Task)method.Invoke(view,null)!;Assert.AreEqual(1,dialogs.Infos.Count);Assert.IsEmpty(dialogs.Errors);
-  dialogs.Path=Path.Combine(f.Root,"no-such-directory","failure.docx");await (Task)method.Invoke(view,null)!;Assert.AreEqual(1,dialogs.Errors.Count);Assert.IsFalse(File.Exists(dialogs.Path));CollectionAssert.AreEqual(original,File.ReadAllBytes(Path.Combine(f.Root,"ui-summary.docx")));
-  vm.CapturePendingEditorDraft=()=>throw new InvalidOperationException("synthetic invalid editor");await (Task)method.Invoke(view,null)!;Assert.AreEqual(2,dialogs.Errors.Count);vm.CapturePendingEditorDraft=null;view.DataContext=null;
+  var original=File.ReadAllBytes(dialogs.Path);dialogs.Path=null;await OpenLocalDeliveryPreview(view,"ExportPlanningSummaryFromViewAsync");ClickLocalExport(view);Assert.AreEqual(1,dialogs.Infos.Count);Assert.IsEmpty(dialogs.Errors);
+  dialogs.Path=Path.Combine(f.Root,"no-such-directory","failure.docx");await OpenLocalDeliveryPreview(view,"ExportPlanningSummaryFromViewAsync");ClickLocalExport(view);Assert.AreEqual(1,dialogs.Errors.Count);Assert.IsFalse(File.Exists(dialogs.Path));CollectionAssert.AreEqual(original,File.ReadAllBytes(Path.Combine(f.Root,"ui-summary.docx")));
+  vm.CapturePendingEditorDraft=()=>throw new InvalidOperationException("synthetic invalid editor");await OpenLocalDeliveryPreview(view,"ExportPlanningSummaryFromViewAsync");Assert.AreEqual(2,dialogs.Errors.Count);vm.CapturePendingEditorDraft=null;view.DataContext=null;
  });
+ [TestMethod]public Task LocalWordRejectsAnEditDuringSavePickerAndRepreviewUsesTheNewBody()=>RunSta(async() =>
+ {
+  EnsureTestApplication();
+  using var f=await PlanningFoundationWpfTests.Fixture.Create();
+  var dialogs=new SummaryDialogs { Path=Path.Combine(f.Root,"proposal.docx") };
+  var vm=new PlanningCenterViewModel(f.Projects,f.Bookings,dialogs,f.Shots,f.Planning);
+  await vm.LoadAsync(f.Id);
+  vm.DocumentBody="打开预览时的正文";
+  var view=new PlanningCenterView { DataContext=vm };
+  await OpenLocalDeliveryPreview(view,"ExportPlanningDocxFromViewAsync");
+  dialogs.OnChoose=()=>vm.DocumentBody="选目录时编辑的正文";
+  ClickLocalExport(view);
+  Assert.IsFalse(File.Exists(dialogs.Path));
+  Assert.IsFalse(FindLocalDeliveryControl(view,"PlanningLocalDeliveryExport").IsEnabled);
+  StringAssert.Contains(((TextBlock)FindLocalDeliveryControl(view,"PlanningLocalDeliveryFeedback")).Text,"本地策划内容已变化");
+  dialogs.OnChoose=null;
+  await OpenLocalDeliveryPreview(view,"ExportPlanningDocxFromViewAsync");
+  ClickLocalExport(view);
+  var output=Read(dialogs.Path!);
+  StringAssert.Contains(output,"来自这台电脑的本地稿");
+  StringAssert.Contains(output,"选目录时编辑的正文");
+  Assert.IsFalse(output.Contains("打开预览时的正文"));
+  view.DataContext=null;
+ });
+ internal static Task OpenLocalDeliveryPreview(PlanningCenterView view,string method) =>
+     (Task)typeof(PlanningCenterView).GetMethod(method,System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance)!.Invoke(view,null)!;
+ static FrameworkElement FindLocalDeliveryControl(PlanningCenterView view,string id)
+ {
+     var pending=new Stack<DependencyObject>();
+     pending.Push((DependencyObject)view.FindName("ModalContent"));
+     while(pending.TryPop(out var item))
+     {
+         if(item is FrameworkElement element&&AutomationProperties.GetAutomationId(element)==id)return element;
+         foreach(var child in LogicalTreeHelper.GetChildren(item).OfType<DependencyObject>())pending.Push(child);
+     }
+     throw new InvalidOperationException($"Missing delivery control: {id}");
+ }
+ internal static void ClickLocalExport(PlanningCenterView view) =>
+     ((Button)FindLocalDeliveryControl(view,"PlanningLocalDeliveryExport")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
  sealed class SummaryDialogs:IDialogService
  {
-  public string? Path;public string LastTitle="";public List<string> Infos=[];public List<string> Errors=[];
-  public string? ChooseSaveFile(string title,string filter,string extension,string? suggestedFileName=null){LastTitle=title;return Path;}
+  public string? Path;public string LastTitle="";public List<string> Infos=[];public List<string> Errors=[];public Action? OnChoose;
+  public string? ChooseSaveFile(string title,string filter,string extension,string? suggestedFileName=null){LastTitle=title;OnChoose?.Invoke();return Path;}
   public IReadOnlyList<string> ChooseFiles(string t,string f,bool multiselect=true)=>[];public string? ChooseFolder(string t,string? initialDirectory=null)=>null;public IReadOnlyList<string>? ManageQuickTools(IReadOnlyList<string> ids)=>null;
   public void ShowInfo(string message)=>Infos.Add(message);public void ShowError(string message)=>Errors.Add(message);public bool Confirm(string m,string t)=>true;public HelpAction ShowHelp()=>HelpAction.None;public void ShowFeedback(){}public RAWSelectionAssistant.Core.Models.RawFileEntry? ChooseRawCandidate(IReadOnlyList<RAWSelectionAssistant.Core.Models.RawFileEntry> c)=>null;public bool ShowMediaDetails(RAWSelectionAssistant.Core.Models.MediaSelectionItem i,bool a)=>false;public void RevealFile(string p){}
  }

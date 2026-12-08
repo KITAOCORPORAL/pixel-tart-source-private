@@ -1,0 +1,77 @@
+{
+  "scope": "synthetic native fixture and loopback service; no existing room data or identities",
+  "project": "a91cc285",
+  "document": "e1b7eec1",
+  "room": "6c310632",
+  "nativeInitialPermitEmpty": true,
+  "nativeShaUnchangedDuringTeamEdits": true,
+  "binaries": {
+    "service": "f5c8f121123c23eebe2187e348d4882bfbda189b06077fb84bdd4ae595b3ea0d",
+    "workbench": "8a508e72e66dba1f44569b35e7a5df02a5d1a7bc630a2f98cb23abb245f68bb2"
+  },
+  "wordFiles": [
+    {
+      "file": "native-local.docx",
+      "bytes": 13046521,
+      "sha256": "ac1530faf9fc0c0b8ad15738136d904a5e0abe1e75e691065f1940dcf42ddfc4",
+      "hasMedia": false,
+      "source": [
+        "来自这台电脑的本地稿"
+      ],
+      "venue": [
+        "地点：北窗摄影棚",
+        "北窗摄影棚",
+        "许可：未填写",
+        "名称：北窗摄影棚"
+      ],
+      "scope": {
+        "teamPermit": false,
+        "previousTeamPermitOnly": false,
+        "internalNote": false,
+        "internalAuthor": false
+      }
+    },
+    {
+      "file": "team-client.docx",
+      "bytes": 6541,
+      "sha256": "1f740f84389d6baebefb89828e2db9889932f0d9fce0fb7e9ec26f10608dd25d",
+      "hasMedia": false,
+      "source": [
+        "稿源：团队协作稿  ·  项目 #a91cc285  ·  修订 5  ·  用途：客户提案  ·  不包含内部批注"
+      ],
+      "venue": [
+        "北窗摄影棚",
+        "团队验收许可-湖蓝光｜仅限棚内拍摄｜已复核通道",
+        "北窗摄影棚",
+        "北窗摄影棚"
+      ],
+      "scope": {
+        "teamPermit": true,
+        "previousTeamPermitOnly": false,
+        "internalNote": false,
+        "internalAuthor": false
+      }
+    },
+    {
+      "file": "team-review.docx",
+      "bytes": 6678,
+      "sha256": "dfdf0edbe0c62f0175901b9e6eb5536927aa70f6e19ab5d9e932f59cfe06a841",
+      "hasMedia": false,
+      "source": [
+        "稿源：团队协作稿  ·  项目 #a91cc285  ·  修订 5  ·  用途：内部审阅稿  ·  包含团队讨论与批注"
+      ],
+      "venue": [
+        "北窗摄影棚",
+        "团队验收许可-湖蓝光｜仅限棚内拍摄｜已复核通道",
+        "北窗摄影棚",
+        "北窗摄影棚"
+      ],
+      "scope": {
+        "teamPermit": true,
+        "previousTeamPermitOnly": false,
+        "internalNote": true,
+        "internalAuthor": true
+      }
+    }
+  ]
+}

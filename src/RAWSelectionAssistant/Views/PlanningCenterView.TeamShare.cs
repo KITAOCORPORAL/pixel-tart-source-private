@@ -1,6 +1,8 @@
 #if PLANNING_REVIEW_PILOT
+using System.Net.Http;
 using System.Windows;
 using System.Windows.Automation;
+using System.Windows.Controls;
 using System.Windows.Threading;
 using RAWSelectionAssistant.Services.Planning;
 using RAWSelectionAssistant.ViewModels;
@@ -97,6 +99,36 @@ public partial class PlanningCenterView
         try { return _teamShare!.ReadBinding(target.ProjectId, target.DocumentId); }
         catch (Exception error) when (error is IOException or UnauthorizedAccessException or System.Text.Json.JsonException)
         { return null; } // A status check can recover a ready receipt without re-publishing it.
+    }
+
+    partial void AddLocalDeliveryTeamAction(Panel actions, PlanningCenterViewModel owner, PlanningLocalDeliveryTarget target, Func<bool> isOpen)
+    {
+        if (_teamShare is not { } share || share.ReadBinding(target.ProjectId, target.DocumentId) is not { } binding) return;
+        bool IsCurrent() => isOpen() && ReferenceEquals(_vm, owner) && owner.GetLocalDeliveryTarget() == target;
+        var button = AsyncAction("查看团队稿", async () =>
+        {
+            if (!IsCurrent()) return;
+            try
+            {
+                var receipt = await share.GetStatusAsync(target.ProjectId, target.DocumentId);
+                if (!IsCurrent()) return;
+                if (receipt.State != "ready" || receipt.PublicationId != binding.PublicationId)
+                {
+                    owner.Dialogs.ShowError("暂时无法打开这个项目已绑定的团队稿。请从「继续团队协作」重试。");
+                    return;
+                }
+                share.AcceptReceipt(receipt);
+                await share.OpenOwnerAsync(receipt, Window.GetWindow(this));
+            }
+            catch (Exception error) when (error is IOException or HttpRequestException or UnauthorizedAccessException
+                or InvalidOperationException or OperationCanceledException or System.Text.Json.JsonException
+                or System.Runtime.InteropServices.COMException)
+            {
+                if (IsCurrent()) owner.Dialogs.ShowError("暂时无法打开团队稿，当前预览仍来自这台电脑的本地稿。");
+            }
+        });
+        AutomationProperties.SetAutomationId(button, "PlanningLocalDeliveryOpenTeam");
+        actions.Children.Add(button);
     }
 
     private void ScheduleTeamShareFingerprint()

@@ -54,7 +54,7 @@ public partial class PlanningCenterView
             if(!ReferenceEquals(_dockedPane,PlanningInspectorPane))PlanningInspectorPane.Visibility=inspector?Visibility.Visible:Visibility.Collapsed;
             PlanningListSplitter.Visibility=list?Visibility.Visible:Visibility.Collapsed;PlanningInspectorSplitter.Visibility=inspector?Visibility.Visible:Visibility.Collapsed;
             PlanningSectionToggle.Visibility=outline?Visibility.Collapsed:Visibility.Visible;
-            PlanningModalCard.Width=Math.Min(500,Math.Max(260,ActualWidth-32));PlanningModalCard.MaxHeight=Math.Max(180,ActualHeight-32);
+            PlanningModalCard.Width=IsLocalDeliveryPreview?LocalDeliveryCardWidth():Math.Min(500,Math.Max(260,ActualWidth-32));PlanningModalCard.MaxHeight=Math.Max(180,ActualHeight-32);
             PlanningDockPanel.Width=Math.Min(340,Math.Max(220,ActualWidth-24));
             var compact=ActualWidth<1100;EditorHeader.Margin=new Thickness(compact?12:20,compact?6:12,compact?12:20,compact?6:10);
             DocumentContent.Margin=new Thickness(compact?14:24,compact?8:16,compact?14:24,40);

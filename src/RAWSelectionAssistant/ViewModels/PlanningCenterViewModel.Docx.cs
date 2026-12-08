@@ -16,12 +16,17 @@ public sealed partial class PlanningCenterViewModel
     public async Task<bool> ExportPlanningDocxAsync(string path)
     {
         if(!await FlushAsync()||PlanningDocumentId is not Guid doc)return false;
+        PlanningDocxAdapter.Export(CreatePlanningProposalDocx(doc),path);return true;
+    }
+    internal FlowDocument CreatePlanningProposalDocx(Guid doc)
+    {
+        if (PlanningDocumentId != doc) throw new InvalidOperationException("策划文档已切换，请重新预览。");
         var content=RichTextPackage is {} rich?PlanningDocumentLayout.Load(rich,RichLayout):new FlowDocument(new Paragraph(new Run(DocumentBody)));
         content.Blocks.Add(new Paragraph(new Run("KitaoShotTableV1:"+doc.ToString("D"))));
         var table=new Table();var group=new TableRowGroup();table.RowGroups.Add(group);
         void Row(params string[] values){var row=new TableRow();foreach(var value in values)row.Cells.Add(new TableCell(new Paragraph(new Run(value))));group.Rows.Add(row);}
         Row("ShotId","名称","场景","人物动作");foreach(var shot in Shots)Row(shot.ShotId.ToString("D"),shot.Name,shot.Scene??"",shot.Action);
-        content.Blocks.Add(table);PlanningDocxAdapter.Export(content,path);return true;
+        content.Blocks.Add(table);return content;
     }
     public PlanningDocxReview PreviewPlanningDocxImport(string path)
     {

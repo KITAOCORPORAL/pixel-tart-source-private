@@ -68,11 +68,16 @@ internal static class WorkbenchOffice
         t.Add(Row(heads,true));foreach(var row in values)t.Add(Row(row,false));return t;
     }
     static XElement Style(string id,string name,int halfPt,bool bold=false,bool keep=false,int before=0,int after=80)=>E("style",A("type","paragraph"),A("styleId",id),id=="Normal"?A("default",1):null,V("name",name),id=="Normal"?null:V("basedOn","Normal"),E("pPr",keep?E("keepNext"):null,E("spacing",A("before",before),A("after",after))),E("rPr",E("rFonts",A("ascii","Calibri"),A("hAnsi","Calibri"),A("eastAsia","Microsoft YaHei")),bold?E("b"):null,V("color","202421"),V("sz",halfPt)));
-    public static byte[] Create(Notebook book)
+    public static byte[] Create(Notebook book, string audience="clean")
     {
         var wb=book.Workbench??throw new Problem(404,"此实例未开启工作台");var pages=wb.Pages.Where(p=>!p.Archived).ToList();var blocks=book.Blocks.Where(b=>!b.Removed).ToDictionary(b=>b.Id);var shots=wb.ShotDetails.ToDictionary(s=>s.Id);
-        Need(pages.Sum(p=>(long)p.Data.GetRawText().Length)+book.Order.Sum(id=>shots.TryGetValue(id,out var s)?(long)s.Requirements.Length+s.Fields.Values.Sum(v=>v.Length):0)<2_000_000,"项目内容超出单份 Word 审阅稿的导出上限",413);
-        var body=E("body",P(book.Title,"Title"),P("拍摄策划审阅稿  ·  修订 "+book.Revision,"Caption"));bool shotList=false;
+        var withNotes=audience=="review";
+        var noteSize=withNotes?book.Threads.Sum(t=>t.Notes.Sum(n=>(long)n.Text.Length+n.Name.Length)):0;
+        Need(pages.Sum(p=>(long)p.Data.GetRawText().Length)+book.Order.Sum(id=>shots.TryGetValue(id,out var s)?(long)s.Requirements.Length+s.Fields.Values.Sum(v=>v.Length):0)+noteSize<2_000_000,"项目内容超出单份 Word 审阅稿的导出上限",413);
+        var purpose=audience switch{"client"=>"客户提案","review"=>"内部审阅稿",_=>"干净交付稿"};
+        var source=book.Team?"团队协作稿":"此工作台保存稿";
+        var scope=withNotes?"包含团队讨论与批注":"不包含内部批注";
+        var body=E("body",P(book.Title,"Title"),P($"稿源：{source}  ·  项目 #{book.Project.ToString("N")[..8]}  ·  修订 {book.Revision}  ·  用途：{purpose}  ·  {scope}","Caption"));bool shotList=false;
         string Caption(Guid? a)=>a is {} id&&blocks.TryGetValue(id,out var b)&&b.Kind=="image"?b.Text:"";
         void ShotList(){if(shotList)return;shotList=true;if(book.Order.Count==0){body.Add(P("暂无分镜"));return;}
             var rows=book.Order.Where(blocks.ContainsKey).Select((id,index)=>{var d=shots.GetValueOrDefault(id);return new[]{(index+1)+"  "+blocks[id].Text,d?.Requirements??"",Caption(d?.AssetId)};});body.Add(Tbl(["镜号与名称","拍摄要求","参考图"],rows));}
@@ -88,6 +93,17 @@ internal static class WorkbenchOffice
             case "canvas":body.Add(P("画布以文字与参考图图注列出。空间布局、裁切和绘图元素请在工作台查看。","Caption"));foreach(var obj in data.GetProperty("objects").EnumerateArray()){if(Str(obj,"kind")=="text")body.Add(Rich(obj));else if(Str(obj,"kind")=="image"){var cap=Caption(obj.GetProperty("assetId").GetGuid());if(cap!="")body.Add(P("参考图  "+cap));}}break;
             case "shots":ShotList();break;}}
         if(!shotList&&book.Order.Count>0){body.Add(P("拍摄分镜","Heading1"));ShotList();}
+        if(withNotes)
+        {
+            body.Add(P("内部讨论与批注","Heading1"));
+            if(book.Threads.Count==0)body.Add(P("本修订没有团队讨论或批注。"));
+            foreach(var thread in book.Threads)
+            {
+                var anchor=thread.Anchor;var where=anchor.Rect is not null?"图片区域批注":anchor.Quote.Length>0?"文字选区批注":"镜头或页面讨论";
+                body.Add(P($"{where} · {(thread.Resolved?"已解决":"待处理")}","Heading2"));
+                foreach(var note in thread.Notes)body.Add(P($"{note.Name} · {note.At:yyyy-MM-dd HH:mm zzz}：{note.Text}"));
+            }
+        }
         body.Add(E("sectPr",E("pgSz",A("w",11906),A("h",16838)),E("pgMar",A("top",1280),A("right",1273),A("bottom",1280),A("left",1273),A("header",480),A("footer",480),A("gutter",0))));
         var styles=E("styles",Style("Normal","Normal",21),Style("Title","Title",42,true,true,0,150),Style("Heading1","heading 1",32,true,true,320,100),Style("Heading2","heading 2",27,true,true,180,60),Style("Heading3","heading 3",24,true,true,140,55),Style("Quote","Quote",22),Style("Caption","Caption",18,false,false,20,90),Style("Cell","Table text",19),Style("CellHead","Table header",19,true));
         using var stream=new MemoryStream();using(var zip=new ZipArchive(stream,ZipArchiveMode.Create,true)){void Part(string path,XElement xml){using var output=zip.CreateEntry(path,CompressionLevel.Fastest).Open();using var writer=XmlWriter.Create(output,new XmlWriterSettings{Encoding=new UTF8Encoding(false)});xml.Save(writer);}

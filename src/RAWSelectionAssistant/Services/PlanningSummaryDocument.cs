@@ -166,9 +166,13 @@ public static class PlanningSummaryDocument
     public static PlanningSummaryExportResult Export(PlanningReadableSummary summary,PlanningDocument source,string path)
     {
         var warnings=new List<string>();var document=Create(summary,source,warnings);
+        return Export(document, summary.Sections.Count, warnings, path);
+    }
+    internal static PlanningSummaryExportResult Export(FlowDocument document, int sections, IReadOnlyList<string> warnings, string path)
+    {
         var full=Path.GetFullPath(path);var temporary=full+"."+Guid.NewGuid().ToString("N")+".summary-stage.docx";
         try{PlanningDocxAdapter.Export(document,temporary);File.Move(temporary,full,overwrite:false);}
         finally{if(File.Exists(temporary))File.Delete(temporary);}
-        return new(full,summary.Sections.Count,warnings);
+        return new(full,sections,warnings);
     }
 }

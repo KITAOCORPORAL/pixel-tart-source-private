@@ -123,12 +123,12 @@ function openValue(title,current){return new Promise(resolve=>{
  panel.addEventListener('close',onClose);box.append(v,row(confirm,button('取消',close)));
  v.focus();v.select();v.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)confirm.click()};
 })}
-function block(id){return state?.blocks.find(b=>b.id===id)}
-function pageBy(id){return state?.workbench.pages.find(b=>b.id===id)}
+function block(id,draft=state){return draft?.blocks.find(b=>b.id===id)}
+function pageBy(id,draft=state){return draft?.workbench.pages.find(b=>b.id===id)}
 function bySection(section){return state?.workbench.pages.find(b=>b.section===section)}
-const shots=()=>state.order.map(id=>[block(id),state.workbench.shotDetails.find(d=>d.id===id)]).filter(([b,d])=>b&&!b.removed&&d);
-const assets=()=>state?.blocks.filter(b=>b.kind==='image'&&!b.removed).map(b=>({...b,name:b.text,url:photos.get(b.id),source:b.field==='documentImage'?'正文图像副本':b.field==='canvasSnapshot'?'已保存的固定画布快照':'项目副本'}))||[];
-const asset=id=>assets().find(x=>x.id===id);
+const shots=(draft=state)=>draft.order.map(id=>[block(id,draft),draft.workbench.shotDetails.find(d=>d.id===id)]).filter(([b,d])=>b&&!b.removed&&d);
+const assets=(draft=state)=>draft?.blocks.filter(b=>b.kind==='image'&&!b.removed).map(b=>({...b,name:b.text,url:photos.get(b.id),source:b.field==='documentImage'?'正文图像副本':b.field==='canvasSnapshot'?'已保存的固定画布快照':'项目副本'}))||[];
+const asset=(id,draft=state)=>assets(draft).find(x=>x.id===id);
 const cover=()=>assets().find(x=>x.name.includes('衣领'))||assets()[1]||assets()[0];
 const canComment=()=>state?.workbench.tier!=='basic';
 const title=()=>state?.title||'光镜';
@@ -274,13 +274,13 @@ function viewPropPhoto(id,trigger){
  }
  void load();
 }
-function propPhotoStrip(page,record,controls){
+function propPhotoStrip(page,record,controls,draft=state){
  const strip=text('div','','wb-prop-strip'),gallery=text('div','','wb-prop-gallery');
  strip.dataset.photoPage=page.id;strip.dataset.photoRecord=record.id;strip.append(gallery);
  function paint(){
   const refs=record.assetIds||[],old=new Map([...gallery.children].map(node=>[node.dataset.asset,node]));
   for(const [index,id] of refs.entries()){
-   const a=asset(id);let thumb=old.get(id);
+   const a=asset(id,controls?state:draft);let thumb=old.get(id);
    if(!thumb){thumb=button('',()=>viewPropPhoto(id,thumb),'wb-prop-thumb');thumb.dataset.asset=id}
    if(!thumb.firstChild||!!thumb.querySelector('img')!==!!a){
     thumb.setAttribute('aria-label',a?'查看原图：'+a.name:'原图片不可用');thumb.disabled=!a;
@@ -400,7 +400,7 @@ function drawAside(){
  const file=text('input');file.type='file';file.accept='image/jpeg,image/png,.jpg,.jpeg,.png';file.multiple=true;file.setAttribute('aria-label','导入项目图片');file.onchange=()=>void uploadFiles(file.files).catch(fail);body.append(labeled('＋ 导入 JPEG / PNG',file));const type=select('按类型筛选',['全部','服装','姿态','样张','自有参考'].map(k=>[k,k]),assetKind);const q=field('搜索项目素材',assetQuery);q.type='search';q.placeholder='搜索当前项目图片';const proj=select('按项目筛选',[[state.project,title()]]);body.append(proj,type,q);const bulk=text('div'),grid=text('div','','wb-assets');body.append(bulk,grid);q.oninput=()=>{assetQuery=q.value;drawGrid()};type.onchange=()=>{assetKind=type.value;drawGrid()};function drawGrid(){const pool=assets().filter(a=>(assetKind==='全部'||inferCategory(a)===assetKind)&&a.name.toLowerCase().includes(assetQuery.trim().toLowerCase()));grid.replaceChildren();bulk.replaceChildren();if(selectedAssets.size>0)bulk.append(row(p(`已选 ${selectedAssets.size} 张`),button('插入已选素材',()=>insertSelectedAssets(drawGrid)),button('清除多选',()=>{selectedAssets.clear();drawGrid()})));for(const a of pool){const b=button('',()=>{if(selectedAssets.has(a.id))selectedAssets.delete(a.id);else selectedAssets.add(a.id);drawGrid()},'wb-asset'+(selectedAssets.has(a.id)?' active':''));b.draggable=true;b.dataset.asset=a.id;b.title='拖入页面；单击多选；双击预览';b.ondblclick=()=>assetDetail(a);b.oncontextmenu=e=>{e.preventDefault();assetDetail(a)};b.ondragstart=e=>{const ids=selectedAssets.has(a.id)?[...selectedAssets]:[a.id];e.dataTransfer.setData('application/x-planning-asset',JSON.stringify({ids}));e.dataTransfer.effectAllowed='copy'};b.append(addImg(a.id,a.name),text('strong',a.name),text('small','本项目共享 · '+inferCategory(a)));grid.append(b)}if(!pool.length)grid.append(p('没有符合条件的图片。','wb-hint'));}drawGrid();}
 function readableConflict(value){try{const data=JSON.parse(value);return typeof data==='string'?data:JSON.stringify(data,null,2)}catch{return value}}
 function drawConflicts(body){body.append(text('h2','保留双方输入'));if(!state.conflicts.some(c=>!c.closed)){body.append(p('当前没有待处理的冲突。','wb-hint'));return}for(const c of state.conflicts.filter(c=>!c.closed)){const card=text('article','','wb-thread');card.append(text('h3',(pageBy(c.target)?.title||block(c.target)?.text||'排序')+' · '+c.authorName),p('已经保存的内容'),text('pre',readableConflict(c.current)),p('未覆盖的另一份输入'),text('pre',readableConflict(c.submitted)));if(c.author===state.me.id||state.me.owner){const mine=recall('drafts',{})[c.target];if(mine?.data&&pageBy(c.target))card.append(button('用本机草稿重试（覆盖当前页）',async()=>{const conf=modal('确认采用本机草稿');conf.append(p('请先对照双方内容再决定。'),button('确认重试',async()=>{if(editing?.page?.id===c.target)editing.page=pageBy(c.target);const res=await savePage(pageBy(c.target),mine.data);if(res.outcome==='saved'){await act('ack',{target:c.id,flag:false});close();mount()}},'wb-primary'));}));card.append(button('保留服务器版本并结束冲突',async()=>{await act('ack',{target:c.id,flag:false});if(mine){const drafts=recall('drafts',{});delete drafts[c.target];store('drafts',drafts);mount()}drawAside()}))}body.append(card)}}
-function anchorMeta(a){const page=pageBy(a.pageId);const shot=a.objectId&&block(a.objectId)?.kind==='shot'?state.workbench.shotDetails.find(d=>d.id===a.objectId):null;const placed=a.objectId&&!shot?page?.data.objects?.find(o=>o.id===a.objectId):null;const old=!!(a.rect&&((shot&&shot.assetId!==a.target)||(placed&&placed.assetId!==a.target)));return {page,old,label:old?'该批注基于旧图':a.detached?'原位置已移除':a.rect?`图片区域 · ${asset(a.target)?.name||'参考图'}`:a.quote?`文字选区 · ${a.quote.slice(0,26)}`:'分镜 · '+(block(a.target)?.text||'镜头')}}
+function anchorMeta(a,draft=state){const page=pageBy(a.pageId,draft);const shot=a.objectId&&block(a.objectId,draft)?.kind==='shot'?draft.workbench.shotDetails.find(d=>d.id===a.objectId):null;const placed=a.objectId&&!shot?page?.data.objects?.find(o=>o.id===a.objectId):null;const old=!!(a.rect&&((shot&&shot.assetId!==a.target)||(placed&&placed.assetId!==a.target)));return {page,old,label:old?'该批注基于旧图':a.detached?'原位置已移除':a.rect?`图片区域 · ${asset(a.target,draft)?.name||'参考图'}`:a.quote?`文字选区 · ${a.quote.slice(0,26)}`:'分镜 · '+(block(a.target,draft)?.text||'镜头')}}
 function compose(anchor){if(!canComment())return tell('专业版或团队版可发批注。');const meta=anchorMeta(anchor),box=modal('添加批注'),area=field('批注内容','','textarea');box.append(p(meta.label),labeled('批注内容',area),row(button('发布批注',async()=>{if(!area.value.trim())return tell('请填写批注内容');if(editor&&!await flush())return;const base=pageBy(anchor.pageId)?.version||block(anchor.target)?.version||0;await persistentAct('comment',{anchor,text:area.value.trim(),base});close();showInspector('threads')},'wb-primary'),button('取消',close)));area.focus()}
 async function linkThread(thread){const a=thread.anchor,{page,old,label}=anchorMeta(a);if(old){tell(label+'；打开批注时的图片。');showImage(a.target,{},a.rect,true);return}if(a.detached){tell('原位置已移除；保留历史讨论。');if(a.rect&&asset(a.target))showImage(a.target,{},a.rect,true);return}if(page?.kind==='shots'||block(a.target)?.kind==='shot'){if(!await navigate(page?destination(page):'shots'))return;const t=a.objectId||a.target;shotFocus=t;drawShots();const shotNode=[...document.querySelectorAll('[data-shot]')].find(n=>n.dataset.shot===t);shotNode?.scrollIntoView({block:'center'});if(a.rect)showImage(a.target,{pageId:page?.id,objectId:a.objectId},a.rect);return}if(page){const dest=page.section==='reference'&&a.objectId?'p/'+page.id:destination(page);if(!await navigate(dest))return;if(editor?.focusAnchor){await Promise.all(assets().map(a=>photoUrl(a.id).catch(()=>'')));if(pageForRoute()?.id===page.id)editor.focusAnchor(a);return}}if(a.rect&&asset(a.target)){showImage(a.target,{},a.rect);return}tell('无法定位这一处原位置。')}
 function drawThreads(body){body.append(text('h2','讨论'));if(!canComment()){body.append(p('当前使用基础版。负责人在「项目成员」中可在本项目启用专业批注；项目内容保持。','wb-hint'));return}const seen=state.threads.slice().reverse();if(!seen.length)body.append(p('选中文字、分镜或圈取参考图的一部分来发起讨论。','wb-hint'));for(const t of seen){const meta=anchorMeta(t.anchor),card=text('article','','wb-thread');card.dataset.thread=t.id;card.append(row(text('h3',meta.label),text('span',t.resolved?'已解决':'待处理','wb-chip')));if(meta.old||t.anchor.detached)card.append(p(meta.old?'该批注基于旧图，请用原图核对。':'原位置已移除，历史讨论保留。','wb-warning'));for(const note of t.notes){const n=text('div','','wb-note');n.append(row(text('strong',note.name),p(new Date(note.at).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}))),p(note.text,'wb-comment-text'));card.append(n)}card.append(row(button('定位',()=>linkThread(t)),button('回复',()=>reply(t)),button(t.resolved?'重新打开':'标为已解决',async()=>{const r=await persistentAct('status',{target:t.id,base:t.statusVersion,flag:!t.resolved});if(r.outcome==='conflict')showInspector('conflicts');else drawAside()})));body.append(card)}}
@@ -412,36 +412,37 @@ function showCode(label,code){const box=modal(label),input=field(label,code);inp
 function manage(){const box=modal('项目成员');box.append(p(levels[state.workbench.tier]+'；内容与项目身份在升级后保持。'));for(const person of state.people){const info=row(text('strong',person.name),text('span',person.owner?'负责人':person.active?'成员':'已移除','wb-chip'));if(state.me.owner&&!person.owner&&person.active)info.append(button('移除成员',()=>{const ok=modal('移除 '+person.name+'？');ok.append(p('此人所有电脑的访问权会撤销，既有署名保留。'),button('确认移除',async()=>{await act('removeMember',{target:person.id});manage()}))}));box.append(info)}if(!state.me.owner)return;
  if(state.workbench.tier!=='team'){box.append(row(state.workbench.tier==='basic'&&button('启用专业版批注',async()=>{if(!await flush())return;await act('wbTier',{text:'pro'});manage()}),button('升级为团队项目',async()=>{if(!await flush())return;await act('upgrade');manage()},'wb-primary')));return}
  box.append(p(`已用成员席位 ${state.used} / ${state.memberSeats}（不含负责人）`));for(const invitation of state.invitations||[])box.append(row(text('strong',invitation.label+' · 待加入'),button('查看邀请码',()=>showCode(invitation.label+' 的邀请码',invitation.code)),state.memberUrl&&button('复制成员链接',async()=>{const link=new URL(state.memberUrl);link.hash=new URLSearchParams({code:invitation.code,route:'overview'});await navigator.clipboard.writeText(link.href);tell('已复制成员链接')}),button('撤销邀请',async()=>{await act('cancelInvite',{target:invitation.id});manage()})));const invite=field('受邀成员署名');invite.maxLength=32;const make=button('生成成员邀请',async()=>{const v=invite.value.trim();if(!v)return tell('请填写对方的署名');await act('invite',{text:v});manage()},'wb-primary');make.disabled=state.used>=state.memberSeats;box.append(labeled('受邀成员署名',invite),make)}
-function makePreview(withNotes){
+function makePreview(draft,audience){
  const all=text('div','','wb-preview');
- for(const pp of state.workbench.pages){
+ const image=id=>asset(id,draft);
+ for(const pp of draft.workbench.pages){
   const item=text('article');item.append(text('h2',pp.title));const d=pp.data;
   if(pp.kind==='doc'){
    let ordinal=0;
    for(const l of d.paragraphs){
-    const native=renderNativeDocumentBlock(l,id=>asset(id),p=>renderTextPreview(text('div'),p));if(native){item.append(native);continue}
+    const native=renderNativeDocumentBlock(l,image,p=>renderTextPreview(text('div'),p));if(native){item.append(native);continue}
     const k=l.type||l.style||'p',tag=['h1','h2','h3'].includes(k)?k:k==='quote'?'blockquote':'p';
     const x=renderTextPreview(text(tag,'','wb-preview-text'),l);x.dataset.type=k;if(l.pageBreakBefore)x.classList.add('we-pagebreak');
     if(k==='ol')x.prepend((++ordinal)+'. ');else ordinal=0;
     if(k==='li'||k==='ul')x.prepend('• ');if(k==='check')x.prepend(l.checked?'☑ ':'☐ ');
     item.append(x);
    }
-   for(const id of d.assetIds||[]){const a=asset(id);if(!a)continue;const f=text('figure');f.append(addImg(id,a.name),text('figcaption',a.name));item.append(f)}
+   for(const id of d.assetIds||[]){const a=image(id);if(!a)continue;const f=text('figure');f.append(addImg(id,a.name),text('figcaption',a.name));item.append(f)}
   }else if(pp.kind==='table'){
    const table=text('table','','wb-table'),head=text('thead'),hr=text('tr'),body=text('tbody');
    for(const c of d.columns)hr.append(text('th',c.label));if(isPropTable(pp)&&d.rows.some(r=>r.assetIds?.length))hr.append(text('th','配图'));head.append(hr);table.append(head,body);
-   for(const rec of d.rows){const tr=text('tr');for(const c of d.columns){const td=text('td');if(c.key==='thumb'&&asset(rec.cells[c.key]))td.append(addImg(rec.cells[c.key],'造型图'));else td.textContent=rec.cells[c.key]||'—';tr.append(td)}if(isPropTable(pp)&&d.rows.some(r=>r.assetIds?.length)){const td=text('td');td.append(propPhotoStrip(pp,rec));tr.append(td)}body.append(tr)}
+   for(const rec of d.rows){const tr=text('tr');for(const c of d.columns){const td=text('td');if(c.key==='thumb'&&image(rec.cells[c.key]))td.append(addImg(rec.cells[c.key],'造型图'));else td.textContent=rec.cells[c.key]||'—';tr.append(td)}if(isPropTable(pp)&&d.rows.some(r=>r.assetIds?.length)){const td=text('td');td.append(propPhotoStrip(pp,rec,null,draft));tr.append(td)}body.append(tr)}
    const wrap=text('div','','wb-table-wrap');wrap.append(table);item.append(wrap);
   }else if(pp.kind==='shots'){
    const lines=text('ol');
-   for(const [b,detail] of shots()){const li=text('li');li.append(text('strong',b.text),p(detail.requirements||detail.fields.status||'待拍'));const img=asset(detail.assetId);if(img){const f=text('figure');f.append(addImg(img.id,img.name),text('figcaption','现场参考：'+img.name));li.append(f)}lines.append(li)}
+   for(const [b,detail] of shots(draft)){const li=text('li');li.append(text('strong',b.text),p(detail.requirements||detail.fields.status||'待拍'));const img=image(detail.assetId);if(img){const f=text('figure');f.append(addImg(img.id,img.name),text('figcaption','现场参考：'+img.name));li.append(f)}lines.append(li)}
    item.append(lines);
   }else if(pp.kind==='canvas'){
    const w=d.width||1000,h=d.height||670,board=text('div','','wb-mini-board');board.style.aspectRatio=w+'/'+h;
    for(const o of d.objects){
     const x=text('div');Object.assign(x.style,{left:o.x/w*100+'%',top:o.y/h*100+'%',width:o.w/w*100+'%',height:o.h/h*100+'%',transform:`rotate(${o.rotate||0}deg)`,opacity:o.opacity??1});
     if(o.kind==='image'){
-     const c=o.crop||{x:0,y:0,w:1,h:1},frame=text('div','','wb-picture-frame'),view=addImg(o.assetId,asset(o.assetId)?.name);
+     const c=o.crop||{x:0,y:0,w:1,h:1},frame=text('div','','wb-picture-frame'),view=addImg(o.assetId,image(o.assetId)?.name);
      Object.assign(view.style,{position:'absolute',left:-c.x/c.w*100+'%',top:-c.y/c.h*100+'%',width:100/c.w+'%',height:100/c.h+'%',maxWidth:'none',maxHeight:'none',objectFit:'fill'});
      const fit=()=>{if(!view.naturalWidth||!o.w||!o.h)return;const iw=view.naturalWidth*c.w,ih=view.naturalHeight*c.h,s=Math.min(o.w/iw,o.h/ih),fw=iw*s/o.w,fh=ih*s/o.h;Object.assign(frame.style,{left:(1-fw)*50+'%',top:(1-fh)*50+'%',width:fw*100+'%',height:fh*100+'%'})};
      view.addEventListener('load',fit,{once:true});fit();frame.append(view);x.append(frame);
@@ -456,28 +457,98 @@ function makePreview(withNotes){
   }
   all.append(item);
  }
- if(withNotes){
+ if(audience==='review'){
   const item=text('article');item.append(text('h2','批注与讨论'));
-  for(const t of state.threads){const card=text('section','','wb-thread'),meta=anchorMeta(t.anchor);card.append(text('h3',meta.label+' · '+(t.resolved?'已解决':'待处理')));for(const n of t.notes)card.append(p(n.name+'：'+n.text));if(t.anchor.rect&&asset(t.anchor.target)){const image=text('div','','wb-review-figure'),img=addImg(t.anchor.target,'批注引用图');img.style.maxHeight='160px';image.append(img);const tag=text('i'),a=t.anchor.rect;Object.assign(tag.style,{left:a[0]*100+'%',top:a[1]*100+'%',width:a[2]*100+'%',height:a[3]*100+'%'});image.append(tag);card.append(image)}item.append(card)}
+  if(!draft.threads.length)item.append(p('本修订没有团队讨论或批注。'));
+  for(const t of draft.threads){const card=text('section','','wb-thread'),meta=anchorMeta(t.anchor,draft);card.append(text('h3',meta.label+' · '+(t.resolved?'已解决':'待处理')));for(const n of t.notes)card.append(p(n.name+'：'+n.text));if(t.anchor.rect&&image(t.anchor.target)){const figure=text('div','','wb-review-figure'),img=addImg(t.anchor.target,'批注引用图');img.style.maxHeight='160px';figure.append(img);const tag=text('i'),a=t.anchor.rect;Object.assign(tag.style,{left:a[0]*100+'%',top:a[1]*100+'%',width:a[2]*100+'%',height:a[3]*100+'%'});figure.append(tag);card.append(figure)}item.append(card)}
   all.append(item);
  }
  return all;
 }
-async function openPreview(notes){
- if(!await flush())return;
- const name=notes?'含批注审阅预览':'干净交付预览',box=modal(name);$('panel').classList.add('wb-wide');
- const print=button('打印 / 保存 PDF',async()=>{
-  if(activePrint)activePrint.remove();activePrint=makePreview(notes);activePrint.classList.add('wb-print-area');document.body.append(activePrint);
-  const files=await Promise.allSettled(assets().map(a=>photoUrl(a.id)));
-  if(files.some(f=>f.status==='rejected')){activePrint.remove();activePrint=null;return tell('有参考图暂不可用，重连后再打印。')}
-  await Promise.allSettled([...activePrint.querySelectorAll('img')].map(i=>i.decode()));
-  document.body.classList.add('wb-printing');window.print();
- });
- box.append(p(notes?'保留作者、状态与项目引用，历史旧图单独提示。':'查看页面与版式。不包含成员信息及评论。'),row(button('返回交付选项',deliveryMenu),print),makePreview(notes));
+const deliveryPurposes={
+ clean:{preview:'干净交付预览',name:'干净交付稿',who:'供外部交接'},
+ client:{preview:'客户稿预览',name:'客户提案',who:'给客户确认拍摄内容'},
+ review:{preview:'含批注审阅预览',name:'内部审阅稿',who:'给项目团队核对'}
+};
+const deliveryChanged='团队协作稿自预览后已有变化。请重新预览后再导出。';
+let previewRequest=0;
+function deliverySource(draft,audience){
+ const summary=text('div','','wb-delivery-source'),purpose=deliveryPurposes[audience];
+ const shortProject=draft.project.slice(0,8);
+ const revision=Number.isSafeInteger(draft.revision)?` · 修订 ${draft.revision}`:'';
+ summary.append(text('strong',draft.team?'来自团队协作稿':'来自此工作台保存稿'),
+  p(`${draft.title} · 项目 #${shortProject}${revision}`),
+  ...(purpose?[p(`${purpose.name} · ${purpose.who}`,''),p(audience==='review'?'包含团队讨论与批注':'不包含内部批注')]:[]));
+ return summary;
 }
-window.addEventListener('afterprint',()=>{activePrint?.remove();activePrint=null;document.body.classList.remove('wb-printing')});
-async function getDocx(){if(!await flush())return;const bytes=await api('workbench/docx',undefined,true);const href=URL.createObjectURL(bytes),link=text('a');link.href=href;link.download=title()+' · 交付文稿.docx';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(href),1500)}
-function deliveryMenu(){const box=modal('交付与审阅');box.append(row(button('干净交付预览',()=>openPreview(false),'wb-primary'),button('含批注审阅预览',()=>openPreview(true))),p('浏览器打印保留页内版式。Word 生成可编辑的文字、表格、镜头清单和素材图注；自由排布、局部裁切和画布层级请使用网页预览。'));if(state.me.owner)box.append(row(button('下载 Word（DOCX）',getDocx),button('生成单机恢复副本',async()=>{if(!await flush())return;const x=await api('export',{});tell('已保存到托管电脑的 exports / '+x.folder)})))}
+function deliveryAlert(message,audience){
+ const banner=text('div','','wb-delivery-alert');banner.setAttribute('role','alert');
+ banner.append(p(message,'wb-warning'),button('重新预览',()=>openPreview(audience)));
+ banner.hidden=true;return banner;
+}
+function clearPrint(){activePrint?.remove();activePrint=null;document.body.classList.remove('wb-printing')}
+async function openPreview(audience){
+ const owner=session, origin=$('panelBody').firstChild, request=++previewRequest;
+ const stillOpening=()=>session===owner&&request===previewRequest&&$('panel').open&&$('panelBody').firstChild===origin;
+ if(!await flush()||!stillOpening())return;
+ await refresh();
+ if(!stillOpening())return;
+ // Refresh replaces state. Keep this revision's pages, order and discussions together.
+ const draft=state, source=deliverySource(draft,audience), alert=deliveryAlert(deliveryChanged,audience);
+ const box=modal(deliveryPurposes[audience].preview);$('panel').classList.add('wb-wide');
+ const print=button('打印 / 保存 PDF',async()=>{
+  if(activePrint||!source.isConnected||!$('panel').open)return;
+  const stillOpen=()=>session===owner&&source.isConnected&&$('panel').open;
+  const matchesPreview=()=>state.project===draft.project&&state.document===draft.document&&state.revision===draft.revision;
+  print.disabled=true;
+  try{
+   await refresh();
+   if(!stillOpen())return;
+   if(!matchesPreview()){alert.hidden=false;return}
+   activePrint=makePreview(draft,audience);activePrint.classList.add('wb-print-area');activePrint.prepend(deliverySource(draft,audience));
+   document.body.append(activePrint);
+   const files=await Promise.allSettled(assets(draft).map(a=>photoUrl(a.id)));
+   if(!activePrint||!stillOpen()){clearPrint();return}
+   if(files.some(f=>f.status==='rejected'||!f.value)){clearPrint();return tell('有参考图暂不可用，重连后再打印。')}
+   await Promise.allSettled([...activePrint.querySelectorAll('img')].map(i=>i.decode()));
+   await refresh();
+   if(!stillOpen()){clearPrint();return}
+   if(!matchesPreview()){clearPrint();alert.hidden=false;return}
+   document.body.classList.add('wb-printing');window.print();
+  }catch(error){clearPrint();throw error}
+  finally{print.disabled=false}
+ });
+ const word=draft.me.owner?button('下载 Word（DOCX）',()=>getDocx(draft,audience,source,alert,word),'wb-primary'):null;
+ box.append(source,alert,row(button('返回交付选项',deliveryMenu),print,word),
+  p('打印保留页面版式。Word 包含可编辑的文字、表格、镜头清单和素材图注。'),makePreview(draft,audience));
+}
+window.addEventListener('afterprint',clearPrint);
+async function getDocx(draft,audience,source,alert,control){
+ const owner=session;
+ control.disabled=true;
+ try{
+  if(!await flush()||session!==owner||!source.isConnected||!$('panel').open)return;
+  if(!Number.isSafeInteger(draft.revision))throw new Error('暂时无法核对项目修订，请重新预览。');
+  const query=new URLSearchParams({project:draft.project,document:draft.document,revision:draft.revision,audience});
+  const bytes=await api('workbench/docx?'+query,undefined,true);
+  if(session!==owner||!source.isConnected||!$('panel').open)return;
+  const href=URL.createObjectURL(bytes),link=text('a');link.href=href;
+  link.download=`${draft.title} · ${deliveryPurposes[audience].name}.docx`;
+  document.body.append(link);try{link.click()}finally{link.remove();setTimeout(()=>URL.revokeObjectURL(href),1500)}
+ }catch(error){
+  if(error.status===409&&source.isConnected&&$('panel').open){alert.hidden=false;alert.querySelector('button').focus();return}
+  throw error;
+ }finally{control.disabled=false}
+}
+function deliveryMenu(){
+ const draft=state,box=modal('交付与审阅'),direct=draft.me.owner&&!editor?.dirty;
+ const source=deliverySource(draft,direct?'clean':null),alert=deliveryAlert(deliveryChanged,'clean');
+ box.append(source,alert,row(button('干净交付预览',()=>openPreview('clean'),'wb-primary'),button('客户稿预览',()=>openPreview('client')),button('含批注审阅预览',()=>openPreview('review'))),
+  p('打印保留页面版式。Word 提供文字、表格、镜头清单和素材图注。内部批注只随含批注审阅稿输出。'));
+ if(!draft.me.owner)return;
+ const word=button('下载 Word（DOCX）',()=>direct?getDocx(draft,'clean',source,alert,word):openPreview('clean'));
+ box.append(row(word,button('生成单机恢复副本',async()=>{if(!await flush())return;const x=await api('export',{});tell('已保存到托管电脑的 exports / '+x.folder)})));
+}
 $('people').onclick=manage;$('deliver').onclick=deliveryMenu;$('save').onclick=()=>void flush().catch(fail);$('home').onclick=e=>{if(!session)return;e.preventDefault();void navigate('list').catch(fail)};
 window.addEventListener('hashchange',()=>{if(session&&state)void navigate(location.hash).catch(fail)});
 window.addEventListener('beforeunload',e=>{if(editor?.dirty){e.preventDefault();e.returnValue=''}});

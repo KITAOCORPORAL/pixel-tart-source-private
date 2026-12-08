@@ -38,6 +38,7 @@ public partial class PlanningCenterView : UserControl
         PlanningDockOverlay.MouseDown+=(_,e)=>{if(e.OriginalSource==PlanningDockOverlay)ClosePlanningDock();};
         DataContextChanged += (_, e) =>
         {
+            if (IsLocalDeliveryPreview) CloseLocalDeliveryPreview();
             _trayPickerVersion++;_ownedPreviewGeneration++;_ownedPreviewCancellation?.Cancel();PreviewImage.Source=null;
             if (_vm is not null) { _vm.CancelCanvasCapture();ClosePlanningDock(); FlushSimpleEditors(); _vm.CapturePendingEditorDraft = null; _vm.ReadEditorHistoryImages=null; _vm.DocumentPresentationChanged -= PresentationChanged; _vm.PropertyChanged -= ViewModelChanged; }
             _vm = e.NewValue as PlanningCenterViewModel;
@@ -46,7 +47,7 @@ public partial class PlanningCenterView : UserControl
         };
         Loaded += (_, _) => Render();
         Unloaded += async (_, _) => { _trayPickerVersion++; if (_vm is not null) {_vm.CancelCanvasCapture();await FlushDocumentAsync();} };
-        IsVisibleChanged += async (_, _) => { if (!IsVisible && _vm is not null) {_vm.CancelCanvasCapture();await FlushDocumentAsync();} };
+        IsVisibleChanged += async (_, _) => { if (!IsVisible && _vm is not null) {if(IsLocalDeliveryPreview)CloseLocalDeliveryPreview();_vm.CancelCanvasCapture();await FlushDocumentAsync();} };
         SizeChanged += (_, _) => UpdateResponsiveLayout();
         void OverlayChanged(object sender, DependencyPropertyChangedEventArgs args)
         {
@@ -163,7 +164,7 @@ public partial class PlanningCenterView : UserControl
             }
             if (preview)
             {
-                var note = Text("策划案预览 · 按 Esc 返回", 12); note.Foreground = Brush("TextSecondaryBrush"); DocumentContent.Children.Add(note);
+                AddLocalPlanningPreviewHeader();
                 if (_vm.IsAdvancedPlanning)
                 {
                     var previewEditor=new PlanningRichEditor(_vm.RichTextPackage,_vm.DocumentBody,(_,_,_)=>{},[],_vm.RichLayout);
@@ -657,23 +658,7 @@ public partial class PlanningCenterView : UserControl
     {
         return _vm?.FlushAsync()??Task.FromResult(true);
     }
-    private async void Export_Click(object sender, RoutedEventArgs e)
-    {
-        if (_vm is null || !await FlushDocumentAsync()) return;
-        ModalContent.Children.Clear(); Heading(ModalContent, "导出策划案 PDF");
-        AutomationProperties.SetAutomationId(ModalContent, "PlanningExportDialog");
-        ModalContent.Children.Add(Text("按 A4 排版输出图片式 PDF，文字不可选择。高质量适合审阅和打印。", 14));
-        var quality = new ComboBox { ItemsSource = new[] { "高质量 · 300 DPI", "标准 · 216 DPI" }, SelectedIndex = 0, Margin = new Thickness(0, 20, 0, 20) };
-        AutomationProperties.SetName(quality, "PDF 导出质量"); ModalContent.Children.Add(quality);
-        ModalContent.Children.Add(AsyncAction("导出 PDF", async () => {
-            if (!await FlushDocumentAsync()) return;
-            var path = _vm.Dialogs.ChooseSaveFile("导出策划案 PDF", "PDF|*.pdf", ".pdf", _vm.DocumentTitle + ".pdf"); if (path is null) return;
-            PlanningProposalPdf.Export(_vm, path, quality.SelectedIndex == 0 ? 300 : 216); ModalOverlay.Visibility = Visibility.Collapsed;
-            _vm.Dialogs.ShowInfo("策划案 PDF 已导出（图片式，文字不可选择）。");
-        }, "PrimaryButton"));
-        ModalContent.Children.Add(Action("取消", () => ModalOverlay.Visibility = Visibility.Collapsed));
-        ModalOverlay.Visibility = Visibility.Visible; FocusOverlay(ModalContent);
-    }
+    private async void Export_Click(object sender, RoutedEventArgs e) => await ShowLocalDeliveryAsync(LocalDeliveryFormat.Pdf);
     private void FocusOverlay(FrameworkElement content) => Dispatcher.BeginInvoke(new Action(() => content.MoveFocus(new TraversalRequest(FocusNavigationDirection.First))));
     internal bool TryCancelLightingGesture()
     {if(DocumentContent.Children.OfType<PlanningLightDiagram>().FirstOrDefault(d=>d.HasPendingDrag) is not {} lighting)return false;lighting.CancelPositionEdit();return true;}
@@ -691,7 +676,12 @@ public partial class PlanningCenterView : UserControl
             if(PlanningDockOverlay.Visibility==Visibility.Visible && ModalOverlay.Visibility!=Visibility.Visible && ImagePreview.Visibility!=Visibility.Visible){ClosePlanningDock();e.Handled=true;return;}
             if (_shotTable?.IsKeyboardFocusWithin == true) { _shotTable.CancelEdit(DataGridEditingUnit.Cell); _shotTable.CancelEdit(DataGridEditingUnit.Row); e.Handled = true; return; }
             if (ImagePreview.Visibility == Visibility.Visible) CloseImagePreview();
-            else if (ModalOverlay.Visibility == Visibility.Visible) { ModalOverlay.Visibility = Visibility.Collapsed; _vm.CancelPlanningModalCommand.Execute(null); }
+            else if (ModalOverlay.Visibility == Visibility.Visible)
+            {
+                if (IsLocalDeliveryPreview) CloseLocalDeliveryPreview();
+                else ModalOverlay.Visibility = Visibility.Collapsed;
+                _vm.CancelPlanningModalCommand.Execute(null);
+            }
             else if (_vm.IsShotDrawerOpen) _vm.IsShotDrawerOpen = false;
             else _vm.IsPreviewMode = false;
             e.Handled = true; return;

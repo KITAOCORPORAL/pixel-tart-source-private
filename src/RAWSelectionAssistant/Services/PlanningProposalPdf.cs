@@ -93,6 +93,11 @@ public static class PlanningProposalPdf
         var width=double.IsFinite(document.PageWidth)?document.PageWidth:794;var height=double.IsFinite(document.PageHeight)?document.PageHeight:1123;
         var paginator = new PlanningPaginator(document);
         paginator.PageSize = new Size(width, height); paginator.ComputePageCount();
+        ExportPages(paginator,path,dpi);
+    }
+    internal static void ExportPages(PlanningPaginator paginator,string path,int dpi)
+    {
+        var width=paginator.PageSize.Width;var height=paginator.PageSize.Height;
         var pages = new List<byte[]>();
         for (var i = 0; i < paginator.PageCount; i++)
         {

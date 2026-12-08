@@ -47,7 +47,9 @@ public sealed class PlanningSummaryCanvasSnapshotTests
         var path=Path.Combine(Root,"saved-two-revisions.docx");
         var dialogs=new SnapshotDialogs{Output=path};var viewModel=new RAWSelectionAssistant.ViewModels.PlanningCenterViewModel(fixture.Projects,fixture.Bookings,dialogs,fixture.Shots,fixture.Planning);await viewModel.LoadAsync(fixture.Id);
         var view=new RAWSelectionAssistant.Views.PlanningCenterView{DataContext=viewModel};view.Measure(new Size(1400,900));view.Arrange(new Rect(0,0,1400,900));view.UpdateLayout();
-        var export=typeof(RAWSelectionAssistant.Views.PlanningCenterView).GetMethod("ExportPlanningSummaryFromViewAsync",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic)!;await (Task)export.Invoke(view,null)!;Assert.IsEmpty(dialogs.Errors);Assert.AreEqual(1,dialogs.Infos.Count);view.DataContext=null;
+        await PlanningSummaryExportTests.OpenLocalDeliveryPreview(view,"ExportPlanningSummaryFromViewAsync");
+        PlanningSummaryExportTests.ClickLocalExport(view);
+        Assert.IsEmpty(dialogs.Errors);Assert.AreEqual(1,dialogs.Infos.Count);view.DataContext=null;
         CollectionAssert.AreEqual(before,File.ReadAllBytes(persisted));CollectionAssert.AreEqual(canvasBefore,File.ReadAllBytes(canvasFile));
         using var package=WordprocessingDocument.Open(path,false);var main=package.MainDocumentPart!;var media=main.ImageParts.ToArray();
         await File.WriteAllTextAsync(Path.Combine(Root,"DOCX_INSPECTION.json"),JsonSerializer.Serialize(new{mediaCount=media.Length,drawingCount=main.Document.Descendants<W.Drawing>().Count(),relationships=main.Parts.Select(part=>new{part.RelationshipId,uri=part.OpenXmlPart.Uri.ToString()}),sourceOffline=!File.Exists(first.EditableSnapshot.Objects[0].SourcePath)},new JsonSerializerOptions{WriteIndented=true}));
@@ -177,7 +179,13 @@ public sealed class PlanningSummaryCanvasSnapshotTests
     {
         var dialogs=new SnapshotDialogs{Output=path};var viewModel=new RAWSelectionAssistant.ViewModels.PlanningCenterViewModel(fixture.Projects,fixture.Bookings,dialogs,fixture.Shots,fixture.Planning);await viewModel.LoadAsync(fixture.Id);
         var view=new RAWSelectionAssistant.Views.PlanningCenterView{DataContext=viewModel};view.Measure(new Size(1400,900));view.Arrange(new Rect(0,0,1400,900));view.UpdateLayout();
-        var method=typeof(RAWSelectionAssistant.Views.PlanningCenterView).GetMethod("ExportPlanningSummaryFromViewAsync",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic)!;try{await (Task)method.Invoke(view,null)!;Assert.IsEmpty(dialogs.Errors);Assert.IsTrue(File.Exists(path));return dialogs;}finally{view.DataContext=null;}
+        try
+        {
+            await PlanningSummaryExportTests.OpenLocalDeliveryPreview(view,"ExportPlanningSummaryFromViewAsync");
+            PlanningSummaryExportTests.ClickLocalExport(view);
+            Assert.IsEmpty(dialogs.Errors);Assert.IsTrue(File.Exists(path));return dialogs;
+        }
+        finally{view.DataContext=null;}
     }
     private sealed class SnapshotDialogs:IDialogService
     {

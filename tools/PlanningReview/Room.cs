@@ -113,10 +113,18 @@ public sealed class Room
         Member(token); var block = book.Blocks.FirstOrDefault(b => b.Id == id && !b.Removed && b.Kind == "image") ?? throw new Problem(404, "参考图已移除");
         return (await native.Read(book, block),block.Mime!);
     });
-    public Task<byte[]> Office(string? token) => Locked(() =>
+    public Task<byte[]> Office(string? token, Guid? project = null, Guid? document = null, long? revision = null, string? audience = null) => Locked(() =>
     {
         Need(Member(token).Owner,"仅负责人可导出审阅稿",403);
-        return Task.FromResult(WorkbenchOffice.Create(book));
+        // The unversioned endpoint remains the legacy clean export. Every scoped
+        // export must match the project and revision shown in its preview.
+        if (project is null && document is null && revision is null && audience is null)
+            return Task.FromResult(WorkbenchOffice.Create(book));
+        Need(project is not null && document is not null && revision is >= 0 && audience is "clean" or "client" or "review",
+            "缺少交付预览的项目、修订或稿件用途。",422);
+        Need(project == book.Project && document == book.Document && revision == book.Revision,
+            "团队协作稿自预览后已有变化。请重新预览后再导出。",409);
+        return Task.FromResult(WorkbenchOffice.Create(book,audience!));
     });
     public Task<string> Export(string? token) => Locked(async () =>
     {
