@@ -990,8 +990,39 @@ public sealed class ReferenceTargetItem : ObservableObject
     private bool _isSelected;
     private bool _isActive;
     private ReferenceTargetStatus _status = ReferenceTargetStatus.Pending;
-    public StudioConfirmedVersionBinding? ConfirmedCustomerVersion { get; internal set; }
-    public ReferenceTargetItem(string path, Guid? id = null) { Id = id ?? Guid.NewGuid(); Path = path; }
+    private StudioConfirmedVersionBinding? _confirmedCustomerVersion;
+    public StudioConfirmedVersionBinding? ConfirmedCustomerVersion
+    {
+        get => _confirmedCustomerVersion;
+        internal set
+        {
+            if (!SetProperty(ref _confirmedCustomerVersion, value)) return;
+            OnPropertyChanged(nameof(HasConfirmedCustomerVersion));
+            OnPropertyChanged(nameof(ConfirmedCustomerDetails));
+            OnPropertyChanged(nameof(ConfirmedCustomerReceiptIdentity));
+        }
+    }
+    public bool HasConfirmedCustomerVersion => ConfirmedCustomerVersion is not null;
+    public string? ConfirmedCustomerDetails
+    {
+        get
+        {
+            if (ConfirmedCustomerVersion?.Version is not { } version) return null;
+            var lines = new List<string> { "客户交付 · 送选时的快照", Path, $"确认变体 · {version.Name}" };
+            if (version.RawDefinition is null && version.Stack is { } stack)
+            {
+                foreach (var node in stack.Nodes.Where(n => n.Enabled && n.Type == ColorStudioNodeType.BasicTone))
+                    if (node.NumericParameters.TryGetValue("exposure", out var ev))
+                        lines.Add($"{node.Name} · 曝光 {ev:+0.00;-0.00;0.00} EV");
+            }
+            return string.Join(Environment.NewLine, lines);
+        }
+    }
+    public string? ConfirmedCustomerReceiptIdentity => ConfirmedCustomerVersion?.Version is { } version
+        ? $"版本 ID · {version.Id}{Environment.NewLine}成片配方指纹 · {ReferenceColorWorkspaceViewModel.ConfirmedFingerprint(version)}"
+        : null;
+    private string _path;
+    public ReferenceTargetItem(string path, Guid? id = null) { Id = id ?? Guid.NewGuid(); _path = path; }
     public System.Collections.ObjectModel.ObservableCollection<StudioEditVersion> EditVersions { get; } = [];
     public bool RestoredSession {get;set;}
     public long? LoadedCatalogRevision {get;set;}
@@ -1010,7 +1041,16 @@ public sealed class ReferenceTargetItem : ObservableObject
     internal string? MetadataDatabasePath { get; set; }
     private string _metadataStatus = "仅本次会话 · 未加入素材库";
     public string MetadataStatus { get => _metadataStatus; internal set => SetProperty(ref _metadataStatus, value); }
-    public string Path { get; internal set; }
+    public string Path
+    {
+        get => _path;
+        internal set
+        {
+            if (!SetProperty(ref _path, value)) return;
+            OnPropertyChanged(nameof(FileName));
+            OnPropertyChanged(nameof(ConfirmedCustomerDetails));
+        }
+    }
     public string FileName => System.IO.Path.GetFileName(Path);
     private BitmapSource? _thumbnail;
     public BitmapSource? Thumbnail { get => _thumbnail; set => SetProperty(ref _thumbnail, value); }

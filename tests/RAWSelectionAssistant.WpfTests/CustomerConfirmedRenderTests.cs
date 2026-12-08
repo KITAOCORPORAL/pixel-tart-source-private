@@ -1,4 +1,7 @@
 using System.IO;
+using System.Windows;
+using System.Windows.Automation;
+using System.Windows.Controls;
 using System.Text.Json;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
@@ -7,6 +10,7 @@ using RAWSelectionAssistant.Core.Services;
 using RAWSelectionAssistant.Core.Services.Projects;
 using RAWSelectionAssistant.Services;
 using RAWSelectionAssistant.ViewModels;
+using RAWSelectionAssistant.Views;
 using static RAWSelectionAssistant.WpfTests.RuntimeCorrectionWpfTests;
 
 namespace RAWSelectionAssistant.WpfTests;
@@ -63,6 +67,73 @@ public sealed class CustomerConfirmedRenderTests
             Assert.IsFalse(Pixels(generic).SequenceEqual(sentPixels!),"ordinary export must keep its explicit main");
         }
         finally { Directory.Delete(root,true); }
+    });
+
+    [TestMethod]
+    public Task FilmstripAndPhotoDetailsIdentifyTheFrozenEditIndependentlyOfManualChecks() => RunSta(async () =>
+    {
+        EnsureTestApplication();
+        var root = Directory.CreateTempSubdirectory("studio-confirmed-display-").FullName;
+        try
+        {
+            using var vm = new ReferenceColorWorkspaceViewModel(new Dialogs(root));
+            foreach (var (folder, shade) in new[] { ("A", (byte)80), ("B", (byte)170) })
+            {
+                var path = Path.Combine(Directory.CreateDirectory(Path.Combine(root, folder)).FullName, "same.png");
+                StudioQuickExport.Encode(BitmapSource.Create(8, 8, 96, 96, PixelFormats.Rgb24, null,
+                    Enumerable.Repeat(shade, 8 * 8 * 3).ToArray(), 24), path, path, StudioExportFormat.Png);
+                await vm.LoadTargetAsync(path);
+            }
+            var photoA = vm.Targets.First();
+            var photoB = vm.ActiveTarget!;
+            var view = new PhotoGradePageView { DataContext = vm };
+            var strip = (ListBox)view.FindName("PhotoStrip");
+            view.Measure(new Size(1600, 900));
+            view.Arrange(new Rect(0, 0, 1600, 900));
+            view.UpdateLayout();
+            await System.Windows.Threading.Dispatcher.Yield(System.Windows.Threading.DispatcherPriority.ApplicationIdle);
+            static TextBlock Badge(DependencyObject item)
+            {
+                foreach (var child in Descendants(item))
+                    if (child is TextBlock text && AutomationProperties.GetAutomationId(text) == "PhotoCustomerConfirmedBadge") return text;
+                throw new AssertFailedException("PhotoCustomerConfirmedBadge missing from the rendered filmstrip item.");
+            }
+            static IEnumerable<DependencyObject> Descendants(DependencyObject parent)
+            {
+                for (int i = 0; i < VisualTreeHelper.GetChildrenCount(parent); i++)
+                {
+                    var child = VisualTreeHelper.GetChild(parent, i);
+                    yield return child;
+                    foreach (var nested in Descendants(child)) yield return nested;
+                }
+            }
+            var badgeA = (Border)Badge(strip.ItemContainerGenerator.ContainerFromItem(photoA)).Parent;
+            var badgeB = (Border)Badge(strip.ItemContainerGenerator.ContainerFromItem(photoB)).Parent;
+            var details = (TextBlock)view.FindName("PhotoCustomerConfirmedDetails");
+            Assert.AreEqual(Visibility.Collapsed, badgeB.Visibility);
+            var published = photoB.EditVersions.Single(v => v.Id == photoB.ActiveEditVersionId) with
+            {
+                Name = "客户暖版",
+                Stack = new([new(Guid.NewGuid(), ColorStudioNodeType.BasicTone, "基础调整",
+                    NumericParameters: new Dictionary<string, double> { ["exposure"] = 1.25 })])
+            };
+            photoB.ConfirmedCustomerVersion = new(Guid.NewGuid(), photoB.Id, published);
+            photoA.IsSelected = true; photoB.IsSelected = false;
+            Assert.AreEqual(Visibility.Collapsed, badgeA.Visibility);
+            Assert.AreEqual(Visibility.Visible, badgeB.Visibility);
+            Assert.AreEqual(Visibility.Visible, details.Visibility);
+            StringAssert.Contains(details.Text, photoB.Path);
+            StringAssert.Contains(details.Text, "确认变体 · 客户暖版");
+            StringAssert.Contains(details.Text, $"曝光 {1.25:+0.00} EV");
+            StringAssert.Contains((string)details.ToolTip, published.Id.ToString());
+            await vm.ActivateTargetCommand.ExecuteAsync(photoA);
+            Assert.AreEqual(Visibility.Collapsed, details.Visibility);
+            Assert.IsTrue(string.IsNullOrEmpty(details.Text));
+            photoB.ConfirmedCustomerVersion = null;
+            Assert.AreEqual(Visibility.Collapsed, badgeB.Visibility);
+            view.DataContext = null;
+        }
+        finally { Directory.Delete(root, true); }
     });
 
     [TestMethod]
