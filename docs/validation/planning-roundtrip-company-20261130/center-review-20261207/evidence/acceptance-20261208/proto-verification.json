@@ -1,0 +1,899 @@
+{
+  "status": "PASS",
+  "scope": "File URL, offscreen private browser contexts; CSS equivalent scale tests do not represent physical laptop or changing Windows settings.",
+  "checks": [
+    {
+      "label": "Main actions visible on horizontal axis",
+      "window": "wide",
+      "area": "home",
+      "positions": [
+        {
+          "name": "下一场 10:00 · 衣领近景通告",
+          "left": 467,
+          "right": 690,
+          "reachable": true
+        },
+        {
+          "name": "核对服化道 · 棕色翻领外套",
+          "left": 699,
+          "right": 914,
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "label": "Home shows the specific next call and garment task in its first viewport",
+      "window": "wide",
+      "firstActions": [
+        {
+          "name": "下一场 10:00 · 衣领近景通告",
+          "bottom": 413,
+          "fullyVisible": true
+        },
+        {
+          "name": "核对服化道 · 棕色翻领外套",
+          "bottom": 413,
+          "fullyVisible": true
+        }
+      ]
+    },
+    {
+      "label": "Same-name picker distinguishes/selects local and team source without using a GitHub account"
+    },
+    {
+      "label": "Venue name opens actual record details; Esc returns to same name and scroll",
+      "window": "wide",
+      "scroll": 0
+    },
+    {
+      "label": "Portrait and landscape originals; photo click stays open; actual blank area and Esc dismiss, focus/scroll/unsubmitted note preserved; true empty state compact",
+      "window": "wide",
+      "original": [
+        719,
+        1080,
+        612,
+        919
+      ],
+      "detail": [
+        380,
+        213
+      ],
+      "scroll": 71
+    },
+    {
+      "label": "Main actions visible on horizontal axis",
+      "window": "wide",
+      "area": "coat",
+      "positions": [
+        {
+          "name": "棕色翻领外套",
+          "left": 422,
+          "right": 530,
+          "reachable": true
+        },
+        {
+          "name": "查看大图：整件外套",
+          "left": 422,
+          "right": 730,
+          "reachable": true
+        },
+        {
+          "name": "查看大图：翻领与织纹",
+          "left": 743,
+          "right": 1162,
+          "reachable": true
+        },
+        {
+          "name": "保存到审稿副本",
+          "left": 422,
+          "right": 546,
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "label": "Quick focus switch opens the requested second photograph after closing the first",
+      "window": "wide"
+    },
+    {
+      "label": "Missing garment and unrelated shot cannot retain the previous inspector",
+      "window": "wide"
+    },
+    {
+      "label": "Shot → 北窗主光 → native source → same shot: missing team fields distinct from published attachment, angles and shot reference"
+    },
+    {
+      "label": "Call → 06 → reference, annotation, same coat → shot → originally selected 10:00 call",
+      "window": "wide",
+      "scroll": 0,
+      "restoredQuery": "06",
+      "record": "ec60e0ca-f2f3-49e1-a1dd-ae9249971872",
+      "call": "8eae5099-9495-4334-bf9d-90cc9ccffc21"
+    },
+    {
+      "label": "Main actions visible on horizontal axis",
+      "window": "wide",
+      "area": "call",
+      "positions": [
+        {
+          "name": "06 · 细节 · 衣领纹理",
+          "left": 1565,
+          "right": 1711,
+          "reachable": true
+        },
+        {
+          "name": "06 · 细节 · 衣领纹理",
+          "left": 1565,
+          "right": 1711,
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "label": "Move current team shot from 06 to 03 and restore: same call, coat, shot, discussion and reference",
+      "window": "wide",
+      "shotId": "c322c3c7-19b1-486a-a4ed-8c44613e6c13",
+      "callId": "8eae5099-9495-4334-bf9d-90cc9ccffc21",
+      "coatId": "ec60e0ca-f2f3-49e1-a1dd-ae9249971872"
+    },
+    {
+      "label": "Recipient, version, and notes visible in first viewport",
+      "window": "wide",
+      "purpose": "assistant",
+      "firstSection": "现场时间表",
+      "controls": [
+        {
+          "label": "稿件用途",
+          "selection": "现场助理通告",
+          "fullyVisible": true,
+          "position": [
+            404,
+            286,
+            835,
+            322
+          ]
+        },
+        {
+          "label": "内容版本",
+          "selection": "团队稿 · r10",
+          "fullyVisible": true,
+          "position": [
+            848,
+            286,
+            1279,
+            322
+          ]
+        },
+        {
+          "label": "内部批注",
+          "selection": "不包含",
+          "fullyVisible": true,
+          "position": [
+            1292,
+            286,
+            1724,
+            322
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Recipient, version, and notes visible in first viewport",
+      "window": "wide",
+      "purpose": "client",
+      "firstSection": "拍摄方向",
+      "controls": [
+        {
+          "label": "稿件用途",
+          "selection": "客户提案",
+          "fullyVisible": true,
+          "position": [
+            404,
+            286,
+            835,
+            322
+          ]
+        },
+        {
+          "label": "内容版本",
+          "selection": "团队稿 · r10",
+          "fullyVisible": true,
+          "position": [
+            848,
+            286,
+            1279,
+            322
+          ]
+        },
+        {
+          "label": "内部批注",
+          "selection": "不包含",
+          "fullyVisible": true,
+          "position": [
+            1292,
+            286,
+            1724,
+            322
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Selected source/purpose and including internal notes before downloading demo HTML",
+      "purposeCount": 3,
+      "sourceCount": 2,
+      "clientDownloadExcludesNotes": true,
+      "includesExistingDiscussion": true,
+      "fileBytes": 1769
+    },
+    {
+      "label": "All 15 mapped areas plus delivery preview reachable with matching sidebar, tab, heading and inspector",
+      "window": "wide",
+      "visited": [
+        {
+          "section": "拍摄简报",
+          "tab": "创意简报",
+          "heading": "拍摄简报"
+        },
+        {
+          "section": "拍摄简报",
+          "tab": "项目资料",
+          "heading": "项目资料"
+        },
+        {
+          "section": "视觉方向",
+          "tab": "参考图",
+          "heading": "参考图"
+        },
+        {
+          "section": "视觉方向",
+          "tab": "情绪板",
+          "heading": "情绪板"
+        },
+        {
+          "section": "镜头与分镜",
+          "tab": null,
+          "heading": "镜头与分镜"
+        },
+        {
+          "section": "拍摄准备",
+          "tab": "服化道",
+          "heading": "服化道"
+        },
+        {
+          "section": "拍摄准备",
+          "tab": "设备",
+          "heading": "设备"
+        },
+        {
+          "section": "拍摄准备",
+          "tab": "人员",
+          "heading": "人员"
+        },
+        {
+          "section": "拍摄准备",
+          "tab": "场地",
+          "heading": "场地"
+        },
+        {
+          "section": "拍摄准备",
+          "tab": "灯位图",
+          "heading": "灯位图"
+        },
+        {
+          "section": "拍摄准备",
+          "tab": "预算",
+          "heading": "预算"
+        },
+        {
+          "section": "拍摄准备",
+          "tab": "文件",
+          "heading": "文件"
+        },
+        {
+          "section": "当天通告",
+          "tab": "时间表",
+          "heading": "当天通告"
+        },
+        {
+          "section": "当天通告",
+          "tab": "拍摄档期",
+          "heading": "拍摄档期"
+        },
+        {
+          "section": "交付",
+          "tab": "摄影提案",
+          "heading": "摄影提案"
+        },
+        {
+          "section": "交付",
+          "tab": "交付预览",
+          "heading": "交付预览"
+        }
+      ]
+    },
+    {
+      "label": "Main actions visible on horizontal axis",
+      "window": "compact",
+      "area": "home",
+      "positions": [
+        {
+          "name": "下一场 10:00 · 衣领近景通告",
+          "left": 246,
+          "right": 469,
+          "reachable": true
+        },
+        {
+          "name": "核对服化道 · 棕色翻领外套",
+          "left": 246,
+          "right": 461,
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "label": "Home shows the specific next call and garment task in its first viewport",
+      "window": "compact",
+      "firstActions": [
+        {
+          "name": "下一场 10:00 · 衣领近景通告",
+          "bottom": 318,
+          "fullyVisible": true
+        },
+        {
+          "name": "核对服化道 · 棕色翻领外套",
+          "bottom": 364,
+          "fullyVisible": true
+        }
+      ]
+    },
+    {
+      "label": "Same-name picker distinguishes/selects local and team source without using a GitHub account"
+    },
+    {
+      "label": "Venue name opens actual record details; Esc returns to same name and scroll",
+      "window": "compact",
+      "scroll": 0
+    },
+    {
+      "label": "Portrait and landscape originals; photo click stays open; actual blank area and Esc dismiss, focus/scroll/unsubmitted note preserved; true empty state compact",
+      "window": "compact",
+      "original": [
+        719,
+        1080,
+        224,
+        337
+      ],
+      "detail": [
+        380,
+        213
+      ],
+      "scroll": 340
+    },
+    {
+      "label": "Main actions visible on horizontal axis",
+      "window": "compact",
+      "area": "coat",
+      "positions": [
+        {
+          "name": "棕色翻领外套",
+          "left": 241,
+          "right": 349,
+          "reachable": true
+        },
+        {
+          "name": "查看大图：整件外套",
+          "left": 241,
+          "right": 488,
+          "reachable": true
+        },
+        {
+          "name": "查看大图：翻领与织纹",
+          "left": 501,
+          "right": 837,
+          "reachable": true
+        },
+        {
+          "name": "保存到审稿副本",
+          "left": 241,
+          "right": 365,
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "label": "Quick focus switch opens the requested second photograph after closing the first",
+      "window": "compact"
+    },
+    {
+      "label": "Missing garment and unrelated shot cannot retain the previous inspector",
+      "window": "compact"
+    },
+    {
+      "label": "Shot → 北窗主光 → native source → same shot: missing team fields distinct from published attachment, angles and shot reference"
+    },
+    {
+      "label": "Call → 06 → reference, annotation, same coat → shot → originally selected 10:00 call",
+      "window": "compact",
+      "scroll": 50,
+      "restoredQuery": "06",
+      "record": "ec60e0ca-f2f3-49e1-a1dd-ae9249971872",
+      "call": "8eae5099-9495-4334-bf9d-90cc9ccffc21"
+    },
+    {
+      "label": "Main actions visible on horizontal axis",
+      "window": "compact",
+      "area": "call",
+      "positions": [
+        {
+          "name": "06 · 细节 · 衣领纹理",
+          "left": 696,
+          "right": 842,
+          "reachable": true
+        },
+        {
+          "name": "06 · 细节 · 衣领纹理",
+          "left": 696,
+          "right": 842,
+          "reachable": true
+        }
+      ]
+    },
+    {
+      "label": "Move current team shot from 06 to 03 and restore: same call, coat, shot, discussion and reference",
+      "window": "compact",
+      "shotId": "c322c3c7-19b1-486a-a4ed-8c44613e6c13",
+      "callId": "8eae5099-9495-4334-bf9d-90cc9ccffc21",
+      "coatId": "ec60e0ca-f2f3-49e1-a1dd-ae9249971872"
+    },
+    {
+      "label": "Recipient, version, and notes visible in first viewport",
+      "window": "compact",
+      "purpose": "assistant",
+      "firstSection": "现场时间表",
+      "controls": [
+        {
+          "label": "稿件用途",
+          "selection": "现场助理通告",
+          "fullyVisible": true,
+          "position": [
+            223,
+            261,
+            425,
+            297
+          ]
+        },
+        {
+          "label": "内容版本",
+          "selection": "团队稿 · r10",
+          "fullyVisible": true,
+          "position": [
+            438,
+            261,
+            640,
+            297
+          ]
+        },
+        {
+          "label": "内部批注",
+          "selection": "不包含",
+          "fullyVisible": true,
+          "position": [
+            653,
+            261,
+            855,
+            297
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Recipient, version, and notes visible in first viewport",
+      "window": "compact",
+      "purpose": "client",
+      "firstSection": "拍摄方向",
+      "controls": [
+        {
+          "label": "稿件用途",
+          "selection": "客户提案",
+          "fullyVisible": true,
+          "position": [
+            223,
+            261,
+            425,
+            297
+          ]
+        },
+        {
+          "label": "内容版本",
+          "selection": "团队稿 · r10",
+          "fullyVisible": true,
+          "position": [
+            438,
+            261,
+            640,
+            297
+          ]
+        },
+        {
+          "label": "内部批注",
+          "selection": "不包含",
+          "fullyVisible": true,
+          "position": [
+            653,
+            261,
+            855,
+            297
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Selected source/purpose and including internal notes before downloading demo HTML",
+      "purposeCount": 3,
+      "sourceCount": 2,
+      "clientDownloadExcludesNotes": true,
+      "includesExistingDiscussion": true,
+      "fileBytes": 1769
+    },
+    {
+      "label": "All 15 mapped areas plus delivery preview reachable with matching sidebar, tab, heading and inspector",
+      "window": "compact",
+      "visited": [
+        {
+          "section": "拍摄简报",
+          "tab": "创意简报",
+          "heading": "拍摄简报"
+        },
+        {
+          "section": "拍摄简报",
+          "tab": "项目资料",
+          "heading": "项目资料"
+        },
+        {
+          "section": "视觉方向",
+          "tab": "参考图",
+          "heading": "参考图"
+        },
+        {
+          "section": "视觉方向",
+          "tab": "情绪板",
+          "heading": "情绪板"
+        },
+        {
+          "section": "镜头与分镜",
+          "tab": null,
+          "heading": "镜头与分镜"
+        },
+        {
+          "section": "拍摄准备",
+          "tab": "服化道",
+          "heading": "服化道"
+        },
+        {
+          "section": "拍摄准备",
+          "tab": "设备",
+          "heading": "设备"
+        },
+        {
+          "section": "拍摄准备",
+          "tab": "人员",
+          "heading": "人员"
+        },
+        {
+          "section": "拍摄准备",
+          "tab": "场地",
+          "heading": "场地"
+        },
+        {
+          "section": "拍摄准备",
+          "tab": "灯位图",
+          "heading": "灯位图"
+        },
+        {
+          "section": "拍摄准备",
+          "tab": "预算",
+          "heading": "预算"
+        },
+        {
+          "section": "拍摄准备",
+          "tab": "文件",
+          "heading": "文件"
+        },
+        {
+          "section": "当天通告",
+          "tab": "时间表",
+          "heading": "当天通告"
+        },
+        {
+          "section": "当天通告",
+          "tab": "拍摄档期",
+          "heading": "拍摄档期"
+        },
+        {
+          "section": "交付",
+          "tab": "摄影提案",
+          "heading": "摄影提案"
+        },
+        {
+          "section": "交付",
+          "tab": "交付预览",
+          "heading": "交付预览"
+        }
+      ]
+    }
+  ],
+  "windows": [
+    {
+      "label": "wide",
+      "area": "home",
+      "window": [
+        1920,
+        1000
+      ],
+      "DPR": 1,
+      "visualViewportScale": 1,
+      "rootOverflow": 0,
+      "workspaceOverflow": 0,
+      "workspaceWidth": 1698,
+      "contentWidth": 1440,
+      "railWidth": 222,
+      "asideWidth": 0,
+      "photos": [],
+      "smallestCommonControl": 37
+    },
+    {
+      "label": "wide",
+      "area": "coat",
+      "window": [
+        1920,
+        1000
+      ],
+      "DPR": 1,
+      "visualViewportScale": 1,
+      "rootOverflow": 0,
+      "workspaceOverflow": 0,
+      "workspaceWidth": 1698,
+      "contentWidth": 1440,
+      "railWidth": 222,
+      "asideWidth": 0,
+      "photos": [
+        {
+          "natural": [
+            719,
+            1080
+          ],
+          "box": [
+            306,
+            308
+          ],
+          "fit": "contain"
+        },
+        {
+          "natural": [
+            380,
+            213
+          ],
+          "box": [
+            245,
+            137
+          ],
+          "fit": "contain"
+        }
+      ],
+      "smallestCommonControl": 26
+    },
+    {
+      "label": "wide",
+      "area": "shot",
+      "window": [
+        1920,
+        1000
+      ],
+      "DPR": 1,
+      "visualViewportScale": 1,
+      "rootOverflow": 0,
+      "workspaceOverflow": 0,
+      "workspaceWidth": 1698,
+      "contentWidth": 1440,
+      "railWidth": 222,
+      "asideWidth": 0,
+      "photos": [
+        {
+          "natural": [
+            960,
+            1440
+          ],
+          "box": [
+            654,
+            460
+          ],
+          "fit": "contain"
+        }
+      ],
+      "smallestCommonControl": 26
+    },
+    {
+      "label": "wide",
+      "area": "delivery-assistant",
+      "window": [
+        1920,
+        1000
+      ],
+      "DPR": 1,
+      "visualViewportScale": 1,
+      "rootOverflow": 0,
+      "workspaceOverflow": 0,
+      "workspaceWidth": 1698,
+      "contentWidth": 1440,
+      "railWidth": 222,
+      "asideWidth": 0,
+      "photos": [],
+      "smallestCommonControl": 37
+    },
+    {
+      "label": "wide",
+      "area": "delivery-client",
+      "window": [
+        1920,
+        1000
+      ],
+      "DPR": 1,
+      "visualViewportScale": 1,
+      "rootOverflow": 0,
+      "workspaceOverflow": 0,
+      "workspaceWidth": 1698,
+      "contentWidth": 1440,
+      "railWidth": 222,
+      "asideWidth": 0,
+      "photos": [],
+      "smallestCommonControl": 37
+    },
+    {
+      "label": "compact",
+      "area": "home",
+      "window": [
+        897,
+        418
+      ],
+      "DPR": 1,
+      "visualViewportScale": 1,
+      "rootOverflow": 0,
+      "workspaceOverflow": 0,
+      "workspaceWidth": 701,
+      "contentWidth": 686,
+      "railWidth": 196,
+      "asideWidth": 0,
+      "photos": [],
+      "smallestCommonControl": 37
+    },
+    {
+      "label": "compact",
+      "area": "coat",
+      "window": [
+        897,
+        418
+      ],
+      "DPR": 1,
+      "visualViewportScale": 1,
+      "rootOverflow": 0,
+      "workspaceOverflow": 0,
+      "workspaceWidth": 701,
+      "contentWidth": 686,
+      "railWidth": 196,
+      "asideWidth": 0,
+      "photos": [
+        {
+          "natural": [
+            719,
+            1080
+          ],
+          "box": [
+            245,
+            213
+          ],
+          "fit": "contain"
+        },
+        {
+          "natural": [
+            380,
+            213
+          ],
+          "box": [
+            245,
+            137
+          ],
+          "fit": "contain"
+        }
+      ],
+      "smallestCommonControl": 26
+    },
+    {
+      "label": "compact",
+      "area": "shot",
+      "window": [
+        897,
+        418
+      ],
+      "DPR": 1,
+      "visualViewportScale": 1,
+      "rootOverflow": 0,
+      "workspaceOverflow": 0,
+      "workspaceWidth": 701,
+      "contentWidth": 686,
+      "railWidth": 196,
+      "asideWidth": 0,
+      "photos": [
+        {
+          "natural": [
+            960,
+            1440
+          ],
+          "box": [
+            303,
+            295
+          ],
+          "fit": "contain"
+        }
+      ],
+      "smallestCommonControl": 26
+    },
+    {
+      "label": "compact",
+      "area": "delivery-assistant",
+      "window": [
+        897,
+        418
+      ],
+      "DPR": 1,
+      "visualViewportScale": 1,
+      "rootOverflow": 0,
+      "workspaceOverflow": 0,
+      "workspaceWidth": 701,
+      "contentWidth": 686,
+      "railWidth": 196,
+      "asideWidth": 0,
+      "photos": [],
+      "smallestCommonControl": 37
+    },
+    {
+      "label": "compact",
+      "area": "delivery-client",
+      "window": [
+        897,
+        418
+      ],
+      "DPR": 1,
+      "visualViewportScale": 1,
+      "rootOverflow": 0,
+      "workspaceOverflow": 0,
+      "workspaceWidth": 701,
+      "contentWidth": 686,
+      "railWidth": 196,
+      "asideWidth": 0,
+      "photos": [],
+      "smallestCommonControl": 37
+    }
+  ],
+  "networkRequests": [],
+  "errors": [],
+  "images": [
+    "proto-wide-home.png",
+    "proto-wide-coat.png",
+    "proto-wide-shot.png",
+    "proto-wide-delivery.png",
+    "proto-wide-client.png",
+    "proto-compact-home.png",
+    "proto-compact-coat.png",
+    "proto-compact-shot.png",
+    "proto-compact-delivery.png",
+    "proto-compact-client.png",
+    "proto-coat-widths.png"
+  ],
+  "sha256": {
+    "index.html": "16313eb7990d5a87f6a9277c09cbe72b18358cdf63b1f95ce05248369ca67264",
+    "prototype.css": "3c3b78002e380dd7544c8aa2d1e424344b4fe053f24f8a34aab5083baf1b40d5",
+    "prototype.js": "c0c1414e33c7869d3b09bc1b935751d4acb04165995bd4a1f852d2d9e3430e6e"
+  },
+  "browserVersion": "158.0.8127.108"
+}

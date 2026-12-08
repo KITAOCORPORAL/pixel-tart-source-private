@@ -8,6 +8,10 @@ const SHOT='c322c3c7-19b1-486a-a4ed-8c44613e6c13', COAT='ec60e0ca-f2f3-49e1-a1dd
 const app={title:'秋冬服装型录',subtitle:'首轮样例｜北窗衣领',date:'2026-12-02',studio:'北窗摄影棚',permit:'合成场地验收｜仅限棚内拍摄｜摄影通告试用'};
 const callRows=[{id:FIRST,title:'试装与校灯',start:'09:30',end:'10:00',where:'A 棚',who:'造型 B',shot:SHOT},{id:CALL,title:'衣领近景通告',start:'10:00',end:'10:45',where:'A 棚北窗',who:'摄影 A',shot:SHOT}];
 const shots=[['82d28cb7-4188-40f2-84dd-418785fd4cbf','开场 · 全身轮廓'],['2e609b82-6044-4ff7-8b6f-624f2a6b016b','步行 · 正面动态'],['92257d75-4145-4526-80bb-447178acf5d5','侧身 · 剪裁线条'],['fdeafe62-7873-4ede-9849-b23ff9d77bc4','半身 · 面料叠穿'],['b65aa363-02b3-4056-8ae7-d4569535e7b4','收尾 · 背面轮廓'],[SHOT,'细节 · 衣领纹理']];
+const teamShotOrder=shots.map(([id])=>id);
+const originalShotOrder=teamShotOrder.filter(id=>id!==SHOT);
+originalShotOrder.splice(2,0,SHOT);
+let teamOrderPreview=false;
 const notes=[['成员','衣领补拍：请复核翻领外沿与暗部织纹。'],['负责人','负责人已核对：补拍时保留同一衣领卷边和暗部织纹。']];
 const images={collar:{src:'media/collar-reference.jpg',label:'秋冬衣领 · 造型参考',owner:'项目参考图 · 第 06 镜主参考'},look:{src:'media/project-silhouette.jpg',label:'白底样张 · 外套轮廓',owner:'项目参考图 · 整体氛围'},motion:{src:'media/project-motion.jpg',label:'风中发丝 · 姿态参考',owner:'项目参考图 · 整体氛围'},coat:{src:'media/coat-full.jpg',label:'整件外套',owner:'服装条目 · 馆藏演示图'},cloth:{src:'media/coat-detail.jpg',label:'翻领与织纹',owner:'服装条目 · 同一馆藏照片的横幅细节'}};
 const areas=[['home','项目首页','home'],['brief','拍摄简报','brief'],['visual','视觉方向','visual'],['shots','镜头与分镜','shots'],['props','拍摄准备','prep'],['timeline','当天通告','timeline'],['deliver','交付','deliver']];
@@ -24,14 +28,19 @@ const saved=sampleStorage('notes',{});const drafts={team:saved.team??'',local:sa
 const savedPaper=sampleStorage('paper',{});const paperDraft={team:savedPaper.team??'',local:savedPaper.local??''};
 function checkRole(){return source==='team'}
 function reply(msg){el('announce').textContent=msg}
-function shotNo(id,src=source){const order=src==='local'?[...shots.slice(0,2),shots[5],...shots.slice(2,5)]:shots;const i=order.findIndex(s=>s[0]===id);return i<0?'—':String(i+1).padStart(2,'0')}
+function shotNo(id,src=source){const order=src==='local'||teamOrderPreview?originalShotOrder:teamShotOrder;const i=order.indexOf(id);return i<0?'—':String(i+1).padStart(2,'0')}
 function shotLink(id,src=source){const title=shots.find(x=>x[0]===id)?.[1];return title?`${shotNo(id,src)} · ${title}`:'未关联镜头'}
+function sourceLabel(){return source==='team'&&teamOrderPreview?'团队稿 · 镜序试排':profiles[source].copy}
 function routeHash(s=current){const q=new URLSearchParams();if(s.source==='local')q.set('source','local');if(s.view==='shot'&&s.shot&&s.shot!==SHOT)q.set('shot',s.shot);return '#'+s.view+(q.size?'?'+q:'')}
 function routeFromHash(){const [view,q]=location.hash.slice(1).split('?'),query=new URLSearchParams(q),id=query.get('shot');return {key:++sequence,view:groups[view]?view:'home',source:query.get('source')==='local'?'local':'team',label:null,shot:shots.some(x=>x[0]===id)?id:SHOT}}
-function remember(){if(!current)return;const focus=document.activeElement?.closest?.('[data-focus]')?.dataset.focus??null;memory.set(current.key,{top:root.scrollTop,focus,inspect,paneOrigin,showAnnotation,time:current.view==='timeline'?selections.time:null})}
+function remember(){if(!current)return;const view=current.view,focus=document.activeElement?.closest?.('[data-focus]')?.dataset.focus??null;memory.set(current.key,{top:root.scrollTop,focus,inspect,paneOrigin,showAnnotation,query:filters[view],time:selections.time,prop:selections.prop})}
 function viewState(s,{restore=false,entryFocus=null}={}){
- current=s;source=s.source;if(s.view==='shot')selectedShot=s.shot||SHOT;if(restore&&s.view==='timeline'&&memory.has(s.key))selections.time=memory.get(s.key).time;inspect=restore?(memory.get(s.key)?.inspect??null):null;paneOrigin=restore?(memory.get(s.key)?.paneOrigin??null):null;showAnnotation=restore?!!memory.get(s.key)?.showAnnotation:false;navOpen=false;
- render();const info=restore?memory.get(s.key):null;
+ const info=restore?memory.get(s.key):null;
+ current=s;source=s.source;if(s.view==='shot')selectedShot=s.shot||SHOT;
+ if(info&&s.view==='timeline'){filters.timeline=info.query;selections.time=info.time}
+ if(info&&s.view==='props'){filters.props=info.query;selections.prop=info.prop}
+ inspect=info?.inspect??null;paneOrigin=info?.paneOrigin??null;showAnnotation=info?.showAnnotation??false;navOpen=false;
+ render();
  root.scrollTop=info?.top??0;
  if(info?.focus)focusKey(info.focus);else if(entryFocus){focusKey(entryFocus);document.activeElement?.scrollIntoView?.({block:'nearest',inline:'nearest'})}else focusKey('view-title');
 }
@@ -46,9 +55,10 @@ function facts(entries){return `<dl class="facts">${entries.map(([key,val])=>`<d
 function h1(eyebrow,title,tools='',fallback=null){return `<header class="page-top"><div>${current.label||fallback?b(current.label??'返回分镜清单','back:'+ (fallback||'home'),{icon:'back',cls:'back',focus:'back'}):''}<div class="eyebrow">${clean(eyebrow)}</div><h1 data-focus="view-title" tabindex="-1">${clean(title)}</h1></div>${tools?`<div class="bar top-controls">${tools}</div>`:''}</header>`}
 function groupTabs(group){return `<nav class="pill-tabs" aria-label="${clean(areas.find(x=>x[0]===group)?.[1])}分区">${tabs[group].map(([key,title])=>b(title,`go:${key}`,{cls:'',focus:`tab-${key}`,extra:key===current.view?' aria-current="page"':''})).join('')}</nav>`}
 function richLabel(title,text){return `<div class="small-stack"><h3>${clean(title)}</h3><div class="doc-text">${clean(text)}</div></div>`}
-function picture(id,cls='photo-frame'){const x=images[id];return `<button type="button" class="${cls}" data-act="photo:${id}" data-focus="image-${id}" aria-label="查看大图：${clean(x.label)}"><span class="${cls==='photo-frame'?'image-box':''}"><img src="${x.src}" alt="${clean(x.label)}"></span><span class="cap">${clean(x.label)}${cls==='photo-tile'?`<small class="muted" style="display:block">${clean(x.owner.replace('第 06 镜','第 '+shotNo(SHOT)+' 镜'))}</small>`:''}</span></button>`}
+function imageOwner(image){return image.owner.replace('第 06 镜','第 '+shotNo(SHOT)+' 镜')}
+function picture(id,cls='photo-frame'){const x=images[id];return `<button type="button" class="${cls}" data-act="photo:${id}" data-focus="image-${id}" aria-label="查看大图：${clean(x.label)}"><span class="${cls==='photo-frame'?'image-box':''}"><img src="${x.src}" alt="${clean(x.label)}"></span><span class="cap">${clean(x.label)}<small class="photo-owner">${clean(imageOwner(x))}</small></span></button>`}
 function ruled(label,sub,action,{ico,lead}={}){return `<button type="button" class="ruled-item" data-act="${clean(action)}">${lead?`<span class="home-time">${clean(lead)}</span>`:icon(ico||'brief')}<span><b>${clean(label)}</b><small>${clean(sub)}</small></span><span class="navarrow">${icon('next')}</span></button>`}
-function renderHome(){return `<section class="hero"><div class="hero-copy"><div class="eyebrow">项目首页 <span aria-hidden="true">/</span> <span>${clean(app.subtitle)}</span></div><h1 data-focus="view-title" tabindex="-1">${app.title}</h1><p class="hero-date"><time datetime="2026-12-02">2026 年 12 月 02 日</time> · 北窗摄影棚<br><span class="small">现场通告使用 UTC</span></p><div class="bar">${badge(profiles[source].copy,source==='local'?'local':'')}${badge('草稿','neutral')}</div><div class="bar">${b('查看当天通告','call:'+CALL,{primary:true,icon:'timeline',focus:'home-call'})}${b('核对服化道','open-coat',{icon:'prep',focus:'home-coat'})}</div></div><figure class="hero-photo"><img src="${images.collar.src}" alt="秋冬衣领造型参考"><figcaption>项目参考图 · 衣领造型</figcaption></figure></section>
+function renderHome(){return `<section class="hero"><div class="hero-copy"><div class="eyebrow">项目首页 <span aria-hidden="true">/</span> <span>${clean(app.subtitle)}</span></div><h1 data-focus="view-title" tabindex="-1">${app.title}</h1><p class="hero-date"><time datetime="2026-12-02">2026 年 12 月 02 日</time> · 北窗摄影棚<br><span class="small">现场通告使用 UTC</span></p><div class="bar">${badge(sourceLabel(),source==='local'?'local':'')}${badge('草稿','neutral')}</div><div class="bar home-actions">${b('下一场 10:00 · 衣领近景通告','call:'+CALL,{primary:true,icon:'timeline',focus:'home-call'})}${b('核对服化道 · 棕色翻领外套','open-coat',{icon:'prep',focus:'home-coat'})}</div></div><figure class="hero-photo"><img src="${images.collar.src}" alt="秋冬衣领造型参考"><figcaption>项目参考图 · 衣领造型</figcaption></figure></section>
  <div class="home-sections"><section><div class="record-top"><h2>当天通告</h2><span class="small muted">审稿情境：试装与校灯后</span></div>${ruled('衣领近景通告','下一场 · 10:00–10:45 · A 棚北窗 · 摄影 A','call:'+CALL,{lead:'10:00'})}${ruled('试装与校灯','前一时段 · 09:30–10:00 · A 棚 · 造型 B','call:'+FIRST,{lead:'09:30'})}</section><section><h2>开拍前核对</h2>${ruled('棕色翻领外套','已确认 · 原条目未附实物照片','open-coat',{ico:'prep'})}${ruled('北窗主光',source==='team'?'朝向 38° · 核对附件与镜头':'原生来源 · 朝向 22°','light',{ico:'light'})}${ruled('北窗摄影棚',source==='team'?'棚内拍摄许可已记录':'本地稿许可未填写','open-venue',{ico:'pin'})}</section></div>`}
 function renderBrief(){return `${h1('筹备 / 拍摄简报',current.view==='overview'?'项目资料':'拍摄简报')}${groupTabs('brief')}<section class="sheet vertical">${current.view==='overview'?facts([['拍摄日期','2026-12-02'],['项目','秋冬服装型录'],['拍摄地','北窗摄影棚'],['协作对象','摄影 A、造型 B'],['项目状态','草稿'],['日历预约','未绑定']]):`${richLabel('拍摄目标','为秋冬外套拍出衣领和织纹')}${richLabel('画面关键词','侧逆光、深棕、留白')}${richLabel('客户要求','织纹要可见')}${richLabel('必拍','衣领近景')}${richLabel('交付用途','摄影型录')}`}</section>`}
 function renderVisual(){return `${h1('筹备 / 视觉方向',current.view==='mood'?'情绪板':'参考图')}${groupTabs('visual')}${current.view==='mood'?`<section class="canvas-mood"><figure><img src="${images.collar.src}" alt="侧光下的衣领参考"><figcaption class="small muted">项目参考图 · 同一图片，情绪板呈现</figcaption></figure><div><h2>秋冬 · 侧光色组</h2><div class="palette" aria-label="审稿版色板"><span style="background:#2f3028"></span><span style="background:#664d37"></span><span style="background:#9c7354"></span><span style="background:#c9b792"></span></div><p class="muted">侧逆光、深棕、留白</p></div></section>`:`<div class="photo-grid">${['look','collar','motion'].map(id=>picture(id,'photo-tile')).join('')}</div>`}`}
@@ -60,13 +70,14 @@ function renderProps(){
  ${showEmpty?`<div class="record compact-record"><div><b>无图条目示例</b><div class="small muted">仅展示无图排版 · 原项目无此记录</div></div>${badge('暂无配图','neutral')}</div>`:''}${!showCoat&&!showEmpty?'<p class="empty">没有符合的服化道条目。</p>':''}</div>`
 }
 function renderTimeline(){const q=filters.timeline.trim().toLowerCase();const found=callRows.filter(r=>!q||[r.title,r.who,r.where,r.start,r.end,shotLink(r.shot),shotLink(r.shot).replace(/\s/g,''),'衣领纹理'].join(' ').toLowerCase().includes(q)||q.replace(/\s/g,'')===shotLink(r.shot).replace(/\s/g,'').toLowerCase());return `${h1('执行 / 当天通告',current.view==='schedule'?'拍摄档期':'当天通告')}${groupTabs('timeline')}${current.view==='schedule'?`<section class="sheet vertical">${facts([['拍摄日期','2026-12-02'],['场地','北窗摄影棚'],['工作日历','未绑定预约']])}${b('查看当天各时段','go:timeline',{icon:'timeline'})}</section>`:`<div class="filters"><span class="badge neutral">12 月 02 日 · UTC</span><div class="grow"></div><label class="sr" for="call-search">搜索镜号、镜名或通告</label><input id="call-search" type="search" placeholder="搜索镜号、镜名或通告" value="${clean(filters.timeline)}" data-focus="call-search"></div><div class="timeline" id="time-results">${found.map(r=>`<article class="time-row${selections.time===r.id?' selected':''}" data-call="${r.id}"><div class="slot">${r.start}<small>至 ${r.end}</small></div><div><strong>${r.title}</strong><span class="meta">${r.where}</span></div><div class="time-person"><span class="meta">负责人</span> ${r.who}</div>${b(shotLink(r.shot),`call-shot:${r.id}`,{cls:'link',icon:'next',focus:'from-'+r.id})}</article>`).join('')||'<p class="empty">未找到通告；可按镜号、镜名或通告名搜索。</p>'}</div><p class="small muted" style="margin-top:13px">当天时间表 · ${found.length} 条</p>`}`}
-function renderShots(){return `${h1('筹备 / 执行','镜头与分镜')}
- <div class="shot-grid">${[...shots].sort((a,b)=>shotNo(a[0]).localeCompare(shotNo(b[0]))).map(([id,title])=>`<button type="button" class="shot-row" data-act="shot:${id}" data-focus="shot-${id}"><span class="shot-num">${shotNo(id)}</span><span><b>${clean(title)}</b><small class="muted" style="display:block">待拍${id===SHOT?' · 有主参考':''}</small></span>${icon('next')}</button>`).join('')}</div>`}
+function renderShots(){const trial=source==='team'?b(teamOrderPreview?'恢复镜序 06':'试换镜序为 03','order-sample',{focus:'order-sample',tip:'只在本标签演示镜序变化',extra:` aria-pressed="${teamOrderPreview}"`}):'';
+ return `${h1('筹备 / 执行','镜头与分镜',trial)}
+ <div class="shot-grid">${[...shots].sort((a,b)=>shotNo(a[0]).localeCompare(shotNo(b[0]))).map(([id,title])=>`<button type="button" class="shot-row" data-act="shot:${id}" data-focus="shot-${id}"><span class="shot-num">${shotNo(id)}</span><span><b>${clean(title)}</b>${id===SHOT?'<small class="muted" style="display:block">待拍 · 有主参考</small>':''}</span>${icon('next')}</button>`).join('')}</div>`}
 let selectedShot=SHOT;
 function renderDiscussion(){return `<div class="discussion" id="discussion">${[...(checkRole()?notes:[]),...provisional[source].map(m=>['我的审稿回复',m])].map(([name,value])=>`<div class="message"><b>${clean(name)}</b><p>${clean(value)}</p></div>`).join('')||'<p class="small muted">本地稿没有团队讨论。</p>'}</div>`}
 function renderShot(){const target=shots.find(s=>s[0]===selectedShot)||shots[5];const full=target[0]===SHOT;const label=shotLink(target[0]);
  return `${h1('执行 / 镜头与分镜',label,full?b('镜头详情','inspect:shot',{icon:'detail',focus:'shot-detail'}):'',current.label?null:'shots')}
- ${!full?`<section class="sheet vertical">${facts([['拍摄状态','待拍'],['要求','保持衣料轮廓'],['主参考','未设置']])}</section>`:`<div class="shot-detail"><div><figure class="shot-media"><button type="button" data-act="photo:collar" data-focus="image-collar" aria-label="查看第 ${shotNo(SHOT)} 镜现场参考原图"><span class="anchor-wrap" id="shot-anchor"><img src="${images.collar.src}" alt="秋冬衣领造型参考原图"><i class="pin" hidden></i></span></button><figcaption><span>秋冬衣领 · 造型参考</span><span>此镜的主参考</span></figcaption></figure>
+ ${!full?'<p class="empty">本次审稿未收录此镜的现场资料。</p>':`<div class="shot-detail"><div><figure class="shot-media"><button type="button" data-act="photo:collar" data-focus="image-collar" aria-label="查看第 ${shotNo(SHOT)} 镜现场参考原图"><span class="anchor-wrap" id="shot-anchor"><img src="${images.collar.src}" alt="秋冬衣领造型参考原图"><i class="pin" hidden></i></span></button><figcaption><span>秋冬衣领 · 造型参考</span><span>此镜的主参考</span></figcaption></figure>
  ${checkRole()?`<section class="sheet" style="margin-top:15px"><div class="record-top"><h2>已有反馈</h2>${b(showAnnotation?'隐藏衣领标记':'定位衣领标记','anchor',{icon:'pin',cls:'link',focus:'anchor-link'})}</div>${renderDiscussion()}<form id="reply-form" class="small-stack" style="margin-top:11px"><label class="draft-label">试写回复<textarea rows="2" placeholder="回复只保存到此审稿页" required></textarea></label><div>${b('在审稿页回复','reply',{icon:'chat'})}</div></form></section>`:''}</div>
  <div class="shot-context"><section class="sheet"><h2 class="shot-context-title">贴近衣领保留卷边与暗部织纹</h2><div class="meta-row small muted" style="margin-top:6px"><span>特写 · 85 mm · 约 12 分钟</span>${badge('待拍','neutral')}</div></section>
  <section class="sheet"><h2>现场怎么拍</h2><div class="shot-context-row"><span class="section-label">服装</span>${b('棕色翻领外套','open-coat',{icon:'prep',cls:'link',focus:'shot-coat'})}</div><div class="shot-context-row"><span class="section-label">布光 · 侧逆光</span>${b('查看北窗主光','light',{icon:'light',cls:'link',focus:'shot-light'})}<span class="muted small">${checkRole()?'团队图 38° / 65% · 附件与关联未同步':'本地灯具 22° / 65% · 柔光布'}</span></div><div class="shot-context-row"><span class="section-label">人员</span><span><b>摄影 A</b> · 10:00 通告负责人</span><span>造型 B · 此镜关联人员，09:30 到场</span><span class="small muted">镜头负责人未单独填写</span></div><div class="shot-context-row"><span class="section-label">设备</span>${b('全画幅 A · 85 mm','go:gear',{cls:'link',icon:'prep',focus:'shot-gear'})}</div></section></div></div>`}`
@@ -81,26 +92,29 @@ function renderPrep(){const v=current.view;let body='';if(v==='gear')body=generi
  if(v==='lighting')body=`<div class="board" aria-label="布光画布，只表达相对坐标"><div class="relative-stage"></div><button type="button" class="lamp" style="--lamp-angle:${source==='team'?'38deg':'22deg'}" data-act="inspect:light" data-focus="lamp" aria-label="北窗主光，打开灯具详情">${icon('arrow')}</button><button type="button" class="lamp-label" data-act="inspect:light" data-focus="lamp-label">北窗主光</button><span class="stage-label">相对位置 · 非布灯距离</span></div><div class="bar" style="margin-top:11px">${badge(source==='team'?'团队灯位图':'原生来源',source==='local'?'local':'')}${b('查看当前灯具','inspect:light',{icon:'detail',focus:'lamp-view'})}</div>`;
  return h1('筹备 / 拍摄准备',tips[v])+groupTabs('props')+body;
 }
-function localClock(src){return src==='local'?'本地保存稿 · 桌面镜序':'团队保存稿 · r10'}
+const deliveryNames={assistant:'现场助理通告',client:'客户提案',internal:'团队内部审阅'};
+const deliveryRecipients={assistant:'给现场助理与摄制组',client:'给客户确认拍摄方向',internal:'给项目团队核对'};
+function localClock(src){return src==='local'?'本地保存稿 · 桌面镜序':`团队保存稿 · r10${teamOrderPreview?' · 镜序试排':''}`}
 function includesDiscussion(dest,purpose){return dest==='team'&&(purpose==='internal'||(purpose==='assistant'&&delivery.annotation))}
 function docPaper(isPreview=true){
- const dest=isPreview?(delivery.source??source):source,isTeam=dest==='team',purpose=isPreview?delivery.format:'assistant',withDiscussion=isPreview&&includesDiscussion(dest,purpose),number=shotNo(SHOT,dest);
- const summary=purpose==='client'?'客户确认稿':purpose==='internal'?'团队内部审阅稿':'现场助理通告';
+ const dest=isPreview?(delivery.source??source):source,purpose=isPreview?delivery.format:'document';
+ const isClient=purpose==='client',withDiscussion=isPreview&&includesDiscussion(dest,purpose),number=shotNo(SHOT,dest);
  const custom=isPreview?documentStore[dest]:paperDraft[source];
- const day=callRows.map(r=>`<div class="time-print"><b>${r.start}–${r.end}</b><span>${clean(r.title)} · ${clean(r.where)} · ${clean(r.who)}</span>${purpose!=='client'?`<small>${clean(shotLink(r.shot,dest))}</small>`:''}</div>`).join('');
- return `<article class="paper" id="preview-paper"><header><p class="notice-watermark">光镜策划中心 · 审稿件</p><h2>${app.title}</h2><p>${isPreview?summary:'摄影提案'} <span class="muted small">／${clean(localClock(dest))}${isPreview?`／${withDiscussion?'含内部批注':'不含内部批注'}`:''}</span></p><p class="small muted">2026-12-02 · 北窗摄影棚 · UTC</p></header>
- <section><h3>拍摄内容</h3><p>${clean(number)} · 细节 · 衣领纹理</p><p class="small muted">贴近衣领保留卷边与暗部织纹</p></section>
- <section class="table-flow"><h3>${isPreview?'当天时间表':'插入的当天时间表 · 文档呈现'}</h3>${day}</section>
- <section><h3>场地许可</h3><p>${isTeam?clean(app.permit):'本地稿未填写'}</p></section>
- ${custom?`<section><h3>文档补充说明</h3><p class="doc-text">${clean(custom)}</p></section>`:''}
+ const details='<section><h3>必拍画面</h3><p>'+clean(shotLink(SHOT,dest))+'</p><p class="small muted">贴近衣领保留卷边与暗部织纹</p></section>';
+ const calendar=`<section class="table-flow"><h3>${isPreview?'现场时间表':'插入的当天时间表 · 文档呈现'}</h3>${callRows.map(r=>`<div class="time-print"><b>${r.start}–${r.end}</b><span>${clean(r.title)} · ${clean(r.where)} · ${clean(r.who)}</span><small>${clean(shotLink(r.shot,dest))}</small></div>`).join('')}</section>`;
+ const permit=`<section><h3>场地许可</h3><p>${dest==='team'?clean(app.permit):'本地稿未填写'}</p></section>`;
+ const cover=isClient?'<section><h3>拍摄方向</h3><p>秋冬外套型录，突出衣领与面料织纹。</p><p class="small muted">侧逆光 · 深棕 · 留白</p></section>':calendar;
+ return `<article class="paper" id="preview-paper" data-delivery="${purpose}"><header><p class="notice-watermark">光镜策划中心 · 审稿件</p><h2>${app.title}</h2><p>${isPreview?deliveryNames[purpose]:'摄影提案'} <span class="muted small">／${isPreview?deliveryRecipients[purpose]:'当前文稿'}</span></p><p class="small muted">${clean(localClock(dest))}${isPreview?`／${withDiscussion?'含内部批注':'不含内部批注'}`:''}</p><p class="small muted">2026-12-02 · 北窗摄影棚${isClient?'':' · UTC'}</p></header>
+ ${cover}${details}${isClient?'':permit}
+ ${custom&&['client','document'].includes(purpose)?`<section><h3>文档补充说明</h3><p class="doc-text">${clean(custom)}</p></section>`:''}
  ${withDiscussion?`<section><h3>内部批注 · 第 ${clean(number)} 镜</h3>${notes.map(([role,msg])=>`<p class="message"><b>${clean(role)}</b>${clean(msg)}</p>`).join('')}</section>`:''}</article>`;
 }
 function renderDeliver(){
- const isDoc=current.view==='document',dest=delivery.source??source; const internal=delivery.format==='internal',isTeam=dest==='team',canChooseComment=isTeam&&delivery.format==='assistant';
+ const isDoc=current.view==='document',dest=delivery.source??source,isTeam=dest==='team',canChooseComment=isTeam&&delivery.format==='assistant';
  return `${h1('编排 / 交付',isDoc?'摄影提案':'交付预览',isDoc?b('保存文档内容','save-paper',{icon:'save',primary:true}):b('下载演示稿','export',{icon:'deliver',primary:true,focus:'preview-download'}))}${groupTabs('deliver')}
  ${isDoc?`<div class="document-tools">${badge(profiles[source].label,source==='local'?'local':'')}<span class="small">文档补充说明和版式只影响本稿；日期与通告请在当天通告维护。</span></div><div class="sheet" style="margin-bottom:15px"><label class="draft-label">文档补充说明<textarea id="paper-note" data-focus="paper-note" rows="3" placeholder="只影响当前摄影提案">${clean(paperDraft[source])}</textarea></label><div class="bar" style="margin-top:7px">${b('打开当天通告','go:timeline',{cls:'link',icon:'timeline'})}<span id="paper-status" class="small muted"></span></div></div><div class="paper-bay">${docPaper(false)}</div>`:`
- <section class="delivery-options" aria-label="预览范围"><label>稿件用途<select id="deliver-purpose" data-focus="deliver-purpose"><option value="assistant"${delivery.format==='assistant'?' selected':''}>现场助理通告</option><option value="client"${delivery.format==='client'?' selected':''}>客户确认</option><option value="internal"${internal?' selected':''}>团队内部审阅</option></select></label>
- <label>内容版本<select id="deliver-source" data-focus="deliver-source"><option value="team"${isTeam?' selected':''}>团队稿 · r10</option><option value="local"${isTeam?'':' selected'}>本地稿 · 桌面保存稿</option></select></label>
+ <section class="delivery-options" aria-label="预览范围"><label>稿件用途<select id="deliver-purpose" data-focus="deliver-purpose">${Object.entries(deliveryNames).map(([id,name])=>`<option value="${id}"${delivery.format===id?' selected':''}>${name}</option>`).join('')}</select><span class="muted">${deliveryRecipients[delivery.format]}</span></label>
+ <label>内容版本<select id="deliver-source" data-focus="deliver-source"><option value="team"${isTeam?' selected':''}>团队稿 · r10${teamOrderPreview?' · 镜序试排':''}</option><option value="local"${isTeam?'':' selected'}>本地稿 · 桌面保存稿</option></select></label>
  <label>内部批注<select id="deliver-ann" data-focus="deliver-ann"${canChooseComment?'':' disabled'}><option value="no"${includesDiscussion(dest,delivery.format)?'':' selected'}>不包含</option><option value="yes"${includesDiscussion(dest,delivery.format)?' selected':''}>包含</option></select></label></section>
  <div class="document-tools" id="preview-boundary">${badge('文件预览，不改项目','neutral')}<span class="small muted">${isTeam?'采用团队已保存内容。':'采用桌面本地稿；团队修改与讨论不在此预览。'} 下载为离线 HTML 样稿。</span></div><div class="paper-bay">${docPaper(true)}</div>`}`;
 }
@@ -115,18 +129,19 @@ function inspectDetails(){
  const d=definitions[inspect]; if(!d)return '';
  return `<header class="aside-top"><div><div class="eyebrow">当前对象</div><h2>${clean(d[0])}</h2></div><button type="button" class="icon-btn" data-act="close-aside" data-focus="close-aside" aria-label="关闭对象详情">${icon('close')}</button></header><section class="aside-section">${facts(d[1])}</section>${inspect==='light'&&source==='team'?`<details class="aside-section"><summary>原生发布来源（待补入团队）</summary>${facts([['发布方向','22°'],['附件','柔光布'],['发布时关联',clean(shotLink(SHOT,'local'))],['团队当前镜号',clean(shotLink(SHOT,'team'))],['关系','同一 ShotId；团队灯箭头未保存此关联']])}</details>`:''}`;
 }
-const allowed={props:['coat'],shot:['shot'],venue:['venue'],lighting:['light'],gear:['gear'],crew:['crew'],budget:['budget']};
+const allowed={props:'coat',shot:'shot',venue:'venue',lighting:'light',gear:'gear',crew:'crew',budget:'budget'};
+function inspectable(){if(current.view==='shot'&&selectedShot!==SHOT)return null;if(current.view==='props'&&!el('coat-record'))return null;return allowed[current.view]??null}
 const paneMedia=matchMedia('(max-width:1180px)'), noRail=matchMedia('(max-width:860px)');
 function renderAside(){
- const ok=(allowed[current.view]||[]).includes(inspect);aside.hidden=!ok;layout.classList.toggle('with-detail',ok);aside.innerHTML=ok?inspectDetails():'';
- const side=el('inspector-toggle'); side.hidden=!allowed[current.view];side.setAttribute('aria-expanded',String(ok));side.title=ok?'收起详情':'显示详情';side.setAttribute('aria-label',side.title);
+ const available=inspectable(),ok=!!available&&inspect===available;aside.hidden=!ok;layout.classList.toggle('with-detail',ok);aside.innerHTML=ok?inspectDetails():'';
+ const side=el('inspector-toggle'); side.hidden=!available;side.setAttribute('aria-expanded',String(ok));side.title=ok?'收起详情':'显示详情';side.setAttribute('aria-label',side.title);
  if(paneMedia.matches&&ok){setNav(false);side.setAttribute('aria-controls','inspector')}
 }
-function setInspect(value,{focus=true,opener=document.activeElement}={}){if(!(allowed[current.view]||[]).includes(value))value=null;if(value&&!inspect)paneOrigin={focus:opener?.dataset.focus??null,top:root.scrollTop};inspect=value;if(value==='coat'){selections.prop=COAT;el('coat-record')?.classList.add('selected')}renderAside();if(value&&focus)focusKey('close-aside')}
+function setInspect(value,{focus=true,opener=document.activeElement}={}){if(value!==inspectable())value=null;if(value&&!inspect)paneOrigin={focus:opener?.dataset.focus??null,top:root.scrollTop};inspect=value;if(value==='coat'){selections.prop=COAT;el('coat-record')?.classList.add('selected')}renderAside();if(value&&focus)focusKey('close-aside')}
 function hideInspect(){const item=inspect,origin=paneOrigin;paneOrigin=null;setInspect(null);if(origin)root.scrollTop=origin.top;const focus=origin?.focus??{coat:'coat-name',shot:'shot-detail',venue:'venue-name',light:'lamp',gear:'gear-name',crew:'crew-name',budget:'budget-name'}[item];if(focus)focusKey(focus)}
 function renderRail(){rail.innerHTML=`<div><div class="rail-name">项目工作区</div><div class="rail-links">${areas.map(([name,label,ico])=>b(label,'go:'+name,{icon:ico,cls:'nav-button',focus:'nav-'+name,extra:groups[current.view]===name?' aria-current="page"':''})).join('')}</div></div><div class="rail-footer">${b('项目与成员','people',{icon:'people',cls:'nav-button',focus:'nav-people'})}<p class="rail-meta">审稿副本 · 不连接团队</p></div>`;}
 function render(){
- el('active-source').textContent=profiles[source].copy;el('active-source').classList.toggle('local',source==='local');
+ el('active-source').textContent=sourceLabel();el('active-source').classList.toggle('local',source==='local');
  const v=current.view;const j=v==='home'?renderHome():['brief','overview'].includes(v)?renderBrief():['visual','mood'].includes(v)?renderVisual():v==='props'?renderProps():['timeline','schedule'].includes(v)?renderTimeline():v==='shots'?renderShots():v==='shot'?renderShot():['document','deliver'].includes(v)?renderDeliver():renderPrep();
  content.innerHTML=j;renderRail();renderAside();setNav(navOpen);document.title=`光镜 · ${app.title} · 策划中心审稿`;
  resizePin?.disconnect();resizePin=null;
@@ -137,18 +152,26 @@ function savePaper(){documentStore[source]=paperDraft[source];const ok=setSample
 function modalShell(title,body){if(modal.open)modal.close();modalReturn=document.activeElement;modal.setAttribute('aria-label',title);modal.innerHTML=`<div class="modal-top"><h2>${clean(title)}</h2><button class="icon-btn" type="button" data-act="close-modal" aria-label="关闭对话框">${icon('close')}</button></div>${body}`;modal.showModal()}
 function projects(){modalShell('切换项目',`<p class="small muted">这是同一个项目的两份稿。副标题、日期与场地用于辨认同名策划。</p><div class="picks">${Object.entries(profiles).map(([id,obj])=>`<button class="pick" type="button" data-act="project:${id}"${source===id?' aria-current="true"':''}><img src="${images.collar.src}" alt=""><span><b>秋冬服装型录 ${badge(obj.label,id==='local'?'local':'')}</b><small>${clean(app.subtitle)} · ${clean(obj.desc)}</small><small>${id==='team'?'成员保存与反馈在这里':'原生进阶排版与本地保存'}</small></span>${icon('next')}</button>`).join('')}</div>`)}
 function roster(){modalShell('项目与成员',`<div class="vertical">${facts([['当前稿件',clean(profiles[source].copy)],['项目','秋冬服装型录 · #f5770f0c'],['房间','原试点 · b7d577c0'],['负责人',source==='team'?'发布电脑上的团队负责人':'本地桌面用户'],['编辑范围',source==='team'?'保留已授权成员编辑权限':'只编辑本机项目']])}<p class="note">审稿不发邀请、不登录真实房间。</p><div>${b('切换本地稿／团队稿','projects',{icon:'people'})}</div></div>`)}
-function openPhoto(id,trigger){const x=images[id];if(!x||lightbox.open)return;lightReturn={node:trigger,top:root.scrollTop};const img=lightbox.querySelector('img');img.src=x.src;img.alt=x.label;lightbox.querySelector('.light-label').textContent=x.label+' · '+x.owner.replace('第 06 镜','第 '+shotNo(SHOT)+' 镜');lightbox.showModal();lightbox.querySelector('button').focus({preventScroll:true});lightPointer=false}
+function openPhoto(id,trigger){const x=images[id];if(!x||lightbox.open)return;lightReturn={node:trigger,top:root.scrollTop};const img=lightbox.querySelector('img');img.src=x.src;img.alt=x.label;lightbox.querySelector('.light-label').textContent=x.label+' · '+imageOwner(x);lightbox.showModal();lightbox.querySelector('button').focus({preventScroll:true});lightPointer=false}
+function closePhoto(){
+ if(!lightbox.open)return;
+ const returnTo=lightReturn;
+ lightReturn=null;
+ lightbox.close();
+ if(returnTo){root.scrollTop=returnTo.top;returnTo.node?.focus({preventScroll:true})}
+}
 function exportSample(){
  const selected=delivery.source??source,format=delivery.format;
  const html=`<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><title>光镜 · 离线演示稿</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:760px;margin:2.5rem auto;padding:0 1.5rem;color:#262720}section{border-bottom:1px solid #ddd7ce;padding:0.6em 0}h2,h3,p{margin:0.4em 0}.time-print{padding:3px 0}.time-print span,.time-print small{margin-left:1em}.notice-watermark,small{color:#665b50}</style></head><body>${docPaper(true)}<footer><p>离线审稿演示 · 非正式光镜导出</p></footer></body></html>`;
- const blob=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));const a=document.createElement('a');a.href=blob;a.download=`秋冬服装型录-${selected==='team'?'团队稿':'本地稿'}-${format==='internal'?'含批注':'预览'}-审稿.html`;a.click();setTimeout(()=>URL.revokeObjectURL(blob),1000);reply('已下载离线 HTML 审稿件');
+ const blob=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));const a=document.createElement('a');a.href=blob;a.download=`秋冬服装型录-${profiles[selected].label}-${deliveryNames[format]}-审稿.html`;a.click();setTimeout(()=>URL.revokeObjectURL(blob),1000);reply('已下载离线 HTML 审稿件');
 }
 function handle(action,trigger){
  if(!action)return;const [kind,arg]=action.split(':');
- if(kind==='go'){if(arg==='deliver')delivery.source=source;return goto(arg,{label:current.view==='shot'&&arg==='gear'?'返回此分镜':null})}
+ if(kind==='go'){if(arg==='deliver'&&groups[current.view]!=='deliver')delivery.source=source;return goto(arg,{label:current.view==='shot'&&arg==='gear'?'返回此分镜':null})}
  if(kind==='back')return back(arg);
  if(kind==='call'){selections.time=arg;return goto('timeline',{label:'返回项目首页',focus:'from-'+arg})}
  if(kind==='call-shot'){const row=callRows.find(r=>r.id===arg);if(!row)return;selections.time=row.id;if(!row.shot)return;el('time-results')?.querySelectorAll('[data-call]').forEach(x=>x.classList.toggle('selected',x.dataset.call===row.id));selectedShot=row.shot;return goto('shot',{label:'返回当天时间表'})}
+ if(kind==='order-sample'&&source==='team'){teamOrderPreview=!teamOrderPreview;render();focusKey('order-sample');reply(teamOrderPreview?'正在试排镜序。衣领纹理为 03。':'已恢复团队镜序。衣领纹理为 06。');return}
  if(kind==='shot'){if(current.view==='shot'&&selectedShot===arg)return;selectedShot=arg;if(arg===SHOT&&current.view==='props')return goto('shot',{label:'返回服化道'});return goto('shot',{label:current.view==='shots'?'返回分镜清单':current.view==='crew'?'返回人员':current.view==='gear'?'返回设备':'返回上一页'})}
  if(kind==='open-coat'){selections.prop=COAT;filters.props='';return goto('props',{label:current.view==='shot'?'返回这支分镜':'返回项目首页',focus:'coat-name'})}
  if(kind==='open-venue')return goto('venue',{label:'返回项目首页',focus:'venue-name'});
@@ -178,7 +201,7 @@ document.addEventListener('click',e=>{const btn=e.target.closest('button[data-ac
 content.addEventListener('input',e=>{
  const t=e.target;if(t.id==='coat-note'){drafts[source]=t.value;const dirty=t.value!==(saved[source]??'');el('save-coat').disabled=!dirty;el('draft-status').textContent=dirty?'有未提交备注':(saved[source]?'已保存到本机审稿副本':'')}
  if(t.id==='call-search'){filters.timeline=t.value;redrawFilter(t.id)}
- if(t.id==='prop-search'){filters.props=t.value;redrawFilter(t.id)}
+ if(t.id==='prop-search'){filters.props=t.value;redrawFilter(t.id);if(!inspectable()){inspect=null;paneOrigin=null}renderAside()}
  if(t.id==='paper-note'){paperDraft[source]=t.value;el('paper-status').textContent='有未保存的文档内容'}
 });
 content.addEventListener('change',e=>{const t=e.target;if(t.id==='deliver-purpose')delivery.format=t.value;else if(t.id==='deliver-source')delivery.source=t.value;else if(t.id==='deliver-ann')delivery.annotation=t.value==='yes';else return;const top=root.scrollTop,key=t.dataset.focus;render();root.scrollTop=top;focusKey(key)});
@@ -186,12 +209,12 @@ content.addEventListener('submit',e=>{if(e.target.id==='reply-form'){e.preventDe
 content.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)&&e.target.closest('#reply-form')){e.preventDefault();handle('reply',e.target)} });
 el('home').addEventListener('click',()=>goto('home'));el('project-picker').addEventListener('click',projects);
 el('nav-toggle').innerHTML=icon('menu');el('nav-toggle').onclick=()=>{setNav(!navOpen);if(navOpen)focusKey('nav-'+groups[current.view])};el('veil').onclick=()=>{setNav(false);el('nav-toggle').focus({preventScroll:true})};
-el('inspector-toggle').innerHTML=icon('detail');el('inspector-toggle').onclick=()=>inspect?hideInspect():setInspect(allowed[current.view]?.[0]);
+el('inspector-toggle').innerHTML=icon('detail');el('inspector-toggle').onclick=()=>inspect?hideInspect():setInspect(inspectable());
 noRail.addEventListener('change',()=>setNav(false));paneMedia.addEventListener('change',renderAside);
-lightbox.querySelector('button').onclick=()=>lightbox.close();lightbox.addEventListener('pointerdown',e=>{lightPointer=e.target===lightbox});
-lightbox.addEventListener('click',e=>{if(e.target===lightbox&&lightPointer)lightbox.close()});
-lightbox.addEventListener('cancel',e=>{e.preventDefault();lightbox.close()});
-lightbox.addEventListener('close',()=>{if(lightReturn){root.scrollTop=lightReturn.top;lightReturn.node?.focus({preventScroll:true});lightReturn=null}});
+lightbox.querySelector('button').onclick=closePhoto;
+lightbox.addEventListener('pointerdown',e=>{lightPointer=e.target===lightbox});
+lightbox.addEventListener('click',e=>{if(e.target===lightbox&&lightPointer)closePhoto()});
+lightbox.addEventListener('cancel',e=>{e.preventDefault();closePhoto()});
 modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}});
 modal.addEventListener('close',()=>{if(modalReturn?.isConnected&&!modal.open)modalReturn.focus({preventScroll:true});modalReturn=null});
 document.addEventListener('keydown',e=>{if(e.key!=='Escape'||e.defaultPrevented||modal.open||lightbox.open)return;if(navOpen){setNav(false);el('nav-toggle').focus();e.preventDefault()}else if(inspect){hideInspect();e.preventDefault()}});
