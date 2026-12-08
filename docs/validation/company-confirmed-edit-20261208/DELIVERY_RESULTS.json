@@ -1,0 +1,153 @@
+{
+  "mode": "candidate",
+  "workflowProjectId": "1edf647c-b268-4534-9fd3-f6017b2da0e3",
+  "albumId": "bca657b2-95a3-465b-b7c4-f2c6c805d1ae",
+  "selectionVersion": 1,
+  "revision": 5,
+  "confirmedAtUtc": "2026-12-08T04:21:12.5668123+00:00",
+  "browser": "158.0.8127.108",
+  "realPhone": false,
+  "targets": {
+    "A": {
+      "targetId": "cbb62e45-79af-4a88-9078-560a7af9bcf6",
+      "assetId": "01df6c02-db02-4035-ad19-7bb9d555ab2f",
+      "libraryId": "8a999d9d-2f5e-41bf-be39-850f3f137a6e",
+      "sourceSHA256": "43b8214e30a2bab09ccf9ec262a52ea98eed857dee214c7ffc495c5a15ef52d5",
+      "rating": 4,
+      "publishedVersionId": "db3ab671-acca-4b9e-b815-53ace574098e",
+      "imageId": "ab73e113-852c-4e56-be9d-3f1498ec7686",
+      "selected": false,
+      "preparedDecodedRGB": "b3a1c39c2a385e70ed32e18818533da918be178fb1c3697b59b40e3542e2120d",
+      "browserDecodedRGB": "8eb53ca5514538a04c11d76075fdbb076d45a9d5ea726395341abf01c9241f95",
+      "browserEncodedSHA256": "266b0a8afe640130e1d1f187e5ec5a653d10760a98b3cc6bffa7d3e4c082a003"
+    },
+    "B": {
+      "targetId": "528e6c04-325e-4426-8b8c-d1f48b0ff717",
+      "assetId": "31e944a8-4c15-42e6-b98c-0693400af90a",
+      "libraryId": "8a999d9d-2f5e-41bf-be39-850f3f137a6e",
+      "sourceSHA256": "0215dabebc3b7a3b7d3b3e7a22762c63c21d1cda209196041b3cce47d614ca72",
+      "rating": 2,
+      "publishedVersionId": "af1dcf69-608c-42b9-b0fb-52ab3a1c7216",
+      "imageId": "bc87eb13-858c-43d5-8c63-e175188c5dc2",
+      "selected": true,
+      "preparedDecodedRGB": "a154e2b5e33ef23bf24f20dd39972b69a9a4b4686ad920846c2e140c76864b99",
+      "browserDecodedRGB": "13a59981902aac694df3264518dabe5b63946c01f9acefbf082f389025ba9b6b",
+      "browserEncodedSHA256": "4c7b9c89ecf48c6f138ee4e07f999511a43ea008b5bf77a5f8d5842beb767553"
+    }
+  },
+  "browserMeanAbsoluteErrors": {
+    "A": {
+      "toExpected": 0.178139,
+      "toOther": 108.547604
+    },
+    "B": {
+      "toExpected": 0.155346,
+      "toOther": 70.719883
+    }
+  },
+  "sourceMeanAbsoluteDifference": 87.314954,
+  "approvedVersionId": "af1dcf69-608c-42b9-b0fb-52ab3a1c7216",
+  "approvedExposureEV": 1.25,
+  "confirmedRecipeSHA256": "9e813cac3f5c3fb59879bdd67e4e8f4a63984c3e3c1b85a27bdf6bcc5028fdb4",
+  "currentMainVersionId": "e1a8dacc-fd61-4e11-a661-d7430f87c83b",
+  "currentMainExposureEV": -1.5,
+  "controlMeanAbsoluteDifference": 70.719818,
+  "manualChecksAfterChange": [
+    "A"
+  ],
+  "confirmedPhotos": [
+    "B"
+  ],
+  "ui": {
+    "first": {
+      "badgeOnA": false,
+      "badgeOnB": true,
+      "matchesFrozenSourceNameAndExposure": true
+    },
+    "reopen": {
+      "badgeOnA": false,
+      "badgeOnB": true,
+      "matchesFrozenSourceNameAndExposure": true
+    }
+  },
+  "outputs": {
+    "approved-control": {
+      "taskId": "7f193b1b-bec8-4bfb-86a2-717e73b5b30b",
+      "editVersionId": "af1dcf69-608c-42b9-b0fb-52ab3a1c7216",
+      "assetId": "31e944a8-4c15-42e6-b98c-0693400af90a",
+      "size": [
+        960,
+        640
+      ],
+      "encodedSHA256": "5058bf9892620481ed02422ef8863dcd57565ded887e18c4d39fcacbe77cff0f",
+      "decodedRGB": "ef39ee932c4963f50a36da43dde55b541362f23149c2ef5275bfc088a0edcc49",
+      "adjustmentFingerprint": "42fb784270c1bd2facb5adb5f53e7286d7fc58cc5405112c23bc449f1fb30e27"
+    },
+    "current-control": {
+      "taskId": "eacf19a0-1640-4279-b56e-3a71eea26666",
+      "editVersionId": "e1a8dacc-fd61-4e11-a661-d7430f87c83b",
+      "assetId": "31e944a8-4c15-42e6-b98c-0693400af90a",
+      "size": [
+        960,
+        640
+      ],
+      "encodedSHA256": "d8480dfbaa9b6fe95aa87acb66dc45d2fcc8e4bdd730bca3b052c6a59ca5965a",
+      "decodedRGB": "e0e4d1b436a3282d3a86baf5acf3711513b43059e109e10df7839d8f084ec50f",
+      "adjustmentFingerprint": "1b5f2f50812bf649733caa92da74dd953540be4457901f9ebd961323e612d920"
+    },
+    "first": {
+      "taskId": "96c9bb39-e2e4-458e-952e-53831a39d11d",
+      "editVersionId": "af1dcf69-608c-42b9-b0fb-52ab3a1c7216",
+      "assetId": "31e944a8-4c15-42e6-b98c-0693400af90a",
+      "size": [
+        960,
+        640
+      ],
+      "encodedSHA256": "5058bf9892620481ed02422ef8863dcd57565ded887e18c4d39fcacbe77cff0f",
+      "decodedRGB": "ef39ee932c4963f50a36da43dde55b541362f23149c2ef5275bfc088a0edcc49",
+      "adjustmentFingerprint": "9e813cac3f5c3fb59879bdd67e4e8f4a63984c3e3c1b85a27bdf6bcc5028fdb4",
+      "maeToApproved": 0,
+      "maeToCurrent": 70.719818
+    },
+    "second": {
+      "taskId": "387ffe19-b20b-4983-b193-435de6d98ab0",
+      "editVersionId": "af1dcf69-608c-42b9-b0fb-52ab3a1c7216",
+      "assetId": "31e944a8-4c15-42e6-b98c-0693400af90a",
+      "size": [
+        960,
+        640
+      ],
+      "encodedSHA256": "5058bf9892620481ed02422ef8863dcd57565ded887e18c4d39fcacbe77cff0f",
+      "decodedRGB": "ef39ee932c4963f50a36da43dde55b541362f23149c2ef5275bfc088a0edcc49",
+      "adjustmentFingerprint": "9e813cac3f5c3fb59879bdd67e4e8f4a63984c3e3c1b85a27bdf6bcc5028fdb4",
+      "maeToApproved": 0,
+      "maeToCurrent": 70.719818
+    }
+  },
+  "guards": {
+    "first": {
+      "Id": 35468,
+      "version": "2.3.0+248c744325ddff98475bf152c90f56fe0980af65",
+      "exeSha256": "095d5886801a3ec94f9841141f897a5b21bc40f3b1918a51a7f83081b8db7ada",
+      "dllSha256": "b3b98f72200ae12a0668bce7fd344baa2577a72415cbea6ed991691f4b43dab1",
+      "coreSha256": "47548f177b45544286f1a174c1ecbfe69c52e20dfea0fda6054642e11f3fa32b",
+      "samples": 2529,
+      "peakPrivateBytes": 480911360,
+      "osPeakWorkingSetBytes": 618504192,
+      "stop": false,
+      "ExitCode": 0
+    },
+    "reopen": {
+      "Id": 29728,
+      "version": "2.3.0+248c744325ddff98475bf152c90f56fe0980af65",
+      "exeSha256": "095d5886801a3ec94f9841141f897a5b21bc40f3b1918a51a7f83081b8db7ada",
+      "dllSha256": "b3b98f72200ae12a0668bce7fd344baa2577a72415cbea6ed991691f4b43dab1",
+      "coreSha256": "47548f177b45544286f1a174c1ecbfe69c52e20dfea0fda6054642e11f3fa32b",
+      "samples": 477,
+      "peakPrivateBytes": 453922816,
+      "osPeakWorkingSetBytes": 505974784,
+      "stop": false,
+      "ExitCode": 0
+    }
+  }
+}
