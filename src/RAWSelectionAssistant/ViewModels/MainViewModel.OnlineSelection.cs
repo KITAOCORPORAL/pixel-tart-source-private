@@ -1,5 +1,6 @@
 using System.IO;
 using System.Text.Json;
+using RAWSelectionAssistant.Core.Services;
 using RAWSelectionAssistant.Core.Services.Projects;
 using RAWSelectionAssistant.Core.Utilities;
 using RAWSelectionAssistant.Core.Models;
@@ -20,15 +21,25 @@ public sealed partial class MainViewModel
  private async Task EditIndexedProjectAsync()
  {
   if(!await SaveCurrentProjectAsync())return;
-  var roots=Sources.Select(s=>Path.GetFullPath(s.Path).TrimEnd(Path.DirectorySeparatorChar)+Path.DirectorySeparatorChar).ToArray();
-  var photos=_mediaIndex.Files.Where(f=>roots.Any(root=>Path.GetFullPath(f.FullPath).StartsWith(root,StringComparison.OrdinalIgnoreCase))).Select(f=>f.FullPath).Where(p=>new[]{".jpg",".jpeg"}.Contains(Path.GetExtension(p),StringComparer.OrdinalIgnoreCase)).Where(File.Exists).ToArray();
-  if(photos.Length==0){StatusMessage="请先扫描来源目录，当前项目没有可编辑的索引 JPEG。";return;}
-  if(photos.Length>100){StatusMessage="当前索引超过100张 JPEG，请分批编辑；本次未载入照片。";return;}
+  var photos = IndexedStudioPhotos(_mediaIndex, Sources.Select(source => source.Path));
+  if(photos.Length==0){StatusMessage="请先扫描来源目录，当前项目没有可编辑的 JPEG 或 RAW 照片。";return;}
+  if(photos.Length>100){StatusMessage="当前索引超过100张可编辑照片，请分批编辑；本次未载入照片。";return;}
   if(ReferenceColorPage.Targets.Count>0&&ReferenceColorPage.WorkflowProjectId!=_currentProject.Id){StatusMessage="暗室已有其他批次，请先保存并关闭该批次后继续。";return;}
   ReferenceColorPage.BindWorkflowProject(_currentProject.Id);
   await ReferenceColorPage.AcceptContextAsync(_currentProject.Id,null,null);
   foreach(var path in photos) await ReferenceColorPage.LoadTargetAsync(path);
   NavigateToSurface("ReferenceColor");
+ }
+
+ internal static string[] IndexedStudioPhotos(MediaIndexSnapshot index, IEnumerable<string> sourceDirectories)
+ {
+  var roots = sourceDirectories.Select(path => Path.GetFullPath(path).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar).ToArray();
+  return index.Files.Select(file => file.FullPath)
+      .Where(path => MediaExtensionPolicy.DefaultJpegExtensions.Contains(Path.GetExtension(path), StringComparer.OrdinalIgnoreCase) || RawMatchTiff16ProductPipeline.IsRaw(path))
+      .Select(Path.GetFullPath)
+      .Where(path => roots.Any(root => path.StartsWith(root, StringComparison.OrdinalIgnoreCase)) && File.Exists(path))
+      .Distinct(StringComparer.OrdinalIgnoreCase)
+      .ToArray();
  }
  private string? ValidateSelectionPreparation(Guid? workflowId)
  {
