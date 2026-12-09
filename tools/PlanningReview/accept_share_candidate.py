@@ -8,6 +8,7 @@ import argparse
 import concurrent.futures
 import hashlib
 import http.client
+import io
 import json
 import os
 import secrets
@@ -18,6 +19,8 @@ import time
 from pathlib import Path
 from urllib.parse import parse_qs, urlencode, urlsplit
 from uuid import UUID, uuid4
+from xml.etree import ElementTree
+from zipfile import ZipFile
 
 
 def encode(value):
@@ -301,6 +304,98 @@ def run(args):
             anchor=dict(target=b['id'],quote=b['text'],start=0))
         mark(stage, publicationId=pub, team=True, ownerActionsDenied=True, memberImageSha256=digest(photo))
 
+        stage = 'DELIVERY_THROUGH_PUBLISHED_ROOM'
+        permit = '合成许可-北窗'
+        address = f'地址样例（与{permit}碰巧同文）'
+        restriction = '限制-仅限棚内'
+        venue = next(page for page in member_state['workbench']['pages'] if page['section'] == 'venue')
+        venue_data = venue['data']
+        venue_data['rows'].append(dict(id=str(uuid4()), cells=dict(name='北窗摄影棚', permit=permit, address=address, notes=restriction)))
+        op(pub, member, p1, 'wbPageSet', host=lan, target=venue['id'], base=venue['version'], data=venue_data)
+        # An older copy drops section and may retain only the frozen permit column.
+        frozen_permit = '历史复制表中的许可'
+        op(pub, owner, p1, 'wbPageAdd', kind='table', text='曾改名的复制表', data={
+            'columns': [{'key':'permit','label':'自定义标题'}], 'rows': [{'id':str(uuid4()),'cells':{'permit':frozen_permit}}]})
+        photo_permit = '服化道复制表中自定义的许可'
+        op(pub, owner, p1, 'wbPageAdd', kind='table', section='props-copy', text='带图的历史复制页', data={
+            'columns':[{'key':'name','label':'名称'},{'key':'permit','label':'自定义许可'}],
+            'rows':[{'id':str(uuid4()),'cells':{'name':'带图外套','permit':photo_permit},'assetIds':[asset]}]})
+        brief = next(page for page in member_state['workbench']['pages'] if page['section'] == 'brief')
+        brief['data']['paragraphs'].append(dict(id=str(uuid4()),type='p',text='',nativeTable={
+            'rows':[{'cells':[{'colSpan':1,'rowSpan':1,'paragraphs':[{'id':str(uuid4()),'type':'p','text':'旧手写通告时段 08:00'}]}]}],
+            'repeatHeader':False}))
+        op(pub, owner, p1, 'wbPageSet', target=brief['id'], base=brief['version'], data=brief['data'])
+
+        def delivery(audience, include_notes=False):
+            scope = urlencode(dict(audience=audience, includeNotes=str(include_notes).lower()))
+            return member_call(pub,'workbench/delivery?'+scope,who=member,host=lan)
+
+        def word_request(draft):
+            scope = urlencode({k:draft[k] for k in ('project','document','revision','audience')} |
+                {'includeNotes':str(draft['includeNotes']).lower()})
+            return 'workbench/docx?'+scope
+
+        def word_text(path):
+            payload = member_call(pub,path,who=owner,raw=True)
+            with ZipFile(io.BytesIO(payload)) as file:
+                document = ElementTree.fromstring(file.read('word/document.xml'))
+            return [node.text or '' for node in document.iter('{http://schemas.openxmlformats.org/wordprocessingml/2006/main}t')]
+
+        call('/api/workbench/delivery?audience=client',who=owner,expected=404)
+        member_call(pub,'workbench/delivery?audience=client',host=lan,expected=401)
+        member_call(pub,'workbench/delivery?audience=client&includeNotes=true',who=member,host=lan,expected=422)
+        customer = delivery('client')
+        assert (customer['project'], customer['document']) == (p1, d1) and customer['threads'] == []
+        customer_pages = {page['title']:page for page in customer['pages']}
+        assert customer_pages['曾改名的复制表']['data']['columns'] == []
+        assert all(c['key'] != 'permit' for c in customer_pages['场地']['data']['columns'])
+        photo_row = customer_pages['带图的历史复制页']['data']['rows'][0]
+        assert photo_row['assetIds'] == [asset] and photo_row['cells'] == {'name':'带图外套'}
+        customer_word = word_text(word_request(customer))
+        assert {permit,frozen_permit,photo_permit,'自定义标题'}.isdisjoint(customer_word)
+        assert {address,timeline_name,'08:45','09:15','刷新了已保存的本地正文 A'} <= set(customer_word)
+        assistant = delivery('assistant')
+        assert assistant['pages'][0]['section'] == 'timeline' and assistant['threads'] == []
+        assistant_word = word_text(word_request(assistant))
+        assert {permit,address,restriction,timeline_name,'08:45','09:15'} <= set(assistant_word)
+        guidance = '拍摄时段以「当天时间表」为准。人员到场见「人员」。正文附表如有手写通告时间，保留原文。'
+        for scoped, actual in [(customer,customer_word),(assistant,assistant_word)]:
+            assert scoped['scheduleGuidance'] == guidance and guidance in actual[:3]
+            assert '旧手写通告时段 08:00' in actual
+        assert not any('保留网上批注' in line for line in customer_word + assistant_word)
+        with_notes = delivery('assistant',True)
+        assert with_notes['includeNotes'] and with_notes['threads'][0]['notes'][0]['name'] == '合成成员'
+        review = delivery('review',True)
+        for scoped in [with_notes, review]:
+            assert any('合成成员' in line and '保留网上批注' in line for line in word_text(word_request(scoped)))
+            member_call(pub,word_request(scoped),who=member,host=lan,expected=403)
+        general_word = word_text('workbench/docx')
+        assert {permit, frozen_permit} <= set(general_word) and not any('保留网上批注' in line for line in general_word)
+        assert guidance not in general_word and review['scheduleGuidance'] is None
+
+        # Every saved reply changes the revision and thread length together. Overlap reads and writes
+        # through the actual room middleware, then compare the returned JSON revision to its content.
+        def add_replies():
+            for index in range(1, 9):
+                saved = op(pub,member,p1,'reply',host=lan,target=review['threads'][0]['id'],text=f'竞态验收批注 #{index}')
+                assert saved['revision'] == review['revision'] + index
+
+        observed = [review]
+        with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+            writer = pool.submit(add_replies)
+            for _ in range(12):
+                observed.append(delivery('review',True))
+            writer.result()
+        observed.append(delivery('review',True))
+        for captured in observed:
+            count = captured['revision'] - review['revision']
+            assert [n['text'] for n in captured['threads'][0]['notes'][1:]] == [f'竞态验收批注 #{i}' for i in range(1,count+1)]
+        member_call(pub,word_request(review),who=owner,expected=409)
+        assert any('竞态验收批注 #8' in line for line in word_text(word_request(observed[-1])))
+        mark(stage, scopes=['client','assistant','assistant with notes','review','legacy clean'],
+             frozenPermitOmitted=True, addressAndScheduleRetained=True, copiedPhotoRetained=True,
+             scheduleGuidanceMatchesWord=True, coherentSnapshots=len(observed), staleWordRejected=True)
+
         if args.browser:
             stage = 'BROWSER_MEMBER_TIMELINE'
             op(pub, owner, p1, 'invite', text='真实浏览器成员')
@@ -342,6 +437,7 @@ def run(args):
         legacy_owner = (root/'legacy-host'/'owner.local').read_text(encoding='utf-8')
         legacy_state = call('/api/state', who=legacy_owner)
         assert legacy_state['me']['owner'] and legacy_state['workbench']['tier'] == 'basic'
+        assert call('/api/workbench/delivery?audience=assistant',who=legacy_owner)['scheduleGuidance'] is None
         call('/api/share/status', who=secret, payload=identity, expected=404)
         assert call('/workbench.html', raw=True).find(b'workbench.js') > 0
         call('/api/op', who=legacy_owner, payload=b'', declared_length=7400001, expected=400)

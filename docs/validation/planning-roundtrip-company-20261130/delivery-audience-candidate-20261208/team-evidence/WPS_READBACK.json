@@ -1,0 +1,97 @@
+{
+  "reader": "WPS 文字 12.1.0.29690",
+  "project": "a91cc285",
+  "revision": 18,
+  "readOnly": true,
+  "method": "Open the four downloaded DOCX files read-only using the installed WPS Writer. Check its document text and pages against the saved DOCX XML and the served preview. SHA-256 was checked before and after opening.",
+  "outputs": [
+    {
+      "file": "team-evidence/team-client.docx",
+      "sha256": "ed88cd300195b56e13628b3919e32c30edd5e7417ec26a4ea670ac1696d443f3",
+      "pagesInWps": 6,
+      "bodyCharactersInWps": 2473,
+      "markersFoundInWpsAndDocx": {
+        "address": true,
+        "permit": false,
+        "internalNote": false,
+        "internalAuthor": false,
+        "callName": true,
+        "callStart": true,
+        "callEnd": true,
+        "crewArrival": true,
+        "venue": true,
+        "crew": true,
+        "draft": true,
+        "revision": true,
+        "project": true,
+        "scheduleSource": true
+      }
+    },
+    {
+      "file": "team-evidence/team-assistant.docx",
+      "sha256": "1ab88bb340ec63b6542f99a935e7995d3018ebf989163de5b6274c2796139628",
+      "pagesInWps": 6,
+      "bodyCharactersInWps": 2529,
+      "markersFoundInWpsAndDocx": {
+        "address": true,
+        "permit": true,
+        "internalNote": false,
+        "internalAuthor": false,
+        "callName": true,
+        "callStart": true,
+        "callEnd": true,
+        "crewArrival": true,
+        "venue": true,
+        "crew": true,
+        "draft": true,
+        "revision": true,
+        "project": true,
+        "scheduleSource": true
+      }
+    },
+    {
+      "file": "team-evidence/team-review.docx",
+      "sha256": "efdccae00522706661a5127625f0cf4442ea35316293c37e05d25e43def919e5",
+      "pagesInWps": 6,
+      "bodyCharactersInWps": 2679,
+      "markersFoundInWpsAndDocx": {
+        "address": true,
+        "permit": true,
+        "internalNote": true,
+        "internalAuthor": true,
+        "callName": true,
+        "callStart": true,
+        "callEnd": true,
+        "crewArrival": true,
+        "venue": true,
+        "crew": true,
+        "draft": true,
+        "revision": true,
+        "project": true,
+        "scheduleSource": false
+      }
+    },
+    {
+      "file": "team-evidence/team-assistant-notes.docx",
+      "sha256": "e0318961887afecefcab224cd41cc33e864157f816311fd082232bd5f9b5946b",
+      "pagesInWps": 7,
+      "bodyCharactersInWps": 2676,
+      "markersFoundInWpsAndDocx": {
+        "address": true,
+        "permit": true,
+        "internalNote": true,
+        "internalAuthor": true,
+        "callName": true,
+        "callStart": true,
+        "callEnd": true,
+        "crewArrival": true,
+        "venue": true,
+        "crew": true,
+        "draft": true,
+        "revision": true,
+        "project": true,
+        "scheduleSource": true
+      }
+    }
+  ]
+}

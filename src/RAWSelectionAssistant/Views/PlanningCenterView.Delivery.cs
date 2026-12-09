@@ -127,6 +127,8 @@ public partial class PlanningCenterView
             _ => "输出本地策划的 15 区阅读快照，可核对场地许可和时间表。"
         };
         ModalContent.Children.Add(Text(scope + "不含团队内部批注。", 12));
+        if (format == LocalDeliveryFormat.SummaryWord)
+            ModalContent.Children.Add(Text("固定画布快照在生成 Word 时载入并校验；无法读取时会在文件原位置标明原因。", 12));
 
         var feedback = Text("", 13, true);
         feedback.Visibility = Visibility.Collapsed;

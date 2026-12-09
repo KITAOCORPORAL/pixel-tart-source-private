@@ -45,8 +45,13 @@ app.MapGet("/api/state",async(HttpContext ctx)=>await ctx.Response.WriteAsJsonAs
 app.MapPost("/api/presence",async(HttpContext ctx,Pulse request)=>await room(ctx).Pulse(token(ctx),request.Device,request.Target));
 app.MapPost("/api/op",async(HttpContext ctx)=>await ctx.Response.WriteAsJsonAsync(await room(ctx).Apply(token(ctx),await JsonSerializer.DeserializeAsync<Edit>(ctx.Request.Body,Rules.Json)??throw new Problem(400,"操作为空"))));
 app.MapGet("/api/image/{id:guid}",async(HttpContext ctx,Guid id)=> {var image=await room(ctx).Image(token(ctx),id);return Results.Stream(image.stream,image.mime);});
-if(workbench) app.MapGet("/api/workbench/docx",async(HttpContext ctx, Guid? project, Guid? document, long? revision, string? audience)=>
-    await Results.File(await room(ctx).Office(token(ctx),project,document,revision,audience),WorkbenchOffice.Mime,"planning-review.docx").ExecuteAsync(ctx));
+if(workbench)
+{
+    app.MapGet("/api/workbench/delivery",async(HttpContext ctx, string audience, bool? includeNotes)=>
+        await ctx.Response.WriteAsJsonAsync(await room(ctx).Delivery(token(ctx),audience,includeNotes)));
+    app.MapGet("/api/workbench/docx",async(HttpContext ctx, Guid? project, Guid? document, long? revision, string? audience, bool? includeNotes)=>
+        await Results.File(await room(ctx).Office(token(ctx),project,document,revision,audience,includeNotes),WorkbenchOffice.Mime,"planning-review.docx").ExecuteAsync(ctx));
+}
 app.MapPost("/api/export",async(HttpContext ctx)=>await ctx.Response.WriteAsJsonAsync(new {folder=await room(ctx).Export(token(ctx))}));
 if (share == null)
 {

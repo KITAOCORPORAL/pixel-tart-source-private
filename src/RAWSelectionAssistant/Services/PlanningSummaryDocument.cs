@@ -7,7 +7,7 @@ using RAWSelectionAssistant.Core.Services.Projects;
 namespace RAWSelectionAssistant.Services;
 
 public sealed record PlanningSummaryExportResult(string Path,int Sections,IReadOnlyList<string> Warnings);
-internal sealed record PlanningSummaryWarningSummary(ICollection<string> Warnings);
+internal sealed record PlanningSummaryWarningSummary(ICollection<string> Warnings, IReadOnlyList<string> WithoutPlacement);
 internal sealed record PlanningSummaryCanvasImage(PlanningCanvasRevision Revision,Guid ProjectId,double Width,double Height,ICollection<string> Warnings)
 {
     public Image Read()=>PlanningSummaryOwnedImage.ReadSnapshot(Revision,ProjectId,Width,Height);
@@ -30,6 +30,7 @@ public static class PlanningSummaryDocument
         var contentWidth=document.PageWidth-document.PagePadding.Left-document.PagePadding.Right;
         var contentHeight=document.PageHeight-document.PagePadding.Top-document.PagePadding.Bottom;
         var renderedSnapshots=new HashSet<Guid>();
+        var warningsWithoutPlacement = new List<string>();
         for(int index=0;index<summary.Sections.Count;index++)
         {
             var section=summary.Sections[index];document.Blocks.Add(new Paragraph(new Run($"{index+1:00} {section.Name}")){FontSize=18,FontWeight=FontWeights.Bold,Tag=new PlanningBlockSemantic(document.Blocks.Count,"Heading1"),KeepWithNext=true});
@@ -65,7 +66,7 @@ public static class PlanningSummaryDocument
                 Text("项目内："+copy.RelativePath+"；SHA-256："+copy.Sha256+"；原来源仅作记录："+copy.OriginalPath);
             }
         }
-        document.Blocks.Add(new Paragraph{Tag=new PlanningSummaryWarningSummary(warnings)});
+        document.Blocks.Add(new Paragraph{Tag=new PlanningSummaryWarningSummary(warnings,warningsWithoutPlacement)});
         return document;
         void Text(string value,bool keepWithNext=false)=>document.Blocks.Add(new Paragraph(new Run(value)){Margin=new Thickness(0,2,0,6),KeepWithNext=keepWithNext});
         Image SnapshotImage(PlanningCanvasRevision revision)=>new(){Tag=new PlanningSummaryCanvasImage(revision,summary.ProjectId,contentWidth,contentHeight,warnings)};
@@ -137,7 +138,12 @@ public static class PlanningSummaryDocument
                     catch(Exception e)when(e is IOException or InvalidDataException or UnauthorizedAccessException or ArgumentException or InvalidOperationException or NotSupportedException or System.Runtime.InteropServices.COMException)
                     {range.Text=Failure(meta,e);}
                 }
-                if(matches.Count==0)warnings.Add($"文档图片 {meta.DocumentImageId:D}（{meta.Title}）没有匹配正文位置；未擅自追加图片。");
+                if(matches.Count==0)
+                {
+                    var message=$"文档图片 {meta.DocumentImageId:D}（{meta.Title}）没有匹配正文位置；未擅自追加图片。";
+                    warnings.Add(message);
+                    warningsWithoutPlacement.Add(message);
+                }
             }
             foreach(var block in body.Blocks.ToArray())
             {

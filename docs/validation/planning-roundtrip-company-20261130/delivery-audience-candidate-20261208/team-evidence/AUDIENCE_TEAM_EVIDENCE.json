@@ -1,0 +1,402 @@
+{
+  "status": "PASS",
+  "project": "a91cc285",
+  "document": "e1b7eec1",
+  "backupPublication": "6c310632",
+  "sourceSnapshotRevision": 5,
+  "sourceSnapshotUnchanged": true,
+  "scope": "duplicate synthetic room; two separate Chrome identities, candidate loopback HTTPS only",
+  "serviceSha256": "68e99a440ce5575bc1f4483e307b2f6d247b0fa7ae953b60173ff331fa9b8da1",
+  "workbenchJavascriptSha256": "c2399bb8a6c4b0c19904757042da500c16470ac2befc6c9261370a9125c12996",
+  "browser": "158.0.8127.108",
+  "windowSizesCssPx": {
+    "owner": [
+      1510,
+      1030
+    ],
+    "member": [
+      1220,
+      827
+    ]
+  },
+  "initialRevision": 7,
+  "closedInitialPreviewRevision": 17,
+  "finalRevision": 18,
+  "savedAddress": "合成地址｜白栎摄影园二号门 · 拍摄入口 09",
+  "savedPermit": "内部报备许可｜青石通行核验 · 二次 09",
+  "internalNote": "内部批注｜翻领验收 · 仅摄影组见 09",
+  "internalAuthor": "排版验收成员 九",
+  "ownerRole": "负责人 A",
+  "callSheet": {
+    "name": "衣领近景通告",
+    "start": "10:17",
+    "end": "10:52",
+    "place": "A 棚北窗｜现场侧门 九",
+    "crew": "造型 B",
+    "crewArrival": "09:48"
+  },
+  "oldPreviewDownload": {
+    "status": 409,
+    "createdFile": false,
+    "repreviewRevision": 18
+  },
+  "memberAccess": [
+    {
+      "audience": "client",
+      "preview": true,
+      "downloadControl": false,
+      "directDownloadStatus": 403
+    },
+    {
+      "audience": "assistant",
+      "preview": true,
+      "downloadControl": false,
+      "directDownloadStatus": 403
+    },
+    {
+      "audience": "review",
+      "preview": true,
+      "downloadControl": false,
+      "directDownloadStatus": 403
+    }
+  ],
+  "anonymousStatus": 401,
+  "scopeRejections": {
+    "clientForcedNotes": 422,
+    "reviewWithNotesOff": 422,
+    "unauthenticatedPreview": 401
+  },
+  "pageErrors": [],
+  "outerRequests": [],
+  "documents": [
+    {
+      "file": "team-client.docx",
+      "sha256": "ed88cd300195b56e13628b3919e32c30edd5e7417ec26a4ea670ac1696d443f3",
+      "bytes": 7221,
+      "readableSource": "稿源：团队协作稿  ·  项目 #a91cc285  ·  修订 18  ·  用途：客户提案  ·  不包含内部批注",
+      "previewBanner": "来自团队协作稿\n\n秋冬服装型录 · 项目 #a91cc285 · 修订 18\n\n客户提案 · 给客户确认拍摄内容\n\n不包含内部批注",
+      "request": {
+        "audience": "client",
+        "revision": "18",
+        "includeNotes": "false"
+      },
+      "headings": [
+        "拍摄方向",
+        "记录 1",
+        "镜头清单与分镜",
+        "当天时间表",
+        "记录 1",
+        "记录 2",
+        "场地",
+        "记录 1",
+        "策划正文",
+        "项目简报 · 秋冬服装型录",
+        "参考图",
+        "情绪板",
+        "灯位图",
+        "服化道与道具",
+        "记录 1",
+        "设备",
+        "记录 1",
+        "人员",
+        "记录 1",
+        "档期",
+        "预算",
+        "记录 1",
+        "文件",
+        "文档内容",
+        "外景场地页｜另存的表",
+        "记录 1",
+        "拍摄通告 · 副本"
+      ],
+      "fieldPresence": {
+        "address": true,
+        "permit": false,
+        "outdatedPermit": false,
+        "venueContact": true,
+        "crewContact": true,
+        "venue": true,
+        "call": true,
+        "callStart": true,
+        "callEnd": true,
+        "callPlace": true,
+        "crewArrival": true,
+        "crewName": true,
+        "internalNote": false,
+        "internalAuthor": false,
+        "oldInternalNote": false,
+        "freeParagraph": true,
+        "freeNativeTable": true,
+        "freeCustomTable": true,
+        "copiedVenuePermit": false,
+        "budgetAndGear": true
+      },
+      "executionSourceLines": [
+        "拍摄时段以「当天时间表」为准。人员到场见「人员」。正文附表如有手写通告时间，保留原文。"
+      ],
+      "quotedBodyFields": [
+        "10:17",
+        "10:52",
+        "A 棚北窗｜现场侧门 九",
+        "衣领近景通告",
+        "合成地址｜白栎摄影园二号门 · 拍摄入口 09",
+        "09:48"
+      ],
+      "sampleTableRows": [
+        "开始 | 10:17",
+        "地址 | 合成地址｜白栎摄影园二号门 · 拍摄入口 09",
+        "到场 | 09:48"
+      ]
+    },
+    {
+      "file": "team-assistant.docx",
+      "sha256": "1ab88bb340ec63b6542f99a935e7995d3018ebf989163de5b6274c2796139628",
+      "bytes": 7329,
+      "readableSource": "稿源：团队协作稿  ·  项目 #a91cc285  ·  修订 18  ·  用途：现场助理通告  ·  不包含内部批注",
+      "previewBanner": "来自团队协作稿\n\n秋冬服装型录 · 项目 #a91cc285 · 修订 18\n\n现场助理通告 · 给现场助理与摄制组\n\n不包含内部批注",
+      "request": {
+        "audience": "assistant",
+        "revision": "18",
+        "includeNotes": "false"
+      },
+      "headings": [
+        "当天时间表",
+        "记录 1",
+        "记录 2",
+        "场地",
+        "记录 1",
+        "项目概览",
+        "记录 1",
+        "策划正文",
+        "项目简报 · 秋冬服装型录",
+        "镜头清单与分镜",
+        "参考图",
+        "情绪板",
+        "灯位图",
+        "服化道与道具",
+        "记录 1",
+        "设备",
+        "记录 1",
+        "人员",
+        "记录 1",
+        "档期",
+        "预算",
+        "记录 1",
+        "文件",
+        "文档内容",
+        "外景场地页｜另存的表",
+        "记录 1",
+        "拍摄通告 · 副本"
+      ],
+      "fieldPresence": {
+        "address": true,
+        "permit": true,
+        "outdatedPermit": false,
+        "venueContact": true,
+        "crewContact": true,
+        "venue": true,
+        "call": true,
+        "callStart": true,
+        "callEnd": true,
+        "callPlace": true,
+        "crewArrival": true,
+        "crewName": true,
+        "internalNote": false,
+        "internalAuthor": false,
+        "oldInternalNote": false,
+        "freeParagraph": true,
+        "freeNativeTable": true,
+        "freeCustomTable": true,
+        "copiedVenuePermit": true,
+        "budgetAndGear": true
+      },
+      "executionSourceLines": [
+        "拍摄时段以「当天时间表」为准。人员到场见「人员」。正文附表如有手写通告时间，保留原文。"
+      ],
+      "quotedBodyFields": [
+        "10:17",
+        "10:52",
+        "A 棚北窗｜现场侧门 九",
+        "衣领近景通告",
+        "合成地址｜白栎摄影园二号门 · 拍摄入口 09",
+        "内部报备许可｜青石通行核验 · 二次 09",
+        "09:48"
+      ],
+      "sampleTableRows": [
+        "开始 | 10:17",
+        "地址 | 合成地址｜白栎摄影园二号门 · 拍摄入口 09",
+        "许可 | 内部报备许可｜青石通行核验 · 二次 09",
+        "到场 | 09:48"
+      ]
+    },
+    {
+      "file": "team-review.docx",
+      "sha256": "efdccae00522706661a5127625f0cf4442ea35316293c37e05d25e43def919e5",
+      "bytes": 7391,
+      "readableSource": "稿源：团队协作稿  ·  项目 #a91cc285  ·  修订 18  ·  用途：内部审阅稿  ·  包含团队讨论与批注",
+      "previewBanner": "来自团队协作稿\n\n秋冬服装型录 · 项目 #a91cc285 · 修订 18\n\n内部审阅稿 · 给项目团队核对\n\n包含团队讨论与批注",
+      "request": {
+        "audience": "review",
+        "revision": "18",
+        "includeNotes": "true"
+      },
+      "headings": [
+        "项目概览",
+        "记录 1",
+        "策划正文",
+        "项目简报 · 秋冬服装型录",
+        "镜头清单与分镜",
+        "参考图",
+        "情绪板",
+        "灯位图",
+        "服化道与道具",
+        "记录 1",
+        "设备",
+        "记录 1",
+        "人员",
+        "记录 1",
+        "场地",
+        "记录 1",
+        "档期",
+        "当天时间表",
+        "记录 1",
+        "记录 2",
+        "预算",
+        "记录 1",
+        "文件",
+        "文档内容",
+        "外景场地页｜另存的表",
+        "记录 1",
+        "拍摄通告 · 副本",
+        "内部讨论与批注",
+        "镜头或页面讨论 · 待处理",
+        "镜头或页面讨论 · 待处理"
+      ],
+      "fieldPresence": {
+        "address": true,
+        "permit": true,
+        "outdatedPermit": false,
+        "venueContact": true,
+        "crewContact": true,
+        "venue": true,
+        "call": true,
+        "callStart": true,
+        "callEnd": true,
+        "callPlace": true,
+        "crewArrival": true,
+        "crewName": true,
+        "internalNote": true,
+        "internalAuthor": true,
+        "oldInternalNote": true,
+        "freeParagraph": true,
+        "freeNativeTable": true,
+        "freeCustomTable": true,
+        "copiedVenuePermit": true,
+        "budgetAndGear": true
+      },
+      "executionSourceLines": [],
+      "quotedBodyFields": [
+        "09:48",
+        "合成地址｜白栎摄影园二号门 · 拍摄入口 09",
+        "内部报备许可｜青石通行核验 · 二次 09",
+        "10:17",
+        "10:52",
+        "A 棚北窗｜现场侧门 九",
+        "衣领近景通告",
+        "排版验收成员 九 · 2026-12-09 04:01 +00:00：内部批注｜翻领验收 · 仅摄影组见 09"
+      ],
+      "sampleTableRows": [
+        "到场 | 09:48",
+        "地址 | 合成地址｜白栎摄影园二号门 · 拍摄入口 09",
+        "许可 | 内部报备许可｜青石通行核验 · 二次 09",
+        "开始 | 10:17"
+      ]
+    }
+  ],
+  "assistantExplicitNotes": {
+    "file": "team-assistant-notes.docx",
+    "sha256": "e0318961887afecefcab224cd41cc33e864157f816311fd082232bd5f9b5946b",
+    "bytes": 7532,
+    "readableSource": "稿源：团队协作稿  ·  项目 #a91cc285  ·  修订 18  ·  用途：现场助理通告  ·  包含团队讨论与批注",
+    "previewBanner": "来自团队协作稿\n\n秋冬服装型录 · 项目 #a91cc285 · 修订 18\n\n现场助理通告 · 给现场助理与摄制组\n\n包含团队讨论与批注",
+    "request": {
+      "audience": "assistant",
+      "revision": "18",
+      "includeNotes": "true"
+    },
+    "headings": [
+      "当天时间表",
+      "记录 1",
+      "记录 2",
+      "场地",
+      "记录 1",
+      "项目概览",
+      "记录 1",
+      "策划正文",
+      "项目简报 · 秋冬服装型录",
+      "镜头清单与分镜",
+      "参考图",
+      "情绪板",
+      "灯位图",
+      "服化道与道具",
+      "记录 1",
+      "设备",
+      "记录 1",
+      "人员",
+      "记录 1",
+      "档期",
+      "预算",
+      "记录 1",
+      "文件",
+      "文档内容",
+      "外景场地页｜另存的表",
+      "记录 1",
+      "拍摄通告 · 副本",
+      "内部讨论与批注",
+      "镜头或页面讨论 · 待处理",
+      "镜头或页面讨论 · 待处理"
+    ],
+    "fieldPresence": {
+      "address": true,
+      "permit": true,
+      "outdatedPermit": false,
+      "venueContact": true,
+      "crewContact": true,
+      "venue": true,
+      "call": true,
+      "callStart": true,
+      "callEnd": true,
+      "callPlace": true,
+      "crewArrival": true,
+      "crewName": true,
+      "internalNote": true,
+      "internalAuthor": true,
+      "oldInternalNote": true,
+      "freeParagraph": true,
+      "freeNativeTable": true,
+      "freeCustomTable": true,
+      "copiedVenuePermit": true,
+      "budgetAndGear": true
+    },
+    "executionSourceLines": [
+      "拍摄时段以「当天时间表」为准。人员到场见「人员」。正文附表如有手写通告时间，保留原文。"
+    ],
+    "quotedBodyFields": [
+      "10:17",
+      "10:52",
+      "A 棚北窗｜现场侧门 九",
+      "衣领近景通告",
+      "合成地址｜白栎摄影园二号门 · 拍摄入口 09",
+      "内部报备许可｜青石通行核验 · 二次 09",
+      "09:48",
+      "排版验收成员 九 · 2026-12-09 04:01 +00:00：内部批注｜翻领验收 · 仅摄影组见 09"
+    ],
+    "sampleTableRows": [
+      "开始 | 10:17",
+      "地址 | 合成地址｜白栎摄影园二号门 · 拍摄入口 09",
+      "许可 | 内部报备许可｜青石通行核验 · 二次 09",
+      "到场 | 09:48"
+    ]
+  },
+  "assistantSupplementaryKeptLocalOnly": true
+}

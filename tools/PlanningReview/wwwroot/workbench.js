@@ -412,8 +412,9 @@ function showCode(label,code){const box=modal(label),input=field(label,code);inp
 function manage(){const box=modal('项目成员');box.append(p(levels[state.workbench.tier]+'；内容与项目身份在升级后保持。'));for(const person of state.people){const info=row(text('strong',person.name),text('span',person.owner?'负责人':person.active?'成员':'已移除','wb-chip'));if(state.me.owner&&!person.owner&&person.active)info.append(button('移除成员',()=>{const ok=modal('移除 '+person.name+'？');ok.append(p('此人所有电脑的访问权会撤销，既有署名保留。'),button('确认移除',async()=>{await act('removeMember',{target:person.id});manage()}))}));box.append(info)}if(!state.me.owner)return;
  if(state.workbench.tier!=='team'){box.append(row(state.workbench.tier==='basic'&&button('启用专业版批注',async()=>{if(!await flush())return;await act('wbTier',{text:'pro'});manage()}),button('升级为团队项目',async()=>{if(!await flush())return;await act('upgrade');manage()},'wb-primary')));return}
  box.append(p(`已用成员席位 ${state.used} / ${state.memberSeats}（不含负责人）`));for(const invitation of state.invitations||[])box.append(row(text('strong',invitation.label+' · 待加入'),button('查看邀请码',()=>showCode(invitation.label+' 的邀请码',invitation.code)),state.memberUrl&&button('复制成员链接',async()=>{const link=new URL(state.memberUrl);link.hash=new URLSearchParams({code:invitation.code,route:'overview'});await navigator.clipboard.writeText(link.href);tell('已复制成员链接')}),button('撤销邀请',async()=>{await act('cancelInvite',{target:invitation.id});manage()})));const invite=field('受邀成员署名');invite.maxLength=32;const make=button('生成成员邀请',async()=>{const v=invite.value.trim();if(!v)return tell('请填写对方的署名');await act('invite',{text:v});manage()},'wb-primary');make.disabled=state.used>=state.memberSeats;box.append(labeled('受邀成员署名',invite),make)}
-function makePreview(draft,audience){
+function makePreview(draft){
  const all=text('div','','wb-preview');
+ if(draft.scheduleGuidance)all.append(p(draft.scheduleGuidance,'wb-hint'));
  const image=id=>asset(id,draft);
  for(const pp of draft.workbench.pages){
   const item=text('article');item.append(text('h2',pp.title));const d=pp.data;
@@ -429,6 +430,7 @@ function makePreview(draft,audience){
    }
    for(const id of d.assetIds||[]){const a=image(id);if(!a)continue;const f=text('figure');f.append(addImg(id,a.name),text('figcaption',a.name));item.append(f)}
   }else if(pp.kind==='table'){
+   if(!d.columns.length){item.append(p('本稿没有可交付字段'));all.append(item);continue}
    const table=text('table','','wb-table'),head=text('thead'),hr=text('tr'),body=text('tbody');
    for(const c of d.columns)hr.append(text('th',c.label));if(isPropTable(pp)&&d.rows.some(r=>r.assetIds?.length))hr.append(text('th','配图'));head.append(hr);table.append(head,body);
    for(const rec of d.rows){const tr=text('tr');for(const c of d.columns){const td=text('td');if(c.key==='thumb'&&image(rec.cells[c.key]))td.append(addImg(rec.cells[c.key],'造型图'));else td.textContent=rec.cells[c.key]||'—';tr.append(td)}if(isPropTable(pp)&&d.rows.some(r=>r.assetIds?.length)){const td=text('td');td.append(propPhotoStrip(pp,rec,null,draft));tr.append(td)}body.append(tr)}
@@ -457,7 +459,7 @@ function makePreview(draft,audience){
   }
   all.append(item);
  }
- if(audience==='review'){
+ if(draft.includeNotes){
   const item=text('article');item.append(text('h2','批注与讨论'));
   if(!draft.threads.length)item.append(p('本修订没有团队讨论或批注。'));
   for(const t of draft.threads){const card=text('section','','wb-thread'),meta=anchorMeta(t.anchor,draft);card.append(text('h3',meta.label+' · '+(t.resolved?'已解决':'待处理')));for(const n of t.notes)card.append(p(n.name+'：'+n.text));if(t.anchor.rect&&image(t.anchor.target)){const figure=text('div','','wb-review-figure'),img=addImg(t.anchor.target,'批注引用图');img.style.maxHeight='160px';figure.append(img);const tag=text('i'),a=t.anchor.rect;Object.assign(tag.style,{left:a[0]*100+'%',top:a[1]*100+'%',width:a[2]*100+'%',height:a[3]*100+'%'});figure.append(tag);card.append(figure)}item.append(card)}
@@ -466,35 +468,41 @@ function makePreview(draft,audience){
  return all;
 }
 const deliveryPurposes={
- clean:{preview:'干净交付预览',name:'干净交付稿',who:'供外部交接'},
+ clean:{preview:'干净交付预览',name:'通用完整稿',who:'保留场地许可与其他策划字段'},
  client:{preview:'客户稿预览',name:'客户提案',who:'给客户确认拍摄内容'},
+ assistant:{preview:'现场助理通告预览',name:'现场助理通告',who:'给现场助理与摄制组'},
  review:{preview:'含批注审阅预览',name:'内部审阅稿',who:'给项目团队核对'}
 };
 const deliveryChanged='团队协作稿自预览后已有变化。请重新预览后再导出。';
+const deliveryReviewHint='正文、附页、自建表和备注保留原文。发送前请核对手工写入的许可或旧通告。';
 let previewRequest=0;
-function deliverySource(draft,audience){
+function deliverySource(draft,audience,includeNotes=false){
  const summary=text('div','','wb-delivery-source'),purpose=deliveryPurposes[audience];
  const shortProject=draft.project.slice(0,8);
  const revision=Number.isSafeInteger(draft.revision)?` · 修订 ${draft.revision}`:'';
  summary.append(text('strong',draft.team?'来自团队协作稿':'来自此工作台保存稿'),
   p(`${draft.title} · 项目 #${shortProject}${revision}`),
-  ...(purpose?[p(`${purpose.name} · ${purpose.who}`,''),p(audience==='review'?'包含团队讨论与批注':'不包含内部批注')]:[]));
+  ...(purpose?[p(`${purpose.name} · ${purpose.who}`,''),p(includeNotes?'包含团队讨论与批注':'不包含内部批注')]:[]));
  return summary;
 }
-function deliveryAlert(message,audience){
+function deliveryAlert(message,audience,includeNotes=false){
  const banner=text('div','','wb-delivery-alert');banner.setAttribute('role','alert');
- banner.append(p(message,'wb-warning'),button('重新预览',()=>openPreview(audience)));
+ banner.append(p(message,'wb-warning'),button('重新预览',()=>openPreview(audience,includeNotes)));
  banner.hidden=true;return banner;
 }
 function clearPrint(){activePrint?.remove();activePrint=null;document.body.classList.remove('wb-printing')}
-async function openPreview(audience){
+async function openPreview(audience,includeNotes=audience==='review',previous=null){
  const owner=session, origin=$('panelBody').firstChild, request=++previewRequest;
  const stillOpening=()=>session===owner&&request===previewRequest&&$('panel').open&&$('panelBody').firstChild===origin;
  if(!await flush()||!stillOpening())return;
- await refresh();
+ const result=await api('workbench/delivery?'+new URLSearchParams({audience,includeNotes}));
  if(!stillOpening())return;
- // Refresh replaces state. Keep this revision's pages, order and discussions together.
- const draft=state, source=deliverySource(draft,audience), alert=deliveryAlert(deliveryChanged,audience);
+ if(previous&&(result.project!==previous.project||result.document!==previous.document||result.revision!==previous.revision)){
+  previous.alert.hidden=false;previous.alert.querySelector('button').focus();return;
+ }
+ // Word and preview get the same server-side projection. This response stays fixed while open.
+ const draft={...result,workbench:{pages:result.pages,shotDetails:result.shotDetails}},source=deliverySource(draft,audience,draft.includeNotes);
+ const alert=deliveryAlert(draft.team?deliveryChanged:'工作台保存稿自预览后已有变化。请重新预览后再导出。',audience,draft.includeNotes);
  const box=modal(deliveryPurposes[audience].preview);$('panel').classList.add('wb-wide');
  const print=button('打印 / 保存 PDF',async()=>{
   if(activePrint||!source.isConnected||!$('panel').open)return;
@@ -505,7 +513,7 @@ async function openPreview(audience){
    await refresh();
    if(!stillOpen())return;
    if(!matchesPreview()){alert.hidden=false;return}
-   activePrint=makePreview(draft,audience);activePrint.classList.add('wb-print-area');activePrint.prepend(deliverySource(draft,audience));
+   activePrint=makePreview(draft);activePrint.classList.add('wb-print-area');activePrint.prepend(deliverySource(draft,audience,draft.includeNotes));
    document.body.append(activePrint);
    const files=await Promise.allSettled(assets(draft).map(a=>photoUrl(a.id)));
    if(!activePrint||!stillOpen()){clearPrint();return}
@@ -518,9 +526,24 @@ async function openPreview(audience){
   }catch(error){clearPrint();throw error}
   finally{print.disabled=false}
  });
- const word=draft.me.owner?button('下载 Word（DOCX）',()=>getDocx(draft,audience,source,alert,word),'wb-primary'):null;
- box.append(source,alert,row(button('返回交付选项',deliveryMenu),print,word),
-  p('打印保留页面版式。Word 包含可编辑的文字、表格、镜头清单和素材图注。'),makePreview(draft,audience));
+ const word=state.me.owner?button('下载 Word（DOCX）',()=>getDocx(draft,audience,source,alert,word),'wb-primary'):null;
+ const options=[];
+ if(audience==='client')options.push(p('保留地点、地址与拍摄通告中的原定时段。此稿省略场地许可字段。'),
+  p('场地联系人、预算与自写附页沿用原稿，客户稿的披露范围待定。发送前请核对。'));
+ if(audience==='client'||audience==='assistant')options.push(p(deliveryReviewHint,'wb-hint'));
+ if(audience==='assistant'){
+  const toggle=field('包含内部批注');toggle.type='checkbox';toggle.checked=draft.includeNotes;
+  toggle.onchange=()=>{
+   const requested=toggle.checked;toggle.checked=draft.includeNotes;
+   const controls=[toggle,print,word].filter(control=>control&&!control.disabled);
+   for(const control of controls)control.disabled=true;
+   const previous={project:draft.project,document:draft.document,revision:draft.revision,alert};
+   void openPreview(audience,requested,previous).catch(fail).finally(()=>{for(const control of controls)control.disabled=false});
+  };
+  options.push(labeled('包含内部批注',toggle));
+ }
+ box.append(source,alert,...options,row(button('返回交付选项',deliveryMenu),print,word),
+  p('打印保留页面版式。Word 包含可编辑的文字、表格、镜头清单和素材图注。'),makePreview(draft));
 }
 window.addEventListener('afterprint',clearPrint);
 async function getDocx(draft,audience,source,alert,control){
@@ -529,7 +552,7 @@ async function getDocx(draft,audience,source,alert,control){
  try{
   if(!await flush()||session!==owner||!source.isConnected||!$('panel').open)return;
   if(!Number.isSafeInteger(draft.revision))throw new Error('暂时无法核对项目修订，请重新预览。');
-  const query=new URLSearchParams({project:draft.project,document:draft.document,revision:draft.revision,audience});
+  const query=new URLSearchParams({project:draft.project,document:draft.document,revision:draft.revision,audience,includeNotes:draft.includeNotes===true});
   const bytes=await api('workbench/docx?'+query,undefined,true);
   if(session!==owner||!source.isConnected||!$('panel').open)return;
   const href=URL.createObjectURL(bytes),link=text('a');link.href=href;
@@ -543,10 +566,10 @@ async function getDocx(draft,audience,source,alert,control){
 function deliveryMenu(){
  const draft=state,box=modal('交付与审阅'),direct=draft.me.owner&&!editor?.dirty;
  const source=deliverySource(draft,direct?'clean':null),alert=deliveryAlert(deliveryChanged,'clean');
- box.append(source,alert,row(button('干净交付预览',()=>openPreview('clean'),'wb-primary'),button('客户稿预览',()=>openPreview('client')),button('含批注审阅预览',()=>openPreview('review'))),
-  p('打印保留页面版式。Word 提供文字、表格、镜头清单和素材图注。内部批注只随含批注审阅稿输出。'));
+ box.append(source,alert,row(button('干净交付预览',()=>openPreview('clean')),button('客户稿预览',()=>openPreview('client'),'wb-primary'),button('现场助理通告预览',()=>openPreview('assistant')),button('含批注审阅预览',()=>openPreview('review'))),
+  p('通用完整稿保留场地许可，不含内部批注。发给客户前可打开客户稿预览核对。'));
  if(!draft.me.owner)return;
- const word=button('下载 Word（DOCX）',()=>direct?getDocx(draft,'clean',source,alert,word):openPreview('clean'));
+ const word=button('下载通用完整稿 Word（DOCX）',()=>direct?getDocx(draft,'clean',source,alert,word):openPreview('clean'));
  box.append(row(word,button('生成单机恢复副本',async()=>{if(!await flush())return;const x=await api('export',{});tell('已保存到托管电脑的 exports / '+x.folder)})));
 }
 $('people').onclick=manage;$('deliver').onclick=deliveryMenu;$('save').onclick=()=>void flush().catch(fail);$('home').onclick=e=>{if(!session)return;e.preventDefault();void navigate('list').catch(fail)};

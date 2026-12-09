@@ -83,9 +83,22 @@ public sealed class PlanningSummaryCanvasSnapshotTests
         await fixture.Vm.LoadAsync(fixture.Id);var path=Path.Combine(Root,"snapshot-placeholders.docx");var result=await fixture.Vm.ExportPlanningSummaryDocxAsync(path);Assert.IsNotNull(result);Assert.AreEqual(4,result.Warnings.Count);
         using(var package=WordprocessingDocument.Open(path,false))
         {
-            Assert.IsEmpty(package.MainDocumentPart!.ImageParts);var text=package.MainDocumentPart.Document.Body!.InnerText;
-            foreach(var id in ids.Take(4))StringAssert.Contains(text,id.ToString());
-            Assert.AreEqual(4,text.Split("[画布固定快照未呈现：").Length-1);StringAssert.Contains(text,"未读取当前画布");Assert.IsEmpty(new OpenXmlValidator().Validate(package));
+            Assert.IsEmpty(package.MainDocumentPart!.ImageParts);
+            var paragraphs = package.MainDocumentPart.Document.Body!.Elements<W.Paragraph>().Select(paragraph => paragraph.InnerText).ToArray();
+            var contentStart = Array.IndexOf(paragraphs, "15 文档内容");
+            var footerStart = Array.IndexOf(paragraphs, WarningHeading);
+            Assert.IsTrue(contentStart >= 0 && footerStart > contentStart);
+            var inlineWarnings = paragraphs[contentStart..footerStart].Where(text => text.StartsWith("[画布固定快照未呈现：", StringComparison.Ordinal)).ToArray();
+            CollectionAssert.AreEqual(result.Warnings.ToArray(), inlineWarnings);
+            var reasons = new[] { "未保存PNG预览", "PNG编码已损坏", "不是支持的PNG", "超过单图4194304像素预算" };
+            for (var index = 0; index < reasons.Length; index++)
+            {
+                StringAssert.Contains(inlineWarnings[index], ids[index].ToString());
+                StringAssert.Contains(inlineWarnings[index], reasons[index]);
+                StringAssert.Contains(inlineWarnings[index], "未读取当前画布、源照片或其他版本替代");
+            }
+            CollectionAssert.AreEqual(new[] { WarningHeading, "共 4 项，详情见正文对应位置。" }, paragraphs[footerStart..]);
+            Assert.IsEmpty(new OpenXmlValidator().Validate(package));
         }
         var tooLarge=basis with{PreviewPngBase64=values[4]};Assert.ThrowsExactly<InvalidDataException>(()=>PlanningSummaryOwnedImage.ReadSnapshot(tooLarge,fixture.Id,400,500));
         var entry=new PlanningSummaryEntry("编码超预算的既有快照",[]){CanvasRevision=tooLarge};var projection=new PlanningReadableSummary(fixture.Id,fixture.Vm.PlanningDocumentId,[new("文档内容",[entry])]);
@@ -166,22 +179,75 @@ public sealed class PlanningSummaryCanvasSnapshotTests
         StringAssert.Contains(dialogs.Infos.Single(),"4项图片/固定快照警告");CollectionAssert.AreEqual(before,File.ReadAllBytes(source));Assert.IsEmpty(new OpenXmlValidator().Validate(package));
     });
     [TestMethod]
-    public Task DeferredSnapshotWarningsMatchPlaceholdersReturnedWarningsAndDocxSummary()=>RunSta(async()=>
+    public Task DeferredSnapshotWarningStaysAtItsLocationAndOnlyCountIsRepeatedInFooter()=>RunSta(async()=>
     {
         EnsureTestApplication();Directory.CreateDirectory(Root);using var fixture=await PlanningFoundationWpfTests.Fixture.Create();await fixture.Vm.LoadAsync(fixture.Id);fixture.Vm.DocumentTitle="延迟警告一致性";Assert.IsTrue(await fixture.Vm.FlushAsync());
         var broken=Revision(fixture.Id,Guid.NewGuid(),Png(24,18,0),24,18,1) with{PreviewPngBase64="invalid base64"};await fixture.Planning.AppendCanvasRevisionAsync(fixture.Id,fixture.Vm.PlanningDocumentId!.Value,broken);await fixture.Vm.LoadAsync(fixture.Id);
-        var path=Path.Combine(Root,"deferred-warning-summary.docx");var dialogs=await ExportViaView(fixture,path);var result=await fixture.Vm.ExportPlanningSummaryDocxAsync(Path.Combine(Root,"deferred-warning-result.docx"));Assert.IsNotNull(result);Assert.AreEqual(1,result.Warnings.Count);
-        using var package=WordprocessingDocument.Open(path,false);var text=package.MainDocumentPart!.Document.Body!.InnerText;var marker="导出警告（保留原资料，不替换源文件）";
-        await File.WriteAllTextAsync(Path.Combine(Root,"DEFERRED_WARNING_REPRO.json"),JsonSerializer.Serialize(new{returnedWarnings=result.Warnings.Count,placeholderCount=text.Split("[画布固定快照未呈现：").Length-1,hasAggregate=text.Contains(marker)},new JsonSerializerOptions{WriteIndented=true}));
-        StringAssert.Contains(text,marker);var parts=text.Split(marker);Assert.AreEqual(2,parts.Length);StringAssert.Contains(parts[0],result.Warnings[0]);StringAssert.Contains(parts[1],result.Warnings[0]);Assert.AreEqual(2,text.Split(result.Warnings[0]).Length-1);StringAssert.Contains(dialogs.Infos.Single(),"1项图片/固定快照警告");Assert.IsNotNull(package.MainDocumentPart.Document.Body.Elements<W.Paragraph>().Single(paragraph=>paragraph.InnerText==marker).ParagraphProperties?.KeepNext);
+        var path=Path.Combine(Root,"deferred-warning-summary.docx");
+        var dialogs=await ExportViaView(fixture,path,view=>
+        {
+            var modal=(Panel)view.FindName("ModalContent");
+            Assert.IsTrue(modal.Children.OfType<TextBlock>().Any(text=>text.Text.Contains("固定画布快照在生成 Word 时载入并校验")));
+            var paper=modal.Children.OfType<Border>().Select(border=>border.Child).OfType<FlowDocumentScrollViewer>().Single().Document;
+            var previewText=new TextRange(paper.ContentStart,paper.ContentEnd).Text;
+            Assert.DoesNotContain("[画布固定快照未呈现：",previewText);
+        });
+        var result=await fixture.Vm.ExportPlanningSummaryDocxAsync(Path.Combine(Root,"deferred-warning-result.docx"));Assert.IsNotNull(result);Assert.AreEqual(1,result.Warnings.Count);
+        using var package=WordprocessingDocument.Open(path,false);var body=package.MainDocumentPart!.Document.Body!;
+        var parts=body.InnerText.Split(WarningHeading);Assert.AreEqual(2,parts.Length);
+        StringAssert.Contains(parts[0],result.Warnings[0]);Assert.AreEqual("共 1 项，详情见正文对应位置。",parts[1]);
+        Assert.AreEqual(1,body.InnerText.Split(result.Warnings[0]).Length-1);StringAssert.Contains(dialogs.Infos.Single(),"1项图片/固定快照警告");
+        Assert.IsNotNull(body.Elements<W.Paragraph>().Single(paragraph=>paragraph.InnerText==WarningHeading).ParagraphProperties?.KeepNext);
+        var reopened=PlanningDocxAdapter.Import(path).Document;
+        var reopenedText=new TextRange(reopened.ContentStart,reopened.ContentEnd).Text;
+        Assert.AreEqual(1,reopenedText.Split(result.Warnings[0]).Length-1);
     });
-    private static async Task<SnapshotDialogs> ExportViaView(PlanningFoundationWpfTests.Fixture fixture,string path)
+
+    private const string WarningHeading = "导出警告（保留原资料，不替换源文件）";
+
+    [TestMethod]
+    public Task WarningWithoutBodyPositionIsReportedOnceInFooterAlongsideCountOfLocatedWarnings()=>RunSta(async()=>
+    {
+        EnsureTestApplication();
+        using var fixture=await PlanningFoundationWpfTests.Fixture.Create();
+        await fixture.Vm.LoadAsync(fixture.Id);
+        var image=PlanningDocumentImages.Copy(fixture.Vm.DocumentImageDirectory,fixture.Vm.PlanningDocumentId!.Value,
+            Png(24,18,0),null,"光标","缺正文位置的测试图","保留项目图片",0);
+        var rich=new FlowDocument(new Paragraph(new Run("这里没有图片插入标记")));
+        var layout=PlanningDocumentLayout.Capture(rich,new(),[]) with { Images=[image] };
+        fixture.Vm.SaveRichText(PlanningDocumentImages.Serialize(rich),new TextRange(rich.ContentStart,rich.ContentEnd).Text,layout);
+        Assert.IsTrue(await fixture.Vm.FlushAsync());
+        var broken=Revision(fixture.Id,Guid.NewGuid(),Png(24,18,0),24,18,1) with { PreviewPngBase64="invalid base64" };
+        await fixture.Planning.AppendCanvasRevisionAsync(fixture.Id,fixture.Vm.PlanningDocumentId!.Value,broken);
+        await fixture.Vm.LoadAsync(fixture.Id);
+
+        Directory.CreateDirectory(Root);
+        var path=Path.Combine(Root,"mixed-warnings.docx");
+        var dialogs=await ExportViaView(fixture,path);
+        var reopened=PlanningDocxAdapter.Import(path).Document;
+        var text=new TextRange(reopened.ContentStart,reopened.ContentEnd).Text;
+        var sections=text.Split(WarningHeading);
+        Assert.AreEqual(2,sections.Length);
+        var unplaced=$"文档图片 {image.DocumentImageId:D}（缺正文位置的测试图）没有匹配正文位置；未擅自追加图片。";
+        StringAssert.Contains(sections[0],$"[画布固定快照未呈现：版本 {broken.RevisionId:D}");
+        Assert.DoesNotContain("[画布固定快照未呈现：",sections[1]);
+        Assert.DoesNotContain(unplaced,sections[0]);
+        StringAssert.Contains(sections[1],"共 2 项。其中 1 项见正文对应位置，其余 1 项如下。");
+        StringAssert.Contains(sections[1],unplaced);
+        Assert.AreEqual(1,text.Split(unplaced).Length-1);
+        StringAssert.Contains(dialogs.Infos.Single(),"2项图片/固定快照警告");
+        using var package=WordprocessingDocument.Open(path,false);
+        Assert.IsEmpty(new OpenXmlValidator().Validate(package));
+    });
+    private static async Task<SnapshotDialogs> ExportViaView(PlanningFoundationWpfTests.Fixture fixture,string path,
+        Action<RAWSelectionAssistant.Views.PlanningCenterView>? beforeExport=null)
     {
         var dialogs=new SnapshotDialogs{Output=path};var viewModel=new RAWSelectionAssistant.ViewModels.PlanningCenterViewModel(fixture.Projects,fixture.Bookings,dialogs,fixture.Shots,fixture.Planning);await viewModel.LoadAsync(fixture.Id);
         var view=new RAWSelectionAssistant.Views.PlanningCenterView{DataContext=viewModel};view.Measure(new Size(1400,900));view.Arrange(new Rect(0,0,1400,900));view.UpdateLayout();
         try
         {
             await PlanningSummaryExportTests.OpenLocalDeliveryPreview(view,"ExportPlanningSummaryFromViewAsync");
+            beforeExport?.Invoke(view);
             PlanningSummaryExportTests.ClickLocalExport(view);
             Assert.IsEmpty(dialogs.Errors);Assert.IsTrue(File.Exists(path));return dialogs;
         }
