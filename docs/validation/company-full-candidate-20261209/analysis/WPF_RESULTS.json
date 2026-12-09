@@ -1,0 +1,53 @@
+{
+  "sourceCommit": "18ec6035dd7a7b004584d38f27a416aa79bcaaa1",
+  "filter": "FullyQualifiedName~DarkroomSplitGestureTests|FullyQualifiedName~CustomerConfirmedRenderTests|FullyQualifiedName~ExposureBrushPreviewReadinessTests|FullyQualifiedName~ExposureBrushShapeTests|FullyQualifiedName~BrushAndCompareShortcutHaveSingleNonConflictingMeaning",
+  "scope": "WPF TestHost, isolated temporary projects. Divider hit, lost capture, independent edge presses, released pointer, pan and exact rendered left/right colors. Customer controls and confirmed variant pixels after edit/reopen/retry. Separate product EXE replay is required for OS mouse capture.",
+  "runs": [
+    {
+      "build": "Release default",
+      "passed": [
+        "CustomerSeesActiveEditAndReceivesThosePixelsAfterSameIdEditAndReopen",
+        "FilmstripAndPhotoDetailsIdentifyTheFrozenEditIndependentlyOfManualChecks",
+        "FailedCustomerExportRetriesOriginalConfirmationButRejectsChangedSnapshotWithSameId",
+        "CustomerExportRejectsMissingConfirmedPhotoAndDoesNotUseManualSelectionForEmptyResult",
+        "DefaultPageDragsOnlyTheDividerAndReleasesIt",
+        "ChangedExposureRejectsPointerOnOldOrInteractiveFrameUntilRefinedImageIsDrawn",
+        "BrushAndCompareShortcutHaveSingleNonConflictingMeaning"
+      ],
+      "skipped": [
+        "StrokeHasExpectedMaskExposureHistoryAndReopenedFrame (\"collar\")",
+        "StrokeHasExpectedMaskExposureHistoryAndReopenedFrame (\"self-crossing\")",
+        "StrokeHasExpectedMaskExposureHistoryAndReopenedFrame (\"overlap\")",
+        "StrokeHasExpectedMaskExposureHistoryAndReopenedFrame (\"local-erase\")"
+      ],
+      "skippedReason": "New brush authoring disabled by default; eraser requires WholeAppDiagnosticBuild.",
+      "testLogSha256": "9e1c355960625151272b54035fa5f409e78e4dce0cf14b045dd782d2264c359f",
+      "testAssemblySha256": "2d1f203a733897b85bc429ab6efae997b69e0aa1cace81deb9fa5eca338ad82e",
+      "appDllSha256": "02e805899f662f877208558d6396ffcf54c1f03f3dd6422afa75069122f711c8",
+      "coreSha256": "5d3d64a0c7c2071635b78217e6bd27f305b34771eed384598fc7eb7137c81259"
+    },
+    {
+      "build": "Release ExposureBrushCandidateBuild=true",
+      "passed": [
+        "CustomerSeesActiveEditAndReceivesThosePixelsAfterSameIdEditAndReopen",
+        "FilmstripAndPhotoDetailsIdentifyTheFrozenEditIndependentlyOfManualChecks",
+        "FailedCustomerExportRetriesOriginalConfirmationButRejectsChangedSnapshotWithSameId",
+        "CustomerExportRejectsMissingConfirmedPhotoAndDoesNotUseManualSelectionForEmptyResult",
+        "DefaultPageDragsOnlyTheDividerAndReleasesIt",
+        "ChangedExposureRejectsPointerOnOldOrInteractiveFrameUntilRefinedImageIsDrawn",
+        "StrokeHasExpectedMaskExposureHistoryAndReopenedFrame (\"collar\")",
+        "StrokeHasExpectedMaskExposureHistoryAndReopenedFrame (\"self-crossing\")",
+        "StrokeHasExpectedMaskExposureHistoryAndReopenedFrame (\"overlap\")",
+        "BrushAndCompareShortcutHaveSingleNonConflictingMeaning"
+      ],
+      "skipped": [
+        "StrokeHasExpectedMaskExposureHistoryAndReopenedFrame (\"local-erase\")"
+      ],
+      "skippedReason": "New brush authoring disabled by default; eraser requires WholeAppDiagnosticBuild.",
+      "testLogSha256": "56ec575e1847623982e85aeb4fa198a7cfbee8a9af3f357c36e3157dfe1d8fd3",
+      "testAssemblySha256": "c8a401cfd862bdb8e616d973a7c2495a10ec55ab42d747834b2232091104d0a9",
+      "appDllSha256": "405085dc42a08d6664854f9b171a8a774951ab0f9ea965e4b76e4be9e7284f88",
+      "coreSha256": "d970ad23a846e5552028a064d7bffd3042a229af4d4b15c06456457932d850e4"
+    }
+  ]
+}

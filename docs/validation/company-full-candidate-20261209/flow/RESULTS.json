@@ -1,0 +1,801 @@
+{
+  "mode": "candidate",
+  "workflowProjectId": "e91cdf35-967d-493f-9fb6-2ff5c2175a32",
+  "albumId": "221cae45-3579-4b24-9430-73b89a1718e6",
+  "selectionVersion": 1,
+  "revision": 5,
+  "confirmedAtUtc": "2026-12-09T06:15:22.6942718+00:00",
+  "browser": "158.0.8127.108",
+  "realPhone": false,
+  "targets": {
+    "A": {
+      "targetId": "5a8369d6-c443-452d-a659-fe73014093fd",
+      "assetId": "37d67e48-cd5c-4392-9b5f-f0ba4fc21e1a",
+      "libraryId": "21f23759-7cd0-4aa9-aa09-87a1d96f97ba",
+      "sourceSHA256": "43b8214e30a2bab09ccf9ec262a52ea98eed857dee214c7ffc495c5a15ef52d5",
+      "rating": 4,
+      "publishedVersionId": "4f93804c-ea2a-465b-ad56-7093664bae72",
+      "imageId": "9ec55417-11ce-4275-bde3-9e0daa0bc77c",
+      "selected": false,
+      "preparedDecodedRGB": "b3a1c39c2a385e70ed32e18818533da918be178fb1c3697b59b40e3542e2120d",
+      "browserDecodedRGB": "8eb53ca5514538a04c11d76075fdbb076d45a9d5ea726395341abf01c9241f95",
+      "browserEncodedSHA256": "266b0a8afe640130e1d1f187e5ec5a653d10760a98b3cc6bffa7d3e4c082a003"
+    },
+    "B": {
+      "targetId": "ea4453c7-ed93-431c-92d0-362116d1a437",
+      "assetId": "bca22d71-e332-46a6-8a3e-db7eacd06e76",
+      "libraryId": "21f23759-7cd0-4aa9-aa09-87a1d96f97ba",
+      "sourceSHA256": "0215dabebc3b7a3b7d3b3e7a22762c63c21d1cda209196041b3cce47d614ca72",
+      "rating": 2,
+      "publishedVersionId": "eacfdaf5-6d1e-4990-88aa-17510380ed75",
+      "imageId": "76ee2516-ca11-4cde-92fd-610f11a5440b",
+      "selected": true,
+      "preparedDecodedRGB": "a154e2b5e33ef23bf24f20dd39972b69a9a4b4686ad920846c2e140c76864b99",
+      "browserDecodedRGB": "13a59981902aac694df3264518dabe5b63946c01f9acefbf082f389025ba9b6b",
+      "browserEncodedSHA256": "4c7b9c89ecf48c6f138ee4e07f999511a43ea008b5bf77a5f8d5842beb767553"
+    }
+  },
+  "browserMeanAbsoluteErrors": {
+    "A": {
+      "toExpected": 0.178139,
+      "toOther": 108.547604
+    },
+    "B": {
+      "toExpected": 0.155346,
+      "toOther": 70.719883
+    }
+  },
+  "sourceMeanAbsoluteDifference": 87.314954,
+  "approvedVersionId": "eacfdaf5-6d1e-4990-88aa-17510380ed75",
+  "approvedExposureEV": 1.25,
+  "confirmedRecipeSHA256": "1f2e06f0b3381f3b2bc0bab7369320f0100f1f8cc48a01fbf5752075622d67f8",
+  "currentMainVersionId": "a2594a89-d437-4bf0-8b90-089bd680dd6f",
+  "currentMainExposureEV": -1.5,
+  "controlMeanAbsoluteDifference": 70.719818,
+  "manualChecksAfterChange": [
+    "A"
+  ],
+  "confirmedPhotos": [
+    "B"
+  ],
+  "ui": {
+    "first": {
+      "badgeOnA": false,
+      "badgeOnB": true,
+      "matchesFrozenSourceNameAndExposure": true
+    },
+    "reopen": {
+      "badgeOnA": false,
+      "badgeOnB": true,
+      "matchesFrozenSourceNameAndExposure": true
+    }
+  },
+  "outputs": {
+    "approved-control": {
+      "taskId": "49e92d48-b78c-4a2e-9461-e64aa13550c4",
+      "editVersionId": "eacfdaf5-6d1e-4990-88aa-17510380ed75",
+      "assetId": "bca22d71-e332-46a6-8a3e-db7eacd06e76",
+      "size": [
+        960,
+        640
+      ],
+      "encodedSHA256": "5058bf9892620481ed02422ef8863dcd57565ded887e18c4d39fcacbe77cff0f",
+      "decodedRGB": "ef39ee932c4963f50a36da43dde55b541362f23149c2ef5275bfc088a0edcc49",
+      "adjustmentFingerprint": "74fe4d202c37dec25f138532ee7aa024e251b2980123f7dc7001317e40f82170"
+    },
+    "current-control": {
+      "taskId": "5136f191-3624-440a-aec1-f32e82584890",
+      "editVersionId": "a2594a89-d437-4bf0-8b90-089bd680dd6f",
+      "assetId": "bca22d71-e332-46a6-8a3e-db7eacd06e76",
+      "size": [
+        960,
+        640
+      ],
+      "encodedSHA256": "d8480dfbaa9b6fe95aa87acb66dc45d2fcc8e4bdd730bca3b052c6a59ca5965a",
+      "decodedRGB": "e0e4d1b436a3282d3a86baf5acf3711513b43059e109e10df7839d8f084ec50f",
+      "adjustmentFingerprint": "3d798134551c8427b7e018fd6bb7ec1599000c937824afbaa622f6d8e9b14bf7"
+    },
+    "first": {
+      "taskId": "b76ab0f4-0e8b-434e-bc97-b0ada030c7cb",
+      "editVersionId": "eacfdaf5-6d1e-4990-88aa-17510380ed75",
+      "assetId": "bca22d71-e332-46a6-8a3e-db7eacd06e76",
+      "size": [
+        960,
+        640
+      ],
+      "encodedSHA256": "5058bf9892620481ed02422ef8863dcd57565ded887e18c4d39fcacbe77cff0f",
+      "decodedRGB": "ef39ee932c4963f50a36da43dde55b541362f23149c2ef5275bfc088a0edcc49",
+      "adjustmentFingerprint": "1f2e06f0b3381f3b2bc0bab7369320f0100f1f8cc48a01fbf5752075622d67f8",
+      "maeToApproved": 0,
+      "maeToCurrent": 70.719818
+    },
+    "second": {
+      "taskId": "22256ccc-2dbc-4058-a8cb-aae65e64ec20",
+      "editVersionId": "eacfdaf5-6d1e-4990-88aa-17510380ed75",
+      "assetId": "bca22d71-e332-46a6-8a3e-db7eacd06e76",
+      "size": [
+        960,
+        640
+      ],
+      "encodedSHA256": "5058bf9892620481ed02422ef8863dcd57565ded887e18c4d39fcacbe77cff0f",
+      "decodedRGB": "ef39ee932c4963f50a36da43dde55b541362f23149c2ef5275bfc088a0edcc49",
+      "adjustmentFingerprint": "1f2e06f0b3381f3b2bc0bab7369320f0100f1f8cc48a01fbf5752075622d67f8",
+      "maeToApproved": 0,
+      "maeToCurrent": 70.719818
+    }
+  },
+  "guards": {
+    "first": {
+      "Id": 33152,
+      "version": "2.3.0+18ec6035dd7a7b004584d38f27a416aa79bcaaa1",
+      "exeSha256": "a7c973f872e4a2a207d263ae753349d21b8d99246a60a257981ef260d59b8c8d",
+      "dllSha256": "2e3e708d0ae1e6ed0df10a145d582c5fc8df2ec44f3a564934ae6e068fc37387",
+      "coreSha256": "8b8fcf181a93b36c9f2520a236aca1cb231d0617866f4470688045bc12495647",
+      "samples": 2048,
+      "peakPrivateBytes": 554033152,
+      "osPeakWorkingSetBytes": 575496192,
+      "stop": false,
+      "ExitCode": 0
+    },
+    "reopen": {
+      "Id": 30148,
+      "version": "2.3.0+18ec6035dd7a7b004584d38f27a416aa79bcaaa1",
+      "exeSha256": "a7c973f872e4a2a207d263ae753349d21b8d99246a60a257981ef260d59b8c8d",
+      "dllSha256": "2e3e708d0ae1e6ed0df10a145d582c5fc8df2ec44f3a564934ae6e068fc37387",
+      "coreSha256": "8b8fcf181a93b36c9f2520a236aca1cb231d0617866f4470688045bc12495647",
+      "samples": 356,
+      "peakPrivateBytes": 444358656,
+      "osPeakWorkingSetBytes": 466337792,
+      "stop": false,
+      "ExitCode": 0
+    }
+  },
+  "matchesPriorOrdinaryControls": {
+    "reference": "company-confirmed-edit-20261208/DELIVERY_RESULTS.json",
+    "sameSourceBytes": true,
+    "approvedBDecodedRgbExact": true,
+    "darkMainBDecodedRgbExact": true
+  },
+  "brightEdit": {
+    "initialEV": 0,
+    "savedEV": 1.25,
+    "uiControl": "CompactStudioSlider-BasicTone-exposure",
+    "recipeOnPublicationMatchesEdit": true
+  },
+  "ordinaryWindowSplit": {
+    "appPid": 33152,
+    "imageId": "76ee2516-ca11-4cde-92fd-610f11a5440b",
+    "editVersionId": "eacfdaf5-6d1e-4990-88aa-17510380ed75",
+    "sourceSize": [
+      960,
+      640
+    ],
+    "modeBefore": "仿色结果",
+    "originalRgb": [
+      [
+        17,
+        77,
+        137
+      ],
+      [
+        34,
+        145,
+        156
+      ],
+      [
+        34,
+        145,
+        156
+      ],
+      [
+        34,
+        145,
+        156
+      ],
+      [
+        34,
+        145,
+        156
+      ],
+      [
+        17,
+        77,
+        137
+      ]
+    ],
+    "adjustedRgb": [
+      [
+        29,
+        112,
+        194
+      ],
+      [
+        47,
+        189,
+        203
+      ],
+      [
+        47,
+        189,
+        203
+      ],
+      [
+        47,
+        189,
+        203
+      ],
+      [
+        47,
+        189,
+        203
+      ],
+      [
+        29,
+        112,
+        194
+      ]
+    ],
+    "probes": [
+      [
+        0.19,
+        0.33
+      ],
+      [
+        0.27,
+        0.53
+      ],
+      [
+        0.37,
+        0.67
+      ],
+      [
+        0.63,
+        0.37
+      ],
+      [
+        0.74,
+        0.51
+      ],
+      [
+        0.83,
+        0.64
+      ]
+    ],
+    "checkpoints": {
+      "middle": {
+        "position": 0.5,
+        "drawnLineDip": 482,
+        "captured": false,
+        "panDip": [
+          0,
+          0
+        ],
+        "rgb": [
+          [
+            17,
+            77,
+            137
+          ],
+          [
+            34,
+            145,
+            156
+          ],
+          [
+            34,
+            145,
+            156
+          ],
+          [
+            47,
+            189,
+            203
+          ],
+          [
+            47,
+            189,
+            203
+          ],
+          [
+            29,
+            112,
+            194
+          ]
+        ]
+      },
+      "to-left-down": {
+        "position": 0.5,
+        "drawnLineDip": 482,
+        "captured": true,
+        "panDip": [
+          0,
+          0
+        ],
+        "rgb": [
+          [
+            17,
+            77,
+            137
+          ],
+          [
+            34,
+            145,
+            156
+          ],
+          [
+            34,
+            145,
+            156
+          ],
+          [
+            47,
+            189,
+            203
+          ],
+          [
+            47,
+            189,
+            203
+          ],
+          [
+            29,
+            112,
+            194
+          ]
+        ]
+      },
+      "to-left-held": {
+        "position": 0,
+        "drawnLineDip": 0,
+        "captured": true,
+        "panDip": [
+          0,
+          0
+        ],
+        "rgb": [
+          [
+            29,
+            112,
+            194
+          ],
+          [
+            47,
+            189,
+            203
+          ],
+          [
+            47,
+            189,
+            203
+          ],
+          [
+            47,
+            189,
+            203
+          ],
+          [
+            47,
+            189,
+            203
+          ],
+          [
+            29,
+            112,
+            194
+          ]
+        ]
+      },
+      "to-left-up": {
+        "position": 0,
+        "drawnLineDip": 0,
+        "captured": false,
+        "panDip": [
+          0,
+          0
+        ],
+        "rgb": [
+          [
+            29,
+            112,
+            194
+          ],
+          [
+            47,
+            189,
+            203
+          ],
+          [
+            47,
+            189,
+            203
+          ],
+          [
+            47,
+            189,
+            203
+          ],
+          [
+            47,
+            189,
+            203
+          ],
+          [
+            29,
+            112,
+            194
+          ]
+        ]
+      },
+      "to-left-empty": {
+        "position": 0,
+        "drawnLineDip": 0,
+        "captured": false,
+        "panDip": [
+          0,
+          0
+        ],
+        "rgb": [
+          [
+            29,
+            112,
+            194
+          ],
+          [
+            47,
+            189,
+            203
+          ],
+          [
+            47,
+            189,
+            203
+          ],
+          [
+            47,
+            189,
+            203
+          ],
+          [
+            47,
+            189,
+            203
+          ],
+          [
+            29,
+            112,
+            194
+          ]
+        ]
+      },
+      "to-right-down": {
+        "position": 0,
+        "drawnLineDip": 0,
+        "captured": true,
+        "panDip": [
+          0,
+          0
+        ],
+        "rgb": [
+          [
+            29,
+            112,
+            194
+          ],
+          [
+            47,
+            189,
+            203
+          ],
+          [
+            47,
+            189,
+            203
+          ],
+          [
+            47,
+            189,
+            203
+          ],
+          [
+            47,
+            189,
+            203
+          ],
+          [
+            29,
+            112,
+            194
+          ]
+        ]
+      },
+      "to-right-held": {
+        "position": 1,
+        "drawnLineDip": 964,
+        "captured": true,
+        "panDip": [
+          0,
+          0
+        ],
+        "rgb": [
+          [
+            17,
+            77,
+            137
+          ],
+          [
+            34,
+            145,
+            156
+          ],
+          [
+            34,
+            145,
+            156
+          ],
+          [
+            34,
+            145,
+            156
+          ],
+          [
+            34,
+            145,
+            156
+          ],
+          [
+            17,
+            77,
+            137
+          ]
+        ]
+      },
+      "to-right-up": {
+        "position": 1,
+        "drawnLineDip": 964,
+        "captured": false,
+        "panDip": [
+          0,
+          0
+        ],
+        "rgb": [
+          [
+            17,
+            77,
+            137
+          ],
+          [
+            34,
+            145,
+            156
+          ],
+          [
+            34,
+            145,
+            156
+          ],
+          [
+            34,
+            145,
+            156
+          ],
+          [
+            34,
+            145,
+            156
+          ],
+          [
+            17,
+            77,
+            137
+          ]
+        ]
+      },
+      "to-right-empty": {
+        "position": 1,
+        "drawnLineDip": 964,
+        "captured": false,
+        "panDip": [
+          0,
+          0
+        ],
+        "rgb": [
+          [
+            17,
+            77,
+            137
+          ],
+          [
+            34,
+            145,
+            156
+          ],
+          [
+            34,
+            145,
+            156
+          ],
+          [
+            34,
+            145,
+            156
+          ],
+          [
+            34,
+            145,
+            156
+          ],
+          [
+            17,
+            77,
+            137
+          ]
+        ]
+      },
+      "to-center-down": {
+        "position": 1,
+        "drawnLineDip": 964,
+        "captured": true,
+        "panDip": [
+          0,
+          0
+        ],
+        "rgb": [
+          [
+            17,
+            77,
+            137
+          ],
+          [
+            34,
+            145,
+            156
+          ],
+          [
+            34,
+            145,
+            156
+          ],
+          [
+            34,
+            145,
+            156
+          ],
+          [
+            34,
+            145,
+            156
+          ],
+          [
+            17,
+            77,
+            137
+          ]
+        ]
+      },
+      "to-center-held": {
+        "position": 0.5,
+        "drawnLineDip": 482,
+        "captured": true,
+        "panDip": [
+          0,
+          0
+        ],
+        "rgb": [
+          [
+            17,
+            77,
+            137
+          ],
+          [
+            34,
+            145,
+            156
+          ],
+          [
+            34,
+            145,
+            156
+          ],
+          [
+            47,
+            189,
+            203
+          ],
+          [
+            47,
+            189,
+            203
+          ],
+          [
+            29,
+            112,
+            194
+          ]
+        ]
+      },
+      "to-center-up": {
+        "position": 0.5,
+        "drawnLineDip": 482,
+        "captured": false,
+        "panDip": [
+          0,
+          0
+        ],
+        "rgb": [
+          [
+            17,
+            77,
+            137
+          ],
+          [
+            34,
+            145,
+            156
+          ],
+          [
+            34,
+            145,
+            156
+          ],
+          [
+            47,
+            189,
+            203
+          ],
+          [
+            47,
+            189,
+            203
+          ],
+          [
+            29,
+            112,
+            194
+          ]
+        ]
+      },
+      "to-center-empty": {
+        "position": 0.5,
+        "drawnLineDip": 482,
+        "captured": false,
+        "panDip": [
+          0,
+          0
+        ],
+        "rgb": [
+          [
+            17,
+            77,
+            137
+          ],
+          [
+            34,
+            145,
+            156
+          ],
+          [
+            34,
+            145,
+            156
+          ],
+          [
+            47,
+            189,
+            203
+          ],
+          [
+            47,
+            189,
+            203
+          ],
+          [
+            29,
+            112,
+            194
+          ]
+        ]
+      }
+    }
+  },
+  "persistedControl": "customer B bright, main B dark, manual A only"
+}

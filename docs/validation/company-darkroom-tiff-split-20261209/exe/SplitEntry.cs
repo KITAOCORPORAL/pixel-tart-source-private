@@ -106,8 +106,8 @@ internal static partial class Driver
                 exe=Hash(executable),dll=Hash(Path.ChangeExtension(executable,".dll")),core=Hash(Path.Combine(start.WorkingDirectory,"RAWSelectionAssistant.Core.dll"))});
             Bind("ordinary");Ensure(SetWindowPos(own,0,-12,-12,0,0,0x1|0x4|0x10),"position private window");
             Mark("fit");InvokeVis("适应",ControlType.Button);Thread.Sleep(500);Snap("fit");
-            bool committed = FileVersionInfo.GetVersionInfo(executable).ProductVersion == "2.3.0+c8e23e3af20c999656406edf968e258a1dce4db8";
-            if(committed)
+            bool captureFit = File.Exists(P("capture-fit.flag")) || FileVersionInfo.GetVersionInfo(executable).ProductVersion == "2.3.0+c8e23e3af20c999656406edf968e258a1dce4db8";
+            if(captureFit)
             {
                 Mark("fit-controls");HoldOriginalButton("fit-original");Thread.Sleep(350);Snap("fit-adjusted");
                 ModeControl("fit-middle","左右对比",0x57);
@@ -120,7 +120,7 @@ internal static partial class Driver
                 Until(()=>File.Exists(trace)&&File.ReadLines(trace).Where(l=>l.Contains("viewport-actual-100-processed")).Any(l=>l.Contains("321490944")),"100 percent full-resolution processing checkpoint",40);
             }
             Thread.Sleep(650);
-            if(committed)
+            if(captureFit)
             {
                 ModeControl("100-before","原片",0xDC);
                 ModeControl("100-after","仿色结果",0xDC);

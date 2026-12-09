@@ -1,0 +1,93 @@
+{
+  "sourceCommit": "18ec6035dd7a7b004584d38f27a416aa79bcaaa1",
+  "parents": [
+    "5de674fdcee8a39001b071ca1a6539e227379cdd",
+    "d02d0f0c2bd1fa1c95ee94b3f5297f24cacaaa4a"
+  ],
+  "mergeBase": "65d902c4b3544bfefb635c8637dbd33cf9355d43",
+  "committedTree": "9782e60906892c89ae3c94ee1283e8b10723a326",
+  "independentGitMergeTree": "9782e60906892c89ae3c94ee1283e8b10723a326",
+  "conflictedPaths": [],
+  "pathsChangedOnBothSides": [
+    "src/RAWSelectionAssistant/ViewModels/ReferenceColorWorkspaceViewModel.cs",
+    "src/RAWSelectionAssistant/Views/PhotoGradePageView.xaml"
+  ],
+  "productPatches": {
+    "darkroom": {
+      "sideAllFilesChanged": 98,
+      "productPathsChanged": [
+        "src/RAWSelectionAssistant.Core/Services/Projects/ColorStudioRenderPipeline.cs",
+        "src/RAWSelectionAssistant/RAWSelectionAssistant.csproj",
+        "src/RAWSelectionAssistant/Services/StudioQuickExport.cs",
+        "src/RAWSelectionAssistant/ViewModels/ReferenceColorWorkspaceViewModel.ExposureBrush.cs",
+        "src/RAWSelectionAssistant/ViewModels/ReferenceColorWorkspaceViewModel.cs",
+        "src/RAWSelectionAssistant/ViewModels/TetherReferenceModeViewModel.ExposureBrushPreview.cs",
+        "src/RAWSelectionAssistant/ViewModels/TetherReferenceModeViewModel.LocalMask.cs",
+        "src/RAWSelectionAssistant/ViewModels/TetherReferenceModeViewModel.cs",
+        "src/RAWSelectionAssistant/Views/ColorStudioImageViewport.cs",
+        "src/RAWSelectionAssistant/Views/PhotoGradePageView.Crop.cs",
+        "src/RAWSelectionAssistant/Views/PhotoGradePageView.ExposureBrush.cs",
+        "src/RAWSelectionAssistant/Views/PhotoGradePageView.LocalMask.cs",
+        "src/RAWSelectionAssistant/Views/PhotoGradePageView.MultiCompare.cs",
+        "src/RAWSelectionAssistant/Views/PhotoGradePageView.R53.cs",
+        "src/RAWSelectionAssistant/Views/PhotoGradePageView.R54.cs",
+        "src/RAWSelectionAssistant/Views/PhotoGradePageView.xaml",
+        "src/RAWSelectionAssistant/Views/PhotoGradePageView.xaml.cs"
+      ],
+      "sideZeroContextStablePatchId": "9de1711dd54d422db1a10de2280690a8dad4afd9",
+      "samePatchIdAgainstOppositeParent": "9de1711dd54d422db1a10de2280690a8dad4afd9"
+    },
+    "delivery": {
+      "sideAllFilesChanged": 18,
+      "productPathsChanged": [
+        "src/RAWSelectionAssistant/ViewModels/ReferenceColorWorkspaceViewModel.CustomerSelection.cs",
+        "src/RAWSelectionAssistant/ViewModels/ReferenceColorWorkspaceViewModel.cs",
+        "src/RAWSelectionAssistant/Views/PhotoGradePageView.xaml"
+      ],
+      "sideZeroContextStablePatchId": "a85096234ad17d64fa3694d2be9149b402e1f58d",
+      "samePatchIdAgainstOppositeParent": "a85096234ad17d64fa3694d2be9149b402e1f58d"
+    }
+  },
+  "photoViewportBindings": {
+    "Focusable": "True",
+    "Original": "{Binding Editor.SourceImage}",
+    "Matched": "{Binding Editor.MatchedImage}",
+    "Mode": "{Binding Editor.EffectiveViewMode}",
+    "Split": "{Binding Editor.SplitPosition}",
+    "MouseLeftButtonDown": "PhotoDown",
+    "MouseMove": "PhotoMove",
+    "MouseLeftButtonUp": "PhotoUp"
+  },
+  "verifiedXamlMarkers": {
+    "ExposureBrushFeedback": "AutomationProperties.AutomationId",
+    "PhotoCustomerConfirmedBadge": "AutomationProperties.AutomationId",
+    "PhotoCustomerConfirmedDetails": "{http://schemas.microsoft.com/winfx/2006/xaml}Name"
+  },
+  "selectedGitBlobs": {
+    "src/RAWSelectionAssistant/Views/PhotoGradePageView.xaml.cs": {
+      "darkroom": "8c22f69551feb31b45e53444aba703a5f5dab5f0",
+      "delivery": "eca1a92a5df900d7e7ab149d1cefe25649bec960",
+      "integrated": "8c22f69551feb31b45e53444aba703a5f5dab5f0"
+    },
+    "src/RAWSelectionAssistant/Views/PhotoGradePageView.R54.cs": {
+      "darkroom": "012f7054c31e63c7b60522feefa95b696b16869d",
+      "delivery": "44933a54496a053733fe9538fe606ce1035b6400",
+      "integrated": "012f7054c31e63c7b60522feefa95b696b16869d"
+    },
+    "src/RAWSelectionAssistant/Views/ColorStudioImageViewport.cs": {
+      "darkroom": "0146026038cc1a5745e9f5b84f8241174aecae2a",
+      "delivery": "30a4f7a4d575bf36bb6cadd6f10d637d0c2ed943",
+      "integrated": "0146026038cc1a5745e9f5b84f8241174aecae2a"
+    },
+    "tests/RAWSelectionAssistant.WpfTests/DarkroomSplitGestureTests.cs": {
+      "darkroom": "ef6655dbfe1fe850a482a9646b54a8baa5827f09",
+      "delivery": null,
+      "integrated": "ef6655dbfe1fe850a482a9646b54a8baa5827f09"
+    },
+    "tests/RAWSelectionAssistant.WpfTests/CustomerConfirmedRenderTests.cs": {
+      "darkroom": "533dd164300e956f293f070e90371b2ca6d8c5c2",
+      "delivery": "c5ffc29d31f955ab7731627cd33c7423180afab0",
+      "integrated": "c5ffc29d31f955ab7731627cd33c7423180afab0"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "method": "Physical desktop .lnk opened twice through Windows ShellExecuteEx in a dedicated non-input desktop; product closed using the visible window button.",
+  "entryName": "\u6253\u5F00\u5149\u955C\u5B8C\u6574\u5019\u9009.lnk",
+  "shortcutSha256": "4ce50197ae6056fa94e1b55de7453f2560d598d2273a14e724d00b0f7aedee7e",
+  "run": "0e1194b2b8c84aa5b1d2140c84f8fe8e",
+  "desktopSession": 1,
+  "windowHandle": 1903834,
+  "observedPhotoPage": true,
+  "filmstripRows": 2,
+  "customerBadgeOnA": false,
+  "customerBadgeOnB": true,
+  "activeFilmstripRow": "B",
+  "reuseConfirmed": true,
+  "productVersion": "2.3.0\u002B18ec6035dd7a7b004584d38f27a416aa79bcaaa1",
+  "identity": {
+    "processId": 9996,
+    "source": "psutil.Process.memory_maps(grouped=False) on Windows",
+    "mappedImages": [
+      {
+        "path": "E:\\Kitao-IsolatedRuns\\company-full-candidate-20261209\\ordinary-published\\KitaoPhotoSelector.exe",
+        "sha256": "a7c973f872e4a2a207d263ae753349d21b8d99246a60a257981ef260d59b8c8d"
+      },
+      {
+        "path": "E:\\Kitao-IsolatedRuns\\company-full-candidate-20261209\\ordinary-published\\KitaoPhotoSelector.dll",
+        "sha256": "2e3e708d0ae1e6ed0df10a145d582c5fc8df2ec44f3a564934ae6e068fc37387"
+      },
+      {
+        "path": "E:\\Kitao-IsolatedRuns\\company-full-candidate-20261209\\ordinary-published\\RAWSelectionAssistant.Core.dll",
+        "sha256": "8b8fcf181a93b36c9f2520a236aca1cb231d0617866f4470688045bc12495647"
+      }
+    ],
+    "workflowProjectId": "e91cdf35-967d-493f-9fb6-2ff5c2175a32",
+    "workFile": "E:\\Kitao-IsolatedRuns\\company-full-candidate-20261209\\flow\\run02\\case\\project.ptstudio.json",
+    "activeTargetId": "ea4453c7-ed93-431c-92d0-362116d1a437",
+    "confirmedVersion": "eacfdaf5-6d1e-4990-88aa-17510380ed75",
+    "mainVersion": "a2594a89-d437-4bf0-8b90-089bd680dd6f",
+    "manualSelection": "5a8369d6-c443-452d-a659-fe73014093fd"
+  },
+  "guard": {
+    "appExitCode": 0,
+    "stop": false,
+    "samples": 161,
+    "peakPrivateBytes": 436989952,
+    "osPeakWorkingSetBytes": 399511552,
+    "maxGapMs": 69,
+    "elapsedMs": 9998,
+    "endedUtc": "2026-12-09T07:14:02.032\u002B00:00",
+    "serviceExitCode": 1
+  },
+  "appPid": 9996,
+  "appCreated": "2026-12-09T07:13:51.9764222Z",
+  "servicePid": 11916,
+  "serviceCreated": "2026-12-09T07:13:51.3260132Z",
+  "appExitCode": 0,
+  "serviceExitCode": 1,
+  "launchSha256": "cb6dd7425302f9b409591012c0864032a34ff4b774b10a6e23d54bac65a55c83",
+  "reuseSha256": "291da331e4171d0e5d7291a3978d49a8536550239bf4da7881f044f8c7ee5971",
+  "exitSha256": "02fef414c9cc3c627ac37a1bd8a96df2b2ce5c19f8fd84afdbc0caea8a43d2fa",
+  "activeRetired": true
+}

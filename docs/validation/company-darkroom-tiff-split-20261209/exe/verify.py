@@ -48,10 +48,11 @@ def verify(root):
             'viewportDip':[middle['width'],middle['height']], 'probePositionsViewportFraction':probes,'originalSingleViewRgb8':colors[0],'adjustedSingleViewRgb8':colors[1],'splitCheckpoints':observations,
             'phasePeaks':{phase:peaks([s for s in samples if s['phase']==phase]) for phase in dict.fromkeys(s['phase'] for s in samples)},
             'guard':{'stopAtEachBytes':2**31,'targetSampleMs':50,'maxGapMs':max(b['elapsedMs']-a['elapsedMs'] for a,b in zip(samples,samples[1:])), 'forcedGc':False,'lifetime':lifetime,'closeRequestThroughExit':shutdown,'exitCode':0,'stop':False}}
-    if identity['version']=='2.3.0+c8e23e3af20c999656406edf968e258a1dce4db8':
+    if (root/'capture-fit.flag').is_file() or identity['version']=='2.3.0+c8e23e3af20c999656406edf968e258a1dce4db8':
         fo,fa,fs=[snap(tag) for tag in ('fit-original','fit-adjusted','fit-middle')]
         require(all(s['fit'] and s['zoom']==fit['zoom'] and s['panX']==s['panY']==0 for s in (fo,fa,fs)), 'fit geometry')
         require(fo['mode']=='原片' and fa['mode'] in ('仿色结果','仿色') and fs['mode']=='左右对比' and fs['split']==.5, 'fit controls')
+        require(all(s['normalizedProbes']==probes and len(s['rgb'])==6 and all(len(rgb)==3 for rgb in s['rgb']) for s in (fo,fa,fs)), 'missing or displaced fit RGB probes')
         require(all(a!=b for a,b in zip(fo['rgb'],fa['rgb'])), 'fit probe is not discriminating')
         require(fs['rgb']==[(fo if x<fs['split'] else fa)['rgb'][i] for i,(x,y) in enumerate(fs['normalizedProbes'])], 'fit split side color mismatch')
         require(len(fs['verticalLineDip'])==1 and abs(fs['verticalLineDip'][0]-fs['width']/2)<.01, 'fit divider')

@@ -1,0 +1,56 @@
+{
+  "sourceCommit": "18ec6035dd7a7b004584d38f27a416aa79bcaaa1",
+  "configuration": "Release win-x64, default product shell",
+  "expectedFlagsOff": [
+    "WholeAppDiagnosticBuild",
+    "ExposureBrushCandidateBuild",
+    "PhotographerTrialBuild"
+  ],
+  "project": "tests/RAWSelectionAssistant.WpfTests/RAWSelectionAssistant.WpfTests.csproj",
+  "runs": "Three independent MSTest test processes with separately rooted runtime data; source-based WPF regression. Native TIFF acceptance has a separate receipt from the published EXE.",
+  "sdk": "10.0.302",
+  "suites": [
+    {
+      "class": "DarkroomSplitGestureTests",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "methods": [
+        "DefaultPageDragsOnlyTheDividerAndReleasesIt"
+      ],
+      "trxSha256": "01aaecbdf377238cc83cca914ec6faf33c05f04ccaf0c557a3ab2f53049c737e"
+    },
+    {
+      "class": "CustomerConfirmedRenderTests",
+      "total": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "methods": [
+        "CustomerExportRejectsMissingConfirmedPhotoAndDoesNotUseManualSelectionForEmptyResult",
+        "FilmstripAndPhotoDetailsIdentifyTheFrozenEditIndependentlyOfManualChecks",
+        "FailedCustomerExportRetriesOriginalConfirmationButRejectsChangedSnapshotWithSameId",
+        "CustomerSeesActiveEditAndReceivesThosePixelsAfterSameIdEditAndReopen"
+      ],
+      "trxSha256": "b8e89106bb70e7c232f52038369321209865dcbe6112676fb502dc7e7a3a8b89"
+    },
+    {
+      "class": "ConfirmedStudioSelectionTests",
+      "total": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "methods": [
+        "SameNamedPublishedTargetsSurviveNewBatchesAndReturnOneCustomerChoice",
+        "WorkFilePreservesSeparateConfirmedSnapshotAndRejectsCrossProjectOrSourceBindings",
+        "SyncedOldWorkFileInspectsItsExactAlbumBeforePermittingUntypedExport",
+        "RejectedPreparedHandoffIsAtomicForMissingSnapshotsWrongProjectsAndChangedPixels",
+        "DistinctNamesStillSelectOnlyBAndDirectImportsUseTheExactSource"
+      ],
+      "trxSha256": "2bbfd972db61d80f12c8abae38eeb7684e7727eb1ab99cd3fa188dc73551cbe7"
+    }
+  ],
+  "total": 10,
+  "passed": 10
+}

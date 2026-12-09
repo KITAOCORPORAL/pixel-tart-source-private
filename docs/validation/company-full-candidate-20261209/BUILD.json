@@ -1,0 +1,61 @@
+{
+  "sourceCommit": "18ec6035dd7a7b004584d38f27a416aa79bcaaa1",
+  "tree": "9782e60906892c89ae3c94ee1283e8b10723a326",
+  "parentDarkroom": "5de674fdcee8a39001b071ca1a6539e227379cdd",
+  "parentSelection": "d02d0f0c2bd1fa1c95ee94b3f5297f24cacaaa4a",
+  "commonAncestor": "65d902c4b3544bfefb635c8637dbd33cf9355d43",
+  "configuration": "Release",
+  "runtimeIdentifier": "win-x64",
+  "selfContained": true,
+  "sdk": "10.0.302",
+  "runtimeFrameworks": [
+    {
+      "name": "Microsoft.NETCore.App",
+      "version": "10.0.10"
+    },
+    {
+      "name": "Microsoft.WindowsDesktop.App",
+      "version": "10.0.10"
+    }
+  ],
+  "normalBuildDisabled": [
+    "WholeAppDiagnosticBuild",
+    "ExposureBrushCandidateBuild",
+    "PhotographerTrialBuild",
+    "AcceptanceBuild",
+    "DeveloperPreviewBuild",
+    "UiReviewBuild",
+    "ModularHarnessDevPreview",
+    "InputRoutingDiagnostics"
+  ],
+  "includeSourceRevisionInInformationalVersion": true,
+  "product": {
+    "KitaoPhotoSelector.exe": {
+      "length": 179200,
+      "sha256": "a7c973f872e4a2a207d263ae753349d21b8d99246a60a257981ef260d59b8c8d",
+      "fileProductVersion": "2.3.0+18ec6035dd7a7b004584d38f27a416aa79bcaaa1"
+    },
+    "KitaoPhotoSelector.dll": {
+      "length": 4232704,
+      "sha256": "2e3e708d0ae1e6ed0df10a145d582c5fc8df2ec44f3a564934ae6e068fc37387",
+      "fileProductVersion": "2.3.0+18ec6035dd7a7b004584d38f27a416aa79bcaaa1"
+    },
+    "RAWSelectionAssistant.Core.dll": {
+      "length": 7809536,
+      "sha256": "8b8fcf181a93b36c9f2520a236aca1cb231d0617866f4470688045bc12495647",
+      "fileProductVersion": "2.3.0+18ec6035dd7a7b004584d38f27a416aa79bcaaa1"
+    }
+  },
+  "selectionService": {
+    "PixelTart.SelectionApi.Server.exe": {
+      "sha256": "63473671c7358b0f64e5af3e64038fb5fab947a05b7bff32291310170c17528b",
+      "fileProductVersion": "2.3.0+18ec6035dd7a7b004584d38f27a416aa79bcaaa1"
+    },
+    "PixelTart.SelectionApi.Server.dll": {
+      "sha256": "2092359b489fc267e3d0ce7d6192ca5400e04f3710d824a84ccaf5a08bc779a7",
+      "fileProductVersion": "2.3.0+18ec6035dd7a7b004584d38f27a416aa79bcaaa1"
+    }
+  },
+  "publishLogSha256": "7083182b96133fc948e34f81b1e679115404653c33a3ef6f2d97015339c28e4a",
+  "servicePublishLogSha256": "ad95f32e28ea6e24f91f216b0e508b1de8ad892be515eafccd03447844189bea"
+}

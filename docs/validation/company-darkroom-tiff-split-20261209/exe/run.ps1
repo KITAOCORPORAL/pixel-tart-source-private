@@ -1,4 +1,4 @@
-param([Parameter(Mandatory)][string]$RunRoot,[Parameter(Mandatory)][string]$CandidateDir,[Parameter(Mandatory)][string]$Tiff,[string]$SingleTargetWorkfile,[string]$BuildIdentity,[string]$Dotnet='dotnet.exe')
+param([Parameter(Mandatory)][string]$RunRoot,[Parameter(Mandatory)][string]$CandidateDir,[Parameter(Mandatory)][string]$Tiff,[string]$SingleTargetWorkfile,[string]$BuildIdentity,[string]$Dotnet='dotnet.exe',[switch]$CaptureFit)
 $ErrorActionPreference='Stop'
 $RunRoot=[IO.Path]::GetFullPath($RunRoot)
 $package=(Resolve-Path -LiteralPath $CandidateDir).Path
@@ -16,6 +16,7 @@ $prepareArgs = @($RunRoot,$Tiff)
 if($SingleTargetWorkfile){$prepareArgs += $SingleTargetWorkfile}
 python -B (Join-Path $PSScriptRoot 'prepare.py') @prepareArgs
 if($LASTEXITCODE){throw 'Fixture preflight failed'}
+if($CaptureFit){[IO.File]::WriteAllText((Join-Path $RunRoot 'capture-fit.flag'),'1')}
 foreach($build in @(@('SplitReplay.csproj','driver'),@('observer/SplitObserver.csproj','observer'))){
     $intermediate=Join-Path $RunRoot ($build[1]+'-obj')
     & $Dotnet build (Join-Path $PSScriptRoot $build[0]) -c Release "-p:BaseIntermediateOutputPath=$intermediate/" "-p:CandidateDir=$package" -o (Join-Path $RunRoot $build[1]) --nologo

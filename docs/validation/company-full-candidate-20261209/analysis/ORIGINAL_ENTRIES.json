@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-09T06:06:36.1331566Z",
+  "osSessionId": 1,
+  "method": "Read-only current Desktop known folder and shortcut target/guard artifacts; no activation",
+  "originalDarkroom": {
+    "name": "打开光镜暗室.lnk",
+    "shortcutSha256": "424ebe33f2752c0df3f5aecdf2df6f331f07670bab1f50f2ec87e248254a9edd",
+    "targetScript": "Show-Existing-Guangjing.ps1",
+    "targetExists": true,
+    "targetSha256": "2dd5097b1ea6de4e502bc1453256dc9f41dff66a8e3e873a2e77644ed2e6cc96",
+    "foregroundExitReceiptExists": true,
+    "foregroundStopExists": false,
+    "oldPidExists": false,
+    "requiresOriginalLiveProcessAndActivationEvent": true
+  },
+  "existingBrush": {
+    "name": "打开光镜画笔验收（5b0966b2）.lnk",
+    "shortcutSha256": "4ac7f9032465d08a131aa49ab32f942bf1dcbdc0bc5508ab8bc75c18d03e3ff0",
+    "targetExists": true,
+    "targetLeaf": "Start-Photographer.cmd"
+  },
+  "existingCommittedSplit": {
+    "name": "打开光镜实图分割线（c8e23e3 双守卫）.lnk",
+    "shortcutSha256": "bd1b50b6b98017af19b87e29a047c6ae89e4d4932f2274ceb0adc16f95e06284",
+    "inCommittedRunDirectory": true,
+    "inDesktopKnownFolder": false
+  }
+}
