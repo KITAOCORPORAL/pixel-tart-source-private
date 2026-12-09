@@ -56,9 +56,7 @@ public sealed class RawMatchTiff16ProductPipeline(IRawDecoder decoder)
         if (master.SourceBitDepth != "16" || !string.Equals(master.WorkingColorSpace, "sRGB", StringComparison.OrdinalIgnoreCase))
             throw new InvalidDataException("RAW processing requires 16-bit decoded sRGB input.");
         var working = maximumEdge > 0 ? CreateProxy(master, maximumEdge, token) : master;
-        var state = ColorStudioEffectiveState.Resolve(look, stack, film) ?? (look is not null
-            ? ColorStudioLegacyMigration.Migrate(look with { Film = film ?? look.Film }).Stack
-            : new ColorAdjustmentStack([new(Guid.NewGuid(), ColorStudioNodeType.Preset, "原图", true)]));
+        var state = EffectiveStack(look, stack, film);
         token.ThrowIfCancellationRequested();
         var display = ColorStudioProcessingAnalysis.RequiresSourceAnalysis(state,look) ? working.ToVisualRgb24(token) : new VisualPixelBuffer(1,1,new byte[3]);
         var analysis = ColorStudioProcessingAnalysis.Create(display, state, look, token);
@@ -81,10 +79,26 @@ public sealed class RawMatchTiff16ProductPipeline(IRawDecoder decoder)
     {
         ArgumentNullException.ThrowIfNull(master);
         await master.ValidateSourceAsync(token).ConfigureAwait(false);
+        var image = master.Image;
+        var options = new TiffExportOptions(TiffBitDepth.Sixteen, IccProfile: outputIcc, Software: "光镜", Orientation: image.Orientation);
+        if (image.SourceBitDepth == "16" && string.Equals(image.WorkingColorSpace, "sRGB", StringComparison.OrdinalIgnoreCase))
+        {
+            using var rows = HighPrecisionExportRows.TryCreate(image, EffectiveStack(look, stack, film), token);
+            if (rows is not null)
+            {
+                using var scratch = GraphPixelAllocation.Enter();
+                return await AtomicTiffWriter.WriteRowsAsync(destinationPath, image.Width, image.Height, rows.FillRow,
+                    options, token, overwrite: false).ConfigureAwait(false);
+            }
+        }
         using var output = Render(master.Image, look, stack, token: token, film: film).ProcessingPixels!;
-        return await AtomicTiffWriter.WriteRgb48Async(destinationPath, output,
-            new(TiffBitDepth.Sixteen, IccProfile: outputIcc, Software: "光镜", Orientation: output.Orientation), token, overwrite: false).ConfigureAwait(false);
+        return await AtomicTiffWriter.WriteRgb48Async(destinationPath, output, options with { Orientation = output.Orientation }, token, overwrite: false).ConfigureAwait(false);
     }
+
+    private static ColorAdjustmentStack EffectiveStack(ReferenceLook? look, ColorAdjustmentStack? stack, PixelTartFilmSettings? film) =>
+        ColorStudioEffectiveState.Resolve(look, stack, film) ?? (look is not null
+            ? ColorStudioLegacyMigration.Migrate(look with { Film = film ?? look.Film }).Stack
+            : new ColorAdjustmentStack([new(Guid.NewGuid(), ColorStudioNodeType.Preset, "原图", true)]));
 
     private static HighBitDepthImageBuffer CreateProxy(HighBitDepthImageBuffer source, int maximumEdge, CancellationToken token)
     {

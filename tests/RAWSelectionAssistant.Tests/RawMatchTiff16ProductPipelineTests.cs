@@ -10,6 +10,34 @@ namespace RAWSelectionAssistant.Tests;
 public sealed class RawMatchTiff16ProductPipelineTests
 {
     [TestMethod]
+    [DataRow(0.0)]
+    [DataRow(1.25)]
+    [DataRow(-1.50)]
+    public async Task NeutralAndExposureTiffMatchTheFullRendererAcrossStripBoundaries(double exposure)
+    {
+        var root = Directory.CreateTempSubdirectory();
+        try
+        {
+            var path = Path.Combine(root.FullName, "test.arw");
+            await File.WriteAllTextAsync(path, "source for test decoder");
+            var decoder = new FakeDecoder(Height: 37);
+            var pipeline = new RawMatchTiff16ProductPipeline(decoder);
+            var master = await pipeline.DecodeFrozenMasterAsync(path);
+            using var input = master.Image;
+            ColorAdjustmentStack? stack = exposure == 0 ? null : new([new(Guid.NewGuid(), ColorStudioNodeType.BasicTone,
+                "曝光", NumericParameters: new Dictionary<string, double> { ["exposure"] = exposure })]);
+            using var full = pipeline.Render(input, null, stack).ProcessingPixels!;
+            var output = Path.Combine(root.FullName, "delivery.tif");
+            await pipeline.ExportAsync(master, output, null, stack);
+            using var expected = new MemoryStream();
+            TiffExport.WriteRgb48(expected, full, new(Software: "光镜", Orientation: input.Orientation));
+            CollectionAssert.AreEqual(expected.ToArray(), await File.ReadAllBytesAsync(output));
+            Assert.AreEqual(1, decoder.DecodeCount);
+        }
+        finally { root.Delete(true); }
+    }
+
+    [TestMethod]
     public async Task ProfessionalDecodeMatchPreviewAndAtomicTiffShareFrozenState()
     {
         var root = Path.Combine(Path.GetTempPath(), "PixelTart-ProductRaw-" + Guid.NewGuid().ToString("N"));
@@ -129,7 +157,7 @@ public sealed class RawMatchTiff16ProductPipelineTests
         CollectionAssert.AreEqual(master.Rgb32.ToArray(), pipeline.Render(master, null, stack).ProcessingPixels!.Rgb32.ToArray());
     }
 
-    private sealed class FakeDecoder(bool EightBit = false) : IRawDecoder
+    private sealed class FakeDecoder(bool EightBit = false, int Height = 8) : IRawDecoder
     {
         public int DecodeCount { get; private set; }
         public bool AllProfessional { get; private set; } = true;
@@ -140,8 +168,8 @@ public sealed class RawMatchTiff16ProductPipelineTests
             AllProfessional &= options.DecodeMode == RawDecodeMode.ProfessionalDecode && !options.AutoRotate;
             var meta = new RawImageMetadata("Test", "Test camera", null, 6, "sRGB");
             if (EightBit) return Task.FromResult(new RawDecodedImage(8, 8, 24, new byte[8 * 8 * 3], meta));
-            var pixels = Enumerable.Range(0, 8 * 8).SelectMany(i => new ushort[] { (ushort)(32769 + i), 29123, 45127 }).ToArray();
-            return Task.FromResult(RawDecodedImage.FromRgb48(8, 8, 48, pixels, meta));
+            var pixels = Enumerable.Range(0, 8 * Height).SelectMany(i => new ushort[] { (ushort)(32769 + i), 29123, 45127 }).ToArray();
+            return Task.FromResult(RawDecodedImage.FromRgb48(8, Height, 48, pixels, meta));
         }
     }
 }
