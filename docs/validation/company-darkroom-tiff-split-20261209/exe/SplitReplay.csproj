@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>WinExe</OutputType><TargetFramework>net10.0-windows</TargetFramework><UseWPF>true</UseWPF><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><EnableDefaultCompileItems>false</EnableDefaultCompileItems></PropertyGroup>
+  <ItemGroup><Compile Include="SplitEntry.cs"/><Compile Include="../../company-darkroom-brush-shapes-20261208/exe/NativeWindow.cs"/><Reference Include="RAWSelectionAssistant.Core" HintPath="$(CandidateDir)/RAWSelectionAssistant.Core.dll"/></ItemGroup>
+</Project>

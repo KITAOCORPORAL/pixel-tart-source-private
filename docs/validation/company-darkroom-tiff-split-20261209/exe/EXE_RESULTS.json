@@ -1,0 +1,321 @@
+{
+  "status": "PASS",
+  "application": {
+    "Id": 20068,
+    "createdUtc": "2026-12-09T03:35:13.375187Z",
+    "version": "2.3.0+a4a56567fc74eedbc948f30fb4ccad80548f54f7",
+    "exe": "7de871e700b758f5cab21a616b1d1063899972214c9a144c0456c3723a6c486f",
+    "dll": "5219c802812beedc6d4cdc1ece932301ba24c9a283d9fd84834152b3e2eaa79a",
+    "core": "940937d839083ee9d8ef93a536ce98b32685a852d63a9303d9846383d92b7704"
+  },
+  "input": {
+    "synthetic": false,
+    "authorizedCompanyTiff": true,
+    "width": 7752,
+    "height": 5184,
+    "rgbBitsPerChannel": 16,
+    "singleTarget": true,
+    "exposureEV": 0.1
+  },
+  "method": "Dedicated Windows desktop, targeted HWND keyboard/mouse messages and private held-button state. Read-only startup observer inspected retained WPF drawing clips, line and single-pixel bitmap samples. No monitor capture or physical mouse input.",
+  "privateProjectRebound": true,
+  "fitZoom": 0.12435500515995872,
+  "actualZoom": 1,
+  "fullResolutionRgba64Bytes": 321490944,
+  "viewportDip": [
+    964,
+    664
+  ],
+  "probePositionsViewportFraction": [
+    [
+      0.19,
+      0.33
+    ],
+    [
+      0.27,
+      0.53
+    ],
+    [
+      0.37,
+      0.67
+    ],
+    [
+      0.63,
+      0.37
+    ],
+    [
+      0.74,
+      0.51
+    ],
+    [
+      0.83,
+      0.64
+    ]
+  ],
+  "originalSingleViewRgb8": [
+    [
+      60,
+      27,
+      9
+    ],
+    [
+      57,
+      33,
+      26
+    ],
+    [
+      234,
+      180,
+      123
+    ],
+    [
+      173,
+      125,
+      77
+    ],
+    [
+      244,
+      180,
+      122
+    ],
+    [
+      174,
+      120,
+      73
+    ]
+  ],
+  "adjustedSingleViewRgb8": [
+    [
+      62,
+      28,
+      9
+    ],
+    [
+      59,
+      34,
+      27
+    ],
+    [
+      237,
+      183,
+      125
+    ],
+    [
+      177,
+      128,
+      80
+    ],
+    [
+      247,
+      182,
+      124
+    ],
+    [
+      178,
+      123,
+      75
+    ]
+  ],
+  "splitCheckpoints": {
+    "middle": {
+      "split": 0.5,
+      "drawnLineXDip": 482,
+      "wpfViewportCaptured": false,
+      "panDip": [
+        0,
+        0
+      ],
+      "colorsMatchSingleView": true
+    },
+    "to-left-down": {
+      "split": 0.5,
+      "drawnLineXDip": 482,
+      "wpfViewportCaptured": true,
+      "panDip": [
+        0,
+        0
+      ],
+      "colorsMatchSingleView": true
+    },
+    "to-left-held": {
+      "split": 0,
+      "drawnLineXDip": 0,
+      "wpfViewportCaptured": true,
+      "panDip": [
+        0,
+        0
+      ],
+      "colorsMatchSingleView": true
+    },
+    "to-left-up": {
+      "split": 0,
+      "drawnLineXDip": 0,
+      "wpfViewportCaptured": false,
+      "panDip": [
+        0,
+        0
+      ],
+      "colorsMatchSingleView": true
+    },
+    "to-left-empty": {
+      "split": 0,
+      "drawnLineXDip": 0,
+      "wpfViewportCaptured": false,
+      "panDip": [
+        0,
+        0
+      ],
+      "colorsMatchSingleView": true
+    },
+    "to-right-down": {
+      "split": 0,
+      "drawnLineXDip": 0,
+      "wpfViewportCaptured": true,
+      "panDip": [
+        0,
+        0
+      ],
+      "colorsMatchSingleView": true
+    },
+    "to-right-held": {
+      "split": 1,
+      "drawnLineXDip": 964,
+      "wpfViewportCaptured": true,
+      "panDip": [
+        0,
+        0
+      ],
+      "colorsMatchSingleView": true
+    },
+    "to-right-up": {
+      "split": 1,
+      "drawnLineXDip": 964,
+      "wpfViewportCaptured": false,
+      "panDip": [
+        0,
+        0
+      ],
+      "colorsMatchSingleView": true
+    },
+    "to-right-empty": {
+      "split": 1,
+      "drawnLineXDip": 964,
+      "wpfViewportCaptured": false,
+      "panDip": [
+        0,
+        0
+      ],
+      "colorsMatchSingleView": true
+    },
+    "to-center-down": {
+      "split": 1,
+      "drawnLineXDip": 964,
+      "wpfViewportCaptured": true,
+      "panDip": [
+        0,
+        0
+      ],
+      "colorsMatchSingleView": true
+    },
+    "to-center-held": {
+      "split": 0.5,
+      "drawnLineXDip": 482,
+      "wpfViewportCaptured": true,
+      "panDip": [
+        0,
+        0
+      ],
+      "colorsMatchSingleView": true
+    },
+    "to-center-up": {
+      "split": 0.5,
+      "drawnLineXDip": 482,
+      "wpfViewportCaptured": false,
+      "panDip": [
+        0,
+        0
+      ],
+      "colorsMatchSingleView": true
+    },
+    "to-center-empty": {
+      "split": 0.5,
+      "drawnLineXDip": 482,
+      "wpfViewportCaptured": false,
+      "panDip": [
+        0,
+        0
+      ],
+      "colorsMatchSingleView": true
+    }
+  },
+  "phasePeaks": {
+    "startup": {
+      "samples": 1,
+      "privateBytes": 438272,
+      "osPeakWorkingSetBytes": 1601536
+    },
+    "open visible photo grade in ordinary": {
+      "samples": 437,
+      "privateBytes": 1446608896,
+      "osPeakWorkingSetBytes": 1255702528
+    },
+    "fit": {
+      "samples": 18,
+      "privateBytes": 1420312576,
+      "osPeakWorkingSetBytes": 1255702528
+    },
+    "100": {
+      "samples": 94,
+      "privateBytes": 1420251136,
+      "osPeakWorkingSetBytes": 1255702528
+    },
+    "original-control": {
+      "samples": 24,
+      "privateBytes": 1677426688,
+      "osPeakWorkingSetBytes": 1398591488
+    },
+    "split": {
+      "samples": 61,
+      "privateBytes": 1676611584,
+      "osPeakWorkingSetBytes": 1398800384
+    },
+    "to-left": {
+      "samples": 22,
+      "privateBytes": 1594085376,
+      "osPeakWorkingSetBytes": 1398800384
+    },
+    "to-right": {
+      "samples": 22,
+      "privateBytes": 1594888192,
+      "osPeakWorkingSetBytes": 1398800384
+    },
+    "to-center": {
+      "samples": 23,
+      "privateBytes": 1594912768,
+      "osPeakWorkingSetBytes": 1398800384
+    },
+    "closing-request": {
+      "samples": 55,
+      "privateBytes": 1608380416,
+      "osPeakWorkingSetBytes": 1398800384
+    }
+  },
+  "guard": {
+    "stopAtEachBytes": 2147483648,
+    "targetSampleMs": 50,
+    "maxGapMs": 95,
+    "forcedGc": false,
+    "lifetime": {
+      "samples": 757,
+      "privateBytes": 1677426688,
+      "osPeakWorkingSetBytes": 1398800384
+    },
+    "closeRequestThroughExit": {
+      "samples": 55,
+      "privateBytes": 1608380416,
+      "osPeakWorkingSetBytes": 1398800384
+    },
+    "exitCode": 0,
+    "stop": false
+  }
+}

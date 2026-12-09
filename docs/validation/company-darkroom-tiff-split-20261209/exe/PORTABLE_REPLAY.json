@@ -1,0 +1,24 @@
+{
+  "sourceVersion": "2.3.0+a4a56567fc74eedbc948f30fb4ccad80548f54f7",
+  "fixture": "Portable recipe with freshly generated identities and authorized source copy",
+  "checkpoints": 13,
+  "colorsAndSplitIdenticalToArchivedFixture": true,
+  "guard": {
+    "stopAtEachBytes": 2147483648,
+    "targetSampleMs": 50,
+    "maxGapMs": 545,
+    "forcedGc": false,
+    "lifetime": {
+      "samples": 693,
+      "privateBytes": 1679527936,
+      "osPeakWorkingSetBytes": 1562992640
+    },
+    "closeRequestThroughExit": {
+      "samples": 49,
+      "privateBytes": 1672069120,
+      "osPeakWorkingSetBytes": 1562992640
+    },
+    "exitCode": 0,
+    "stop": false
+  }
+}

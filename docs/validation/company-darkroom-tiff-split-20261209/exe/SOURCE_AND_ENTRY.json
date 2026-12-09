@@ -1,0 +1,65 @@
+{
+  "sourceCommit": "c8e23e3af20c999656406edf968e258a1dce4db8",
+  "builtBeforeSourceCommit": true,
+  "codeGitBlobs": {
+    "src/RAWSelectionAssistant/Views/PhotoGradePageView.xaml.cs": "8c22f69551feb31b45e53444aba703a5f5dab5f0",
+    "src/RAWSelectionAssistant/Views/PhotoGradePageView.R54.cs": "012f7054c31e63c7b60522feefa95b696b16869d",
+    "tests/RAWSelectionAssistant.WpfTests/DarkroomSplitGestureTests.cs": "ef6655dbfe1fe850a482a9646b54a8baa5827f09"
+  },
+  "defaultOrdinarySHA": {
+    "Id": 42628,
+    "createdUtc": "2026-12-09T03:49:46.4005722Z",
+    "version": "2.3.0",
+    "exe": "8ecabf7174d2030b39579c248d87d3aff7bb109c6077968b3fb51191d3f48366",
+    "dll": "8ef41aaf8d817ec7832c8fc90b7ba6ee1c838740f24346e347a3068d4ef42473",
+    "core": "889df541cdfcdbcf8040c896e910641845684be98f98f3f3cf8f40c7ff8eece6"
+  },
+  "brushCandidateOrdinarySHA": {
+    "Id": 44464,
+    "createdUtc": "2026-12-09T03:48:08.5550693Z",
+    "version": "2.3.0",
+    "exe": "8ecabf7174d2030b39579c248d87d3aff7bb109c6077968b3fb51191d3f48366",
+    "dll": "476f1b3195f56882d3a3e4f473607b95b0aa7de68ad7aef1022d311e9ac37ab2",
+    "core": "e02ec2b8911a72e74c4fc873719d8f08caab2327a0795ae18a203a5429cb379d"
+  },
+  "field": {
+    "entry": "打开实图分割线验收.lnk",
+    "target": "Start-Split.cmd",
+    "linkTargetAndWorkingDirectoryPresent": true,
+    "originalFieldGuardSHA256": "904a9db422b3be8863e93b7955f7dbb7efe6026bce34d7e5a08a1519d38e5104",
+    "guardCheckOnlyPassed": true,
+    "fieldEligibleOnActiveConsole": true,
+    "launchedByThisPreflight": false
+  },
+  "finalCommittedBuild": {
+    "source": "c8e23e3af20c999656406edf968e258a1dce4db8",
+    "detachedCleanSourceBeforePublish": true,
+    "product": {
+      "Id": 34720,
+      "createdUtc": "2026-12-09T03:54:56.6082353Z",
+      "version": "2.3.0+c8e23e3af20c999656406edf968e258a1dce4db8",
+      "exe": "24acd37d180931b261678e6137c2402c0c64b4d58aea0c2fda1e67617a813025",
+      "dll": "a36b00c7465461b9ad622253fb686f750d90448f99e271469cb574f3a7ec7dc1",
+      "core": "665df89ebfd4051a52f266dd979c05f46699808544e4edc577945e2fa0c22d09"
+    },
+    "build": "dotnet publish -c Release -r win-x64 --self-contained true",
+    "wholeAppDiagnostic": false,
+    "photographerTrial": false,
+    "exposureBrushCandidate": false,
+    "acceptanceBuild": false,
+    "developerPreview": false,
+    "uiReview": false,
+    "entry": "打开光镜实图分割线（c8e23e3 双守卫）.lnk",
+    "target": "field/Start-Split.cmd",
+    "binary": "ordinary-published/KitaoPhotoSelector.exe",
+    "originalShortcutChanged": false,
+    "fieldProjectAndTiffCopyIndependent": true,
+    "originalGuardRetainedTwo2GiBThresholds": true,
+    "guardCheckedAppThreeBinariesAndSource": true,
+    "guardCheckOnlyPassed": true,
+    "eligibleForOnDemand": true,
+    "guardSha256": "f75282961d3ece24f714c47e6c13b234163bd9ea757964ea7fda3864b472a091",
+    "shortcutSha256": "bd1b50b6b98017af19b87e29a047c6ae89e4d4932f2274ceb0adc16f95e06284",
+    "fieldShortcutLaunch": "Preflight only; automatic acceptance ran this exact executable on a separate private desktop."
+  }
+}

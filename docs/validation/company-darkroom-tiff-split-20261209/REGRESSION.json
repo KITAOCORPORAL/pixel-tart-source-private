@@ -1,0 +1,238 @@
+{
+  "sourceBase": "89f4293ef362c7af492a363bb2bb71be9bf8b055",
+  "splitFixSource": "a4a56567fc74eedbc948f30fb4ccad80548f54f7",
+  "mergeBase": "baa1de690afb6215c6e25ca3d16880afab4caa1a",
+  "codeIdentityGitBlob": {
+    "src/RAWSelectionAssistant/Views/PhotoGradePageView.xaml.cs": "8c22f69551feb31b45e53444aba703a5f5dab5f0",
+    "src/RAWSelectionAssistant/Views/PhotoGradePageView.R54.cs": "012f7054c31e63c7b60522feefa95b696b16869d",
+    "tests/RAWSelectionAssistant.WpfTests/DarkroomSplitGestureTests.cs": "ef6655dbfe1fe850a482a9646b54a8baa5827f09"
+  },
+  "input": {
+    "synthetic": true,
+    "name": "FRAME.jpg",
+    "sha256": "f225f458908648a1c17925cbb9cd96988a43b24e15a94678c9231e3dcee2e507",
+    "width": 960,
+    "height": 640,
+    "ev": 1.4
+  },
+  "method": "Private desktop, native target-owned keyboard/mouse messages, no physical pointer. A separate process observed the only attached PhotoGradePageView.PhotoViewport.State and split-mode editor via read-only ClrMD measurement. Each run seeded its own project with the same JPEG and changed exposure via the ordinary UI. Guard limits were 2 GiB for private bytes and OS peak working set, target interval 50 ms.",
+  "beforeFix": {
+    "run": "red-02",
+    "build": "Ordinary Release win-x64; ExposureBrushCandidateBuild=true, default product shell",
+    "launch": {
+      "Id": 3024,
+      "start": "2026-12-09T03:32:37.6476477Z",
+      "version": "2.3.0",
+      "exeHash": "8ecabf7174d2030b39579c248d87d3aff7bb109c6077968b3fb51191d3f48366",
+      "dllHash": "e1d148177a8f6a26f5bb0ffd3a9c49957edbf2e443165b47340a4c6bc86157c3"
+    },
+    "coreSha256": "8e0a03ac7b7c9995df8c8dad942cf8ec22c71bcb83bcc8a67279ba34079f0fe7",
+    "window": {
+      "title": "Kitao Studio 光镜",
+      "dpi": 144,
+      "appPid": 3024
+    },
+    "observation": {
+      "tool": "选择",
+      "before": {
+        "Split": 0.5,
+        "Mode": "左右对比",
+        "PanX": 0,
+        "PanY": 0,
+        "Zoom": 1.961263020833333
+      },
+      "after": {
+        "Split": 0.5,
+        "Mode": "左右对比",
+        "PanX": -241.33333333333337,
+        "PanY": 13.333333333333314,
+        "Zoom": 1.961263020833333
+      },
+      "empty": {
+        "Split": 0.5,
+        "Mode": "左右对比",
+        "PanX": -241.33333333333337,
+        "PanY": 13.333333333333314,
+        "Zoom": 1.961263020833333
+      },
+      "capturedOnDown": true,
+      "releasedOnUp": true,
+      "intendedEndX": 0.25,
+      "appId": 3024,
+      "viewportWidthPhysicalPx": 1447
+    },
+    "guard": {
+      "Id": 3024,
+      "ExitCode": 0,
+      "stop": false,
+      "samples": 544,
+      "peakPrivateBytes": 573206528,
+      "osPeakWorkingSetBytes": 525639680
+    }
+  },
+  "afterFix": {
+    "run": "green-01",
+    "build": "Ordinary Release win-x64; ExposureBrushCandidateBuild=true, default product shell",
+    "launch": {
+      "Id": 33372,
+      "start": "2026-12-09T03:35:45.6089039Z",
+      "version": "2.3.0",
+      "exeHash": "8ecabf7174d2030b39579c248d87d3aff7bb109c6077968b3fb51191d3f48366",
+      "dllHash": "476f1b3195f56882d3a3e4f473607b95b0aa7de68ad7aef1022d311e9ac37ab2"
+    },
+    "coreSha256": "e02ec2b8911a72e74c4fc873719d8f08caab2327a0795ae18a203a5429cb379d",
+    "window": {
+      "title": "Kitao Studio 光镜",
+      "dpi": 144,
+      "appPid": 33372
+    },
+    "observation": {
+      "tool": "选择",
+      "before": {
+        "Split": 0.5,
+        "Mode": "左右对比",
+        "PanX": 0,
+        "PanY": 0,
+        "Zoom": 1.961263020833333
+      },
+      "after": {
+        "Split": 0.25034578146611336,
+        "Mode": "左右对比",
+        "PanX": 0,
+        "PanY": 0,
+        "Zoom": 1.961263020833333
+      },
+      "empty": {
+        "Split": 0.25034578146611336,
+        "Mode": "左右对比",
+        "PanX": 0,
+        "PanY": 0,
+        "Zoom": 1.961263020833333
+      },
+      "capturedOnDown": true,
+      "releasedOnUp": true,
+      "intendedEndX": 0.25,
+      "appId": 33372,
+      "viewportWidthPhysicalPx": 1447
+    },
+    "guard": {
+      "Id": 33372,
+      "ExitCode": 0,
+      "stop": false,
+      "samples": 659,
+      "peakPrivateBytes": 449445888,
+      "osPeakWorkingSetBytes": 455909376
+    },
+    "edgeRegrabs": [
+      {
+        "grab": 0.25,
+        "goal": 0,
+        "captured": true,
+        "released": true,
+        "got": {
+          "Split": 0,
+          "Mode": "左右对比",
+          "PanX": 0,
+          "PanY": 0,
+          "Zoom": 1.961263020833333
+        },
+        "idle": {
+          "Split": 0,
+          "Mode": "左右对比",
+          "PanX": 0,
+          "PanY": 0,
+          "Zoom": 1.961263020833333
+        }
+      },
+      {
+        "grab": 0.00138217000691085,
+        "goal": 1,
+        "captured": true,
+        "released": true,
+        "got": {
+          "Split": 1,
+          "Mode": "左右对比",
+          "PanX": 0,
+          "PanY": 0,
+          "Zoom": 1.961263020833333
+        },
+        "idle": {
+          "Split": 1,
+          "Mode": "左右对比",
+          "PanX": 0,
+          "PanY": 0,
+          "Zoom": 1.961263020833333
+        }
+      },
+      {
+        "grab": 0.9986178299930891,
+        "goal": 0.5,
+        "captured": true,
+        "released": true,
+        "got": {
+          "Split": 0.5006915629322268,
+          "Mode": "左右对比",
+          "PanX": 0,
+          "PanY": 0,
+          "Zoom": 1.961263020833333
+        },
+        "idle": {
+          "Split": 0.5006915629322268,
+          "Mode": "左右对比",
+          "PanX": 0,
+          "PanY": 0,
+          "Zoom": 1.961263020833333
+        }
+      }
+    ]
+  },
+  "tests": {
+    "candidate": {
+      "total": 7,
+      "passed": 6,
+      "skipped": [
+        "local-erase: only authored by WholeAppDiagnosticBuild"
+      ],
+      "logSha256": "70e5ba9a05c6c7214ebe0ce2a6cedc46960e8db34a367ed3012ecebd540d00fb"
+    },
+    "default": {
+      "total": 2,
+      "passed": 2,
+      "logSha256": "be333c921553f0400fff13d3d8957ab8647c2e285b3964ed1d6148bd477c7430"
+    },
+    "sideColors": {
+      "wpfTest": "DarkroomSplitGestureTests.DefaultPageDragsOnlyTheDividerAndReleasesIt",
+      "sourceRgb": [
+        220,
+        30,
+        20
+      ],
+      "adjustedRgb": [
+        20,
+        40,
+        220
+      ],
+      "expectedLeftRightBySplit": {
+        "0": [
+          "adjusted",
+          "adjusted"
+        ],
+        "1": [
+          "source",
+          "source"
+        ],
+        "0.5": [
+          "source",
+          "adjusted"
+        ]
+      },
+      "sample": "Bgra32 rendered pixels, 20 DIPs left and right of center, exact bytes at 96 dpi. Non-fit zoom and nonzero pan unchanged on all gestures. Also checks wrong-side dominance at transitions, no edit/undo mutations, lost button/capture, mode/tool change and unrelated hand tool/away-from-line presses."
+    }
+  },
+  "ordinaryScreenColorCapture": {
+    "status": "INCONCLUSIVE",
+    "method": "Win32 PrintWindow(PW_RENDERFULLCONTENT), same small JPEG on private desktop",
+    "reason": "Four spatial probes returned RGB 0,0,0 in every position, including both single-side controls. These captures were excluded from color acceptance."
+  },
+  "largeTiffScope": "The guarded 7752x5184 RGB48 normal EXE evidence uses the other frozen line a4a56567; see exe/EXE_RESULTS.json. The current branch lacks the full legacy memory and visible RGB24 upload path. Small JPEG evidence above does not certify 40MP memory behavior."
+}
