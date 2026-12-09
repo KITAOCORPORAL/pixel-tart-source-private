@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup><Compile Remove="observer/**/*.cs" /><Compile Include="../delivery/Driver.Delivery.cs" /><Compile Include="../../company-confirmed-edit-20261208/replay/WindowDriver.cs" />
+    <Reference Include="KitaoPhotoSelector" HintPath="$(ProductDir)/KitaoPhotoSelector.dll" />
+    <Reference Include="PixelTart.SelectionApi.Contracts" HintPath="$(ProductDir)/PixelTart.SelectionApi.Contracts.dll" />
+    <Reference Include="System.Security.Cryptography.ProtectedData" HintPath="$(ProductDir)/System.Security.Cryptography.ProtectedData.dll" />
+    <Reference Include="RAWSelectionAssistant.Core" HintPath="$(ProductDir)/RAWSelectionAssistant.Core.dll" />
+    <Reference Include="Microsoft.Data.Sqlite" HintPath="$(ProductDir)/Microsoft.Data.Sqlite.dll" />
+    <Reference Include="SQLitePCLRaw.core" HintPath="$(ProductDir)/SQLitePCLRaw.core.dll" />
+    <Reference Include="SQLitePCLRaw.batteries_v2" HintPath="$(ProductDir)/SQLitePCLRaw.batteries_v2.dll" />
+    <Reference Include="SQLitePCLRaw.provider.e_sqlite3" HintPath="$(ProductDir)/SQLitePCLRaw.provider.e_sqlite3.dll" />
+    <None Include="$(ProductDir)/e_sqlite3.dll" Link="e_sqlite3.dll" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

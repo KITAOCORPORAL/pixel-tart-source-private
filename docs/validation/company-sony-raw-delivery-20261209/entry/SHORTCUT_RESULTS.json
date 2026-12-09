@@ -1,0 +1,85 @@
+{
+  "method": "Physical desktop .lnk opened twice through Windows ShellExecuteEx in a dedicated non-input desktop; product closed using the visible window button.",
+  "entryName": "打开光镜 Sony RAW 示例项目.lnk",
+  "shortcutSha256": "8e3cd96bcfc716faab979eb90dedaad3e5b3533574d5578e24c446db7561bdde",
+  "run": "3bb997037a494dea80f0fd272a641efc",
+  "desktopSession": 1,
+  "windowHandle": 22421734,
+  "observedPhotoPage": true,
+  "filmstripRows": 2,
+  "customerBadgeOnA": false,
+  "customerBadgeOnB": true,
+  "activeFilmstripRow": "B",
+  "activeFilmstripIndex": 0,
+  "reuseConfirmed": true,
+  "productVersion": "2.3.0+c50a9ed41d790ce1600ff3a47975a5da191865dd",
+  "identity": {
+    "processId": 47156,
+    "mappedImages": [
+      {
+        "path": "candidate-c50a9ed4/ordinary-published/KitaoPhotoSelector.exe",
+        "sha256": "d05fe5ae8a14591f00ac616f3e50cefa59fe0d0e0124606410af832927478adb"
+      },
+      {
+        "path": "candidate-c50a9ed4/ordinary-published/KitaoPhotoSelector.dll",
+        "sha256": "4ae24eaf44066eafbaf76e4e078088b7bff99594aadd0921bb691b52af9d72d9"
+      },
+      {
+        "path": "candidate-c50a9ed4/ordinary-published/RAWSelectionAssistant.Core.dll",
+        "sha256": "36e79974854f3e2e556f1a320b58f1233449c316f7abfd944a14fec3bbba448c"
+      }
+    ],
+    "workflowProjectId": "9b64418d-c034-4ba6-bbc0-a6cbe6efef39",
+    "albumId": "0516bf13-ec59-4308-880e-7e138e1d3444",
+    "rows": [
+      {
+        "role": "B",
+        "path": "full07/sources/B/FRAME.ARW",
+        "sha256": "250784580ea527442c09004417bb0eead484f2bf3ee8f9121a776ac65bb50d0f",
+        "targetId": "454ce04a-e578-47c8-9eae-b54e63c55a47",
+        "manualSelected": false
+      },
+      {
+        "role": "A",
+        "path": "full07/sources/A/FRAME.ARW",
+        "sha256": "639a6d4db881f1359e3ea7e1137b314e59417d24e6d4d862b7202111a2c823b2",
+        "targetId": "63d0daed-852e-4aac-bff1-8c647c8e732c",
+        "manualSelected": true
+      }
+    ],
+    "workFile": "full07/project.ptstudio.json",
+    "activeTargetId": "454ce04a-e578-47c8-9eae-b54e63c55a47",
+    "confirmedVersion": "4c553da7-ecce-4d08-966e-6e7e3a351e3d",
+    "confirmedVersionName": "客户送选纹理亮版",
+    "currentMainVersion": "ae73c520-a899-4e56-a68b-824b43c7d046",
+    "currentMainVersionName": "摄影师暗版"
+  },
+  "guard": {
+    "appExitCode": 0,
+    "stop": false,
+    "samples": 244,
+    "peakPrivateBytes": 1358012416,
+    "osPeakWorkingSetBytes": 1280495616,
+    "maxGapMs": 72,
+    "elapsedMs": 15192,
+    "endedUtc": "2026-12-09T10:21:56.446+00:00",
+    "serviceExitCode": 1
+  },
+  "appPid": 47156,
+  "appCreated": "2026-12-09T10:21:41.1891548Z",
+  "servicePid": 42284,
+  "serviceCreated": "2026-12-09T10:21:40.5140594Z",
+  "appExitCode": 0,
+  "serviceExitCode": 1,
+  "launchSha256": "584e74cd05216e064fe30c9fc13a40f338fc615eab72c10a261e5460d7456d2b",
+  "reuseSha256": "20758e11ca493546980cd998d394dc77102e7eec9ae3d10abfb39e8968fef5ce",
+  "exitSha256": "48ee8abf9579e372449ea6e7f45e56a72767dd9411924e5070ec2c35a3402acd",
+  "activeRetired": true,
+  "legacyShortcut": {
+    "sha256BeforeInstall": "4ce50197ae6056fa94e1b55de7453f2560d598d2273a14e724d00b0f7aedee7e",
+    "sha256AfterExit": "4ce50197ae6056fa94e1b55de7453f2560d598d2273a14e724d00b0f7aedee7e"
+  },
+  "desktopVerifiedNonInputWith": "GetUserObjectInformationW(UOI_IO)",
+  "sourceReceiptSha256": "f00641d3622f6a9899db2a91ba6513f5bb7c19d00eb33cd067ae1e95cb37d050",
+  "priorAttempt": "Secure desktop denied opening the active input desktop. The driver stopped before opening the shortcut. The completed run checked its own desktop input flag."
+}

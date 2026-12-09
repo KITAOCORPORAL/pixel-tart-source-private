@@ -1,0 +1,156 @@
+{
+  "source": "2.3.0+f6487cc5f87a36721e2a4a5a15b3f0971be65983",
+  "projectId": "d9cfc179-9ec4-4a94-875a-d4368dc3676c",
+  "onlyTwoArw": true,
+  "scanToFirstDrawMs": 11147.5265,
+  "editToFirstDrawMs": 7603.3735,
+  "scanToFirstUiCheckMs": 15479,
+  "firstPhoto": "A",
+  "firstDrawnRgb": [
+    [
+      168,
+      173,
+      77
+    ],
+    [
+      79,
+      99,
+      89
+    ],
+    [
+      83,
+      94,
+      68
+    ],
+    [
+      114,
+      154,
+      111
+    ],
+    [
+      38,
+      67,
+      44
+    ],
+    [
+      129,
+      163,
+      76
+    ]
+  ],
+  "ratingControlsEnabled": true,
+  "ratingsAfterCloseAndReopen": {
+    "B": 5,
+    "A": 4
+  },
+  "freshGuard": {
+    "Id": 31396,
+    "ExitCode": 0,
+    "stop": false,
+    "samples": 853,
+    "peakPrivateBytes": 1378766848,
+    "osPeakWorkingSetBytes": 1375531008
+  },
+  "textureBEdit": {
+    "prior": 0,
+    "after": 1.25,
+    "beforeRgb": [
+      [
+        102,
+        92,
+        85
+      ],
+      [
+        61,
+        62,
+        55
+      ],
+      [
+        130,
+        125,
+        95
+      ],
+      [
+        52,
+        57,
+        44
+      ],
+      [
+        41,
+        42,
+        39
+      ],
+      [
+        31,
+        42,
+        34
+      ]
+    ],
+    "afterRgb": [
+      [
+        143,
+        129,
+        119
+      ],
+      [
+        91,
+        92,
+        83
+      ],
+      [
+        172,
+        167,
+        127
+      ],
+      [
+        78,
+        86,
+        67
+      ],
+      [
+        64,
+        65,
+        60
+      ],
+      [
+        49,
+        65,
+        54
+      ]
+    ]
+  },
+  "frozenWorkBeforePublication": {
+    "B": {
+      "sourceHash": "250784580ea527442c09004417bb0eead484f2bf3ee8f9121a776ac65bb50d0f",
+      "targetId": "d30155fc-3f40-4f89-b484-ec153d51d282",
+      "activeVersionId": "776e9373-ad73-4d2e-ac39-830ad268f42b",
+      "selected": true
+    },
+    "A": {
+      "sourceHash": "639a6d4db881f1359e3ea7e1137b314e59417d24e6d4d862b7202111a2c823b2",
+      "targetId": "76100585-a615-47ea-bbd2-5b670e64a877",
+      "activeVersionId": "b0041b3b-8563-4404-84fd-64d0f0bb4c02",
+      "selected": true
+    }
+  },
+  "firstObservedStop": {
+    "elapsedMs": 46636,
+    "phase": "export a-control",
+    "privateBytes": 2240954368,
+    "osPeakWorkingSetBytes": 1982517248
+  },
+  "gradeGuard": {
+    "Id": 26048,
+    "ExitCode": -1,
+    "stop": true,
+    "samples": 752,
+    "peakPrivateBytes": 2240954368,
+    "osPeakWorkingSetBytes": 1982517248
+  },
+  "completedExportCount": 0,
+  "browserConfirmationObserved": false,
+  "originals": {
+    "A": "19636224",
+    "B": "25639680"
+  }
+}

@@ -67,6 +67,16 @@ def launch_lock(entry):
             msvcrt.locking(handle.fileno(), msvcrt.LK_UNLCK, 1)
 
 
+def package_directory(root, profile, field, default):
+    relative = Path(profile.get(field, default))
+    if relative.anchor or '..' in relative.parts:
+        raise LaunchError('发布目录必须位于此候选运行目录内。')
+    directory = (root / relative).resolve(strict=True)
+    if directory == root or not directory.is_relative_to(root) or not directory.is_dir():
+        raise LaunchError('发布目录必须位于此候选运行目录内。')
+    return directory
+
+
 def verified_files(directory, hashes, names):
     for name in names:
         with (directory / name).open('rb') as binary:
@@ -178,8 +188,8 @@ def open_candidate(profile_path):
     case = (root / profile['case']).resolve(strict=True)
     if not case.is_relative_to(root):
         raise LaunchError('候选项目路径不在此运行目录内。')
-    product = root / 'ordinary-published' / PRODUCT
-    server = root / 'selection-service' / SERVER
+    product = package_directory(root, profile, 'productDir', 'ordinary-published') / PRODUCT
+    server = package_directory(root, profile, 'serviceDir', 'selection-service') / SERVER
     verified_files(product.parent, profile['productSha256'], (PRODUCT, 'KitaoPhotoSelector.dll', 'RAWSelectionAssistant.Core.dll'))
     verified_files(server.parent, profile['serviceSha256'], (SERVER, 'PixelTart.SelectionApi.Server.dll'))
     work = case / 'project.ptstudio.json'

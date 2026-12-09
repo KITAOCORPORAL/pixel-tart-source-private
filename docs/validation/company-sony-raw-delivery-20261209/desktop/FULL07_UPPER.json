@@ -1,0 +1,218 @@
+{
+  "samePositionDisplayVsOrdinaryTiff": {
+    "approved-control": {
+      "displayRgb": [
+        [
+          141,
+          129,
+          121
+        ],
+        [
+          93,
+          90,
+          82
+        ],
+        [
+          161,
+          162,
+          119
+        ],
+        [
+          69,
+          73,
+          56
+        ],
+        [
+          56,
+          60,
+          49
+        ],
+        [
+          36,
+          53,
+          47
+        ]
+      ],
+      "meanAbsDifferenceToObservedBright": 6.777778
+    },
+    "current-main": {
+      "displayRgb": [
+        [
+          60,
+          54,
+          50
+        ],
+        [
+          36,
+          34,
+          30
+        ],
+        [
+          72,
+          73,
+          52
+        ],
+        [
+          24,
+          25,
+          18
+        ],
+        [
+          18,
+          19,
+          15
+        ],
+        [
+          8,
+          16,
+          13
+        ]
+      ],
+      "meanAbsDifferenceToObservedBright": 60.777778
+    }
+  },
+  "sourceVersion": "2.3.0+c50a9ed41d790ce1600ff3a47975a5da191865dd",
+  "workflowProjectId": "9b64418d-c034-4ba6-bbc0-a6cbe6efef39",
+  "onlyInputs": {
+    "A": {
+      "pathSuffix": "sources/A/FRAME.ARW",
+      "sha256": "639a6d4db881f1359e3ea7e1137b314e59417d24e6d4d862b7202111a2c823b2",
+      "studioTargetId": "63d0daed-852e-4aac-bff1-8c647c8e732c",
+      "starsPersistedOnReopen": 4
+    },
+    "B": {
+      "pathSuffix": "sources/B/FRAME.ARW",
+      "sha256": "250784580ea527442c09004417bb0eead484f2bf3ee8f9121a776ac65bb50d0f",
+      "studioTargetId": "454ce04a-e578-47c8-9eae-b54e63c55a47",
+      "starsPersistedOnReopen": 5
+    }
+  },
+  "import": "visible Ctrl+N, name, add folder, scan, open indexed project, invoke thumbnail and star buttons, save dialog",
+  "renderedFirstPhoto": "A",
+  "scanToObservedFrameMs": 11428.5604,
+  "editToObservedFrameMs": 7621.8319,
+  "scanToUiReadbackMs": 16273,
+  "editToUiReadbackMs": 12466,
+  "firstViewRgb": [
+    [
+      168,
+      173,
+      77
+    ],
+    [
+      79,
+      99,
+      89
+    ],
+    [
+      83,
+      94,
+      68
+    ],
+    [
+      114,
+      154,
+      111
+    ],
+    [
+      38,
+      67,
+      44
+    ],
+    [
+      129,
+      163,
+      76
+    ]
+  ],
+  "firstViewMode": "原片",
+  "firstViewSize": [
+    1600,
+    1058
+  ],
+  "firstViewStarsEnabled": true,
+  "reopenNormal": true,
+  "firstProcessGuard": {
+    "Id": 51640,
+    "ExitCode": 0,
+    "stop": false,
+    "samples": 872,
+    "peakPrivateBytes": 1356857344,
+    "osPeakWorkingSetBytes": 1352536064
+  },
+  "beforeEdit": {
+    "rightTarget": true,
+    "mode": "原片",
+    "rgb": [
+      [
+        102,
+        92,
+        85
+      ],
+      [
+        61,
+        62,
+        55
+      ],
+      [
+        130,
+        125,
+        95
+      ],
+      [
+        52,
+        57,
+        44
+      ],
+      [
+        41,
+        42,
+        39
+      ],
+      [
+        31,
+        42,
+        34
+      ]
+    ]
+  },
+  "afterEdit": {
+    "rightTargetAtEdit": true,
+    "provenance": "full07 RGB pair at edit time, later separately named snapshot superseded; mode unverified",
+    "mode": null,
+    "rgb": [
+      [
+        143,
+        129,
+        119
+      ],
+      [
+        91,
+        92,
+        83
+      ],
+      [
+        172,
+        167,
+        127
+      ],
+      [
+        78,
+        86,
+        67
+      ],
+      [
+        64,
+        65,
+        60
+      ],
+      [
+        49,
+        65,
+        54
+      ]
+    ],
+    "exposureEV": 1.25,
+    "editVersionId": "4c553da7-ecce-4d08-966e-6e7e3a351e3d"
+  }
+}

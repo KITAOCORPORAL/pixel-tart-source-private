@@ -1,0 +1,60 @@
+{
+  "BConfirmedLookMainExport": {
+    "run": "full05",
+    "sourceVersion": "2.3.0+f6487cc5f87a36721e2a4a5a15b3f0971be65983",
+    "projectId": "a7decba3-eb07-4d63-8a6d-56277c2ab9e9",
+    "twoSourceDigests": {
+      "B": "250784580ea527442c09004417bb0eead484f2bf3ee8f9121a776ac65bb50d0f",
+      "A": "639a6d4db881f1359e3ea7e1137b314e59417d24e6d4d862b7202111a2c823b2"
+    },
+    "BTarget": "d9728a96-bd60-4ef0-a7a0-199bf6de0aef",
+    "BVersion": "d41c4ef0-7ad6-4042-8e19-e44ef3b9603e",
+    "BExposureEV": 1.25,
+    "stop": {
+      "elapsedMs": 48233,
+      "phase": "export approved-control",
+      "privateBytes": 2185908224,
+      "osPeakWorkingSetBytes": 1845833728
+    },
+    "processExit": {
+      "Id": 29660,
+      "ExitCode": -1,
+      "stop": true,
+      "samples": 777,
+      "peakPrivateBytes": 2185908224,
+      "osPeakWorkingSetBytes": 1845833728
+    },
+    "completedOutputs": 0,
+    "albumCount": 0,
+    "browserConfirmation": false
+  },
+  "directPrepareTwoARWs": {
+    "run": "prepare01",
+    "sourceVersion": "2.3.0+f6487cc5f87a36721e2a4a5a15b3f0971be65983",
+    "projectId": "8f3e73c4-a102-4568-954c-57b7f4d9d051",
+    "twoSourceDigests": {
+      "B": "250784580ea527442c09004417bb0eead484f2bf3ee8f9121a776ac65bb50d0f",
+      "A": "639a6d4db881f1359e3ea7e1137b314e59417d24e6d4d862b7202111a2c823b2"
+    },
+    "BTarget": "3ec8af9a-31d7-49d8-902c-4c322f40f4e5",
+    "BVersion": "71be704c-02c8-4b6a-909b-f3eae18de041",
+    "BExposureEV": 1.25,
+    "stop": {
+      "elapsedMs": 33640,
+      "phase": "prepare two selected ARWs for customer",
+      "privateBytes": 2160582656,
+      "osPeakWorkingSetBytes": 1838231552
+    },
+    "processExit": {
+      "Id": 51512,
+      "ExitCode": -1,
+      "stop": true,
+      "samples": 542,
+      "peakPrivateBytes": 2160582656,
+      "osPeakWorkingSetBytes": 1838231552
+    },
+    "completedOutputs": 0,
+    "albumCount": 0,
+    "browserConfirmation": false
+  }
+}

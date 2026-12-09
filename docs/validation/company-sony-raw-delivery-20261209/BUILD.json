@@ -1,0 +1,87 @@
+{
+  "baseline": "dd3d24526ec01eeac29e684db7bc2cecbe021a31",
+  "reviewedProduct": "18ec6035dd7a7b004584d38f27a416aa79bcaaa1",
+  "productSource": "c50a9ed41d790ce1600ff3a47975a5da191865dd",
+  "projectHandoffSource": "f6487cc5f87a36721e2a4a5a15b3f0971be65983",
+  "priorRowRenderer": "bb14b81a6b5e5a3dfb79f3db92ee2034715ff3d0",
+  "configuration": "Release",
+  "rid": "win-x64",
+  "selfContained": true,
+  "sdk": "10.0.302",
+  "includedFrameworks": [
+    {
+      "name": "Microsoft.NETCore.App",
+      "version": "10.0.10"
+    },
+    {
+      "name": "Microsoft.WindowsDesktop.App",
+      "version": "10.0.10"
+    }
+  ],
+  "product": {
+    "package": "candidate-c50a9ed4/ordinary-published",
+    "images": {
+      "KitaoPhotoSelector.exe": {
+        "bytes": 179200,
+        "sha256": "d05fe5ae8a14591f00ac616f3e50cefa59fe0d0e0124606410af832927478adb",
+        "productVersion": "2.3.0+c50a9ed41d790ce1600ff3a47975a5da191865dd"
+      },
+      "KitaoPhotoSelector.dll": {
+        "bytes": 4232704,
+        "sha256": "4ae24eaf44066eafbaf76e4e078088b7bff99594aadd0921bb691b52af9d72d9",
+        "productVersion": "2.3.0+c50a9ed41d790ce1600ff3a47975a5da191865dd"
+      },
+      "RAWSelectionAssistant.Core.dll": {
+        "bytes": 7811584,
+        "sha256": "36e79974854f3e2e556f1a320b58f1233449c316f7abfd944a14fec3bbba448c",
+        "productVersion": "2.3.0+c50a9ed41d790ce1600ff3a47975a5da191865dd"
+      },
+      "raw_r.dll": {
+        "bytes": 1102848,
+        "sha256": "f500c0732feb21b188d5b52cea05fd824d5b3c8016eb2ca68d8312acc9f914b9",
+        "productVersion": null
+      }
+    }
+  },
+  "isolatedSelectionService": {
+    "package": "selection-service",
+    "source": "f6487cc5f87a36721e2a4a5a15b3f0971be65983",
+    "contractAndServerTreesIdenticalToProduct": true,
+    "images": {
+      "PixelTart.SelectionApi.Server.exe": {
+        "bytes": 162304,
+        "sha256": "b1a44be45f02a974ce6eaa16ec229717bffe2f31bbc276b636dfb6dfc374167a",
+        "productVersion": "2.3.0+f6487cc5f87a36721e2a4a5a15b3f0971be65983"
+      },
+      "PixelTart.SelectionApi.Server.dll": {
+        "bytes": 78848,
+        "sha256": "e9521ff017ea55b7a684c2c40110d4823eea3ab61db7b8d408bcc0b0a6742080",
+        "productVersion": "2.3.0+f6487cc5f87a36721e2a4a5a15b3f0971be65983"
+      }
+    }
+  },
+  "tests": {
+    "IndexedStudioPhotosTests": {
+      "passed": 1,
+      "failed": 0
+    },
+    "DarkroomImportTests": {
+      "passed": 3,
+      "failed": 0
+    },
+    "ConfirmedStudioSelectionTests": {
+      "passed": 5,
+      "failed": 0
+    },
+    "CustomerConfirmedRenderTests": {
+      "passed": 4,
+      "failed": 0
+    },
+    "RawMatchTiff16ProductPipelineTests": {
+      "passed": 8,
+      "failed": 0
+    }
+  },
+  "normalPackage": "Desktop Release defaults. No acceptance, diagnostic, brush candidate, trial or developer preview build switch enabled.",
+  "productMemoryLimitBytes": 2147483648
+}

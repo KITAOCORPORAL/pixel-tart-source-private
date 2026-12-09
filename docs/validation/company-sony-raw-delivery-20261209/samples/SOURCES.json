@@ -1,0 +1,180 @@
+{
+  "sourceCatalog": "https://raw.pixls.us/json/getrepository.php",
+  "localSourceRoot": "E:\\Kitao-IsolatedRuns\\company-sony-raw-delivery-20261209\\sources",
+  "nativeLibRaw": {
+    "version": "0.21.1-Release",
+    "path": "ordinary-published/raw_r.dll",
+    "publishedSource": "18ec6035dd7a7b004584d38f27a416aa79bcaaa1",
+    "sha256": "f500c0732feb21b188d5b52cea05fd824d5b3c8016eb2ca68d8312acc9f914b9"
+  },
+  "independentDecode": {
+    "rawpy": "0.28.0",
+    "libraw": [
+      0,
+      22,
+      2
+    ],
+    "parameters": {
+      "half_size": true,
+      "use_camera_wb": true
+    }
+  },
+  "samples": [
+    {
+      "role": "A",
+      "catalogId": 6936,
+      "sourceUrl": "https://raw.pixls.us/getfile.php/6936/nice/Sony%20-%20ILCE-7M4%20-%2014bit%20%283:2%29.ARW",
+      "sourceExifUrl": "https://raw.pixls.us/getfile.php/6936/exif/ILCE-7M4_DSC06681_APS-C-Raw-Compressed.ARW.exif.txt",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "catalogDate": "2023-10-19",
+      "catalogEncoding": "14bit (3:2)",
+      "catalogNotes": "APS-C \"raw compressed\" (lossy)",
+      "localFile": "A/FRAME.ARW",
+      "bytes": 19636224,
+      "sha256": "639a6d4db881f1359e3ea7e1137b314e59417d24e6d4d862b7202111a2c823b2",
+      "sha256MatchesCatalog": true,
+      "make": "SONY",
+      "model": "ILCE-7M4",
+      "orientation": 1,
+      "sensorRaster": [
+        4736,
+        3132
+      ],
+      "activeRaster": [
+        4692,
+        3132
+      ],
+      "cameraCrop": [
+        4608,
+        3072
+      ],
+      "colorFilterArray": [
+        [
+          0,
+          1
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "decodedHalfSizeWidthHeight": [
+        2346,
+        1566
+      ],
+      "decodedRgbSha256": "0dd3dd5f149d8e6a8619c59f3162ff14ed6ad106efad87de09848c6f72130fcb",
+      "licenseScope": "CC0 1.0 for this individual download",
+      "visual": "Dense green foliage over a black entrance gate set in a white wall",
+      "ordinaryPackagedLibRawReturnCodes": {
+        "open_wfile": 0,
+        "unpack": 0,
+        "dcraw_process": 0
+      },
+      "colorFilterDescription": "RGBG"
+    },
+    {
+      "role": "B",
+      "catalogId": 2414,
+      "sourceUrl": "https://raw.pixls.us/getfile.php/2414/nice/Sony%20-%20ILCE-7M3%20-%2014bit%2014bit%20compressed%20%283:2%29.ARW",
+      "sourceExifUrl": "https://raw.pixls.us/getfile.php/2414/exif/_DSC0009.ARW.exif.txt",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "catalogDate": "2018-03-14",
+      "catalogEncoding": "14bit 14bit compressed (3:2)",
+      "catalogNotes": "",
+      "localFile": "B/FRAME.ARW",
+      "bytes": 25639680,
+      "sha256": "250784580ea527442c09004417bb0eead484f2bf3ee8f9121a776ac65bb50d0f",
+      "sha256MatchesCatalog": true,
+      "make": "SONY",
+      "model": "ILCE-7M3",
+      "orientation": 1,
+      "sensorRaster": [
+        6048,
+        4024
+      ],
+      "activeRaster": [
+        6024,
+        4024
+      ],
+      "cameraCrop": [
+        6000,
+        4000
+      ],
+      "colorFilterArray": [
+        [
+          0,
+          1
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "decodedHalfSizeWidthHeight": [
+        3012,
+        2012
+      ],
+      "decodedRgbSha256": "37f705bb525db4e108035e23e5e57c6231cd71512ac6f2bed74e3790b0f2f7bb",
+      "licenseScope": "CC0 1.0 for this individual download",
+      "visual": "Leafless trees, dark evergreen, foreground rooftop and a pathway",
+      "ordinaryPackagedLibRawReturnCodes": {
+        "open_wfile": 0,
+        "unpack": 0,
+        "dcraw_process": 0
+      },
+      "colorFilterDescription": "RGBG"
+    },
+    {
+      "role": "small-control",
+      "catalogId": 1582,
+      "sourceUrl": "https://raw.pixls.us/getfile.php/1582/nice/Sony%20-%20ILCE-7S%20-%2014bit%2014bit%20compressed%20%283:2%29.ARW",
+      "sourceExifUrl": "https://raw.pixls.us/getfile.php/1582/exif/DSC04126.ARW.exif.txt",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "catalogDate": "2017-07-13",
+      "catalogEncoding": "14bit 14bit compressed (3:2)",
+      "catalogNotes": "APS-C crop",
+      "localFile": "small-control/FRAME.ARW",
+      "bytes": 6160384,
+      "sha256": "a35ebb2fbec929daa5beb20d1ce5c15a8aac7b1a7a231455387f3df8a7442e07",
+      "sha256MatchesCatalog": true,
+      "make": "SONY",
+      "model": "ILCE-7S",
+      "orientation": 1,
+      "sensorRaster": [
+        2816,
+        1872
+      ],
+      "activeRaster": [
+        2784,
+        1872
+      ],
+      "cameraCrop": [
+        2768,
+        1848
+      ],
+      "colorFilterArray": [
+        [
+          0,
+          1
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "decodedHalfSizeWidthHeight": [
+        1392,
+        936
+      ],
+      "decodedRgbSha256": "b46cb1ac9dd52c2570982de45dbc4f1c103aa58676ab2fa6d955fc8f39f7d8e5",
+      "licenseScope": "CC0 1.0 for this individual download",
+      "visual": "Sunlit colorful houses on a hillside beneath blue sky and clouds",
+      "ordinaryPackagedLibRawReturnCodes": {
+        "open_wfile": 0,
+        "unpack": 0,
+        "dcraw_process": 0
+      },
+      "colorFilterDescription": "RGBG"
+    }
+  ]
+}

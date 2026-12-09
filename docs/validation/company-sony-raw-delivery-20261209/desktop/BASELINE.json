@@ -1,0 +1,25 @@
+{
+  "testedSource": "18ec6035dd7a7b004584d38f27a416aa79bcaaa1",
+  "sha256ByInput": {
+    "A": "639a6d4db881f1359e3ea7e1137b314e59417d24e6d4d862b7202111a2c823b2",
+    "B": "250784580ea527442c09004417bb0eead484f2bf3ee8f9121a776ac65bb50d0f"
+  },
+  "sourceImages": 2,
+  "sourceFiles": [
+    "A/FRAME.ARW",
+    "B/FRAME.ARW"
+  ],
+  "freshProject": "Ctrl+N, type project name, pick photo source folder, scan",
+  "scanMessage": "综合索引已更新：JPG 0，RAW 2，共 2 个文件；跳过 0 个不可访问目录",
+  "afterInvoking": "WorkflowEditIndexedPhotos",
+  "visibleProductStatus": "请先扫描来源目录，当前项目没有可编辑的索引 JPEG。",
+  "firstEditablePhoto": false,
+  "exit": {
+    "Id": 40880,
+    "ExitCode": 0,
+    "stop": false,
+    "samples": 477,
+    "peakPrivateBytes": 349196288,
+    "osPeakWorkingSetBytes": 371527680
+  }
+}

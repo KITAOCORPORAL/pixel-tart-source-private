@@ -1,0 +1,39 @@
+[CmdletBinding()]
+param(
+    [Parameter(Mandatory)][string]$OutputRoot,
+    [string]$ProductDir,
+    [string]$ServiceDir,
+    [string]$RunRoot = 'E:\Kitao-IsolatedRuns\company-sony-raw-delivery-20261209',
+    [string]$Dotnet = 'dotnet.exe'
+)
+$ErrorActionPreference = 'Stop'
+$root = (Resolve-Path -LiteralPath $RunRoot).Path
+$entry = Join-Path $root 'entry'
+$shortcut = Join-Path ([Environment]::GetFolderPath('DesktopDirectory')) '打开光镜 Sony RAW 示例项目.lnk'
+$profile = Get-Content -LiteralPath (Join-Path $entry 'profile.json') -Raw -Encoding utf8 | ConvertFrom-Json
+$expectedProduct = [IO.Path]::GetFullPath(($profile.productDir ?? 'ordinary-published'), $root)
+$expectedService = [IO.Path]::GetFullPath(($profile.serviceDir ?? 'selection-service'), $root)
+if (($ProductDir -and [IO.Path]::GetFullPath($ProductDir,$root) -ne $expectedProduct) -or
+    ($ServiceDir -and [IO.Path]::GetFullPath($ServiceDir,$root) -ne $expectedService)) {
+    throw 'Requested publish directories differ from the installed RAW shortcut profile.'
+}
+$exe = Join-Path $expectedProduct 'KitaoPhotoSelector.exe'
+$server = Join-Path $expectedService 'PixelTart.SelectionApi.Server.exe'
+$shared = (Resolve-Path (Join-Path $PSScriptRoot '../../company-full-candidate-20261209/analysis/entry')).Path
+$desktop = (Resolve-Path (Join-Path $PSScriptRoot '../../company-darkroom-brush-shapes-20261208/exe/desktop.py')).Path
+$out = [IO.Path]::GetFullPath($OutputRoot)
+if (Test-Path -LiteralPath $out) { throw 'Choose a new output directory for the shortcut smoke test.' }
+[void][IO.Directory]::CreateDirectory($out)
+$driver = Join-Path $out 'driver'
+$sdk = (Get-Command $Dotnet -CommandType Application).Source
+$oldRoot = $env:DOTNET_ROOT
+try {
+    $env:DOTNET_ROOT = Split-Path -Parent $sdk
+    & $sdk build (Join-Path $shared 'ShortcutSmoke.csproj') -c Release --artifacts-path (Join-Path $out 'artifacts') -o $driver --nologo
+    if ($LASTEXITCODE) { throw 'Shortcut smoke driver build failed.' }
+    foreach ($file in 'live_identity.py','raw_case.py') { Copy-Item -LiteralPath (Join-Path $PSScriptRoot $file) -Destination $driver }
+    $result = Join-Path $out 'SHORTCUT_RESULTS.json'
+    python -B $desktop --cwd $driver -- (Join-Path $driver 'ShortcutSmoke.exe') $shortcut $entry $exe $server $result
+    if ($LASTEXITCODE -or !(Test-Path -LiteralPath $result)) { throw "Shortcut smoke failed. See $result.failure" }
+    Write-Output $result
+} finally { $env:DOTNET_ROOT=$oldRoot }

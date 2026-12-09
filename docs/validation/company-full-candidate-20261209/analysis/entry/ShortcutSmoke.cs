@@ -13,8 +13,8 @@ internal static class ShortcutSmoke
     private delegate bool Visit(nint hwnd, nint value);
     [DllImport("user32")] private static extern nint GetThreadDesktop(uint thread);
     [DllImport("kernel32")] private static extern uint GetCurrentThreadId();
-    [DllImport("user32")] private static extern nint OpenInputDesktop(uint flags, bool inherit, uint desired);
-    [DllImport("user32")] private static extern bool CloseDesktop(nint desktop);
+    [DllImport("user32", EntryPoint = "GetUserObjectInformationW", ExactSpelling = true, SetLastError = true)]
+    private static extern bool GetDesktopFlag(nint handle, int index, out int value, int bytes, out int used);
     [DllImport("user32", CharSet = CharSet.Unicode)] private static extern bool GetUserObjectInformation(nint handle, int index, StringBuilder buffer, int bytes, out int used);
     [DllImport("user32")] private static extern bool IsWindowVisible(nint window);
     [DllImport("user32")] private static extern bool EnumDesktopWindows(nint desktop, Visit action, nint argument);
@@ -57,13 +57,11 @@ internal static class ShortcutSmoke
     private static nint RequirePrivateDesktop()
     {
         var current = GetThreadDesktop(GetCurrentThreadId());
-        var input = OpenInputDesktop(0, false, 1);
-        try
-        {
-            var name = DesktopName(current);
-            Check(name.StartsWith("KitaoQA_", StringComparison.Ordinal) && name == Environment.GetEnvironmentVariable("KITAO_QA_CREATED_DESKTOP") && name != DesktopName(input), "not a non-input QA desktop");
-        }
-        finally { if (input != 0) CloseDesktop(input); }
+        var name = DesktopName(current);
+        // UOI_IO reports whether this specific desktop receives user input. It also works
+        // when the lock screen prevents opening the session's active input desktop.
+        Check(name.StartsWith("KitaoQA_", StringComparison.Ordinal) && name == Environment.GetEnvironmentVariable("KITAO_QA_CREATED_DESKTOP") &&
+              GetDesktopFlag(current, 6, out var input, sizeof(int), out _) && input == 0, "not a non-input QA desktop");
         return current;
     }
 
@@ -144,9 +142,22 @@ internal static class ShortcutSmoke
             Check(!appHandle.IsInvalid && !serviceHandle.IsInvalid,"cannot open owned process handles");
             var window=AutomationElement.FromHandle(hwnd);
             var strip=ById(window,"PhotoStrip")!;
+            var bIndex = 1;
+            var profile = Read(Path.Combine(entry, "profile.json"));
+            if (profile.TryGetProperty("rawIdentity", out var rawIdentity))
+            {
+                var expected = rawIdentity.GetProperty("rows").EnumerateArray().ToArray();
+                var targetB = expected.Single(t => t.GetProperty("role").GetString() == "B");
+                var work = Read(Path.Combine(Directory.GetParent(entry)!.FullName, profile.GetProperty("case").GetString()!, "project.ptstudio.json"));
+                var targets = work.GetProperty("targets").EnumerateArray().ToArray();
+                Check(targets.Length == 2, "expected two RAW targets in the opened project");
+                bIndex = Array.FindIndex(targets, t => t.GetProperty("id").GetGuid() == targetB.GetProperty("targetId").GetGuid() &&
+                    string.Equals(t.GetProperty("sourceHash").GetString(), targetB.GetProperty("sha256").GetString(), StringComparison.OrdinalIgnoreCase));
+                Check(bIndex >= 0, "confirmed RAW B does not match the saved target identity");
+            }
             AutomationElement[] rows=[];
-            Until(()=>{ rows=Rows(strip);return rows.Length==2 && !Marked(rows[0]) && Marked(rows[1]); },"expected only B to have the customer confirmation badge");
-            var selected=(SelectionItemPattern)rows[1].GetCurrentPattern(SelectionItemPattern.Pattern);
+            Until(()=>{ rows=Rows(strip);return rows.Length==2 && !Marked(rows[1-bIndex]) && Marked(rows[bIndex]); },"expected only B to have the customer confirmation badge");
+            var selected=(SelectionItemPattern)rows[bIndex].GetCurrentPattern(SelectionItemPattern.Pattern);
             Check(selected.Current.IsSelected,"B is not the active filmstrip item");
             Check(ById(window,"R53HoldCompare") is {} control && !control.Current.IsOffscreen,"ordinary photo viewport is hidden");
             var reuseStart=DateTime.UtcNow;
@@ -167,7 +178,7 @@ internal static class ShortcutSmoke
             var guard=Read(exit);
             Check(guard.GetProperty("appExitCode").GetInt32()==appExit && guard.GetProperty("serviceExitCode").GetInt32()==serviceExit && !guard.GetProperty("stop").GetBoolean() && guard.GetProperty("samples").GetInt32()>0 && guard.GetProperty("peakPrivateBytes").GetInt64()<2147483648L && guard.GetProperty("osPeakWorkingSetBytes").GetInt64()<2147483648L,"launcher guard or exit-code mismatch");
             Check(Hash(link)==initialHash,"shortcut changed during smoke test");
-            var result=new {method="Physical desktop .lnk opened twice through Windows ShellExecuteEx in a dedicated non-input desktop; product closed using the visible window button.",entryName=Path.GetFileName(link), shortcutSha256=initialHash,run,desktopSession=sessionId,windowHandle=hwnd.ToInt64(),observedPhotoPage=true,filmstripRows=rows.Length,customerBadgeOnA=false,customerBadgeOnB=true,activeFilmstripRow="B",reuseConfirmed=true,productVersion=actualVersion,identity,guard,appPid=app.Id,appCreated=appCreated,servicePid=service.Id,serviceCreated=serviceCreated,appExitCode=appExit,serviceExitCode=serviceExit,launchSha256=Hash(launch),reuseSha256=Hash(reuseFile),exitSha256=Hash(exit),activeRetired=true};
+            var result=new {method="Physical desktop .lnk opened twice through Windows ShellExecuteEx in a dedicated non-input desktop; product closed using the visible window button.",entryName=Path.GetFileName(link), shortcutSha256=initialHash,run,desktopSession=sessionId,windowHandle=hwnd.ToInt64(),observedPhotoPage=true,filmstripRows=rows.Length,customerBadgeOnA=false,customerBadgeOnB=true,activeFilmstripRow="B",activeFilmstripIndex=bIndex,reuseConfirmed=true,productVersion=actualVersion,identity,guard,appPid=app.Id,appCreated=appCreated,servicePid=service.Id,serviceCreated=serviceCreated,appExitCode=appExit,serviceExitCode=serviceExit,launchSha256=Hash(launch),reuseSha256=Hash(reuseFile),exitSha256=Hash(exit),activeRetired=true};
             File.WriteAllText(output,JsonSerializer.Serialize(result,Json)+"\n");
         }
         finally { if (!closeRequested && !app.HasExited && PhotoWindow(desktop,app.Id)==hwnd) ClosePhotoWindow(hwnd); }
