@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0-windows</TargetFramework><UseWPF>true</UseWPF><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
+  <ItemGroup><Reference Include="KitaoPhotoSelector" HintPath="$(ProductDir)/KitaoPhotoSelector.dll" /><Reference Include="RAWSelectionAssistant.Core" HintPath="$(ProductDir)/RAWSelectionAssistant.Core.dll" /><Reference Include="Sdcb.LibRaw" HintPath="$(ProductDir)/Sdcb.LibRaw.dll" /><Reference Include="MetadataExtractor" HintPath="$(ProductDir)/MetadataExtractor.dll" /><Reference Include="XmpCore" HintPath="$(ProductDir)/XmpCore.dll" /></ItemGroup>
+</Project>

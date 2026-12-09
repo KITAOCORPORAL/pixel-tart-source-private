@@ -1,0 +1,101 @@
+{
+  "level": "two independent, guarded Windows processes invoking the shipping product API and LibRaw, without desktop interaction",
+  "runs": {
+    "old": {
+      "process": {
+        "pid": 20656,
+        "exitCode": 0,
+        "stop": false,
+        "limitBytes": 2147483648,
+        "samples": 95,
+        "peakPrivateBytes": 508096512,
+        "osPeakWorkingSetBytes": 532910080,
+        "elapsedMs": 5238
+      },
+      "product": {
+        "packageVersion": "2.3.0+f6487cc5f87a36721e2a4a5a15b3f0971be65983",
+        "coreSHA256": "3206ca21f070248e5bf8ab9a7e897570dded0fe2e0edde536a20e32f9009784d",
+        "nativeLibRawSHA256": "f500c0732feb21b188d5b52cea05fd824d5b3c8016eb2ca68d8312acc9f914b9",
+        "rawSHA256": "a35ebb2fbec929daa5beb20d1ce5c15a8aac7b1a7a231455387f3df8a7442e07",
+        "Width": 2784,
+        "Height": 1872,
+        "Orientation": 1,
+        "SourceBitDepth": "16",
+        "WorkingColorSpace": "sRGB"
+      }
+    },
+    "new": {
+      "process": {
+        "pid": 21876,
+        "exitCode": 0,
+        "stop": false,
+        "limitBytes": 2147483648,
+        "samples": 98,
+        "peakPrivateBytes": 145268736,
+        "osPeakWorkingSetBytes": 152678400,
+        "elapsedMs": 4954
+      },
+      "product": {
+        "packageVersion": "2.3.0+c50a9ed41d790ce1600ff3a47975a5da191865dd",
+        "coreSHA256": "36e79974854f3e2e556f1a320b58f1233449c316f7abfd944a14fec3bbba448c",
+        "nativeLibRawSHA256": "f500c0732feb21b188d5b52cea05fd824d5b3c8016eb2ca68d8312acc9f914b9",
+        "rawSHA256": "a35ebb2fbec929daa5beb20d1ce5c15a8aac7b1a7a231455387f3df8a7442e07",
+        "Width": 2784,
+        "Height": 1872,
+        "Orientation": 1,
+        "SourceBitDepth": "16",
+        "WorkingColorSpace": "sRGB"
+      }
+    }
+  },
+  "recipes": {
+    "neutral": {
+      "exposureEV": 0,
+      "native": {
+        "format": "TIFF",
+        "size": [
+          2784,
+          1872
+        ],
+        "orientation": 1,
+        "iccSHA256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+        "bitDepth": 16,
+        "nativeRGB": "8638eda257fe4b9dc4295ee0896f1c9430599a96ba0bfdd968438d848934ccff"
+      },
+      "oldTIFFSHA256": "2cfcab61f37b1dd9944de5a80fbb85462d24c1982a4eed2932b69f5d348c75e1",
+      "newTIFFSHA256": "2cfcab61f37b1dd9944de5a80fbb85462d24c1982a4eed2932b69f5d348c75e1"
+    },
+    "approved": {
+      "exposureEV": 1.25,
+      "native": {
+        "format": "TIFF",
+        "size": [
+          2784,
+          1872
+        ],
+        "orientation": 1,
+        "iccSHA256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+        "bitDepth": 16,
+        "nativeRGB": "268d0c94a35aabb16ccb00ff6a92bda7a25550c470873889e8f2cc7efafe2c8a"
+      },
+      "oldTIFFSHA256": "becbe2ca2dbe9ebb42490d5dbf8b273190c7310ea6f0cfd03ac7f6188f4e413e",
+      "newTIFFSHA256": "becbe2ca2dbe9ebb42490d5dbf8b273190c7310ea6f0cfd03ac7f6188f4e413e"
+    },
+    "dark": {
+      "exposureEV": -1.5,
+      "native": {
+        "format": "TIFF",
+        "size": [
+          2784,
+          1872
+        ],
+        "orientation": 1,
+        "iccSHA256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+        "bitDepth": 16,
+        "nativeRGB": "52d31ecf23eea1c182850d906a7701cb18185fb79ae49c1ee7516bd2cecf988b"
+      },
+      "oldTIFFSHA256": "5285fa7316fe313c021a05d648125b27a84e4ff9327fddb85d9d6536eda09952",
+      "newTIFFSHA256": "5285fa7316fe313c021a05d648125b27a84e4ff9327fddb85d9d6536eda09952"
+    }
+  }
+}
