@@ -1,0 +1,37 @@
+{
+  "originalSelectionHttp": 200,
+  "originalScheduleBookingHttp": 401,
+  "originalScheduleCode": "DeviceExpired",
+  "formalCounts": {
+    "ShootBookings": 1,
+    "BookingMutationReceipts": 2,
+    "ScheduleDevices": 1
+  },
+  "ownerGrantPostsDuringDeploymentAndBothOpens": 0,
+  "threeFormalListenersOwned": true,
+  "bothBackendPidAndCreationTimePreserved": true,
+  "onlyReadOnlyBridgeRestarted": true,
+  "routingConfigurationUnchanged": true,
+  "selectionAndScheduleDataUnchanged": true,
+  "bothOriginalInvitationFilesAndSuffixesUnchanged": true,
+  "originalQrAndPresenterUnchanged": true,
+  "presenterSha256": "523aa930e7bd7aed36abed14a09416610ade25f93f1ae388967638ca4bc7b796",
+  "shortcutUnchangedAndSameOnDesktop": true,
+  "shortcutSha256": "580ca60688d4710a999fdbaa43781e2804e372774c21fb5dd78909d93ee674ac",
+  "firstShellOpenNewWindow": true,
+  "secondShellOpenReusedSameWindow": true,
+  "actualMappedConsentButton": true,
+  "formalButtonInvocations": 0,
+  "originalSelectionQrShown": true,
+  "expiredScheduleQrWithheld": true,
+  "newFormalInviteFileOrPointerCreated": false,
+  "deployedScriptHashes": {
+    "launch_demo.py": "13f7798ca90881fa37c11320ba9d46fcb5c204f3a81f68dc9d8b2f91234086c2",
+    "trusted_phone.py": "5134d96fb9db3250683f1f6acf655526ec2875f07e74ac652e9ebf00ddf72f0a",
+    "issue_schedule.py": "24e2e7df8812c73437e91a17235ff80aa9609e23c9d65fb416adee36a34fbffe"
+  },
+  "formalCheckExit": 0,
+  "isolatedInvalidSelectionExecutableCheckExit": 2,
+  "isolatedFailureAssignedToSelection": true,
+  "isolatedRestartCaseAndThreeInvitationRunsAllPortsClosed": true
+}

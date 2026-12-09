@@ -1,0 +1,86 @@
+{
+  "originalEntry": "打开手机演示入口.lnk",
+  "preRepair": {
+    "listenerCount": 0,
+    "presenterStartedBackends": false
+  },
+  "originalServiceIdentity": {
+    "selection": {
+      "pid": 2796,
+      "creationUnixSeconds": 1796787132.7136433
+    },
+    "schedule": {
+      "pid": 10412,
+      "creationUnixSeconds": 1796787134.5108328
+    },
+    "bridge": {
+      "pid": 28448,
+      "creationUnixSeconds": 1796787135.577381
+    }
+  },
+  "serviceDllSha256": {
+    "selection": "d7c3955a4f3f71772817c907961afb8d62508f2487c05d64284449db384cd5a5",
+    "schedule": "57525a1ca1690cde1a36ca087c2c278953997ec7ff47687a513aada722f6c4ca"
+  },
+  "realShortcut": {
+    "action": "Windows Shell open of original .lnk",
+    "sequentialOpens": 2,
+    "firstOpenedWindow": true,
+    "secondReusedWindow": true,
+    "sameThreeProcesses": true,
+    "closeChooserLeavesAllThreeRunning": true,
+    "openAgainShowsNewWindowAndSameServices": true,
+    "unchangedOriginalInvitationSuffixes": true,
+    "selection": "original QR and link shown",
+    "schedule": "DeviceExpired message shown; original QR withheld",
+    "currentChooserRunning": true
+  },
+  "binding": {
+    "backendsAndBridge": "loopback only",
+    "tls": "existing dedicated trusted Serve route",
+    "interactive": false,
+    "serviceRouteOrCertificateChanged": false
+  },
+  "realPhone": false,
+  "copyRegression": {
+    "cases": [
+      {
+        "component": "selection",
+        "occupiedPortErrorVisible": true,
+        "foreignProcessUntouched": true,
+        "unrelatedProcessesReused": true,
+        "restartProducedNewIdentity": true,
+        "oldPid": 42116,
+        "newPid": 44532
+      },
+      {
+        "component": "schedule",
+        "occupiedPortErrorVisible": true,
+        "foreignProcessUntouched": true,
+        "unrelatedProcessesReused": true,
+        "restartProducedNewIdentity": true,
+        "oldPid": 37848,
+        "newPid": 43628
+      },
+      {
+        "component": "bridge",
+        "occupiedPortErrorVisible": true,
+        "foreignProcessUntouched": true,
+        "unrelatedProcessesReused": true,
+        "restartProducedNewIdentity": true,
+        "oldPid": 27244,
+        "newPid": 44352
+      }
+    ],
+    "preservedSelectionDataAndInstance": true,
+    "preservedInvitationAndDeviceRecords": true,
+    "preservedBookingAndMutationRecords": true,
+    "rowCounts": {
+      "ShootBookings": 1,
+      "BookingMutationReceipts": 2,
+      "ScheduleDevices": 2
+    },
+    "copiedBookingRevision": 2,
+    "originalDeviceInCopy": "401 DeviceExpired"
+  }
+}

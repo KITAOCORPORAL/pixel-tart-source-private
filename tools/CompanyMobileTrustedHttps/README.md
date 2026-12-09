@@ -4,7 +4,25 @@
 
 本工具用于隔离验收。默认 `interactive: false`，用于只读复核已经验收的相册和预约。新建的独立验收项目才启用 `interactive: true`，允许已受邀手机按产品协议提交。它仍要求请求来自新 HTTPS 域名，并且只允许操作配置中的相册和预约。不要用真实的共享运营数据库测试写入。
 
-## 接续
+## 公司机日常打开
+
+双击摄影师桌面的 **打开手机演示入口**。它也保存在公司机专用运行根的 `private/verified-links/打开手机演示入口.lnk`。打开时会补启动原选片服务、原档期服务和只读桥。窗口分别给出三项状态。再次打开会复用通过身份检查的实例；关闭二维码窗口后，已打开的手机页仍可继续读取。公司机重启后，摄影师再双击一次即可。手机需要连入原来获准的 Tailscale 网络。
+
+窗口在读到受信任 HTTPS 下的业务记录后显示可用的二维码。锁定相册可以只读查看。档期邀请到期时，点击 **为此预约签发新邀请**，即可为原预约生成 48 小时有效的新二维码。旧二维码文件保留在原目录。若签发中断，重新打开同一入口会读取已保存的状态，按窗口提示重试即可。[公司机运行结果与恢复说明](../../docs/validation/company-mobile-original-entry-20261209/REPORT.md)
+
+部署时把本目录的 `launch_demo.py`、`issue_schedule.py`、`trusted_phone.py` 放入本机受保护的 `private/launcher/` 目录。原快捷方式使用有 `psutil`、`qrcode`、Pillow 及 Tk 的 Windows Python 3.11+ 环境运行 `launch_demo.py --config <private>/config.json --profile <private>/launcher-profile.json`。在同一环境加 `--check` 可检查服务与页面；检查可能按需拉起服务。安装新的验收机时，`launcher-profile.json` 中的字段从原项目部署取得。
+
+| 字段 | 取值 |
+| --- | --- |
+| `selectionRoot`、`scheduleRoot` | 分别包含原 `Data/selection-v1.json` 与 `Data/pixel-tart.db` 的运行根，保留各自的实例标识或所有者文件 |
+| `selectionSettings` | 含原实例所有者配置和来源地址的私有 JSON 文件路径 |
+| `selectionExe`、`scheduleExe` | 对应两套运行根的已发布服务 EXE 路径 |
+| `selectionDllSha256`、`scheduleDllSha256` | 两个 EXE 同名主 DLL 的 SHA-256，可与公司机启动回执核对 |
+| `dotnetRoot`、`python` | 本机已有的 .NET 根目录和启动回环桥的 Python 解释器路径 |
+
+`config.json`、邀请文件、授权材料和数据库只保存在原归属的私有目录。下列步骤用于首次配置信任路由。
+
+## 首次接入
 
 1. 在专用运行根下建一个仅当前操作员和系统可读的 `private` 目录，禁用父目录的宽泛权限。把本机的 `config.json` 放在该目录中，保持在仓库外。使用下列字段，替换域名、端口和原邀请文件位置；文件引用的是签发时的完整 HTTPS URL（带 fragment），不是 Safari 清除 fragment 后的地址。
 

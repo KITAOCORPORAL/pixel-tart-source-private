@@ -1,0 +1,21 @@
+{
+  "schedule": {
+    "pageHttp": 200,
+    "businessHttp": 200,
+    "bookingDetailsVisible": true,
+    "start": "2026-12-02T14:15+08:00",
+    "end": "2026-12-02T15:00+08:00",
+    "revision": 2,
+    "requests": {
+      "reads": 6,
+      "blockedWrites": 0
+    },
+    "visibleWindowOnPrivateDesktop": true
+  },
+  "browserVersion": "158.0.8127.108",
+  "browserMode": "headed",
+  "profile": "temporary Playwright browser profile, fresh non-persistent context per page",
+  "checkedUtc": "2026-12-09T03:56:51+00:00",
+  "scope": "Existing, independently authorized temporary schedule copy over loopback HTTP; installed Chrome visible on a private Windows desktop. Read-only DOM and unchanged SQLite record.",
+  "unchangedAfterRead": true
+}

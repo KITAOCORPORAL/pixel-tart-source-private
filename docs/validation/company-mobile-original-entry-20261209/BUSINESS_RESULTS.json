@@ -1,0 +1,120 @@
+{
+  "checkedUtc": "2026-12-09T03:36:17+00:00",
+  "source": "original invitations, isolated desktop Chrome contexts",
+  "layers": {
+    "backend": {
+      "selection": {
+        "http": 200,
+        "locked": true,
+        "albumId": "4c3627f0-68a5-4dd1-8f7f-11892fa8d57b",
+        "version": 1,
+        "revision": 5,
+        "confirmedAtUtc": "2026-12-01T04:17:48.2757457+00:00",
+        "choices": {
+          "5df5d80f-b68c-4a24-989b-2b3defe0bde2": false,
+          "325de4d7-379e-4418-bbb4-d75e7f9690b5": true
+        },
+        "jpegSha256": {
+          "5df5d80f-b68c-4a24-989b-2b3defe0bde2": "0b963735f576c243c5a879be261acbcce2cdb8dd3bf2deac02ab570d4821dd42",
+          "325de4d7-379e-4418-bbb4-d75e7f9690b5": "8a4bbefb8d428d028cd309060de2f95bdc34b8dae963b5c1838595d7cf1869cf"
+        }
+      },
+      "schedule": {
+        "session": {
+          "http": 401,
+          "error": "DeviceExpired"
+        },
+        "booking": {
+          "http": 401,
+          "error": "DeviceExpired"
+        }
+      }
+    },
+    "loopbackBridge": {
+      "selection": {
+        "http": 200,
+        "locked": true,
+        "albumId": "4c3627f0-68a5-4dd1-8f7f-11892fa8d57b",
+        "version": 1,
+        "revision": 5,
+        "confirmedAtUtc": "2026-12-01T04:17:48.2757457+00:00",
+        "choices": {
+          "5df5d80f-b68c-4a24-989b-2b3defe0bde2": false,
+          "325de4d7-379e-4418-bbb4-d75e7f9690b5": true
+        },
+        "jpegSha256": {
+          "5df5d80f-b68c-4a24-989b-2b3defe0bde2": "0b963735f576c243c5a879be261acbcce2cdb8dd3bf2deac02ab570d4821dd42",
+          "325de4d7-379e-4418-bbb4-d75e7f9690b5": "8a4bbefb8d428d028cd309060de2f95bdc34b8dae963b5c1838595d7cf1869cf"
+        }
+      },
+      "schedule": {
+        "session": {
+          "http": 401,
+          "error": "DeviceExpired"
+        },
+        "booking": {
+          "http": 401,
+          "error": "DeviceExpired"
+        }
+      }
+    },
+    "trustedHttps": {
+      "selection": {
+        "http": 200,
+        "locked": true,
+        "albumId": "4c3627f0-68a5-4dd1-8f7f-11892fa8d57b",
+        "version": 1,
+        "revision": 5,
+        "confirmedAtUtc": "2026-12-01T04:17:48.2757457+00:00",
+        "choices": {
+          "5df5d80f-b68c-4a24-989b-2b3defe0bde2": false,
+          "325de4d7-379e-4418-bbb4-d75e7f9690b5": true
+        },
+        "jpegSha256": {
+          "5df5d80f-b68c-4a24-989b-2b3defe0bde2": "0b963735f576c243c5a879be261acbcce2cdb8dd3bf2deac02ab570d4821dd42",
+          "325de4d7-379e-4418-bbb4-d75e7f9690b5": "8a4bbefb8d428d028cd309060de2f95bdc34b8dae963b5c1838595d7cf1869cf"
+        }
+      },
+      "schedule": {
+        "session": {
+          "http": 401,
+          "error": "DeviceExpired"
+        },
+        "booking": {
+          "http": 401,
+          "error": "DeviceExpired"
+        }
+      }
+    }
+  },
+  "browser": {
+    "selection": {
+      "pageHttp": 200,
+      "visibleReceipt": "v1 / r5",
+      "locked": true,
+      "decodedPictures": 2,
+      "checkedPictures": 1,
+      "requests": {
+        "reads": 7,
+        "blockedWrites": 0
+      }
+    },
+    "schedule": {
+      "pageHttp": 200,
+      "businessHttp": 401,
+      "message": "手机档期授权已过期，请重新授权。",
+      "bookingDetailsVisible": false,
+      "requests": {
+        "reads": 4,
+        "blockedWrites": 0
+      }
+    },
+    "browserVersion": "158.0.8127.108"
+  },
+  "preservedBookingOnDisk": {
+    "start": "2026-12-02T14:15+08:00",
+    "end": "2026-12-02T15:00+08:00",
+    "revision": 2
+  },
+  "unchangedAfterRead": true
+}

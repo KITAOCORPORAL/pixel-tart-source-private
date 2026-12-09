@@ -78,6 +78,19 @@ def read_link(file, kind):
     return {"id": identity, "token": values[0], "suffix": raw[len(origin):], "page": uri.path}
 
 
+def current_schedule_invite(config_path, original):
+    pointer = config_path.parent / 'current-schedule-invite.json'
+    if not pointer.exists():
+        return original
+    value = json.loads(pointer.read_bytes())
+    require(value.get('booking') == original['id'], 'Current invitation belongs to another booking')
+    operation = value.get('operation', '')
+    require(isinstance(operation, str) and re.fullmatch(GUID, operation), 'Invalid schedule invitation reference')
+    fresh = read_link(config_path.parent / ('schedule-invite-' + operation + '.txt'), 'schedule')
+    require(fresh['id'] == original['id'], 'Current invitation belongs to another booking')
+    return fresh
+
+
 def http_get(connection, path, token=None, limit=2 * 1024 * 1024):
     try:
         connection.request("GET", path, headers={"Authorization": "Bearer " + token} if token else {})
@@ -221,7 +234,13 @@ class CustomerBridge(BaseHTTPRequestHandler):
             return self.reply(403)
         headers = {}
         if self.path.startswith(PROTECTED):
-            expected = "Bearer " + cfg[kind]["token"]
+            invite = cfg[kind]
+            if kind == 'schedule' and 'scheduleConfigPath' in cfg:
+                try:
+                    invite = current_schedule_invite(cfg['scheduleConfigPath'], invite)
+                except (OSError, ValueError, AttributeError, TypeError, HandoffError):
+                    return self.reply(503)
+            expected = "Bearer " + invite["token"]
             if not auth or not hmac.compare_digest(auth[0].encode("iso-8859-1"), expected.encode("ascii")):
                 return self.reply(401, b'{"message":"Invitation required"}')
             headers["Authorization"] = auth[0]
@@ -397,6 +416,7 @@ def main():
         cfg["selection"] = read_link(cfg["selectionInviteFile"], "selection")
         cfg["schedule"] = read_link(cfg["scheduleInviteFile"], "schedule")
         if args.phase == "bridge":
+            cfg['scheduleConfigPath'] = cfg_path
             with ThreadingHTTPServer((LOOPBACK, cfg["listenPort"]), CustomerBridge) as server:
                 server.config = cfg
                 print(json.dumps({"status": "LOOPBACK_BRIDGE_STARTED", "interactive": cfg["interactive"]}), flush=True)
