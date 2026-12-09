@@ -60,11 +60,28 @@ internal static class WorkbenchOffice
         }
         return elem;
     }
-    static XElement Tbl(IReadOnlyList<string> heads,IEnumerable<string[]> values)
+    static IEnumerable<XElement> LinkedScheduleTables(JsonElement block)
     {
-        int n=heads.Count,w=9360/n;var borders=E("tblBorders");foreach(var side in new[]{"top","left","bottom","right","insideH","insideV"})borders.Add(E(side,A("val","single"),A("sz",4),A("color","D4DBD6")));
-        var t=E("tbl",E("tblPr",E("tblW",A("w",9360),A("type","dxa")),borders,E("tblLayout",A("type","fixed"))),E("tblGrid",Enumerable.Range(0,n).Select(_=>E("gridCol",A("w",w)))));
-        XElement Row(IEnumerable<string> data,bool head)=>E("tr",head?E("trPr",E("tblHeader")):null,data.Select(s=>E("tc",E("tcPr",E("tcW",A("w",w),A("type","dxa")),head?E("shd",A("val","clear"),A("fill","E5EDE8")):null),P(s,head?"CellHead":"Cell"))));
+        var rows = block.GetProperty("nativeTable").GetProperty("rows").EnumerateArray();
+        if (!rows.MoveNext()) yield break;
+        static string[] CellTexts(JsonElement row) => row.GetProperty("cells").EnumerateArray()
+            .Select(cell => Str(cell.GetProperty("paragraphs")[0], "text")).ToArray();
+        var fields = CellTexts(rows.Current);
+        while (rows.MoveNext())
+        {
+            var values = CellTexts(rows.Current);
+            var table = Tbl(["栏目", "内容"], fields.Select((label, index) => new[] {label, values[index]}), [2160, 7200]);
+            table.Element(W+"tblPr")!.Add(E("tblCellMar", new[] {"top", "left", "bottom", "right"}
+                .Select(side => E(side,A("type","dxa"),A("w",side is "left" or "right" ? 90 : 30)))));
+            yield return table;
+        }
+    }
+    static XElement Tbl(IReadOnlyList<string> heads,IEnumerable<string[]> values,IReadOnlyList<int>? widths=null)
+    {
+        widths ??= Enumerable.Repeat(9360 / heads.Count, heads.Count).ToArray();
+        var borders=E("tblBorders");foreach(var side in new[]{"top","left","bottom","right","insideH","insideV"})borders.Add(E(side,A("val","single"),A("sz",4),A("color","D4DBD6")));
+        var t=E("tbl",E("tblPr",E("tblW",A("w",9360),A("type","dxa")),borders,E("tblLayout",A("type","fixed"))),E("tblGrid",widths.Select(w=>E("gridCol",A("w",w)))));
+        XElement Row(IEnumerable<string> data,bool head)=>E("tr",head?E("trPr",E("tblHeader")):null,data.Select((s,i)=>E("tc",E("tcPr",E("tcW",A("w",widths[i]),A("type","dxa")),head?E("shd",A("val","clear"),A("fill","E5EDE8")):null),P(s,head?"CellHead":"Cell"))));
         t.Add(Row(heads,true));foreach(var row in values)t.Add(Row(row,false));return t;
     }
     static XElement Style(string id,string name,int halfPt,bool bold=false,bool keep=false,int before=0,int after=80)=>E("style",A("type","paragraph"),A("styleId",id),id=="Normal"?A("default",1):null,V("name",name),id=="Normal"?null:V("basedOn","Normal"),E("pPr",keep?E("keepNext"):null,E("spacing",A("before",before),A("after",after))),E("rPr",E("rFonts",A("ascii","Calibri"),A("hAnsi","Calibri"),A("eastAsia","Microsoft YaHei")),bold?E("b"):null,V("color","202421"),V("sz",halfPt)));
@@ -85,7 +102,13 @@ internal static class WorkbenchOffice
             var rows=draft.Order.Where(blocks.ContainsKey).Select((id,index)=>{var d=shots.GetValueOrDefault(id);return new[]{(index+1)+"  "+blocks[id].Text,d?.Requirements??"",Caption(d?.AssetId)};});body.Add(Tbl(["镜号与名称","拍摄要求","参考图"],rows));}
         int cells=0;
         foreach(var page in pages){if(page.Kind=="shots"&&shotList)continue;body.Add(P(page.Title,"Heading1"));var data=page.Data;
-            switch(page.Kind){case "doc":int serial=0;foreach(var para in data.GetProperty("paragraphs").EnumerateArray()){if(Str(para,"type")=="ol")body.Add(NativeDocBlock(para,(++serial)+".  "));else{serial=0;body.Add(NativeDocBlock(para));}}
+            switch(page.Kind){case "doc":int serial=0;foreach(var para in data.GetProperty("paragraphs").EnumerateArray()){
+                    var type = Str(para,"type");
+                    if(type=="ol"){body.Add(NativeDocBlock(para,(++serial)+".  "));continue;}
+                    serial=0;
+                    if(type==WorkbenchDelivery.LinkedScheduleType)body.Add(LinkedScheduleTables(para));
+                    else body.Add(NativeDocBlock(para));
+                }
                 if(data.TryGetProperty("assetIds",out var ids))foreach(var a in ids.EnumerateArray()){var title=Caption(a.GetGuid());if(title!="")body.Add(P("参考图  "+title,"Caption"));}break;
             case "table":var cols=data.GetProperty("columns").EnumerateArray().ToArray();var rows=data.GetProperty("rows").EnumerateArray().ToArray();
                 if(cols.Length==0){body.Add(P("本稿没有可交付字段"));break;}

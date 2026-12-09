@@ -25,6 +25,13 @@ public sealed class NativePlan(string root)
     }
     private readonly PlanningProjectStore planning = new(Path.Combine(root, "ProjectPlanning"));
     private readonly ProjectShotStore shots = new(Path.Combine(root, "ProjectShots"));
+    internal async Task<List<NativeReferenceGroup>?> ReadPublishedScheduleReferences(Guid project, Guid document)
+    {
+        if(!planning.Exists(project))return null;
+        var saved=await planning.LoadAsync(project);
+        if(saved.Document is not {} plan || plan.Package?.DocumentId!=document)return null;
+        return NativeWorkbenchProjection.ScheduleReferences(document,plan);
+    }
     public async Task<Notebook> Open(Guid project,bool workbench=false,bool teamShare=false)
     {
         var existingNative=planning.Exists(project);

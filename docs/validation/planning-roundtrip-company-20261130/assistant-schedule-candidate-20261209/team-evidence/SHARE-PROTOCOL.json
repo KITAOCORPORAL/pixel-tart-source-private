@@ -1,0 +1,87 @@
+{
+  "status": "PASS",
+  "destinationId": "a64e74dc-5532-4714-ace3-8d2069981835",
+  "port": 4473,
+  "checks": [
+    {
+      "check": "PARTIAL_AND_HASH_GATE",
+      "publicationId": "415fb74c-4781-4c8e-98a3-5d2296a3dca7",
+      "missingAssets": 1,
+      "dismissedWrongHash": true,
+      "unauthorizedControlDenied": true
+    },
+    {
+      "check": "PARTIAL_RESTART_AND_RESTAGE",
+      "publicationId": "415fb74c-4781-4c8e-98a3-5d2296a3dca7",
+      "staleSealRejected": true,
+      "bindingUnchanged": true
+    },
+    {
+      "check": "ALL_BYTES_WITH_INVALID_NATIVE_PLAN",
+      "publicationId": "7adc71f6-9d81-4f9e-96e3-ee8a95f02e0e",
+      "noReadyLink": true,
+      "uploadedAllBytes": true
+    },
+    {
+      "check": "LOST_ACK_AND_REOPEN",
+      "publicationId": "415fb74c-4781-4c8e-98a3-5d2296a3dca7",
+      "originalFingerprint": "E2C1592845CB3FB5A853F90315542F151C4B0352A948B514053611BA29702A05",
+      "ownerTicketSingleUse": true,
+      "projectionRestored": true,
+      "sha256": "0884ECC7C547FA1F8C6505FAC4DC5EC18EF08E437B224E6937A17D124EBEA169"
+    },
+    {
+      "check": "MEMBER_INVITE_ARTIFACT_AND_PERMISSIONS",
+      "publicationId": "415fb74c-4781-4c8e-98a3-5d2296a3dca7",
+      "team": true,
+      "ownerActionsDenied": true,
+      "memberImageSha256": "0884ECC7C547FA1F8C6505FAC4DC5EC18EF08E437B224E6937A17D124EBEA169"
+    },
+    {
+      "check": "DELIVERY_THROUGH_PUBLISHED_ROOM",
+      "scopes": [
+        "client",
+        "assistant",
+        "assistant with notes",
+        "review",
+        "legacy clean"
+      ],
+      "frozenPermitOmitted": true,
+      "addressAndScheduleRetained": true,
+      "copiedPhotoRetained": true,
+      "scheduleGuidanceMatchesWord": true,
+      "coherentSnapshots": 14,
+      "staleWordRejected": true
+    },
+    {
+      "check": "CHOOSE_INLINE_TIMETABLE_SOURCES",
+      "inlineTargets": 2,
+      "independentPageSelectable": true,
+      "scopesPreserved": true,
+      "changedTicketRejected": true,
+      "sameTimeDistinctRow": true,
+      "keptSourceParagraphs": true,
+      "verifiedNativeReferenceBound": true,
+      "archivedReferenceFlagged": true,
+      "repeatDownloadSameContent": true
+    },
+    {
+      "check": "READY_IMMUTABLE_AND_ISOLATED",
+      "rooms": [
+        "415fb74c-4781-4c8e-98a3-5d2296a3dca7",
+        "a52f8245-d7f0-4cdd-a0e2-a33057ed496e",
+        "87c33685-3bdb-4720-bb36-0dad02c71c71"
+      ],
+      "sameTitle": "同名计划",
+      "originalRevision": 21,
+      "notesRetained": true
+    },
+    {
+      "check": "LEGACY_WORKBENCH_REGRESSION",
+      "singleProjectRoot": true,
+      "candidateApiUnmapped": true,
+      "oldUploadCap": 7400000
+    }
+  ],
+  "scope": "Windows HTTPS protocol with synthetic native bytes and one physical host"
+}

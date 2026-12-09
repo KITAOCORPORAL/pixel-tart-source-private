@@ -485,24 +485,46 @@ function deliverySource(draft,audience,includeNotes=false){
   ...(purpose?[p(`${purpose.name} · ${purpose.who}`,''),p(includeNotes?'包含团队讨论与批注':'不包含内部批注')]:[]));
  return summary;
 }
-function deliveryAlert(message,audience,includeNotes=false){
+function deliveryAlert(message,audience,includeNotes=false,retry){
  const banner=text('div','','wb-delivery-alert');banner.setAttribute('role','alert');
- banner.append(p(message,'wb-warning'),button('重新预览',()=>openPreview(audience,includeNotes)));
+ banner.append(p(message,'wb-warning'),button('重新预览',retry||(()=>openPreview(audience,includeNotes))));
  banner.hidden=true;return banner;
 }
 function clearPrint(){activePrint?.remove();activePrint=null;document.body.classList.remove('wb-printing')}
-async function openPreview(audience,includeNotes=audience==='review',previous=null){
+function previewRequestGuard(){
  const owner=session, origin=$('panelBody').firstChild, request=++previewRequest;
- const stillOpening=()=>session===owner&&request===previewRequest&&$('panel').open&&$('panelBody').firstChild===origin;
+ return ()=>session===owner&&request===previewRequest&&$('panel').open&&$('panelBody').firstChild===origin;
+}
+function confirmScope(base,includeNotes,choices){
+ return api('workbench/delivery',{project:base.project,document:base.document,revision:base.revision,
+  audience:'assistant',includeNotes,tableChoices:choices});
+}
+async function openPreview(audience,includeNotes=audience==='review',{previous=null,choices=[],edit=false,back=null}={}){
+ const stillOpening=previewRequestGuard();
  if(!await flush()||!stillOpening())return;
- const result=await api('workbench/delivery?'+new URLSearchParams({audience,includeNotes}));
+ const base=await api('workbench/delivery?'+new URLSearchParams({audience,includeNotes}));
  if(!stillOpening())return;
- if(previous&&(result.project!==previous.project||result.document!==previous.document||result.revision!==previous.revision)){
+ if(previous&&(base.project!==previous.project||base.document!==previous.document||base.revision!==previous.revision)){
   previous.alert.hidden=false;previous.alert.querySelector('button').focus();return;
  }
- // Word and preview get the same server-side projection. This response stays fixed while open.
- const draft={...result,workbench:{pages:result.pages,shotDetails:result.shotDetails}},source=deliverySource(draft,audience,draft.includeNotes);
- const alert=deliveryAlert(draft.team?deliveryChanged:'工作台保存稿自预览后已有变化。请重新预览后再导出。',audience,draft.includeNotes);
+ if(edit){editAssistantScope(base,choices,back);return}
+ if(!choices.length){showDeliveryPreview(base);return}
+ try{
+  const confirmed=await confirmScope(base,includeNotes,choices);
+  if(stillOpening())showDeliveryPreview(confirmed);
+ }catch(error){
+  if(!stillOpening())return;
+  if(error.status===422){editAssistantScope(base,choices,back,error.message);return}
+  if(error.status===409&&previous){previous.alert.hidden=false;previous.alert.querySelector('button').focus();return}
+  throw error;
+ }
+}
+function showDeliveryPreview(result){
+ const owner=session,audience=result.audience;
+ const draft={...result,workbench:{pages:result.pages,shotDetails:result.shotDetails}};
+ const source=deliverySource(draft,audience,draft.includeNotes);
+ const retry=()=>openPreview(audience,draft.includeNotes,{choices:draft.tableChoices||[],back:result});
+ const alert=deliveryAlert(draft.team?deliveryChanged:'工作台保存稿自预览后已有变化。请重新预览后再导出。',audience,draft.includeNotes,retry);
  const box=modal(deliveryPurposes[audience].preview);$('panel').classList.add('wb-wide');
  const print=button('打印 / 保存 PDF',async()=>{
   if(activePrint||!source.isConnected||!$('panel').open)return;
@@ -530,19 +552,21 @@ async function openPreview(audience,includeNotes=audience==='review',previous=nu
  const options=[];
  if(audience==='client')options.push(p('保留地点、地址与拍摄通告中的原定时段。此稿省略场地许可字段。'),
   p('场地联系人、预算与自写附页沿用原稿，客户稿的披露范围待定。发送前请核对。'));
- if(audience==='client'||audience==='assistant')options.push(p(deliveryReviewHint,'wb-hint'));
+ if(audience==='client')options.push(p(deliveryReviewHint,'wb-hint'));
+ const actions=[button('返回交付选项',deliveryMenu),print,word];
  if(audience==='assistant'){
+  if(state.me.owner&&draft.manualTables.length)actions.splice(1,0,button('设置本次通告用表',()=>openPreview(audience,draft.includeNotes,{edit:true,choices:draft.tableChoices,back:result})));
   const toggle=field('包含内部批注');toggle.type='checkbox';toggle.checked=draft.includeNotes;
   toggle.onchange=()=>{
    const requested=toggle.checked;toggle.checked=draft.includeNotes;
-   const controls=[toggle,print,word].filter(control=>control&&!control.disabled);
+   const controls=[toggle,...actions].filter(control=>control&&!control.disabled);
    for(const control of controls)control.disabled=true;
-   const previous={project:draft.project,document:draft.document,revision:draft.revision,alert};
-   void openPreview(audience,requested,previous).catch(fail).finally(()=>{for(const control of controls)control.disabled=false});
+   void openPreview(audience,requested,{previous:{...draft,alert},choices:draft.tableChoices||[],back:result})
+    .catch(fail).finally(()=>{for(const control of controls)control.disabled=false});
   };
-  options.push(labeled('包含内部批注',toggle));
+  const label=text('label','','wb-scope-check');label.append(toggle,text('span','包含内部批注'));options.push(label);
  }
- box.append(source,alert,...options,row(button('返回交付选项',deliveryMenu),print,word),
+ box.append(source,alert,...options,row(...actions),
   p('打印保留页面版式。Word 包含可编辑的文字、表格、镜头清单和素材图注。'),makePreview(draft));
 }
 window.addEventListener('afterprint',clearPrint);
@@ -552,16 +576,81 @@ async function getDocx(draft,audience,source,alert,control){
  try{
   if(!await flush()||session!==owner||!source.isConnected||!$('panel').open)return;
   if(!Number.isSafeInteger(draft.revision))throw new Error('暂时无法核对项目修订，请重新预览。');
-  const query=new URLSearchParams({project:draft.project,document:draft.document,revision:draft.revision,audience,includeNotes:draft.includeNotes===true});
-  const bytes=await api('workbench/docx?'+query,undefined,true);
+  const bytes=draft.previewId
+   ?await api('workbench/docx',{previewId:draft.previewId},true)
+   :await api('workbench/docx?'+new URLSearchParams({project:draft.project,document:draft.document,revision:draft.revision,audience,includeNotes:draft.includeNotes===true}),undefined,true);
   if(session!==owner||!source.isConnected||!$('panel').open)return;
   const href=URL.createObjectURL(bytes),link=text('a');link.href=href;
   link.download=`${draft.title} · ${deliveryPurposes[audience].name}.docx`;
   document.body.append(link);try{link.click()}finally{link.remove();setTimeout(()=>URL.revokeObjectURL(href),1500)}
  }catch(error){
-  if(error.status===409&&source.isConnected&&$('panel').open){alert.hidden=false;alert.querySelector('button').focus();return}
+  if(error.status===409&&source.isConnected&&$('panel').open){alert.querySelector('p').textContent=error.message;alert.hidden=false;alert.querySelector('button').focus();return}
   throw error;
  }finally{control.disabled=false}
+}
+function editAssistantScope(base,choices,back,message=''){
+ const box=modal('设置本次通告用表');
+ box.append(p(`${base.title} · 修订 ${base.revision} · 仅作用于本次现场通告`));
+ const feedback=p(message,'wb-warning');feedback.hidden=!message;feedback.setAttribute('role','alert');box.append(feedback);
+ const form=text('form','','wb-scope-form'),fields=text('fieldset','','wb-scope-fields');
+ const readChoices=base.manualTables.map(table=>{
+  const saved=choices.find(item=>item.pageId===table.pageId&&item.blockId===table.blockId);
+  const group=text('fieldset','','wb-scope-table'),mode=select(table.label,[
+   ['original','保留手写参考'],['timeline','使用当天时间表'],['omit','移出本次通告']
+  ],saved?.mode||'original');
+  const extra=text('div','','wb-scope-fields'),sources=base.timelineChoices;
+  const source=select('来源时间表',sources.map(s=>[s.pageId,s.title]),saved?.timelinePageId||sources[0]?.pageId);
+  const range=select('引用范围',[['all','整张时间表'],['selected','指定通告']],saved?.rowIds?'selected':'all');
+  let selected=new Set(saved?.rowIds||[]);
+  function drawSource(){
+   extra.replaceChildren();if(mode.value!=='timeline')return;
+   const current=sources.find(item=>item.pageId===source.value);
+   if(sources.length>1||!current)extra.append(labeled('来源时间表',source));
+   if(!current?.rows.length){extra.append(p('请另选有活动通告的时间表，或更改本次用法。','wb-warning'));return}
+   extra.append(labeled('引用范围',range));
+   if(range.value==='all')return;
+   const options=text('div','','wb-scope-rows');
+   for(const item of current.rows){
+    const caption=[item.date,[item.start,item.end].filter(Boolean).join('–'),item.name||'未命名通告',item.place].filter(Boolean).join(' · ');
+    const check=field(caption);check.type='checkbox';check.checked=selected.has(item.id);
+    check.onchange=()=>{if(check.checked)selected.add(item.id);else selected.delete(item.id)};
+    const label=text('label','','wb-scope-check');label.append(check,text('span',caption));options.append(label);
+   }
+   extra.append(options);
+  }
+  mode.onchange=range.onchange=drawSource;
+  source.onchange=()=>{selected.clear();drawSource()};
+  const live=sources.find(item=>item.pageId===source.value);
+  if(saved?.rowIds&&live){selected=new Set(saved.rowIds.filter(id=>live.rows.some(item=>item.id===id)))}
+  group.append(text('legend',table.label),mode,extra);fields.append(group);drawSource();
+  return ()=>{
+   const choice={pageId:table.pageId,blockId:table.blockId,mode:mode.value};
+   if(choice.mode!=='timeline')return choice;
+   if(!sources.find(page=>page.pageId===source.value)?.rows.length)throw new Error(`请为「${table.label}」选择有通告的时间表。`);
+   if(range.value==='selected'&&!selected.size)throw new Error(`请为「${table.label}」勾选至少一条通告。`);
+   return {...choice,timelinePageId:source.value,rowIds:range.value==='selected'?[...selected]:null};
+  };
+ });
+ const apply=text('button','应用并预览','wb-primary');apply.type='submit';
+ form.append(fields,row(apply,button('取消',()=>back?showDeliveryPreview(back):deliveryMenu())));box.append(form);
+ form.onsubmit=async event=>{
+  event.preventDefault();if(apply.disabled)return;
+  const stillOpen=previewRequestGuard();let picked;
+  try{
+   picked=readChoices.map(read=>read()).filter(item=>item.mode!=='original');
+   fields.disabled=apply.disabled=true;
+   const result=await confirmScope(base,base.includeNotes,picked);
+   if(stillOpen())showDeliveryPreview(result);
+  }catch(error){
+   if(!stillOpen())return;
+   if(error.status===409){
+    try{
+     const latest=await api('workbench/delivery?'+new URLSearchParams({audience:'assistant',includeNotes:base.includeNotes}));
+     if(stillOpen())editAssistantScope(latest,picked,back,'团队稿在设置期间已更新，请核对本次用表后再应用。');
+    }catch(refreshError){if(stillOpen())fail(refreshError)}
+   }else{feedback.textContent=error.message;feedback.hidden=false;feedback.scrollIntoView({block:'nearest'})}
+  }finally{fields.disabled=apply.disabled=false}
+ };
 }
 function deliveryMenu(){
  const draft=state,box=modal('交付与审阅'),direct=draft.me.owner&&!editor?.dirty;

@@ -49,8 +49,20 @@ if(workbench)
 {
     app.MapGet("/api/workbench/delivery",async(HttpContext ctx, string audience, bool? includeNotes)=>
         await ctx.Response.WriteAsJsonAsync(await room(ctx).Delivery(token(ctx),audience,includeNotes)));
+    app.MapPost("/api/workbench/delivery",async(HttpContext ctx)=>
+    {
+        var request=await JsonSerializer.DeserializeAsync<WorkbenchDelivery.Request>(ctx.Request.Body,Rules.Json,ctx.RequestAborted)
+            ??throw new Problem(400,"缺少现场通告预览。");
+        await ctx.Response.WriteAsJsonAsync(await room(ctx).ConfirmDelivery(token(ctx),request));
+    });
     app.MapGet("/api/workbench/docx",async(HttpContext ctx, Guid? project, Guid? document, long? revision, string? audience, bool? includeNotes)=>
         await Results.File(await room(ctx).Office(token(ctx),project,document,revision,audience,includeNotes),WorkbenchOffice.Mime,"planning-review.docx").ExecuteAsync(ctx));
+    app.MapPost("/api/workbench/docx",async(HttpContext ctx)=>
+    {
+        var request=await JsonSerializer.DeserializeAsync<DeliveryFile>(ctx.Request.Body,Rules.Json,ctx.RequestAborted)
+            ??throw new Problem(400,"缺少现场通告预览编号。");
+        await Results.File(await room(ctx).OfficeFromPreview(token(ctx),request.PreviewId),WorkbenchOffice.Mime,"planning-review.docx").ExecuteAsync(ctx);
+    });
 }
 app.MapPost("/api/export",async(HttpContext ctx)=>await ctx.Response.WriteAsJsonAsync(new {folder=await room(ctx).Export(token(ctx))}));
 if (share == null)
@@ -66,3 +78,4 @@ else
 await app.RunAsync();
 record Join(string? Code);
 record Pulse(Guid Device, Guid? Target);
+record DeliveryFile(Guid PreviewId);

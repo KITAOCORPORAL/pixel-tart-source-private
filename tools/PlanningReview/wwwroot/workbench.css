@@ -105,3 +105,9 @@
 .wb-prop-lightbox .wb-prop-dismiss{position:absolute;top:8px;right:12px}
 .wb-prop-load{text-align:center;color:#fff}.wb-prop-load p{margin:0 0 8px}
 .wb-prop-strip{margin-block:5px}.wb-prop-strip .wb-actions{flex-wrap:wrap}
+.wb-scope-form,.wb-scope-fields,.wb-scope-table,.wb-scope-rows{display:grid;gap:10px;min-width:0}
+.wb-scope-form{gap:16px}.wb-scope-fields{border:0;margin:0;padding:0}.wb-scope-fields:empty{display:none}
+.wb-scope-table{border:1px solid var(--line);border-radius:8px;padding:10px 12px 12px;margin:0;background:var(--surface)}
+.wb-scope-table legend{padding:0 4px;font-weight:650;overflow-wrap:anywhere;max-width:100%}
+.wb-scope-rows{max-height:14rem;overflow:auto;gap:4px}.wb-modal .wb-scope-check{display:flex;gap:8px;align-items:center;font-size:13px;min-height:28px;cursor:pointer}
+.wb-scope-check input{flex:none;margin:0;accent-color:var(--green)}

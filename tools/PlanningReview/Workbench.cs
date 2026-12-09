@@ -22,12 +22,17 @@ public sealed class ShotDetail
     public Guid? AssetId {get;set;}
     public Dictionary<string,string> Fields {get;set;}=[];
 }
+
+public sealed record NativeReferenceGroup(Guid PageId, Guid StructureId, IReadOnlyList<Guid> RowIds);
+
 public sealed class Workbench
 {
     public string PrivateTier {get;set;}="basic";
     public List<WorkPage> Pages {get;set;}=[];
     public int PageOrderVersion {get;set;}=1;
     public List<ShotDetail> ShotDetails {get;set;}=[];
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public List<NativeReferenceGroup>? NativeReferenceGroups {get;set;}
     public object View(bool team)=>new {tier=team?"team":PrivateTier, pages=Pages.Where(p=>!p.Archived), pageOrderVersion=PageOrderVersion, shotDetails=ShotDetails, archivedPages=Pages.Where(p=>p.Archived).Select(p=>new {p.Id,p.Title,p.Version})};
     public static JsonElement Enc(object value)=>JsonSerializer.SerializeToElement(value,Json);
     static JsonElement Empty(string kind)=>kind switch {

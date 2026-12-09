@@ -152,6 +152,8 @@ def run(args):
         pname, dname = project.replace('-', ''), document.replace('-', '')
         state = {'ProjectId': project, 'Document': {'Title': '同名计划', 'Body': body,
             'Package': {'ProjectId': project, 'DocumentId': document, 'Body': body},
+            'Presentation': {'Mode':'Advanced','ProposalInitialized':True,'Blocks':[
+                {'Id':str(uuid4()),'Kind':'Resources','SourceIds':[asset or document]}]},
             'Resources': {'Items': [{'$kind':'schedule', 'Id':asset or document, 'Name':timeline_name, 'StartLocal':'08:45', 'EndLocal':'09:15'}]}}}
         files = {}
         if asset:
@@ -335,11 +337,15 @@ def run(args):
                 {'includeNotes':str(draft['includeNotes']).lower()})
             return 'workbench/docx?'+scope
 
-        def word_text(path):
-            payload = member_call(pub,path,who=owner,raw=True)
+        def word_document(path, body=None):
+            payload = member_call(pub,path,who=owner,raw=True,payload=body)
             with ZipFile(io.BytesIO(payload)) as file:
-                document = ElementTree.fromstring(file.read('word/document.xml'))
-            return [node.text or '' for node in document.iter('{http://schemas.openxmlformats.org/wordprocessingml/2006/main}t')]
+                return ElementTree.fromstring(file.read('word/document.xml'))
+
+        word_ns = {'w':'http://schemas.openxmlformats.org/wordprocessingml/2006/main'}
+
+        def word_text(path, body=None):
+            return [node.text or '' for node in word_document(path, body).findall('.//w:t', word_ns)]
 
         call('/api/workbench/delivery?audience=client',who=owner,expected=404)
         member_call(pub,'workbench/delivery?audience=client',host=lan,expected=401)
@@ -358,10 +364,12 @@ def run(args):
         assert assistant['pages'][0]['section'] == 'timeline' and assistant['threads'] == []
         assistant_word = word_text(word_request(assistant))
         assert {permit,address,restriction,timeline_name,'08:45','09:15'} <= set(assistant_word)
-        guidance = '拍摄时段以「当天时间表」为准。人员到场见「人员」。正文附表如有手写通告时间，保留原文。'
+        guidance = '拍摄时段以「当天时间表」为准。人员到场见「人员」。'
         for scoped, actual in [(customer,customer_word),(assistant,assistant_word)]:
-            assert scoped['scheduleGuidance'] == guidance and guidance in actual[:3]
+            assert scoped['scheduleGuidance'].startswith(guidance) and scoped['scheduleGuidance'] in actual[:3]
             assert '旧手写通告时段 08:00' in actual
+        assert '作者手写｜参考资料' in assistant_word and '作者手写｜参考资料' not in customer_word
+        assert any(p['section']=='delivery-timeline-reference' for p in assistant['pages'])
         assert not any('保留网上批注' in line for line in customer_word + assistant_word)
         with_notes = delivery('assistant',True)
         assert with_notes['includeNotes'] and with_notes['threads'][0]['notes'][0]['name'] == '合成成员'
@@ -371,7 +379,7 @@ def run(args):
             member_call(pub,word_request(scoped),who=member,host=lan,expected=403)
         general_word = word_text('workbench/docx')
         assert {permit, frozen_permit} <= set(general_word) and not any('保留网上批注' in line for line in general_word)
-        assert guidance not in general_word and review['scheduleGuidance'] is None
+        assert not any(line.startswith(guidance) for line in general_word) and review['scheduleGuidance'] is None
 
         # Every saved reply changes the revision and thread length together. Overlap reads and writes
         # through the actual room middleware, then compare the returned JSON revision to its content.
@@ -395,6 +403,109 @@ def run(args):
         mark(stage, scopes=['client','assistant','assistant with notes','review','legacy clean'],
              frozenPermitOmitted=True, addressAndScheduleRetained=True, copiedPhotoRetained=True,
              scheduleGuidanceMatchesWord=True, coherentSnapshots=len(observed), staleWordRejected=True)
+
+        stage = 'CHOOSE_INLINE_TIMETABLE_SOURCES'
+        # A hand-written main table and a hand-written appendix are distinct even when text matches.
+        appendix = next(page for page in member_state['workbench']['pages'] if page['section'] == 'document')
+        omit_block = str(uuid4())
+        appendix['data']['paragraphs'].append({'id':omit_block,'type':'p','text':'','nativeTable':{
+            'rows':[{'cells':[{'colSpan':1,'rowSpan':1,'paragraphs':[{'id':str(uuid4()),'type':'p','text':'独立附页旧表时段 08:30'}]}]}],
+            'repeatHeader':False}})
+        appendix['data']['paragraphs'].append({'id':str(uuid4()),'type':'p','text':'附页普通正文提到 08:00 与 08:30，应保留原样'})
+        op(pub,owner,p1,'wbPageSet',target=appendix['id'],base=appendix['version'],data=appendix['data'])
+        scope_page_title='手填通告说明页'
+        custom_table={'columns':[{'key':'name','label':'通告'},{'key':'start','label':'手写开始'}],
+            'rows':[{'id':str(uuid4()),'cells':{'name':'不同的手填通告','start':'08:30'}}]}
+        op(pub,owner,p1,'wbPageAdd',kind='table',text=scope_page_title,data=custom_table)
+        configured = delivery('assistant')
+        assert {(t['pageId'],t['mode']) for t in configured['manualTables'] if t['kind']=='inline'} == {(brief['id'],'original'),(appendix['id'],'original')}
+        custom_target = next(t for t in configured['manualTables'] if t['kind']=='page' and t['label']==scope_page_title)
+        assert custom_target['pageId']==custom_target['blockId'] and custom_target['mode']=='original'
+        assert any(p['title']==scope_page_title+' · 作者手写｜参考资料' for p in configured['pages'])
+        assert any('旧手写通告时段' in t['label'] for t in configured['manualTables'] if t['pageId']==brief['id'])
+        timeline = configured['timelineChoices'][0]
+        main_table = brief['data']['paragraphs'][-1]['id']
+        expected_row = timeline['rows'][0]['id']
+        assert timeline['rows'][0]['start'] == '08:45'
+        choices = [dict(pageId=brief['id'],blockId=main_table,mode='timeline',timelinePageId=timeline['pageId'],rowIds=[expected_row]),
+                   dict(pageId=appendix['id'],blockId=omit_block,mode='omit'),
+                   dict(pageId=custom_target['pageId'],blockId=custom_target['blockId'],mode='omit')]
+
+        def confirm(source, table_choices):
+            return member_call(pub,'workbench/delivery',who=owner,payload={k:source[k] for k in ('project','document','revision','audience','includeNotes')} | {'tableChoices':table_choices})
+
+        default_request = {k:configured[k] for k in ('project','document','revision','audience','includeNotes')} | {'tableChoices':choices}
+        member_call(pub,'workbench/delivery',host=lan,who=member,payload=default_request,expected=403)
+        member_call(pub,'workbench/delivery',host=lan,payload=default_request,expected=401)
+        selected = confirm(configured,choices)
+        ticket = {'previewId':selected['previewId']}
+        member_call(pub,'workbench/docx',host=lan,who=member,payload=ticket,expected=403)
+        proof = word_text('workbench/docx', ticket)
+        assert '来源：当天时间表 · 当前修订（本次替换）' in proof and '08:45' in proof
+        blocks = list(word_document('workbench/docx', ticket).find('w:body', word_ns))
+        caption = next(index for index, block in enumerate(blocks) if ''.join(block.itertext())=='来源：当天时间表 · 当前修订（本次替换）')
+        schedule_table = blocks[caption+1]
+        rows = [[''.join(cell.itertext()) for cell in row.findall('w:tc', word_ns)] for row in schedule_table.findall('w:tr', word_ns)]
+        assert rows[0] == ['栏目','内容'] and all(len(row)==2 for row in rows)
+        assert {'名称':timeline_name,'开始':'08:45','结束':'09:15'}.items() <= dict(rows[1:]).items()
+        assert {'旧手写通告时段 08:00','独立附页旧表时段 08:30','作者手写｜参考资料',scope_page_title,'不同的手填通告'}.isdisjoint(proof)
+        assert '附页普通正文提到 08:00 与 08:30，应保留原样' in proof
+        assert '标为「作者手写｜参考资料」' in selected['scheduleGuidance'] # the other copied tables remain reference material
+        assert word_text('workbench/docx',ticket)==proof
+        assert {next(t['mode'] for t in selected['manualTables'] if t['blockId']==key) for key in (main_table,omit_block)} == {'omit','timeline'}
+        full_choice = [{k:v for k,v in a.items() if k not in ('timelinePageId','rowIds')} for a in choices]
+        assert confirm(configured,full_choice)['tableChoices'][0]['timelinePageId'] == timeline['pageId']
+        custom_replace = choices[:-1]+[choices[-1] | {'mode':'timeline'}]
+        replacement = confirm(configured,custom_replace)
+        custom_word = word_text('workbench/docx',{'previewId':replacement['previewId']})
+        assert scope_page_title in custom_word and '不同的手填通告' not in custom_word and custom_word.count(timeline_name)==4
+        expired = confirm(configured,choices)
+        saved = member_call(pub,'state',who=owner)
+        source_timeline = next(page for page in saved['workbench']['pages'] if page['id']==timeline['pageId'])
+        source_timeline['data']['rows'][0]['cells']['start'] = '10:27'
+        source_timeline['data']['rows'][0]['cells']['end'] = '11:45'
+        op(pub,member,p1,'wbPageSet',host=lan,target=source_timeline['id'],base=source_timeline['version'],data=source_timeline['data'])
+        member_call(pub,'workbench/docx',who=owner,payload={'previewId':expired['previewId']},expected=409)
+        member_call(pub,'workbench/delivery',who=owner,payload=default_request,expected=409)
+        fresh = delivery('assistant')
+        refreshed = confirm(fresh,choices)
+        proof = word_text('workbench/docx', {'previewId':refreshed['previewId']})
+        assert proof.count('10:27') >= 3 and '08:45' not in proof
+        assert '附页普通正文提到 08:00 与 08:30，应保留原样' in proof and '旧手写通告时段 08:00' not in proof
+        unchanged = word_text(word_request(delivery('client')))
+        assert {'旧手写通告时段 08:00','独立附页旧表时段 08:30'} <= set(unchanged)
+        current_book = member_call(pub,'state',who=owner)
+        assert next(p for p in current_book['workbench']['pages'] if p['id']==brief['id'])['data']==brief['data']
+        assert next(p for p in current_book['workbench']['pages'] if p['id']==appendix['id'])['data']==appendix['data']
+        assert next(p for p in current_book['workbench']['pages'] if p['id']==custom_target['pageId'])['data']==custom_table
+
+        # Restore the original time for the optional historical browser check after proving archive/missing behavior.
+        current_timeline = next(page for page in current_book['workbench']['pages'] if page['id']==timeline['pageId'])
+        row = current_timeline['data']['rows'].pop(0)
+        another_id = str(uuid4())
+        second_row = dict(id=another_id,cells=dict(row['cells'],name='不同通告，同一时间',start='10:27'))
+        current_timeline['data']['rows'] = [second_row,row]
+        op(pub,member,p1,'wbPageSet',host=lan,target=current_timeline['id'],base=current_timeline['version'],data=current_timeline['data'])
+        reordered = confirm(delivery('assistant'),choices)
+        proof = word_text('workbench/docx', {'previewId':reordered['previewId']})
+        assert proof.count(timeline_name)==3 and proof.count('不同通告，同一时间')==1
+        row['cells']['archive']='已归档'
+        state_after_move = member_call(pub,'state',who=owner)
+        version = next(p['version'] for p in state_after_move['workbench']['pages'] if p['id']==timeline['pageId'])
+        op(pub,member,p1,'wbPageSet',host=lan,target=timeline['pageId'],base=version,data=current_timeline['data'])
+        fresh_archived = delivery('assistant')
+        missing_payload = {k:fresh_archived[k] for k in ('project','document','revision','audience','includeNotes')} | {'tableChoices':choices}
+        assert '已失效' in member_call(pub,'workbench/delivery',who=owner,payload=missing_payload,expected=422)['error']
+        unresolved = word_text(word_request(fresh_archived))
+        assert any('原生通告引用已部分或全部失效' in line for line in unresolved) and timeline_name not in unresolved
+        row['cells']['archive']='活动'
+        row['cells']['start']='08:45'
+        row['cells']['end']='09:15'
+        current_timeline['data']['rows'] = [row]
+        version = next(p['version'] for p in member_call(pub,'state',who=owner)['workbench']['pages'] if p['id']==timeline['pageId'])
+        op(pub,member,p1,'wbPageSet',host=lan,target=timeline['pageId'],base=version,data=current_timeline['data'])
+        mark(stage, inlineTargets=2, independentPageSelectable=True, scopesPreserved=True, changedTicketRejected=True, sameTimeDistinctRow=True,
+             keptSourceParagraphs=True, verifiedNativeReferenceBound=True, archivedReferenceFlagged=True, repeatDownloadSameContent=True)
 
         if args.browser:
             stage = 'BROWSER_MEMBER_TIMELINE'

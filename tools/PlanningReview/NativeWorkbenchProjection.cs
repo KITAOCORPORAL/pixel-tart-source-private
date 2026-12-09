@@ -15,7 +15,7 @@ internal static class NativeWorkbenchProjection
             ? System.Text.Json.JsonSerializer.Deserialize<List<PlanningShareSectionNotice>>(savedNotices,PlanningShareRichSnapshot.Json) ?? [] : [];
         Need(notices.Count<=5000&&notices.All(n=>n.Section.Length<=30&&n.Item.Length<=300&&n.Message.Length<=1000),"页面资料说明无效。");
         string NoticeSection(string key)=>key switch {"overview"=>"项目概览","brief"=>"文字","shots"=>"镜头清单与分镜","reference"=>"参考图","mood"=>"情绪板","lighting"=>"灯位图","props"=>"服化道与道具","gear"=>"设备","crew"=>"人员","venue"=>"场地","schedule"=>"档期","timeline"=>"当天时间表","budget"=>"预算","files"=>"文件","document"=>"文档内容",_=>""};
-        Guid Key(string label)=>new(SHA256.HashData(Encoding.UTF8.GetBytes(book.Document.ToString("N")+":"+label)).AsSpan(0,16));
+        Guid Key(string label)=>StableId(book.Document,label);
         string Value(object? value)=>value switch {null=>"",DateOnly date=>date.ToString("yyyy-MM-dd",CultureInfo.InvariantCulture),IFormattable v=>v.ToString(null,CultureInfo.InvariantCulture)??"",_=>value.ToString()??""};
         object Row(Guid id,params (string k,object? v)[] cells)=>new {id,cells=cells.ToDictionary(x=>x.k,x=>Value(x.v))};
         object R(PlanningResource r,params (string,object?)[] cells)=>Row(r.Id,[("name",r.Name),("notes",r.Notes),("shots",string.Join(", ",r.ShotIds)),("archive",r.Archived?"已归档":"活动"),..cells]);
@@ -78,7 +78,9 @@ internal static class NativeWorkbenchProjection
         Table("crew","人员","role=职责 arrival=到场 contact=联系方式"+shared,resources.OfType<PlanningCrewMember>().Select(r=>R(r,("role",r.Role),("arrival",r.ArrivalLocal),("contact",r.Contact))));
         Table("venue","场地","address=地址 hours=可用时间 permit=许可 contact=联系方式 date=日期 zone=时区 sunset=日落 tide=潮汐 source=观测来源"+shared,resources.OfType<PlanningVenue>().Select(r=>R(r,("address",r.Address),("hours",r.AvailableHours),("permit",r.Permit),("contact",r.Contact),("date",r.Date),("zone",r.TimeZoneId),("sunset",r.SunsetLocal),("tide",r.TideLocal),("source",r.ObservationSource))));
         Table("schedule","档期","name=项目 date=拍摄日期 place=地点 booking=关联档期ID",doc.ShootDate==null&&state.BookingId==null?[]:[Row(Key("schedule"),("name",doc.Title),("date",doc.ShootDate?.ToString("yyyy-MM-dd")),("place",doc.Location),("booking",state.BookingId))]);
-        Table("timeline","当天时间表","date=日期 start=开始 end=结束 zone=时区 place=地点 owner=负责人"+shared,resources.OfType<PlanningScheduleSlot>().Select(r=>R(r,("date",r.Date),("start",r.StartLocal),("end",r.EndLocal),("zone",r.TimeZoneId),("place",r.Location),("owner",r.Owner))));
+        var scheduleRows = resources.OfType<PlanningScheduleSlot>().ToArray();
+        Table("timeline","当天时间表","date=日期 start=开始 end=结束 zone=时区 place=地点 owner=负责人"+shared,scheduleRows.Select(r=>R(r,("date",r.Date),("start",r.StartLocal),("end",r.EndLocal),("zone",r.TimeZoneId),("place",r.Location),("owner",r.Owner))));
+        wb.NativeReferenceGroups = ScheduleReferences(book.Document,doc);
         Table("budget","预算","amount=预算金额 currency=币种"+shared,resources.OfType<PlanningBudgetLine>().Select(r=>R(r,("amount",r.Planned),("currency",r.Currency))));
         Table("files","文件","name=名称 source=来源 status=状态",files.Select(f=>Row(f.Id,("name",Leaf(f.Name)),("source","原生项目附件"),("status",teamShare?"仅同步附件名称":f.ProjectCopy==null?"外链元数据":"受管副本元数据"))));
         var custom=doc.CustomBody.Replace("\r\n","\n").Split('\n').Select((text,i)=>Para("custom:"+i,text)).ToList();
@@ -89,5 +91,16 @@ internal static class NativeWorkbenchProjection
         Add("document","文档内容","doc",new {paragraphs=custom,assetIds=remainder});
         if(!teamShare&&lights.Count>0)Table("lights","灯具清单","x=横向位置 y=纵向位置 angle=方向 power=功率 modifier=修饰器 canvas=快照ID"+shared,lights.Select(r=>R(r,("x",r.X),("y",r.Y),("angle",r.DirectionDegrees),("power",r.PowerPercent),("modifier",r.Modifier),("canvas",r.CanvasRevisionId))));
         return wb;
+    }
+
+    internal static Guid TimelineId(Guid document)=>StableId(document,"page:timeline");
+    private static Guid StableId(Guid document,string label)=>new(SHA256.HashData(Encoding.UTF8.GetBytes(document.ToString("N")+":"+label)).AsSpan(0,16));
+
+    internal static List<NativeReferenceGroup> ScheduleReferences(Guid document, PlanningDocument plan)
+    {
+        var knownSlots=plan.Resources.Items.OfType<PlanningScheduleSlot>().Select(slot=>slot.Id).ToHashSet();
+        return plan.Presentation.Blocks.Where(block=>block.Kind=="Resources")
+            .Select(block=>new NativeReferenceGroup(TimelineId(document),block.Id,block.SourceIds.Where(knownSlots.Contains).Distinct().ToArray()))
+            .Where(reference=>reference.RowIds.Count>0).ToList();
     }
 }

@@ -14,6 +14,7 @@ public sealed class Room
     readonly NativePlan native;
     Notebook book;
     readonly Dictionary<Guid, DateTimeOffset> ownerTickets = [];
+    readonly Dictionary<Guid, WorkbenchDelivery.Ticket> deliveryTickets = [];
     Room(string root, byte[] key, NativePlan native, Notebook book) { this.root = root; this.key = key; this.native = native; this.book = book; }
     public static async Task<Room> Load(string root, Guid project, bool workbench=false, Guid? publishedDocument=null, bool existingOnly=false)
     {
@@ -30,6 +31,8 @@ public sealed class Room
             Need(book.Document == document && book.People.Count(p => p.Owner && p.Active) == 1, "已发布策划文档或负责人身份不匹配");
             if (existingOnly) Need(book.Team, "在线房间不是团队状态");
             book.Team = true;
+            if(book.Workbench is { NativeReferenceGroups:null } wb)
+                wb.NativeReferenceGroups=await native.ReadPublishedScheduleReferences(project,document);
         }
         var room = new Room(root, File.ReadAllBytes(keyPath), native, book);
         if (!File.Exists(path)) room.Commit(book);
@@ -117,6 +120,35 @@ public sealed class Room
     {
         Member(token);
         return Task.FromResult(JsonSerializer.SerializeToElement(WorkbenchDelivery.Capture(book,audience,includeNotes),Json));
+    });
+    internal Task<JsonElement> ConfirmDelivery(string? token, WorkbenchDelivery.Request request) => Locked(() =>
+    {
+        var owner=Member(token);
+        Need(owner.Owner,"仅负责人可确认现场通告的输出范围。",403);
+        Need(request.Audience=="assistant"&&request.Project!=Guid.Empty&&request.Document!=Guid.Empty&&request.Revision>=0,
+            "缺少现场通告的项目、修订或用途。",422);
+        Need(request.Project==book.Project&&request.Document==book.Document&&request.Revision==book.Revision,WorkbenchDelivery.Changed,409);
+
+        var draft=WorkbenchDelivery.Capture(book,request);
+        var id=Guid.NewGuid();
+        var response=JsonSerializer.SerializeToElement(draft with {PreviewId=id},Json);
+        var now=DateTimeOffset.UtcNow;
+        foreach(var stale in deliveryTickets.Where(entry=>entry.Value.Expires<=now).Select(entry=>entry.Key).ToArray())
+            deliveryTickets.Remove(stale);
+        if(deliveryTickets.Count>=32)deliveryTickets.Remove(deliveryTickets.MinBy(entry=>entry.Value.Expires).Key);
+        var confirmed=request with {TableChoices=draft.TableChoices};
+        deliveryTickets[id]=new(owner.Id,now.AddMinutes(15),confirmed);
+        return Task.FromResult(response);
+    });
+    internal Task<byte[]> OfficeFromPreview(string? token, Guid previewId) => Locked(() =>
+    {
+        var owner=Member(token);
+        Need(owner.Owner,"仅负责人可导出审阅稿",403);
+        if(!deliveryTickets.TryGetValue(previewId,out var ticket)||ticket.Owner!=owner.Id||ticket.Expires<=DateTimeOffset.UtcNow)
+            throw new Problem(409,WorkbenchDelivery.Expired);
+        var request=ticket.Request;
+        Need(request.Project==book.Project&&request.Document==book.Document&&request.Revision==book.Revision,WorkbenchDelivery.Changed,409);
+        return Task.FromResult(WorkbenchOffice.Create(WorkbenchDelivery.Capture(book,request)));
     });
     public Task<byte[]> Office(string? token, Guid? project = null, Guid? document = null, long? revision = null, string? audience = null, bool? includeNotes = null) => Locked(() =>
     {
