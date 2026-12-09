@@ -27,6 +27,7 @@ public partial class PhotoGradePageView:UserControl
 
   };
   DataContextChanged+=(_,_)=>Attach();
+  PhotoViewport.LostMouseCapture+=(_,_)=>ClearPhotoPointerDrag();
   Loaded+=(_,_)=>Attach();
   Unloaded+=(_,_)=>Detach(cancel:true);
   IsVisibleChanged+=(_,_)=>{if(IsVisible)Attach();else Detach(cancel:true);};
@@ -43,6 +44,7 @@ public partial class PhotoGradePageView:UserControl
  }
  private void Detach(bool cancel)
  {
+  EndPhotoPointerDrag();
   ExitViewingTable();developedRecipeWindow?.Close();var presets=r53PresetCancellation;r53PresetCancellation=null;presets?.Cancel();StopMaskOverlay();CancelMaskStroke();r53MultiWindow?.Close();r53ResourceWindow?.Close();
   if(model is not null){PropertyChangedEventManager.RemoveHandler(model.Editor,MaskEditorChanged,string.Empty);PropertyChangedEventManager.RemoveHandler(model.Editor,R54EditorChanged,string.Empty);}
   ReleaseR53Compare();closeR53Inspection?.Invoke();
@@ -64,14 +66,68 @@ public partial class PhotoGradePageView:UserControl
   else model.Editor.RequestPreviewZoom(PhotoViewport.State.Zoom,dpi);
  }
  private Point? panStart;
+ private bool draggingPhotoSplit;
  private void FitPhoto(object sender,RoutedEventArgs e)=>PhotoViewport.State.Fit();
  private void ActualPhoto(object sender,RoutedEventArgs e)=>PhotoViewport.State.SetZoom(1);
  private void ZoomOut(object sender,RoutedEventArgs e)=>PhotoViewport.State.SetZoom(PhotoViewport.State.Zoom/1.25);
  private void ZoomIn(object sender,RoutedEventArgs e)=>PhotoViewport.State.SetZoom(PhotoViewport.State.Zoom*1.25);
  private void PhotoWheel(object sender,MouseWheelEventArgs e){PhotoViewport.State.ZoomAbout(e.GetPosition(PhotoViewport),e.Delta>0?1.15:1/1.15);e.Handled=true;}
- private async void PhotoDown(object sender,MouseButtonEventArgs e){PhotoViewport.Focus();if(activeTool!="画笔")SetBrushFeedback(null);if(activeTool=="白平衡吸管"){SampleR55WhiteBalance(e.GetPosition(PhotoViewport));e.Handled=true;return;}if(model?.Editor.IsSampling==true){await SampleR54ColorAsync(e.GetPosition(PhotoViewport));e.Handled=true;return;}if(CropDown(e.GetPosition(PhotoViewport))){e.Handled=true;return;}if(BeginMask(e.GetPosition(PhotoViewport))){e.Handled=true;return;}if(activeTool=="缩放"){PhotoViewport.State.ZoomAbout(e.GetPosition(PhotoViewport),Keyboard.Modifiers==ModifierKeys.Alt?.8:1.25);return;}if(e.ClickCount==2){PhotoViewport.State.Fit();return;}panStart=e.GetPosition(PhotoViewport);PhotoViewport.CaptureMouse();}
- private void PhotoMove(object sender,MouseEventArgs e){if(CropMove(e.GetPosition(PhotoViewport))){e.Handled=true;return;}if(MoveMask(e.GetPosition(PhotoViewport))){e.Handled=true;return;}if(panStart is{} start&&e.LeftButton==MouseButtonState.Pressed){var next=e.GetPosition(PhotoViewport);PhotoViewport.State.PanBy(next-start);panStart=next;}}
- private void PhotoUp(object sender,MouseButtonEventArgs e){if(CropUp()){e.Handled=true;return;}if(EndExposureBrush(e.GetPosition(PhotoViewport))||EndMask()){e.Handled=true;return;}panStart=null;PhotoViewport.ReleaseMouseCapture();}
+ private async void PhotoDown(object sender,MouseButtonEventArgs e)
+ {
+  PhotoViewport.Focus();
+  var point=e.GetPosition(PhotoViewport);
+  if(activeTool!="画笔")SetBrushFeedback(null);
+  if(activeTool=="白平衡吸管"){SampleR55WhiteBalance(point);e.Handled=true;return;}
+  if(model?.Editor.IsSampling==true){await SampleR54ColorAsync(point);e.Handled=true;return;}
+  if(CropDown(point)||BeginMask(point)){e.Handled=true;return;}
+  if(activeTool=="缩放"){PhotoViewport.State.ZoomAbout(point,Keyboard.Modifiers==ModifierKeys.Alt?.8:1.25);return;}
+  if(e.ClickCount==2&&!HitsPhotoSplit(point)){PhotoViewport.State.Fit();return;}
+  BeginPhotoPointerDrag(point,PhotoViewport.CaptureMouse);
+  if(draggingPhotoSplit)e.Handled=true;
+ }
+ private void PhotoMove(object sender,MouseEventArgs e)
+ {
+  var point=e.GetPosition(PhotoViewport);
+  if(CropMove(point)||MoveMask(point)){e.Handled=true;return;}
+  if(draggingPhotoSplit)
+  {
+   if(!MovePhotoSplitDrag(point,e.LeftButton==MouseButtonState.Pressed,PhotoViewport.IsMouseCaptured))EndPhotoPointerDrag();
+   e.Handled=true;return;
+  }
+  if(panStart is{} start&&e.LeftButton==MouseButtonState.Pressed){PhotoViewport.State.PanBy(point-start);panStart=point;}
+ }
+ private void PhotoUp(object sender,MouseButtonEventArgs e)
+ {
+  var point=e.GetPosition(PhotoViewport);
+  if(CropUp()||EndExposureBrush(point)||EndMask()){e.Handled=true;return;}
+  if(draggingPhotoSplit)
+  {
+   if(PhotoViewport.IsMouseCaptured&&CanDragPhotoSplit)model!.Editor.SplitPosition=point.X/PhotoViewport.ActualWidth;
+   e.Handled=true;
+  }
+  EndPhotoPointerDrag();
+ }
+ private bool CanDragPhotoSplit => activeTool=="选择" && model is{IsLoading:false,ActiveTarget:not null,Editor:{IsSampling:false,EffectiveViewMode:"左右对比"}}
+  && PhotoViewport is{Mode:"左右对比",Original:not null,Matched:not null,ActualWidth:>0};
+ private bool HitsPhotoSplit(Point point) => CanDragPhotoSplit&&Math.Abs(point.X-PhotoViewport.ActualWidth*PhotoViewport.Split)<10;
+ internal void BeginPhotoPointerDrag(Point point,Func<bool> capture)
+ {
+  ClearPhotoPointerDrag();
+  if(HitsPhotoSplit(point)){draggingPhotoSplit=capture();return;}
+  if(capture())panStart=point;
+ }
+ internal bool MovePhotoSplitDrag(Point point,bool leftButtonDown,bool ownsCapture)
+ {
+  if(!draggingPhotoSplit)return false;
+  if(!leftButtonDown||!ownsCapture||!CanDragPhotoSplit||!double.IsFinite(point.X))
+  {
+   ClearPhotoPointerDrag();return false;
+  }
+  model!.Editor.SplitPosition=point.X/PhotoViewport.ActualWidth;
+  return true;
+ }
+ internal void ClearPhotoPointerDrag(){draggingPhotoSplit=false;panStart=null;}
+ private void EndPhotoPointerDrag(){ClearPhotoPointerDrag();if(PhotoViewport.IsMouseCaptured)PhotoViewport.ReleaseMouseCapture();}
  private void EditingModeChanged(object sender,SelectionChangedEventArgs e)
  {
   if(EditModes is null||!ReferenceEquals(e.Source,EditModes)||AdjustmentScroll is null)return;
@@ -108,6 +164,7 @@ public partial class PhotoGradePageView:UserControl
  private void Changed(object? sender,PropertyChangedEventArgs e)
  {
   if(e.PropertyName is nameof(ReferenceColorWorkspaceViewModel.ActiveTarget) or nameof(ReferenceColorWorkspaceViewModel.IsLoading) or nameof(ReferenceColorWorkspaceViewModel.IsLightPrintLocked)){developedRecipeWindow?.Close();if(developedSummary is not null){RightPanel.Children.Remove(developedSummary);developedSummary=null;}r54Graph?.RefreshDevelopedStage();}
+  if(draggingPhotoSplit&&(e.PropertyName==nameof(ReferenceColorWorkspaceViewModel.ActiveTarget)||!CanDragPhotoSplit))EndPhotoPointerDrag();
   if(e.PropertyName==nameof(ReferenceColorWorkspaceViewModel.Layout)&&!savingPanelLayout){RestorePanelLayout();ApplyR53Layout();}
   if(e.PropertyName==nameof(ReferenceColorWorkspaceViewModel.R53Professional))ApplyR53Layout();
   if(e.PropertyName==nameof(ReferenceColorWorkspaceViewModel.R53SaveStatus)&&model?.R53SaveStatus=="已保存"&&EditModes.SelectedIndex==1)Dispatcher.BeginInvoke(new Action(()=>{if(IsVisible&&EditModes.SelectedIndex==1)model?.RequestLightPrintPreview();}));
