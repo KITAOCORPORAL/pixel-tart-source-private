@@ -24,6 +24,7 @@ public sealed class ShotDetail
 }
 
 public sealed record NativeReferenceGroup(Guid PageId, Guid StructureId, IReadOnlyList<Guid> RowIds);
+public sealed record ProjectStylingReferenceSet(IReadOnlyList<Guid> AssetIds, int UnavailableCount);
 
 public sealed class Workbench
 {
@@ -33,7 +34,9 @@ public sealed class Workbench
     public List<ShotDetail> ShotDetails {get;set;}=[];
     [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
     public List<NativeReferenceGroup>? NativeReferenceGroups {get;set;}
-    public object View(bool team)=>new {tier=team?"team":PrivateTier, pages=Pages.Where(p=>!p.Archived), pageOrderVersion=PageOrderVersion, shotDetails=ShotDetails, archivedPages=Pages.Where(p=>p.Archived).Select(p=>new {p.Id,p.Title,p.Version})};
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public ProjectStylingReferenceSet? ProjectStylingReferences {get;set;}
+    public object View(bool team)=>new {tier=team?"team":PrivateTier, pages=Pages.Where(p=>!p.Archived), pageOrderVersion=PageOrderVersion, shotDetails=ShotDetails, projectStylingReferences=ProjectStylingReferences, archivedPages=Pages.Where(p=>p.Archived).Select(p=>new {p.Id,p.Title,p.Version})};
     public static JsonElement Enc(object value)=>JsonSerializer.SerializeToElement(value,Json);
     static JsonElement Empty(string kind)=>kind switch {
         "doc"=>Enc(new {paragraphs=new[]{new {id=Guid.NewGuid(),type="p",text="",marks=Array.Empty<object>()}}}),

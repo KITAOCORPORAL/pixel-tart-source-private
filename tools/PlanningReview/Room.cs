@@ -33,6 +33,8 @@ public sealed class Room
             book.Team = true;
             if(book.Workbench is { NativeReferenceGroups:null } wb)
                 wb.NativeReferenceGroups=await native.ReadPublishedScheduleReferences(project,document);
+            if(book.Workbench is { ProjectStylingReferences:null } styling)
+                styling.ProjectStylingReferences=await native.ReadPublishedStylingReferences(book);
         }
         var room = new Room(root, File.ReadAllBytes(keyPath), native, book);
         if (!File.Exists(path)) room.Commit(book);

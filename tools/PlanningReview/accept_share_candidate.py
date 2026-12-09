@@ -161,8 +161,11 @@ def run(args):
             synthetic_path = r'C:\PlanningShare\assets\sample.jpg'
             storage_path = f'project-copies/{pname}/{dname}/reference/{asset.replace("-", "")}/{sha.lower()}.jpg'
             state['Document']['References'] = [{'Source': {'ReferenceId': asset, 'Kind': 3, 'ExternalReference': synthetic_path, 'Title': '服装图片'},
-                'IsMoodboard': True, 'ProjectCopy': {'ProjectId': project, 'DocumentId': document, 'ReferenceId': asset, 'Kind': 'reference', 'OriginalPath': synthetic_path,
+                'Category': '造型', 'IsMoodboard': True, 'ProjectCopy': {'ProjectId': project, 'DocumentId': document, 'ReferenceId': asset, 'Kind': 'reference', 'OriginalPath': synthetic_path,
                 'RelativePath': storage_path, 'Sha256': sha, 'Bytes': len(photo), 'ImportedAt': '2026-11-27T00:00:00Z'}}]
+            state['Document']['References'].extend([
+                {'Source': {'ReferenceId':str(uuid4()), 'Kind':3, 'ExternalReference':synthetic_path, 'Title':'未共享项目造型'}, 'Category':'造型'},
+                {'Source': {'ReferenceId':str(uuid4()), 'Kind':3, 'ExternalReference':synthetic_path, 'Title':'不属于项目造型的普通参考'}, 'Category':'其他'}])
             files[f'ProjectPlanning/{storage_path}'] = photo
         files[f'ProjectPlanning/{pname}.planning.json'] = encode(state)
         identity = dict(destinationId=destination, projectId=project, documentId=document)
@@ -281,8 +284,17 @@ def run(args):
         call('/API/SHARE/status', host=lan, expected=403, method='POST')
         call(room_path(pub)+'/notebook.json', who=owner, expected=404)
         assert member_call(pub,'image/'+asset,who=owner,raw=True) == photo
+        styling_state = member_call(pub,'state',who=owner)
+        assert styling_state['workbench']['projectStylingReferences'] == {'assetIds':[asset], 'unavailableCount':1}
+        published_notebook = data/'publications'/UUID(pub).hex/'ready'/'notebook.json'
+        saved_styling = json.loads(published_notebook.read_text(encoding='utf-8'))
+        assert saved_styling['workbench'].pop('projectStylingReferences') == {'assetIds':[asset], 'unavailableCount':1}
+        stop()
+        published_notebook.write_bytes(encode(saved_styling))
+        start()
+        assert member_call(pub,'state',who=owner)['workbench']['projectStylingReferences'] == {'assetIds':[asset], 'unavailableCount':1}
         mark(stage, publicationId=pub, originalFingerprint=ready['publishedFingerprint'], ownerTicketSingleUse=True,
-             projectionRestored=True, sha256=digest(photo))
+             projectionRestored=True, projectStylingRecovered=True, stylingUnsharedCount=1, sha256=digest(photo))
 
         stage = 'MEMBER_INVITE_ARTIFACT_AND_PERMISSIONS'
         op(pub, owner, p1, 'invite', text='合成成员')
@@ -294,6 +306,7 @@ def run(args):
         member_call(pub,'join',host=lan,payload={'code':invitation},expected=403)
         member_state = member_call(pub,'state',who=member,host=lan)
         assert not member_state['me']['owner'] and member_state['invitations'] is None
+        assert member_state['workbench']['projectStylingReferences'] == {'assetIds':[asset], 'unavailableCount':1}
         assert member_call(pub,'image/'+asset,who=member,host=lan,raw=True) == photo
         op(pub,member,p1,'invite',host=lan,expected=403,text='越权')
         op(pub,member,p1,'removeMember',host=lan,expected=403,target=member_state['me']['id'])
@@ -536,7 +549,9 @@ def run(args):
         third_room = begin_complete(*fixture(p1, str(uuid4()), '同名同项目不同文档'))
         room_b, room_c = second_room['publicationId'],third_room['publicationId']
         assert len({pub,room_b,room_c}) == 3
-        assert member_call(room_b,'join',payload={'code':owner_code(second_room)})['project'] == other_project
+        other_owner = member_call(room_b,'join',payload={'code':owner_code(second_room)})
+        assert other_owner['project'] == other_project
+        assert member_call(room_b,'state',who=other_owner['token'])['workbench']['projectStylingReferences'] == {'assetIds':[], 'unavailableCount':0}
         member_call(room_b,'state',who=owner,expected=401)
         member_call(room_c,'state',who=member,host=lan,expected=401)
         assert member_call(room_c,'join',payload={'code':owner_code(third_room)})['project'] == p1

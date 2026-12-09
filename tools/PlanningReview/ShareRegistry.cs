@@ -25,7 +25,7 @@ internal sealed class ShareRegistry
     internal const long MaximumFileBytes = 64L * 1024 * 1024;
     const long MaxTotalBytes = 1024L * 1024 * 1024;
     internal const string MarkerFile = "share-candidate.json";
-    static readonly string[] PublicRoomFiles = ["/", "/workbench.html", "/workbench.js", "/workbench.css", "/workbench-editors.js", "/workbench-editors.css"];
+    static readonly string[] PublicRoomFiles = ["/", "/workbench.html", "/workbench.js", "/workbench.css", "/workbench-editors.js", "/workbench-editors.css", "/workbench-field-details.js", "/workbench-field-details.css", "/workbench-field-timeline.js"];
     static readonly string[] RoomApis = ["/api/join", "/api/state", "/api/presence", "/api/op", "/api/workbench/delivery", "/api/workbench/docx", "/api/export"];
     const string ImageRoute = "/api/image/";
     static readonly object RoomSlot = new();

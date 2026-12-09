@@ -37,6 +37,7 @@
 
 ## 可追溯证据和限制
 
+- [2026-12-09 独立现场路径候选](field-route-candidate-20261209/README.md)：隔离项目中，负责人和成员从通告按当前镜号进入分镜、服装和原图，再返回原行。公司 A 同机宽窄窗和镜序变化有实测；不是正式房间部署或实体笔记本 B 验收。
 - [桌面运行回执](../planning-workbench-pilot-20261127/DESKTOP-RUNTIME.md)：普通桌面 15/15 区、表头、上下文菜单、编辑器页签和导出入口曾实际打开；不是每种资源的保存重开。
 - [旧桌面与网页详细对照](../planning-workbench-pilot-20261127/DESKTOP-COVERAGE.md)：核查 `ACTION_INVENTORY.csv` 的 117 条策划行后，以当前 XAML 和动态渲染决定可见入口；不可将事件、内部命令或历史文案当成按钮。动作索引源是 `docs/kitao-studio-product-master-spec-20261012@db1eff37393eae50816f932365e453937c05e8cb` 的 `docs/design/product-master/ACTION_INVENTORY.csv`。
 - [首发 15 区内容及保真](../planning-share-to-team-20261127/content-map.md)、[原候选同机主链](../planning-share-to-team-20261127/REPORT.md)：区分具体字段断言、样例/源码、原生预检与线上保存；两者均未证明物理双机或原生双向回写。

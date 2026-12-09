@@ -32,6 +32,13 @@ public sealed class NativePlan(string root)
         if(saved.Document is not {} plan || plan.Package?.DocumentId!=document)return null;
         return NativeWorkbenchProjection.ScheduleReferences(document,plan);
     }
+    internal async Task<ProjectStylingReferenceSet?> ReadPublishedStylingReferences(Notebook book)
+    {
+        if(!planning.Exists(book.Project))return null;
+        var saved=await planning.LoadAsync(book.Project);
+        if(saved.ProjectId!=book.Project||saved.Document is not {} plan||plan.Package?.DocumentId!=book.Document)return null;
+        return NativeWorkbenchProjection.StylingReferences(book,plan);
+    }
     public async Task<Notebook> Open(Guid project,bool workbench=false,bool teamShare=false)
     {
         var existingNative=planning.Exists(project);

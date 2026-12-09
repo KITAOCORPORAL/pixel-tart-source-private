@@ -1,0 +1,79 @@
+{
+  "status": "PASS",
+  "project": "a91cc285-8137-4cb9-9a5a-24d0feda28d9",
+  "document": "e1b7eec1-f197-d6ed-8d7c-87fee0c43a46",
+  "serverDllSha256": "97d37d66fba3755aa13cee8c8d51df8c8ed0095b61845cedb2a643c7f2a05a9d",
+  "staticFiles": [
+    {
+      "file": "workbench.html",
+      "sha256": "7194625f8d8d4bd1e158e44021a0c5284cd497bfad083199ac8393579ea5606b",
+      "status": 200
+    },
+    {
+      "file": "workbench.js",
+      "sha256": "75cd2ee43392987788c2b7cfe9f0fa83eec98ab3dbabeeb73ee2065074061bd2",
+      "status": 200
+    },
+    {
+      "file": "workbench.css",
+      "sha256": "03675698ffc3cd2f7d8ddebbbfcd56c5f4d3e88536b67f67282a9bcdda3d8d75",
+      "status": 200
+    },
+    {
+      "file": "workbench-editors.js",
+      "sha256": "0c9a062e2562163ec2e5871f54ce439ca6e3848ae597038dd5de14d7eb268ef9",
+      "status": 200
+    },
+    {
+      "file": "workbench-editors.css",
+      "sha256": "c32edbd5a0dafa2b92bbe059cb518ec1f69bce42ae66cf3df10798e335b44c5c",
+      "status": 200
+    },
+    {
+      "file": "workbench-field-details.js",
+      "sha256": "3e2053be244b2d580f17627fad100aa1acaa5144573e5a6163ceff537f07b59c",
+      "status": 200
+    },
+    {
+      "file": "workbench-field-details.css",
+      "sha256": "400098f3095f3fc96c394270ced883968be90ed062b85fde7b6faa48738703b9",
+      "status": 200
+    },
+    {
+      "file": "workbench-field-timeline.js",
+      "sha256": "e8dac95cd565c3dc2f1549710265d1327849b4ca88d181e19c407c2bbbaef279",
+      "status": 200
+    }
+  ],
+  "sourceSnapshotUnchanged": true,
+  "scope": "isolated loopback-only host; dedicated Chrome precise SPKI pin; no default trust or physical B claim",
+  "launchers": {
+    "ownerCmd": "打开现场操作候选.cmd",
+    "memberCmd": "打开隔离成员体验.cmd",
+    "actualShellLaunches": true,
+    "ownerVisibleAccount": "负责人 A",
+    "memberVisibleAccount": "现场验收成员 B",
+    "visiblePage": "当天通告",
+    "visibleCurrentShot": "06 · 细节 · 衣领纹理",
+    "ownerWindowLeftOpen": true,
+    "portListener": "loopback only",
+    "exactRoomGuardPositiveRoles": [
+      "owner",
+      "member"
+    ],
+    "exactRoomGuardNegativeCases": 9,
+    "ownerCmdReopenedAfterFinalCSS": true
+  },
+  "afterBrowserAcceptance": {
+    "savedNotesRestoredEmpty": true,
+    "callStart": "10:00",
+    "collarCurrentPosition": 6,
+    "itemPhotoCount": 2,
+    "revision": 55,
+    "originalSnapshotSha256": "ea92ce04ec09d5cb26d3abbdae4728a8f1892c71c3c396fc21f6e5546cfe5b38",
+    "originalSnapshotUnchanged": true,
+    "notebookSha256": "a6d949c39b919cbe6547222af7249e5b9c1428395ef930925f20bead95fa7e02"
+  },
+  "launcherSha256": "83d9795982eae69f595322add702105ff1a74baf02ddb79c904c763cf8966535",
+  "layoutCssUpdated": true
+}

@@ -35,6 +35,7 @@ internal static class NativeWorkbenchProjection
         wb.Pages.Clear();var owned=book.Blocks.Where(b=>!b.Removed&&b.Kind=="image").ToDictionary(b=>b.Id);
         var files=doc.Attachments;var activeShots=catalog.Shots.Where(s=>!s.IsArchived).ToDictionary(s=>s.ShotId);
         var nativeImages=doc.Package!.RichLayout?.Images??[];
+        wb.ProjectStylingReferences=StylingReferences(book,doc);
         Guid? ReferenceAsset(ProjectShotReference source)
         {
             if(owned.ContainsKey(source.ReferenceId))return source.ReferenceId;
@@ -95,6 +96,24 @@ internal static class NativeWorkbenchProjection
 
     internal static Guid TimelineId(Guid document)=>StableId(document,"page:timeline");
     private static Guid StableId(Guid document,string label)=>new(SHA256.HashData(Encoding.UTF8.GetBytes(document.ToString("N")+":"+label)).AsSpan(0,16));
+
+    internal static ProjectStylingReferenceSet StylingReferences(Notebook book,PlanningDocument plan)
+    {
+        var owned=book.Blocks.Where(block=>block.Kind=="image"&&!block.Removed).Select(block=>block.Id).ToHashSet();
+        var images=plan.Package?.RichLayout?.Images??[];
+        var references=plan.References.Where(reference=>reference.Category=="造型").DistinctBy(reference=>reference.Source.ReferenceId);
+        var assets=new HashSet<Guid>();var unavailable=0;
+        foreach(var reference in references)
+        {
+            var source=reference.Source;
+            Guid? resolved=owned.Contains(source.ReferenceId)?source.ReferenceId:null;
+            if(resolved is null&&source.LibraryId is Guid library&&source.AssetId is Guid asset)
+                resolved=images.Where(image=>image.Source is {} stable&&stable.LibraryId==library&&stable.AssetId==asset&&owned.Contains(image.DocumentImageId))
+                    .OrderBy(image=>image.Order).Select(image=>(Guid?)image.DocumentImageId).FirstOrDefault();
+            if(resolved is Guid id)assets.Add(id);else unavailable++;
+        }
+        return new(assets.ToArray(),unavailable);
+    }
 
     internal static List<NativeReferenceGroup> ScheduleReferences(Guid document, PlanningDocument plan)
     {

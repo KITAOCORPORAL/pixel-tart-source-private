@@ -1,0 +1,759 @@
+{
+  "startedUtc": "2026-12-09T09:51:08.770295+00:00",
+  "status": "PASS",
+  "physicalDevices": [
+    "Company desktop A"
+  ],
+  "physicalLaptopB": "NOT_TESTED",
+  "browserKind": "Installed Chrome, headed, fresh isolated browser contexts",
+  "certificateValidation": "isolated candidate certificate SPKI pin",
+  "project": "a91cc285-8137-4cb9-9a5a-24d0feda28d9",
+  "document": "e1b7eec1-f197-d6ed-8d7c-87fee0c43a46",
+  "screenshots": [
+    {
+      "file": "media/owner-wide-01-call.png",
+      "sha256": "a8caab5eb85bd15167b77c4285092e3421b768e39b3f59d3418d49692fca0943",
+      "route": "timeline",
+      "scrollY": 0
+    },
+    {
+      "file": "media/owner-wide-02-shot.png",
+      "sha256": "9c3b0d90e44b810470eb6119641fd472df0b86fa6189e427bf024bfe92ca82e7",
+      "route": "field/shot/274553d2-5b3e-4337-9db9-e15e24697b09",
+      "scrollY": 0
+    },
+    {
+      "file": "media/owner-wide-03-clothing.png",
+      "sha256": "417456d0ef32156645aff9efafb72ce2dcf5916ff1598dfcc27a7f50b7545ac2",
+      "route": "field/prop/7fe8c175-0d2c-6c06-b255-27b12f40481f/2b36c14e-d604-403b-9083-a2dbbf3e29ca",
+      "scrollY": 0
+    },
+    {
+      "file": "media/owner-wide-04-original.png",
+      "sha256": "65316ab089e00a2d25b888b97766b0af5787e28b1e6f960a22f46a44ec9e2a32",
+      "route": "field/prop/7fe8c175-0d2c-6c06-b255-27b12f40481f/2b36c14e-d604-403b-9083-a2dbbf3e29ca",
+      "scrollY": 0
+    },
+    {
+      "file": "media/owner-wide-05-clothing-return.png",
+      "sha256": "526361833af0487171cc3e7318ac4d4b2586e6dc1ae443c7872d60d0ef053e99",
+      "route": "field/prop/7fe8c175-0d2c-6c06-b255-27b12f40481f/2b36c14e-d604-403b-9083-a2dbbf3e29ca",
+      "scrollY": 0
+    },
+    {
+      "file": "media/owner-wide-06-shot-return.png",
+      "sha256": "9bb7a38267ca763ea67a0a6def5a41e430e9ed5688724bd9784ea686dbe228b3",
+      "route": "field/shot/274553d2-5b3e-4337-9db9-e15e24697b09",
+      "scrollY": 0
+    },
+    {
+      "file": "media/owner-wide-07-call-return.png",
+      "sha256": "05f9cf25bc7405740633cf86eec52655284a95cd6dbb918e917f2e5fe812e516",
+      "route": "timeline",
+      "scrollY": 0
+    },
+    {
+      "file": "media/owner-narrow-01-call.png",
+      "sha256": "c3253de4f50a136c1063da830115b95ec8d82641c4605f3c3242db9816c39cfa",
+      "route": "timeline",
+      "scrollY": 0
+    },
+    {
+      "file": "media/owner-narrow-02-shot.png",
+      "sha256": "55aab1cc6c9d87d24f2e821d2ef64eb42cf58a8aaad9ef3b21bf8345ca953435",
+      "route": "field/shot/274553d2-5b3e-4337-9db9-e15e24697b09",
+      "scrollY": 0
+    },
+    {
+      "file": "media/owner-narrow-03-clothing.png",
+      "sha256": "1d792964199459da618e801d44ffa6286c4241f08de24dbfb40476449d38b337",
+      "route": "field/prop/7fe8c175-0d2c-6c06-b255-27b12f40481f/2b36c14e-d604-403b-9083-a2dbbf3e29ca",
+      "scrollY": 0
+    },
+    {
+      "file": "media/owner-narrow-04-original.png",
+      "sha256": "6e877df19bc98de1805a6272005899d2fb0b7f5566ac1f433b16b4d9cfe17e56",
+      "route": "field/prop/7fe8c175-0d2c-6c06-b255-27b12f40481f/2b36c14e-d604-403b-9083-a2dbbf3e29ca",
+      "scrollY": 284
+    },
+    {
+      "file": "media/owner-narrow-05-clothing-return.png",
+      "sha256": "759c98c90637f57900b54deae066d7a6ceb03bb838588b5057e3c24a09e778e6",
+      "route": "field/prop/7fe8c175-0d2c-6c06-b255-27b12f40481f/2b36c14e-d604-403b-9083-a2dbbf3e29ca",
+      "scrollY": 284
+    },
+    {
+      "file": "media/owner-narrow-06-shot-return.png",
+      "sha256": "634382c9956f9f1a0a25a186e2c27eee75c22e56b661bb4fc67addf5c03aa699",
+      "route": "field/shot/274553d2-5b3e-4337-9db9-e15e24697b09",
+      "scrollY": 695.3333129882812
+    },
+    {
+      "file": "media/owner-narrow-07-call-return.png",
+      "sha256": "b766d45126049f2f9ac8701f6ee4d1fde34d293f09453efaf4b27bb54fd954a8",
+      "route": "timeline",
+      "scrollY": 0
+    },
+    {
+      "file": "media/member-narrow-01-call.png",
+      "sha256": "0741e1ff9a8d07ebe53133590587775761da7bd8dd1bb17d414d493c59be1f67",
+      "route": "timeline",
+      "scrollY": 0
+    },
+    {
+      "file": "media/member-narrow-02-shot.png",
+      "sha256": "af10a9f07a11fef5c4155aa4c4791cb25b316e435ddfc726c71eff50f91f94c6",
+      "route": "field/shot/274553d2-5b3e-4337-9db9-e15e24697b09",
+      "scrollY": 0
+    },
+    {
+      "file": "media/member-narrow-03-clothing.png",
+      "sha256": "4a3b420d697376a790dbadca320e9fbff3bf507c3b187f0b0d363027b8397332",
+      "route": "field/prop/7fe8c175-0d2c-6c06-b255-27b12f40481f/2b36c14e-d604-403b-9083-a2dbbf3e29ca",
+      "scrollY": 0
+    },
+    {
+      "file": "media/member-narrow-04-original.png",
+      "sha256": "3de1ee0b8c3161d8120050fef28803715bd794624f53d94e91e65c2212666d60",
+      "route": "field/prop/7fe8c175-0d2c-6c06-b255-27b12f40481f/2b36c14e-d604-403b-9083-a2dbbf3e29ca",
+      "scrollY": 284
+    },
+    {
+      "file": "media/member-narrow-05-clothing-return.png",
+      "sha256": "80bbc0d30e706344c1a008d598eb2166b217ac6fa17a50de7c659a1bc803af0e",
+      "route": "field/prop/7fe8c175-0d2c-6c06-b255-27b12f40481f/2b36c14e-d604-403b-9083-a2dbbf3e29ca",
+      "scrollY": 284
+    },
+    {
+      "file": "media/member-narrow-06-shot-return.png",
+      "sha256": "a257f6401a3c70a8b3887e78dae92d6d18c11f8993e8beb161ed6f74cf524efc",
+      "route": "field/shot/274553d2-5b3e-4337-9db9-e15e24697b09",
+      "scrollY": 694.6666870117188
+    },
+    {
+      "file": "media/member-narrow-07-call-return.png",
+      "sha256": "467ce7ac1227a4e5b77acd299f234a4156d3271e86fe3f00e6456e4a43a4ba22",
+      "route": "timeline",
+      "scrollY": 0
+    },
+    {
+      "file": "media/owner-member-note-readback.png",
+      "sha256": "6e61a0d25c137f2f06519bfac732ba48a6d6206dd5261a4e99bcbe33f73856d7",
+      "route": "field/prop/7fe8c175-0d2c-6c06-b255-27b12f40481f/2b36c14e-d604-403b-9083-a2dbbf3e29ca",
+      "scrollY": 0
+    },
+    {
+      "file": "media/member-reordered-same-shot.png",
+      "sha256": "117bfa9f7eadce38b9d6d18b7604fd6e044ee05d4cb35acc1190d753824d6a7f",
+      "route": "field/shot/274553d2-5b3e-4337-9db9-e15e24697b09",
+      "scrollY": 0
+    },
+    {
+      "file": "media/member-empty-clothing-record.png",
+      "sha256": "0b95aedd2f2a6872c5ae082f3732a3cd24c50b55b858f86cac83dbd32c6f0bef",
+      "route": "props",
+      "scrollY": 580
+    },
+    {
+      "file": "media/member-short-window-source-return.png",
+      "sha256": "a4f38d9fe88eefc768e4a256beee75ee5cc14d11cc44f2e981081c4db3c0f690",
+      "route": "timeline",
+      "scrollY": 170.6666717529297
+    }
+  ],
+  "paths": [
+    {
+      "role": "owner",
+      "size": "wide",
+      "searches": {
+        "06": 2,
+        "细节 · 衣领纹理": 2,
+        "衣领近景通告": 1
+      },
+      "source": {
+        "query": "衣领近景通告",
+        "scrollY": 0,
+        "callId": "7535c68f-b293-44cb-89ba-e462314b662d"
+      },
+      "shotId": "274553d2-5b3e-4337-9db9-e15e24697b09",
+      "shotLabel": "06 · 细节 · 衣领纹理",
+      "shotContent": "此镜参考图\n秋冬衣领 · 造型参考\n已有反馈\n镜头讨论\n待处理\n交付验收成员 B\n12/8 12:23\n\n内部批注-衣领织纹｜仅给本项目摄影组\n\n定位讨论\n回复\n镜头讨论\n待处理\n排版验收成员 九\n12/9 12:01\n\n内部批注｜翻领验收 · 仅摄影组见 09\n\n定位讨论\n回复\n添加镜头反馈\n拍摄要求\n\n贴近衣领保留卷边与暗部织纹\n\n状态\n待拍\n场景\n北窗 A 棚\n景别\n特写\n机位 / 镜头\n85 mm\n预计分钟\n12\n编辑拍摄要求\n关联服化道\n棕色翻领外套\n\n服装 · 2 件 · 已确认\n\n2 张条目配图\n现场分工与布光\n镜头负责人\n未填写\n此条通告负责人\n摄影 A\n关联人员\n\n此镜尚未关联人员记录。\n\n关联灯具\n\n此镜尚无可读取的关联灯具记录。\n\n镜头布光备注\n\n侧逆光\n\n查看项目灯位图",
+      "photos": [
+        {
+          "alt": "馆藏示例 · 长外套整体｜Finnish Aviation Museum CC BY 4.0",
+          "natural": [
+            719,
+            1080
+          ],
+          "rendered": [
+            294.66668701171875,
+            300
+          ],
+          "objectFit": "contain",
+          "containedPhoto": [
+            199.72222222222223,
+            300
+          ],
+          "complete": true,
+          "visible": true
+        },
+        {
+          "alt": "馆藏示例 · 衣领细节｜Finnish Aviation Museum CC BY 4.0",
+          "natural": [
+            380,
+            213
+          ],
+          "rendered": [
+            294.66668701171875,
+            300
+          ],
+          "objectFit": "contain",
+          "containedPhoto": [
+            294.66668701171875,
+            165.16843245656867
+          ],
+          "complete": true,
+          "visible": true
+        }
+      ],
+      "zoom": {
+        "alt": "馆藏示例 · 衣领细节｜Finnish Aviation Museum CC BY 4.0",
+        "natural": [
+          380,
+          213
+        ],
+        "rendered": [
+          380,
+          213
+        ],
+        "objectFit": "contain",
+        "containedPhoto": [
+          380,
+          213
+        ],
+        "complete": true,
+        "visible": true
+      },
+      "notesPreservedUnsaved": true,
+      "imageClickKeepsOpen": true,
+      "blankCloses": true,
+      "escapeCloses": true,
+      "returnedToSource": true,
+      "restoredQuery": "衣领近景通告",
+      "scrollRestored": true,
+      "restoredFocus": "call:7535c68f-b293-44cb-89ba-e462314b662d:274553d2-5b3e-4337-9db9-e15e24697b09",
+      "restoredClothingFocus": "prop:7fe8c175-0d2c-6c06-b255-27b12f40481f:2b36c14e-d604-403b-9083-a2dbbf3e29ca",
+      "pageGeometry": {
+        "width": 1601,
+        "document": 1601,
+        "body": 1601
+      }
+    },
+    {
+      "role": "owner",
+      "size": "narrow",
+      "searches": {
+        "06": 2,
+        "细节 · 衣领纹理": 2,
+        "衣领近景通告": 1
+      },
+      "source": {
+        "query": "衣领近景通告",
+        "scrollY": 0,
+        "callId": "7535c68f-b293-44cb-89ba-e462314b662d"
+      },
+      "shotId": "274553d2-5b3e-4337-9db9-e15e24697b09",
+      "shotLabel": "06 · 细节 · 衣领纹理",
+      "shotContent": "此镜参考图\n秋冬衣领 · 造型参考\n已有反馈\n镜头讨论\n待处理\n交付验收成员 B\n12/8 12:23\n\n内部批注-衣领织纹｜仅给本项目摄影组\n\n定位讨论\n回复\n镜头讨论\n待处理\n排版验收成员 九\n12/9 12:01\n\n内部批注｜翻领验收 · 仅摄影组见 09\n\n定位讨论\n回复\n添加镜头反馈\n拍摄要求\n\n贴近衣领保留卷边与暗部织纹\n\n状态\n待拍\n场景\n北窗 A 棚\n景别\n特写\n机位 / 镜头\n85 mm\n预计分钟\n12\n编辑拍摄要求\n关联服化道\n棕色翻领外套\n\n服装 · 2 件 · 已确认\n\n2 张条目配图\n现场分工与布光\n镜头负责人\n未填写\n此条通告负责人\n摄影 A\n关联人员\n\n此镜尚未关联人员记录。\n\n关联灯具\n\n此镜尚无可读取的关联灯具记录。\n\n镜头布光备注\n\n侧逆光\n\n查看项目灯位图",
+      "photos": [
+        {
+          "alt": "馆藏示例 · 长外套整体｜Finnish Aviation Museum CC BY 4.0",
+          "natural": [
+            719,
+            1080
+          ],
+          "rendered": [
+            294.66668701171875,
+            288.97918701171875
+          ],
+          "objectFit": "contain",
+          "containedPhoto": [
+            192.3852180198387,
+            288.97918701171875
+          ],
+          "complete": true,
+          "visible": true
+        },
+        {
+          "alt": "馆藏示例 · 衣领细节｜Finnish Aviation Museum CC BY 4.0",
+          "natural": [
+            380,
+            213
+          ],
+          "rendered": [
+            294.66668701171875,
+            288.97918701171875
+          ],
+          "objectFit": "contain",
+          "containedPhoto": [
+            294.66668701171875,
+            165.16843245656867
+          ],
+          "complete": true,
+          "visible": true
+        }
+      ],
+      "zoom": {
+        "alt": "馆藏示例 · 衣领细节｜Finnish Aviation Museum CC BY 4.0",
+        "natural": [
+          380,
+          213
+        ],
+        "rendered": [
+          380,
+          213
+        ],
+        "objectFit": "contain",
+        "containedPhoto": [
+          380,
+          213
+        ],
+        "complete": true,
+        "visible": true
+      },
+      "notesPreservedUnsaved": true,
+      "imageClickKeepsOpen": true,
+      "blankCloses": true,
+      "escapeCloses": true,
+      "returnedToSource": true,
+      "restoredQuery": "衣领近景通告",
+      "scrollRestored": true,
+      "restoredFocus": "call:7535c68f-b293-44cb-89ba-e462314b662d:274553d2-5b3e-4337-9db9-e15e24697b09",
+      "restoredClothingFocus": "prop:7fe8c175-0d2c-6c06-b255-27b12f40481f:2b36c14e-d604-403b-9083-a2dbbf3e29ca",
+      "pageGeometry": {
+        "width": 901,
+        "document": 901,
+        "body": 901
+      }
+    },
+    {
+      "role": "member",
+      "size": "wide",
+      "searches": {
+        "06": 2,
+        "细节 · 衣领纹理": 2,
+        "衣领近景通告": 1
+      },
+      "source": {
+        "query": "衣领近景通告",
+        "scrollY": 0,
+        "callId": "7535c68f-b293-44cb-89ba-e462314b662d"
+      },
+      "shotId": "274553d2-5b3e-4337-9db9-e15e24697b09",
+      "shotLabel": "06 · 细节 · 衣领纹理",
+      "shotContent": "此镜参考图\n秋冬衣领 · 造型参考\n已有反馈\n镜头讨论\n待处理\n交付验收成员 B\n12/8 12:23\n\n内部批注-衣领织纹｜仅给本项目摄影组\n\n定位讨论\n回复\n镜头讨论\n待处理\n排版验收成员 九\n12/9 12:01\n\n内部批注｜翻领验收 · 仅摄影组见 09\n\n定位讨论\n回复\n添加镜头反馈\n拍摄要求\n\n贴近衣领保留卷边与暗部织纹\n\n状态\n待拍\n场景\n北窗 A 棚\n景别\n特写\n机位 / 镜头\n85 mm\n预计分钟\n12\n编辑拍摄要求\n关联服化道\n棕色翻领外套\n\n服装 · 2 件 · 已确认\n\n2 张条目配图\n现场分工与布光\n镜头负责人\n未填写\n此条通告负责人\n摄影 A\n关联人员\n\n此镜尚未关联人员记录。\n\n关联灯具\n\n此镜尚无可读取的关联灯具记录。\n\n镜头布光备注\n\n侧逆光\n\n查看项目灯位图",
+      "photos": [
+        {
+          "alt": "馆藏示例 · 长外套整体｜Finnish Aviation Museum CC BY 4.0",
+          "natural": [
+            719,
+            1080
+          ],
+          "rendered": [
+            294.66668701171875,
+            300
+          ],
+          "objectFit": "contain",
+          "containedPhoto": [
+            199.72222222222223,
+            300
+          ],
+          "complete": true,
+          "visible": true
+        },
+        {
+          "alt": "馆藏示例 · 衣领细节｜Finnish Aviation Museum CC BY 4.0",
+          "natural": [
+            380,
+            213
+          ],
+          "rendered": [
+            294.66668701171875,
+            300
+          ],
+          "objectFit": "contain",
+          "containedPhoto": [
+            294.66668701171875,
+            165.16843245656867
+          ],
+          "complete": true,
+          "visible": true
+        }
+      ],
+      "zoom": {
+        "alt": "馆藏示例 · 衣领细节｜Finnish Aviation Museum CC BY 4.0",
+        "natural": [
+          380,
+          213
+        ],
+        "rendered": [
+          380,
+          213
+        ],
+        "objectFit": "contain",
+        "containedPhoto": [
+          380,
+          213
+        ],
+        "complete": true,
+        "visible": true
+      },
+      "notesPreservedUnsaved": true,
+      "imageClickKeepsOpen": true,
+      "blankCloses": true,
+      "escapeCloses": true,
+      "returnedToSource": true,
+      "restoredQuery": "衣领近景通告",
+      "scrollRestored": true,
+      "restoredFocus": "call:7535c68f-b293-44cb-89ba-e462314b662d:274553d2-5b3e-4337-9db9-e15e24697b09",
+      "restoredClothingFocus": "prop:7fe8c175-0d2c-6c06-b255-27b12f40481f:2b36c14e-d604-403b-9083-a2dbbf3e29ca",
+      "pageGeometry": {
+        "width": 1600,
+        "document": 1600,
+        "body": 1600
+      }
+    },
+    {
+      "role": "member",
+      "size": "narrow",
+      "searches": {
+        "06": 2,
+        "细节 · 衣领纹理": 2,
+        "衣领近景通告": 1
+      },
+      "source": {
+        "query": "衣领近景通告",
+        "scrollY": 0,
+        "callId": "7535c68f-b293-44cb-89ba-e462314b662d"
+      },
+      "shotId": "274553d2-5b3e-4337-9db9-e15e24697b09",
+      "shotLabel": "06 · 细节 · 衣领纹理",
+      "shotContent": "此镜参考图\n秋冬衣领 · 造型参考\n已有反馈\n镜头讨论\n待处理\n交付验收成员 B\n12/8 12:23\n\n内部批注-衣领织纹｜仅给本项目摄影组\n\n定位讨论\n回复\n镜头讨论\n待处理\n排版验收成员 九\n12/9 12:01\n\n内部批注｜翻领验收 · 仅摄影组见 09\n\n定位讨论\n回复\n添加镜头反馈\n拍摄要求\n\n贴近衣领保留卷边与暗部织纹\n\n状态\n待拍\n场景\n北窗 A 棚\n景别\n特写\n机位 / 镜头\n85 mm\n预计分钟\n12\n编辑拍摄要求\n关联服化道\n棕色翻领外套\n\n服装 · 2 件 · 已确认\n\n2 张条目配图\n现场分工与布光\n镜头负责人\n未填写\n此条通告负责人\n摄影 A\n关联人员\n\n此镜尚未关联人员记录。\n\n关联灯具\n\n此镜尚无可读取的关联灯具记录。\n\n镜头布光备注\n\n侧逆光\n\n查看项目灯位图",
+      "photos": [
+        {
+          "alt": "馆藏示例 · 长外套整体｜Finnish Aviation Museum CC BY 4.0",
+          "natural": [
+            719,
+            1080
+          ],
+          "rendered": [
+            294.66668701171875,
+            288.54168701171875
+          ],
+          "objectFit": "contain",
+          "containedPhoto": [
+            192.09395644576463,
+            288.54168701171875
+          ],
+          "complete": true,
+          "visible": true
+        },
+        {
+          "alt": "馆藏示例 · 衣领细节｜Finnish Aviation Museum CC BY 4.0",
+          "natural": [
+            380,
+            213
+          ],
+          "rendered": [
+            294.66668701171875,
+            288.54168701171875
+          ],
+          "objectFit": "contain",
+          "containedPhoto": [
+            294.66668701171875,
+            165.16843245656867
+          ],
+          "complete": true,
+          "visible": true
+        }
+      ],
+      "zoom": {
+        "alt": "馆藏示例 · 衣领细节｜Finnish Aviation Museum CC BY 4.0",
+        "natural": [
+          380,
+          213
+        ],
+        "rendered": [
+          380,
+          213
+        ],
+        "objectFit": "contain",
+        "containedPhoto": [
+          380,
+          213
+        ],
+        "complete": true,
+        "visible": true
+      },
+      "notesPreservedUnsaved": true,
+      "imageClickKeepsOpen": true,
+      "blankCloses": true,
+      "escapeCloses": true,
+      "returnedToSource": true,
+      "restoredQuery": "衣领近景通告",
+      "scrollRestored": true,
+      "restoredFocus": "call:7535c68f-b293-44cb-89ba-e462314b662d:274553d2-5b3e-4337-9db9-e15e24697b09",
+      "restoredClothingFocus": "prop:7fe8c175-0d2c-6c06-b255-27b12f40481f:2b36c14e-d604-403b-9083-a2dbbf3e29ca",
+      "pageGeometry": {
+        "width": 900,
+        "document": 900,
+        "body": 900
+      }
+    }
+  ],
+  "windows": [
+    {
+      "role": "owner",
+      "size": "wide",
+      "inner": [
+        1601,
+        950
+      ],
+      "outer": [
+        1616,
+        1044
+      ],
+      "screen": [
+        2560,
+        1440
+      ],
+      "available": [
+        2560,
+        1400
+      ],
+      "devicePixelRatio": 1.5,
+      "visualViewportScale": 1,
+      "documentScrollWidth": 1601
+    },
+    {
+      "role": "owner",
+      "size": "narrow",
+      "inner": [
+        901,
+        840
+      ],
+      "outer": [
+        916,
+        934
+      ],
+      "screen": [
+        2560,
+        1440
+      ],
+      "available": [
+        2560,
+        1400
+      ],
+      "devicePixelRatio": 1.5,
+      "visualViewportScale": 1,
+      "documentScrollWidth": 901
+    },
+    {
+      "role": "member",
+      "size": "wide",
+      "inner": [
+        1600,
+        950
+      ],
+      "outer": [
+        1614,
+        1044
+      ],
+      "screen": [
+        2560,
+        1440
+      ],
+      "available": [
+        2560,
+        1400
+      ],
+      "devicePixelRatio": 1.5,
+      "visualViewportScale": 1,
+      "documentScrollWidth": 1600
+    },
+    {
+      "role": "member",
+      "size": "narrow",
+      "inner": [
+        900,
+        840
+      ],
+      "outer": [
+        914,
+        934
+      ],
+      "screen": [
+        2560,
+        1440
+      ],
+      "available": [
+        2560,
+        1400
+      ],
+      "devicePixelRatio": 1.5,
+      "visualViewportScale": 1,
+      "documentScrollWidth": 900
+    }
+  ],
+  "pageErrors": [],
+  "browserVersion": "158.0.8127.108",
+  "identities": [
+    {
+      "role": "owner",
+      "name": "负责人 A",
+      "revision": 47
+    },
+    {
+      "role": "member",
+      "name": "现场验收成员 B",
+      "revision": 49
+    }
+  ],
+  "servedSource": {
+    "owner": [
+      {
+        "file": "workbench.js",
+        "sha256": "75cd2ee43392987788c2b7cfe9f0fa83eec98ab3dbabeeb73ee2065074061bd2"
+      },
+      {
+        "file": "workbench.css",
+        "sha256": "03675698ffc3cd2f7d8ddebbbfcd56c5f4d3e88536b67f67282a9bcdda3d8d75"
+      },
+      {
+        "file": "workbench.html",
+        "sha256": "7194625f8d8d4bd1e158e44021a0c5284cd497bfad083199ac8393579ea5606b"
+      },
+      {
+        "file": "workbench-field-details.js",
+        "sha256": "3e2053be244b2d580f17627fad100aa1acaa5144573e5a6163ceff537f07b59c"
+      },
+      {
+        "file": "workbench-field-details.css",
+        "sha256": "400098f3095f3fc96c394270ced883968be90ed062b85fde7b6faa48738703b9"
+      },
+      {
+        "file": "workbench-field-timeline.js",
+        "sha256": "e8dac95cd565c3dc2f1549710265d1327849b4ca88d181e19c407c2bbbaef279"
+      }
+    ],
+    "member": [
+      {
+        "file": "workbench.js",
+        "sha256": "75cd2ee43392987788c2b7cfe9f0fa83eec98ab3dbabeeb73ee2065074061bd2"
+      },
+      {
+        "file": "workbench.css",
+        "sha256": "03675698ffc3cd2f7d8ddebbbfcd56c5f4d3e88536b67f67282a9bcdda3d8d75"
+      },
+      {
+        "file": "workbench.html",
+        "sha256": "7194625f8d8d4bd1e158e44021a0c5284cd497bfad083199ac8393579ea5606b"
+      },
+      {
+        "file": "workbench-field-details.js",
+        "sha256": "3e2053be244b2d580f17627fad100aa1acaa5144573e5a6163ceff537f07b59c"
+      },
+      {
+        "file": "workbench-field-details.css",
+        "sha256": "400098f3095f3fc96c394270ced883968be90ed062b85fde7b6faa48738703b9"
+      },
+      {
+        "file": "workbench-field-timeline.js",
+        "sha256": "e8dac95cd565c3dc2f1549710265d1327849b4ca88d181e19c407c2bbbaef279"
+      }
+    ]
+  },
+  "imageBytes": {
+    "owner": [
+      {
+        "id": "1fed036b-8080-43b4-8ee5-8e8f259fa4a5",
+        "status": 200,
+        "bytes": 50943,
+        "name": "馆藏示例 · 长外套整体｜Finnish Aviation Museum CC BY 4.0",
+        "savedSha256": "5D9F69F23FEF848E782C50CFD25A5059915111F7F3ED514D755295227D8DE8A2",
+        "downloadedSha256": "5d9f69f23fef848e782c50cfd25a5059915111f7f3ed514d755295227d8de8a2"
+      },
+      {
+        "id": "48d37aca-406d-41c7-bc54-088eba0a8564",
+        "status": 200,
+        "bytes": 34611,
+        "name": "馆藏示例 · 衣领细节｜Finnish Aviation Museum CC BY 4.0",
+        "savedSha256": "3EC7718D7ADC8F1A921703EF33D9B91997B572B7B0AB52E1278F5504979D45CC",
+        "downloadedSha256": "3ec7718d7adc8f1a921703ef33d9b91997b572b7b0ab52e1278f5504979d45cc"
+      }
+    ],
+    "member": [
+      {
+        "id": "1fed036b-8080-43b4-8ee5-8e8f259fa4a5",
+        "status": 200,
+        "bytes": 50943,
+        "name": "馆藏示例 · 长外套整体｜Finnish Aviation Museum CC BY 4.0",
+        "savedSha256": "5D9F69F23FEF848E782C50CFD25A5059915111F7F3ED514D755295227D8DE8A2",
+        "downloadedSha256": "5d9f69f23fef848e782c50cfd25a5059915111f7f3ed514d755295227d8de8a2"
+      },
+      {
+        "id": "48d37aca-406d-41c7-bc54-088eba0a8564",
+        "status": 200,
+        "bytes": 34611,
+        "name": "馆藏示例 · 衣领细节｜Finnish Aviation Museum CC BY 4.0",
+        "savedSha256": "3EC7718D7ADC8F1A921703EF33D9B91997B572B7B0AB52E1278F5504979D45CC",
+        "downloadedSha256": "3ec7718d7adc8f1a921703ef33d9b91997b572b7b0ab52e1278f5504979d45cc"
+      }
+    ]
+  },
+  "advanced": {
+    "memberSavedOwnerReadback": true,
+    "ownerReloadReadback": true,
+    "memberReloadReadback": true,
+    "reorderIdentity": {
+      "shotId": "274553d2-5b3e-4337-9db9-e15e24697b09",
+      "before": "06",
+      "after": "01"
+    },
+    "orderRestored": true,
+    "originalEmptyNoteRestored": true,
+    "emptyItem": {
+      "id": "6584ce24-c928-4fe6-b28e-1636289ddef1",
+      "photoCount": 0,
+      "text": "名称\n分类\n数量\n准备状态\n来源\n备注\n关联镜头ID\n归档\n添加图片\n编辑详情\n复制记录\n归档记录"
+    },
+    "nonzeroScrollBrowserBack": {
+      "window": {
+        "inner": [
+          901,
+          401
+        ],
+        "outer": [
+          916,
+          496
+        ],
+        "screen": [
+          2560,
+          1440
+        ],
+        "available": [
+          2560,
+          1400
+        ],
+        "devicePixelRatio": 1.5,
+        "visualViewportScale": 1,
+        "documentScrollWidth": 886
+      },
+      "beforeScrollY": 170.6666717529297,
+      "afterScrollY": 170.6666717529297,
+      "query": "06",
+      "focus": "call:7535c68f-b293-44cb-89ba-e462314b662d:274553d2-5b3e-4337-9db9-e15e24697b09",
+      "sourceCallId": "7535c68f-b293-44cb-89ba-e462314b662d"
+    }
+  }
+}
