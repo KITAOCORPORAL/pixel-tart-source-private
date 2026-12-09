@@ -1,0 +1,2 @@
+# Keep the emitted, redacted receipts byte-for-byte across checkouts.
+*.json -text whitespace=cr-at-eol

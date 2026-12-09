@@ -107,6 +107,6 @@ public sealed partial class ReferenceColorWorkspaceViewModel
 
     // Ordinary export receipts retain their historical fingerprint. Confirmed deliveries
     // include the whole bound version, including engine, RAW contract and color settings.
-    private static string ConfirmedFingerprint(StudioEditVersion version) =>
+    internal static string ConfirmedFingerprint(StudioEditVersion version) =>
         Convert.ToHexString(SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(version)));
 }

@@ -1,0 +1,153 @@
+{
+  "mode": "baseline",
+  "workflowProjectId": "4b4829f2-0ff4-4175-b47e-c7ed4612e501",
+  "albumId": "4fbf0e4f-0425-4073-b2c3-58fe0a9d71e7",
+  "selectionVersion": 1,
+  "revision": 5,
+  "confirmedAtUtc": "2026-12-08T04:21:12.6174728+00:00",
+  "browser": "158.0.8127.108",
+  "realPhone": false,
+  "targets": {
+    "A": {
+      "targetId": "17154989-95d8-4b8b-bb0d-9e8b93550723",
+      "assetId": "0fdaab6d-55d5-438b-89cd-c86ffc93f881",
+      "libraryId": "baa5daa6-e6dc-43f0-95f5-31990967780f",
+      "sourceSHA256": "43b8214e30a2bab09ccf9ec262a52ea98eed857dee214c7ffc495c5a15ef52d5",
+      "rating": 4,
+      "publishedVersionId": "d0fb5f47-3b33-4022-bc4b-e7b3824d8139",
+      "imageId": "4cae52b7-7784-49b8-b904-0e9ba9e2f9e0",
+      "selected": false,
+      "preparedDecodedRGB": "b3a1c39c2a385e70ed32e18818533da918be178fb1c3697b59b40e3542e2120d",
+      "browserDecodedRGB": "8eb53ca5514538a04c11d76075fdbb076d45a9d5ea726395341abf01c9241f95",
+      "browserEncodedSHA256": "266b0a8afe640130e1d1f187e5ec5a653d10760a98b3cc6bffa7d3e4c082a003"
+    },
+    "B": {
+      "targetId": "7fe9ca7d-9077-4ff9-94b8-7a71be4ba4c6",
+      "assetId": "0e204232-9321-404b-93eb-4f74b0deee63",
+      "libraryId": "baa5daa6-e6dc-43f0-95f5-31990967780f",
+      "sourceSHA256": "0215dabebc3b7a3b7d3b3e7a22762c63c21d1cda209196041b3cce47d614ca72",
+      "rating": 2,
+      "publishedVersionId": "000ee254-c3ca-4634-b4ac-bafeb48b4580",
+      "imageId": "9fbed6dc-9fae-4cec-a8ba-520331995b81",
+      "selected": true,
+      "preparedDecodedRGB": "a154e2b5e33ef23bf24f20dd39972b69a9a4b4686ad920846c2e140c76864b99",
+      "browserDecodedRGB": "13a59981902aac694df3264518dabe5b63946c01f9acefbf082f389025ba9b6b",
+      "browserEncodedSHA256": "4c7b9c89ecf48c6f138ee4e07f999511a43ea008b5bf77a5f8d5842beb767553"
+    }
+  },
+  "browserMeanAbsoluteErrors": {
+    "A": {
+      "toExpected": 0.178139,
+      "toOther": 108.547604
+    },
+    "B": {
+      "toExpected": 0.155346,
+      "toOther": 70.719883
+    }
+  },
+  "sourceMeanAbsoluteDifference": 87.314954,
+  "approvedVersionId": "000ee254-c3ca-4634-b4ac-bafeb48b4580",
+  "approvedExposureEV": 1.25,
+  "confirmedRecipeSHA256": "f2ea951e18904065856befe34a029bd9ff96543a09cf56f3c069f11fb4c69e78",
+  "currentMainVersionId": "f821d3ff-c483-46dd-b4dc-4b78541f852a",
+  "currentMainExposureEV": -1.5,
+  "controlMeanAbsoluteDifference": 70.719818,
+  "manualChecksAfterChange": [
+    "A"
+  ],
+  "confirmedPhotos": [
+    "B"
+  ],
+  "ui": {
+    "first": {
+      "badgeOnA": false,
+      "badgeOnB": false,
+      "matchesFrozenSourceNameAndExposure": false
+    },
+    "reopen": {
+      "badgeOnA": false,
+      "badgeOnB": false,
+      "matchesFrozenSourceNameAndExposure": false
+    }
+  },
+  "outputs": {
+    "approved-control": {
+      "taskId": "2e801ff1-e0df-46a2-93f0-dd42a981dc26",
+      "editVersionId": "000ee254-c3ca-4634-b4ac-bafeb48b4580",
+      "assetId": "0e204232-9321-404b-93eb-4f74b0deee63",
+      "size": [
+        960,
+        640
+      ],
+      "encodedSHA256": "5058bf9892620481ed02422ef8863dcd57565ded887e18c4d39fcacbe77cff0f",
+      "decodedRGB": "ef39ee932c4963f50a36da43dde55b541362f23149c2ef5275bfc088a0edcc49",
+      "adjustmentFingerprint": "f774227666084f250dcabaad80c28a9f1e118681f0740141a74bd02c9adb537c"
+    },
+    "current-control": {
+      "taskId": "255e4416-68fe-4e70-b6d1-0719cdccf2e4",
+      "editVersionId": "f821d3ff-c483-46dd-b4dc-4b78541f852a",
+      "assetId": "0e204232-9321-404b-93eb-4f74b0deee63",
+      "size": [
+        960,
+        640
+      ],
+      "encodedSHA256": "d8480dfbaa9b6fe95aa87acb66dc45d2fcc8e4bdd730bca3b052c6a59ca5965a",
+      "decodedRGB": "e0e4d1b436a3282d3a86baf5acf3711513b43059e109e10df7839d8f084ec50f",
+      "adjustmentFingerprint": "b21ee0839b549f694c0b21d544c8952383aa7e1fc5c34754c02288be77540407"
+    },
+    "first": {
+      "taskId": "be108c00-4a8c-46d7-babd-2ee3b5995c37",
+      "editVersionId": "000ee254-c3ca-4634-b4ac-bafeb48b4580",
+      "assetId": "0e204232-9321-404b-93eb-4f74b0deee63",
+      "size": [
+        960,
+        640
+      ],
+      "encodedSHA256": "5058bf9892620481ed02422ef8863dcd57565ded887e18c4d39fcacbe77cff0f",
+      "decodedRGB": "ef39ee932c4963f50a36da43dde55b541362f23149c2ef5275bfc088a0edcc49",
+      "adjustmentFingerprint": "f2ea951e18904065856befe34a029bd9ff96543a09cf56f3c069f11fb4c69e78",
+      "maeToApproved": 0,
+      "maeToCurrent": 70.719818
+    },
+    "second": {
+      "taskId": "dcb4c0fc-ed45-419e-bec1-05ee65fbfb5c",
+      "editVersionId": "000ee254-c3ca-4634-b4ac-bafeb48b4580",
+      "assetId": "0e204232-9321-404b-93eb-4f74b0deee63",
+      "size": [
+        960,
+        640
+      ],
+      "encodedSHA256": "5058bf9892620481ed02422ef8863dcd57565ded887e18c4d39fcacbe77cff0f",
+      "decodedRGB": "ef39ee932c4963f50a36da43dde55b541362f23149c2ef5275bfc088a0edcc49",
+      "adjustmentFingerprint": "f2ea951e18904065856befe34a029bd9ff96543a09cf56f3c069f11fb4c69e78",
+      "maeToApproved": 0,
+      "maeToCurrent": 70.719818
+    }
+  },
+  "guards": {
+    "first": {
+      "Id": 28440,
+      "version": "2.3.0+a532f94316bcd31ca674c54311a790b121170ec2",
+      "exeSha256": "472e11dbb645697c158fef6eca2cae1795ab18aa1106d366b7fb9123cb867f41",
+      "dllSha256": "13cc78c78dce2dc2d1ee5e461e03ac3415ecde3a1beaf1d50c5b2fb5f5b1c87e",
+      "coreSha256": "14e48707b2889a01dce8acea87b53a3b1b1fe3ab4744df196f4c41da131e9817",
+      "samples": 2533,
+      "peakPrivateBytes": 480591872,
+      "osPeakWorkingSetBytes": 587591680,
+      "stop": false,
+      "ExitCode": 0
+    },
+    "reopen": {
+      "Id": 38796,
+      "version": "2.3.0+a532f94316bcd31ca674c54311a790b121170ec2",
+      "exeSha256": "472e11dbb645697c158fef6eca2cae1795ab18aa1106d366b7fb9123cb867f41",
+      "dllSha256": "13cc78c78dce2dc2d1ee5e461e03ac3415ecde3a1beaf1d50c5b2fb5f5b1c87e",
+      "coreSha256": "14e48707b2889a01dce8acea87b53a3b1b1fe3ab4744df196f4c41da131e9817",
+      "samples": 480,
+      "peakPrivateBytes": 457027584,
+      "osPeakWorkingSetBytes": 468099072,
+      "stop": false,
+      "ExitCode": 0
+    }
+  }
+}

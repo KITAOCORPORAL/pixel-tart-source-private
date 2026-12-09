@@ -1,0 +1,101 @@
+{
+  "checkedUtc": "2026-12-08T04:37:49.1648357Z",
+  "currentWindows": {
+    "presentAppleUsbOrIphoneWpd": 0,
+    "presentSonyUsbOrA7IV": 0,
+    "matchingSonyTransferProcesses": 0,
+    "tailscaleBackend": "Running",
+    "iosPeers": 1,
+    "iosPeersOnline": 0,
+    "lastIosPeerSeenUtc": "2026-12-02T10:10:22.1Z"
+  },
+  "physical": {
+    "iphoneSafariSelection": "PENDING_DEVICE",
+    "iphoneSafariSchedule": "PENDING_DEVICE",
+    "a7m4ShutterToFileToProject": "PENDING_DEVICE",
+    "newPhysicalInput": false
+  },
+  "desktopBrowser": {
+    "client": "Microsoft Edge headless with fresh, separate non-persistent contexts; native TLS trust; same-origin GET/HEAD only; no clicks or form changes",
+    "browserVersion": "92.0.902.67",
+    "selection": {
+      "originalLinkUsedWithoutReissue": true,
+      "before": {
+        "http": 502
+      },
+      "browserHttp": {
+        "page": 502
+      },
+      "dom": {
+        "imageCount": 0,
+        "selectedCount": 0,
+        "disabledConfirm": null,
+        "showsLocked": false
+      },
+      "after": {
+        "http": 502
+      },
+      "sameAuthorizedResponseBytes": null,
+      "browserNetwork": {
+        "readRequests": 1,
+        "writeAttemptsBlocked": 0,
+        "offOriginBlocked": 0,
+        "redirectsBlocked": 0
+      }
+    },
+    "schedule": {
+      "originalLinkUsedWithoutReissue": true,
+      "before": {
+        "http": 502
+      },
+      "browserHttp": {
+        "page": 502
+      },
+      "dom": {
+        "detailVisible": false,
+        "shownRevision": null,
+        "accessErrorShown": false
+      },
+      "after": {
+        "http": 502
+      },
+      "sameAuthorizedResponseBytes": null,
+      "browserNetwork": {
+        "readRequests": 1,
+        "writeAttemptsBlocked": 0,
+        "offOriginBlocked": 0,
+        "redirectsBlocked": 0
+      }
+    },
+    "result": "Both original pages returned HTTP 502; selection lock/version and booking revision could not be read before or after. The client issued no business writes. No change was made to the links, network configuration or services.",
+    "credentialExpiry": "Not established by HTTP 502.",
+    "routeReadiness": {
+      "checkedUtc": "2026-12-08T04:41:15.8195247Z",
+      "dedicatedHttpsServeRouteCount": 1,
+      "dedicatedTlsOn": true,
+      "matchesOriginalLoopbackProxyTarget": true,
+      "presentListeners": {
+        "selectionBackend": 0,
+        "bridge": 0,
+        "scheduleBackend": 0
+      },
+      "dedicatedLoopbackTcpReadiness": {
+        "selectionBackend": "ConnectionRefused",
+        "bridge": "ConnectionRefused",
+        "scheduleBackend": "ConnectionRefused"
+      },
+      "finding": "The existing HTTPS Serve binding still maps to the configured dedicated loopback bridge. No process listened on that port; the local TCP connection was refused. Both original backend ports also had no listener. No process or configuration changes were made. Reason for the listeners stopping was not determined."
+    }
+  },
+  "historical": {
+    "date": "2026-12-01",
+    "originalIPhoneSelection": "Confirmed B only; v1/r5",
+    "originalIPhoneSchedule": "2026-12-01 on-site user report of iPhone save; on-site self-signed warning before proceeding. The original, isolated device-tagged mutation at 04:19:13 UTC, a single successful PUT, and the same ordinary desktop after refresh independently matched 2026-12-02 14:15–15:00 local, v2. Earlier PC simulation ended 15:15.",
+    "trustedLinkFeedback": "User reported phone access without a certificate warning; individual Safari pages and versions were not separately observed.",
+    "scheduleSource": "7950d83b7210bae4debe23371be98d3d3e9896da docs/validation/company-schedule-project-identity-20261130/REPORT.md (Dec 1 physical iPhone section)"
+  },
+  "fileSimulation": {
+    "thisRun": "NOT_RUN",
+    "physicalEvidence": false
+  }
+}
