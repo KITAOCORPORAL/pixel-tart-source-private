@@ -117,13 +117,18 @@ internal static partial class Driver
     {
         Mark("create photographer dark main from confirmed bright variant");
         DeliveryShowVariants();
-        Click("复制当前 F3");
-        Until(() => Elements().Any(e=>!e.Current.IsOffscreen && e.Current.Name.Contains("· 副本 ")), "active independent copy",45);
+        var photo=UpperPhoto(Doc(work),"B");
+        var current=ActiveVersion(photo);
+        var frozen=photo.GetProperty("confirmedCustomerVersion").GetProperty("version").GetProperty("id").GetGuid();
+        if(current.GetProperty("id").GetGuid()==frozen) Click("复制当前 F3");
+        else if(!current.TryGetProperty("originVersionId",out var origin) || origin.ValueKind!=JsonValueKind.String || origin.GetGuid()!=frozen || DeliveryExposure(current)!=1.25)
+            throw new InvalidDataException("The active edit is neither the confirmed bright edit nor its user-created duplicate");
+        Wait(e=>!e.Current.IsOffscreen && e.Current.Name.Contains("· 副本 "), "active independent copy",45);
         var rename=Wait(e => e.Current.ControlType==ControlType.Edit && e.Current.HelpText.Contains("当前变体新名称") && e.TryGetCurrentPattern(ValuePattern.Pattern,out _),"variant name input");
         if(rename.Current.IsOffscreen) rename.SetFocus();
         ((ValuePattern)rename.GetCurrentPattern(ValuePattern.Pattern)).SetValue("摄影师暗版");
         Click("重命名");
-        Until(() => Elements().Any(e=>!e.Current.IsOffscreen && e.Current.Name.Contains("· 摄影师暗版 ·")),"renamed copy");
+        Wait(e=>!e.Current.IsOffscreen && e.Current.Name.Contains("· 摄影师暗版 ·"),"renamed copy");
         Click("设主变体");
         Click("文件与编辑操作"); Click("所有现有调整工具");
         var slider=Wait(e=>Name(e,"CompactStudioSlider-BasicTone-exposure") && e.TryGetCurrentPattern(RangeValuePattern.Pattern,out _),"dark exposure control");

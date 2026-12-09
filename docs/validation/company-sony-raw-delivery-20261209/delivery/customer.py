@@ -95,11 +95,14 @@ def customer(case: Path, chrome: Path, endpoint: str):
                 rows.append({"imageId": card["id"], "canvasSRGB":digest(canvas), "size": list(image.size),
                              "sceneCorrelationA":texture(canvas,scenes['A']),"sceneCorrelationB":texture(canvas,scenes['B']),
                              "encodedSHA256": hashlib.sha256(encoded).hexdigest(),
-                             "decodedRGB": digest(image), "maeToA": difference(canvas, ref_a),
-                             "maeToB": difference(canvas, ref_b)})
+                             "decodedRGB": digest(image), "maeToA": difference(canvas, ref_a,same_photo=False),
+                             "maeToB": difference(canvas, ref_b,same_photo=False)})
             a, b = sorted(range(2), key=lambda i: rows[i]['sceneCorrelationB']-rows[i]['sceneCorrelationA'])
             require(rows[a]['sceneCorrelationA']>max(.4,rows[a]['sceneCorrelationB']+.12), 'A preview identity is ambiguous')
             require(rows[b]['sceneCorrelationB']>max(.4,rows[b]['sceneCorrelationA']+.12), 'B preview identity is ambiguous')
+            for i, reference_image in ((a,ref_a),(b,ref_b)):
+                w,h=rows[i]['size'];rw,rh=reference_image.size
+                require(abs(w-h*rw/rh)<=2,'displayed preview has incorrect orientation or aspect ratio')
             for i in range(2):
                 expect(checks.nth(i)).not_to_be_checked()
             checks.nth(b).check()

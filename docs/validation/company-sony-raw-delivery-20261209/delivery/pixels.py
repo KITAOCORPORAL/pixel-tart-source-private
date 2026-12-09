@@ -38,10 +38,11 @@ def display(source, maximum_edge=None):
     return rgb
 
 
-def difference(observed, expected):
+def difference(observed, expected, *, same_photo=True):
     # The proxy scales to integer dimensions so permit one pixel of aspect rounding.
     a, b = observed.size, expected.size
-    require(abs(a[0] - a[1] * b[0] / b[1]) <= 2, 'orientation or aspect ratio changed')
+    if same_photo:
+        require(abs(a[0] - a[1] * b[0] / b[1]) <= 2, 'orientation or aspect ratio changed')
     expected = expected.resize(a, Image.Resampling.LANCZOS) if b != a else expected
     return sum(ImageStat.Stat(ImageChops.difference(observed, expected)).mean) / 3
 

@@ -47,19 +47,33 @@ def verify(case):
         d=read(case/f);b=target(d,'B'); require(d['workflowProjectId']==workflow and d['confirmedCustomerAlbumId']==album and d['confirmedCustomerTargetIds']==[b['id']] and not target(d,'A').get('confirmedCustomerVersion') and b['confirmedCustomerVersion']['version']==versions['B'],f+' frozen version mismatch')
         if f!='after-confirm.json': require(current(b)['id']==main['id'] and exposure(current(b))==-1.5,f+' main was replaced')
     outs={};pids=set()
-    for phase,k,v in [('approved-control','B',approved),('first','B',approved),('second','B',approved),('current-main','B',main),('reopen-main','B',main)]:
+    phases=[('approved-control','B',approved),('first','B',approved),('second','B',approved),('current-main','B',main),('reopen-main','B',main)]
+    manual=(case/'manual-final.json').is_file()
+    if manual:
+        d=read(case/'manual-final.json'); active=target(d,'B')
+        require(d['activeTargetId']==active['id'] and current(active)['id']==main['id'] and target(d,'A')['selected'] and not active['selected'] and active['confirmedCustomerVersion']['version']==versions['B'] and d['confirmedCustomerTargetIds']==[active['id']],'manual A, current B and frozen B must be independent')
+        phases += [('a-control','A',current(identity['A'])),('manual-customer','B',approved)]
+    for phase,k,v in phases:
         folder=case/phase;image=output_image(folder);side=Path(str(image)+'.kitao-export.json'); t=identity[k];r=read(side); task=read(one(folder.rglob('task.json'),phase+' task'))
         require(set(p for p in folder.iterdir() if p.is_file())=={image,side} and task==r and r['CompletionState']=='Completed' and r['OutputHash'].lower()==digest(image) and r['SourceHash'].lower()==hashes[k] and r['EditVersionId']==v['id'] and r['AssetId']==t['assetId'] and r['LibraryId']==t['libraryId'],phase+' wrong finished output or photo/version')
         pixels=native(image);recipe=r['RecipeSnapshot'];require(recipe['BitDepth']==pixels['bitDepth'] and [recipe['Width'],recipe['Height']]==pixels['size'],phase+' wrong reported geometry')
-        if phase in ('first','second'):require(r['StudioTargetId']==t['id'] and recipe['AdjustmentFingerprint'].lower()==fingerprint[k],phase+' frozen fingerprint')
+        if phase in ('first','second','manual-customer'):require(r['StudioTargetId']==t['id'] and recipe['AdjustmentFingerprint'].lower()==fingerprint[k],phase+' frozen fingerprint')
         outs[phase]=dict(pixels=pixels,taskId=r['ManagedTaskId'],outputSHA256=digest(image),assetId=r['AssetId'],targetId=t['id'],sourceSHA256=hashes[k],versionId=r['EditVersionId']);pids.add(r['ManagedTaskId'])
-    require(len(pids)==5 and outs['first']['pixels']==outs['second']['pixels']==outs['approved-control']['pixels'] and outs['current-main']['pixels']==outs['reopen-main']['pixels'] and outs['current-main']['pixels']!=outs['first']['pixels'],'full-precision final RAW pixels mismatch')
+    require(len(pids)==len(phases) and outs['first']['pixels']==outs['second']['pixels']==outs['approved-control']['pixels'] and outs['current-main']['pixels']==outs['reopen-main']['pixels'] and outs['current-main']['pixels']!=outs['first']['pixels'],'full-precision final RAW pixels mismatch')
+    if manual:
+        require(outs['a-control']['pixels']==photos['A']['prepared'] and outs['manual-customer']['pixels']==outs['approved-control']['pixels'],'manual A / frozen B full-precision pair')
     dark=display(output_image(case/'current-main'),1600);delta=difference(controls['B'],dark);require(delta>5,'bright and dark photos are not measurably distinct')
     for phase in ('first','reopen'):
         u=read(case/(phase+'-after.json'));require([c['confirmed'] for c in u['cards']]==[Path(t['path'])==paths['B'] for t in base['targets']] and str(paths['B']).casefold() in u['detail'].casefold() and approved['name'] in u['detail'] and '+1.25 EV' in u['detail'],'visible frozen version details '+phase)
-    for p in ('fresh','grade','reopen'):
-        end=read(case/(p+'-exit.json'));require(end['ExitCode']==0 and not end['stop'] and max(end['peakPrivateBytes'],end['osPeakWorkingSetBytes'])<=2*1024**3,p+' window guard')
-    return dict(workflowProjectId=workflow,albumId=album,selectionVersion=remote['version'],confirmedRevision=remote['confirmedRevision'],realPhone=False,browser=browser['browser'],photos=photos,approvedVersionId=approved['id'],approvedEV=1.25,currentMainVersionId=main['id'],mainEV=-1.5,brightDarkDisplayDifference=delta,outputs=outs)
+    recovery=(case/'continue-confirmed-launch.json').exists()
+    guards={}
+    for p in ['fresh','grade']+(['continue-confirmed'] if recovery else [])+['reopen']+(['manual-tail'] if manual else []):
+        end=read(case/(p+'-exit.json'));start=read(case/(p+'-launch.json'))
+        require(start['Id']==end['Id'] and not end['stop'] and max(end['peakPrivateBytes'],end['osPeakWorkingSetBytes'])<=2*1024**3,p+' window guard')
+        if p!='grade' or not recovery: require(end['ExitCode']==0,p+' incomplete product window')
+        guards[p]={'normalExit':end['ExitCode']==0,'exitCode':end['ExitCode'],'pid':end['Id'],'stop':end['stop'],'peakPrivateBytes':end['peakPrivateBytes'],'osPeakWorkingSetBytes':end['osPeakWorkingSetBytes'],'samples':end['samples']}
+    require(len({s['pid'] for s in guards.values()})==len(guards),'reopen must use a fresh process')
+    return dict(workflowProjectId=workflow,albumId=album,selectionVersion=remote['version'],confirmedRevision=remote['confirmedRevision'],realPhone=False,manualSelectionControlsVerified=manual,continuedOriginalLockedSession=recovery,guards=guards,browser=browser['browser'],photos=photos,approvedVersionId=approved['id'],approvedEV=1.25,currentMainVersionId=main['id'],mainEV=-1.5,brightDarkDisplayDifference=delta,outputs=outs)
 
 
 if __name__=='__main__':
