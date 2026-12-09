@@ -1,0 +1,48 @@
+[
+  {
+    "case": "full04",
+    "stage": "a-control",
+    "activeLabel": "B",
+    "selectedForOrdinaryExport": "A",
+    "activeVersionId": "776e9373-ad73-4d2e-ac39-830ad268f42b",
+    "activeEV": 1.25,
+    "limitBytes": 2147483648,
+    "stop": {
+      "elapsedMs": 46636,
+      "phase": "export a-control",
+      "privateBytes": 2240954368,
+      "osPeakWorkingSetBytes": 1982517248
+    },
+    "numSamples": 752,
+    "actualOutputFiles": [],
+    "sourceBuild": "2.3.0+f6487cc5f87a36721e2a4a5a15b3f0971be65983",
+    "normalExit": false,
+    "activeSourceSHA256": "250784580ea527442c09004417bb0eead484f2bf3ee8f9121a776ac65bb50d0f",
+    "selectedSourceSHA256": "639a6d4db881f1359e3ea7e1137b314e59417d24e6d4d862b7202111a2c823b2",
+    "selectedEditVersionId": "b0041b3b-8563-4404-84fd-64d0f0bb4c02",
+    "selectedStudioTargetId": "76100585-a615-47ea-bbd2-5b670e64a877"
+  },
+  {
+    "case": "full05",
+    "stage": "approved-control",
+    "activeLabel": "B",
+    "selectedForOrdinaryExport": "B",
+    "activeVersionId": "d41c4ef0-7ad6-4042-8e19-e44ef3b9603e",
+    "activeEV": 1.25,
+    "limitBytes": 2147483648,
+    "stop": {
+      "elapsedMs": 48233,
+      "phase": "export approved-control",
+      "privateBytes": 2185908224,
+      "osPeakWorkingSetBytes": 1845833728
+    },
+    "numSamples": 777,
+    "actualOutputFiles": [],
+    "sourceBuild": "2.3.0+f6487cc5f87a36721e2a4a5a15b3f0971be65983",
+    "normalExit": false,
+    "activeSourceSHA256": "250784580ea527442c09004417bb0eead484f2bf3ee8f9121a776ac65bb50d0f",
+    "selectedSourceSHA256": "250784580ea527442c09004417bb0eead484f2bf3ee8f9121a776ac65bb50d0f",
+    "selectedEditVersionId": "d41c4ef0-7ad6-4042-8e19-e44ef3b9603e",
+    "selectedStudioTargetId": "d9728a96-bd60-4ef0-a7a0-199bf6de0aef"
+  }
+]

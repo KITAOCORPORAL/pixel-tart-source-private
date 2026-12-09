@@ -2,11 +2,11 @@
 The browser only confirms the card whose converted preview matches B's reference.
 """
 from __future__ import annotations
-import argparse, hashlib, io, json, os, time
+import argparse, hashlib, io, json, base64, sys
 from pathlib import Path
-from urllib.parse import urlparse
-from PIL import Image, ImageChops, ImageStat
-from playwright.sync_api import expect, sync_playwright
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from pixels import display, difference, output_image, texture
+from PIL import Image
 
 
 def require(ok: bool, message: str):
@@ -24,32 +24,36 @@ def digest(image):
 
 
 def source_digest(path: Path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
-
-
-def mae(a, b):
-    if b.size != a.size:
-        b = b.resize(a.size, Image.Resampling.LANCZOS)
-    return sum(ImageStat.Stat(ImageChops.difference(a, b)).mean) / 3
+    with path.open("rb") as file:
+        return hashlib.file_digest(file,"sha256").hexdigest()
 
 
 def reference(case: Path, label: str):
-    folder = case / label
-    raw = sorted([p for p in folder.iterdir() if p.suffix.lower() in {".arw", ".cr2", ".cr3", ".nef", ".dng"}])
-    require(raw, f"{label}: source RAW missing")
-    # The launcher may expose an audit-only converted sRGB preview beside the RAW
-    # or in sources/. The RAW remains the only product input.
-    preview_roots = [folder, case / "sources"]
-    previews = []
-    for root in preview_roots:
-        if root.is_dir():
-            previews.extend(p for p in root.iterdir() if p.suffix.lower() in {".jpg", ".jpeg", ".png", ".tif", ".tiff"}
-                            and (p.stem.lower().startswith(label.lower()) or p.parent == folder))
-    require(previews, f"{label}: converted preview missing")
-    return raw[0], rgb(previews[0])
+    raw=case/'sources'/label/'FRAME.ARW'
+    if label=='B':
+        control=output_image(case/'approved-control')
+    else:
+        # Only use the current product's already-published A render. Its original
+        # identity is determined by source digest before reading either online ID.
+        workspace=json.loads((case/'runtime/OnlineSelection/workspace.json').read_bytes())
+        candidates=[]
+        for asset in workspace['Assets']:
+            image=Path(asset['LocalSourcePath'])
+            receipt=json.loads(Path(str(image)+'.kitao-export.json').read_bytes())
+            if receipt['SourceHash'].lower()==source_digest(raw): candidates.append(image)
+        require(len(candidates)==1,'cannot identify A render by RAW hash')
+        control=candidates[0]
+    require(raw.is_file(), f'{label} original RAW missing')
+    return raw, display(control, 1600)
 
 
 def customer(case: Path, chrome: Path, endpoint: str):
+    try:
+        from playwright.sync_api import expect, sync_playwright
+    except ModuleNotFoundError:
+        # An isolated host can stage Playwright beside its individual case folders.
+        sys.path.insert(0,str(case.parent / 'python-deps'))
+        from playwright.sync_api import expect, sync_playwright
     invitation = case / "private" / "invitation"
     require(invitation.exists(), "customer invitation missing")
     link = invitation.read_text(encoding="utf-8-sig").strip()
@@ -57,6 +61,7 @@ def customer(case: Path, chrome: Path, endpoint: str):
     invitation.unlink()
     raw_a, ref_a = reference(case, "A")
     raw_b, ref_b = reference(case, "B")
+    scenes={k:display(case/'reference'/(k+'-decoded.png')) for k in 'AB'}
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=str(chrome), headless=True,
                                      args=["--no-proxy-server", "--disable-background-networking"])
@@ -84,13 +89,17 @@ def customer(case: Path, chrome: Path, endpoint: str):
                 encoded = previews[card["id"]].body()
                 image = rgb(io.BytesIO(encoded))
                 require(card["blob"] and list(image.size) == card["size"], "preview is not the displayed converted image")
-                rows.append({"imageId": card["id"], "size": list(image.size),
+                # Verify the displayed canvas, using Chrome color conversion and downsampling.
+                canvas_data=page.locator('article.card').nth(len(rows)).locator('img').evaluate("""img => {const canvas=document.createElement('canvas');canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;canvas.getContext('2d',{colorSpace:'srgb'}).drawImage(img,0,0);return canvas.toDataURL('image/png').split(',')[1]}""")
+                canvas=rgb(io.BytesIO(base64.b64decode(canvas_data)))
+                rows.append({"imageId": card["id"], "canvasSRGB":digest(canvas), "size": list(image.size),
+                             "sceneCorrelationA":texture(canvas,scenes['A']),"sceneCorrelationB":texture(canvas,scenes['B']),
                              "encodedSHA256": hashlib.sha256(encoded).hexdigest(),
-                             "decodedRGB": digest(image), "maeToA": mae(image, ref_a),
-                             "maeToB": mae(image, ref_b)})
-            a, b = sorted(range(2), key=lambda i: rows[i]["maeToA"])
-            require(rows[a]["maeToA"] < .20 * max(rows[a]["maeToB"], 1e-9), "A preview identity is ambiguous")
-            require(rows[b]["maeToB"] < .20 * max(rows[b]["maeToA"], 1e-9), "B preview identity is ambiguous")
+                             "decodedRGB": digest(image), "maeToA": difference(canvas, ref_a),
+                             "maeToB": difference(canvas, ref_b)})
+            a, b = sorted(range(2), key=lambda i: rows[i]['sceneCorrelationB']-rows[i]['sceneCorrelationA'])
+            require(rows[a]['sceneCorrelationA']>max(.4,rows[a]['sceneCorrelationB']+.12), 'A preview identity is ambiguous')
+            require(rows[b]['sceneCorrelationB']>max(.4,rows[b]['sceneCorrelationA']+.12), 'B preview identity is ambiguous')
             for i in range(2):
                 expect(checks.nth(i)).not_to_be_checked()
             checks.nth(b).check()
