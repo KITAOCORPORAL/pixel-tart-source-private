@@ -29,18 +29,20 @@ internal static partial class Driver
         var field=VisibleName("ProjectNameInput",ControlType.Edit);((ValuePattern)field.GetCurrentPattern(ValuePattern.Pattern)).SetValue(NameOfProject);
         Press("1  来源与索引");
         Press("添加照片来源目录");Folder(P("sources"));
-        var importUtc=DateTime.UtcNow;var t=Stopwatch.StartNew();Press("ScanButton");
+        var importUtc=DateTime.UtcNow;var t=Stopwatch.StartNew();MemoryMark("scan indexed originals");Press("ScanButton");
         Until(()=>Elements().Any(e=>!e.Current.IsOffscreen && e.Current.Name.Contains("2") && e.Current.Name.Contains("索引")),"two indexed RAW files",30);
+        MemoryMark("scan result visible");
         Inventory("scanned-ui.json");
         if(Find(e=>Name(e,"WorkflowEditIndexedPhotos")&&!e.Current.IsOffscreen)==null)Press("1  来源与索引");
         var editUtc=DateTime.UtcNow;var editing=Stopwatch.StartNew();
         var ticket=P("snap-request.txt"); File.WriteAllText(ticket,"first-preview");
-        Press("WorkflowEditIndexedPhotos");
+        MemoryMark("enter darkroom from index");Press("WorkflowEditIndexedPhotos");
         Until(()=>Elements().Any(e=>!e.Current.IsOffscreen && (e.Current.Name.Contains("没有可编辑的索引 JPEG") || Name(e,"PhotoExport"))),"edit indexed result",25);
         Inventory("edit-indexed-ui.json");
         var error=Find(e=>!e.Current.IsOffscreen && e.Current.Name.Contains("没有可编辑的索引 JPEG"));
         if(error!=null){Write("blocked-raw.json",new {reason=error.Current.Name, indexedFiles=Directory.GetFiles(P("sources"),"*.arw",SearchOption.AllDirectories).Length,elapsedBeforeRejectionMs=t.ElapsedMilliseconds});return;}
         var pix=P("snap-first-preview.json");Until(()=>File.Exists(pix),"first rendered photo preview",90);
+        MemoryMark("first darkroom pixels visible");
         var snap=Doc(pix); var observed=DateTime.UtcNow;
         var card=UpperCards().First(); var clickable=card.FindAll(TreeScope.Descendants,new PropertyCondition(AutomationElement.NameProperty,"★")).Cast<AutomationElement>().Any(e=>!e.Current.IsOffscreen && e.Current.IsEnabled);
         if(!clickable || !snap.GetProperty("rgb").EnumerateArray().Any(v=>v.ValueKind==JsonValueKind.Array))throw new InvalidDataException("first photo/display actions unavailable");
@@ -62,6 +64,8 @@ internal static partial class Driver
             return RunPass("reopen",true,()=>RunDelivery(true))?0:1;
         }
         if(args.Length==3 && args[2]=="manual-tail")return RunPass("manual-tail",true,ManualTail)?0:1;
+        if(args.Length is 3 or 4 && args[2] is "customer-jpeg" or "control-jpeg")
+            return RunPass(args.Length == 4 ? args[3] : args[2],true,()=>ExportCompositionJpeg(args[2]=="customer-jpeg")) ? 0 : 1;
         var owner=Environment.GetEnvironmentVariable("PIXELTART_SELECTION_OWNER_KEY");
         if(owner is not null){File.WriteAllBytes(P("private/service-owner.dpapi"),ProtectedData.Protect(System.Text.Encoding.UTF8.GetBytes(owner),null,DataProtectionScope.CurrentUser));var endpoint=new Uri(Environment.GetEnvironmentVariable("PIXELTART_SELECTION_ENDPOINT")!);Write("private/service-profile.json",new{schemaVersion=1,port=endpoint.Port,instanceId=File.ReadAllText(P("service-state/service-instance.id")).Trim()});}
         var setup=Environment.GetEnvironmentVariable("SONY_FLOW_PHASE")??"full";
@@ -77,11 +81,12 @@ internal static partial class Driver
         var start=new ProcessStartInfo(executable){UseShellExecute=false,WorkingDirectory=Path.GetDirectoryName(executable)!};
         start.Environment["PIXEL_TART_ISOLATED_RUNTIME"]="1";start.Environment["PIXEL_TART_ISOLATED_RUNTIME_ROOT"]=P("runtime");start.Environment["LOCALAPPDATA"]=P("runtime-local");start.Environment["TMP"]=start.Environment["TEMP"]=P("runtime-temp");
         start.Environment["DOTNET_STARTUP_HOOKS"]=Environment.GetEnvironmentVariable("SONY_OBSERVER");start.Environment["KITAO_SPLIT_OBSERVATION"]=root;
+        if(MemoryProfile)Mark(resume?$"reopen {label} process":$"cold {label} process");
         if(File.Exists(P("snap-request.txt")))File.Delete(P("snap-request.txt"));
         if(resume){var id=Doc(work).GetProperty("workflowProjectId").GetGuid();start.ArgumentList.Add("--workflow-project="+id);start.ArgumentList.Add("--studio-resume="+work);}
         app=Process.Start(start)!;var child=app;var g=new Thread(()=>Guard(label,child));g.Start();
         Write(label+"-launch.json",new {child.Id,creationUtc=child.StartTime.ToUniversalTime(),version=FileVersionInfo.GetVersionInfo(executable).ProductVersion, sourceRoot=P("sources"), resume,projectFile=resume?work:null});
-        try{actions();Press("关闭窗口");if(!app.WaitForExit(22000)||app.ExitCode!=0)throw new IOException("normal close failed");return true;}
+        try{actions();MemoryMark("close ordinary window");Press("关闭窗口");if(!app.WaitForExit(22000)||app.ExitCode!=0)throw new IOException("normal close failed");return true;}
         catch(Exception ex){Log(ex.ToString());try{Inventory(label+"-failure-ui.json");}catch{}return false;}
         finally{if(!child.HasExited){child.CloseMainWindow();if(!child.WaitForExit(4000)&&!child.HasExited)child.Kill();}g.Join();child.Dispose();}
     }

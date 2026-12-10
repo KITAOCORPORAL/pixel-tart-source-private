@@ -11,6 +11,14 @@ receipt_checks = importlib.util.module_from_spec(spec); spec.loader.exec_module(
 read, same_keys, exposure = receipt_checks.read, receipt_checks.same_keys, receipt_checks.exposure
 
 
+def require_same_frame_shape(observed, expected, label):
+    # Compare at the smaller image's scale. Independent preview resamplers round to whole pixels.
+    small, large = sorted((observed, expected), key=max)
+    scale = max(small) / max(large)
+    require(all(abs(a - b * scale) <= 1 for a,b in zip(small,large,strict=True)),
+            label+' orientation or aspect ratio changed')
+
+
 def verify(case):
     base=read(case/'before-send.json');workflow=base['workflowProjectId'];report={}
     paths={k:case/'sources'/k/'FRAME.ARW' for k in 'AB'}
@@ -40,6 +48,9 @@ def verify(case):
         if k=='B' and native_control['format']==native_prepared['format']:
             require(native_prepared==native_control,'prepared master differs from same-recipe control '+k)
         reference=display(case/'reference'/(k+'-decoded.png')); other=display(case/'reference'/(('A' if k=='B' else 'B')+'-decoded.png'))
+        # Independent RAW decoders can expose different active margins. The scene check below
+        # covers content; the proxy must retain its own prepared render's aspect and orientation.
+        require_same_frame_shape(shown['size'], controls[k].size, k+' displayed browser proxy')
         geometry=texture(controls[k],reference);cross=texture(controls[k],other)
         require(geometry>0.4 and geometry>cross+0.12,'source scene identity unknown '+k)
         photos[k]={'sourceSHA256':hashes[k],'targetId':t['id'],'assetId':t['assetId'],'libraryId':t['libraryId'],'publishedVersionId':version['id'],'onlineImageId':ids[k],'rating':t['sessionRating'],'selected':k=='B','prepared':native_prepared,'rawSceneCorrelation':geometry,'otherSceneCorrelation':cross,'browser':shown}

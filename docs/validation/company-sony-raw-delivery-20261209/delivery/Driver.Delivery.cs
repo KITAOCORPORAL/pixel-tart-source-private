@@ -75,6 +75,9 @@ internal static partial class Driver
     {
         Mark("publish selected ARW edits");
         InvokeVisibleId("PhotoSendOnlineSelection", ControlType.Button);
+        // Both full-resolution RAW edits must finish preparing before the album page opens.
+        Wait(e => Name(e, "OnlineUploadProxies") && !e.Current.IsOffscreen && e.Current.IsEnabled,
+            "prepared RAW previews ready to upload", 120);
         Click("OnlineUploadProxies");
         Wait(e => e.Current.Name.Contains("服务确认 2 张"), "two ARW previews uploaded", 60);
         Click("OnlinePublish");

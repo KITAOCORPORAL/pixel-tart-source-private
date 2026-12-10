@@ -6,6 +6,8 @@ using System.Windows.Automation;
 internal static partial class Driver
 {
     static string gradeName="客户送选纹理亮版";
+    static bool MemoryProfile => Environment.GetEnvironmentVariable("SONY_MEMORY_PROFILE") == "1";
+    static void MemoryMark(string value) { if (MemoryProfile) Mark(value); }
     static JsonElement Doc(string file) { using var json=JsonDocument.Parse(File.ReadAllBytes(file));return json.RootElement.Clone(); }
     static void UpperSave(string checkpoint, Func<JsonElement,bool> match)
     {
@@ -46,15 +48,37 @@ internal static partial class Driver
     }
     static void RateUpper(string label,int stars)
     {
-        var card=UpperCard(label);OpenUpperPhoto(card);
+        var card=UpperCard(label);
+        MemoryMark("switch filmstrip to " + label);OpenUpperPhoto(card);
+        if (MemoryProfile)
+        {
+            var image = ObservePhoto("memory-switch-" + label, label);
+            var size = image.GetProperty("originalSize").EnumerateArray().Select(v => v.GetInt32()).ToArray();
+            MemoryMark($"filmstrip {label} pixels visible {size[0]}x{size[1]}");
+        }
         var buttons=card.FindAll(TreeScope.Descendants,new AndCondition(new PropertyCondition(AutomationElement.ControlTypeProperty,ControlType.Button),new PropertyCondition(AutomationElement.NameProperty,"★"))).Cast<AutomationElement>().Where(x=>!x.Current.IsOffscreen).ToArray();if(buttons.Length!=5)throw new InvalidDataException("rating control count: "+buttons.Length);
         ((InvokePattern)buttons[stars-1].GetCurrentPattern(InvokePattern.Pattern)).Invoke();
         UpperSave("stars-"+label,d=>UpperPhoto(d,label).GetProperty("sessionRating").GetInt32()==stars&&d.GetProperty("activeTargetId").GetGuid()==UpperPhoto(d,label).GetProperty("id").GetGuid());
+        if (Environment.GetEnvironmentVariable("SONY_COMPOSITION") == "1")
+            _ = ObservePhoto("composition-" + label);
     }
-    static JsonElement ObservePhoto(string tag)
+    static JsonElement ObservePhoto(string tag, string? expectedLabel = null)
     {
-        tag = tag+"-"+Guid.NewGuid().ToString("N");
-        var request=P("snap-request.txt");File.WriteAllText(request+".tmp",tag);File.Move(request+".tmp",request,true);var result=P("snap-"+tag+".json");Until(()=>File.Exists(result),"read-only photo pixel observation "+tag,55);return Doc(result);
+        JsonElement snapshot = default;
+        for (var attempt = 0; attempt < 30; attempt++)
+        {
+            var key = tag + "-" + Guid.NewGuid().ToString("N");
+            var request = P("snap-request.txt");
+            File.WriteAllText(request + ".tmp", key);
+            File.Move(request + ".tmp", request, true);
+            var result = P("snap-" + key + ".json");
+            Until(() => File.Exists(result), "read-only photo pixel observation " + tag, 55);
+            snapshot = Doc(result);
+            if (expectedLabel is null || string.Equals(snapshot.GetProperty("targetPath").GetString(), P($"sources/{expectedLabel}/FRAME.ARW"), StringComparison.OrdinalIgnoreCase))
+                return snapshot;
+            Thread.Sleep(125);
+        }
+        throw new IOException("A different photo remained visible after selecting " + expectedLabel);
     }
     static void PickUpperBoth()
     {
@@ -76,18 +100,22 @@ internal static partial class Driver
     static void EditReopened()
     {
         var before=Doc(work);var b=UpperPhoto(before,"B"); if(UpperPhoto(before,"A").GetProperty("sessionRating").GetInt32()!=4||b.GetProperty("sessionRating").GetInt32()!=5)throw new InvalidDataException("ratings lost after restart");
-        VisibleName("PhotoStrip",ControlType.List);var card=UpperCard("B");OpenUpperPhoto(card);
-        var unchanged=ObservePhoto("texture-before");
-        Press("复制 F3"); Press("文件与编辑操作");Click("变体与历史");
+        VisibleName("PhotoStrip",ControlType.List);var card=UpperCard("B");MemoryMark("switch reopened filmstrip to B");OpenUpperPhoto(card);
+        var unchanged=ObservePhoto("texture-before", MemoryProfile ? "B" : null);
+        MemoryMark("reopened filmstrip B pixels visible");
+        MemoryMark("copy reopened B variant");Press("复制 F3"); Press("文件与编辑操作");Click("变体与历史");
         var name=Wait(e=>!e.Current.IsOffscreen&& e.Current.ControlType==ControlType.Edit && e.Current.HelpText.Contains("当前变体新名称"),"rename active variant");
-        ((ValuePattern)name.GetCurrentPattern(ValuePattern.Pattern)).SetValue(gradeName);Press("重命名");Press("设主变体");
+        ((ValuePattern)name.GetCurrentPattern(ValuePattern.Pattern)).SetValue(gradeName);Press("重命名");
+        MemoryMark("set bright B as main variant");Press("设主变体");
         Press("文件与编辑操作");Click("所有现有调整工具");
         var slider=Wait(e=>Name(e,"CompactStudioSlider-BasicTone-exposure")&&e.Current.IsEnabled,"exposure slider",28);
         if(slider.Current.IsOffscreen)slider.SetFocus();Until(()=>!slider.Current.IsOffscreen,"visible exposure on texture RAW");
-        var exposure=(RangeValuePattern)slider.GetCurrentPattern(RangeValuePattern.Pattern);var prior=exposure.Current.Value;exposure.SetValue(1.25);Until(()=>Math.Abs(exposure.Current.Value-1.25)<.001,"bright exposure accepted");
+        var exposure=(RangeValuePattern)slider.GetCurrentPattern(RangeValuePattern.Pattern);var prior=exposure.Current.Value;
+        MemoryMark("adjust B exposure to +1.25 EV");exposure.SetValue(1.25);Until(()=>Math.Abs(exposure.Current.Value-1.25)<.001,"bright exposure accepted");
         PickUpperBoth();UpperSave("before-publication",d=>ActiveVersion(UpperPhoto(d,"B")).GetProperty("name").GetString()==gradeName && d.GetProperty("targets").EnumerateArray().All(t=>t.GetProperty("selected").GetBoolean()));
         var bright=ObservePhoto("texture-after");for(int i=0;i<8 && bright.GetProperty("rgb").GetRawText()==unchanged.GetProperty("rgb").GetRawText();i++){Thread.Sleep(350);bright=ObservePhoto("texture-after-"+i);}
         if(bright.GetProperty("rgb").GetRawText()==unchanged.GetProperty("rgb").GetRawText())throw new InvalidDataException("preview did not visibly change after exposure");
+        MemoryMark("bright B pixels visible");
         if(File.Exists(P("brightness.json")))throw new IOException("Brightness checkpoint already recorded");
         Write("brightness.json",new{prior,after=exposure.Current.Value,beforeRgb=unchanged.GetProperty("rgb"),afterRgb=bright.GetProperty("rgb"),beforeFrame=unchanged,afterFrame=bright});
     }

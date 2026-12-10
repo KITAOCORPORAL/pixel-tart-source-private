@@ -4,12 +4,22 @@ param(
     [string]$ProductDir,
     [string]$ServiceDir,
     [string]$RunRoot = 'E:\Kitao-IsolatedRuns\company-sony-raw-delivery-20261209',
-    [string]$Dotnet = 'dotnet.exe'
+    [string]$Dotnet = 'dotnet.exe',
+    [string]$ShortcutFileName = '打开光镜 Sony RAW 示例项目.lnk'
 )
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path -LiteralPath $RunRoot).Path
 $entry = Join-Path $root 'entry'
-$shortcut = Join-Path ([Environment]::GetFolderPath('DesktopDirectory')) '打开光镜 Sony RAW 示例项目.lnk'
+$shortcut = & (Join-Path $PSScriptRoot 'shortcut_path.ps1') -FileName $ShortcutFileName
+if (!(Test-Path -LiteralPath $shortcut -PathType Leaf)) { throw 'The requested desktop shortcut has not been installed.' }
+$shell = New-Object -ComObject WScript.Shell
+$link = $shell.CreateShortcut($shortcut)
+$launcher = Join-Path $entry 'open_candidate.py'
+$profilePath = Join-Path $entry 'profile.json'
+$expectedArguments = '-B "{0}" --profile "{1}"' -f $launcher, $profilePath
+if ($link.Arguments -cne $expectedArguments -or $link.WorkingDirectory -ne $entry) {
+    throw 'The desktop shortcut belongs to a different project entry.'
+}
 $profile = Get-Content -LiteralPath (Join-Path $entry 'profile.json') -Raw -Encoding utf8 | ConvertFrom-Json
 $expectedProduct = [IO.Path]::GetFullPath(($profile.productDir ?? 'ordinary-published'), $root)
 $expectedService = [IO.Path]::GetFullPath(($profile.serviceDir ?? 'selection-service'), $root)

@@ -13,6 +13,7 @@ public static class StartupHook
     {
         var root = Environment.GetEnvironmentVariable("KITAO_SPLIT_OBSERVATION");
         if (string.IsNullOrEmpty(root)) return;
+        RawMemoryCapture.Start(root);
         File.WriteAllText(Path.Combine(root,"observer-started.txt"),Environment.ProcessId.ToString());
         new Thread(() =>
         {
@@ -56,7 +57,7 @@ public static class StartupHook
             if (clip.Contains(points[i]) && image.Rect.Contains(points[i]))
                 colors[i] = Color(bmp, (points[i].X-image.Rect.Left)/image.Rect.Width, (points[i].Y-image.Rect.Top)/image.Rect.Height);
     }
-    static object? Snapshot()
+    static object? Snapshot(string root, string key)
     {
         var view = Find(Application.Current.MainWindow);
         if (view == null || VisualTreeHelper.GetDrawing(view) is not { } drawing) return null;
@@ -64,16 +65,32 @@ public static class StartupHook
         if(original==null && matched==null) return null;
         var state=Prop(view,"State")!;
         double width=view.ActualWidth, height=view.ActualHeight;
-        var points=Probes.Select(p=>new Point(p[0]*width,p[1]*height)).ToArray();
+        var viewport = new Rect(view.RenderSize);
+        var normalizedProbes = Probes;
+        if (CompositionCapture.Enabled)
+        {
+            // A portrait leaves substantial letterboxing. Keep the probes on the photograph.
+            var actual = CompositionCapture.PhotoRectangle(drawing, viewport).visible;
+            if (actual.IsEmpty || actual.Width < 1 || actual.Height < 1) return null;
+            normalizedProbes = Probes.Select(p => new[] { (actual.Left+p[0]*actual.Width)/width,
+                (actual.Top+p[1]*actual.Height)/height }).ToArray();
+        }
+        var points=normalizedProbes.Select(p=>new Point(p[0]*width,p[1]*height)).ToArray();
         var colors=new int[]?[points.Length]; var lines=new List<double>();
         Inspect(drawing,new Rect(view.RenderSize),points,colors,lines);
         if(!colors.Any(p=>p is not null)) return null;
         var corner=view.PointToScreen(new Point(0,0));var end=view.PointToScreen(new Point(width,height));
         var size=(Size)Prop(state,"ImageSize")!;
+        var active = Prop(view.DataContext, "ActiveTarget");
+        if (active == null) return null;
+        var targetPath = Prop(active, "Path") as string;
+        if (targetPath == null) return null;
+        var composition = CompositionCapture.Save(root, key, view, drawing, active, targetPath);
+        if (CompositionCapture.Requested(key) && composition == null) return null;
         return new {mode=Prop(view,"Mode"), split=Prop(view,"Split"),width,height,screen=Box(new Rect(corner,end)),
             captured=view.IsMouseCaptured,zoom=Prop(state,"Zoom"),fit=Prop(state,"IsFit"),panX=Prop(state,"PanX"),panY=Prop(state,"PanY"),
-            viewSourceSize=new[]{size.Width,size.Height},originalSize=new[]{original?.PixelWidth,original?.PixelHeight},matchedSize=new[]{matched?.PixelWidth,matched?.PixelHeight},targetPath=Prop(Prop(view.DataContext,"ActiveTarget")!,"Path"),
-            verticalLineDip=lines,normalizedProbes=Probes,rgb=colors};
+            viewSourceSize=new[]{size.Width,size.Height},originalSize=new[]{original?.PixelWidth,original?.PixelHeight},matchedSize=new[]{matched?.PixelWidth,matched?.PixelHeight},targetPath,
+            verticalLineDip=lines,normalizedProbes,rgb=colors,composition};
     }
     static void Monitor(string root)
     {
@@ -88,7 +105,7 @@ public static class StartupHook
                 if(key==last || key.Length==0 || !key.All(c=>char.IsAsciiLetterOrDigit(c)||c=='-')) return;
                 var target=Path.Combine(root,"snap-"+key+".json");
                 if(File.Exists(target)) { last=key; return; }
-                var snapshot=Snapshot();if(snapshot==null) return;
+                var snapshot=Snapshot(root,key);if(snapshot==null) return;
                 File.WriteAllText(target+".tmp",JsonSerializer.Serialize(snapshot));File.Move(target+".tmp",target,false);last=key;
             } catch(IOException) { } catch(Exception e) {File.WriteAllText(Path.Combine(root,"snap-error.txt"),e.GetType().Name+" "+e.Message);}
         };

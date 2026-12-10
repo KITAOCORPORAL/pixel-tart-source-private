@@ -4,7 +4,8 @@ param(
     [Parameter(Mandatory)][string]$DeliveryResult,
     [string]$ProductDir = 'ordinary-published',
     [string]$ServiceDir = 'selection-service',
-    [string]$RunRoot = 'E:\Kitao-IsolatedRuns\company-sony-raw-delivery-20261209'
+    [string]$RunRoot = 'E:\Kitao-IsolatedRuns\company-sony-raw-delivery-20261209',
+    [string]$ShortcutFileName = '打开光镜 Sony RAW 示例项目.lnk'
 )
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path -LiteralPath $RunRoot).Path
@@ -13,9 +14,8 @@ $proof = (Resolve-Path -LiteralPath $DeliveryResult).Path
 $entry = Join-Path $root 'entry'
 $product = Join-Path ([IO.Path]::GetFullPath($ProductDir, $root)) 'KitaoPhotoSelector.exe'
 $launcher = (Resolve-Path (Join-Path $PSScriptRoot '../../../../tools/CompanyFullCandidate/open_candidate.py')).Path
-$desktop = [Environment]::GetFolderPath('DesktopDirectory')
-$name = '打开光镜 Sony RAW 示例项目'
-$linkPath = Join-Path $desktop ($name + '.lnk')
+$linkPath = & (Join-Path $PSScriptRoot 'shortcut_path.ps1') -FileName $ShortcutFileName
+$name = [IO.Path]::GetFileNameWithoutExtension($linkPath)
 $version = (Get-Item -LiteralPath $product).VersionInfo.ProductVersion
 $profile = & python -B (Join-Path $PSScriptRoot 'raw_case.py') $root $casePath $proof $version --product-dir $ProductDir --service-dir $ServiceDir
 if ($LASTEXITCODE -ne 0) { throw 'The verified RAW project and delivery receipt are required.' }
@@ -33,7 +33,7 @@ if (Test-Path -LiteralPath (Join-Path $entry 'active.json')) { throw 'The Sony s
 [void][IO.Directory]::CreateDirectory($entry)
 $stage = Join-Path $entry ('.install-' + [Guid]::NewGuid().ToString('N'))
 [void][IO.Directory]::CreateDirectory($stage)
-$temporaryLink = Join-Path $stage ($name + '.lnk')
+$temporaryLink = Join-Path $stage $ShortcutFileName
 try {
     Copy-Item -LiteralPath $launcher -Destination (Join-Path $stage 'open_candidate.py')
     Copy-Item -LiteralPath $proof -Destination (Join-Path $stage 'verified-delivery.json')
@@ -53,7 +53,7 @@ try {
     if ($deployed.TargetPath -ne $pythonw -or $deployed.Arguments -cne $linkArgs) { throw 'Shortcut target readback failed.' }
     Write-Output $linkPath
 } finally {
-    foreach ($file in ($name+'.lnk'),'open_candidate.py','verified-delivery.json','profile.json') {
+    foreach ($file in $ShortcutFileName,'open_candidate.py','verified-delivery.json','profile.json') {
         $temporary = Join-Path $stage $file
         if (Test-Path -LiteralPath $temporary) { Remove-Item -LiteralPath $temporary }
     }
