@@ -1,0 +1,234 @@
+{
+  "samePositionDisplayVsOrdinaryTiff": {
+    "approved-control": {
+      "displayRgb": [
+        [
+          160,
+          218,
+          255
+        ],
+        [
+          60,
+          85,
+          107
+        ],
+        [
+          72,
+          105,
+          109
+        ],
+        [
+          160,
+          151,
+          92
+        ],
+        [
+          0,
+          40,
+          107
+        ],
+        [
+          76,
+          98,
+          106
+        ]
+      ],
+      "sampledProbeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "meanAbsDifferenceToObservedBright": 4.944444
+    },
+    "current-main": {
+      "displayRgb": [
+        [
+          95,
+          131,
+          154
+        ],
+        [
+          20,
+          31,
+          41
+        ],
+        [
+          26,
+          41,
+          43
+        ],
+        [
+          71,
+          66,
+          37
+        ],
+        [
+          0,
+          10,
+          41
+        ],
+        [
+          27,
+          38,
+          42
+        ]
+      ],
+      "sampledProbeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "meanAbsDifferenceToObservedBright": 60.888889
+    }
+  },
+  "sourceVersion": "2.3.0+934d02058fc32ed0edd6f584549b2efd46f248c9",
+  "workflowProjectId": "2bafcad6-9461-4c46-8e32-3b178eca14df",
+  "onlyInputs": {
+    "A": {
+      "pathSuffix": "sources/A/FRAME.ARW",
+      "sha256": "73c79fd9fbd73dff89548b611aaedc3c5a7e3412ec190c23881ea8434ff2214c",
+      "studioTargetId": "cb0830a6-c1eb-4f9c-a81e-8b4fda57be5d",
+      "starsPersistedOnReopen": 4
+    },
+    "B": {
+      "pathSuffix": "sources/B/FRAME.ARW",
+      "sha256": "142d6b48607724aea500ac64929e9df1ac7de0178065f0e09d6030155ff60eb8",
+      "studioTargetId": "2c6e8655-7201-4a65-b9a7-b6f194f4ccc3",
+      "starsPersistedOnReopen": 5
+    }
+  },
+  "import": "visible Ctrl+N, name, add folder, scan, open indexed project, invoke thumbnail and star buttons, save dialog",
+  "renderedFirstPhoto": "A",
+  "scanToObservedFrameMs": 12374.6491,
+  "editToObservedFrameMs": 8800.8588,
+  "scanToUiReadbackMs": 16339,
+  "editToUiReadbackMs": 12765,
+  "firstViewRgb": [
+    [
+      57,
+      74,
+      23
+    ],
+    [
+      50,
+      51,
+      35
+    ],
+    [
+      21,
+      33,
+      20
+    ],
+    [
+      66,
+      85,
+      42
+    ],
+    [
+      107,
+      83,
+      75
+    ],
+    [
+      12,
+      21,
+      11
+    ]
+  ],
+  "firstViewMode": "原片",
+  "firstViewSize": [
+    1600,
+    1067
+  ],
+  "firstViewStarsEnabled": true,
+  "reopenNormal": true,
+  "firstProcessGuard": {
+    "Id": 29672,
+    "ExitCode": 0,
+    "stop": false,
+    "samples": 854,
+    "peakPrivateBytes": 1810411520,
+    "osPeakWorkingSetBytes": 1663053824
+  },
+  "beforeEdit": {
+    "rightTarget": true,
+    "mode": "原片",
+    "rgb": [
+      [
+        153,
+        209,
+        239
+      ],
+      [
+        49,
+        49,
+        71
+      ],
+      [
+        59,
+        74,
+        72
+      ],
+      [
+        116,
+        111,
+        62
+      ],
+      [
+        0,
+        24,
+        76
+      ],
+      [
+        45,
+        62,
+        68
+      ]
+    ]
+  },
+  "afterEdit": {
+    "rightTargetAtEdit": true,
+    "provenance": "full WPF frame stored at edit time",
+    "mode": "仿色结果",
+    "rgb": [
+      [
+        163,
+        223,
+        255
+      ],
+      [
+        75,
+        75,
+        105
+      ],
+      [
+        88,
+        108,
+        106
+      ],
+      [
+        158,
+        151,
+        87
+      ],
+      [
+        0,
+        40,
+        114
+      ],
+      [
+        68,
+        93,
+        101
+      ]
+    ],
+    "exposureEV": 1.25,
+    "editVersionId": "698abf76-8dea-4317-bf5f-0c9796bce395"
+  }
+}

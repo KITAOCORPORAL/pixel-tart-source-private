@@ -1,0 +1,78 @@
+{
+  "productCommit": "934d02058fc32ed0edd6f584549b2efd46f248c9",
+  "baseReceipt": "dc7190c411671b4899d3a0c8f326d50fea46273c",
+  "configuration": "Release",
+  "rid": "win-x64",
+  "selfContained": true,
+  "buildFlags": "Normal product defaults. IncludeSourceRevisionInInformationalVersion=true adds the revision to assembly metadata.",
+  "runtime": [
+    {
+      "name": "Microsoft.NETCore.App",
+      "version": "10.0.10"
+    },
+    {
+      "name": "Microsoft.WindowsDesktop.App",
+      "version": "10.0.10"
+    }
+  ],
+  "packagePath": "E:\\Kitao-IsolatedRuns\\company-sony-portrait-20261210\\candidate-934d0205-release",
+  "files": [
+    {
+      "name": "KitaoPhotoSelector.exe",
+      "sha256": "9bda3268ce224a02879a71fa9f8a10ee1ef9f8ed317ce6ec2b2d59eeff43daba",
+      "bytes": 179200,
+      "version": "2.3.0+934d02058fc32ed0edd6f584549b2efd46f248c9"
+    },
+    {
+      "name": "KitaoPhotoSelector.dll",
+      "sha256": "5e9b225b9c4c6271059b2929d91e21c9a591e71756bb8188be9451c5f1887eb8",
+      "bytes": 4233216,
+      "version": "2.3.0+934d02058fc32ed0edd6f584549b2efd46f248c9"
+    },
+    {
+      "name": "RAWSelectionAssistant.Core.dll",
+      "sha256": "7f0531928f8c53ea54a62c574f37bc44bd67fd935ec96b8986c640981779211e",
+      "bytes": 7814656,
+      "version": "2.3.0+934d02058fc32ed0edd6f584549b2efd46f248c9"
+    }
+  ],
+  "liveProcess": {
+    "pid": 17820,
+    "projectArguments": [
+      "--workflow-project=2bafcad6-9461-4c46-8e32-3b178eca14df",
+      "--studio-resume=E:\\Kitao-IsolatedRuns\\company-sony-portrait-20261210\\a7m4-verified\\project.ptstudio.json"
+    ],
+    "images": {
+      "KitaoPhotoSelector.dll": {
+        "path": "E:\\Kitao-IsolatedRuns\\company-sony-portrait-20261210\\candidate-934d0205-release\\KitaoPhotoSelector.dll",
+        "sha256": "5e9b225b9c4c6271059b2929d91e21c9a591e71756bb8188be9451c5f1887eb8"
+      },
+      "KitaoPhotoSelector.exe": {
+        "path": "E:\\Kitao-IsolatedRuns\\company-sony-portrait-20261210\\candidate-934d0205-release\\KitaoPhotoSelector.exe",
+        "sha256": "9bda3268ce224a02879a71fa9f8a10ee1ef9f8ed317ce6ec2b2d59eeff43daba"
+      },
+      "RAWSelectionAssistant.Core.dll": {
+        "path": "E:\\Kitao-IsolatedRuns\\company-sony-portrait-20261210\\candidate-934d0205-release\\RAWSelectionAssistant.Core.dll",
+        "sha256": "7f0531928f8c53ea54a62c574f37bc44bd67fd935ec96b8986c640981779211e"
+      }
+    }
+  },
+  "nativeDecoder": {
+    "file": "raw_r.dll",
+    "version": "0.21.1-Release",
+    "sha256": "f500c0732feb21b188d5b52cea05fd824d5b3c8016eb2ca68d8312acc9f914b9",
+    "additionalLocalEncodingCheck": {
+      "rawType": 4,
+      "model": "ILCE-7M4",
+      "orientation": 8,
+      "bitsPerSample": [
+        15,
+        15,
+        15
+      ],
+      "photometricInterpretation": 6,
+      "openStatus": -2,
+      "method": "Read-only libraw_open_wfile using the published native library. No pixels shared."
+    }
+  }
+}

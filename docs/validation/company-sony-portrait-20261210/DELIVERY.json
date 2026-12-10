@@ -1,0 +1,264 @@
+{
+  "workflowProjectId": "2bafcad6-9461-4c46-8e32-3b178eca14df",
+  "albumId": "8bf4f0c5-4f0b-437b-8277-43390ac47a17",
+  "selectionVersion": 1,
+  "confirmedRevision": 5,
+  "realPhone": false,
+  "manualSelectionControlsVerified": true,
+  "continuedOriginalLockedSession": false,
+  "guards": {
+    "fresh": {
+      "normalExit": true,
+      "exitCode": 0,
+      "pid": 29672,
+      "stop": false,
+      "peakPrivateBytes": 1810411520,
+      "osPeakWorkingSetBytes": 1663053824,
+      "samples": 854
+    },
+    "grade": {
+      "normalExit": true,
+      "exitCode": 0,
+      "pid": 17820,
+      "stop": false,
+      "peakPrivateBytes": 2051858432,
+      "osPeakWorkingSetBytes": 2045325312,
+      "samples": 3018
+    },
+    "reopen": {
+      "normalExit": true,
+      "exitCode": 0,
+      "pid": 51104,
+      "stop": false,
+      "peakPrivateBytes": 1505603584,
+      "osPeakWorkingSetBytes": 1459372032,
+      "samples": 841
+    },
+    "manual-tail": {
+      "normalExit": true,
+      "exitCode": 0,
+      "pid": 19344,
+      "stop": false,
+      "peakPrivateBytes": 1656561664,
+      "osPeakWorkingSetBytes": 1607745536,
+      "samples": 834
+    }
+  },
+  "browser": "158.0.8127.108",
+  "photos": {
+    "A": {
+      "sourceSHA256": "73c79fd9fbd73dff89548b611aaedc3c5a7e3412ec190c23881ea8434ff2214c",
+      "targetId": "cb0830a6-c1eb-4f9c-a81e-8b4fda57be5d",
+      "assetId": null,
+      "libraryId": null,
+      "publishedVersionId": "405e7720-1375-0dc2-2299-d293c74a67f9",
+      "onlineImageId": "0443bfb4-1981-4e70-b442-3acca55001aa",
+      "rating": 4,
+      "selected": false,
+      "prepared": {
+        "format": "TIFF",
+        "size": [
+          7028,
+          4688
+        ],
+        "orientation": 1,
+        "iccSHA256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+        "bitDepth": 16,
+        "nativeRGB": "4deb99c773f3266baa7cbe997556a28718b8f3ecf2281d5ab93ac16774eaff29"
+      },
+      "rawSceneCorrelation": 0.9987943895163041,
+      "otherSceneCorrelation": 0.21066130204686048,
+      "browser": {
+        "imageId": "0443bfb4-1981-4e70-b442-3acca55001aa",
+        "canvasSRGB": "4c954489016755b36bf1f5623e3c7ee3afa549022cd867dd18cdb1b298165fb8",
+        "size": [
+          1600,
+          1068
+        ],
+        "sceneCorrelationA": 0.9987858766179931,
+        "sceneCorrelationB": 0.2109145199939346,
+        "encodedSHA256": "d8bf0df179710ec3062abd8e23a854ef0fe246e43dfcdcb0466ecf98aa3f6a24",
+        "decodedRGB": "aab4fd0b8455269085649e4c73b41b51313d27d7f6260c44a3236b947b8b72ee",
+        "maeToA": 4.554055282459426,
+        "maeToB": 77.86916900749064
+      }
+    },
+    "B": {
+      "sourceSHA256": "142d6b48607724aea500ac64929e9df1ac7de0178065f0e09d6030155ff60eb8",
+      "targetId": "2c6e8655-7201-4a65-b9a7-b6f194f4ccc3",
+      "assetId": null,
+      "libraryId": null,
+      "publishedVersionId": "698abf76-8dea-4317-bf5f-0c9796bce395",
+      "onlineImageId": "f9f5b36a-01f2-4278-98e6-197c98dbd7fe",
+      "rating": 5,
+      "selected": true,
+      "prepared": {
+        "format": "TIFF",
+        "size": [
+          4688,
+          7028
+        ],
+        "orientation": 1,
+        "iccSHA256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+        "bitDepth": 16,
+        "nativeRGB": "f32030664519885e9f122de210e8ce39a68c978c6fc15db150a8953525d41ddd"
+      },
+      "rawSceneCorrelation": 0.9899628530386525,
+      "otherSceneCorrelation": 0.24309711317705301,
+      "browser": {
+        "imageId": "f9f5b36a-01f2-4278-98e6-197c98dbd7fe",
+        "canvasSRGB": "b04cad70bf1938b422af118e6e226a15680b2a990a4f007aabdf5693f5dc10f2",
+        "size": [
+          1068,
+          1600
+        ],
+        "sceneCorrelationA": 0.24343957974770472,
+        "sceneCorrelationB": 0.9899618455999208,
+        "encodedSHA256": "cde1e686a8b8596cd15fdad27f4237018cb9977f0a5e849274c7b0dc37482071",
+        "decodedRGB": "7af2c5b4bc45ea8266c9547275f4a1e9babfffa0d4293bb5b3f19c5655c62586",
+        "maeToA": 77.69440152933832,
+        "maeToB": 3.2151712702871413
+      }
+    }
+  },
+  "approvedVersionId": "698abf76-8dea-4317-bf5f-0c9796bce395",
+  "approvedEV": 1.25,
+  "currentMainVersionId": "5707db7b-9b89-40da-9ce0-076e21a35e8c",
+  "mainEV": -1.5,
+  "brightDarkDisplayDifference": 62.97948590284286,
+  "outputs": {
+    "approved-control": {
+      "pixels": {
+        "format": "TIFF",
+        "size": [
+          4688,
+          7028
+        ],
+        "orientation": 1,
+        "iccSHA256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+        "bitDepth": 16,
+        "nativeRGB": "f32030664519885e9f122de210e8ce39a68c978c6fc15db150a8953525d41ddd"
+      },
+      "taskId": "f0151c46-f8b3-44ef-a361-0c9ab6eb9f2d",
+      "outputSHA256": "5011d10e2a7dd56b052b691642fbd5b560c2bb120fedb4d953154aefb9a91313",
+      "assetId": null,
+      "targetId": "2c6e8655-7201-4a65-b9a7-b6f194f4ccc3",
+      "sourceSHA256": "142d6b48607724aea500ac64929e9df1ac7de0178065f0e09d6030155ff60eb8",
+      "versionId": "698abf76-8dea-4317-bf5f-0c9796bce395"
+    },
+    "first": {
+      "pixels": {
+        "format": "TIFF",
+        "size": [
+          4688,
+          7028
+        ],
+        "orientation": 1,
+        "iccSHA256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+        "bitDepth": 16,
+        "nativeRGB": "f32030664519885e9f122de210e8ce39a68c978c6fc15db150a8953525d41ddd"
+      },
+      "taskId": "db6ddf91-ec45-48bd-b2d0-9983c344a8e4",
+      "outputSHA256": "5011d10e2a7dd56b052b691642fbd5b560c2bb120fedb4d953154aefb9a91313",
+      "assetId": null,
+      "targetId": "2c6e8655-7201-4a65-b9a7-b6f194f4ccc3",
+      "sourceSHA256": "142d6b48607724aea500ac64929e9df1ac7de0178065f0e09d6030155ff60eb8",
+      "versionId": "698abf76-8dea-4317-bf5f-0c9796bce395"
+    },
+    "second": {
+      "pixels": {
+        "format": "TIFF",
+        "size": [
+          4688,
+          7028
+        ],
+        "orientation": 1,
+        "iccSHA256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+        "bitDepth": 16,
+        "nativeRGB": "f32030664519885e9f122de210e8ce39a68c978c6fc15db150a8953525d41ddd"
+      },
+      "taskId": "a3ef59de-2ede-444d-bb61-7febe1f5fa8c",
+      "outputSHA256": "5011d10e2a7dd56b052b691642fbd5b560c2bb120fedb4d953154aefb9a91313",
+      "assetId": null,
+      "targetId": "2c6e8655-7201-4a65-b9a7-b6f194f4ccc3",
+      "sourceSHA256": "142d6b48607724aea500ac64929e9df1ac7de0178065f0e09d6030155ff60eb8",
+      "versionId": "698abf76-8dea-4317-bf5f-0c9796bce395"
+    },
+    "current-main": {
+      "pixels": {
+        "format": "TIFF",
+        "size": [
+          4688,
+          7028
+        ],
+        "orientation": 1,
+        "iccSHA256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+        "bitDepth": 16,
+        "nativeRGB": "410759cf62a5ee5083182d434e50730c0109beaf779c3dc32c9ed32e871a2a9e"
+      },
+      "taskId": "1bdf0767-5d30-442c-9df0-ee845c59d5ed",
+      "outputSHA256": "6ebbe61d340c87665da8205d65f94889fd9f7af7335ef112cbc6450d38a605ae",
+      "assetId": null,
+      "targetId": "2c6e8655-7201-4a65-b9a7-b6f194f4ccc3",
+      "sourceSHA256": "142d6b48607724aea500ac64929e9df1ac7de0178065f0e09d6030155ff60eb8",
+      "versionId": "5707db7b-9b89-40da-9ce0-076e21a35e8c"
+    },
+    "reopen-main": {
+      "pixels": {
+        "format": "TIFF",
+        "size": [
+          4688,
+          7028
+        ],
+        "orientation": 1,
+        "iccSHA256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+        "bitDepth": 16,
+        "nativeRGB": "410759cf62a5ee5083182d434e50730c0109beaf779c3dc32c9ed32e871a2a9e"
+      },
+      "taskId": "bdc2e09f-7798-44cd-b574-173e96a3089f",
+      "outputSHA256": "6ebbe61d340c87665da8205d65f94889fd9f7af7335ef112cbc6450d38a605ae",
+      "assetId": null,
+      "targetId": "2c6e8655-7201-4a65-b9a7-b6f194f4ccc3",
+      "sourceSHA256": "142d6b48607724aea500ac64929e9df1ac7de0178065f0e09d6030155ff60eb8",
+      "versionId": "5707db7b-9b89-40da-9ce0-076e21a35e8c"
+    },
+    "a-control": {
+      "pixels": {
+        "format": "TIFF",
+        "size": [
+          7028,
+          4688
+        ],
+        "orientation": 1,
+        "iccSHA256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+        "bitDepth": 16,
+        "nativeRGB": "4deb99c773f3266baa7cbe997556a28718b8f3ecf2281d5ab93ac16774eaff29"
+      },
+      "taskId": "3d9ffe5b-db0b-45bf-9233-8ed3a52f0626",
+      "outputSHA256": "74ef2387a8851c831f875587486a0577c8960e0d5577740a70f24afd900b23e2",
+      "assetId": null,
+      "targetId": "cb0830a6-c1eb-4f9c-a81e-8b4fda57be5d",
+      "sourceSHA256": "73c79fd9fbd73dff89548b611aaedc3c5a7e3412ec190c23881ea8434ff2214c",
+      "versionId": "405e7720-1375-0dc2-2299-d293c74a67f9"
+    },
+    "manual-customer": {
+      "pixels": {
+        "format": "TIFF",
+        "size": [
+          4688,
+          7028
+        ],
+        "orientation": 1,
+        "iccSHA256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+        "bitDepth": 16,
+        "nativeRGB": "f32030664519885e9f122de210e8ce39a68c978c6fc15db150a8953525d41ddd"
+      },
+      "taskId": "659e1722-456f-4dab-abb8-10d8c9aa507b",
+      "outputSHA256": "5011d10e2a7dd56b052b691642fbd5b560c2bb120fedb4d953154aefb9a91313",
+      "assetId": null,
+      "targetId": "2c6e8655-7201-4a65-b9a7-b6f194f4ccc3",
+      "sourceSHA256": "142d6b48607724aea500ac64929e9df1ac7de0178065f0e09d6030155ff60eb8",
+      "versionId": "698abf76-8dea-4317-bf5f-0c9796bce395"
+    }
+  }
+}
