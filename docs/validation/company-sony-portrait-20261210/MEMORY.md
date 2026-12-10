@@ -4,7 +4,7 @@
 
 A 的 EXIF 方向是 1，光镜正向主图为 7028×4688。B 的 EXIF 方向是 8，正向主图为 4688×7028。所有 A7M4 回放均从相同两份 `FRAME.ARW` 原件摘要开始。两个 2 GiB 守卫限制普通光镜进程的私有字节和 Windows 记录的进程峰值工作集。旧 `full08` 用的是上轮另两张横图，适合回溯 24 MiB 余量所在的动作。 [双守卫、各进程及逐动作回执](<E:/Kitao-IsolatedRuns/company-sony-portrait-20261210/memory/A7M4_GUARDS.json>)
 
-本节 12 月 10 日初轮运行只作背景。该轮原版冷启动在 18.7 s 左右到暗室时触发私有字节守卫，`bc9c7bc3` 代理复用版的冷回放正常退出。它的重开回放继续至正常亮版调整、普通 TIFF 对照，并在「准备发布 1 / 2」送选动作等待 UIA 入口处遇到 22 s 自动化超时，守卫未停止进程。稍后的扩时长运行位于 [新的最终运行目录](<E:/Kitao-IsolatedRuns/company-sony-portrait-20261210/a7m4-acceptance>)，其冷启动和同项目重开值以本节后续回执为准。
+本节另有一轮 `bc9c7bc3` 候选的补充重开实测，目录在 [补充运行](<E:/Kitao-IsolatedRuns/company-sony-portrait-20261210/a7m4-5d0ca1a9>)。测试进程 PID 41764 正常通过 2 GiB 守卫，Private 峰值 1,934,610,432 B、Windows 峰值工作集 1,811,750,912 B，峰值动作是普通亮版主 TIFF。客户确认与最终 TIFF 未验收。送选界面停在「准备发布 1 / 2」，UI Automation 等待 22 s 超时导致程序退出，守卫未停止。12 月 10 日稍后的最终运行位于 [a7m4-acceptance](<E:/Kitao-IsolatedRuns/company-sony-portrait-20261210/a7m4-acceptance>)，以其同项目冷启动、重开及成片回执为准。
 
 | 普通窗口运行 | PID | 私有峰值 MiB | Windows 峰值工作集 MiB | 触发动作及退出情况 |
 | --- | ---: | ---: | ---: | --- |
