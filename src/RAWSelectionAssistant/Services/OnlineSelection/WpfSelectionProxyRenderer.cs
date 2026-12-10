@@ -22,8 +22,12 @@ public sealed class WpfSelectionProxyRenderer(IRawDecoder rawDecoder) : ISelecti
         var effectiveLongEdge = Math.Clamp(options.LongEdge, 1, SelectionProxyOptions.OnlineDefault.LongEdge);
         var effectiveQuality = Math.Clamp(options.Quality, 1, SelectionProxyOptions.OnlineDefault.Quality);
         var fullPath = Path.GetFullPath(sourcePath);
+        var extension = Path.GetExtension(fullPath);
+        var isRaw = RawToJpegDefaults.CandidateRawExtensions.Contains(extension);
+        using var ordinaryStream = isRaw ? null : new FileStream(fullPath, FileMode.Open, FileAccess.Read,
+            FileShare.Read, 128 * 1024, FileOptions.SequentialScan);
         BitmapSource source;
-        if (RawToJpegDefaults.CandidateRawExtensions.Contains(Path.GetExtension(fullPath)))
+        if (ordinaryStream is null)
         {
             var decoded = await rawDecoder.DecodeAsync(fullPath,
                 new RawToJpegOptions(effectiveQuality, effectiveLongEdge, UseCameraWhiteBalance: true,
@@ -34,7 +38,10 @@ public sealed class WpfSelectionProxyRenderer(IRawDecoder rawDecoder) : ISelecti
         }
         else
         {
-            source = LoadOrdinaryImage(fullPath);
+            // WIC can pull TIFF rows through the encoder without caching the full RGB48 input.
+            var isTiff = extension.Equals(".tif", StringComparison.OrdinalIgnoreCase) ||
+                         extension.Equals(".tiff", StringComparison.OrdinalIgnoreCase);
+            source = LoadOrdinaryImage(ordinaryStream, isTiff ? BitmapCacheOption.None : BitmapCacheOption.OnLoad);
         }
 
         cancellationToken.ThrowIfCancellationRequested();
@@ -47,11 +54,9 @@ public sealed class WpfSelectionProxyRenderer(IRawDecoder rawDecoder) : ISelecti
         cancellationToken.ThrowIfCancellationRequested();
     }
 
-    private static BitmapSource LoadOrdinaryImage(string sourcePath)
+    private static BitmapSource LoadOrdinaryImage(Stream stream, BitmapCacheOption cache)
     {
-        using var stream = new FileStream(sourcePath, FileMode.Open, FileAccess.Read,
-            FileShare.Read, 128 * 1024, FileOptions.SequentialScan);
-        var decoder = BitmapDecoder.Create(stream, BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.OnLoad);
+        var decoder = BitmapDecoder.Create(stream, BitmapCreateOptions.PreservePixelFormat, cache);
         if (decoder.Frames.Count == 0) throw new InvalidDataException("The image has no decodable frame.");
         var frame = decoder.Frames[0];
         if (frame.PixelWidth <= 0 || frame.PixelHeight <= 0)
