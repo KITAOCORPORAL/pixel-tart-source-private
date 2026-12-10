@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../../../src/RAWSelectionAssistant/Services/StudioQuickExport.cs" Link="StudioQuickExport.cs" />
+    <Reference Include="RAWSelectionAssistant.Core" HintPath="$(ProductDir)/RAWSelectionAssistant.Core.dll" />
+    <Reference Include="KitaoPhotoSelector" HintPath="$(ProductDir)/KitaoPhotoSelector.dll" Aliases="oldProduct" />
+  </ItemGroup>
+</Project>

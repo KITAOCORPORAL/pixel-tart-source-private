@@ -1,0 +1,113 @@
+{
+  "baseline_assembly_sha256": "35841b521d4b2117d21ddfdb88c4430075e7ef866fa86b73d90771fda552b520",
+  "images": [
+    {
+      "input": "74ef2387a8851c831f875587486a0577c8960e0d5577740a70f24afd900b23e2",
+      "raw": "73c79fd9fbd73dff89548b611aaedc3c5a7e3412ec190c23881ea8434ff2214c",
+      "version": "405e7720-1375-0dc2-2299-d293c74a67f9",
+      "matches_stopped_file": false,
+      "input_orientation": 1,
+      "output": {
+        "size": [
+          7028,
+          4688
+        ],
+        "jpeg": "02089c380ad6f4e18eceb36cbc2aa28b4e16f569775e2cdb2d9efe91967fb7ed",
+        "rgb": "eb51847ce968e2fe60ce63450f5bdffaf818f59941fa47b52490c282aeedb1c8",
+        "icc": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+        "orientation": 1
+      },
+      "peak_bytes": {
+        "baseline": [
+          {
+            "private": 753414144,
+            "working_set": 776896512
+          },
+          {
+            "private": 753459200,
+            "working_set": 777109504
+          },
+          {
+            "private": 753274880,
+            "working_set": 776916992
+          }
+        ],
+        "fixed": [
+          {
+            "private": 20246528,
+            "working_set": 48578560
+          },
+          {
+            "private": 20176896,
+            "working_set": 48533504
+          },
+          {
+            "private": 20226048,
+            "working_set": 48492544
+          }
+        ]
+      },
+      "median_private_savings": 733188096
+    },
+    {
+      "input": "5011d10e2a7dd56b052b691642fbd5b560c2bb120fedb4d953154aefb9a91313",
+      "raw": "142d6b48607724aea500ac64929e9df1ac7de0178065f0e09d6030155ff60eb8",
+      "version": "44bf5acd-a086-413a-b1f3-4aba9aa0b026",
+      "matches_stopped_file": true,
+      "input_orientation": 1,
+      "output": {
+        "size": [
+          4688,
+          7028
+        ],
+        "jpeg": "6cf0b0fe584b534af8042a74d3ba9b51464bbea6ef1970d8dd325a978fba044c",
+        "rgb": "6b7e6436d2d7df470fecdc337086ba856e1d70ad81b6a5bd2a8101ea56016a1c",
+        "icc": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+        "orientation": 1
+      },
+      "peak_bytes": {
+        "baseline": [
+          {
+            "private": 753160192,
+            "working_set": 777035776
+          },
+          {
+            "private": 753078272,
+            "working_set": 776888320
+          },
+          {
+            "private": 753213440,
+            "working_set": 776806400
+          }
+        ],
+        "fixed": [
+          {
+            "private": 20049920,
+            "working_set": 48508928
+          },
+          {
+            "private": 19927040,
+            "working_set": 48455680
+          },
+          {
+            "private": 19988480,
+            "working_set": 48463872
+          }
+        ]
+      },
+      "median_private_savings": 733171712
+    }
+  ],
+  "small_regressions": [
+    "small-1-rgb-icc.tif",
+    "small-2-rgb-icc.tif",
+    "small-3-rgb-icc.tif",
+    "small-4-rgb-icc.tif",
+    "small-5-rgb-icc.tif",
+    "small-6-rgb-icc.tif",
+    "small-6-rgba-icc.tif",
+    "small-7-rgb-icc.tif",
+    "small-8-rgb-icc.tif",
+    "small-8-rgb-untagged.tif"
+  ]
+}
