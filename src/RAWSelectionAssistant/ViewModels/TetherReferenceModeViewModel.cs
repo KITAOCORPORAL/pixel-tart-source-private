@@ -23,6 +23,7 @@ public sealed partial class TetherReferenceModeViewModel : ObservableObject, IDi
     private readonly CancellationTokenSource _lifetime = new();
     private CancellationTokenSource? _render;
     private BitmapSource? _source;
+    private BitmapSource? _rawProxySource;
     private HighBitDepthImageBuffer? _rawPreviewMaster;
     private HighBitDepthImageBuffer? _interactiveRawMaster;
     private BitmapSource? _interactiveSource;
@@ -705,7 +706,7 @@ public sealed partial class TetherReferenceModeViewModel : ObservableObject, IDi
     internal void PresentComparisonSource(BitmapSource image)
     {
         // Comparison-only completion: preserve MatchedImage, recipe, mode and undo history.
-        _source=image;_interactiveSource=CreateInteractiveProxy(image,800);ComparisonUnavailable=false;
+        _source=image;_rawProxySource=null;_interactiveSource=CreateInteractiveProxy(image,800);ComparisonUnavailable=false;
         OnPropertyChanged(nameof(SourceImage));OnPropertyChanged(nameof(SourcePixelSize));RaiseViewProperties();
     }
     public bool ShowOriginal => _originalHeld || !Enabled || MatchedImage is null || ViewMode == "原片";
@@ -761,24 +762,47 @@ public sealed partial class TetherReferenceModeViewModel : ObservableObject, IDi
         RefreshSourceChoices();
     }
     public async Task SetProjectAsync(Guid? projectId, CancellationToken token = default) { if (_projectId != projectId) { SelectedLook = null; _sessionLookId = null; } _projectId = projectId; await LoadAsync(token); }
+
+    internal bool TryGetRawSourcePreview(FrozenRawMaster master, out HighBitDepthImageBuffer? pixels, out BitmapSource? image)
+    {
+        if (ReferenceEquals(_frozenRawMaster, master) && _rawPreviewMaster is { } preview && _rawProxySource is { } bitmap)
+        {
+            pixels = preview;
+            image = bitmap;
+            return true;
+        }
+        pixels = null;
+        image = null;
+        return false;
+    }
+
     public async Task SetSourceAsync(Guid? assetId, BitmapSource? source, CancellationToken token = default, HighBitDepthImageBuffer? rawPreviewMaster = null, FrozenRawMaster? frozenRawMaster = null, bool render = true)
     {
+        token.ThrowIfCancellationRequested();
+        var reuseRawPreview = frozenRawMaster is not null && rawPreviewMaster is not null && source is not null
+            && ReferenceEquals(_frozenRawMaster, frozenRawMaster) && ReferenceEquals(_rawPreviewMaster, rawPreviewMaster)
+            && ReferenceEquals(_rawProxySource, source);
+        var interactiveRaw = reuseRawPreview ? _interactiveRawMaster : rawPreviewMaster is null ? null
+            : new RawMatchTiff16ProductPipeline(new RAWSelectionAssistant.Core.Services.RawToJpeg.LibRawDecoder()).PreviewMaster(rawPreviewMaster, 800, token);
+        var interactiveSource = reuseRawPreview ? _interactiveSource : source is null ? null : CreateInteractiveProxy(source, 800);
+        token.ThrowIfCancellationRequested();
         ComparisonUnavailable=IndependentRawMode&&source is null;
         _rawPreviewMaster = rawPreviewMaster;
-        _interactiveRawMaster = rawPreviewMaster is null ? null : new RawMatchTiff16ProductPipeline(new RAWSelectionAssistant.Core.Services.RawToJpeg.LibRawDecoder()).PreviewMaster(rawPreviewMaster, 800, token);
+        _rawProxySource = rawPreviewMaster is null ? null : source;
+        _interactiveRawMaster = interactiveRaw;
         if (!ReferenceEquals(_frozenRawMaster, frozenRawMaster)) { _frozenRawMaster = frozenRawMaster; _matchV4Session = null; _matchV4SessionKey = null; }
         ResetDetailPreview();
         _presetPreviewNode = null; NotifyPresetPreview();
         _render?.Cancel(); Interlocked.Increment(ref _revision); RetireBrushRefinedFrame();
-        _assetId = assetId; _source = source; _interactiveSource = source is null ? null : CreateInteractiveProxy(source, 800); OnPropertyChanged(nameof(SourceImage)); OnPropertyChanged(nameof(SourcePixelSize)); MatchedImage = null; ApplyCommand.RaiseCanExecuteChanged(); ExportCubeCommand.RaiseCanExecuteChanged();
+        _assetId = assetId; _source = source; _interactiveSource = interactiveSource; OnPropertyChanged(nameof(SourceImage)); OnPropertyChanged(nameof(SourcePixelSize)); MatchedImage = null; ApplyCommand.RaiseCanExecuteChanged(); ExportCubeCommand.RaiseCanExecuteChanged();
         RaiseViewProperties();
         if (render && (_allowReferenceManagement || ApplyToFollowing) && Enabled && source is not null) await RenderAsync(token);
     }
 
-    internal sealed record PreparedSourceState(BitmapSource? Source,BitmapSource? InteractiveSource,
+    internal sealed record PreparedSourceState(BitmapSource? Source,BitmapSource? InteractiveSource, BitmapSource? RawProxySource,
         HighBitDepthImageBuffer? Raw,HighBitDepthImageBuffer? InteractiveRaw,FrozenRawMaster? Frozen,
         BitmapSource? Matched,bool Independent,System.Windows.Size IndependentSize,bool Enabled,string View,bool ComparisonUnavailable);
-    internal PreparedSourceState CapturePreparedSource() => new(_source,_interactiveSource,_rawPreviewMaster,_interactiveRawMaster,
+    internal PreparedSourceState CapturePreparedSource() => new(_source,_interactiveSource,_rawProxySource,_rawPreviewMaster,_interactiveRawMaster,
         _frozenRawMaster,MatchedImage,IndependentRawMode,IndependentRawSize,Enabled,ViewMode,ComparisonUnavailable);
     /// <summary>Adopt exact prepared inputs, including the legacy high precision branch.
     /// No decode/proxy/render. A rollback uses the same immutable snapshot contract.</summary>
@@ -787,7 +811,7 @@ public sealed partial class TetherReferenceModeViewModel : ObservableObject, IDi
         token.ThrowIfCancellationRequested();
         ResetDetailPreview();_presetPreviewNode=null;NotifyPresetPreview();
         _render?.Cancel();Interlocked.Increment(ref _revision);RetireBrushRefinedFrame();
-        _assetId=assetId;_source=prepared.Source;_interactiveSource=prepared.InteractiveSource;
+        _assetId=assetId;_source=prepared.Source;_interactiveSource=prepared.InteractiveSource;_rawProxySource=prepared.RawProxySource;
         _rawPreviewMaster=prepared.Raw;_interactiveRawMaster=prepared.InteractiveRaw;
         _frozenRawMaster=prepared.Frozen;_matchV4Session=null;_matchV4SessionKey=null;
         IndependentRawMode=prepared.Independent;IndependentRawSize=prepared.IndependentSize;ComparisonUnavailable=prepared.ComparisonUnavailable;
@@ -1156,7 +1180,7 @@ public sealed partial class TetherReferenceModeViewModel : ObservableObject, IDi
     public void SetFrozenRawMaster(FrozenRawMaster? master)
     {
         if (ReferenceEquals(_frozenRawMaster, master)) return;
-        _frozenRawMaster = master; _matchV4Session = null; _matchV4SessionKey = null;
+        _frozenRawMaster = master; _rawProxySource = null; _matchV4Session = null; _matchV4SessionKey = null;
     }
 
     public async Task<TiffExportResult> ExportRawV4Async(FrozenRawMaster master, string destination, ReferenceLook? look,
@@ -1242,7 +1266,7 @@ public sealed partial class TetherReferenceModeViewModel : ObservableObject, IDi
         OnPropertyChanged(nameof(StatusText));
     }
     private void OnLanguageChanged(object? sender, PropertyChangedEventArgs args) => OnPropertyChanged(nameof(StatusText));
-    public void Dispose(){PropertyChangedEventManager.RemoveHandler(StudioLocalizationService.Current, OnLanguageChanged, nameof(StudioLocalizationService.Language));Interlocked.Increment(ref _revision);_brushRefinedFrame=null;_lifetime.Cancel();_lifetime.Dispose();_render?.Cancel();_render?.Dispose();_previewCache.Clear();_source=null;_interactiveSource=null;_rawPreviewMaster=null;_interactiveRawMaster=null;_frozenRawMaster=null;_fullRawDisplay=null;_matchV4Session=null;MatchedImage=null;ClearIndependentDetail();}
+    public void Dispose(){PropertyChangedEventManager.RemoveHandler(StudioLocalizationService.Current, OnLanguageChanged, nameof(StudioLocalizationService.Language));Interlocked.Increment(ref _revision);_brushRefinedFrame=null;_lifetime.Cancel();_lifetime.Dispose();_render?.Cancel();_render?.Dispose();_previewCache.Clear();_source=null;_interactiveSource=null;_rawProxySource=null;_rawPreviewMaster=null;_interactiveRawMaster=null;_frozenRawMaster=null;_fullRawDisplay=null;_matchV4Session=null;MatchedImage=null;ClearIndependentDetail();}
 }
 
 public sealed record ReferenceSourceCategory(string Label, string? Kind);

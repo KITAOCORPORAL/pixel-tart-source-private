@@ -6,6 +6,7 @@ using System.Threading;
 using RAWSelectionAssistant.Core.Services.Projects;
 using RAWSelectionAssistant.Core.Services.AssetLibrary;
 using RAWSelectionAssistant.Core.Services.AssetLibrary.VisualAnalysis;
+using RAWSelectionAssistant.Core.Services.Color;
 using RAWSelectionAssistant.Core.Services.RawToJpeg;
 using RAWSelectionAssistant.Core.Utilities;
 using RAWSelectionAssistant.Services;
@@ -747,8 +748,15 @@ public sealed partial class ReferenceColorWorkspaceViewModel : ObservableObject,
             Editor.RawLocalEditing=false;Editor.IndependentRawMode=false;Editor.LinearDocumentEditing=false;
             var isRaw = RawMatchTiff16ProductPipeline.IsRaw(target.Path);
             var rawMaster = isRaw ? target.RawMaster ??= await DecodeStudioRawAsync(target.Path, token) : null;
-            var rawProxy = rawMaster is null ? null : _rawPipeline.PreviewMaster(rawMaster.Image);
-            var image = rawProxy is not null ? RawDisplayBitmapAdapter.ToBitmap(rawProxy.ToVisualRgb24()) : await LoadSourcePreviewAsync(target.Path, target.SourceHash ?? target.ObservedSourceHash, token);
+            HighBitDepthImageBuffer? rawProxy = null;
+            BitmapSource? image;
+            if (rawMaster is null)
+                image = await LoadSourcePreviewAsync(target.Path, target.SourceHash ?? target.ObservedSourceHash, token);
+            else if (!Editor.TryGetRawSourcePreview(rawMaster, out rawProxy, out image))
+            {
+                rawProxy = _rawPipeline.PreviewMaster(rawMaster.Image, token: token);
+                image = RawDisplayBitmapAdapter.ToBitmap(rawProxy.ToVisualRgb24(token));
+            }
             if (revision != Volatile.Read(ref _activationRevision)) return;
             target.SourceHash ??= target.ObservedSourceHash;
             await LoadPersistentVersionsAsync(target,token);

@@ -11,6 +11,63 @@ namespace RAWSelectionAssistant.WpfTests;
 public sealed class StudioRawDetailPreviewTests
 {
     [TestMethod]
+    public Task ReusingTheSameFrozenMasterKeepsRawProxiesAndDisplayBitmap() => RunSta(async () =>
+    {
+        const int width = 1800, height = 1200;
+        var values = Enumerable.Repeat(.4f, width * height * 3).ToArray();
+        using var full = new HighBitDepthImageBuffer(width, height, values, "16");
+        var master = new FrozenRawMaster("reuse.raw", "source", Guid.NewGuid(), full);
+        var pipeline = new RawMatchTiff16ProductPipeline(new RAWSelectionAssistant.Core.Services.RawToJpeg.LibRawDecoder());
+        using var proxy = pipeline.PreviewMaster(full, 1600);
+        var proxyBitmap = RawDisplayBitmapAdapter.ToBitmap(proxy.ToVisualRgb24());
+        using var editor = new TetherReferenceModeViewModel(allowReferenceManagement: true);
+        await editor.SetSourceAsync(Guid.NewGuid(), proxyBitmap, rawPreviewMaster: proxy, frozenRawMaster: master, render: false);
+        var source = editor.SourceImage;
+        var old = editor.CapturePreparedSource();
+
+        await editor.SetSourceAsync(Guid.NewGuid(), proxyBitmap, rawPreviewMaster: proxy, frozenRawMaster: master, render: false);
+
+        Assert.AreSame(source, editor.SourceImage);
+        var current = editor.CapturePreparedSource();
+        Assert.AreSame(old.InteractiveSource, current.InteractiveSource);
+        Assert.AreSame(old.InteractiveRaw, current.InteractiveRaw);
+        Assert.IsTrue(editor.TryGetRawSourcePreview(master, out var retainedProxy, out var retainedBitmap));
+        Assert.AreSame(proxy, retainedProxy);
+        Assert.AreSame(proxyBitmap, retainedBitmap);
+
+        await editor.SetPreviewZoomAsync(1);
+        Assert.AreEqual(width, editor.SourceImage!.PixelWidth);
+        Assert.IsTrue(editor.TryGetRawSourcePreview(master, out _, out retainedBitmap));
+        Assert.AreSame(proxyBitmap, retainedBitmap, "The full-resolution comparison source must not replace the fit proxy.");
+        using var cancelled = new CancellationTokenSource();
+        cancelled.Cancel();
+        await Assert.ThrowsExactlyAsync<OperationCanceledException>(() => editor.SetSourceAsync(Guid.NewGuid(), null, cancelled.Token));
+        Assert.AreEqual(width, editor.SourceImage!.PixelWidth, "Cancellation must preserve the currently presented source.");
+    });
+
+    [TestMethod]
+    public Task AChangedFrozenMasterCannotReuseThePreviousProxy() => RunSta(async () =>
+    {
+        const int width = 1800, height = 1200;
+        using var first = new HighBitDepthImageBuffer(width, height, Enumerable.Repeat(.4f, width * height * 3).ToArray(), "16");
+        using var second = new HighBitDepthImageBuffer(width, height, Enumerable.Repeat(.6f, width * height * 3).ToArray(), "16");
+        var firstMaster = new FrozenRawMaster("first.raw", "first", Guid.NewGuid(), first);
+        var secondMaster = new FrozenRawMaster("second.raw", "second", Guid.NewGuid(), second);
+        var pipeline = new RawMatchTiff16ProductPipeline(new RAWSelectionAssistant.Core.Services.RawToJpeg.LibRawDecoder());
+        using var firstProxy = pipeline.PreviewMaster(first, 1600);
+        using var secondProxy = pipeline.PreviewMaster(second, 1600);
+        var firstBitmap = RawDisplayBitmapAdapter.ToBitmap(firstProxy.ToVisualRgb24());
+        var secondBitmap = RawDisplayBitmapAdapter.ToBitmap(secondProxy.ToVisualRgb24());
+        using var editor = new TetherReferenceModeViewModel(allowReferenceManagement: true);
+        await editor.SetSourceAsync(Guid.NewGuid(), firstBitmap, rawPreviewMaster: firstProxy, frozenRawMaster: firstMaster, render: false);
+        await editor.SetSourceAsync(Guid.NewGuid(), secondBitmap, rawPreviewMaster: secondProxy, frozenRawMaster: secondMaster, render: false);
+        Assert.IsTrue(editor.TryGetRawSourcePreview(secondMaster, out var retainedProxy, out var retainedBitmap));
+        Assert.AreSame(secondProxy, retainedProxy);
+        Assert.AreSame(secondBitmap, retainedBitmap);
+        Assert.IsFalse(editor.TryGetRawSourcePreview(firstMaster, out _, out _));
+    });
+
+    [TestMethod]
     public Task RawActualSizeUsesFullPixelGeometryAndRenderedSamplesWithReusableCache() => RunSta(async()=>
     {
         const int width=2400,height=1200;var values=new float[width*height*3];

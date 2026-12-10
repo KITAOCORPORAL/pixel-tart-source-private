@@ -12,6 +12,50 @@ namespace RAWSelectionAssistant.WpfTests;
 public sealed class ProfessionalRawWorkspaceTests
 {
     [TestMethod]
+    public Task DarkroomVariantSwitchReusesItsFrozenRawPreview() => RuntimeCorrectionWpfTests.RunSta(async () =>
+    {
+        var root = Directory.CreateTempSubdirectory("Kitao-FrozenPreview-");
+        try
+        {
+            var firstPath = Path.Combine(root.FullName, "first.arw");
+            var secondPath = Path.Combine(root.FullName, "second.arw");
+            await File.WriteAllBytesAsync(firstPath, [1, 2, 3]);
+            await File.WriteAllBytesAsync(secondPath, [4, 5, 6]);
+
+            var decoder = new FakeLegacy();
+            using var workspace = new ReferenceColorWorkspaceViewModel(new Dialogs(root.FullName), rawDecoder: decoder);
+            Assert.IsTrue(await workspace.LoadTargetAsync(firstPath));
+            var first = workspace.ActiveTarget!;
+            var firstMaster = first.RawMaster!;
+            var firstPreview = workspace.Editor.CapturePreparedSource();
+            var originalVersion = first.ActiveEditVersionId!.Value;
+
+            await workspace.CreateR53VariantAsync(false);
+            var copiedVersion = first.ActiveEditVersionId!.Value;
+            Assert.AreNotEqual(originalVersion, copiedVersion);
+            var copiedPreview = workspace.Editor.CapturePreparedSource();
+            Assert.AreSame(firstMaster, copiedPreview.Frozen);
+            Assert.AreSame(firstPreview.Raw, copiedPreview.Raw);
+            Assert.AreSame(firstPreview.RawProxySource, copiedPreview.RawProxySource);
+            Assert.AreSame(firstPreview.InteractiveRaw, copiedPreview.InteractiveRaw);
+            Assert.AreSame(firstPreview.InteractiveSource, copiedPreview.InteractiveSource);
+            Assert.AreEqual(1, decoder.Decodes);
+
+            await workspace.SwitchEditVersionAsync(originalVersion);
+            Assert.AreSame(firstPreview.RawProxySource, workspace.Editor.SourceImage);
+            Assert.IsTrue(await workspace.LoadTargetAsync(secondPath));
+            Assert.IsFalse(workspace.Editor.TryGetRawSourcePreview(firstMaster, out _, out _));
+            Assert.AreNotSame(firstPreview.RawProxySource, workspace.Editor.SourceImage);
+            Assert.AreEqual(2, decoder.Decodes);
+
+            await workspace.ActivateTargetCommand.ExecuteAsync(first);
+            Assert.AreSame(firstMaster, workspace.Editor.CapturePreparedSource().Frozen);
+            Assert.AreEqual(2, decoder.Decodes, "Returning to a different target rebuilds only its proxy, not its frozen RAW master.");
+        }
+        finally { root.Delete(true); }
+    });
+
+    [TestMethod]
     public async Task ExplicitVersionPreviewSaveReloadAndFullExportUseSameDefinition()
     {
         var root=Path.Combine(Path.GetTempPath(),"Kitao-PV4-"+Guid.NewGuid());Directory.CreateDirectory(root);
