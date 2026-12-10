@@ -206,56 +206,115 @@
         "sendPreparation": {
           "fromUtc": "2026-12-09T10:23:36.068209+00:00",
           "toUtc": "2026-12-09T10:23:56.613719+00:00",
-          "elapsedMs": 20545.51
+          "elapsedMs": 20545.51,
+          "process": "grade",
+          "pid": 50072,
+          "sampledPrivatePeakBytes": 2015367168,
+          "observedWorkingSetPeakBytes": null,
+          "guardSamples": 329,
+          "observerSamples": 0
+        },
+        "darkroomFirstFrame": {
+          "fromUtc": "2026-12-09T10:22:01.880689+00:00",
+          "toUtc": "2026-12-09T10:22:09.587927+00:00",
+          "elapsedMs": 7707.238,
+          "process": "fresh",
+          "pid": 39212,
+          "sampledPrivatePeakBytes": 1229852672,
+          "observedWorkingSetPeakBytes": null,
+          "guardSamples": 122,
+          "observerSamples": 0
         },
         "approved-control": {
           "fromUtc": "2026-12-09T10:23:19.558694+00:00",
           "toUtc": "2026-12-09T10:23:26.114310+00:00",
           "elapsedMs": 6555.616,
           "receipt": "approved-control-receipt.json",
-          "output": "FRAME_仿色.tif"
+          "output": "FRAME_仿色.tif",
+          "process": "grade",
+          "pid": 50072,
+          "sampledPrivatePeakBytes": 1869070336,
+          "observedWorkingSetPeakBytes": null,
+          "guardSamples": 105,
+          "observerSamples": 0
         },
         "current-main": {
           "fromUtc": "2026-12-09T10:24:59.848173+00:00",
           "toUtc": "2026-12-09T10:25:06.337286+00:00",
           "elapsedMs": 6489.113,
           "receipt": "current-main-receipt.json",
-          "output": "FRAME_仿色.tif"
+          "output": "FRAME_仿色.tif",
+          "process": "grade",
+          "pid": 50072,
+          "sampledPrivatePeakBytes": 2112724992,
+          "observedWorkingSetPeakBytes": null,
+          "guardSamples": 104,
+          "observerSamples": 0
         },
         "first": {
           "fromUtc": "2026-12-09T10:25:17.685759+00:00",
           "toUtc": "2026-12-09T10:25:24.801838+00:00",
           "elapsedMs": 7116.079,
           "receipt": "first-receipt.json",
-          "output": "FRAME_仿色.tif"
+          "output": "FRAME_仿色.tif",
+          "process": "grade",
+          "pid": 50072,
+          "sampledPrivatePeakBytes": 2122207232,
+          "observedWorkingSetPeakBytes": null,
+          "guardSamples": 114,
+          "observerSamples": 0
         },
         "reopen-main": {
           "fromUtc": "2026-12-09T10:25:52.878714+00:00",
           "toUtc": "2026-12-09T10:25:59.322314+00:00",
           "elapsedMs": 6443.6,
           "receipt": "reopen-main-receipt.json",
-          "output": "FRAME_仿色.tif"
+          "output": "FRAME_仿色.tif",
+          "process": "reopen",
+          "pid": 43788,
+          "sampledPrivatePeakBytes": 1224953856,
+          "observedWorkingSetPeakBytes": null,
+          "guardSamples": 103,
+          "observerSamples": 0
         },
         "second": {
           "fromUtc": "2026-12-09T10:26:08.292522+00:00",
           "toUtc": "2026-12-09T10:26:18.416827+00:00",
           "elapsedMs": 10124.305,
           "receipt": "second-receipt.json",
-          "output": "FRAME_仿色.tif"
+          "output": "FRAME_仿色.tif",
+          "process": "reopen",
+          "pid": 43788,
+          "sampledPrivatePeakBytes": 1217126400,
+          "observedWorkingSetPeakBytes": null,
+          "guardSamples": 154,
+          "observerSamples": 0
         },
         "a-control": {
           "fromUtc": "2026-12-09T10:26:53.364657+00:00",
           "toUtc": "2026-12-09T10:26:54.771766+00:00",
           "elapsedMs": 1407.109,
           "receipt": "a-control-receipt.json",
-          "output": "FRAME_仿色.tif"
+          "output": "FRAME_仿色.tif",
+          "process": "manual-tail",
+          "pid": 46324,
+          "sampledPrivatePeakBytes": 1356382208,
+          "observedWorkingSetPeakBytes": null,
+          "guardSamples": 23,
+          "observerSamples": 0
         },
         "manual-customer": {
           "fromUtc": "2026-12-09T10:27:01.590389+00:00",
           "toUtc": "2026-12-09T10:27:08.348384+00:00",
           "elapsedMs": 6757.995,
           "receipt": "manual-customer-receipt.json",
-          "output": "FRAME_仿色.tif"
+          "output": "FRAME_仿色.tif",
+          "process": "manual-tail",
+          "pid": 46324,
+          "sampledPrivatePeakBytes": 1361682432,
+          "observedWorkingSetPeakBytes": null,
+          "guardSamples": 109,
+          "observerSamples": 0
         }
       },
       "originals": {
@@ -855,12 +914,29 @@
         }
       },
       "actionTimes": {
+        "darkroomFirstFrame": {
+          "fromUtc": "2026-12-10T10:56:10.600454+00:00",
+          "toUtc": "2026-12-10T10:56:19.558569+00:00",
+          "elapsedMs": 8958.115,
+          "process": "fresh",
+          "pid": 28812,
+          "sampledPrivatePeakBytes": 1883127808,
+          "observedWorkingSetPeakBytes": 1721245696,
+          "guardSamples": 144,
+          "observerSamples": 94
+        },
         "approved-control": {
           "fromUtc": "2026-12-10T10:57:28.774615+00:00",
           "toUtc": "2026-12-10T10:57:37.271787+00:00",
           "elapsedMs": 8497.172,
           "receipt": "approved-control-receipt.json",
-          "output": "FRAME_仿色.tif"
+          "output": "FRAME_仿色.tif",
+          "process": "grade",
+          "pid": 33340,
+          "sampledPrivatePeakBytes": 2089017344,
+          "observedWorkingSetPeakBytes": 1980485632,
+          "guardSamples": 136,
+          "observerSamples": 90
         }
       },
       "originals": {
@@ -2082,60 +2158,121 @@
         "sendPreparation": {
           "fromUtc": "2026-12-10T11:19:40.073333+00:00",
           "toUtc": "2026-12-10T11:20:10.585186+00:00",
-          "elapsedMs": 30511.853
+          "elapsedMs": 30511.853,
+          "process": "grade",
+          "pid": 7352,
+          "sampledPrivatePeakBytes": 1894219776,
+          "observedWorkingSetPeakBytes": 1820278784,
+          "guardSamples": 488,
+          "observerSamples": 324
+        },
+        "darkroomFirstFrame": {
+          "fromUtc": "2026-12-10T11:18:02.101400+00:00",
+          "toUtc": "2026-12-10T11:18:10.893946+00:00",
+          "elapsedMs": 8792.546,
+          "process": "fresh",
+          "pid": 32908,
+          "sampledPrivatePeakBytes": 1558495232,
+          "observedWorkingSetPeakBytes": 1434812416,
+          "guardSamples": 141,
+          "observerSamples": 93
         },
         "approved-control": {
           "fromUtc": "2026-12-10T11:19:20.097297+00:00",
           "toUtc": "2026-12-10T11:19:29.644600+00:00",
           "elapsedMs": 9547.303,
           "receipt": "approved-control-receipt.json",
-          "output": "FRAME_仿色.tif"
+          "output": "FRAME_仿色.tif",
+          "process": "grade",
+          "pid": 7352,
+          "sampledPrivatePeakBytes": 1932177408,
+          "observedWorkingSetPeakBytes": 1808797696,
+          "guardSamples": 153,
+          "observerSamples": 101
         },
         "current-main": {
           "fromUtc": "2026-12-10T11:21:11.428317+00:00",
           "toUtc": "2026-12-10T11:21:20.877237+00:00",
           "elapsedMs": 9448.92,
           "receipt": "current-main-receipt.json",
-          "output": "FRAME_仿色.tif"
+          "output": "FRAME_仿色.tif",
+          "process": "grade",
+          "pid": 7352,
+          "sampledPrivatePeakBytes": 2033876992,
+          "observedWorkingSetPeakBytes": 2049400832,
+          "guardSamples": 151,
+          "observerSamples": 100
         },
         "first": {
           "fromUtc": "2026-12-10T11:21:32.705235+00:00",
           "toUtc": "2026-12-10T11:21:42.399920+00:00",
           "elapsedMs": 9694.685,
           "receipt": "first-receipt.json",
-          "output": "FRAME_仿色.tif"
+          "output": "FRAME_仿色.tif",
+          "process": "grade",
+          "pid": 7352,
+          "sampledPrivatePeakBytes": 2040664064,
+          "observedWorkingSetPeakBytes": 2056519680,
+          "guardSamples": 156,
+          "observerSamples": 103
         },
         "reopen-main": {
           "fromUtc": "2026-12-10T11:22:11.623692+00:00",
           "toUtc": "2026-12-10T11:22:20.053217+00:00",
           "elapsedMs": 8429.525,
           "receipt": "reopen-main-receipt.json",
-          "output": "FRAME_仿色.tif"
+          "output": "FRAME_仿色.tif",
+          "process": "reopen",
+          "pid": 5932,
+          "sampledPrivatePeakBytes": 1469308928,
+          "observedWorkingSetPeakBytes": 1455775744,
+          "guardSamples": 136,
+          "observerSamples": 90
         },
         "second": {
           "fromUtc": "2026-12-10T11:22:28.346598+00:00",
           "toUtc": "2026-12-10T11:22:36.921823+00:00",
           "elapsedMs": 8575.225,
           "receipt": "second-receipt.json",
-          "output": "FRAME_仿色.tif"
+          "output": "FRAME_仿色.tif",
+          "process": "reopen",
+          "pid": 5932,
+          "sampledPrivatePeakBytes": 1467748352,
+          "observedWorkingSetPeakBytes": 1455714304,
+          "guardSamples": 138,
+          "observerSamples": 91
         },
         "a-control": {
           "fromUtc": "2026-12-10T11:23:10.453309+00:00",
           "toUtc": "2026-12-10T11:23:12.650580+00:00",
           "elapsedMs": 2197.271,
           "receipt": "a-control-receipt.json",
-          "output": "FRAME_仿色.tif"
+          "output": "FRAME_仿色.tif",
+          "process": "manual-tail",
+          "pid": 16452,
+          "sampledPrivatePeakBytes": 1622380544,
+          "observedWorkingSetPeakBytes": 1588244480,
+          "guardSamples": 35,
+          "observerSamples": 24
         },
         "manual-customer": {
           "fromUtc": "2026-12-10T11:23:19.888803+00:00",
           "toUtc": "2026-12-10T11:23:29.682725+00:00",
           "elapsedMs": 9793.922,
           "receipt": "manual-customer-receipt.json",
-          "output": "FRAME_仿色.tif"
+          "output": "FRAME_仿色.tif",
+          "process": "manual-tail",
+          "pid": 16452,
+          "sampledPrivatePeakBytes": 1639784448,
+          "observedWorkingSetPeakBytes": 1607184384,
+          "guardSamples": 157,
+          "observerSamples": 104
         },
         "jpeg-confirmed": {
           "fromUtc": "2026-12-10T11:35:05.176691+00:00",
-          "completed": false
+          "completed": false,
+          "process": "customer-jpeg-attempt3",
+          "pid": 31212
         }
       },
       "originals": {
@@ -3240,70 +3377,141 @@
         "sendPreparation": {
           "fromUtc": "2026-12-10T11:51:03.288360+00:00",
           "toUtc": "2026-12-10T11:51:33.292239+00:00",
-          "elapsedMs": 30003.879
+          "elapsedMs": 30003.879,
+          "process": "grade",
+          "pid": 17820,
+          "sampledPrivatePeakBytes": 1919221760,
+          "observedWorkingSetPeakBytes": 1821585408,
+          "guardSamples": 480,
+          "observerSamples": 318
+        },
+        "darkroomFirstFrame": {
+          "fromUtc": "2026-12-10T11:49:25.071912+00:00",
+          "toUtc": "2026-12-10T11:49:33.872771+00:00",
+          "elapsedMs": 8800.859,
+          "process": "fresh",
+          "pid": 29672,
+          "sampledPrivatePeakBytes": 1562836992,
+          "observedWorkingSetPeakBytes": 1423335424,
+          "guardSamples": 141,
+          "observerSamples": 94
         },
         "approved-control": {
           "fromUtc": "2026-12-10T11:50:43.378382+00:00",
           "toUtc": "2026-12-10T11:50:53.054844+00:00",
           "elapsedMs": 9676.462,
           "receipt": "approved-control-receipt.json",
-          "output": "FRAME_仿色.tif"
+          "output": "FRAME_仿色.tif",
+          "process": "grade",
+          "pid": 17820,
+          "sampledPrivatePeakBytes": 1935282176,
+          "observedWorkingSetPeakBytes": 1808293888,
+          "guardSamples": 155,
+          "observerSamples": 103
         },
         "current-main": {
           "fromUtc": "2026-12-10T11:52:32.116418+00:00",
           "toUtc": "2026-12-10T11:52:40.472993+00:00",
           "elapsedMs": 8356.575,
           "receipt": "current-main-receipt.json",
-          "output": "FRAME_仿色.tif"
+          "output": "FRAME_仿色.tif",
+          "process": "grade",
+          "pid": 17820,
+          "sampledPrivatePeakBytes": 2031439872,
+          "observedWorkingSetPeakBytes": 2036461568,
+          "guardSamples": 134,
+          "observerSamples": 89
         },
         "first": {
           "fromUtc": "2026-12-10T11:52:51.457650+00:00",
           "toUtc": "2026-12-10T11:53:01.042132+00:00",
           "elapsedMs": 9584.482,
           "receipt": "first-receipt.json",
-          "output": "FRAME_仿色.tif"
+          "output": "FRAME_仿色.tif",
+          "process": "grade",
+          "pid": 17820,
+          "sampledPrivatePeakBytes": 2041782272,
+          "observedWorkingSetPeakBytes": 2045321216,
+          "guardSamples": 154,
+          "observerSamples": 102
         },
         "reopen-main": {
           "fromUtc": "2026-12-10T11:53:29.627040+00:00",
           "toUtc": "2026-12-10T11:53:38.120166+00:00",
           "elapsedMs": 8493.126,
           "receipt": "reopen-main-receipt.json",
-          "output": "FRAME_仿色.tif"
+          "output": "FRAME_仿色.tif",
+          "process": "reopen",
+          "pid": 51104,
+          "sampledPrivatePeakBytes": 1475837952,
+          "observedWorkingSetPeakBytes": 1457262592,
+          "guardSamples": 136,
+          "observerSamples": 91
         },
         "second": {
           "fromUtc": "2026-12-10T11:53:46.665892+00:00",
           "toUtc": "2026-12-10T11:53:55.113629+00:00",
           "elapsedMs": 8447.737,
           "receipt": "second-receipt.json",
-          "output": "FRAME_仿色.tif"
+          "output": "FRAME_仿色.tif",
+          "process": "reopen",
+          "pid": 51104,
+          "sampledPrivatePeakBytes": 1469321216,
+          "observedWorkingSetPeakBytes": 1459367936,
+          "guardSamples": 134,
+          "observerSamples": 90
         },
         "a-control": {
           "fromUtc": "2026-12-10T11:54:28.536270+00:00",
           "toUtc": "2026-12-10T11:54:30.693877+00:00",
           "elapsedMs": 2157.607,
           "receipt": "a-control-receipt.json",
-          "output": "FRAME_仿色.tif"
+          "output": "FRAME_仿色.tif",
+          "process": "manual-tail",
+          "pid": 19344,
+          "sampledPrivatePeakBytes": 1631027200,
+          "observedWorkingSetPeakBytes": 1587838976,
+          "guardSamples": 34,
+          "observerSamples": 23
         },
         "manual-customer": {
           "fromUtc": "2026-12-10T11:54:37.597207+00:00",
           "toUtc": "2026-12-10T11:54:47.325732+00:00",
           "elapsedMs": 9728.525,
           "receipt": "manual-customer-receipt.json",
-          "output": "FRAME_仿色.tif"
+          "output": "FRAME_仿色.tif",
+          "process": "manual-tail",
+          "pid": 19344,
+          "sampledPrivatePeakBytes": 1642266624,
+          "observedWorkingSetPeakBytes": 1603100672,
+          "guardSamples": 156,
+          "observerSamples": 103
         },
         "jpeg-confirmed": {
           "fromUtc": "2026-12-10T11:55:19.255243+00:00",
           "toUtc": "2026-12-10T11:55:28.204468+00:00",
           "elapsedMs": 8949.225,
           "receipt": "jpeg-confirmed-receipt.json",
-          "output": "FRAME_仿色.jpg"
+          "output": "FRAME_仿色.jpg",
+          "process": "customer-jpeg",
+          "pid": 2584,
+          "sampledPrivatePeakBytes": 1441411072,
+          "observedWorkingSetPeakBytes": 1438285824,
+          "guardSamples": 143,
+          "observerSamples": 95
         },
         "jpeg-a": {
           "fromUtc": "2026-12-10T11:56:00.330431+00:00",
           "toUtc": "2026-12-10T11:56:02.949277+00:00",
           "elapsedMs": 2618.846,
           "receipt": "jpeg-a-receipt.json",
-          "output": "FRAME_仿色.jpg"
+          "output": "FRAME_仿色.jpg",
+          "process": "control-jpeg",
+          "pid": 39224,
+          "sampledPrivatePeakBytes": 1460695040,
+          "observedWorkingSetPeakBytes": 1437839360,
+          "guardSamples": 42,
+          "observerSamples": 27
         }
       },
       "originals": {
@@ -3330,6 +3538,7 @@
     }
   },
   "phaseClock": "Phase durations run from the first to the last guard sample assigned that phase. Guard UTC estimates use process creation plus the guard timer elapsed milliseconds.",
+  "actionClock": "Action peaks use the guard private samples and the observer working set samples within the fromUtc-toUtc interval. Guard UTC is approximate. No sample from outside the action is substituted.",
   "workingSet": "The guard uses the Windows lifetime high-water mark. It can only place the first observation of each new high-water mark in a phase. The observer separately samples current working set.",
   "managedEstimate": "The in-process sampler is independent of the guard. Its offset is signed. GC.GetTotalMemory(false) can include objects awaiting collection. Committed bytes describe the most recent GC.",
   "imageScope": "The observer records weakly identified target/editor holders on changes. Age is measured from the last recorded change. A repeated backing object is listed once with all owners. Transient native codec buffers, WPF intermediary allocations, render scratch, and objects awaiting GC are outside this inventory.",

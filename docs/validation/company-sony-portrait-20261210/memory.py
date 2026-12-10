@@ -43,20 +43,51 @@ def action_times(case):
     start = first('visible command: PhotoSendOnlineSelection')
     prepared = first('invoke 上传 / 重试代理')
     if start and prepared:
-        result['sendPreparation'] = dict(fromUtc=start.isoformat(), toUtc=prepared.isoformat(),
-                                         elapsedMs=(prepared - start).total_seconds() * 1000)
+        result['sendPreparation'] = timed_action(start, prepared)
+    raw_entry = case / 'raw-entry.json'
+    if raw_entry.exists():
+        frame = read(raw_entry)
+        result['darkroomFirstFrame'] = timed_action(time(frame['editInvokedUtc']), time(frame['observerFrameUtc']))
     for slot in EXPORTS:
         picked = first('verified path accepted: ' + slot, exact=True)
         receipt = case / f'{slot}-receipt.json'
         if picked and receipt.exists():
             output = read(receipt)
             committed = time(output['CompletedAt'])
-            result[slot] = dict(fromUtc=picked.isoformat(), toUtc=committed.isoformat(),
-                                elapsedMs=milliseconds(committed - picked),
-                                receipt=receipt.name, output=Path(output['OutputPath']).name)
+            result[slot] = timed_action(picked, committed) | dict(receipt=receipt.name, output=Path(output['OutputPath']).name)
         elif picked:
             result[slot] = dict(fromUtc=picked.isoformat(), completed=False)
     return result
+
+
+def timed_action(start, end):
+    return dict(fromUtc=start.isoformat(), toUtc=end.isoformat(), elapsedMs=milliseconds(end - start))
+
+
+def action_memory(case, actions, launches):
+    # Guard elapsed starts just after launch, independently of the observer's wall clock.
+    # Reuse the same approximate UTC conversion as the stage receipts.
+    timeline = []
+    for label, (launch, _) in launches.items():
+        created = time(launch['creationUtc'])
+        guard = rows(case / f'{label}-samples.jsonl')
+        observed = rows(case / f"memory-process-{launch['Id']}.jsonl")
+        timeline.append((label, launch['Id'], created, guard, observed))
+    for action in actions.values():
+        start = time(action['fromUtc'])
+        end = time(action['toUtc']) if 'toUtc' in action else None
+        for label, pid, created, guard, observed in timeline:
+            if not guard or not created <= start <= created + timedelta(milliseconds=guard[-1]['elapsedMs']):
+                continue
+            action.update(process=label, pid=pid)
+            if end:
+                guards = [item for item in guard if start <= created + timedelta(milliseconds=item['elapsedMs']) <= end]
+                probes = [item for item in observed if start <= time(item['utc']) <= end]
+                action.update(sampledPrivatePeakBytes=max((item['privateBytes'] for item in guards), default=None),
+                              observedWorkingSetPeakBytes=max((item['workingSetBytes'] for item in probes), default=None),
+                              guardSamples=len(guards), observerSamples=len(probes))
+            break
+    return actions
 
 
 def exits(case):
@@ -127,7 +158,8 @@ def binary_identity(directory):
 
 def summarize_profile(case):
     process_runs = {}
-    for label, (launch, exit) in exits(case).items():
+    launches = exits(case)
+    for label, (launch, exit) in launches.items():
         summary = summarize_process(case, label, launch, exit)
         process_runs[label] = compact_process(case, label, launch, summary)
     if not process_runs:
@@ -145,7 +177,7 @@ def summarize_profile(case):
             side = path.with_name(path.name.removesuffix('.rendered.tif'))
             jpeg_intermediates.append(dict(path=path.relative_to(case).as_posix(), bytes=path.stat().st_size,
                                            sha256=digest(path), companionStageBytes=side.stat().st_size if side.is_file() else None))
-    return dict(directory=str(case), processRuns=process_runs, actionTimes=action_times(case),
+    return dict(directory=str(case), processRuns=process_runs, actionTimes=action_memory(case, action_times(case), launches),
                 originals={name: digest(case / 'sources' / name / 'FRAME.ARW') for name in 'AB'},
                 firstPreviewMs={k: first_frame[k] for k in ('scanToFrameMs', 'editToFrameMs') if k in first_frame},
                 firstRecordedDrawing=preview, jpegIntermediates=jpeg_intermediates)
@@ -206,6 +238,7 @@ def milliseconds(delta):
 def profile_evidence(cases):
     return dict(guardBytes=LIMIT, processScope='ordinary desktop EXE only', cases=cases,
                 phaseClock='Phase durations run from the first to the last guard sample assigned that phase. Guard UTC estimates use process creation plus the guard timer elapsed milliseconds.',
+                actionClock='Action peaks use the guard private samples and the observer working set samples within the fromUtc-toUtc interval. Guard UTC is approximate. No sample from outside the action is substituted.',
                 workingSet='The guard uses the Windows lifetime high-water mark. It can only place the first observation of each new high-water mark in a phase. The observer separately samples current working set.',
                 managedEstimate='The in-process sampler is independent of the guard. Its offset is signed. GC.GetTotalMemory(false) can include objects awaiting collection. Committed bytes describe the most recent GC.',
                 imageScope='The observer records weakly identified target/editor holders on changes. Age is measured from the last recorded change. A repeated backing object is listed once with all owners. Transient native codec buffers, WPF intermediary allocations, render scratch, and objects awaiting GC are outside this inventory.')
