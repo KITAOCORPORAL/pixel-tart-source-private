@@ -1,0 +1,112 @@
+{
+  "method": "Physical desktop .lnk opened twice through Windows ShellExecuteEx in a dedicated non-input desktop; product closed using the visible window button.",
+  "entryName": "打开光镜 A7M4 竖拍交付示例.lnk",
+  "shortcutSha256": "e4a4e8579812d822fa17259b2a43ba14b1fb732f578c2d9ac6da73250b21eb80",
+  "run": "e4b6523bca214302bb8eb8732eb3942d",
+  "desktopSession": 1,
+  "windowHandle": 22815470,
+  "observedPhotoPage": true,
+  "filmstripRows": 2,
+  "customerBadgeOnA": false,
+  "customerBadgeOnB": true,
+  "activeFilmstripRow": "B",
+  "activeFilmstripIndex": 0,
+  "reuseConfirmed": true,
+  "productVersion": "2.3.0+934d02058fc32ed0edd6f584549b2efd46f248c9",
+  "identity": {
+    "processId": 30672,
+    "mappedImages": [
+      {
+        "path": "candidate-934d0205-release/KitaoPhotoSelector.exe",
+        "sha256": "9bda3268ce224a02879a71fa9f8a10ee1ef9f8ed317ce6ec2b2d59eeff43daba"
+      },
+      {
+        "path": "candidate-934d0205-release/KitaoPhotoSelector.dll",
+        "sha256": "5e9b225b9c4c6271059b2929d91e21c9a591e71756bb8188be9451c5f1887eb8"
+      },
+      {
+        "path": "candidate-934d0205-release/RAWSelectionAssistant.Core.dll",
+        "sha256": "7f0531928f8c53ea54a62c574f37bc44bd67fd935ec96b8986c640981779211e"
+      }
+    ],
+    "workflowProjectId": "2bafcad6-9461-4c46-8e32-3b178eca14df",
+    "albumId": "8bf4f0c5-4f0b-437b-8277-43390ac47a17",
+    "rows": [
+      {
+        "role": "B",
+        "path": "a7m4-verified/sources/B/FRAME.ARW",
+        "sha256": "142d6b48607724aea500ac64929e9df1ac7de0178065f0e09d6030155ff60eb8",
+        "targetId": "2c6e8655-7201-4a65-b9a7-b6f194f4ccc3",
+        "manualSelected": false
+      },
+      {
+        "role": "A",
+        "path": "a7m4-verified/sources/A/FRAME.ARW",
+        "sha256": "73c79fd9fbd73dff89548b611aaedc3c5a7e3412ec190c23881ea8434ff2214c",
+        "targetId": "cb0830a6-c1eb-4f9c-a81e-8b4fda57be5d",
+        "manualSelected": true
+      }
+    ],
+    "workFile": "a7m4-verified/project.ptstudio.json",
+    "activeTargetId": "2c6e8655-7201-4a65-b9a7-b6f194f4ccc3",
+    "confirmedVersion": "698abf76-8dea-4317-bf5f-0c9796bce395",
+    "confirmedVersionName": "客户送选纹理亮版",
+    "currentMainVersion": "5707db7b-9b89-40da-9ce0-076e21a35e8c",
+    "currentMainVersionName": "摄影师暗版"
+  },
+  "guard": {
+    "appExitCode": 0,
+    "stop": false,
+    "samples": 236,
+    "peakPrivateBytes": 1488302080,
+    "osPeakWorkingSetBytes": 1410428928,
+    "maxGapMs": 69,
+    "elapsedMs": 14734,
+    "endedUtc": "2026-12-10T12:03:33.232+00:00",
+    "serviceExitCode": 1
+  },
+  "appPid": 30672,
+  "appCreated": "2026-12-10T12:03:18.3468309Z",
+  "servicePid": 49048,
+  "serviceCreated": "2026-12-10T12:03:17.6972653Z",
+  "appExitCode": 0,
+  "serviceExitCode": 1,
+  "launchSha256": "c59e530a4f656bf73ab26ae4d96c6c7375de0aff4d2821b3f0ba8209fd77f1a6",
+  "reuseSha256": "1aa664124c018b67dff989c317bfb12a44e0bc54cdf174032b96d32d5b71d0b6",
+  "exitSha256": "36a0012c63360d246876d2cadafd23c55a4c3f258689ea88a232395a9c72698c",
+  "activeRetired": true,
+  "firstOpen": {
+    "run": "e4b6523bca214302bb8eb8732eb3942d",
+    "appPid": 30672,
+    "appCreated": 1796904198.3468308,
+    "servicePid": 49048,
+    "serviceCreated": 1796904197.6972651
+  },
+  "secondOpen": {
+    "run": "e4b6523bca214302bb8eb8732eb3942d",
+    "appPid": 30672,
+    "appCreated": 1796904198.3468308,
+    "servicePid": 49048,
+    "serviceCreated": 1796904197.6972651
+  },
+  "serviceExecutable": "selection-service/PixelTart.SelectionApi.Server.exe",
+  "launcherVerifiedServiceSha256": {
+    "PixelTart.SelectionApi.Server.exe": "b1a44be45f02a974ce6eaa16ec229717bffe2f31bbc276b636dfb6dfc374167a",
+    "PixelTart.SelectionApi.Server.dll": "e9521ff017ea55b7a684c2c40110d4823eea3ab61db7b8d408bcc0b0a6742080"
+  },
+  "legacyShortcuts": [
+    {
+      "name": "打开光镜完整候选.lnk",
+      "sha256BeforeOpen": "4ce50197ae6056fa94e1b55de7453f2560d598d2273a14e724d00b0f7aedee7e",
+      "sha256AfterExit": "4ce50197ae6056fa94e1b55de7453f2560d598d2273a14e724d00b0f7aedee7e"
+    },
+    {
+      "name": "打开光镜 Sony RAW 示例项目.lnk",
+      "sha256BeforeOpen": "8e3cd96bcfc716faab979eb90dedaad3e5b3533574d5578e24c446db7561bdde",
+      "sha256AfterExit": "8e3cd96bcfc716faab979eb90dedaad3e5b3533574d5578e24c446db7561bdde"
+    }
+  ],
+  "sourceReceiptSha256": "da1badc9b19eb360370e13ab46246ee0eee09e625703b5bf05684144349f0d13",
+  "deliveryReceiptSha256": "a688567aa010e887e0d48987d1e03c573317805e86b49177bc55806425294364",
+  "afterLandscapeManualTailExitCode": 0
+}
