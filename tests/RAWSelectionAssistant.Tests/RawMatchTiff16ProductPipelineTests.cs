@@ -3,12 +3,65 @@ using RAWSelectionAssistant.Core.Services.AssetLibrary.VisualAnalysis;
 using RAWSelectionAssistant.Core.Services.Export;
 using RAWSelectionAssistant.Core.Services.Projects;
 using RAWSelectionAssistant.Core.Services.RawToJpeg;
+using System.Runtime.InteropServices;
+using System.Security.Cryptography;
 
 namespace RAWSelectionAssistant.Tests;
 
 [TestClass]
 public sealed class RawMatchTiff16ProductPipelineTests
 {
+    [TestMethod]
+    public async Task NativeUprightMasterSkipsTheManagedRgb48CopyOnSonyRaw()
+    {
+        var fixtureRoot = Environment.GetEnvironmentVariable("KITAO_SONY_UPRIGHT_RAW_FIXTURES");
+        if (string.IsNullOrWhiteSpace(fixtureRoot))
+        {
+            Assert.Inconclusive("Set the authorized Sony RAW fixture root containing A/FRAME.ARW and B/FRAME.ARW.");
+            return;
+        }
+
+        var native = new LibRawDecoder();
+        var oldDecoder = new BufferedLibRawDecoder(native);
+        var oldPipeline = new RawMatchTiff16ProductPipeline(oldDecoder);
+        var directPipeline = new RawMatchTiff16ProductPipeline(native);
+        foreach (var (label, originalOrientation) in new[] { ("A", 1), ("B", 8) })
+        {
+            var input = Path.Combine(fixtureRoot, label, "FRAME.ARW");
+            string expectedHash;
+            long bufferedBytes;
+            int width, height;
+            RawImageMetadata? metadata;
+            var started = GC.GetTotalAllocatedBytes(precise: true);
+            var buffered = await oldPipeline.DecodeUprightFrozenMasterAsync(input);
+            bufferedBytes = GC.GetTotalAllocatedBytes(precise: true) - started;
+            Assert.AreEqual((ushort)originalOrientation, oldDecoder.Metadata!.Orientation);
+            using (var pixels = buffered.Image)
+            {
+                expectedHash = PixelHash(buffered);
+                (width, height, metadata) = (pixels.Width, pixels.Height, pixels.Metadata);
+            }
+
+            started = GC.GetTotalAllocatedBytes(precise: true);
+            var direct = await directPipeline.DecodeUprightFrozenMasterAsync(input);
+            var directBytes = GC.GetTotalAllocatedBytes(precise: true) - started;
+            using var directPixels = direct.Image;
+            Assert.AreEqual(buffered.SourceSha256, direct.SourceSha256);
+            Assert.AreEqual(width, directPixels.Width);
+            Assert.AreEqual(height, directPixels.Height);
+            Assert.AreEqual(metadata, directPixels.Metadata);
+            Assert.AreEqual((ushort)1, directPixels.Orientation);
+            Assert.AreEqual(expectedHash, PixelHash(direct));
+
+            var removedCopy = (long)width * height * 3 * sizeof(ushort);
+            Assert.IsGreaterThan(removedCopy - 4 * 1024 * 1024, bufferedBytes - directBytes);
+            Console.WriteLine($"{label}: orientation {originalOrientation}, {width}x{height}, RGB32 {expectedHash}, managed bytes {bufferedBytes} -> {directBytes}, RGB48 copy {removedCopy}");
+        }
+
+        static string PixelHash(FrozenRawMaster master) =>
+            Convert.ToHexString(SHA256.HashData(MemoryMarshal.AsBytes(master.Image.Rgb32.Span)));
+    }
+
     [TestMethod]
     [DataRow(1)]
     [DataRow(2)]
@@ -217,6 +270,19 @@ public sealed class RawMatchTiff16ProductPipelineTests
             if (EightBit) return Task.FromResult(new RawDecodedImage(8, 8, 24, new byte[8 * 8 * 3], meta));
             var pixels = Enumerable.Range(0, 8 * Height).SelectMany(i => new ushort[] { (ushort)(32769 + i), 29123, 45127 }).ToArray();
             return Task.FromResult(RawDecodedImage.FromRgb48(8, Height, 48, pixels, meta));
+        }
+    }
+
+    private sealed class BufferedLibRawDecoder(LibRawDecoder inner) : IRawDecoder
+    {
+        public RawDecoderCapability GetCapability() => inner.GetCapability();
+        public RawImageMetadata? Metadata { get; private set; }
+
+        public async Task<RawDecodedImage> DecodeAsync(string path, RawToJpegOptions options, CancellationToken token = default)
+        {
+            var image = await inner.DecodeAsync(path, options, token);
+            Metadata = image.Metadata;
+            return image;
         }
     }
 }

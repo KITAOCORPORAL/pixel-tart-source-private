@@ -3,6 +3,8 @@ using MetadataExtractor;
 using MetadataExtractor.Formats.Exif;
 using Sdcb.LibRaw;
 using RAWSelectionAssistant.Core.Models;
+using RAWSelectionAssistant.Core.Services.Color;
+using RAWSelectionAssistant.Core.Services.Projects;
 
 namespace RAWSelectionAssistant.Core.Services.RawToJpeg;
 
@@ -75,7 +77,7 @@ public sealed class LibRawDecoder : IRawDecoder
         if (!RawToJpegDefaults.CandidateRawExtensions.Contains(extension))
             throw new RawDecodeException(ErrorCodeCatalog.UnsupportedFormat, "The selected file is not a candidate RAW format.");
 
-        return Task.Run(() => DecodeCore(fullPath, extension, options, cancellationToken), cancellationToken);
+        return Task.Run(() => DecodeCore(fullPath, extension, options, cancellationToken, viewingEdge: 0, CopyDecodedImage), cancellationToken);
     }
 
     /// <summary>Viewing-only exact sample extraction after unchanged full native development.
@@ -83,10 +85,18 @@ public sealed class LibRawDecoder : IRawDecoder
     public Task<RawDecodedImage> DecodeViewingProxyAsync(string path,int edge,CancellationToken token=default)
     {
         if(edge is <1 or >1600)throw new ArgumentOutOfRangeException(nameof(edge));
-        return Task.Run(()=>DecodeCore(Path.GetFullPath(path),Path.GetExtension(path),new RawToJpegOptions(AutoRotate:false,DecodeMode:RawDecodeMode.ProfessionalDecode),token,edge),token);
+        return Task.Run(()=>DecodeCore(Path.GetFullPath(path),Path.GetExtension(path),new RawToJpegOptions(AutoRotate:false,DecodeMode:RawDecodeMode.ProfessionalDecode),token,edge,CopyDecodedImage),token);
     }
 
-    private RawDecodedImage DecodeCore(string sourcePath, string extension, RawToJpegOptions options, CancellationToken cancellationToken,int viewingEdge=0)
+    internal Task<HighBitDepthImageBuffer> DecodeUprightMasterAsync(string path, CancellationToken token)
+    {
+        var fullPath = Path.GetFullPath(path);
+        var options = new RawToJpegOptions(AutoRotate: false, DecodeMode: RawDecodeMode.ProfessionalDecode);
+        return Task.Run(() => DecodeCore(fullPath, Path.GetExtension(fullPath), options, token, viewingEdge: 0, CopyUprightMaster), token);
+    }
+
+    private T DecodeCore<T>(string sourcePath, string extension, RawToJpegOptions options, CancellationToken cancellationToken,
+        int viewingEdge, Func<ProcessedImage, RawImageMetadata, int, CancellationToken, T> copyPixels)
     {
         cancellationToken.ThrowIfCancellationRequested();
         var before = new FileInfo(sourcePath);
@@ -98,28 +108,9 @@ public sealed class LibRawDecoder : IRawDecoder
         var stage="OpenFile";
         try
         {
-            using var context = RawContext.OpenFile(sourcePath);
-            using var viewingWork=viewingEdge>0?RAWSelectionAssistant.Core.Services.Projects.StudioGlobalResources.ReserveWork(checked((long)context.RawWidth*context.RawHeight*28)):null;
-            var imageParams = context.ImageParams;
-            var otherParams = context.ImageOtherParams;
-            stage="Metadata";var sourceOrientation = viewingEdge>0?ReadViewingOrientation(sourcePath):ReadOrientation(sourcePath);
-            stage="Unpack";context.Unpack();
-            cancellationToken.ThrowIfCancellationRequested();
-            var professional = options.DecodeMode == RawDecodeMode.ProfessionalDecode;
-            stage="DcrawProcess";context.DcrawProcess(output =>
-            {
-                output.HalfSize = false;
-                output.UseCameraWb = options.UseCameraWhiteBalance;
-                output.UseAutoWb = !options.UseCameraWhiteBalance;
-                output.UseCameraMatrix = true;
-                output.OutputColor = LibRawColorSpace.SRGB;
-                output.OutputBps = professional ? 16 : 8;
-                output.OutputTiff = false;
-                output.Interpolation = true;
-                if (!options.AutoRotate) output.UserFlip = 0;
-            });
-            cancellationToken.ThrowIfCancellationRequested();
-            using var processed = context.MakeDcrawMemoryImage();
+            // MakeDcrawMemoryImage owns an independent allocation. Only the processed
+            // image survives Develop; the unpacked sensor and decoder buffers can go.
+            using var processed = Develop(out var metadata);
             if (processed.ImageType != ProcessedImageType.Bitmap || processed.Channels != 3 || (processed.Bits != 8 && processed.Bits != 16))
                 throw new RawDecodeException(ErrorCodeCatalog.DecodeFailed, "The decoder did not return an RGB bitmap with a supported bit depth.");
 
@@ -129,38 +120,22 @@ public sealed class LibRawDecoder : IRawDecoder
             if (processed.Width <= 0 || processed.Height <= 0 || processed.DataSize < required)
                 throw new RawDecodeException(ErrorCodeCatalog.CorruptedImage, "The decoded bitmap is incomplete.");
 
-            int resultWidth=processed.Width,resultHeight=processed.Height;
-            if(viewingEdge>0&&Math.Max(resultWidth,resultHeight)>viewingEdge){var edge=Math.Max(resultWidth,resultHeight);resultWidth=Math.Max(1,(int)Math.Round(resultWidth*viewingEdge/(double)edge));resultHeight=Math.Max(1,(int)Math.Round(resultHeight*viewingEdge/(double)edge));}
-            byte[] pixels;
-            ushort[]? pixels48 = null;
-            if (processed.Bits == 16)
+            cancellationToken.ThrowIfCancellationRequested();
+            var result = copyPixels(processed, metadata, viewingEdge, cancellationToken);
+            try
             {
-                var samples = checked(processed.Width * processed.Height * processed.Channels);
-                if(viewingEdge>0){pixels48=new ushort[resultWidth*resultHeight*3];var original=processed.AsSpan<ushort>();for(int y=0;y<resultHeight;y++){cancellationToken.ThrowIfCancellationRequested();int sy=Math.Min(processed.Height-1,(int)((y+.5)*processed.Height/resultHeight));for(int x=0;x<resultWidth;x++){int sx=Math.Min(processed.Width-1,(int)((x+.5)*processed.Width/resultWidth));original.Slice((sy*processed.Width+sx)*3,3).CopyTo(pixels48.AsSpan((y*resultWidth+x)*3));}}}
-                else pixels48 = processed.AsSpan<ushort>()[..samples].ToArray();
-                pixels = Array.Empty<byte>();
-            }
-            else
-            {
-                pixels = processed.AsSpan<byte>()[..required].ToArray();
-            }
-            DateTimeOffset? capturedAt = otherParams.Timestamp > 0
-                ? DateTimeOffset.FromUnixTimeSeconds(otherParams.Timestamp)
-                : null;
-            var metadata = new RawImageMetadata(
-                NullIfBlank(imageParams.Make), NullIfBlank(imageParams.Model), capturedAt,
-                options.AutoRotate ? (ushort)1 : sourceOrientation, "sRGB");
+                before.Refresh();
+                if (!before.Exists || before.Length != expectedLength || before.LastWriteTimeUtc != expectedModified)
+                    throw new RawDecodeException(ErrorCodeCatalog.SourceChanged, "The RAW source changed during decoding.");
 
-            before.Refresh();
-            if (!before.Exists || before.Length != expectedLength || before.LastWriteTimeUtc != expectedModified)
-                throw new RawDecodeException(ErrorCodeCatalog.SourceChanged, "The RAW source changed during decoding.");
-
-            _verifiedExtensions.TryAdd(extension.ToUpperInvariant(), 0);
-            return new RawDecodedImage(resultWidth, resultHeight,checked(resultWidth*3*bytesPerSample),pixels, metadata)
+                _verifiedExtensions.TryAdd(extension.ToUpperInvariant(), 0);
+                return result;
+            }
+            catch
             {
-                Rgb48Pixels = pixels48, BitsPerChannel = processed.Bits,
-                PixelFormat = processed.Bits == 16 ? "RGB48" : "RGB24"
-            };
+                if (result is IDisposable owned) owned.Dispose();
+                throw;
+            }
         }
         catch (OperationCanceledException) { throw; }
         catch (RawDecodeException) { throw; }
@@ -176,6 +151,78 @@ public sealed class LibRawDecoder : IRawDecoder
             if(stage=="OpenFile"&&ex is LibRawException unsupported&&unsupported.ErrorCode.ToString()=="FileUnsupported")code="RAW_NATIVE_FILE_UNSUPPORTED";
             throw new RawDecodeException(code, "The RAW file could not be decoded safely.", ex){Stage=stage,NativeCode=ex is LibRawException native?(int)native.ErrorCode:null,NativeName=ex is LibRawException named?named.ErrorCode.ToString():null};
         }
+
+        ProcessedImage Develop(out RawImageMetadata metadata)
+        {
+            using var context = RawContext.OpenFile(sourcePath);
+            using var viewingWork = viewingEdge > 0
+                ? StudioGlobalResources.ReserveWork(checked((long)context.RawWidth * context.RawHeight * 28)) : null;
+            var imageParams = context.ImageParams;
+            var otherParams = context.ImageOtherParams;
+            stage = "Metadata";
+            var sourceOrientation = viewingEdge > 0 ? ReadViewingOrientation(sourcePath) : ReadOrientation(sourcePath);
+            DateTimeOffset? capturedAt = otherParams.Timestamp > 0
+                ? DateTimeOffset.FromUnixTimeSeconds(otherParams.Timestamp) : null;
+            metadata = new(NullIfBlank(imageParams.Make), NullIfBlank(imageParams.Model), capturedAt,
+                options.AutoRotate ? (ushort)1 : sourceOrientation, "sRGB");
+
+            stage = "Unpack";
+            context.Unpack();
+            cancellationToken.ThrowIfCancellationRequested();
+            stage = "DcrawProcess";
+            context.DcrawProcess(output =>
+            {
+                output.HalfSize = false;
+                output.UseCameraWb = options.UseCameraWhiteBalance;
+                output.UseAutoWb = !options.UseCameraWhiteBalance;
+                output.UseCameraMatrix = true;
+                output.OutputColor = LibRawColorSpace.SRGB;
+                output.OutputBps = options.DecodeMode == RawDecodeMode.ProfessionalDecode ? 16 : 8;
+                output.OutputTiff = false;
+                output.Interpolation = true;
+                if (!options.AutoRotate) output.UserFlip = 0;
+            });
+            cancellationToken.ThrowIfCancellationRequested();
+            return context.MakeDcrawMemoryImage();
+        }
+    }
+
+    private static HighBitDepthImageBuffer CopyUprightMaster(ProcessedImage processed, RawImageMetadata metadata, int _, CancellationToken token)
+    {
+        if (processed.Bits != 16)
+            throw new RawDecodeException(ErrorCodeCatalog.DecodeFailed, "The camera RAW did not provide genuine 16-bit RGB output.");
+        if (!string.Equals(metadata.ColorSpace, "sRGB", StringComparison.OrdinalIgnoreCase))
+            throw new RawDecodeException(ErrorCodeCatalog.DecodeFailed, "The RAW output color space is not supported by Color Studio.");
+        var count = checked(processed.Width * processed.Height * 3);
+        return RawImageOrientation.ConvertRgb48Upright(processed.Width, processed.Height, processed.AsSpan<ushort>()[..count], metadata, 16, token);
+    }
+
+    private static RawDecodedImage CopyDecodedImage(ProcessedImage processed, RawImageMetadata metadata, int viewingEdge, CancellationToken token)
+    {
+        int width = processed.Width, height = processed.Height;
+        int samples = checked(width * height * 3);
+        if (processed.Bits == 8)
+            return new(width, height, checked(width * 3), processed.AsSpan<byte>()[..samples].ToArray(), metadata);
+
+        var original = processed.AsSpan<ushort>()[..samples];
+        if (viewingEdge == 0)
+            return RawDecodedImage.FromRgb48(width, height, checked(width * 6), original.ToArray(), metadata);
+
+        var scale = Math.Min(1, viewingEdge / (double)Math.Max(width, height));
+        var resultWidth = Math.Max(1, (int)Math.Round(width * scale));
+        var resultHeight = Math.Max(1, (int)Math.Round(height * scale));
+        var pixels = new ushort[checked(resultWidth * resultHeight * 3)];
+        for (var y = 0; y < resultHeight; y++)
+        {
+            token.ThrowIfCancellationRequested();
+            var sy = Math.Min(height - 1, (int)((y + .5) * height / resultHeight));
+            for (var x = 0; x < resultWidth; x++)
+            {
+                var sx = Math.Min(width - 1, (int)((x + .5) * width / resultWidth));
+                original.Slice((sy * width + sx) * 3, 3).CopyTo(pixels.AsSpan((y * resultWidth + x) * 3));
+            }
+        }
+        return RawDecodedImage.FromRgb48(resultWidth, resultHeight, checked(resultWidth * 6), pixels, metadata);
     }
 
     private static string? NullIfBlank(string? value) => string.IsNullOrWhiteSpace(value) ? null : value.Trim();

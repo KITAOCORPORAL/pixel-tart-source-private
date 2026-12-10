@@ -18,6 +18,9 @@ public sealed class RawMatchTiff16ProductPipeline(IRawDecoder decoder)
     private async Task<HighBitDepthImageBuffer> DecodeMasterAsync(string path, bool upright, CancellationToken token)
     {
         if (!IsRaw(path)) throw new RawDecodeException(ErrorCodeCatalog.UnsupportedFormat, "Not a candidate RAW file.");
+        if (upright && decoder is LibRawDecoder native)
+            return await native.DecodeUprightMasterAsync(path, token).ConfigureAwait(false);
+
         var decoded = await decoder.DecodeAsync(path, new RawToJpegOptions(AutoRotate: false, DecodeMode: RawDecodeMode.ProfessionalDecode), token).ConfigureAwait(false);
         if (!decoded.IsProfessionalPrecision || decoded.Channels != 3 || decoded.Rgb48Pixels!.Length != checked(decoded.Width * decoded.Height * 3))
             throw new RawDecodeException(ErrorCodeCatalog.DecodeFailed, "The camera RAW did not provide genuine 16-bit RGB output.");
