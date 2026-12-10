@@ -1,4 +1,4 @@
-import {renderCanvas,renderDocument,renderTextPreview,renderNativeDocumentBlock} from './workbench-editors.js';
+import {cloneWorkbenchData as clone,renderCanvas,renderDocument,renderTextPreview,renderNativeDocumentBlock} from './workbench-editors.js';
 import {fieldShotLabel,renderFieldShot,renderFieldProp} from './workbench-field-details.js';
 import {renderFieldTimeline} from './workbench-field-timeline.js';
 
@@ -9,7 +9,7 @@ const field=(name,value='',tag='input')=>{const n=document.createElement(tag);n.
 const select=(name,options,current)=>{const s=field(name,'','select');for(const [v,label] of options){const o=text('option',label);o.value=v;s.append(o)}s.value=current??options[0]?.[0]??'';return s};
 const labeled=(name,control)=>{const l=text('label',name,'wb-field');l.append(control);return l};
 const row=(...nodes)=>{const r=text('div','','wb-actions');r.append(...nodes.filter(Boolean));return r};
-const p=(s,cls='wb-meta')=>text('p',s,cls), clone=x=>structuredClone(x);
+const p=(s,cls='wb-meta')=>text('p',s,cls);
 const levels={basic:'基础版 · 私人',pro:'专业版 · 私人批注',team:'团队版 · 1+3'};
 const kindNames={doc:'文档',table:'表格',canvas:'自由画布',shots:'镜头清单'};
 const sections=[['方案',[['overview','项目概览','◈'],['brief','文字','字'],['shots','镜头清单与分镜','▤']]],['视觉',[['reference','参考图','▧'],['mood','情绪板','◫'],['lighting','灯位图','✦']]],['执行',[['props','服化道与道具','•'],['gear','设备','•'],['crew','人员','•'],['venue','场地','•'],['schedule','档期','•'],['timeline','当天时间表','•'],['budget','预算','•']]],['资料',[['files','文件','▱'],['document','文档内容','字']]]];
@@ -343,15 +343,55 @@ function copyPropRecord(record){
 // Keep the full resolution viewer separate from the record dialog and its live form.
 function viewPropPhoto(id,trigger){
  const image=asset(id);if(!image)return tell('原图片不可用');
- const dialog=text('dialog','','wb-prop-lightbox'),img=text('img');
- const loading=text('div','','wb-prop-load'),message=text('p'),again=button('重新加载',load),dismiss=button('关闭大图',()=>dialog.close(),'wb-prop-dismiss');
- img.alt=image.name;img.draggable=false;message.setAttribute('role','status');loading.append(message,again);
- dialog.setAttribute('aria-label','原图 · '+image.name);dialog.append(img,loading,dismiss);document.body.append(dialog);
- dialog.onkeydown=e=>{if(e.key==='Escape')e.stopPropagation()};dialog.onclick=e=>{if(e.target===dialog)dialog.close()};dialog.oncancel=e=>{e.preventDefault();dialog.close()};
- dialog.onclose=()=>{dialog.remove();if(trigger.isConnected)trigger.focus({preventScroll:true})};dialog.showModal();dismiss.focus({preventScroll:true});
+ const dialog=text('dialog','','wb-prop-lightbox'), toolbar=text('div','','wb-prop-toolbar');
+ const viewport=text('div','','wb-prop-viewport'), stage=text('div','','wb-prop-stage'), img=text('img');
+ const title=text('strong',image.name), dimensions=text('span','','wb-prop-size');
+ const fitButton=button('适合窗口',()=>setMode('fit')), originalButton=button('原始尺寸',()=>setMode('original'));
+ const dismiss=button('关闭大图',()=>dialog.close(),'wb-prop-dismiss');
+ const loading=text('div','','wb-prop-load'), message=text('p'), again=button('重新加载',load);
+ let lastPosition=null, drag=null;
+
+ dialog.setAttribute('aria-label','原图 · '+image.name);dialog.dataset.mode='fit';
+ title.title=image.name;img.alt=image.name;img.draggable=false;img.hidden=true;
+ fitButton.setAttribute('aria-pressed','true');originalButton.setAttribute('aria-pressed','false');
+ originalButton.title='一个图像像素对应一个 CSS 像素；可滚动、触控板移动或拖动查看局部';
+ viewport.setAttribute('aria-label','图片查看区域');viewport.tabIndex=0;
+ message.setAttribute('role','status');loading.append(message,again);
+ toolbar.append(title,dimensions,fitButton,originalButton,dismiss);
+ stage.append(img);viewport.append(stage,loading);dialog.append(toolbar,viewport);document.body.append(dialog);
+
+ function setMode(next){
+  if(dialog.dataset.mode===next)return;
+  if(next==='fit')lastPosition=[viewport.scrollLeft,viewport.scrollTop];
+  dialog.dataset.mode=next;
+  fitButton.setAttribute('aria-pressed',String(next==='fit'));
+  originalButton.setAttribute('aria-pressed',String(next==='original'));
+  if(next==='original'){
+   const [x,y]=lastPosition||[(viewport.scrollWidth-viewport.clientWidth)/2,(viewport.scrollHeight-viewport.clientHeight)/2];
+   viewport.scrollTo(x,y);
+  }else viewport.scrollTo(0,0);
+  viewport.focus({preventScroll:true}); // Native keyboard, wheel and touchpad scrolling stay inside this view.
+ }
+ img.onpointerdown=e=>{
+  if(dialog.dataset.mode!=='original'||e.pointerType!=='mouse'||e.button!==0)return;
+  e.preventDefault();img.setPointerCapture(e.pointerId);
+  drag={x:e.clientX,y:e.clientY,left:viewport.scrollLeft,top:viewport.scrollTop};
+ };
+ img.onpointermove=e=>{if(drag)viewport.scrollTo(drag.left+drag.x-e.clientX,drag.top+drag.y-e.clientY)};
+ img.onlostpointercapture=()=>{drag=null};
+ dialog.onclick=e=>{if(e.target===dialog||e.target===stage||e.target===viewport)dialog.close()};
+ dialog.onkeydown=e=>{if(e.key==='Escape')e.stopPropagation()};
+ dialog.oncancel=e=>{e.preventDefault();dialog.close()};
+ dialog.onclose=()=>{dialog.remove();if(trigger.isConnected)trigger.focus({preventScroll:true})};
+ dialog.showModal();dismiss.focus({preventScroll:true});
  async function load(){
-  img.hidden=true;loading.hidden=false;again.hidden=true;message.textContent='正在加载原图…';
-  try{const url=await photoUrl(id);if(!url)throw new Error();img.src=url;await img.decode();if(dialog.open){img.hidden=false;loading.hidden=true}}
+  img.hidden=true;loading.hidden=false;again.hidden=true;fitButton.disabled=originalButton.disabled=true;message.textContent='正在加载原图…';
+  try{
+   const url=await photoUrl(id);if(!url)throw new Error();img.src=url;await img.decode();
+   if(!dialog.open)return;
+   img.hidden=false;loading.hidden=true;fitButton.disabled=originalButton.disabled=false;
+   dimensions.textContent=`${img.naturalWidth} × ${img.naturalHeight} px`;
+  }
   catch{if(dialog.open){message.textContent='原图暂不可用';again.hidden=false}}
  }
  void load();

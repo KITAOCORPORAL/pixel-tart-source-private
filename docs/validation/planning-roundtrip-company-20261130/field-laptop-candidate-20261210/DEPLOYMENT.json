@@ -1,0 +1,145 @@
+{
+  "status": "PARTIAL",
+  "branch": "review/planning-field-laptop-20261210",
+  "sourceCommit": "a1a555bc6c69dcebcae2ba0d2f5071a86adc2f98",
+  "isolation": "独立房间副本",
+  "project": "a91cc285-8137-4cb9-9a5a-24d0feda28d9",
+  "document": "e1b7eec1-f197-d6ed-8d7c-87fee0c43a46",
+  "room": "6c310632-0f03-4cea-8671-20cf7b95e542",
+  "sourceRevision": 55,
+  "currentRevision": 64,
+  "newListenerPort": 45810,
+  "memberPackageSha256": "dd33dda7092550b3906095827c69c651351698830939063f87b4a8c329516dbe",
+  "publicLeafSha256": "E0FE0814AB558BF9787A2C56F1E366AA2FCE06F6BD2CF2ACFD116BC2AB5BD1A9",
+  "publicLeafFileIdentityMatchesBEntry": true,
+  "certificateSubject": "CN=Guangjing Planning Share Candidate",
+  "certificateIssuer": "CN=Guangjing Planning Share Candidate",
+  "certificateExpiresUtc": "2027-03-01T08:17:03.0000000Z",
+  "candidateServiceRunning": true,
+  "originalSourceUntouched": true,
+  "copyBeforeEditSha256": "A6D949C39B919CBE6547222AF7249E5B9C1428395EF930925F20BEAD95FA7E02",
+  "sourceAfterReadOnly": "A6D949C39B919CBE6547222AF7249E5B9C1428395EF930925F20BEAD95FA7E02",
+  "ownerAndMemberQA": "已有合成成员席位重用；未签发真实B邀请；B新增席位未消费",
+  "aDefaultTls": "UntrustedRoot; HTTP 000; curl 60",
+  "bDefaultEdge": "PENDING on physical B",
+  "evidence": "A default Edge and controlled exact-certificate QA are separate; direct LAN self-signed leaf matches the prior public laptop package. No trust store/firewall/route change.",
+  "serverDllSha256": "3ad97cfbd234c9e98e55519e26a8800d3defc40c9909690215747af2082f6fa7",
+  "staticFiles": [
+    {
+      "file": "workbench.html",
+      "sha256": "7194625f8d8d4bd1e158e44021a0c5284cd497bfad083199ac8393579ea5606b",
+      "status": 200
+    },
+    {
+      "file": "workbench.js",
+      "sha256": "c6c675ecc386aa1d71249f068d9985c5d91c8b6978529ff279e1fa02f88b964c",
+      "status": 200
+    },
+    {
+      "file": "workbench.css",
+      "sha256": "23301f9b9577023dff3754de15fa4304808ace161f8ab4b7bd621af7d170859c",
+      "status": 200
+    },
+    {
+      "file": "workbench-editors.js",
+      "sha256": "d52f0f6ea5c43ec828d7613f7062d5259e79040105bea2282dcaa65aad8fbec9",
+      "status": 200
+    },
+    {
+      "file": "workbench-editors.css",
+      "sha256": "c32edbd5a0dafa2b92bbe059cb518ec1f69bce42ae66cf3df10798e335b44c5c",
+      "status": 200
+    },
+    {
+      "file": "workbench-field-details.js",
+      "sha256": "03479e2df64d476bf1842aa9ab7cd5e76407c0637203251196588f13dc541339",
+      "status": 200
+    },
+    {
+      "file": "workbench-field-details.css",
+      "sha256": "268234af757123664aaba8a6aef830b31bf73df864eac50be9d086c90cdd3faf",
+      "status": 200
+    },
+    {
+      "file": "workbench-field-timeline.js",
+      "sha256": "b0a99f5090dcb665a53e2e3523568b8f56df487e27d664f7731b63c48c4410f5",
+      "status": 200
+    }
+  ],
+  "hostListenerExactInterfaces": true,
+  "sourceCopyUntouchedAcrossRestart": true,
+  "aDefaultEdge": "net::ERR_CERT_AUTHORITY_INVALID; stopped before join; did not bypass",
+  "publicPackageContainsCredentials": false,
+  "freshMemberInviteIssued": false,
+  "currentQAReusesExistingSyntheticMember": true,
+  "network": "A wired private IPv4 plus loopback only; actual member endpoint remains inside local ZIP",
+  "bSeatReservation": {
+    "activeMembers": 2,
+    "memberSeats": 3,
+    "pendingInvitations": 0,
+    "availableForRealB": 1,
+    "removedOnlyCompletedSyntheticRole": true,
+    "normalOwnerUIReceipt": "FINAL_BROWSER.json",
+    "invitationIssuedForRealB": false
+  },
+  "aOwnerEntry": "打开负责人候选（默认Edge）.cmd",
+  "aMemberEntry": "打开成员加入页（默认Edge）.cmd",
+  "aStartEntry": "启动独立局域网候选.cmd",
+  "aStopEntry": "停止独立局域网候选.cmd",
+  "memberPackageFile": "光镜策划候选-笔记本成员入口-20261210.zip",
+  "portableMemberPackageBytes": 7676,
+  "port": 45810,
+  "defaultBrowserArgumentsHaveNoCertificateExceptions": true,
+  "firewallOrTrustChanged": false,
+  "publicFunnelEnabled": false,
+  "mobileGatewayReused": false,
+  "aDefaultTLSNameMatch": true,
+  "aDefaultTLSLeafFingerprintMatch": true,
+  "sourceIsolatedInstanceStillRunning": true,
+  "roomAuthAndMemberPermissionsUnchanged": true,
+  "notebookSha256": "b2c1856b01b5d72d9d96b37e84763284032d595907e8c800327a207b0e54c49c",
+  "aNormalOwnerLocalEntry": "打开负责人候选（默认Edge）.cmd",
+  "aNormalMemberLocalEntry": "打开成员加入页（默认Edge）.cmd",
+  "launcherTemplate": "../../../../tools/PlanningReview/LanCandidate/manage_host.ps1",
+  "memberPackageBuilder": "../../../../tools/PlanningReview/LanCandidate/build_member_package.py",
+  "portableMemberVerifier": "../../../../tools/PlanningReview/LanCandidate/verify_connection.ps1",
+  "actualDefaultBrowser": "Microsoft Edge 92.0.902.67 default certificate validation, no exception flags",
+  "publicPackageEncoding": {
+    "script": "核验连接.ps1",
+    "encoding": "UTF-8 BOM",
+    "actualWindowsPowerShellVersion": "5.1.19041.5607",
+    "cleanExtractedExecutionExitCode": 3,
+    "meaning": "TCP and name and exact public leaf matched; default chain UntrustedRoot; no bypass"
+  },
+  "packageGeneratorSecurityChecks": {
+    "explicitIfRaise": true,
+    "assertCount": 0,
+    "normalAndOptimizedPythonRejectMalformedEntry": true,
+    "existingZipPreserved": true
+  },
+  "aOwnerUsableLocalEntry": "打开A负责人候选（专用）.cmd",
+  "aOwnerUsableEntrySha256": "434c6c03b5a839114bba451ec9eaf8c6c454193f7a4ce33263cad8e24e3864e5",
+  "aOwnerUsableEntryScope": "A only, validated project/document/room, loopback owner ticket, dedicated Chrome profile, exact approved leaf SPKI; not part of portable member package",
+  "firewallReadOnlyCheck": {
+    "enabledInboundAllowRulesForNewPortOrCurrentExecutable": 0,
+    "wiredInterfaceProfile": "Private",
+    "privateFirewallEnabled": false,
+    "publicFirewallEnabled": true,
+    "defaultInbound": "NotConfigured",
+    "policyChanged": false,
+    "physicalBReachability": "NOT_TESTED"
+  },
+  "aOwnerClickEntryActuallyInvoked": true,
+  "launcherTemplateSha256": "0d7219896f235d8c0c65f75081505c731139cdc2fa6e95adc19c9bc7dc407027",
+  "aOwnerUsableEntryActuallyObserved": {
+    "launchedViaActualCmd": true,
+    "uiAccount": "负责人 A",
+    "uiProject": "秋冬服装型录",
+    "uiPage": "项目概览",
+    "readOnlyUIObservation": true,
+    "privateProfileOnly": true,
+    "targetScope": "loopback exact candidate room; owner one-time ticket consumed normally",
+    "canOpenMemberManager": true
+  },
+  "frozenAssetsMatchAtFinalCheck": true
+}

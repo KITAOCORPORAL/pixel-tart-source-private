@@ -18,7 +18,7 @@
 .wb-workbar svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.2}
 .wb-density{display:flex;align-items:center;gap:7px;white-space:nowrap;font-size:12px;color:var(--muted)}
 .wb-density select{padding:4px 7px;background:#fcfdfb}
-.wb-work :is(.wb-nav,.wb-aside,.wb-resize){position:sticky;top:var(--wb-sticky-top);height:calc(100dvh - var(--wb-sticky-top));grid-row:2;min-width:0}
+.wb-work :is(.wb-nav,.wb-aside,.wb-resize){position:sticky;top:var(--wb-sticky-top);height:calc(100vh - var(--wb-sticky-top));height:calc(100dvh - var(--wb-sticky-top));grid-row:2;min-width:0}
 .wb-work :is(.wb-nav,.wb-aside){display:flex;flex-direction:column;overflow:hidden}
 .wb-nav{grid-column:1;padding:0}
 .wb-project{padding:var(--wb-panel-pad) var(--wb-panel-pad) 11px}
@@ -100,10 +100,20 @@
 .wb-prop-gallery{display:flex;flex-wrap:wrap;gap:9px;min-width:0}.wb-prop-gallery:empty{display:none}
 .wb-prop-thumb{display:grid;place-items:center;width:min(200px,100%);height:160px;padding:2px;overflow:hidden;background:#f3f5ef}
 .wb-prop-thumb img,.wb-table td .wb-prop-thumb img{display:block;width:100%;height:100%;min-height:0;object-fit:contain}
-.wb-prop-lightbox[open]{position:fixed;inset:0;box-sizing:border-box;display:grid;place-items:center;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:48px 12px 12px;border:0;background:#17221af2}
-.wb-prop-lightbox img{display:block;max-width:100%;max-height:calc(100dvh - 60px);width:auto;height:auto;object-fit:contain}
-.wb-prop-lightbox .wb-prop-dismiss{position:absolute;top:8px;right:12px}
-.wb-prop-load{text-align:center;color:#fff}.wb-prop-load p{margin:0 0 8px}
+.wb-prop-lightbox[open]{position:fixed;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr);width:100%;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:10px 16px 16px;border:0;overflow:hidden;background:#142018;color:white}
+.wb-prop-toolbar{display:flex;align-items:center;gap:8px;min-width:0;padding-bottom:8px}
+.wb-prop-toolbar strong{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+.wb-prop-toolbar .wb-prop-size{margin-right:auto;white-space:nowrap;font-size:12px;color:#c5d5c9}
+.wb-prop-toolbar button{flex:none;white-space:nowrap;color:white;background:transparent;border-color:#829488;font-size:13px}
+.wb-prop-toolbar button[aria-pressed=true],.wb-prop-toolbar button:hover:not(:disabled){background:#dceade;color:#193225}
+.wb-prop-viewport{position:relative;min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain}
+.wb-prop-stage{display:grid;place-items:center;width:100%;height:100%}
+.wb-prop-lightbox img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;min-width:0;min-height:0;object-fit:contain;user-select:none}
+.wb-prop-lightbox[data-mode=original] .wb-prop-stage{width:max-content;height:max-content;min-width:100%;min-height:100%}
+.wb-prop-lightbox[data-mode=original] img{max-width:none;max-height:none;cursor:grab}
+.wb-prop-lightbox[data-mode=original] img:active{cursor:grabbing}
+.wb-prop-load{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center}.wb-prop-load p{margin:0 0 8px}
+@media(max-width:590px){.wb-prop-toolbar{flex-wrap:wrap;gap:6px}.wb-prop-toolbar strong{max-width:100%}.wb-prop-toolbar .wb-prop-size{margin-left:auto;margin-right:0}.wb-prop-toolbar .wb-prop-dismiss{margin-left:auto}}
 .wb-prop-strip{margin-block:5px}.wb-prop-strip .wb-actions{flex-wrap:wrap}
 .wb-call-toolbar{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:6px 0 12px}
 .wb-call-toolbar label{display:grid;gap:5px;color:var(--muted);font-size:12px;flex:0 1 32rem;min-width:0}

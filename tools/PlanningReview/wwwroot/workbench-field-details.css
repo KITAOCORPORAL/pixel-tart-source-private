@@ -43,7 +43,7 @@
 .wb-field-shot-links{display:flex;flex-wrap:wrap;gap:7px 18px;min-width:0}
 [data-field-prop] .wb-prop-strip{margin:0;gap:12px}
 [data-field-prop] .wb-prop-gallery{display:flex;flex-wrap:wrap;align-items:flex-start;gap:13px 17px}
-[data-field-prop] .wb-prop-thumb{display:grid;grid-template-rows:clamp(240px,34cqi,300px) auto;grid-template-columns:minmax(0,1fr);justify-items:stretch;gap:7px;width:min(310px,100%);height:auto;padding:7px;background:#f4f4ef;border-color:#e8ebe3}
+[data-field-prop] .wb-prop-thumb{display:grid;grid-template-rows:240px auto;grid-template-rows:clamp(240px,34cqi,300px) auto;grid-template-columns:minmax(0,1fr);justify-items:stretch;gap:7px;width:min(310px,100%);height:auto;padding:7px;background:#f4f4ef;border-color:#e8ebe3}
 [data-field-prop] .wb-prop-thumb img{width:100%;height:100%;min-height:0;object-fit:contain}
 [data-field-prop] .wb-prop-caption{text-align:left;font-size:12px;color:var(--muted);overflow-wrap:anywhere;line-height:1.5}
 .wb-field-project-reference{padding:16px 0;border-top:1px solid var(--line);min-width:0}

@@ -1,5 +1,10 @@
 // Local editors. The service stores plain UTF-16 text and disjoint mark runs, never HTML.
-const id=()=>crypto.randomUUID(), cp=x=>structuredClone(x), clamp=(n,a,b)=>Math.max(a,Math.min(b,n)), num=(v,d)=>Number.isFinite(+v)?+v:d;
+export function cloneWorkbenchData(value){
+ if(typeof structuredClone==='function')return structuredClone(value);
+ // Pages, record drafts and their undo history use the same JSON representation as the service.
+ return value!==null&&typeof value==='object'?JSON.parse(JSON.stringify(value)):value;
+}
+const id=()=>crypto.randomUUID(), cp=cloneWorkbenchData, clamp=(n,a,b)=>Math.max(a,Math.min(b,n)), num=(v,d)=>Number.isFinite(+v)?+v:d;
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=String(text);return n};
 const btn=(label,act,cls='',tip='')=>{const b=el('button',`we-btn ${cls}`,label);b.type='button';b.title=tip||label;b.setAttribute('aria-label',tip||label);b.onmousedown=e=>e.preventDefault();b.onclick=e=>{e.stopPropagation();Promise.resolve(act(e)).catch(err=>console.error(err))};return b};
 const ctrl=(label,node)=>{const l=el('label','we-control');l.append(el('span','',label),node);node.setAttribute('aria-label',label);return l};

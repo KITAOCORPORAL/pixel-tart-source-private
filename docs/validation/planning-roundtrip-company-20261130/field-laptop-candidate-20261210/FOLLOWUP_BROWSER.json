@@ -1,0 +1,116 @@
+{
+  "stage": "followup",
+  "startedUtc": "2026-12-10T10:37:12.531178+00:00",
+  "physicalDevice": "company A desktop",
+  "physicalLaptopB": "NOT_TESTED",
+  "projectId": "a91cc285-8137-4cb9-9a5a-24d0feda28d9",
+  "documentId": "e1b7eec1-f197-d6ed-8d7c-87fee0c43a46",
+  "status": "PASS",
+  "window": {
+    "inner": [
+      902,
+      400
+    ],
+    "outer": [
+      916,
+      494
+    ],
+    "screen": [
+      2560,
+      1440
+    ],
+    "available": [
+      2560,
+      1400
+    ],
+    "devicePixelRatio": 1.5,
+    "visualViewportScale": 1,
+    "documentScrollWidth": 887
+  },
+  "screenshots": [
+    {
+      "file": "media/final-current-nonzero-scroll-return.png",
+      "sha256": "800e016229b7341d1583caa6253f3a96b1f04f4514fb8aa1413eff9401b35be4",
+      "route": "timeline",
+      "scrollY": 172
+    },
+    {
+      "file": "media/edge92-bound-original-size-compatibility.png",
+      "sha256": "044b0591e62a7c239708008826019b07b03837cb5502b3f1ac846119d875c630",
+      "route": "field/prop/7fe8c175-0d2c-6c06-b255-27b12f40481f/2b36c14e-d604-403b-9083-a2dbbf3e29ca",
+      "scrollY": 52.66666793823242
+    }
+  ],
+  "nonzeroScroll": {
+    "before": {
+      "y": 172,
+      "query": "06"
+    },
+    "after": {
+      "y": 172,
+      "route": "timeline",
+      "focus": "call:7535c68f-b293-44cb-89ba-e462314b662d:274553d2-5b3e-4337-9db9-e15e24697b09"
+    },
+    "sourceCallId": "7535c68f-b293-44cb-89ba-e462314b662d"
+  },
+  "edgeCompatibility": {
+    "browserVersion": "92.0.902.67",
+    "certificateValidation": "precise approved candidate SPKI only; compatibility check on A, not default trust",
+    "window": {
+      "inner": [
+        901,
+        840
+      ],
+      "outer": [
+        916,
+        960
+      ],
+      "screen": [
+        2560,
+        1440
+      ],
+      "available": [
+        2560,
+        1400
+      ],
+      "devicePixelRatio": 1.5,
+      "visualViewportScale": 1,
+      "documentScrollWidth": 901
+    },
+    "viewer": {
+      "alt": "面料工艺参考 · 刺绣亚麻领饰｜Cleveland Museum of Art CC0.jpg",
+      "natural": [
+        3400,
+        2662
+      ],
+      "rendered": [
+        3400,
+        2662
+      ],
+      "objectFit": "contain",
+      "containedPhoto": [
+        3400,
+        2662
+      ],
+      "complete": true,
+      "visible": true,
+      "linearScale": 1.0,
+      "sourcePixelsPerDisplayedPixel": 1.0,
+      "viewport": {
+        "client": [
+          836,
+          758
+        ],
+        "scrollExtent": [
+          3400,
+          2662
+        ],
+        "position": [
+          1282,
+          952
+        ]
+      }
+    },
+    "status": "PASS"
+  }
+}

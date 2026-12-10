@@ -1,0 +1,457 @@
+{
+  "stage": "final",
+  "startedUtc": "2026-12-10T10:31:47.294378+00:00",
+  "physicalDevice": "company A desktop",
+  "physicalLaptopB": "NOT_TESTED",
+  "projectId": "a91cc285-8137-4cb9-9a5a-24d0feda28d9",
+  "documentId": "e1b7eec1-f197-d6ed-8d7c-87fee0c43a46",
+  "status": "PASS",
+  "highResolutionAssetId": "edffe9a2-5c95-44d2-a295-1f9de83b47fb",
+  "identities": [
+    {
+      "role": "member",
+      "name": "现场验收成员 B",
+      "revision": 62
+    },
+    {
+      "role": "owner",
+      "name": "负责人 A",
+      "revision": 63
+    }
+  ],
+  "windows": [
+    {
+      "role": "member",
+      "inner": [
+        901,
+        840
+      ],
+      "outer": [
+        916,
+        934
+      ],
+      "screen": [
+        2560,
+        1440
+      ],
+      "available": [
+        2560,
+        1400
+      ],
+      "devicePixelRatio": 1.5,
+      "visualViewportScale": 1,
+      "documentScrollWidth": 901
+    },
+    {
+      "role": "owner",
+      "inner": [
+        901,
+        840
+      ],
+      "outer": [
+        916,
+        934
+      ],
+      "screen": [
+        2560,
+        1440
+      ],
+      "available": [
+        2560,
+        1400
+      ],
+      "devicePixelRatio": 1.5,
+      "visualViewportScale": 1,
+      "documentScrollWidth": 901
+    }
+  ],
+  "assets": [
+    {
+      "role": "member",
+      "id": "edffe9a2-5c95-44d2-a295-1f9de83b47fb",
+      "status": 200,
+      "bytes": 2386921,
+      "sha256": "d3947762930a1df5a5bb55975669889e29ddc2c1023fea364195d8facf34d1f1"
+    },
+    {
+      "role": "owner",
+      "id": "edffe9a2-5c95-44d2-a295-1f9de83b47fb",
+      "status": 200,
+      "bytes": 2386921,
+      "sha256": "d3947762930a1df5a5bb55975669889e29ddc2c1023fea364195d8facf34d1f1"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "media/final-member-item-list.png",
+      "sha256": "e767a558b6abc5068b5c3d8916fbbfe5e183487ac3e5247c5d7b1b8907367151",
+      "route": "field/prop/7fe8c175-0d2c-6c06-b255-27b12f40481f/2b36c14e-d604-403b-9083-a2dbbf3e29ca",
+      "scrollY": 0
+    },
+    {
+      "file": "media/final-member-fit.png",
+      "sha256": "f562fada4f58122e4b2272f4eea64da8c4446440303b0f751ff53edc5f2df647",
+      "route": "field/prop/7fe8c175-0d2c-6c06-b255-27b12f40481f/2b36c14e-d604-403b-9083-a2dbbf3e29ca",
+      "scrollY": 644.6666870117188
+    },
+    {
+      "file": "media/final-member-original-detail.png",
+      "sha256": "9671c59a8a6777085d39649bbc7cc0655a8fb70807a2c8c5184109df1cd7f69a",
+      "route": "field/prop/7fe8c175-0d2c-6c06-b255-27b12f40481f/2b36c14e-d604-403b-9083-a2dbbf3e29ca",
+      "scrollY": 644.6666870117188
+    },
+    {
+      "file": "media/final-member-closed-original-position.png",
+      "sha256": "61128615fb523df9d617dc88e1e756366d1dd4bf18046ba8072d1a86cf1baf0c",
+      "route": "field/prop/7fe8c175-0d2c-6c06-b255-27b12f40481f/2b36c14e-d604-403b-9083-a2dbbf3e29ca",
+      "scrollY": 644.6666870117188
+    },
+    {
+      "file": "media/final-member-returned-call.png",
+      "sha256": "6ee25dcc10190148c58f6e15856c4cee5a219f8c1b7eed5a71f1d6358a137787",
+      "route": "timeline",
+      "scrollY": 0
+    },
+    {
+      "file": "media/final-member-reopened-clothing.png",
+      "sha256": "b41050f52db2c6826bf20520123f82831c27899bfd21a6a0f946513f9567de18",
+      "route": "field/prop/7fe8c175-0d2c-6c06-b255-27b12f40481f/2b36c14e-d604-403b-9083-a2dbbf3e29ca",
+      "scrollY": 0
+    },
+    {
+      "file": "media/final-owner-item-list.png",
+      "sha256": "e767a558b6abc5068b5c3d8916fbbfe5e183487ac3e5247c5d7b1b8907367151",
+      "route": "field/prop/7fe8c175-0d2c-6c06-b255-27b12f40481f/2b36c14e-d604-403b-9083-a2dbbf3e29ca",
+      "scrollY": 0
+    },
+    {
+      "file": "media/final-owner-fit.png",
+      "sha256": "f562fada4f58122e4b2272f4eea64da8c4446440303b0f751ff53edc5f2df647",
+      "route": "field/prop/7fe8c175-0d2c-6c06-b255-27b12f40481f/2b36c14e-d604-403b-9083-a2dbbf3e29ca",
+      "scrollY": 644.6666870117188
+    },
+    {
+      "file": "media/final-owner-original-detail.png",
+      "sha256": "9671c59a8a6777085d39649bbc7cc0655a8fb70807a2c8c5184109df1cd7f69a",
+      "route": "field/prop/7fe8c175-0d2c-6c06-b255-27b12f40481f/2b36c14e-d604-403b-9083-a2dbbf3e29ca",
+      "scrollY": 644.6666870117188
+    },
+    {
+      "file": "media/final-owner-closed-original-position.png",
+      "sha256": "61128615fb523df9d617dc88e1e756366d1dd4bf18046ba8072d1a86cf1baf0c",
+      "route": "field/prop/7fe8c175-0d2c-6c06-b255-27b12f40481f/2b36c14e-d604-403b-9083-a2dbbf3e29ca",
+      "scrollY": 644.6666870117188
+    },
+    {
+      "file": "media/final-owner-returned-call.png",
+      "sha256": "6ee25dcc10190148c58f6e15856c4cee5a219f8c1b7eed5a71f1d6358a137787",
+      "route": "timeline",
+      "scrollY": 0
+    },
+    {
+      "file": "media/final-owner-reopened-clothing.png",
+      "sha256": "b41050f52db2c6826bf20520123f82831c27899bfd21a6a0f946513f9567de18",
+      "route": "field/prop/7fe8c175-0d2c-6c06-b255-27b12f40481f/2b36c14e-d604-403b-9083-a2dbbf3e29ca",
+      "scrollY": 0
+    },
+    {
+      "file": "media/final-synthetic-seat-reserved.png",
+      "sha256": "6d7bacbbdf7fd4df7dccbf64aa4731ba870c93c092c56101a012e08add167d69",
+      "route": "field/prop/7fe8c175-0d2c-6c06-b255-27b12f40481f/2b36c14e-d604-403b-9083-a2dbbf3e29ca",
+      "scrollY": 0
+    }
+  ],
+  "viewerMetrics": [
+    {
+      "role": "member",
+      "list": {
+        "alt": "面料工艺参考 · 刺绣亚麻领饰｜Cleveland Museum of Art CC0.jpg",
+        "natural": [
+          3400,
+          2662
+        ],
+        "rendered": [
+          294.66668701171875,
+          288.97918701171875
+        ],
+        "objectFit": "contain",
+        "containedPhoto": [
+          294.66668701171875,
+          230.70668259564567
+        ],
+        "complete": true,
+        "visible": true
+      },
+      "fit": {
+        "alt": "面料工艺参考 · 刺绣亚麻领饰｜Cleveland Museum of Art CC0.jpg",
+        "natural": [
+          3400,
+          2662
+        ],
+        "rendered": [
+          853.9896240234375,
+          668.625
+        ],
+        "objectFit": "contain",
+        "containedPhoto": [
+          853.9896240234374,
+          668.6236409265854
+        ],
+        "complete": true,
+        "visible": true,
+        "linearScale": 0.25117341883042277,
+        "sourcePixelsPerDisplayedPixel": 3.9813130093799454,
+        "viewport": {
+          "client": [
+            854,
+            775
+          ],
+          "scrollExtent": [
+            854,
+            775
+          ],
+          "position": [
+            0,
+            0
+          ]
+        }
+      },
+      "original": {
+        "alt": "面料工艺参考 · 刺绣亚麻领饰｜Cleveland Museum of Art CC0.jpg",
+        "natural": [
+          3400,
+          2662
+        ],
+        "rendered": [
+          3400,
+          2662
+        ],
+        "objectFit": "contain",
+        "containedPhoto": [
+          3400,
+          2662
+        ],
+        "complete": true,
+        "visible": true,
+        "linearScale": 1.0,
+        "sourcePixelsPerDisplayedPixel": 1.0,
+        "viewport": {
+          "client": [
+            839,
+            760
+          ],
+          "scrollExtent": [
+            3400,
+            2662
+          ],
+          "position": [
+            1280.6666259765625,
+            951.3333129882812
+          ]
+        }
+      },
+      "keyboardPan": {
+        "before": [
+          1280.6666259765625,
+          951.3333129882812
+        ],
+        "after": [
+          1320.6666259765625,
+          1616
+        ]
+      },
+      "wheelPan": [
+        1200.6666259765625,
+        1436
+      ],
+      "imageDragPan": {
+        "before": [
+          1200.6666259765625,
+          1436
+        ],
+        "after": [
+          1300.6666259765625,
+          1506
+        ]
+      },
+      "blankClick": {
+        "point": [
+          19,
+          52
+        ],
+        "target": {
+          "tag": "DIV",
+          "className": "wb-prop-stage",
+          "outsideImage": true
+        }
+      },
+      "sourceReturn": {
+        "route": "timeline",
+        "query": "06",
+        "sourceCallId": "7535c68f-b293-44cb-89ba-e462314b662d",
+        "scrollY": 0,
+        "focus": "call:7535c68f-b293-44cb-89ba-e462314b662d:274553d2-5b3e-4337-9db9-e15e24697b09"
+      },
+      "refreshedRoute": "field/prop/7fe8c175-0d2c-6c06-b255-27b12f40481f/2b36c14e-d604-403b-9083-a2dbbf3e29ca",
+      "imageClickKeepsOpen": true,
+      "blankCloses": true,
+      "escapeCloses": true,
+      "notesPreservedUnsaved": true,
+      "rowReturnPreserved": true,
+      "reopenStillHasImage": true,
+      "viewerReopenedAfterSaving": true,
+      "reopenedAssetCount": 3,
+      "sourceReturnScreenshot": true,
+      "closedImageScreenshot": true
+    },
+    {
+      "role": "owner",
+      "list": {
+        "alt": "面料工艺参考 · 刺绣亚麻领饰｜Cleveland Museum of Art CC0.jpg",
+        "natural": [
+          3400,
+          2662
+        ],
+        "rendered": [
+          294.66668701171875,
+          288.97918701171875
+        ],
+        "objectFit": "contain",
+        "containedPhoto": [
+          294.66668701171875,
+          230.70668259564567
+        ],
+        "complete": true,
+        "visible": true
+      },
+      "fit": {
+        "alt": "面料工艺参考 · 刺绣亚麻领饰｜Cleveland Museum of Art CC0.jpg",
+        "natural": [
+          3400,
+          2662
+        ],
+        "rendered": [
+          853.9896240234375,
+          668.625
+        ],
+        "objectFit": "contain",
+        "containedPhoto": [
+          853.9896240234374,
+          668.6236409265854
+        ],
+        "complete": true,
+        "visible": true,
+        "linearScale": 0.25117341883042277,
+        "sourcePixelsPerDisplayedPixel": 3.9813130093799454,
+        "viewport": {
+          "client": [
+            854,
+            775
+          ],
+          "scrollExtent": [
+            854,
+            775
+          ],
+          "position": [
+            0,
+            0
+          ]
+        }
+      },
+      "original": {
+        "alt": "面料工艺参考 · 刺绣亚麻领饰｜Cleveland Museum of Art CC0.jpg",
+        "natural": [
+          3400,
+          2662
+        ],
+        "rendered": [
+          3400,
+          2662
+        ],
+        "objectFit": "contain",
+        "containedPhoto": [
+          3400,
+          2662
+        ],
+        "complete": true,
+        "visible": true,
+        "linearScale": 1.0,
+        "sourcePixelsPerDisplayedPixel": 1.0,
+        "viewport": {
+          "client": [
+            839,
+            760
+          ],
+          "scrollExtent": [
+            3400,
+            2662
+          ],
+          "position": [
+            1280.6666259765625,
+            951.3333129882812
+          ]
+        }
+      },
+      "keyboardPan": {
+        "before": [
+          1280.6666259765625,
+          951.3333129882812
+        ],
+        "after": [
+          1320.6666259765625,
+          1616
+        ]
+      },
+      "wheelPan": [
+        1200.6666259765625,
+        1436
+      ],
+      "imageDragPan": {
+        "before": [
+          1200.6666259765625,
+          1436
+        ],
+        "after": [
+          1300.6666259765625,
+          1506
+        ]
+      },
+      "blankClick": {
+        "point": [
+          19,
+          52
+        ],
+        "target": {
+          "tag": "DIV",
+          "className": "wb-prop-stage",
+          "outsideImage": true
+        }
+      },
+      "sourceReturn": {
+        "route": "timeline",
+        "query": "06",
+        "sourceCallId": "7535c68f-b293-44cb-89ba-e462314b662d",
+        "scrollY": 0,
+        "focus": "call:7535c68f-b293-44cb-89ba-e462314b662d:274553d2-5b3e-4337-9db9-e15e24697b09"
+      },
+      "refreshedRoute": "field/prop/7fe8c175-0d2c-6c06-b255-27b12f40481f/2b36c14e-d604-403b-9083-a2dbbf3e29ca",
+      "imageClickKeepsOpen": true,
+      "blankCloses": true,
+      "escapeCloses": true,
+      "notesPreservedUnsaved": true,
+      "rowReturnPreserved": true,
+      "reopenStillHasImage": true,
+      "viewerReopenedAfterSaving": true,
+      "reopenedAssetCount": 3,
+      "sourceReturnScreenshot": true,
+      "closedImageScreenshot": true
+    }
+  ],
+  "isolatedLegacySyntheticRoleRemoved": "already removed; not repeated",
+  "memberCapacity": {
+    "used": 2,
+    "total": 3,
+    "pendingInvitations": 0
+  },
+  "physicalBSeatReserved": true
+}

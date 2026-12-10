@@ -1,0 +1,27 @@
+{
+  "stage": "trust",
+  "startedUtc": "2026-12-10T10:37:47.177069+00:00",
+  "physicalDevice": "company A desktop",
+  "physicalLaptopB": "NOT_TESTED",
+  "projectId": "a91cc285-8137-4cb9-9a5a-24d0feda28d9",
+  "documentId": "e1b7eec1-f197-d6ed-8d7c-87fee0c43a46",
+  "status": "BLOCKED",
+  "browserVersion": "92.0.902.67",
+  "certificateValidation": "ordinary Microsoft Edge default validation; no exception flags",
+  "launchIgnoresHttpsErrors": false,
+  "publicLinkHasCredential": false,
+  "firstFailure": "net::ERR_CERT_AUTHORITY_INVALID",
+  "joinFormVisible": false,
+  "screenshots": [
+    {
+      "file": "media/edge-default-error-heading.png",
+      "sha256": "c723b79d44da4353b6e4f7d3362a7b802bdf0d415d9549c184f59206ceaf6cf7",
+      "crop": "#main-message h1"
+    },
+    {
+      "file": "media/edge-default-error-code.png",
+      "sha256": "bfdced024c04546c0b72327273c7af2cb69485cfa51eef3eeae9b362203f82d7",
+      "crop": ".error-code"
+    }
+  ]
+}
