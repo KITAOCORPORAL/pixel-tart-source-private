@@ -1,0 +1,232 @@
+{
+  "localDay": "2026-12-10",
+  "coordinateOrder": "width, height. Exif orientation 8 means rotate 90 degrees counterclockwise for display. Default crop is a camera/file convention distinct from the LibRaw visible area and the product frozen master.",
+  "nativeDecode": {
+    "expectedProductSource": "c50a9ed4",
+    "library": "0.21.1-Release",
+    "sha256": "f500c0732feb21b188d5b52cea05fd824d5b3c8016eb2ca68d8312acc9f914b9"
+  },
+  "referenceDecode": {
+    "engine": "rawpy 0.28.0",
+    "libRaw": [
+      0,
+      22,
+      2
+    ],
+    "parameters": {
+      "half_size": true,
+      "use_camera_wb": true,
+      "user_flip": "default uses RAW orientation"
+    }
+  },
+  "samples": [
+    {
+      "role": "A",
+      "asset": "A/FRAME.ARW",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "catalogId": "6932",
+      "sourceUrl": "https://raw.pixls.us/getfile.php/6932/nice/Sony%20-%20ILCE-7M4%20-%2014bit%20%283:2%29.ARW",
+      "sourceExifUrl": "https://raw.pixls.us/getfile.php/6932/exif/ILCE-7M4_DSC06677_FullFrame-Raw-Compressed.ARW.exif.txt",
+      "catalogDate": "2023-10-19",
+      "catalogNotes": "FullFrame \"raw compressed\" (lossy)",
+      "visual": "Full-frame A7 IV landscape. Canopy at the top, edge of a white facade at the left, beige wall and gate at the bottom, small street sign and light metal gate at the right.",
+      "localFileTags": {
+        "IFD0:Make": "SONY",
+        "IFD1:Make": "SONY",
+        "IFD0:Model": "ILCE-7M4",
+        "IFD1:Model": "ILCE-7M4",
+        "ExifIFD:LensModel": "FE 50mm F2.5 G",
+        "IFD0:Orientation": 1,
+        "IFD1:Orientation": 1,
+        "IFD2:Orientation": 1,
+        "Sony:SonyModelID": 388,
+        "Sony:APS-CSizeCapture": 0,
+        "Sony:Quality": "1 2",
+        "SubIFD:SonyRawFileType": 2,
+        "Sony:RAWFileType": 0,
+        "ExifIFD:FocalLength": 50,
+        "Sony:FocalLength": 50,
+        "ExifIFD:FocalLengthIn35mmFormat": 50,
+        "SubIFD:DefaultCropOrigin": "12 8",
+        "SubIFD:DefaultCropSize": "7008 4672",
+        "Sony:FullImageSize": "7008 4672",
+        "SubIFD:ImageWidth": 7040,
+        "IFD2:ImageWidth": 7008,
+        "SubIFD:ImageHeight": 4688,
+        "IFD2:ImageHeight": 4672,
+        "ExifIFD:ExifImageWidth": 7008,
+        "ExifIFD:ExifImageHeight": 4672,
+        "IFD0:Compression": 6,
+        "SubIFD:Compression": 32767,
+        "IFD1:Compression": 6,
+        "IFD2:Compression": 7,
+        "SubIFD:BitsPerSample": 14,
+        "IFD2:BitsPerSample": "8 8 8",
+        "SubIFD:SamplesPerPixel": 1,
+        "IFD2:SamplesPerPixel": 3,
+        "SubIFD:PhotometricInterpretation": 32803,
+        "IFD2:PhotometricInterpretation": 6
+      },
+      "activeAreaExifTag": null,
+      "defaultCropOriginExifTag": "12 8",
+      "defaultCropSizeExifTag": "7008 4672",
+      "libRawVisibleAndReference": {
+        "sha256": "73c79fd9fbd73dff89548b611aaedc3c5a7e3412ec190c23881ea8434ff2214c",
+        "bytes": 40665088,
+        "rawpySizes": {
+          "raw_height": 4688,
+          "raw_width": 7040,
+          "height": 4688,
+          "width": 7028,
+          "top_margin": 0,
+          "left_margin": 0,
+          "iheight": 4688,
+          "iwidth": 7028,
+          "pixel_aspect": 1.0,
+          "flip": 0,
+          "crop_left_margin": 12,
+          "crop_top_margin": 8,
+          "crop_width": 7008,
+          "crop_height": 4672
+        },
+        "independentHalfSize": [
+          3514,
+          2344
+        ],
+        "independentRgb8Sha256": "1d49589dcb771f2f869aa941290cdc066d47180370c679a8c5c1d59f05acab18",
+        "decoded": {
+          "geometry": [
+            300,
+            200
+          ],
+          "pixelsRgb8Sha256": "5a781ad6bbafbcf4ad39028ba9ced5d1d702af403a814f7eb4282b75b591f90c",
+          "fileSha256": "80d5f27d0c59debd8f691794243662ad3fe8ec622c6cd56bce1f83a1883ab0da"
+        },
+        "reference1024": {
+          "geometry": [
+            1024,
+            683
+          ],
+          "pixelsRgb8Sha256": "111e5aae0da76ca69f8931403db986c5fb57c9a81712a8e621dbd2ee79fb502b",
+          "fileSha256": "25cefcc735e4e3744ae19284ec9e004fc1cdbaee1c3610967d65694a5a04b99f"
+        }
+      },
+      "sha256MatchesCatalog": true,
+      "nativeApi": {
+        "open": 0,
+        "openText": "No error",
+        "unpack": 0,
+        "dcraw_process": 0
+      }
+    },
+    {
+      "role": "B",
+      "asset": "B/FRAME.ARW",
+      "originalFilename": "DSC07126.ARW",
+      "attribution": "Photograph by Ryan Breitkreutz (@ryanbreitkreutz), via Signature Edits (@signatureeditsco). Tonal development and comparisons by Kitao.",
+      "license": "Signature Edits Free RAW Files License",
+      "licenseUrl": "https://www.signatureedits.com/free-raw-license-terms/",
+      "licenseScope": "Free worldwide nonexclusive permission to download, copy, modify, distribute, perform and use the files, including commercial use. Credit appreciated. Do not claim authorship or compile photos to replicate a similar or competing service.",
+      "sourceMetadata": {
+        "type": "ARW",
+        "size": "35 MB",
+        "dimensions": "4688 × 7028",
+        "modified": "May 30, 2024 7:24 pm",
+        "create": "May 30, 2024 7:18 pm"
+      },
+      "galleryLabel": "Tag @ryanbreitkreutz - Free files from @signatureeditsco DSC07126.ARW",
+      "sourceUrl": "https://www.signatureedits.com/free-raw-photos/",
+      "localFileTags": {
+        "IFD0:Make": "SONY",
+        "IFD1:Make": "SONY",
+        "IFD0:Model": "ILCE-7M4",
+        "IFD1:Model": "ILCE-7M4",
+        "ExifIFD:LensModel": "FE 16-35mm F2.8 GM",
+        "IFD0:Orientation": 8,
+        "IFD1:Orientation": 8,
+        "IFD2:Orientation": 8,
+        "Sony:SonyModelID": 388,
+        "Sony:APS-CSizeCapture": 0,
+        "Sony:Quality": "1 0",
+        "SubIFD:SonyRawFileType": 2,
+        "Sony:RAWFileType": 0,
+        "ExifIFD:FocalLength": 24,
+        "Sony:FocalLength": 24,
+        "ExifIFD:FocalLengthIn35mmFormat": 24,
+        "SubIFD:DefaultCropOrigin": "12 8",
+        "SubIFD:DefaultCropSize": "7008 4672",
+        "Sony:FullImageSize": "7008 4672",
+        "SubIFD:ImageWidth": 7040,
+        "IFD2:ImageWidth": 7008,
+        "SubIFD:ImageHeight": 4688,
+        "IFD2:ImageHeight": 4672,
+        "ExifIFD:ExifImageWidth": 7008,
+        "ExifIFD:ExifImageHeight": 4672,
+        "IFD0:Compression": 6,
+        "SubIFD:Compression": 32767,
+        "IFD1:Compression": 6,
+        "IFD2:Compression": 7,
+        "SubIFD:BitsPerSample": 12,
+        "IFD2:BitsPerSample": "8 8 8",
+        "SubIFD:SamplesPerPixel": 1,
+        "IFD2:SamplesPerPixel": 3,
+        "SubIFD:PhotometricInterpretation": 32803,
+        "IFD2:PhotometricInterpretation": 6
+      },
+      "activeAreaExifTag": null,
+      "defaultCropOriginExifTag": "12 8",
+      "defaultCropSizeExifTag": "7008 4672",
+      "libRawVisibleAndReference": {
+        "sha256": "142d6b48607724aea500ac64929e9df1ac7de0178065f0e09d6030155ff60eb8",
+        "bytes": 37109998,
+        "rawpySizes": {
+          "raw_height": 4688,
+          "raw_width": 7040,
+          "height": 4688,
+          "width": 7028,
+          "top_margin": 0,
+          "left_margin": 0,
+          "iheight": 4688,
+          "iwidth": 7028,
+          "pixel_aspect": 1.0,
+          "flip": 5,
+          "crop_left_margin": 12,
+          "crop_top_margin": 8,
+          "crop_width": 7008,
+          "crop_height": 4672
+        },
+        "independentHalfSize": [
+          2344,
+          3514
+        ],
+        "independentRgb8Sha256": "a594042f932947e503bc48d6af1800d33263afad8eb97402adee5da55690f3bb",
+        "decoded": {
+          "geometry": [
+            133,
+            200
+          ],
+          "pixelsRgb8Sha256": "182524212bd11808d0aa1775c75ca69c51ac5c418fb8a78a2ba1dccf8ca04a79",
+          "fileSha256": "734220f1a07e1aaec28da7d4bb928814a60a13b080ccd5fdb3918e2bae9209f2"
+        },
+        "reference1024": {
+          "geometry": [
+            683,
+            1024
+          ],
+          "pixelsRgb8Sha256": "82e47f35a14d0891aa1a6847a33a24de5d796a93fbf6cb96b17710f09e954d21",
+          "fileSha256": "ee035d2e8a0b3079cfe7b48b0404dd0c76975429f01dffbce00b9b55f7f9059f"
+        }
+      },
+      "sha256Source": "Computed from the complete local ARW. The publisher does not list a cryptographic digest.",
+      "nativeApi": {
+        "open": 0,
+        "unpack": 0,
+        "dcraw_process": 0,
+        "openText": "No error"
+      },
+      "visual": "Blue-and-gold temple. The narrow gilded spire touches the upper border. The left dark roof meets the image edge above the gray left balustrade. A tree and a cropped blue ornament appear against the sky at the right edge. The steps, foot of each curving balustrade and the swirl of a gold dress occupy the lower edge and center."
+    }
+  ],
+  "modeCheck": "ExifTool 13.67 read Sony MakerNote APS-CSizeCapture=0 (Off) from each supplied ARW."
+}

@@ -1,0 +1,809 @@
+{
+  "case": "a7m4-acceptance",
+  "scope": "originalWpf",
+  "projectId": "90cef3f7-9ff0-448a-9e55-6b91032c7b22",
+  "photos": {
+    "A": {
+      "targetId": "1c1d81e4-1158-4163-a6ce-4bde669df8f2",
+      "raw": {
+        "rawSHA256": "73c79fd9fbd73dff89548b611aaedc3c5a7e3412ec190c23881ea8434ff2214c",
+        "referenceSHA256": "25cefcc735e4e3744ae19284ec9e004fc1cdbaee1c3610967d65694a5a04b99f",
+        "sourceModel": "ILCE-7M4",
+        "exifOrientation": 1,
+        "sensorRaster": [
+          7040,
+          4688
+        ],
+        "active": [
+          7028,
+          4688
+        ],
+        "cameraDefaultCropOrigin": "12 8",
+        "cameraDefaultCropSize": "7008 4672",
+        "librawDefaultCrop": [
+          7008,
+          4672
+        ],
+        "librawFlip": 0,
+        "uprightActive": [
+          7028,
+          4688
+        ]
+      },
+      "landmarks": "Full-frame A7 IV landscape. Canopy at the top, edge of a white facade at the left, beige wall and gate at the bottom, small street sign and light metal gate at the right.",
+      "attribution": null,
+      "originalViewport": {
+        "label": "A",
+        "checkpoint": "composition-A-fb5cc3a614cd44c68b12ca1a007beff9",
+        "darkroom": {
+          "file": "composition-A-fb5cc3a614cd44c68b12ca1a007beff9-darkroom.png",
+          "elementDip": [
+            964,
+            698
+          ],
+          "fullPhotoDip": [
+            0,
+            27.483779169038144,
+            964,
+            643.0324416619237
+          ],
+          "visiblePhotoDip": [
+            0,
+            27.483779169038144,
+            964,
+            643.0324416619237
+          ],
+          "rasterOriginDip": [
+            0,
+            27
+          ],
+          "pixelSize": [
+            964,
+            644
+          ]
+        },
+        "filmstrip": {
+          "file": "composition-A-fb5cc3a614cd44c68b12ca1a007beff9-filmstrip.png",
+          "elementDip": [
+            72,
+            48
+          ],
+          "fullPhotoDip": [
+            0,
+            0,
+            72,
+            48
+          ],
+          "visiblePhotoDip": [
+            0,
+            0,
+            72,
+            48
+          ],
+          "rasterOriginDip": [
+            0,
+            0
+          ],
+          "pixelSize": [
+            72,
+            48
+          ]
+        },
+        "thumbnailStretch": "Uniform",
+        "thumbnailSource": "composition-A-fb5cc3a614cd44c68b12ca1a007beff9-thumbnail-source.png",
+        "thumbnailSize": [
+          320,
+          213
+        ],
+        "filmstripCapture": "Captured."
+      },
+      "comparisons": {
+        "rawToNeutralDarkroom": {
+          "referenceSize": [
+            1024,
+            683
+          ],
+          "observedSize": [
+            964,
+            643
+          ],
+          "registrationSize": [
+            640,
+            427
+          ],
+          "orientationSize": [
+            160,
+            107
+          ],
+          "allOrientations": {
+            "identity": 0.99938,
+            "leftRight": 0.46201,
+            "topBottom": 0.15772,
+            "rotate90": 0.29642,
+            "rotate180": 0.13865,
+            "rotate270": 0.29913,
+            "transpose": 0.38521,
+            "transverse": 0.30541
+          },
+          "aspectHeightErrorPx": 0.0195,
+          "aspectHeightTolerancePx": 2.1,
+          "edgeOffsetTolerancePx": 1,
+          "edges": {
+            "top": {
+              "referenceRectPx": [
+                310,
+                0,
+                179,
+                90
+              ],
+              "detail": 11.961,
+              "samePosition": 0.991,
+              "best": 0.991,
+              "bestOffsetPx": [
+                0,
+                0
+              ]
+            },
+            "bottom": {
+              "referenceRectPx": [
+                215,
+                337,
+                179,
+                90
+              ],
+              "detail": 4.507,
+              "samePosition": 0.99764,
+              "best": 0.99764,
+              "bestOffsetPx": [
+                0,
+                0
+              ]
+            },
+            "left": {
+              "referenceRectPx": [
+                0,
+                15,
+                134,
+                120
+              ],
+              "detail": 10.194,
+              "samePosition": 0.99705,
+              "best": 0.99705,
+              "bestOffsetPx": [
+                0,
+                0
+              ]
+            },
+            "right": {
+              "referenceRectPx": [
+                506,
+                15,
+                134,
+                120
+              ],
+              "detail": 12.319,
+              "samePosition": 0.98929,
+              "best": 0.98929,
+              "bestOffsetPx": [
+                0,
+                0
+              ]
+            }
+          },
+          "rgb8MeanAbsoluteError": 5.7626,
+          "rgb8AbsErrorP95": 16.0,
+          "checks": {
+            "orientation": true,
+            "aspect": true,
+            "fourEdges": true
+          },
+          "passed": true
+        },
+        "neutralDarkroomToFilmstrip": {
+          "referenceSize": [
+            964,
+            643
+          ],
+          "observedSize": [
+            72,
+            48
+          ],
+          "registrationSize": [
+            72,
+            48
+          ],
+          "orientationSize": [
+            72,
+            48
+          ],
+          "allOrientations": {
+            "identity": 0.98404,
+            "leftRight": 0.53881,
+            "topBottom": 0.1737,
+            "rotate90": 0.34762,
+            "rotate180": 0.16623,
+            "rotate270": 0.33215,
+            "transpose": 0.43351,
+            "transverse": 0.34522
+          },
+          "aspectHeightErrorPx": 0.0249,
+          "aspectHeightTolerancePx": 2.1,
+          "edgeOffsetTolerancePx": 1,
+          "edges": {
+            "top": {
+              "referenceRectPx": [
+                3,
+                0,
+                20,
+                10
+              ],
+              "detail": 14.49,
+              "samePosition": 0.97822,
+              "best": 0.97822,
+              "bestOffsetPx": [
+                0,
+                0
+              ]
+            },
+            "bottom": {
+              "referenceRectPx": [
+                42,
+                38,
+                20,
+                10
+              ],
+              "detail": 13.419,
+              "samePosition": 0.99642,
+              "best": 0.99642,
+              "bestOffsetPx": [
+                0,
+                0
+              ]
+            },
+            "left": {
+              "referenceRectPx": [
+                0,
+                2,
+                15,
+                13
+              ],
+              "detail": 15.483,
+              "samePosition": 0.9829,
+              "best": 0.9829,
+              "bestOffsetPx": [
+                0,
+                0
+              ]
+            },
+            "right": {
+              "referenceRectPx": [
+                57,
+                33,
+                15,
+                13
+              ],
+              "detail": 11.668,
+              "samePosition": 0.9916,
+              "best": 0.9916,
+              "bestOffsetPx": [
+                0,
+                0
+              ]
+            }
+          },
+          "rgb8MeanAbsoluteError": 10.7064,
+          "rgb8AbsErrorP95": 32.0,
+          "checks": {
+            "orientation": true,
+            "aspect": true,
+            "fourEdges": true
+          },
+          "passed": true
+        },
+        "neutralDarkroomToThumbnail": {
+          "referenceSize": [
+            964,
+            643
+          ],
+          "observedSize": [
+            320,
+            213
+          ],
+          "registrationSize": [
+            319,
+            213
+          ],
+          "orientationSize": [
+            160,
+            107
+          ],
+          "allOrientations": {
+            "identity": 0.99542,
+            "leftRight": 0.46012,
+            "topBottom": 0.15872,
+            "rotate90": 0.29938,
+            "rotate180": 0.13977,
+            "rotate270": 0.30098,
+            "transpose": 0.38614,
+            "transverse": 0.30514
+          },
+          "aspectHeightErrorPx": 0.444,
+          "aspectHeightTolerancePx": 2.1,
+          "edgeOffsetTolerancePx": 1,
+          "edges": {
+            "top": {
+              "referenceRectPx": [
+                12,
+                0,
+                89,
+                45
+              ],
+              "detail": 11.469,
+              "samePosition": 0.9895,
+              "best": 0.9895,
+              "bestOffsetPx": [
+                0,
+                0
+              ]
+            },
+            "bottom": {
+              "referenceRectPx": [
+                187,
+                168,
+                89,
+                45
+              ],
+              "detail": 5.773,
+              "samePosition": 0.9959,
+              "best": 0.9959,
+              "bestOffsetPx": [
+                0,
+                0
+              ]
+            },
+            "left": {
+              "referenceRectPx": [
+                0,
+                8,
+                67,
+                60
+              ],
+              "detail": 10.844,
+              "samePosition": 0.99108,
+              "best": 0.99108,
+              "bestOffsetPx": [
+                0,
+                0
+              ]
+            },
+            "right": {
+              "referenceRectPx": [
+                252,
+                8,
+                67,
+                60
+              ],
+              "detail": 11.345,
+              "samePosition": 0.9364,
+              "best": 0.9364,
+              "bestOffsetPx": [
+                0,
+                0
+              ]
+            }
+          },
+          "rgb8MeanAbsoluteError": 11.3939,
+          "rgb8AbsErrorP95": 37.0,
+          "checks": {
+            "orientation": true,
+            "aspect": true,
+            "fourEdges": true
+          },
+          "passed": true
+        }
+      }
+    },
+    "B": {
+      "targetId": "f065d5f2-d8a1-49c7-9ae5-7f11d24ca43e",
+      "raw": {
+        "rawSHA256": "142d6b48607724aea500ac64929e9df1ac7de0178065f0e09d6030155ff60eb8",
+        "referenceSHA256": "ee035d2e8a0b3079cfe7b48b0404dd0c76975429f01dffbce00b9b55f7f9059f",
+        "sourceModel": "ILCE-7M4",
+        "exifOrientation": 8,
+        "sensorRaster": [
+          7040,
+          4688
+        ],
+        "active": [
+          7028,
+          4688
+        ],
+        "cameraDefaultCropOrigin": "12 8",
+        "cameraDefaultCropSize": "7008 4672",
+        "librawDefaultCrop": [
+          7008,
+          4672
+        ],
+        "librawFlip": 5,
+        "uprightActive": [
+          4688,
+          7028
+        ]
+      },
+      "landmarks": "Blue-and-gold temple. The narrow gilded spire touches the upper border. The left dark roof meets the image edge above the gray left balustrade. A tree and a cropped blue ornament appear against the sky at the right edge. The steps, foot of each curving balustrade and the swirl of a gold dress occupy the lower edge and center.",
+      "attribution": "Photograph by Ryan Breitkreutz (@ryanbreitkreutz), via Signature Edits (@signatureeditsco). Tonal development and comparisons by Kitao.",
+      "originalViewport": {
+        "label": "B",
+        "checkpoint": "composition-B-a952c1e4240648919090020fd252ae7b",
+        "darkroom": {
+          "file": "composition-B-a952c1e4240648919090020fd252ae7b-darkroom.png",
+          "elementDip": [
+            964,
+            698
+          ],
+          "fullPhotoDip": [
+            249.20091064314173,
+            0,
+            465.59817871371655,
+            698
+          ],
+          "visiblePhotoDip": [
+            249.20091064314173,
+            0,
+            465.5981787137166,
+            698
+          ],
+          "rasterOriginDip": [
+            249,
+            0
+          ],
+          "pixelSize": [
+            466,
+            698
+          ]
+        },
+        "filmstrip": {
+          "file": "composition-B-a952c1e4240648919090020fd252ae7b-filmstrip.png",
+          "elementDip": [
+            32,
+            48
+          ],
+          "fullPhotoDip": [
+            0,
+            0,
+            32,
+            48
+          ],
+          "visiblePhotoDip": [
+            0,
+            0,
+            32,
+            48
+          ],
+          "rasterOriginDip": [
+            0,
+            0
+          ],
+          "pixelSize": [
+            32,
+            48
+          ]
+        },
+        "thumbnailStretch": "Uniform",
+        "thumbnailSource": "composition-B-a952c1e4240648919090020fd252ae7b-thumbnail-source.png",
+        "thumbnailSize": [
+          213,
+          320
+        ],
+        "filmstripCapture": "Captured."
+      },
+      "comparisons": {
+        "rawToNeutralDarkroom": {
+          "referenceSize": [
+            683,
+            1024
+          ],
+          "observedSize": [
+            466,
+            698
+          ],
+          "registrationSize": [
+            427,
+            640
+          ],
+          "orientationSize": [
+            107,
+            160
+          ],
+          "allOrientations": {
+            "identity": 0.99989,
+            "leftRight": 0.78766,
+            "topBottom": -0.53972,
+            "rotate90": 0.06205,
+            "rotate180": -0.64717,
+            "rotate270": 0.06096,
+            "transpose": -0.09547,
+            "transverse": 0.26298
+          },
+          "aspectHeightErrorPx": 0.6589,
+          "aspectHeightTolerancePx": 2.1,
+          "edgeOffsetTolerancePx": 1,
+          "edges": {
+            "top": {
+              "referenceRectPx": [
+                143,
+                0,
+                120,
+                134
+              ],
+              "detail": 3.719,
+              "samePosition": 0.99673,
+              "best": 0.99673,
+              "bestOffsetPx": [
+                0,
+                0
+              ]
+            },
+            "bottom": {
+              "referenceRectPx": [
+                185,
+                506,
+                120,
+                134
+              ],
+              "detail": 3.78,
+              "samePosition": 0.99017,
+              "best": 0.99017,
+              "bestOffsetPx": [
+                0,
+                0
+              ]
+            },
+            "left": {
+              "referenceRectPx": [
+                0,
+                215,
+                90,
+                179
+              ],
+              "detail": 7.751,
+              "samePosition": 0.99889,
+              "best": 0.99889,
+              "bestOffsetPx": [
+                0,
+                0
+              ]
+            },
+            "right": {
+              "referenceRectPx": [
+                337,
+                310,
+                90,
+                179
+              ],
+              "detail": 8.282,
+              "samePosition": 0.99863,
+              "best": 0.99863,
+              "bestOffsetPx": [
+                0,
+                0
+              ]
+            }
+          },
+          "rgb8MeanAbsoluteError": 3.4426,
+          "rgb8AbsErrorP95": 11.0,
+          "checks": {
+            "orientation": true,
+            "aspect": true,
+            "fourEdges": true
+          },
+          "passed": true
+        },
+        "neutralDarkroomToFilmstrip": {
+          "referenceSize": [
+            466,
+            698
+          ],
+          "observedSize": [
+            32,
+            48
+          ],
+          "registrationSize": [
+            32,
+            48
+          ],
+          "orientationSize": [
+            32,
+            48
+          ],
+          "allOrientations": {
+            "identity": 0.99732,
+            "leftRight": 0.8415,
+            "topBottom": -0.59575,
+            "rotate90": 0.07577,
+            "rotate180": -0.69372,
+            "rotate270": 0.05735,
+            "transpose": -0.11835,
+            "transverse": 0.27735
+          },
+          "aspectHeightErrorPx": 0.0687,
+          "aspectHeightTolerancePx": 2.1,
+          "edgeOffsetTolerancePx": 1,
+          "edges": {
+            "top": {
+              "referenceRectPx": [
+                11,
+                0,
+                9,
+                10
+              ],
+              "detail": 10.783,
+              "samePosition": 0.9601,
+              "best": 0.9601,
+              "bestOffsetPx": [
+                0,
+                0
+              ]
+            },
+            "bottom": {
+              "referenceRectPx": [
+                22,
+                38,
+                9,
+                10
+              ],
+              "detail": 8.621,
+              "samePosition": 0.99087,
+              "best": 0.99087,
+              "bestOffsetPx": [
+                0,
+                0
+              ]
+            },
+            "left": {
+              "referenceRectPx": [
+                0,
+                14,
+                7,
+                13
+              ],
+              "detail": 25.141,
+              "samePosition": 0.99572,
+              "best": 0.99572,
+              "bestOffsetPx": [
+                0,
+                0
+              ]
+            },
+            "right": {
+              "referenceRectPx": [
+                25,
+                16,
+                7,
+                13
+              ],
+              "detail": 26.222,
+              "samePosition": 0.99122,
+              "best": 0.99122,
+              "bestOffsetPx": [
+                0,
+                0
+              ]
+            }
+          },
+          "rgb8MeanAbsoluteError": 8.5278,
+          "rgb8AbsErrorP95": 30.0,
+          "checks": {
+            "orientation": true,
+            "aspect": true,
+            "fourEdges": true
+          },
+          "passed": true
+        },
+        "neutralDarkroomToThumbnail": {
+          "referenceSize": [
+            466,
+            698
+          ],
+          "observedSize": [
+            213,
+            320
+          ],
+          "registrationSize": [
+            213,
+            319
+          ],
+          "orientationSize": [
+            107,
+            160
+          ],
+          "allOrientations": {
+            "identity": 0.99956,
+            "leftRight": 0.7876,
+            "topBottom": -0.53878,
+            "rotate90": 0.06291,
+            "rotate180": -0.64682,
+            "rotate270": 0.06106,
+            "transpose": -0.09683,
+            "transverse": 0.26459
+          },
+          "aspectHeightErrorPx": 0.9571,
+          "aspectHeightTolerancePx": 2.1,
+          "edgeOffsetTolerancePx": 1,
+          "edges": {
+            "top": {
+              "referenceRectPx": [
+                71,
+                0,
+                60,
+                67
+              ],
+              "detail": 4.888,
+              "samePosition": 0.99667,
+              "best": 0.99667,
+              "bestOffsetPx": [
+                0,
+                0
+              ]
+            },
+            "bottom": {
+              "referenceRectPx": [
+                114,
+                252,
+                60,
+                67
+              ],
+              "detail": 4.995,
+              "samePosition": 0.99046,
+              "best": 0.99046,
+              "bestOffsetPx": [
+                0,
+                0
+              ]
+            },
+            "left": {
+              "referenceRectPx": [
+                0,
+                107,
+                45,
+                89
+              ],
+              "detail": 10.236,
+              "samePosition": 0.99675,
+              "best": 0.99675,
+              "bestOffsetPx": [
+                0,
+                0
+              ]
+            },
+            "right": {
+              "referenceRectPx": [
+                168,
+                155,
+                45,
+                89
+              ],
+              "detail": 10.138,
+              "samePosition": 0.99634,
+              "best": 0.99634,
+              "bestOffsetPx": [
+                0,
+                0
+              ]
+            }
+          },
+          "rgb8MeanAbsoluteError": 6.126,
+          "rgb8AbsErrorP95": 20.0,
+          "checks": {
+            "orientation": true,
+            "aspect": true,
+            "fourEdges": true
+          },
+          "passed": true
+        }
+      }
+    }
+  },
+  "failures": [],
+  "passed": true
+}

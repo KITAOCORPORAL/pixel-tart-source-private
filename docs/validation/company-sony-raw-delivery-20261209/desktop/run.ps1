@@ -3,6 +3,12 @@ $ErrorActionPreference='Stop'
 if(Test-Path $Root){throw 'Fresh root required'}
 foreach($n in 'runtime','runtime-local','runtime-temp','private','reference','sources/A','sources/B'){ New-Item -ItemType Directory -Path (Join-Path $Root $n) -Force | Out-Null }
 foreach($n in 'A','B'){ Copy-Item (Join-Path $Sources "$n/FRAME.ARW") (Join-Path $Root "sources/$n/FRAME.ARW");Copy-Item (Join-Path $Sources "$n-decoded.png") (Join-Path $Root "reference/$n-decoded.png") }
+if ($env:SONY_COMPOSITION -eq '1') {
+    foreach ($n in 'A','B') {
+        $larger = Join-Path $Sources "$n-reference1024.png"
+        if (Test-Path -LiteralPath $larger -PathType Leaf) { Copy-Item -LiteralPath $larger -Destination (Join-Path $Root "reference/$n-reference1024.png") }
+    }
+}
 $env:DOTNET_ROOT=Split-Path (Get-Command $Sdk).Source
 $observer=Join-Path $PSScriptRoot 'observer/PhotoObserver.csproj'
 & $Sdk build $observer -c Release --artifacts-path "$Root/observer-build" -o "$Root/observer" -p:NuGetAudit=false --nologo

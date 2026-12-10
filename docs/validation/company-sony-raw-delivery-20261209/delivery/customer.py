@@ -2,7 +2,7 @@
 The browser only confirms the card whose converted preview matches B's reference.
 """
 from __future__ import annotations
-import argparse, hashlib, io, json, base64, sys
+import argparse, hashlib, io, json, base64, os, sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from pixels import display, difference, output_image, texture
@@ -26,6 +26,31 @@ def digest(image):
 def source_digest(path: Path):
     with path.open("rb") as file:
         return hashlib.file_digest(file,"sha256").hexdigest()
+
+
+def capture_locked_card(page, case, label, asset_id, response):
+    # This screenshot includes the letterboxing imposed by the real page's CSS.
+    # Save the actual response separately so that layout and JPEG compression can be measured independently.
+    directory = case / 'composition'
+    directory.mkdir(exist_ok=True)
+    check = page.locator(f'input[data-asset-id="{asset_id}"]')
+    card = page.locator('article.card').filter(has=check)
+    image = card.locator('img')
+    image.evaluate('img => img.decode()')
+    geometry = image.evaluate('''img => {
+        const r = img.getBoundingClientRect(), style = getComputedStyle(img);
+        const c = img.closest('article').getBoundingClientRect();
+        return {imageBox: [r.x,r.y,r.width,r.height],cardBox: [c.x,c.y,c.width,c.height],
+            natural: [img.naturalWidth,img.naturalHeight], fit: style.objectFit, position: style.objectPosition,
+            border: [style.borderLeftWidth,style.borderTopWidth,style.borderRightWidth,style.borderBottomWidth],
+            padding: [style.paddingLeft,style.paddingTop,style.paddingRight,style.paddingBottom],
+            deviceScale: window.devicePixelRatio};
+    }''')
+    geometry.update(label=label, imageId=asset_id, selected=check.is_checked(), locked=check.is_disabled())
+    image.screenshot(path=str(directory / f'{label}-browser-element.png'), scale='css')
+    card.screenshot(path=str(directory / f'{label}-browser-card.png'), scale='css')
+    (directory / f'{label}-browser-response.jpg').write_bytes(response.body())
+    (directory / f'{label}-browser-geometry.json').write_text(json.dumps(geometry, indent=2)+'\n', encoding='utf-8')
 
 
 def reference(case: Path, label: str):
@@ -112,6 +137,10 @@ def customer(case: Path, chrome: Path, endpoint: str):
             expect(checks.nth(b)).to_be_checked()
             expect(checks.nth(b)).to_be_disabled()
             expect(checks.nth(a)).not_to_be_checked()
+            if os.environ.get('SONY_COMPOSITION') == '1':
+                for label, index in (('A', a), ('B', b)):
+                    asset_id = rows[index]['imageId']
+                    capture_locked_card(page, case, label, asset_id, previews[asset_id])
             report = {"browser": browser.version, "realPhone": False, "productUIConfirmation": True,
                       "locked": True, "endpoint": endpoint, "rawSources": {
                           "A": {"path": str(raw_a), "sha256": source_digest(raw_a)},
