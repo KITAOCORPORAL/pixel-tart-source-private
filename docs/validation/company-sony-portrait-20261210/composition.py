@@ -175,6 +175,20 @@ def delivery_file(path, source_hash, version, kind, confirmed_target=None):
                 adjustmentFingerprint=recipe['AdjustmentFingerprint'], **info)
 
 
+def compare_baseline_encoder(report, tiff, jpeg):
+    # Independent projects assign new edit IDs. Match both the original ARW and all
+    # bytes of the encoder's rendered TIFF input, including its dimensions and ICC.
+    baseline = one((image for image in report['images']
+                    if image['raw'].lower() == tiff['sourceHash'] and image['input'].lower() == tiff['fileSHA256']),
+                   'matching RAW and rendered TIFF in the baseline JPEG replay')
+    expected = baseline['output']
+    checks = dict(fileBytes=expected['jpeg'] == jpeg['fileSHA256'], fullDecodedRGB=expected['rgb'] == jpeg['nativeRGB'],
+                  icc=expected['icc'] == jpeg['iccSHA256'], orientation=expected['orientation'] == jpeg['orientation'],
+                  dimensions=expected['size'] == jpeg['size'])
+    return dict(rawSHA256=baseline['raw'], encodedInputTiffSHA256=baseline['input'],
+                baselineVersion=baseline['version'], baselineOutput=expected, checks=checks, passed=all(checks.values()))
+
+
 def raw_reference(case, record):
     label = record['role']
     data = record['libRawVisibleAndReference']
@@ -249,9 +263,10 @@ def surface_comparison(reference, observed, snapshot):
                 reason=snapshot['composition'].get('filmstripCapture', 'The visible photo was not captured.'))
 
 
-def verify(case, out, sources, *, wpf_only=False, jpeg=None, jpeg_a=None, titles=None):
+def verify(case, out, sources, *, wpf_only=False, jpeg=None, jpeg_a=None, titles=None, jpeg_baseline=None):
     captures = case/'composition'
     source_info = read(sources)
+    encoder = read(jpeg_baseline) if jpeg_baseline else None
     delivery = read(case/('initial-work.json' if wpf_only else 'before-send.json'))
     if not wpf_only:
         ws = read(case/'runtime/OnlineSelection/workspace.json')
@@ -309,6 +324,8 @@ def verify(case, out, sources, *, wpf_only=False, jpeg=None, jpeg_a=None, titles
         if label == 'B':
             require(jpeg_output['adjustmentFingerprint'] == output['adjustmentFingerprint'], 'Different frozen JPEG/TIFF recipe')
         checks['finalJpeg'] = comparison(actual, rgb(jpeg_path))
+        if encoder:
+            checks['jpegAgainstBaselineEncoder'] = compare_baseline_encoder(encoder, output, jpeg_output)
         title = (titles or {}).get(label) or geometry['sourceModel']
         rows.append((label,title,[window, client, actual], output['size'], credit))
         finding.update(file=output, jpeg=jpeg_output, finalViewport=snapshot['composition'], customerGeometry=layout,
@@ -332,8 +349,9 @@ if __name__=='__main__':
     parser.add_argument('--wpf-only',action='store_true',help='Only verify the original filmstrip and darkroom against the independent RAW')
     parser.add_argument('--jpeg',type=Path,help='Ordinary B confirmation JPEG with its receipt')
     parser.add_argument('--jpeg-a',type=Path);parser.add_argument('--title-a');parser.add_argument('--title-b')
+    parser.add_argument('--jpeg-baseline',type=Path,help='Optional paired encoder replay using the same RAWs and rendered TIFFs')
     args=parser.parse_args()
     if not args.wpf_only and not (args.jpeg and args.jpeg_a):
         parser.error('end-to-end comparisons require --jpeg and --jpeg-a')
     verify(args.case.resolve(strict=True),args.output,args.sources,wpf_only=args.wpf_only,jpeg=args.jpeg,jpeg_a=args.jpeg_a,
-           titles={'A':args.title_a,'B':args.title_b})
+           jpeg_baseline=args.jpeg_baseline,titles={'A':args.title_a,'B':args.title_b})
