@@ -11,7 +11,9 @@ sys.path.insert(0, str(DELIVERY_SCRIPTS))
 from pixels import digest, native, output_image
 
 LIMIT = 2 ** 31
-EXPORTS = ('approved-control', 'current-main', 'first', 'reopen-main', 'second', 'a-control', 'manual-customer')
+TIFF_EXPORTS = ('approved-control', 'current-main', 'first', 'reopen-main', 'second', 'a-control', 'manual-customer')
+JPEG_EXPORTS = ('jpeg-confirmed', 'jpeg-a')
+EXPORTS = TIFF_EXPORTS + JPEG_EXPORTS
 
 
 def read(path):
@@ -35,8 +37,8 @@ def action_times(case):
         return result
     lines = [line.split(' ', 1) for line in log.read_text(encoding='utf-8-sig').splitlines() if ' ' in line]
 
-    def first(marker):
-        return next((time(stamp) for stamp, message in lines if message.startswith(marker)), None)
+    def first(marker, *, exact=False):
+        return next((time(stamp) for stamp, message in lines if (message == marker if exact else message.startswith(marker))), None)
 
     start = first('visible command: PhotoSendOnlineSelection')
     prepared = first('invoke 上传 / 重试代理')
@@ -44,12 +46,16 @@ def action_times(case):
         result['sendPreparation'] = dict(fromUtc=start.isoformat(), toUtc=prepared.isoformat(),
                                          elapsedMs=(prepared - start).total_seconds() * 1000)
     for slot in EXPORTS:
-        picked = first('verified path accepted: ' + slot)
+        picked = first('verified path accepted: ' + slot, exact=True)
         receipt = case / f'{slot}-receipt.json'
         if picked and receipt.exists():
-            committed = time(read(receipt)['CompletedAt'])
+            output = read(receipt)
+            committed = time(output['CompletedAt'])
             result[slot] = dict(fromUtc=picked.isoformat(), toUtc=committed.isoformat(),
-                                elapsedMs=(committed - picked).total_seconds() * 1000)
+                                elapsedMs=milliseconds(committed - picked),
+                                receipt=receipt.name, output=Path(output['OutputPath']).name)
+        elif picked:
+            result[slot] = dict(fromUtc=picked.isoformat(), completed=False)
     return result
 
 
@@ -107,7 +113,7 @@ def summarize_case(case):
     processes = {label: summarize_process(case, label, launch, exit) for label, (launch, exit) in exits(case).items()}
     first_frame = case / 'raw-entry.json'
     first_frame = read(first_frame) if first_frame.exists() else {}
-    files = {slot: output_image(case / slot) for slot in EXPORTS if (case / slot).is_dir()}
+    files = {slot: output_image(case / slot) for slot in TIFF_EXPORTS if (case / slot).is_dir()}
     return dict(directory=str(case), processRuns=processes,
                 firstPreviewMs={k: first_frame[k] for k in ('scanToFrameMs', 'editToFrameMs') if k in first_frame},
                 actionTimes=action_times(case),
@@ -133,10 +139,16 @@ def summarize_profile(case):
     preview = None if frame is None else dict(
         path=frame.get('targetPath'), displayGeometry=frame.get('originalSize'), sourceGeometry=frame.get('viewSourceSize'),
         fileLastModifiedUtc=datetime.fromtimestamp(raw_snapshot.stat().st_mtime, timezone.utc).isoformat())
+    jpeg_intermediates = []
+    for folder in JPEG_EXPORTS:
+        for path in sorted((case / folder).glob('*.rendered.tif')):
+            side = path.with_name(path.name.removesuffix('.rendered.tif'))
+            jpeg_intermediates.append(dict(path=path.relative_to(case).as_posix(), bytes=path.stat().st_size,
+                                           sha256=digest(path), companionStageBytes=side.stat().st_size if side.is_file() else None))
     return dict(directory=str(case), processRuns=process_runs, actionTimes=action_times(case),
                 originals={name: digest(case / 'sources' / name / 'FRAME.ARW') for name in 'AB'},
                 firstPreviewMs={k: first_frame[k] for k in ('scanToFrameMs', 'editToFrameMs') if k in first_frame},
-                firstRecordedDrawing=preview)
+                firstRecordedDrawing=preview, jpegIntermediates=jpeg_intermediates)
 
 
 def compact_process(case, label, launch, summary):
@@ -199,6 +211,46 @@ def profile_evidence(cases):
                 imageScope='The observer records weakly identified target/editor holders on changes. Age is measured from the last recorded change. A repeated backing object is listed once with all owners. Transient native codec buffers, WPF intermediary allocations, render scratch, and objects awaiting GC are outside this inventory.')
 
 
+def concise_profile(cases):
+    evidence = profile_evidence(cases)
+    evidence['stageColumns'] = ['action', 'firstGuardMs', 'lastGuardMs', 'sampledPrivatePeakBytes',
+                                'observedWorkingSetPeakBytes', 'newWindowsWorkingSetHighWaterBytes']
+    evidence['stageOffsets'] = 'Times are rounded guard sample boundaries relative to the process launch UTC.'
+    for case in cases.values():
+        for process in case['processRuns'].values():
+            phases = process.pop('phases')
+            peak_name = process['exit']['sampledPrivatePeakPhase']
+            peak = phases[peak_name]
+            launch = time(process['launchUtc'])
+            process['privatePeakUtc'] = peak['privatePeakUtc']
+            if 'inProcessAtPrivatePeak' in peak:
+                process['inProcessAtPrivatePeak'] = peak['inProcessAtPrivatePeak']
+            if 'lastChangedImageState' in peak:
+                process['lastChangedImageState'] = peak['lastChangedImageState']
+            process['stages'] = [
+                [name, round(milliseconds(time(phase['startUtc']) - launch)), round(milliseconds(time(phase['endUtc']) - launch)),
+                 phase['privatePeakBytes'], phase['maxSampledWorkingSetBytes'], phase['newOsWorkingSetHighWaterBytes']]
+                for name, phase in phases.items()]
+    final = cases.get('a7m4-final')
+    if final:
+        order = ('fresh', 'grade', 'reopen', 'manual-tail', 'customer-jpeg', 'control-jpeg')
+        if final['processRuns'].keys() != set(order):
+            raise ValueError('The final desktop run is missing a required complete process')
+        runs = [final['processRuns'][label] for label in order]
+        if any(run['exit']['exitCode'] != 0 or run['exit']['guardStop'] for run in runs):
+            raise ValueError('The final desktop run has a guard stop or abnormal exit')
+        if len({run['pid'] for run in runs}) != len(order) or len({run['version'] for run in runs}) != 1:
+            raise ValueError('The final desktop run requires six independent processes from one package')
+        starts = [time(run['launchUtc']) for run in runs]
+        if starts != sorted(starts) or [run['resume'] for run in runs] != [False, True, True, True, True, True]:
+            raise ValueError('The final desktop run does not have the expected cold and reopen ordering')
+        if any(slot not in final['actionTimes'] or 'receipt' not in final['actionTimes'][slot] for slot in EXPORTS):
+            raise ValueError('The final desktop run is missing an export receipt')
+        if final['originals'] != cases.get('a7m4-baseline', final)['originals']:
+            raise ValueError('The final desktop run does not use the A7M4 reference files')
+    return evidence
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--reference', type=Path)
@@ -208,6 +260,7 @@ def main():
     parser.add_argument('--after-package', type=Path)
     parser.add_argument('--case', action='append', nargs=2, metavar=('LABEL', 'DIRECTORY'), type=str,
                         help='Summarize a completed or stopped desktop replay. May be repeated.')
+    parser.add_argument('--compact', action='store_true', help='Use one short row per stage and retain image inventory at each process peak.')
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     if args.case:
@@ -216,20 +269,22 @@ def main():
         cases = {label: summarize_profile(Path(directory)) for label, directory in args.case}
         if len(cases) != len(args.case):
             parser.error('case labels must be unique')
-        evidence = profile_evidence(cases)
+        evidence = concise_profile(cases) if args.compact else profile_evidence(cases)
         args.output.write_text(json.dumps(evidence, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
         return
 
     if not all((args.reference, args.baseline, args.after, args.baseline_package, args.after_package)):
         parser.error('horizontal parity requires --reference, --baseline, --after and both package directories')
+    if args.compact:
+        parser.error('--compact applies to --case reports')
     cases = {label: summarize_case(getattr(args, label)) for label in ('reference', 'baseline', 'after')}
     for label, case in cases.items():
-        if len(case['tiff']) != len(EXPORTS) or case['originals'] != cases['reference']['originals']:
+        if len(case['tiff']) != len(TIFF_EXPORTS) or case['originals'] != cases['reference']['originals']:
             raise ValueError(f'{label} is missing the complete seven-output replay on the two reference files')
         guards = [item['exit'] for item in case['processRuns'].values()]
         if any(exit['ExitCode'] != 0 or exit['stop'] or max(exit['peakPrivateBytes'], exit['osPeakWorkingSetBytes']) > LIMIT for exit in guards):
             raise ValueError(f'{label} has an incomplete process or a guard stop')
-        for slot in EXPORTS:
+        for slot in TIFF_EXPORTS:
             expected = cases['reference']['tiff'][slot]
             actual = case['tiff'][slot]
             if any(actual[key] != expected[key] for key in ('fileSha256', 'nativeRGB', 'iccSHA256', 'orientation', 'size', 'format', 'bitDepth')):

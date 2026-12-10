@@ -1,0 +1,3345 @@
+{
+  "guardBytes": 2147483648,
+  "processScope": "ordinary desktop EXE only",
+  "cases": {
+    "full08": {
+      "directory": "E:\\Kitao-IsolatedRuns\\company-sony-raw-delivery-20261209\\full08",
+      "processRuns": {
+        "fresh": {
+          "pid": 39212,
+          "version": "2.3.0+c50a9ed41d790ce1600ff3a47975a5da191865dd",
+          "resume": false,
+          "launchUtc": "2026-12-09T10:21:39.457137+00:00",
+          "exit": {
+            "exitCode": 0,
+            "guardStop": false,
+            "sampledPrivatePeakBytes": 1363058688,
+            "osPeakWorkingSetBytes": 1369915392,
+            "sampledPrivatePeakPhase": "startup",
+            "osPeakWorkingSetPhase": "startup",
+            "sampledPrivateHeadroomBytes": 784424960,
+            "workingSetHeadroomBytes": 777568256
+          },
+          "privatePeakUtc": "2026-12-09T10:22:21.508137+00:00",
+          "stages": [
+            [
+              "startup",
+              14,
+              53765,
+              1363058688,
+              null,
+              1369915392
+            ]
+          ]
+        },
+        "grade": {
+          "pid": 50072,
+          "version": "2.3.0+c50a9ed41d790ce1600ff3a47975a5da191865dd",
+          "resume": true,
+          "launchUtc": "2026-12-09T10:22:33.464106+00:00",
+          "exit": {
+            "exitCode": 0,
+            "guardStop": false,
+            "sampledPrivatePeakBytes": 2122248192,
+            "osPeakWorkingSetBytes": 2001268736,
+            "sampledPrivatePeakPhase": "export first",
+            "osPeakWorkingSetPhase": "export first",
+            "sampledPrivateHeadroomBytes": 25235456,
+            "workingSetHeadroomBytes": 146214912
+          },
+          "privatePeakUtc": "2026-12-09T10:25:25.770106+00:00",
+          "stages": [
+            [
+              "startup",
+              5,
+              29949,
+              1831182336,
+              null,
+              1642663936
+            ],
+            [
+              "delivery lower half first",
+              30012,
+              39138,
+              1831231488,
+              null,
+              1642803200
+            ],
+            [
+              "export approved-control",
+              39202,
+              61478,
+              1870708736,
+              null,
+              1680211968
+            ],
+            [
+              "publish selected ARW edits",
+              61540,
+              93571,
+              2015367168,
+              null,
+              1842339840
+            ],
+            [
+              "sync customer confirmation",
+              93633,
+              112960,
+              1733672960,
+              null,
+              null
+            ],
+            [
+              "create photographer dark main from confirmed bright variant",
+              113020,
+              138952,
+              2091741184,
+              null,
+              1993588736
+            ],
+            [
+              "export current-main",
+              139016,
+              160433,
+              2113449984,
+              null,
+              1994272768
+            ],
+            [
+              "export first",
+              160495,
+              176026,
+              2122248192,
+              null,
+              2001268736
+            ]
+          ]
+        },
+        "manual-tail": {
+          "pid": 46324,
+          "version": "2.3.0+c50a9ed41d790ce1600ff3a47975a5da191865dd",
+          "resume": true,
+          "launchUtc": "2026-12-09T10:26:26.313676+00:00",
+          "exit": {
+            "exitCode": 0,
+            "guardStop": false,
+            "sampledPrivatePeakBytes": 1364287488,
+            "osPeakWorkingSetBytes": 1358172160,
+            "sampledPrivatePeakPhase": "startup",
+            "osPeakWorkingSetPhase": "export manual-customer",
+            "sampledPrivateHeadroomBytes": 783196160,
+            "workingSetHeadroomBytes": 789311488
+          },
+          "privatePeakUtc": "2026-12-09T10:26:34.381676+00:00",
+          "stages": [
+            [
+              "startup",
+              13,
+              21056,
+              1364287488,
+              null,
+              1319870464
+            ],
+            [
+              "export a-control",
+              21117,
+              32217,
+              1358471168,
+              null,
+              1353125888
+            ],
+            [
+              "export manual-customer",
+              32278,
+              46491,
+              1362436096,
+              null,
+              1358172160
+            ]
+          ]
+        },
+        "reopen": {
+          "pid": 43788,
+          "version": "2.3.0+c50a9ed41d790ce1600ff3a47975a5da191865dd",
+          "resume": true,
+          "launchUtc": "2026-12-09T10:25:29.753803+00:00",
+          "exit": {
+            "exitCode": 0,
+            "guardStop": false,
+            "sampledPrivatePeakBytes": 1367396352,
+            "osPeakWorkingSetBytes": 1293602816,
+            "sampledPrivatePeakPhase": "delivery lower half reopen",
+            "osPeakWorkingSetPhase": "delivery lower half reopen",
+            "sampledPrivateHeadroomBytes": 780087296,
+            "workingSetHeadroomBytes": 853880832
+          },
+          "privatePeakUtc": "2026-12-09T10:25:38.047803+00:00",
+          "stages": [
+            [
+              "delivery lower half reopen",
+              5,
+              17029,
+              1367396352,
+              null,
+              1293602816
+            ],
+            [
+              "export reopen-main",
+              17091,
+              35112,
+              1256099840,
+              null,
+              null
+            ],
+            [
+              "export second",
+              35173,
+              54649,
+              1217363968,
+              null,
+              null
+            ]
+          ]
+        }
+      },
+      "actionTimes": {
+        "sendPreparation": {
+          "fromUtc": "2026-12-09T10:23:36.068209+00:00",
+          "toUtc": "2026-12-09T10:23:56.613719+00:00",
+          "elapsedMs": 20545.51
+        },
+        "approved-control": {
+          "fromUtc": "2026-12-09T10:23:19.558694+00:00",
+          "toUtc": "2026-12-09T10:23:26.114310+00:00",
+          "elapsedMs": 6555.616,
+          "receipt": "approved-control-receipt.json",
+          "output": "FRAME_仿色.tif"
+        },
+        "current-main": {
+          "fromUtc": "2026-12-09T10:24:59.848173+00:00",
+          "toUtc": "2026-12-09T10:25:06.337286+00:00",
+          "elapsedMs": 6489.113,
+          "receipt": "current-main-receipt.json",
+          "output": "FRAME_仿色.tif"
+        },
+        "first": {
+          "fromUtc": "2026-12-09T10:25:17.685759+00:00",
+          "toUtc": "2026-12-09T10:25:24.801838+00:00",
+          "elapsedMs": 7116.079,
+          "receipt": "first-receipt.json",
+          "output": "FRAME_仿色.tif"
+        },
+        "reopen-main": {
+          "fromUtc": "2026-12-09T10:25:52.878714+00:00",
+          "toUtc": "2026-12-09T10:25:59.322314+00:00",
+          "elapsedMs": 6443.6,
+          "receipt": "reopen-main-receipt.json",
+          "output": "FRAME_仿色.tif"
+        },
+        "second": {
+          "fromUtc": "2026-12-09T10:26:08.292522+00:00",
+          "toUtc": "2026-12-09T10:26:18.416827+00:00",
+          "elapsedMs": 10124.305,
+          "receipt": "second-receipt.json",
+          "output": "FRAME_仿色.tif"
+        },
+        "a-control": {
+          "fromUtc": "2026-12-09T10:26:53.364657+00:00",
+          "toUtc": "2026-12-09T10:26:54.771766+00:00",
+          "elapsedMs": 1407.109,
+          "receipt": "a-control-receipt.json",
+          "output": "FRAME_仿色.tif"
+        },
+        "manual-customer": {
+          "fromUtc": "2026-12-09T10:27:01.590389+00:00",
+          "toUtc": "2026-12-09T10:27:08.348384+00:00",
+          "elapsedMs": 6757.995,
+          "receipt": "manual-customer-receipt.json",
+          "output": "FRAME_仿色.tif"
+        }
+      },
+      "originals": {
+        "A": "639a6d4db881f1359e3ea7e1137b314e59417d24e6d4d862b7202111a2c823b2",
+        "B": "250784580ea527442c09004417bb0eead484f2bf3ee8f9121a776ac65bb50d0f"
+      },
+      "firstPreviewMs": {
+        "scanToFrameMs": 11205.2247,
+        "editToFrameMs": 7707.2378
+      },
+      "firstRecordedDrawing": {
+        "path": "E:\\Kitao-IsolatedRuns\\company-sony-raw-delivery-20261209\\full08\\sources\\A\\FRAME.ARW",
+        "displayGeometry": [
+          1600,
+          1058
+        ],
+        "sourceGeometry": [
+          4736,
+          3132
+        ],
+        "fileLastModifiedUtc": "2026-12-09T10:22:09.587927+00:00"
+      },
+      "jpegIntermediates": []
+    },
+    "a7m4-baseline": {
+      "directory": "E:\\Kitao-IsolatedRuns\\company-sony-portrait-20261210\\a7m4-baseline",
+      "processRuns": {
+        "fresh": {
+          "pid": 50436,
+          "version": "2.3.0+c50a9ed41d790ce1600ff3a47975a5da191865dd",
+          "resume": false,
+          "launchUtc": "2026-12-10T10:54:28.674954+00:00",
+          "exit": {
+            "exitCode": -1,
+            "guardStop": true,
+            "sampledPrivatePeakBytes": 2160795648,
+            "osPeakWorkingSetBytes": 2054508544,
+            "sampledPrivatePeakPhase": "enter darkroom from index",
+            "osPeakWorkingSetPhase": "enter darkroom from index",
+            "sampledPrivateHeadroomBytes": -13312000,
+            "workingSetHeadroomBytes": 92975104,
+            "stopSample": {
+              "elapsedMs": 29544,
+              "phase": "enter darkroom from index",
+              "privateBytes": 2160795648,
+              "osPeakWorkingSetBytes": 2054508544
+            },
+            "stopReasons": [
+              "privateBytes"
+            ]
+          },
+          "privatePeakUtc": "2026-12-10T10:54:58.218954+00:00",
+          "inProcessAtPrivatePeak": {
+            "utc": "2026-12-10T10:54:58.176615+00:00",
+            "offsetFromGuardPeakMs": -42.339,
+            "privateBytes": 2142208000,
+            "workingSetBytes": 2030927872,
+            "managedEstimatedLiveBytes": 1730022112,
+            "managedCommittedAtLastGc": 1697812480,
+            "managedHeapAtLastGc": 1676983504,
+            "managedFragmentedAtLastGc": 2075312,
+            "totalAllocatedBytes": 2827752360,
+            "gen2": 6
+          },
+          "lastChangedImageState": {
+            "utc": "2026-12-10T10:54:57.946189+00:00",
+            "ageAtGuardPeakMs": 272.765,
+            "activePath": "sources\\A\\FRAME.ARW",
+            "page": "ReferenceColor",
+            "rawMasters": [
+              {
+                "Source": "sources\\B\\FRAME.ARW",
+                "Generation": "f9d0bb95-f19d-4ae8-8830-fa63c0f3ae4d",
+                "FloatBufferId": 1
+              },
+              {
+                "Source": "sources\\A\\FRAME.ARW",
+                "Generation": "6ba44464-01f0-43df-8127-6eadc0f5adfb",
+                "FloatBufferId": 6
+              }
+            ],
+            "buffers": [
+              {
+                "Id": 1,
+                "Width": 4688,
+                "Height": 7028,
+                "Orientation": 1,
+                "PixelBytes": 395367168,
+                "Layout": "RGB float32",
+                "owners": [
+                  "sources\\B\\FRAME.ARW.RawMaster"
+                ]
+              },
+              {
+                "Id": 6,
+                "Width": 7028,
+                "Height": 4688,
+                "Orientation": 1,
+                "PixelBytes": 395367168,
+                "Layout": "RGB float32",
+                "owners": [
+                  "sources\\A\\FRAME.ARW.RawMaster",
+                  "Editor._frozenRawMaster"
+                ]
+              },
+              {
+                "Id": 7,
+                "Width": 1600,
+                "Height": 1067,
+                "Orientation": null,
+                "PixelBytes": 5121600,
+                "Layout": "Rgb24",
+                "owners": [
+                  "Editor._source",
+                  "Workspace.TargetImage"
+                ]
+              },
+              {
+                "Id": 8,
+                "Width": 800,
+                "Height": 534,
+                "Orientation": null,
+                "PixelBytes": 1281600,
+                "Layout": "Rgb24",
+                "owners": [
+                  "Editor._interactiveSource"
+                ]
+              },
+              {
+                "Id": 9,
+                "Width": 1600,
+                "Height": 1067,
+                "Orientation": 1,
+                "PixelBytes": 20486400,
+                "Layout": "RGB float32",
+                "owners": [
+                  "Editor._rawPreviewMaster"
+                ]
+              },
+              {
+                "Id": 10,
+                "Width": 800,
+                "Height": 534,
+                "Orientation": 1,
+                "PixelBytes": 5126400,
+                "Layout": "RGB float32",
+                "owners": [
+                  "Editor._interactiveRawMaster"
+                ]
+              }
+            ]
+          },
+          "stages": [
+            [
+              "cold fresh process",
+              13,
+              16696,
+              351072256,
+              369504256,
+              369881088
+            ],
+            [
+              "scan indexed originals",
+              16756,
+              19438,
+              349040640,
+              363470848,
+              null
+            ],
+            [
+              "scan result visible",
+              19502,
+              20280,
+              348377088,
+              367448064,
+              null
+            ],
+            [
+              "enter darkroom from index",
+              20342,
+              29544,
+              2160795648,
+              2030927872,
+              2054508544
+            ]
+          ]
+        }
+      },
+      "actionTimes": {},
+      "originals": {
+        "A": "73c79fd9fbd73dff89548b611aaedc3c5a7e3412ec190c23881ea8434ff2214c",
+        "B": "142d6b48607724aea500ac64929e9df1ac7de0178065f0e09d6030155ff60eb8"
+      },
+      "firstPreviewMs": {},
+      "firstRecordedDrawing": {
+        "path": "E:\\Kitao-IsolatedRuns\\company-sony-portrait-20261210\\a7m4-baseline\\sources\\A\\FRAME.ARW",
+        "displayGeometry": [
+          1600,
+          1067
+        ],
+        "sourceGeometry": [
+          7028,
+          4688
+        ],
+        "fileLastModifiedUtc": "2026-12-10T10:54:57.961351+00:00"
+      },
+      "jpegIntermediates": []
+    },
+    "a7m4-proxy-profile": {
+      "directory": "E:\\Kitao-IsolatedRuns\\company-sony-portrait-20261210\\a7m4-proxy-profile",
+      "processRuns": {
+        "fresh": {
+          "pid": 28812,
+          "version": "2.3.0+bc9c7bc3366b83ada0edb3120f897ec4776c0353",
+          "resume": false,
+          "launchUtc": "2026-12-10T10:55:49.453753+00:00",
+          "exit": {
+            "exitCode": 0,
+            "guardStop": false,
+            "sampledPrivatePeakBytes": 1883127808,
+            "osPeakWorkingSetBytes": 1852325888,
+            "sampledPrivatePeakPhase": "enter darkroom from index",
+            "osPeakWorkingSetPhase": "close ordinary window",
+            "sampledPrivateHeadroomBytes": 264355840,
+            "workingSetHeadroomBytes": 295157760
+          },
+          "privatePeakUtc": "2026-12-10T10:56:18.722753+00:00",
+          "inProcessAtPrivatePeak": {
+            "utc": "2026-12-10T10:56:18.726617+00:00",
+            "offsetFromGuardPeakMs": 3.864,
+            "privateBytes": 1883127808,
+            "workingSetBytes": 1689202688,
+            "managedEstimatedLiveBytes": 1014724176,
+            "managedCommittedAtLastGc": 840302592,
+            "managedHeapAtLastGc": 820332160,
+            "managedFragmentedAtLastGc": 12302776,
+            "totalAllocatedBytes": 1863376920,
+            "gen2": 5
+          },
+          "lastChangedImageState": {
+            "utc": "2026-12-10T10:56:17.317354+00:00",
+            "ageAtGuardPeakMs": 1405.399,
+            "activePath": "sources\\B\\FRAME.ARW",
+            "page": "Workflow",
+            "rawMasters": [
+              {
+                "Source": "sources\\B\\FRAME.ARW",
+                "Generation": "53c5be8c-537c-426c-b6c8-ebfaf06dbe41",
+                "FloatBufferId": 1
+              }
+            ],
+            "buffers": [
+              {
+                "Id": 1,
+                "Width": 4688,
+                "Height": 7028,
+                "Orientation": 1,
+                "PixelBytes": 395367168,
+                "Layout": "RGB float32",
+                "owners": [
+                  "sources\\B\\FRAME.ARW.RawMaster",
+                  "Editor._frozenRawMaster"
+                ]
+              },
+              {
+                "Id": 2,
+                "Width": 1067,
+                "Height": 1600,
+                "Orientation": null,
+                "PixelBytes": 5121600,
+                "Layout": "Rgb24",
+                "owners": [
+                  "Editor._source",
+                  "Workspace.TargetImage"
+                ]
+              },
+              {
+                "Id": 3,
+                "Width": 534,
+                "Height": 800,
+                "Orientation": null,
+                "PixelBytes": 1281600,
+                "Layout": "Rgb24",
+                "owners": [
+                  "Editor._interactiveSource"
+                ]
+              },
+              {
+                "Id": 4,
+                "Width": 1067,
+                "Height": 1600,
+                "Orientation": 1,
+                "PixelBytes": 20486400,
+                "Layout": "RGB float32",
+                "owners": [
+                  "Editor._rawPreviewMaster"
+                ]
+              },
+              {
+                "Id": 5,
+                "Width": 534,
+                "Height": 800,
+                "Orientation": 1,
+                "PixelBytes": 5126400,
+                "Layout": "RGB float32",
+                "owners": [
+                  "Editor._interactiveRawMaster"
+                ]
+              }
+            ]
+          },
+          "stages": [
+            [
+              "cold fresh process",
+              20,
+              17496,
+              349515776,
+              371355648,
+              371359744
+            ],
+            [
+              "scan indexed originals",
+              17557,
+              20228,
+              347779072,
+              369631232,
+              null
+            ],
+            [
+              "scan result visible",
+              20291,
+              21092,
+              345268224,
+              370802688,
+              null
+            ],
+            [
+              "enter darkroom from index",
+              21155,
+              33094,
+              1883127808,
+              1747963904,
+              1846009856
+            ],
+            [
+              "first darkroom pixels visible",
+              33156,
+              38481,
+              1796739072,
+              1748017152,
+              null
+            ],
+            [
+              "switch filmstrip to A",
+              38545,
+              40657,
+              1765810176,
+              1748238336,
+              null
+            ],
+            [
+              "filmstrip A pixels visible 1600x1067",
+              40721,
+              44635,
+              1766309888,
+              1749553152,
+              null
+            ],
+            [
+              "switch filmstrip to B",
+              44698,
+              47057,
+              1807638528,
+              1789538304,
+              null
+            ],
+            [
+              "filmstrip B pixels visible 1067x1600",
+              47118,
+              50162,
+              1852325888,
+              1851752448,
+              1851760640
+            ],
+            [
+              "close ordinary window",
+              50220,
+              53250,
+              1863618560,
+              1852321792,
+              1852325888
+            ]
+          ]
+        },
+        "grade": {
+          "pid": 33340,
+          "version": "2.3.0+bc9c7bc3366b83ada0edb3120f897ec4776c0353",
+          "resume": true,
+          "launchUtc": "2026-12-10T10:56:42.998162+00:00",
+          "exit": {
+            "exitCode": -1,
+            "guardStop": true,
+            "sampledPrivatePeakBytes": 2236166144,
+            "osPeakWorkingSetBytes": 2053693440,
+            "sampledPrivatePeakPhase": "publish selected ARW edits",
+            "osPeakWorkingSetPhase": "publish selected ARW edits",
+            "sampledPrivateHeadroomBytes": -88682496,
+            "workingSetHeadroomBytes": 93790208,
+            "stopSample": {
+              "elapsedMs": 85095,
+              "phase": "publish selected ARW edits",
+              "privateBytes": 2236166144,
+              "osPeakWorkingSetBytes": 2053693440
+            },
+            "stopReasons": [
+              "privateBytes"
+            ]
+          },
+          "privatePeakUtc": "2026-12-10T10:58:08.093162+00:00",
+          "inProcessAtPrivatePeak": {
+            "utc": "2026-12-10T10:58:08.042871+00:00",
+            "offsetFromGuardPeakMs": -50.291,
+            "privateBytes": 2237276160,
+            "workingSetBytes": 1985921024,
+            "managedEstimatedLiveBytes": 913404648,
+            "managedCommittedAtLastGc": 1489235968,
+            "managedHeapAtLastGc": 981860200,
+            "managedFragmentedAtLastGc": 76312464,
+            "totalAllocatedBytes": 4524493760,
+            "gen2": 7
+          },
+          "lastChangedImageState": {
+            "utc": "2026-12-10T10:57:09.587618+00:00",
+            "ageAtGuardPeakMs": 58505.544,
+            "activePath": "sources\\B\\FRAME.ARW",
+            "page": "ReferenceColor",
+            "rawMasters": [
+              {
+                "Source": "sources\\B\\FRAME.ARW",
+                "Generation": "bf83cd92-6ee6-4c2d-88e2-ba23599166c6",
+                "FloatBufferId": 1
+              },
+              {
+                "Source": "sources\\A\\FRAME.ARW",
+                "Generation": "148b9c0d-5369-47b7-9424-4b5e28148e4a",
+                "FloatBufferId": 2
+              }
+            ],
+            "buffers": [
+              {
+                "Id": 1,
+                "Width": 4688,
+                "Height": 7028,
+                "Orientation": 1,
+                "PixelBytes": 395367168,
+                "Layout": "RGB float32",
+                "owners": [
+                  "sources\\B\\FRAME.ARW.RawMaster",
+                  "Editor._frozenRawMaster"
+                ]
+              },
+              {
+                "Id": 2,
+                "Width": 7028,
+                "Height": 4688,
+                "Orientation": 1,
+                "PixelBytes": 395367168,
+                "Layout": "RGB float32",
+                "owners": [
+                  "sources\\A\\FRAME.ARW.RawMaster"
+                ]
+              },
+              {
+                "Id": 3,
+                "Width": 1067,
+                "Height": 1600,
+                "Orientation": null,
+                "PixelBytes": 5121600,
+                "Layout": "Rgb24",
+                "owners": [
+                  "Editor._source",
+                  "Workspace.TargetImage"
+                ]
+              },
+              {
+                "Id": 4,
+                "Width": 534,
+                "Height": 800,
+                "Orientation": null,
+                "PixelBytes": 1281600,
+                "Layout": "Rgb24",
+                "owners": [
+                  "Editor._interactiveSource"
+                ]
+              },
+              {
+                "Id": 8,
+                "Width": 1067,
+                "Height": 1600,
+                "Orientation": null,
+                "PixelBytes": 5121600,
+                "Layout": "Rgb24",
+                "owners": [
+                  "Editor._matchedImage"
+                ]
+              },
+              {
+                "Id": 5,
+                "Width": 1067,
+                "Height": 1600,
+                "Orientation": 1,
+                "PixelBytes": 20486400,
+                "Layout": "RGB float32",
+                "owners": [
+                  "Editor._rawPreviewMaster"
+                ]
+              },
+              {
+                "Id": 6,
+                "Width": 534,
+                "Height": 800,
+                "Orientation": 1,
+                "PixelBytes": 5126400,
+                "Layout": "RGB float32",
+                "owners": [
+                  "Editor._interactiveRawMaster"
+                ]
+              }
+            ]
+          },
+          "stages": [
+            [
+              "reopen grade process",
+              5,
+              10698,
+              1625321472,
+              1555369984,
+              1566900224
+            ],
+            [
+              "switch reopened filmstrip to B",
+              10761,
+              12887,
+              1620500480,
+              1559986176,
+              null
+            ],
+            [
+              "copy reopened B variant",
+              12949,
+              20662,
+              1669996544,
+              1657597952,
+              1657602048
+            ],
+            [
+              "set bright B as main variant",
+              20724,
+              23569,
+              1682546688,
+              1659396096,
+              1659400192
+            ],
+            [
+              "adjust B exposure to +1.25 EV",
+              23629,
+              30543,
+              2081669120,
+              1945616384,
+              1945620480
+            ],
+            [
+              "delivery lower half first",
+              30605,
+              39033,
+              2078445568,
+              1941291008,
+              null
+            ],
+            [
+              "export approved-control",
+              39097,
+              62740,
+              2112761856,
+              1980485632,
+              1980489728
+            ],
+            [
+              "publish selected ARW edits",
+              62800,
+              85095,
+              2236166144,
+              1985921024,
+              2053693440
+            ]
+          ]
+        }
+      },
+      "actionTimes": {
+        "approved-control": {
+          "fromUtc": "2026-12-10T10:57:28.774615+00:00",
+          "toUtc": "2026-12-10T10:57:37.271787+00:00",
+          "elapsedMs": 8497.172,
+          "receipt": "approved-control-receipt.json",
+          "output": "FRAME_仿色.tif"
+        }
+      },
+      "originals": {
+        "A": "73c79fd9fbd73dff89548b611aaedc3c5a7e3412ec190c23881ea8434ff2214c",
+        "B": "142d6b48607724aea500ac64929e9df1ac7de0178065f0e09d6030155ff60eb8"
+      },
+      "firstPreviewMs": {
+        "scanToFrameMs": 12571.7203,
+        "editToFrameMs": 8958.1147
+      },
+      "firstRecordedDrawing": {
+        "path": "E:\\Kitao-IsolatedRuns\\company-sony-portrait-20261210\\a7m4-proxy-profile\\sources\\A\\FRAME.ARW",
+        "displayGeometry": [
+          1600,
+          1067
+        ],
+        "sourceGeometry": [
+          7028,
+          4688
+        ],
+        "fileLastModifiedUtc": "2026-12-10T10:56:19.558569+00:00"
+      },
+      "jpegIntermediates": []
+    },
+    "a7m4-acceptance": {
+      "directory": "E:\\Kitao-IsolatedRuns\\company-sony-portrait-20261210\\a7m4-acceptance",
+      "processRuns": {
+        "customer-jpeg-attempt2": {
+          "pid": 46144,
+          "version": "2.3.0+5d0ca1a949aabfffb7d6f72c13d8b1fbdd2e44dc",
+          "resume": true,
+          "launchUtc": "2026-12-10T11:32:51.199785+00:00",
+          "exit": {
+            "exitCode": -1,
+            "guardStop": false,
+            "sampledPrivatePeakBytes": 1497235456,
+            "osPeakWorkingSetBytes": 1413681152,
+            "sampledPrivatePeakPhase": "reopen customer-jpeg-attempt2 process",
+            "osPeakWorkingSetPhase": "reopen customer-jpeg-attempt2 process",
+            "sampledPrivateHeadroomBytes": 650248192,
+            "workingSetHeadroomBytes": 733802496
+          },
+          "privatePeakUtc": "2026-12-10T11:33:07.795785+00:00",
+          "inProcessAtPrivatePeak": {
+            "utc": "2026-12-10T11:33:07.786049+00:00",
+            "offsetFromGuardPeakMs": -9.736,
+            "privateBytes": 1498312704,
+            "workingSetBytes": 1410973696,
+            "managedEstimatedLiveBytes": 1013793712,
+            "managedCommittedAtLastGc": 1133641728,
+            "managedHeapAtLastGc": 1013886440,
+            "managedFragmentedAtLastGc": 1453232,
+            "totalAllocatedBytes": 1723525288,
+            "gen2": 5
+          },
+          "lastChangedImageState": {
+            "utc": "2026-12-10T11:33:00.506422+00:00",
+            "ageAtGuardPeakMs": 7289.363,
+            "activePath": "sources\\B\\FRAME.ARW",
+            "page": "ReferenceColor",
+            "rawMasters": [
+              {
+                "Source": "sources\\B\\FRAME.ARW",
+                "Generation": "5689a36e-2e37-41be-884c-53e63b90507d",
+                "FloatBufferId": 1
+              },
+              {
+                "Source": "sources\\A\\FRAME.ARW",
+                "Generation": "9e98006d-bc61-47f0-8e63-be05a20fd741",
+                "FloatBufferId": 2
+              }
+            ],
+            "buffers": [
+              {
+                "Id": 1,
+                "Width": 4688,
+                "Height": 7028,
+                "Orientation": 1,
+                "PixelBytes": 395367168,
+                "Layout": "RGB float32",
+                "owners": [
+                  "sources\\B\\FRAME.ARW.RawMaster",
+                  "Editor._frozenRawMaster"
+                ]
+              },
+              {
+                "Id": 2,
+                "Width": 7028,
+                "Height": 4688,
+                "Orientation": 1,
+                "PixelBytes": 395367168,
+                "Layout": "RGB float32",
+                "owners": [
+                  "sources\\A\\FRAME.ARW.RawMaster"
+                ]
+              },
+              {
+                "Id": 3,
+                "Width": 1067,
+                "Height": 1600,
+                "Orientation": null,
+                "PixelBytes": 5121600,
+                "Layout": "Rgb24",
+                "owners": [
+                  "Editor._source",
+                  "Workspace.TargetImage"
+                ]
+              },
+              {
+                "Id": 4,
+                "Width": 534,
+                "Height": 800,
+                "Orientation": null,
+                "PixelBytes": 1281600,
+                "Layout": "Rgb24",
+                "owners": [
+                  "Editor._interactiveSource"
+                ]
+              },
+              {
+                "Id": 5,
+                "Width": 1067,
+                "Height": 1600,
+                "Orientation": null,
+                "PixelBytes": 5121600,
+                "Layout": "Rgb24",
+                "owners": [
+                  "Editor._matchedImage"
+                ]
+              },
+              {
+                "Id": 6,
+                "Width": 1067,
+                "Height": 1600,
+                "Orientation": 1,
+                "PixelBytes": 20486400,
+                "Layout": "RGB float32",
+                "owners": [
+                  "Editor._rawPreviewMaster"
+                ]
+              },
+              {
+                "Id": 7,
+                "Width": 534,
+                "Height": 800,
+                "Orientation": 1,
+                "PixelBytes": 5126400,
+                "Layout": "RGB float32",
+                "owners": [
+                  "Editor._interactiveRawMaster"
+                ]
+              }
+            ]
+          },
+          "stages": [
+            [
+              "reopen customer-jpeg-attempt2 process",
+              13,
+              20204,
+              1497235456,
+              1411031040,
+              1413681152
+            ]
+          ]
+        },
+        "customer-jpeg-attempt3": {
+          "pid": 31212,
+          "version": "2.3.0+5d0ca1a949aabfffb7d6f72c13d8b1fbdd2e44dc",
+          "resume": true,
+          "launchUtc": "2026-12-10T11:34:40.842794+00:00",
+          "exit": {
+            "exitCode": -1,
+            "guardStop": true,
+            "sampledPrivatePeakBytes": 2169585664,
+            "osPeakWorkingSetBytes": 2168152064,
+            "sampledPrivatePeakPhase": "export jpeg-confirmed",
+            "osPeakWorkingSetPhase": "export jpeg-confirmed",
+            "sampledPrivateHeadroomBytes": -22102016,
+            "workingSetHeadroomBytes": -20668416,
+            "stopSample": {
+              "elapsedMs": 33389,
+              "phase": "export jpeg-confirmed",
+              "privateBytes": 2169585664,
+              "osPeakWorkingSetBytes": 2168152064
+            },
+            "stopReasons": [
+              "privateBytes",
+              "osPeakWorkingSetBytes"
+            ]
+          },
+          "privatePeakUtc": "2026-12-10T11:35:14.231794+00:00",
+          "inProcessAtPrivatePeak": {
+            "utc": "2026-12-10T11:35:14.160237+00:00",
+            "offsetFromGuardPeakMs": -71.557,
+            "privateBytes": 2071629824,
+            "workingSetBytes": 2040479744,
+            "managedEstimatedLiveBytes": 1447565152,
+            "managedCommittedAtLastGc": 1136390144,
+            "managedHeapAtLastGc": 1019336712,
+            "managedFragmentedAtLastGc": 948168,
+            "totalAllocatedBytes": 2222397760,
+            "gen2": 5
+          },
+          "lastChangedImageState": {
+            "utc": "2026-12-10T11:34:50.302336+00:00",
+            "ageAtGuardPeakMs": 23929.458,
+            "activePath": "sources\\B\\FRAME.ARW",
+            "page": "ReferenceColor",
+            "rawMasters": [
+              {
+                "Source": "sources\\B\\FRAME.ARW",
+                "Generation": "0a9ef59c-c5ae-40a7-bd0b-35452389d394",
+                "FloatBufferId": 1
+              },
+              {
+                "Source": "sources\\A\\FRAME.ARW",
+                "Generation": "b6cbd9ef-05da-4c68-a8cc-75fb69ec402a",
+                "FloatBufferId": 2
+              }
+            ],
+            "buffers": [
+              {
+                "Id": 1,
+                "Width": 4688,
+                "Height": 7028,
+                "Orientation": 1,
+                "PixelBytes": 395367168,
+                "Layout": "RGB float32",
+                "owners": [
+                  "sources\\B\\FRAME.ARW.RawMaster",
+                  "Editor._frozenRawMaster"
+                ]
+              },
+              {
+                "Id": 2,
+                "Width": 7028,
+                "Height": 4688,
+                "Orientation": 1,
+                "PixelBytes": 395367168,
+                "Layout": "RGB float32",
+                "owners": [
+                  "sources\\A\\FRAME.ARW.RawMaster"
+                ]
+              },
+              {
+                "Id": 3,
+                "Width": 1067,
+                "Height": 1600,
+                "Orientation": null,
+                "PixelBytes": 5121600,
+                "Layout": "Rgb24",
+                "owners": [
+                  "Editor._source",
+                  "Workspace.TargetImage"
+                ]
+              },
+              {
+                "Id": 4,
+                "Width": 534,
+                "Height": 800,
+                "Orientation": null,
+                "PixelBytes": 1281600,
+                "Layout": "Rgb24",
+                "owners": [
+                  "Editor._interactiveSource"
+                ]
+              },
+              {
+                "Id": 5,
+                "Width": 1067,
+                "Height": 1600,
+                "Orientation": null,
+                "PixelBytes": 5121600,
+                "Layout": "Rgb24",
+                "owners": [
+                  "Editor._matchedImage"
+                ]
+              },
+              {
+                "Id": 6,
+                "Width": 1067,
+                "Height": 1600,
+                "Orientation": 1,
+                "PixelBytes": 20486400,
+                "Layout": "RGB float32",
+                "owners": [
+                  "Editor._rawPreviewMaster"
+                ]
+              },
+              {
+                "Id": 7,
+                "Width": 534,
+                "Height": 800,
+                "Orientation": 1,
+                "PixelBytes": 5126400,
+                "Layout": "RGB float32",
+                "owners": [
+                  "Editor._interactiveRawMaster"
+                ]
+              }
+            ]
+          },
+          "stages": [
+            [
+              "reopen customer-jpeg-attempt3 process",
+              13,
+              20550,
+              1490915328,
+              1409396736,
+              1415065600
+            ],
+            [
+              "export jpeg-confirmed",
+              20610,
+              33389,
+              2169585664,
+              2040479744,
+              2168152064
+            ]
+          ]
+        },
+        "customer-jpeg": {
+          "pid": 30080,
+          "version": "2.3.0+5d0ca1a949aabfffb7d6f72c13d8b1fbdd2e44dc",
+          "resume": true,
+          "launchUtc": "2026-12-10T11:23:36.763378+00:00",
+          "exit": {
+            "exitCode": -1,
+            "guardStop": false,
+            "sampledPrivatePeakBytes": 1496080384,
+            "osPeakWorkingSetBytes": 1412288512,
+            "sampledPrivatePeakPhase": "reopen customer-jpeg process",
+            "osPeakWorkingSetPhase": "reopen customer-jpeg process",
+            "sampledPrivateHeadroomBytes": 651403264,
+            "workingSetHeadroomBytes": 735195136
+          },
+          "privatePeakUtc": "2026-12-10T11:23:54.788378+00:00",
+          "inProcessAtPrivatePeak": {
+            "utc": "2026-12-10T11:23:54.810005+00:00",
+            "offsetFromGuardPeakMs": 21.627,
+            "privateBytes": 1497182208,
+            "workingSetBytes": 1409028096,
+            "managedEstimatedLiveBytes": 1014347480,
+            "managedCommittedAtLastGc": 1133772800,
+            "managedHeapAtLastGc": 1015739768,
+            "managedFragmentedAtLastGc": 3149096,
+            "totalAllocatedBytes": 1707227288,
+            "gen2": 5
+          },
+          "lastChangedImageState": {
+            "utc": "2026-12-10T11:23:46.131900+00:00",
+            "ageAtGuardPeakMs": 8656.478,
+            "activePath": "sources\\B\\FRAME.ARW",
+            "page": "ReferenceColor",
+            "rawMasters": [
+              {
+                "Source": "sources\\B\\FRAME.ARW",
+                "Generation": "38f08dd0-0f6a-4cc7-a47d-8794e72ae3bc",
+                "FloatBufferId": 1
+              },
+              {
+                "Source": "sources\\A\\FRAME.ARW",
+                "Generation": "9ffb9162-1c92-4542-bdfb-2a059f935c70",
+                "FloatBufferId": 2
+              }
+            ],
+            "buffers": [
+              {
+                "Id": 1,
+                "Width": 4688,
+                "Height": 7028,
+                "Orientation": 1,
+                "PixelBytes": 395367168,
+                "Layout": "RGB float32",
+                "owners": [
+                  "sources\\B\\FRAME.ARW.RawMaster",
+                  "Editor._frozenRawMaster"
+                ]
+              },
+              {
+                "Id": 2,
+                "Width": 7028,
+                "Height": 4688,
+                "Orientation": 1,
+                "PixelBytes": 395367168,
+                "Layout": "RGB float32",
+                "owners": [
+                  "sources\\A\\FRAME.ARW.RawMaster"
+                ]
+              },
+              {
+                "Id": 3,
+                "Width": 1067,
+                "Height": 1600,
+                "Orientation": null,
+                "PixelBytes": 5121600,
+                "Layout": "Rgb24",
+                "owners": [
+                  "Editor._source",
+                  "Workspace.TargetImage"
+                ]
+              },
+              {
+                "Id": 4,
+                "Width": 534,
+                "Height": 800,
+                "Orientation": null,
+                "PixelBytes": 1281600,
+                "Layout": "Rgb24",
+                "owners": [
+                  "Editor._interactiveSource"
+                ]
+              },
+              {
+                "Id": 5,
+                "Width": 1067,
+                "Height": 1600,
+                "Orientation": null,
+                "PixelBytes": 5121600,
+                "Layout": "Rgb24",
+                "owners": [
+                  "Editor._matchedImage"
+                ]
+              },
+              {
+                "Id": 6,
+                "Width": 1067,
+                "Height": 1600,
+                "Orientation": 1,
+                "PixelBytes": 20486400,
+                "Layout": "RGB float32",
+                "owners": [
+                  "Editor._rawPreviewMaster"
+                ]
+              },
+              {
+                "Id": 7,
+                "Width": 534,
+                "Height": 800,
+                "Orientation": 1,
+                "PixelBytes": 5126400,
+                "Layout": "RGB float32",
+                "owners": [
+                  "Editor._interactiveRawMaster"
+                ]
+              }
+            ]
+          },
+          "stages": [
+            [
+              "reopen customer-jpeg process",
+              15,
+              22477,
+              1496080384,
+              1409556480,
+              1412288512
+            ]
+          ]
+        },
+        "fresh": {
+          "pid": 32908,
+          "version": "2.3.0+5d0ca1a949aabfffb7d6f72c13d8b1fbdd2e44dc",
+          "resume": false,
+          "launchUtc": "2026-12-10T11:17:40.832704+00:00",
+          "exit": {
+            "exitCode": 0,
+            "guardStop": false,
+            "sampledPrivatePeakBytes": 1817673728,
+            "osPeakWorkingSetBytes": 1670561792,
+            "sampledPrivatePeakPhase": "close ordinary window",
+            "osPeakWorkingSetPhase": "close ordinary window",
+            "sampledPrivateHeadroomBytes": 329809920,
+            "workingSetHeadroomBytes": 476921856
+          },
+          "privatePeakUtc": "2026-12-10T11:18:34.268704+00:00",
+          "inProcessAtPrivatePeak": {
+            "utc": "2026-12-10T11:18:34.304300+00:00",
+            "offsetFromGuardPeakMs": 35.596,
+            "privateBytes": 1804382208,
+            "workingSetBytes": 1647714304,
+            "managedEstimatedLiveBytes": 1396888688,
+            "managedCommittedAtLastGc": 1410801664,
+            "managedHeapAtLastGc": 1396600112,
+            "managedFragmentedAtLastGc": 5753256,
+            "totalAllocatedBytes": 2917232528,
+            "gen2": 6
+          },
+          "lastChangedImageState": {
+            "utc": "2026-12-10T11:18:27.950991+00:00",
+            "ageAtGuardPeakMs": 6317.713,
+            "activePath": "sources\\B\\FRAME.ARW",
+            "page": "ReferenceColor",
+            "rawMasters": [
+              {
+                "Source": "sources\\B\\FRAME.ARW",
+                "Generation": "44a987e2-6acc-4ca1-8920-ccf560f30992",
+                "FloatBufferId": 1
+              },
+              {
+                "Source": "sources\\A\\FRAME.ARW",
+                "Generation": "26b76615-6218-47d4-89f1-3e3ca73baad3",
+                "FloatBufferId": 6
+              }
+            ],
+            "buffers": [
+              {
+                "Id": 1,
+                "Width": 4688,
+                "Height": 7028,
+                "Orientation": 1,
+                "PixelBytes": 395367168,
+                "Layout": "RGB float32",
+                "owners": [
+                  "sources\\B\\FRAME.ARW.RawMaster",
+                  "Editor._frozenRawMaster"
+                ]
+              },
+              {
+                "Id": 6,
+                "Width": 7028,
+                "Height": 4688,
+                "Orientation": 1,
+                "PixelBytes": 395367168,
+                "Layout": "RGB float32",
+                "owners": [
+                  "sources\\A\\FRAME.ARW.RawMaster"
+                ]
+              },
+              {
+                "Id": 11,
+                "Width": 1067,
+                "Height": 1600,
+                "Orientation": null,
+                "PixelBytes": 5121600,
+                "Layout": "Rgb24",
+                "owners": [
+                  "Editor._source",
+                  "Workspace.TargetImage"
+                ]
+              },
+              {
+                "Id": 12,
+                "Width": 534,
+                "Height": 800,
+                "Orientation": null,
+                "PixelBytes": 1281600,
+                "Layout": "Rgb24",
+                "owners": [
+                  "Editor._interactiveSource"
+                ]
+              },
+              {
+                "Id": 13,
+                "Width": 1067,
+                "Height": 1600,
+                "Orientation": 1,
+                "PixelBytes": 20486400,
+                "Layout": "RGB float32",
+                "owners": [
+                  "Editor._rawPreviewMaster"
+                ]
+              },
+              {
+                "Id": 14,
+                "Width": 534,
+                "Height": 800,
+                "Orientation": 1,
+                "PixelBytes": 5126400,
+                "Layout": "RGB float32",
+                "owners": [
+                  "Editor._interactiveRawMaster"
+                ]
+              }
+            ]
+          },
+          "stages": [
+            [
+              "cold fresh process",
+              14,
+              17618,
+              351735808,
+              371593216,
+              371597312
+            ],
+            [
+              "scan indexed originals",
+              17680,
+              20362,
+              349954048,
+              369983488,
+              null
+            ],
+            [
+              "scan result visible",
+              20425,
+              21243,
+              349130752,
+              372600832,
+              372604928
+            ],
+            [
+              "enter darkroom from index",
+              21306,
+              33083,
+              1622904832,
+              1495212032,
+              1531711488
+            ],
+            [
+              "first darkroom pixels visible",
+              33145,
+              38448,
+              1617637376,
+              1494519808,
+              null
+            ],
+            [
+              "switch filmstrip to A",
+              38511,
+              40612,
+              1588793344,
+              1494958080,
+              null
+            ],
+            [
+              "filmstrip A pixels visible 1600x1067",
+              40674,
+              44854,
+              1596473344,
+              1509199872,
+              null
+            ],
+            [
+              "switch filmstrip to B",
+              44917,
+              47289,
+              1665327104,
+              1565941760,
+              1569218560
+            ],
+            [
+              "filmstrip B pixels visible 1067x1600",
+              47350,
+              50447,
+              1806655488,
+              1668435968,
+              1669963776
+            ],
+            [
+              "close ordinary window",
+              50507,
+              53560,
+              1817673728,
+              1670557696,
+              1670561792
+            ]
+          ]
+        },
+        "grade": {
+          "pid": 7352,
+          "version": "2.3.0+5d0ca1a949aabfffb7d6f72c13d8b1fbdd2e44dc",
+          "resume": true,
+          "launchUtc": "2026-12-10T11:18:34.640418+00:00",
+          "exit": {
+            "exitCode": 0,
+            "guardStop": false,
+            "sampledPrivatePeakBytes": 2040664064,
+            "osPeakWorkingSetBytes": 2056523776,
+            "sampledPrivatePeakPhase": "export first",
+            "osPeakWorkingSetPhase": "export first",
+            "sampledPrivateHeadroomBytes": 106819584,
+            "workingSetHeadroomBytes": 90959872
+          },
+          "privatePeakUtc": "2026-12-10T11:21:33.004418+00:00",
+          "inProcessAtPrivatePeak": {
+            "utc": "2026-12-10T11:21:33.000747+00:00",
+            "offsetFromGuardPeakMs": -3.671,
+            "privateBytes": 2040664064,
+            "workingSetBytes": 2056495104,
+            "managedEstimatedLiveBytes": 1600353472,
+            "managedCommittedAtLastGc": 1611796480,
+            "managedHeapAtLastGc": 1597466968,
+            "managedFragmentedAtLastGc": 4971952,
+            "totalAllocatedBytes": 7622593752,
+            "gen2": 8
+          },
+          "lastChangedImageState": {
+            "utc": "2026-12-10T11:21:01.124415+00:00",
+            "ageAtGuardPeakMs": 31880.003,
+            "activePath": "sources\\B\\FRAME.ARW",
+            "page": "ReferenceColor",
+            "rawMasters": [
+              {
+                "Source": "sources\\B\\FRAME.ARW",
+                "Generation": "042c9598-0594-443b-80e6-7ba571855644",
+                "FloatBufferId": 1
+              },
+              {
+                "Source": "sources\\A\\FRAME.ARW",
+                "Generation": "b72f8b46-79f7-4a27-80cb-1e8c549df3b0",
+                "FloatBufferId": 2
+              }
+            ],
+            "buffers": [
+              {
+                "Id": 1,
+                "Width": 4688,
+                "Height": 7028,
+                "Orientation": 1,
+                "PixelBytes": 395367168,
+                "Layout": "RGB float32",
+                "owners": [
+                  "sources\\B\\FRAME.ARW.RawMaster",
+                  "Editor._frozenRawMaster"
+                ]
+              },
+              {
+                "Id": 2,
+                "Width": 7028,
+                "Height": 4688,
+                "Orientation": 1,
+                "PixelBytes": 395367168,
+                "Layout": "RGB float32",
+                "owners": [
+                  "sources\\A\\FRAME.ARW.RawMaster"
+                ]
+              },
+              {
+                "Id": 3,
+                "Width": 1067,
+                "Height": 1600,
+                "Orientation": null,
+                "PixelBytes": 5121600,
+                "Layout": "Rgb24",
+                "owners": [
+                  "Editor._source",
+                  "Workspace.TargetImage"
+                ]
+              },
+              {
+                "Id": 4,
+                "Width": 534,
+                "Height": 800,
+                "Orientation": null,
+                "PixelBytes": 1281600,
+                "Layout": "Rgb24",
+                "owners": [
+                  "Editor._interactiveSource"
+                ]
+              },
+              {
+                "Id": 10,
+                "Width": 1067,
+                "Height": 1600,
+                "Orientation": null,
+                "PixelBytes": 5121600,
+                "Layout": "Rgb24",
+                "owners": [
+                  "Editor._matchedImage"
+                ]
+              },
+              {
+                "Id": 5,
+                "Width": 1067,
+                "Height": 1600,
+                "Orientation": 1,
+                "PixelBytes": 20486400,
+                "Layout": "RGB float32",
+                "owners": [
+                  "Editor._rawPreviewMaster"
+                ]
+              },
+              {
+                "Id": 6,
+                "Width": 534,
+                "Height": 800,
+                "Orientation": 1,
+                "PixelBytes": 5126400,
+                "Layout": "RGB float32",
+                "owners": [
+                  "Editor._interactiveRawMaster"
+                ]
+              }
+            ]
+          },
+          "stages": [
+            [
+              "reopen grade process",
+              5,
+              10161,
+              1432690688,
+              1369948160,
+              1371197440
+            ],
+            [
+              "switch reopened filmstrip to B",
+              10221,
+              12348,
+              1418366976,
+              1365188608,
+              null
+            ],
+            [
+              "copy reopened B variant",
+              12410,
+              20608,
+              1466466304,
+              1468641280,
+              1468645376
+            ],
+            [
+              "set bright B as main variant",
+              20670,
+              23489,
+              1479770112,
+              1470132224,
+              1470136320
+            ],
+            [
+              "adjust B exposure to +1.25 EV",
+              23550,
+              30429,
+              1884295168,
+              1763635200,
+              1763639296
+            ],
+            [
+              "delivery lower half first",
+              30492,
+              38870,
+              1887952896,
+              1766330368,
+              1766334464
+            ],
+            [
+              "export approved-control",
+              38931,
+              64408,
+              1932394496,
+              1810685952,
+              1810690048
+            ],
+            [
+              "publish selected ARW edits",
+              64472,
+              109006,
+              1894842368,
+              1824395264,
+              1824399360
+            ],
+            [
+              "sync customer confirmation",
+              109068,
+              127154,
+              1927815168,
+              1858310144,
+              1858314240
+            ],
+            [
+              "create photographer dark main from confirmed bright variant",
+              127216,
+              149809,
+              2007859200,
+              2042249216,
+              2042253312
+            ],
+            [
+              "export current-main",
+              149873,
+              174489,
+              2034139136,
+              2050375680,
+              2050379776
+            ],
+            [
+              "export first",
+              174551,
+              189186,
+              2040664064,
+              2056519680,
+              2056523776
+            ],
+            [
+              "close ordinary window",
+              189248,
+              192795,
+              2037125120,
+              2053959680,
+              null
+            ]
+          ]
+        },
+        "manual-tail": {
+          "pid": 16452,
+          "version": "2.3.0+5d0ca1a949aabfffb7d6f72c13d8b1fbdd2e44dc",
+          "resume": true,
+          "launchUtc": "2026-12-10T11:22:42.470993+00:00",
+          "exit": {
+            "exitCode": 0,
+            "guardStop": false,
+            "sampledPrivatePeakBytes": 1640034304,
+            "osPeakWorkingSetBytes": 1607901184,
+            "sampledPrivatePeakPhase": "close ordinary window",
+            "osPeakWorkingSetPhase": "close ordinary window",
+            "sampledPrivateHeadroomBytes": 507449344,
+            "workingSetHeadroomBytes": 539582464
+          },
+          "privatePeakUtc": "2026-12-10T11:23:33.792993+00:00",
+          "inProcessAtPrivatePeak": {
+            "utc": "2026-12-10T11:23:33.797251+00:00",
+            "offsetFromGuardPeakMs": 4.258,
+            "privateBytes": 1640034304,
+            "workingSetBytes": 1606164480,
+            "managedEstimatedLiveBytes": 1259015264,
+            "managedCommittedAtLastGc": 1272557568,
+            "managedHeapAtLastGc": 1253673720,
+            "managedFragmentedAtLastGc": 890280,
+            "totalAllocatedBytes": 2197960792,
+            "gen2": 5
+          },
+          "lastChangedImageState": {
+            "utc": "2026-12-10T11:22:56.366768+00:00",
+            "ageAtGuardPeakMs": 37426.225,
+            "activePath": "sources\\B\\FRAME.ARW",
+            "page": "ReferenceColor",
+            "rawMasters": [
+              {
+                "Source": "sources\\B\\FRAME.ARW",
+                "Generation": "a53bb9cb-058a-434c-b74f-667da26fb750",
+                "FloatBufferId": 1
+              },
+              {
+                "Source": "sources\\A\\FRAME.ARW",
+                "Generation": "c51aef6e-fbc7-4df2-b934-e795afd76fbb",
+                "FloatBufferId": 2
+              }
+            ],
+            "buffers": [
+              {
+                "Id": 1,
+                "Width": 4688,
+                "Height": 7028,
+                "Orientation": 1,
+                "PixelBytes": 395367168,
+                "Layout": "RGB float32",
+                "owners": [
+                  "sources\\B\\FRAME.ARW.RawMaster",
+                  "Editor._frozenRawMaster"
+                ]
+              },
+              {
+                "Id": 2,
+                "Width": 7028,
+                "Height": 4688,
+                "Orientation": 1,
+                "PixelBytes": 395367168,
+                "Layout": "RGB float32",
+                "owners": [
+                  "sources\\A\\FRAME.ARW.RawMaster"
+                ]
+              },
+              {
+                "Id": 3,
+                "Width": 1067,
+                "Height": 1600,
+                "Orientation": null,
+                "PixelBytes": 5121600,
+                "Layout": "Rgb24",
+                "owners": [
+                  "Editor._source",
+                  "Workspace.TargetImage"
+                ]
+              },
+              {
+                "Id": 4,
+                "Width": 534,
+                "Height": 800,
+                "Orientation": null,
+                "PixelBytes": 1281600,
+                "Layout": "Rgb24",
+                "owners": [
+                  "Editor._interactiveSource"
+                ]
+              },
+              {
+                "Id": 8,
+                "Width": 1067,
+                "Height": 1600,
+                "Orientation": null,
+                "PixelBytes": 5121600,
+                "Layout": "Rgb24",
+                "owners": [
+                  "Editor._matchedImage"
+                ]
+              },
+              {
+                "Id": 6,
+                "Width": 1067,
+                "Height": 1600,
+                "Orientation": 1,
+                "PixelBytes": 20486400,
+                "Layout": "RGB float32",
+                "owners": [
+                  "Editor._rawPreviewMaster"
+                ]
+              },
+              {
+                "Id": 7,
+                "Width": 534,
+                "Height": 800,
+                "Orientation": 1,
+                "PixelBytes": 5126400,
+                "Layout": "RGB float32",
+                "owners": [
+                  "Editor._interactiveRawMaster"
+                ]
+              }
+            ]
+          },
+          "stages": [
+            [
+              "reopen manual-tail process",
+              14,
+              22168,
+              1623445504,
+              1552347136,
+              1552351232
+            ],
+            [
+              "export a-control",
+              22228,
+              34426,
+              1629802496,
+              1595777024,
+              1595785216
+            ],
+            [
+              "export manual-customer",
+              34487,
+              49372,
+              1639784448,
+              1607315456,
+              1607319552
+            ],
+            [
+              "close ordinary window",
+              49434,
+              52383,
+              1640034304,
+              1607897088,
+              1607901184
+            ]
+          ]
+        },
+        "reopen": {
+          "pid": 5932,
+          "version": "2.3.0+5d0ca1a949aabfffb7d6f72c13d8b1fbdd2e44dc",
+          "resume": true,
+          "launchUtc": "2026-12-10T11:21:47.670083+00:00",
+          "exit": {
+            "exitCode": 0,
+            "guardStop": false,
+            "sampledPrivatePeakBytes": 1502101504,
+            "osPeakWorkingSetBytes": 1455779840,
+            "sampledPrivatePeakPhase": "export reopen-main",
+            "osPeakWorkingSetPhase": "export reopen-main",
+            "sampledPrivateHeadroomBytes": 645382144,
+            "workingSetHeadroomBytes": 691703808
+          },
+          "privatePeakUtc": "2026-12-10T11:22:08.595083+00:00",
+          "inProcessAtPrivatePeak": {
+            "utc": "2026-12-10T11:22:08.592318+00:00",
+            "offsetFromGuardPeakMs": -2.765,
+            "privateBytes": 1502101504,
+            "workingSetBytes": 1419771904,
+            "managedEstimatedLiveBytes": 1016981152,
+            "managedCommittedAtLastGc": 1133707264,
+            "managedHeapAtLastGc": 1018999304,
+            "managedFragmentedAtLastGc": 3344624,
+            "totalAllocatedBytes": 1838601864,
+            "gen2": 5
+          },
+          "lastChangedImageState": {
+            "utc": "2026-12-10T11:21:57.493104+00:00",
+            "ageAtGuardPeakMs": 11101.979,
+            "activePath": "sources\\B\\FRAME.ARW",
+            "page": "ReferenceColor",
+            "rawMasters": [
+              {
+                "Source": "sources\\B\\FRAME.ARW",
+                "Generation": "e98d2799-5e91-4927-a824-c0fe45317a6f",
+                "FloatBufferId": 1
+              },
+              {
+                "Source": "sources\\A\\FRAME.ARW",
+                "Generation": "d8da5cfd-a83d-48e4-8e8d-d81b24d25221",
+                "FloatBufferId": 2
+              }
+            ],
+            "buffers": [
+              {
+                "Id": 1,
+                "Width": 4688,
+                "Height": 7028,
+                "Orientation": 1,
+                "PixelBytes": 395367168,
+                "Layout": "RGB float32",
+                "owners": [
+                  "sources\\B\\FRAME.ARW.RawMaster",
+                  "Editor._frozenRawMaster"
+                ]
+              },
+              {
+                "Id": 2,
+                "Width": 7028,
+                "Height": 4688,
+                "Orientation": 1,
+                "PixelBytes": 395367168,
+                "Layout": "RGB float32",
+                "owners": [
+                  "sources\\A\\FRAME.ARW.RawMaster"
+                ]
+              },
+              {
+                "Id": 3,
+                "Width": 1067,
+                "Height": 1600,
+                "Orientation": null,
+                "PixelBytes": 5121600,
+                "Layout": "Rgb24",
+                "owners": [
+                  "Editor._source",
+                  "Workspace.TargetImage"
+                ]
+              },
+              {
+                "Id": 4,
+                "Width": 534,
+                "Height": 800,
+                "Orientation": null,
+                "PixelBytes": 1281600,
+                "Layout": "Rgb24",
+                "owners": [
+                  "Editor._interactiveSource"
+                ]
+              },
+              {
+                "Id": 5,
+                "Width": 1067,
+                "Height": 1600,
+                "Orientation": null,
+                "PixelBytes": 5121600,
+                "Layout": "Rgb24",
+                "owners": [
+                  "Editor._matchedImage"
+                ]
+              },
+              {
+                "Id": 6,
+                "Width": 1067,
+                "Height": 1600,
+                "Orientation": 1,
+                "PixelBytes": 20486400,
+                "Layout": "RGB float32",
+                "owners": [
+                  "Editor._rawPreviewMaster"
+                ]
+              },
+              {
+                "Id": 7,
+                "Width": 534,
+                "Height": 800,
+                "Orientation": 1,
+                "PixelBytes": 5126400,
+                "Layout": "RGB float32",
+                "owners": [
+                  "Editor._interactiveRawMaster"
+                ]
+              }
+            ]
+          },
+          "stages": [
+            [
+              "delivery lower half reopen",
+              7,
+              18063,
+              1497001984,
+              1414184960,
+              1415962624
+            ],
+            [
+              "export reopen-main",
+              18127,
+              37642,
+              1502101504,
+              1455775744,
+              1455779840
+            ],
+            [
+              "export second",
+              37705,
+              49918,
+              1467748352,
+              1455714304,
+              null
+            ],
+            [
+              "close ordinary window",
+              49981,
+              52788,
+              1425874944,
+              1432264704,
+              null
+            ]
+          ]
+        }
+      },
+      "actionTimes": {
+        "sendPreparation": {
+          "fromUtc": "2026-12-10T11:19:40.073333+00:00",
+          "toUtc": "2026-12-10T11:20:10.585186+00:00",
+          "elapsedMs": 30511.853
+        },
+        "approved-control": {
+          "fromUtc": "2026-12-10T11:19:20.097297+00:00",
+          "toUtc": "2026-12-10T11:19:29.644600+00:00",
+          "elapsedMs": 9547.303,
+          "receipt": "approved-control-receipt.json",
+          "output": "FRAME_仿色.tif"
+        },
+        "current-main": {
+          "fromUtc": "2026-12-10T11:21:11.428317+00:00",
+          "toUtc": "2026-12-10T11:21:20.877237+00:00",
+          "elapsedMs": 9448.92,
+          "receipt": "current-main-receipt.json",
+          "output": "FRAME_仿色.tif"
+        },
+        "first": {
+          "fromUtc": "2026-12-10T11:21:32.705235+00:00",
+          "toUtc": "2026-12-10T11:21:42.399920+00:00",
+          "elapsedMs": 9694.685,
+          "receipt": "first-receipt.json",
+          "output": "FRAME_仿色.tif"
+        },
+        "reopen-main": {
+          "fromUtc": "2026-12-10T11:22:11.623692+00:00",
+          "toUtc": "2026-12-10T11:22:20.053217+00:00",
+          "elapsedMs": 8429.525,
+          "receipt": "reopen-main-receipt.json",
+          "output": "FRAME_仿色.tif"
+        },
+        "second": {
+          "fromUtc": "2026-12-10T11:22:28.346598+00:00",
+          "toUtc": "2026-12-10T11:22:36.921823+00:00",
+          "elapsedMs": 8575.225,
+          "receipt": "second-receipt.json",
+          "output": "FRAME_仿色.tif"
+        },
+        "a-control": {
+          "fromUtc": "2026-12-10T11:23:10.453309+00:00",
+          "toUtc": "2026-12-10T11:23:12.650580+00:00",
+          "elapsedMs": 2197.271,
+          "receipt": "a-control-receipt.json",
+          "output": "FRAME_仿色.tif"
+        },
+        "manual-customer": {
+          "fromUtc": "2026-12-10T11:23:19.888803+00:00",
+          "toUtc": "2026-12-10T11:23:29.682725+00:00",
+          "elapsedMs": 9793.922,
+          "receipt": "manual-customer-receipt.json",
+          "output": "FRAME_仿色.tif"
+        },
+        "jpeg-confirmed": {
+          "fromUtc": "2026-12-10T11:35:05.176691+00:00",
+          "completed": false
+        }
+      },
+      "originals": {
+        "A": "73c79fd9fbd73dff89548b611aaedc3c5a7e3412ec190c23881ea8434ff2214c",
+        "B": "142d6b48607724aea500ac64929e9df1ac7de0178065f0e09d6030155ff60eb8"
+      },
+      "firstPreviewMs": {
+        "scanToFrameMs": 12405.3397,
+        "editToFrameMs": 8792.5458
+      },
+      "firstRecordedDrawing": {
+        "path": "E:\\Kitao-IsolatedRuns\\company-sony-portrait-20261210\\a7m4-acceptance\\sources\\A\\FRAME.ARW",
+        "displayGeometry": [
+          1600,
+          1067
+        ],
+        "sourceGeometry": [
+          7028,
+          4688
+        ],
+        "fileLastModifiedUtc": "2026-12-10T11:18:10.893947+00:00"
+      },
+      "jpegIntermediates": [
+        {
+          "path": "jpeg-confirmed/.kitao-stage-218abfce3f68479c862bc6557761b9a9.tmp.rendered.tif",
+          "bytes": 197686935,
+          "sha256": "5011d10e2a7dd56b052b691642fbd5b560c2bb120fedb4d953154aefb9a91313",
+          "companionStageBytes": 0
+        }
+      ]
+    },
+    "a7m4-final": {
+      "directory": "E:\\Kitao-IsolatedRuns\\company-sony-portrait-20261210\\a7m4-verified",
+      "processRuns": {
+        "control-jpeg": {
+          "pid": 39224,
+          "version": "2.3.0+934d02058fc32ed0edd6f584549b2efd46f248c9",
+          "resume": true,
+          "launchUtc": "2026-12-10T11:55:33.213028+00:00",
+          "exit": {
+            "exitCode": 0,
+            "guardStop": false,
+            "sampledPrivatePeakBytes": 1495101440,
+            "osPeakWorkingSetBytes": 1442197504,
+            "sampledPrivatePeakPhase": "reopen control-jpeg process",
+            "osPeakWorkingSetPhase": "export jpeg-a",
+            "sampledPrivateHeadroomBytes": 652382208,
+            "workingSetHeadroomBytes": 705286144
+          },
+          "privatePeakUtc": "2026-12-10T11:55:49.698028+00:00",
+          "inProcessAtPrivatePeak": {
+            "utc": "2026-12-10T11:55:49.657203+00:00",
+            "offsetFromGuardPeakMs": -40.825,
+            "privateBytes": 1496186880,
+            "workingSetBytes": 1408462848,
+            "managedEstimatedLiveBytes": 1018860512,
+            "managedCommittedAtLastGc": 1133707264,
+            "managedHeapAtLastGc": 1014340816,
+            "managedFragmentedAtLastGc": 1824920,
+            "totalAllocatedBytes": 1681449856,
+            "gen2": 5
+          },
+          "lastChangedImageState": {
+            "utc": "2026-12-10T11:55:42.743010+00:00",
+            "ageAtGuardPeakMs": 6955.018,
+            "activePath": "sources\\B\\FRAME.ARW",
+            "page": "ReferenceColor",
+            "rawMasters": [
+              {
+                "Source": "sources\\B\\FRAME.ARW",
+                "Generation": "541f151d-95e1-404d-8da5-f55a48a5b0b7",
+                "FloatBufferId": 1
+              },
+              {
+                "Source": "sources\\A\\FRAME.ARW",
+                "Generation": "cc4ecb8a-20a7-4373-808c-13ca23a24142",
+                "FloatBufferId": 2
+              }
+            ],
+            "buffers": [
+              {
+                "Id": 1,
+                "Width": 4688,
+                "Height": 7028,
+                "Orientation": 1,
+                "PixelBytes": 395367168,
+                "Layout": "RGB float32",
+                "owners": [
+                  "sources\\B\\FRAME.ARW.RawMaster",
+                  "Editor._frozenRawMaster"
+                ]
+              },
+              {
+                "Id": 2,
+                "Width": 7028,
+                "Height": 4688,
+                "Orientation": 1,
+                "PixelBytes": 395367168,
+                "Layout": "RGB float32",
+                "owners": [
+                  "sources\\A\\FRAME.ARW.RawMaster"
+                ]
+              },
+              {
+                "Id": 3,
+                "Width": 1067,
+                "Height": 1600,
+                "Orientation": null,
+                "PixelBytes": 5121600,
+                "Layout": "Rgb24",
+                "owners": [
+                  "Editor._source",
+                  "Workspace.TargetImage"
+                ]
+              },
+              {
+                "Id": 4,
+                "Width": 534,
+                "Height": 800,
+                "Orientation": null,
+                "PixelBytes": 1281600,
+                "Layout": "Rgb24",
+                "owners": [
+                  "Editor._interactiveSource"
+                ]
+              },
+              {
+                "Id": 5,
+                "Width": 1067,
+                "Height": 1600,
+                "Orientation": null,
+                "PixelBytes": 5121600,
+                "Layout": "Rgb24",
+                "owners": [
+                  "Editor._matchedImage"
+                ]
+              },
+              {
+                "Id": 6,
+                "Width": 1067,
+                "Height": 1600,
+                "Orientation": 1,
+                "PixelBytes": 20486400,
+                "Layout": "RGB float32",
+                "owners": [
+                  "Editor._rawPreviewMaster"
+                ]
+              },
+              {
+                "Id": 7,
+                "Width": 534,
+                "Height": 800,
+                "Orientation": 1,
+                "PixelBytes": 5126400,
+                "Layout": "RGB float32",
+                "owners": [
+                  "Editor._interactiveRawMaster"
+                ]
+              }
+            ]
+          },
+          "stages": [
+            [
+              "reopen control-jpeg process",
+              13,
+              20545,
+              1495101440,
+              1409785856,
+              1413939200
+            ],
+            [
+              "export jpeg-a",
+              20603,
+              33310,
+              1464201216,
+              1441767424,
+              1442197504
+            ],
+            [
+              "close ordinary window",
+              33372,
+              36298,
+              1461256192,
+              1439297536,
+              null
+            ]
+          ]
+        },
+        "customer-jpeg": {
+          "pid": 2584,
+          "version": "2.3.0+934d02058fc32ed0edd6f584549b2efd46f248c9",
+          "resume": true,
+          "launchUtc": "2026-12-10T11:54:55.239231+00:00",
+          "exit": {
+            "exitCode": 0,
+            "guardStop": false,
+            "sampledPrivatePeakBytes": 1505140736,
+            "osPeakWorkingSetBytes": 1440854016,
+            "sampledPrivatePeakPhase": "reopen customer-jpeg process",
+            "osPeakWorkingSetPhase": "close ordinary window",
+            "sampledPrivateHeadroomBytes": 642342912,
+            "workingSetHeadroomBytes": 706629632
+          },
+          "privatePeakUtc": "2026-12-10T11:55:05.071231+00:00",
+          "inProcessAtPrivatePeak": {
+            "utc": "2026-12-10T11:55:05.090486+00:00",
+            "offsetFromGuardPeakMs": 19.255,
+            "privateBytes": 1494867968,
+            "workingSetBytes": 1395466240,
+            "managedEstimatedLiveBytes": 1016651312,
+            "managedCommittedAtLastGc": 1133641728,
+            "managedHeapAtLastGc": 1010148304,
+            "managedFragmentedAtLastGc": 778008,
+            "totalAllocatedBytes": 1435612120,
+            "gen2": 5
+          },
+          "lastChangedImageState": {
+            "utc": "2026-12-10T11:55:04.388091+00:00",
+            "ageAtGuardPeakMs": 683.14,
+            "activePath": "sources\\B\\FRAME.ARW",
+            "page": "ReferenceColor",
+            "rawMasters": [
+              {
+                "Source": "sources\\B\\FRAME.ARW",
+                "Generation": "ad58e9fd-be74-4dae-82ac-bb36f9c978db",
+                "FloatBufferId": 1
+              },
+              {
+                "Source": "sources\\A\\FRAME.ARW",
+                "Generation": "cc9d1637-0011-4929-b4fb-bb7d94524322",
+                "FloatBufferId": 2
+              }
+            ],
+            "buffers": [
+              {
+                "Id": 1,
+                "Width": 4688,
+                "Height": 7028,
+                "Orientation": 1,
+                "PixelBytes": 395367168,
+                "Layout": "RGB float32",
+                "owners": [
+                  "sources\\B\\FRAME.ARW.RawMaster",
+                  "Editor._frozenRawMaster"
+                ]
+              },
+              {
+                "Id": 2,
+                "Width": 7028,
+                "Height": 4688,
+                "Orientation": 1,
+                "PixelBytes": 395367168,
+                "Layout": "RGB float32",
+                "owners": [
+                  "sources\\A\\FRAME.ARW.RawMaster"
+                ]
+              },
+              {
+                "Id": 3,
+                "Width": 1067,
+                "Height": 1600,
+                "Orientation": null,
+                "PixelBytes": 5121600,
+                "Layout": "Rgb24",
+                "owners": [
+                  "Editor._source",
+                  "Workspace.TargetImage"
+                ]
+              },
+              {
+                "Id": 4,
+                "Width": 534,
+                "Height": 800,
+                "Orientation": null,
+                "PixelBytes": 1281600,
+                "Layout": "Rgb24",
+                "owners": [
+                  "Editor._interactiveSource"
+                ]
+              },
+              {
+                "Id": 5,
+                "Width": 1067,
+                "Height": 1600,
+                "Orientation": null,
+                "PixelBytes": 5121600,
+                "Layout": "Rgb24",
+                "owners": [
+                  "Editor._matchedImage"
+                ]
+              },
+              {
+                "Id": 6,
+                "Width": 1067,
+                "Height": 1600,
+                "Orientation": 1,
+                "PixelBytes": 20486400,
+                "Layout": "RGB float32",
+                "owners": [
+                  "Editor._rawPreviewMaster"
+                ]
+              },
+              {
+                "Id": 7,
+                "Width": 534,
+                "Height": 800,
+                "Orientation": 1,
+                "PixelBytes": 5126400,
+                "Layout": "RGB float32",
+                "owners": [
+                  "Editor._interactiveRawMaster"
+                ]
+              }
+            ]
+          },
+          "stages": [
+            [
+              "reopen customer-jpeg process",
+              14,
+              20230,
+              1505140736,
+              1406877696,
+              1411387392
+            ],
+            [
+              "export jpeg-confirmed",
+              20293,
+              33225,
+              1442430976,
+              1438285824,
+              1438289920
+            ],
+            [
+              "close ordinary window",
+              33287,
+              36217,
+              1451913216,
+              1440849920,
+              1440854016
+            ]
+          ]
+        },
+        "fresh": {
+          "pid": 29672,
+          "version": "2.3.0+934d02058fc32ed0edd6f584549b2efd46f248c9",
+          "resume": false,
+          "launchUtc": "2026-12-10T11:49:03.837387+00:00",
+          "exit": {
+            "exitCode": 0,
+            "guardStop": false,
+            "sampledPrivatePeakBytes": 1810411520,
+            "osPeakWorkingSetBytes": 1663053824,
+            "sampledPrivatePeakPhase": "close ordinary window",
+            "osPeakWorkingSetPhase": "close ordinary window",
+            "sampledPrivateHeadroomBytes": 337072128,
+            "workingSetHeadroomBytes": 484429824
+          },
+          "privatePeakUtc": "2026-12-10T11:49:57.051387+00:00",
+          "inProcessAtPrivatePeak": {
+            "utc": "2026-12-10T11:49:57.087371+00:00",
+            "offsetFromGuardPeakMs": 35.984,
+            "privateBytes": 1811525632,
+            "workingSetBytes": 1657061376,
+            "managedEstimatedLiveBytes": 1395868376,
+            "managedCommittedAtLastGc": 1408311296,
+            "managedHeapAtLastGc": 1395439104,
+            "managedFragmentedAtLastGc": 4563120,
+            "totalAllocatedBytes": 2916849512,
+            "gen2": 6
+          },
+          "lastChangedImageState": {
+            "utc": "2026-12-10T11:49:50.797049+00:00",
+            "ageAtGuardPeakMs": 6254.338,
+            "activePath": "sources\\B\\FRAME.ARW",
+            "page": "ReferenceColor",
+            "rawMasters": [
+              {
+                "Source": "sources\\B\\FRAME.ARW",
+                "Generation": "21ea57f7-dc85-4674-b8a5-8d58e4118151",
+                "FloatBufferId": 1
+              },
+              {
+                "Source": "sources\\A\\FRAME.ARW",
+                "Generation": "0b37aa44-99de-4378-99c6-28c84b1c87f5",
+                "FloatBufferId": 6
+              }
+            ],
+            "buffers": [
+              {
+                "Id": 1,
+                "Width": 4688,
+                "Height": 7028,
+                "Orientation": 1,
+                "PixelBytes": 395367168,
+                "Layout": "RGB float32",
+                "owners": [
+                  "sources\\B\\FRAME.ARW.RawMaster",
+                  "Editor._frozenRawMaster"
+                ]
+              },
+              {
+                "Id": 6,
+                "Width": 7028,
+                "Height": 4688,
+                "Orientation": 1,
+                "PixelBytes": 395367168,
+                "Layout": "RGB float32",
+                "owners": [
+                  "sources\\A\\FRAME.ARW.RawMaster"
+                ]
+              },
+              {
+                "Id": 11,
+                "Width": 1067,
+                "Height": 1600,
+                "Orientation": null,
+                "PixelBytes": 5121600,
+                "Layout": "Rgb24",
+                "owners": [
+                  "Editor._source",
+                  "Workspace.TargetImage"
+                ]
+              },
+              {
+                "Id": 12,
+                "Width": 534,
+                "Height": 800,
+                "Orientation": null,
+                "PixelBytes": 1281600,
+                "Layout": "Rgb24",
+                "owners": [
+                  "Editor._interactiveSource"
+                ]
+              },
+              {
+                "Id": 13,
+                "Width": 1067,
+                "Height": 1600,
+                "Orientation": 1,
+                "PixelBytes": 20486400,
+                "Layout": "RGB float32",
+                "owners": [
+                  "Editor._rawPreviewMaster"
+                ]
+              },
+              {
+                "Id": 14,
+                "Width": 534,
+                "Height": 800,
+                "Orientation": 1,
+                "PixelBytes": 5126400,
+                "Layout": "RGB float32",
+                "owners": [
+                  "Editor._interactiveRawMaster"
+                ]
+              }
+            ]
+          },
+          "stages": [
+            [
+              "cold fresh process",
+              12,
+              17609,
+              348127232,
+              370905088,
+              370909184
+            ],
+            [
+              "scan indexed originals",
+              17671,
+              20319,
+              346722304,
+              369512448,
+              null
+            ],
+            [
+              "scan result visible",
+              20383,
+              21187,
+              346546176,
+              370610176,
+              null
+            ],
+            [
+              "enter darkroom from index",
+              21249,
+              33032,
+              1612062720,
+              1493995520,
+              1536897024
+            ],
+            [
+              "first darkroom pixels visible",
+              33094,
+              38463,
+              1612062720,
+              1496932352,
+              null
+            ],
+            [
+              "switch filmstrip to A",
+              38527,
+              40588,
+              1585037312,
+              1498910720,
+              null
+            ],
+            [
+              "filmstrip A pixels visible 1600x1067",
+              40652,
+              44722,
+              1591697408,
+              1506963456,
+              null
+            ],
+            [
+              "switch filmstrip to B",
+              44786,
+              47110,
+              1654333440,
+              1558556672,
+              1562394624
+            ],
+            [
+              "filmstrip B pixels visible 1067x1600",
+              47171,
+              50303,
+              1797320704,
+              1660899328,
+              1662439424
+            ],
+            [
+              "close ordinary window",
+              50363,
+              53341,
+              1810411520,
+              1662615552,
+              1663053824
+            ]
+          ]
+        },
+        "grade": {
+          "pid": 17820,
+          "version": "2.3.0+934d02058fc32ed0edd6f584549b2efd46f248c9",
+          "resume": true,
+          "launchUtc": "2026-12-10T11:49:57.510861+00:00",
+          "exit": {
+            "exitCode": 0,
+            "guardStop": false,
+            "sampledPrivatePeakBytes": 2051858432,
+            "osPeakWorkingSetBytes": 2045325312,
+            "sampledPrivatePeakPhase": "close ordinary window",
+            "osPeakWorkingSetPhase": "export first",
+            "sampledPrivateHeadroomBytes": 95625216,
+            "workingSetHeadroomBytes": 102158336
+          },
+          "privatePeakUtc": "2026-12-10T11:53:05.835861+00:00",
+          "inProcessAtPrivatePeak": {
+            "utc": "2026-12-10T11:53:05.832721+00:00",
+            "offsetFromGuardPeakMs": -3.14,
+            "privateBytes": 2051858432,
+            "workingSetBytes": 2044334080,
+            "managedEstimatedLiveBytes": 1606880200,
+            "managedCommittedAtLastGc": 1618083840,
+            "managedHeapAtLastGc": 1604247776,
+            "managedFragmentedAtLastGc": 3781480,
+            "totalAllocatedBytes": 7632038928,
+            "gen2": 8
+          },
+          "lastChangedImageState": {
+            "utc": "2026-12-10T11:52:21.749564+00:00",
+            "ageAtGuardPeakMs": 44086.297,
+            "activePath": "sources\\B\\FRAME.ARW",
+            "page": "ReferenceColor",
+            "rawMasters": [
+              {
+                "Source": "sources\\B\\FRAME.ARW",
+                "Generation": "03325ca1-b827-4bea-9c18-e800df2084d9",
+                "FloatBufferId": 1
+              },
+              {
+                "Source": "sources\\A\\FRAME.ARW",
+                "Generation": "be3ee7df-6987-4e5d-910a-b00cc77f2252",
+                "FloatBufferId": 2
+              }
+            ],
+            "buffers": [
+              {
+                "Id": 1,
+                "Width": 4688,
+                "Height": 7028,
+                "Orientation": 1,
+                "PixelBytes": 395367168,
+                "Layout": "RGB float32",
+                "owners": [
+                  "sources\\B\\FRAME.ARW.RawMaster",
+                  "Editor._frozenRawMaster"
+                ]
+              },
+              {
+                "Id": 2,
+                "Width": 7028,
+                "Height": 4688,
+                "Orientation": 1,
+                "PixelBytes": 395367168,
+                "Layout": "RGB float32",
+                "owners": [
+                  "sources\\A\\FRAME.ARW.RawMaster"
+                ]
+              },
+              {
+                "Id": 3,
+                "Width": 1067,
+                "Height": 1600,
+                "Orientation": null,
+                "PixelBytes": 5121600,
+                "Layout": "Rgb24",
+                "owners": [
+                  "Editor._source",
+                  "Workspace.TargetImage"
+                ]
+              },
+              {
+                "Id": 4,
+                "Width": 534,
+                "Height": 800,
+                "Orientation": null,
+                "PixelBytes": 1281600,
+                "Layout": "Rgb24",
+                "owners": [
+                  "Editor._interactiveSource"
+                ]
+              },
+              {
+                "Id": 10,
+                "Width": 1067,
+                "Height": 1600,
+                "Orientation": null,
+                "PixelBytes": 5121600,
+                "Layout": "Rgb24",
+                "owners": [
+                  "Editor._matchedImage"
+                ]
+              },
+              {
+                "Id": 5,
+                "Width": 1067,
+                "Height": 1600,
+                "Orientation": 1,
+                "PixelBytes": 20486400,
+                "Layout": "RGB float32",
+                "owners": [
+                  "Editor._rawPreviewMaster"
+                ]
+              },
+              {
+                "Id": 6,
+                "Width": 534,
+                "Height": 800,
+                "Orientation": 1,
+                "PixelBytes": 5126400,
+                "Layout": "RGB float32",
+                "owners": [
+                  "Editor._interactiveRawMaster"
+                ]
+              }
+            ]
+          },
+          "stages": [
+            [
+              "reopen grade process",
+              8,
+              10332,
+              1419333632,
+              1352192000,
+              1366847488
+            ],
+            [
+              "switch reopened filmstrip to B",
+              10395,
+              12513,
+              1420496896,
+              1360637952,
+              null
+            ],
+            [
+              "copy reopened B variant",
+              12577,
+              20758,
+              1468145664,
+              1466720256,
+              1466724352
+            ],
+            [
+              "set bright B as main variant",
+              20822,
+              23631,
+              1478189056,
+              1465667584,
+              null
+            ],
+            [
+              "adjust B exposure to +1.25 EV",
+              23691,
+              30741,
+              1886310400,
+              1762115584,
+              1762119680
+            ],
+            [
+              "delivery lower half first",
+              30802,
+              39104,
+              1891127296,
+              1766957056,
+              1766961152
+            ],
+            [
+              "export approved-control",
+              39168,
+              64786,
+              1936748544,
+              1810382848,
+              1810386944
+            ],
+            [
+              "publish selected ARW edits",
+              64847,
+              106473,
+              1920327680,
+              1821609984,
+              1821614080
+            ],
+            [
+              "sync customer confirmation",
+              106537,
+              124804,
+              1932488704,
+              1838698496,
+              1838702592
+            ],
+            [
+              "create photographer dark main from confirmed bright variant",
+              124867,
+              147586,
+              2006429696,
+              2032250880,
+              2032254976
+            ],
+            [
+              "export current-main",
+              147650,
+              170329,
+              2034278400,
+              2036629504,
+              2036637696
+            ],
+            [
+              "export first",
+              170391,
+              184832,
+              2041782272,
+              2045321216,
+              2045325312
+            ],
+            [
+              "close ordinary window",
+              184894,
+              188451,
+              2051858432,
+              2044334080,
+              null
+            ]
+          ]
+        },
+        "manual-tail": {
+          "pid": 19344,
+          "version": "2.3.0+934d02058fc32ed0edd6f584549b2efd46f248c9",
+          "resume": true,
+          "launchUtc": "2026-12-10T11:54:00.786921+00:00",
+          "exit": {
+            "exitCode": 0,
+            "guardStop": false,
+            "sampledPrivatePeakBytes": 1656561664,
+            "osPeakWorkingSetBytes": 1607745536,
+            "sampledPrivatePeakPhase": "close ordinary window",
+            "osPeakWorkingSetPhase": "close ordinary window",
+            "sampledPrivateHeadroomBytes": 490921984,
+            "workingSetHeadroomBytes": 539738112
+          },
+          "privatePeakUtc": "2026-12-10T11:54:52.640921+00:00",
+          "inProcessAtPrivatePeak": {
+            "utc": "2026-12-10T11:54:52.631535+00:00",
+            "offsetFromGuardPeakMs": -9.386,
+            "privateBytes": 1657655296,
+            "workingSetBytes": 1607708672,
+            "managedEstimatedLiveBytes": 1256110688,
+            "managedCommittedAtLastGc": 1271242752,
+            "managedHeapAtLastGc": 1256914128,
+            "managedFragmentedAtLastGc": 1510512,
+            "totalAllocatedBytes": 2201751936,
+            "gen2": 5
+          },
+          "lastChangedImageState": {
+            "utc": "2026-12-10T11:54:14.469576+00:00",
+            "ageAtGuardPeakMs": 38171.345,
+            "activePath": "sources\\B\\FRAME.ARW",
+            "page": "ReferenceColor",
+            "rawMasters": [
+              {
+                "Source": "sources\\B\\FRAME.ARW",
+                "Generation": "021c6231-dd29-4e67-8333-0d9f57f6c9c2",
+                "FloatBufferId": 1
+              },
+              {
+                "Source": "sources\\A\\FRAME.ARW",
+                "Generation": "35d62b39-ba39-4336-bf66-9b06dd10614c",
+                "FloatBufferId": 2
+              }
+            ],
+            "buffers": [
+              {
+                "Id": 1,
+                "Width": 4688,
+                "Height": 7028,
+                "Orientation": 1,
+                "PixelBytes": 395367168,
+                "Layout": "RGB float32",
+                "owners": [
+                  "sources\\B\\FRAME.ARW.RawMaster",
+                  "Editor._frozenRawMaster"
+                ]
+              },
+              {
+                "Id": 2,
+                "Width": 7028,
+                "Height": 4688,
+                "Orientation": 1,
+                "PixelBytes": 395367168,
+                "Layout": "RGB float32",
+                "owners": [
+                  "sources\\A\\FRAME.ARW.RawMaster"
+                ]
+              },
+              {
+                "Id": 3,
+                "Width": 1067,
+                "Height": 1600,
+                "Orientation": null,
+                "PixelBytes": 5121600,
+                "Layout": "Rgb24",
+                "owners": [
+                  "Editor._source",
+                  "Workspace.TargetImage"
+                ]
+              },
+              {
+                "Id": 4,
+                "Width": 534,
+                "Height": 800,
+                "Orientation": null,
+                "PixelBytes": 1281600,
+                "Layout": "Rgb24",
+                "owners": [
+                  "Editor._interactiveSource"
+                ]
+              },
+              {
+                "Id": 8,
+                "Width": 1067,
+                "Height": 1600,
+                "Orientation": null,
+                "PixelBytes": 5121600,
+                "Layout": "Rgb24",
+                "owners": [
+                  "Editor._matchedImage"
+                ]
+              },
+              {
+                "Id": 6,
+                "Width": 1067,
+                "Height": 1600,
+                "Orientation": 1,
+                "PixelBytes": 20486400,
+                "Layout": "RGB float32",
+                "owners": [
+                  "Editor._rawPreviewMaster"
+                ]
+              },
+              {
+                "Id": 7,
+                "Width": 534,
+                "Height": 800,
+                "Orientation": 1,
+                "PixelBytes": 5126400,
+                "Layout": "RGB float32",
+                "owners": [
+                  "Editor._interactiveRawMaster"
+                ]
+              }
+            ]
+          },
+          "stages": [
+            [
+              "reopen manual-tail process",
+              14,
+              21987,
+              1625333760,
+              1549660160,
+              1549664256
+            ],
+            [
+              "export a-control",
+              22051,
+              33455,
+              1639989248,
+              1598271488,
+              1598279680
+            ],
+            [
+              "export manual-customer",
+              33517,
+              48991,
+              1642266624,
+              1603272704,
+              1603276800
+            ],
+            [
+              "close ordinary window",
+              49051,
+              51977,
+              1656561664,
+              1607708672,
+              1607745536
+            ]
+          ]
+        },
+        "reopen": {
+          "pid": 51104,
+          "version": "2.3.0+934d02058fc32ed0edd6f584549b2efd46f248c9",
+          "resume": true,
+          "launchUtc": "2026-12-10T11:53:06.216828+00:00",
+          "exit": {
+            "exitCode": 0,
+            "guardStop": false,
+            "sampledPrivatePeakBytes": 1505603584,
+            "osPeakWorkingSetBytes": 1459372032,
+            "sampledPrivatePeakPhase": "delivery lower half reopen",
+            "osPeakWorkingSetPhase": "export second",
+            "sampledPrivateHeadroomBytes": 641880064,
+            "workingSetHeadroomBytes": 688111616
+          },
+          "privatePeakUtc": "2026-12-10T11:53:16.289828+00:00",
+          "inProcessAtPrivatePeak": {
+            "utc": "2026-12-10T11:53:16.302892+00:00",
+            "offsetFromGuardPeakMs": 13.064,
+            "privateBytes": 1492238336,
+            "workingSetBytes": 1400123392,
+            "managedEstimatedLiveBytes": 1016579640,
+            "managedCommittedAtLastGc": 1133707264,
+            "managedHeapAtLastGc": 1010165576,
+            "managedFragmentedAtLastGc": 781288,
+            "totalAllocatedBytes": 1435342944,
+            "gen2": 5
+          },
+          "lastChangedImageState": {
+            "utc": "2026-12-10T11:53:15.623770+00:00",
+            "ageAtGuardPeakMs": 666.058,
+            "activePath": "sources\\B\\FRAME.ARW",
+            "page": "ReferenceColor",
+            "rawMasters": [
+              {
+                "Source": "sources\\B\\FRAME.ARW",
+                "Generation": "b3343ed1-724a-4b4f-9677-12f8c1905004",
+                "FloatBufferId": 1
+              },
+              {
+                "Source": "sources\\A\\FRAME.ARW",
+                "Generation": "0f88dd72-2a84-4b8d-9743-0770851d4662",
+                "FloatBufferId": 2
+              }
+            ],
+            "buffers": [
+              {
+                "Id": 1,
+                "Width": 4688,
+                "Height": 7028,
+                "Orientation": 1,
+                "PixelBytes": 395367168,
+                "Layout": "RGB float32",
+                "owners": [
+                  "sources\\B\\FRAME.ARW.RawMaster",
+                  "Editor._frozenRawMaster"
+                ]
+              },
+              {
+                "Id": 2,
+                "Width": 7028,
+                "Height": 4688,
+                "Orientation": 1,
+                "PixelBytes": 395367168,
+                "Layout": "RGB float32",
+                "owners": [
+                  "sources\\A\\FRAME.ARW.RawMaster"
+                ]
+              },
+              {
+                "Id": 3,
+                "Width": 1067,
+                "Height": 1600,
+                "Orientation": null,
+                "PixelBytes": 5121600,
+                "Layout": "Rgb24",
+                "owners": [
+                  "Editor._source",
+                  "Workspace.TargetImage"
+                ]
+              },
+              {
+                "Id": 4,
+                "Width": 534,
+                "Height": 800,
+                "Orientation": null,
+                "PixelBytes": 1281600,
+                "Layout": "Rgb24",
+                "owners": [
+                  "Editor._interactiveSource"
+                ]
+              },
+              {
+                "Id": 5,
+                "Width": 1067,
+                "Height": 1600,
+                "Orientation": null,
+                "PixelBytes": 5121600,
+                "Layout": "Rgb24",
+                "owners": [
+                  "Editor._matchedImage"
+                ]
+              },
+              {
+                "Id": 6,
+                "Width": 1067,
+                "Height": 1600,
+                "Orientation": 1,
+                "PixelBytes": 20486400,
+                "Layout": "RGB float32",
+                "owners": [
+                  "Editor._rawPreviewMaster"
+                ]
+              },
+              {
+                "Id": 7,
+                "Width": 534,
+                "Height": 800,
+                "Orientation": 1,
+                "PixelBytes": 5126400,
+                "Layout": "RGB float32",
+                "owners": [
+                  "Editor._interactiveRawMaster"
+                ]
+              }
+            ]
+          },
+          "stages": [
+            [
+              "delivery lower half reopen",
+              9,
+              17625,
+              1505603584,
+              1414692864,
+              1416810496
+            ],
+            [
+              "export reopen-main",
+              17686,
+              37398,
+              1481023488,
+              1457262592,
+              1457266688
+            ],
+            [
+              "export second",
+              37460,
+              49644,
+              1469321216,
+              1459367936,
+              1459372032
+            ],
+            [
+              "close ordinary window",
+              49707,
+              52524,
+              1428676608,
+              1436336128,
+              null
+            ]
+          ]
+        }
+      },
+      "actionTimes": {
+        "sendPreparation": {
+          "fromUtc": "2026-12-10T11:51:03.288360+00:00",
+          "toUtc": "2026-12-10T11:51:33.292239+00:00",
+          "elapsedMs": 30003.879
+        },
+        "approved-control": {
+          "fromUtc": "2026-12-10T11:50:43.378382+00:00",
+          "toUtc": "2026-12-10T11:50:53.054844+00:00",
+          "elapsedMs": 9676.462,
+          "receipt": "approved-control-receipt.json",
+          "output": "FRAME_仿色.tif"
+        },
+        "current-main": {
+          "fromUtc": "2026-12-10T11:52:32.116418+00:00",
+          "toUtc": "2026-12-10T11:52:40.472993+00:00",
+          "elapsedMs": 8356.575,
+          "receipt": "current-main-receipt.json",
+          "output": "FRAME_仿色.tif"
+        },
+        "first": {
+          "fromUtc": "2026-12-10T11:52:51.457650+00:00",
+          "toUtc": "2026-12-10T11:53:01.042132+00:00",
+          "elapsedMs": 9584.482,
+          "receipt": "first-receipt.json",
+          "output": "FRAME_仿色.tif"
+        },
+        "reopen-main": {
+          "fromUtc": "2026-12-10T11:53:29.627040+00:00",
+          "toUtc": "2026-12-10T11:53:38.120166+00:00",
+          "elapsedMs": 8493.126,
+          "receipt": "reopen-main-receipt.json",
+          "output": "FRAME_仿色.tif"
+        },
+        "second": {
+          "fromUtc": "2026-12-10T11:53:46.665892+00:00",
+          "toUtc": "2026-12-10T11:53:55.113629+00:00",
+          "elapsedMs": 8447.737,
+          "receipt": "second-receipt.json",
+          "output": "FRAME_仿色.tif"
+        },
+        "a-control": {
+          "fromUtc": "2026-12-10T11:54:28.536270+00:00",
+          "toUtc": "2026-12-10T11:54:30.693877+00:00",
+          "elapsedMs": 2157.607,
+          "receipt": "a-control-receipt.json",
+          "output": "FRAME_仿色.tif"
+        },
+        "manual-customer": {
+          "fromUtc": "2026-12-10T11:54:37.597207+00:00",
+          "toUtc": "2026-12-10T11:54:47.325732+00:00",
+          "elapsedMs": 9728.525,
+          "receipt": "manual-customer-receipt.json",
+          "output": "FRAME_仿色.tif"
+        },
+        "jpeg-confirmed": {
+          "fromUtc": "2026-12-10T11:55:19.255243+00:00",
+          "toUtc": "2026-12-10T11:55:28.204468+00:00",
+          "elapsedMs": 8949.225,
+          "receipt": "jpeg-confirmed-receipt.json",
+          "output": "FRAME_仿色.jpg"
+        },
+        "jpeg-a": {
+          "fromUtc": "2026-12-10T11:56:00.330431+00:00",
+          "toUtc": "2026-12-10T11:56:02.949277+00:00",
+          "elapsedMs": 2618.846,
+          "receipt": "jpeg-a-receipt.json",
+          "output": "FRAME_仿色.jpg"
+        }
+      },
+      "originals": {
+        "A": "73c79fd9fbd73dff89548b611aaedc3c5a7e3412ec190c23881ea8434ff2214c",
+        "B": "142d6b48607724aea500ac64929e9df1ac7de0178065f0e09d6030155ff60eb8"
+      },
+      "firstPreviewMs": {
+        "scanToFrameMs": 12374.6491,
+        "editToFrameMs": 8800.8588
+      },
+      "firstRecordedDrawing": {
+        "path": "E:\\Kitao-IsolatedRuns\\company-sony-portrait-20261210\\a7m4-verified\\sources\\A\\FRAME.ARW",
+        "displayGeometry": [
+          1600,
+          1067
+        ],
+        "sourceGeometry": [
+          7028,
+          4688
+        ],
+        "fileLastModifiedUtc": "2026-12-10T11:49:33.872771+00:00"
+      },
+      "jpegIntermediates": []
+    }
+  },
+  "phaseClock": "Phase durations run from the first to the last guard sample assigned that phase. Guard UTC estimates use process creation plus the guard timer elapsed milliseconds.",
+  "workingSet": "The guard uses the Windows lifetime high-water mark. It can only place the first observation of each new high-water mark in a phase. The observer separately samples current working set.",
+  "managedEstimate": "The in-process sampler is independent of the guard. Its offset is signed. GC.GetTotalMemory(false) can include objects awaiting collection. Committed bytes describe the most recent GC.",
+  "imageScope": "The observer records weakly identified target/editor holders on changes. Age is measured from the last recorded change. A repeated backing object is listed once with all owners. Transient native codec buffers, WPF intermediary allocations, render scratch, and objects awaiting GC are outside this inventory.",
+  "stageColumns": [
+    "action",
+    "firstGuardMs",
+    "lastGuardMs",
+    "sampledPrivatePeakBytes",
+    "observedWorkingSetPeakBytes",
+    "newWindowsWorkingSetHighWaterBytes"
+  ],
+  "stageOffsets": "Times are rounded guard sample boundaries relative to the process launch UTC."
+}
