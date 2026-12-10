@@ -141,6 +141,36 @@ public static class StudioQuickExport
     }
     public static void Encode(BitmapSource image,string sourcePath,string destination,CancellationToken token=default)
         => Encode(image,sourcePath,destination,StudioExportFormat.Source,token);
+
+    public static void EncodeRawIntermediate(string intermediate, string sourcePath, string destination,
+        StudioExportFormat format, CancellationToken token)
+    {
+        token.ThrowIfCancellationRequested();
+        if (format == StudioExportFormat.Jpeg)
+        {
+            using var input = File.OpenRead(intermediate);
+            var decoder = BitmapDecoder.Create(input, BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.None);
+            var frame = decoder.Frames[0];
+            if (decoder is TiffBitmapDecoder && frame.Format == PixelFormats.Rgb48 && frame.ColorContexts is { Count: 1 } profiles)
+            {
+                using var profile = profiles[0].OpenProfileStream();
+                using var embedded = new MemoryStream();
+                profile.CopyTo(embedded);
+                if (embedded.ToArray().AsSpan().SequenceEqual(SrgbProfileBytes()))
+                {
+                    // This intermediate has no alpha. Keep the same BGRA32 quantization and
+                    // orientation as Load + FlattenWhite, then discard the opaque channel.
+                    var upright = ApplyOrientation(frame, ReadOrientation(frame));
+                    var bgra = new FormatConvertedBitmap(upright, PixelFormats.Bgra32, null, 0);
+                    var bgr = new FormatConvertedBitmap(bgra, PixelFormats.Bgr24, null, 0);
+                    SaveEncodedFrame(bgr, new JpegBitmapEncoder { QualityLevel = 95 }, ".jpg", destination, token);
+                    return;
+                }
+            }
+        }
+        Encode(Load(intermediate), sourcePath, destination, format, token);
+    }
+
     public static void Encode(BitmapSource image,string sourcePath,string destination,StudioExportFormat format,CancellationToken token=default)
     {
         token.ThrowIfCancellationRequested();var extension=Extension(sourcePath,format);
@@ -148,6 +178,12 @@ public static class StudioQuickExport
         // JPEG cannot represent alpha. Composite over an explicit white background, not hidden RGB.
         if(extension==".jpg") image=FlattenWhite(image,token);
         else image=new FormatConvertedBitmap(image,extension==".tif"||image.Format.BitsPerPixel>32?PixelFormats.Rgba64:PixelFormats.Bgra32,null,0);
+        SaveEncodedFrame(image, encoder, extension, destination, token);
+    }
+
+    private static void SaveEncodedFrame(BitmapSource image, BitmapEncoder encoder, string extension, string destination, CancellationToken token)
+    {
+        token.ThrowIfCancellationRequested();
         BitmapMetadata? metadata=null;
         if(extension is ".jpg" or ".tif")
         {

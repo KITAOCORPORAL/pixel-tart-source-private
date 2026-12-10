@@ -934,7 +934,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel : ObservableObject,
                             try
                             {
                                 await ExportFrozenRawAsync(master, intermediate, frozenItem.Look, frozenItem.Stack, frozenItem.Film, frozenItem.Engine, frozenItem.Mode, _exportCancellation.Token);
-                                await Task.Run(()=>StudioQuickExport.Encode(StudioQuickExport.Load(intermediate),item.Path,temp,format,_exportCancellation.Token),_exportCancellation.Token);
+                                await Task.Run(()=>StudioQuickExport.EncodeRawIntermediate(intermediate,item.Path,temp,format,_exportCancellation.Token),_exportCancellation.Token);
 
                             }
                             finally { TryDelete(intermediate); }
