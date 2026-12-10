@@ -13,6 +13,7 @@ $env:DOTNET_ROOT=Split-Path (Get-Command $Sdk).Source
 & $Sdk build "$PSScriptRoot/Driver.csproj" -c Release "-p:ProductDir=$Product" --artifacts-path "$Case/$pass-build" -o "$Case/$pass-driver" -p:NuGetAudit=false --nologo
 if($LASTEXITCODE){throw 'Tail build failed.'}
 $env:SONY_OBSERVER=Join-Path $Case 'observer/PhotoObserver.dll'
-$tailArgs = if($Attempt -eq 1){@($Mode)}else{@($Mode,$pass)}
+[string[]]$tailArgs = @($Mode)
+if($Attempt -gt 1){$tailArgs += $pass}
 python -B "$PSScriptRoot/../../company-confirmed-edit-20261208/replay/desktop.py" --cwd "$Case/$pass-driver" -- "$Case/$pass-driver/Driver.exe" $Case "$Product/KitaoPhotoSelector.exe" @tailArgs
 if($LASTEXITCODE){throw 'Additional publication-independent exports failed.'}

@@ -66,6 +66,8 @@ internal static partial class Driver
         if(args.Length==3 && args[2]=="manual-tail")return RunPass("manual-tail",true,ManualTail)?0:1;
         if(args.Length is 3 or 4 && args[2] is "customer-jpeg" or "control-jpeg")
             return RunPass(args.Length == 4 ? args[3] : args[2],true,()=>ExportCompositionJpeg(args[2]=="customer-jpeg")) ? 0 : 1;
+        if(args.Length != 2 || File.Exists(P("fresh-launch.json")))
+            throw new InvalidDataException("Fresh replay requires a new case and exactly two arguments.");
         var owner=Environment.GetEnvironmentVariable("PIXELTART_SELECTION_OWNER_KEY");
         if(owner is not null){File.WriteAllBytes(P("private/service-owner.dpapi"),ProtectedData.Protect(System.Text.Encoding.UTF8.GetBytes(owner),null,DataProtectionScope.CurrentUser));var endpoint=new Uri(Environment.GetEnvironmentVariable("PIXELTART_SELECTION_ENDPOINT")!);Write("private/service-profile.json",new{schemaVersion=1,port=endpoint.Port,instanceId=File.ReadAllText(P("service-state/service-instance.id")).Trim()});}
         var setup=Environment.GetEnvironmentVariable("SONY_FLOW_PHASE")??"full";
