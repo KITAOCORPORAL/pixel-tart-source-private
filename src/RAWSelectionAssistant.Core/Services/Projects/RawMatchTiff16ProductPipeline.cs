@@ -12,7 +12,10 @@ public sealed class RawMatchTiff16ProductPipeline(IRawDecoder decoder)
 {
     public static bool IsRaw(string path) => RawToJpegDefaults.CandidateRawExtensions.Contains(Path.GetExtension(path));
 
-    public async Task<HighBitDepthImageBuffer> DecodeMasterAsync(string path, CancellationToken token = default)
+    public Task<HighBitDepthImageBuffer> DecodeMasterAsync(string path, CancellationToken token = default) =>
+        DecodeMasterAsync(path, upright: false, token);
+
+    private async Task<HighBitDepthImageBuffer> DecodeMasterAsync(string path, bool upright, CancellationToken token)
     {
         if (!IsRaw(path)) throw new RawDecodeException(ErrorCodeCatalog.UnsupportedFormat, "Not a candidate RAW file.");
         var decoded = await decoder.DecodeAsync(path, new RawToJpegOptions(AutoRotate: false, DecodeMode: RawDecodeMode.ProfessionalDecode), token).ConfigureAwait(false);
@@ -20,7 +23,8 @@ public sealed class RawMatchTiff16ProductPipeline(IRawDecoder decoder)
             throw new RawDecodeException(ErrorCodeCatalog.DecodeFailed, "The camera RAW did not provide genuine 16-bit RGB output.");
         if (!string.Equals(decoded.Metadata.ColorSpace, "sRGB", StringComparison.OrdinalIgnoreCase))
             throw new RawDecodeException(ErrorCodeCatalog.DecodeFailed, "The RAW output color space is not supported by Color Studio.");
-        return HighBitDepthImageBuffer.FromRaw(decoded);
+        token.ThrowIfCancellationRequested();
+        return upright ? RawImageOrientation.ConvertRgb48Upright(decoded, token) : HighBitDepthImageBuffer.FromRaw(decoded);
     }
 
     /// <summary>Same professional RGB48 decode and historical nearest proxy samples, but convert only
@@ -42,12 +46,26 @@ public sealed class RawMatchTiff16ProductPipeline(IRawDecoder decoder)
         finally{ProfessionalRawResourcePolicy.HeavyWork.Release();}
     }
 
-    public async Task<FrozenRawMaster> DecodeFrozenMasterAsync(string path, CancellationToken token = default)
+    public Task<FrozenRawMaster> DecodeFrozenMasterAsync(string path, CancellationToken token = default) =>
+        DecodeFrozenMasterAsync(path, upright: false, token);
+
+    public Task<FrozenRawMaster> DecodeUprightFrozenMasterAsync(string path, CancellationToken token = default) =>
+        DecodeFrozenMasterAsync(path, upright: true, token);
+
+    private async Task<FrozenRawMaster> DecodeFrozenMasterAsync(string path, bool upright, CancellationToken token)
     {
-        var image = await DecodeMasterAsync(path, token).ConfigureAwait(false);
-        await using var stream = new FileStream(Path.GetFullPath(path), FileMode.Open, FileAccess.Read, FileShare.Read, 1024 * 1024, FileOptions.SequentialScan);
-        var sourceSha256 = Convert.ToHexString(await SHA256.HashDataAsync(stream, token).ConfigureAwait(false));
-        return new FrozenRawMaster(path, sourceSha256, Guid.NewGuid(), image);
+        var image = await DecodeMasterAsync(path, upright, token).ConfigureAwait(false);
+        try
+        {
+            await using var stream = new FileStream(Path.GetFullPath(path), FileMode.Open, FileAccess.Read, FileShare.Read, 1024 * 1024, FileOptions.SequentialScan);
+            var sourceSha256 = Convert.ToHexString(await SHA256.HashDataAsync(stream, token).ConfigureAwait(false));
+            return new FrozenRawMaster(path, sourceSha256, Guid.NewGuid(), image);
+        }
+        catch
+        {
+            image.Dispose();
+            throw;
+        }
     }
 
     public ColorStudioRenderResult Render(HighBitDepthImageBuffer master, ReferenceLook? look, ColorAdjustmentStack? stack, int maximumEdge = 0, CancellationToken token = default, PixelTartFilmSettings? film = null)

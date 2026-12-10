@@ -10,6 +10,53 @@ namespace RAWSelectionAssistant.Tests;
 public sealed class RawMatchTiff16ProductPipelineTests
 {
     [TestMethod]
+    [DataRow(1)]
+    [DataRow(2)]
+    [DataRow(3)]
+    [DataRow(4)]
+    [DataRow(5)]
+    [DataRow(6)]
+    [DataRow(7)]
+    [DataRow(8)]
+    public async Task UprightMasterMatchesSeparateNormalizationAndReusesOneDecode(int orientation)
+    {
+        var root = Directory.CreateTempSubdirectory();
+        try
+        {
+            var path = Path.Combine(root.FullName, "test.arw");
+            await File.WriteAllTextAsync(path, "source for test decoder");
+            var decoder = new FakeDecoder(Height: 5, Orientation: (ushort)orientation);
+            var pipeline = new RawMatchTiff16ProductPipeline(decoder);
+            var stored = await pipeline.DecodeFrozenMasterAsync(path);
+            using var storedImage = stored.Image;
+            using var expected = RawImageOrientation.NormalizePixels(storedImage);
+            var upright = await pipeline.DecodeUprightFrozenMasterAsync(path);
+            using var image = upright.Image;
+
+            Assert.AreEqual(stored.SourceSha256, upright.SourceSha256);
+            Assert.AreEqual(stored.SourcePath, upright.SourcePath);
+            Assert.AreNotEqual(Guid.Empty, upright.DecodeGenerationId);
+            Assert.AreEqual(expected.Width, image.Width);
+            Assert.AreEqual(expected.Height, image.Height);
+            Assert.AreEqual((ushort)1, image.Orientation);
+            Assert.AreEqual(expected.Metadata, image.Metadata);
+            Assert.AreEqual(expected.SourceBitDepth, image.SourceBitDepth);
+            Assert.AreEqual(expected.WorkingColorSpace, image.WorkingColorSpace);
+            CollectionAssert.AreEqual(expected.Rgb32.ToArray(), image.Rgb32.ToArray());
+
+            var output = Path.Combine(root.FullName, "upright.tif");
+            await pipeline.ExportAsync(upright, output, null, null);
+            Assert.AreEqual(2, decoder.DecodeCount, "The legacy control and upright master require exactly one decode each.");
+            Assert.IsTrue(decoder.AllProfessional);
+            using var tiff = File.OpenRead(output);
+            var result = TiffReadBack.Read(tiff);
+            Assert.AreEqual((ushort)1, result.Orientation);
+            CollectionAssert.AreEqual(expected.ToRgb48(), result.Rgb48Samples.ToArray());
+        }
+        finally { root.Delete(true); }
+    }
+
+    [TestMethod]
     [DataRow(0.0)]
     [DataRow(1.25)]
     [DataRow(-1.50)]
@@ -157,7 +204,7 @@ public sealed class RawMatchTiff16ProductPipelineTests
         CollectionAssert.AreEqual(master.Rgb32.ToArray(), pipeline.Render(master, null, stack).ProcessingPixels!.Rgb32.ToArray());
     }
 
-    private sealed class FakeDecoder(bool EightBit = false, int Height = 8) : IRawDecoder
+    private sealed class FakeDecoder(bool EightBit = false, int Height = 8, ushort Orientation = 6) : IRawDecoder
     {
         public int DecodeCount { get; private set; }
         public bool AllProfessional { get; private set; } = true;
@@ -166,7 +213,7 @@ public sealed class RawMatchTiff16ProductPipelineTests
         {
             DecodeCount++;
             AllProfessional &= options.DecodeMode == RawDecodeMode.ProfessionalDecode && !options.AutoRotate;
-            var meta = new RawImageMetadata("Test", "Test camera", null, 6, "sRGB");
+            var meta = new RawImageMetadata("Test", "Test camera", null, Orientation, "sRGB");
             if (EightBit) return Task.FromResult(new RawDecodedImage(8, 8, 24, new byte[8 * 8 * 3], meta));
             var pixels = Enumerable.Range(0, 8 * Height).SelectMany(i => new ushort[] { (ushort)(32769 + i), 29123, 45127 }).ToArray();
             return Task.FromResult(RawDecodedImage.FromRgb48(8, Height, 48, pixels, meta));
