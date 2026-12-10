@@ -1,0 +1,249 @@
+"""Summarize the guarded ordinary Windows RAW replay without reopening the product."""
+
+import argparse
+import json
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+DELIVERY_SCRIPTS = Path(__file__).resolve().parents[1] / 'company-sony-raw-delivery-20261209/delivery'
+sys.path.insert(0, str(DELIVERY_SCRIPTS))
+from pixels import digest, native, output_image
+
+LIMIT = 2 ** 31
+EXPORTS = ('approved-control', 'current-main', 'first', 'reopen-main', 'second', 'a-control', 'manual-customer')
+
+
+def read(path):
+    return json.loads(path.read_text(encoding='utf-8-sig'))
+
+
+def rows(path):
+    if path.exists():
+        return [json.loads(line) for line in path.read_text(encoding='utf-8-sig').splitlines() if line]
+    return []
+
+
+def time(value):
+    return datetime.fromisoformat(value).astimezone(timezone.utc)
+
+
+def action_times(case):
+    result = {}
+    log = case / 'ui.log'
+    if not log.is_file():
+        return result
+    lines = [line.split(' ', 1) for line in log.read_text(encoding='utf-8-sig').splitlines() if ' ' in line]
+
+    def first(marker):
+        return next((time(stamp) for stamp, message in lines if message.startswith(marker)), None)
+
+    start = first('visible command: PhotoSendOnlineSelection')
+    prepared = first('invoke 上传 / 重试代理')
+    if start and prepared:
+        result['sendPreparation'] = dict(fromUtc=start.isoformat(), toUtc=prepared.isoformat(),
+                                         elapsedMs=(prepared - start).total_seconds() * 1000)
+    for slot in EXPORTS:
+        picked = first('verified path accepted: ' + slot)
+        receipt = case / f'{slot}-receipt.json'
+        if picked and receipt.exists():
+            committed = time(read(receipt)['CompletedAt'])
+            result[slot] = dict(fromUtc=picked.isoformat(), toUtc=committed.isoformat(),
+                                elapsedMs=(committed - picked).total_seconds() * 1000)
+    return result
+
+
+def exits(case):
+    result = {}
+    for path in sorted(case.glob('*-launch.json')):
+        phase = path.name.removesuffix('-launch.json')
+        exit_path = case / f'{phase}-exit.json'
+        if exit_path.exists():
+            result[phase] = (read(path), read(exit_path))
+    return result
+
+
+def summarize_process(case, label, launch, exit):
+    pid = launch['Id']
+    if pid != exit['Id']:
+        raise ValueError(f'{label} launch and exit process disagree')
+    guard = rows(case / f'{label}-samples.jsonl')
+    process = rows(case / f'memory-process-{pid}.jsonl')
+    holders = rows(case / f'memory-images-{pid}.jsonl')
+    created = time(launch['creationUtc'])
+    phase_rows = {}
+    previous_os_peak = 0
+    for sample in guard:
+        phase = phase_rows.setdefault(sample['phase'], [])
+        if sample['osPeakWorkingSetBytes'] > previous_os_peak:
+            sample['newOsWorkingSetHighWater'] = sample['osPeakWorkingSetBytes']
+            previous_os_peak = sample['osPeakWorkingSetBytes']
+        phase.append(sample)
+
+    def at(sample):
+        return created + timedelta(milliseconds=sample['elapsedMs'])
+
+    def receipt(group, start, end):
+        high = max(group, key=lambda x: x['privateBytes'])
+        high_time = at(high)
+        recent = [item for item in holders if time(item['utc']) <= high_time]
+        description = recent[-1] if recent else None
+        nearby = min(process, key=lambda item: abs(time(item['utc']) - high_time)) if process else None
+        working = [item['workingSetBytes'] for item in process if start <= time(item['utc']) <= end]
+        raised = [item['newOsWorkingSetHighWater'] for item in group if 'newOsWorkingSetHighWater' in item]
+        return dict(
+            startUtc=start.isoformat(), endUtc=end.isoformat(), elapsedMs=round((end - start).total_seconds() * 1000, 1),
+            guardSamples=len(group), privatePeakBytes=high['privateBytes'], privatePeakUtc=high_time.isoformat(),
+            maxSampledWorkingSetBytes=max(working, default=None), newOsWorkingSetHighWaterBytes=max(raised, default=None),
+            nearestInProcessSample=nearby, lastImageStateBeforePrivatePeak=description)
+
+    phases = {}
+    for description, samples in phase_rows.items():
+        phases[description] = receipt(samples, at(samples[0]), at(samples[-1]))
+    return dict(pid=pid, version=launch['version'], resume=launch['resume'], exit=exit, phases=phases)
+
+
+def summarize_case(case):
+    processes = {label: summarize_process(case, label, launch, exit) for label, (launch, exit) in exits(case).items()}
+    first_frame = case / 'raw-entry.json'
+    first_frame = read(first_frame) if first_frame.exists() else {}
+    files = {slot: output_image(case / slot) for slot in EXPORTS if (case / slot).is_dir()}
+    return dict(directory=str(case), processRuns=processes,
+                firstPreviewMs={k: first_frame[k] for k in ('scanToFrameMs', 'editToFrameMs') if k in first_frame},
+                actionTimes=action_times(case),
+                originals={name: digest(case / 'sources' / name / 'FRAME.ARW') for name in 'AB'},
+                tiff={slot: dict(path=str(path), fileSha256=digest(path), **native(path)) for slot, path in files.items()})
+
+
+def binary_identity(directory):
+    return {name: digest(directory / name) for name in ('KitaoPhotoSelector.exe', 'KitaoPhotoSelector.dll', 'RAWSelectionAssistant.Core.dll')}
+
+
+def summarize_profile(case):
+    process_runs = {}
+    for label, (launch, exit) in exits(case).items():
+        summary = summarize_process(case, label, launch, exit)
+        process_runs[label] = compact_process(case, label, launch, summary)
+    if not process_runs:
+        raise ValueError(f'No completed process records in {case}')
+    first_frame = case / 'raw-entry.json'
+    first_frame = read(first_frame) if first_frame.exists() else {}
+    raw_snapshot = case / 'snap-first-preview.json'
+    frame = read(raw_snapshot) if raw_snapshot.exists() else None
+    preview = None if frame is None else dict(
+        path=frame.get('targetPath'), displayGeometry=frame.get('originalSize'), sourceGeometry=frame.get('viewSourceSize'),
+        fileLastModifiedUtc=datetime.fromtimestamp(raw_snapshot.stat().st_mtime, timezone.utc).isoformat())
+    return dict(directory=str(case), processRuns=process_runs, actionTimes=action_times(case),
+                originals={name: digest(case / 'sources' / name / 'FRAME.ARW') for name in 'AB'},
+                firstPreviewMs={k: first_frame[k] for k in ('scanToFrameMs', 'editToFrameMs') if k in first_frame},
+                firstRecordedDrawing=preview)
+
+
+def compact_process(case, label, launch, summary):
+    exit = summary['exit']
+    phases = summary['phases']
+    if not phases:
+        raise ValueError(f'Missing guard samples in {case} {label}')
+    private_phase = max(phases, key=lambda p: phases[p]['privatePeakBytes'])
+    workset_phase = max(phases, key=lambda p: phases[p]['newOsWorkingSetHighWaterBytes'] or 0)
+    if phases[private_phase]['privatePeakBytes'] != exit['peakPrivateBytes'] or phases[workset_phase]['newOsWorkingSetHighWaterBytes'] != exit['osPeakWorkingSetBytes']:
+        raise ValueError(f'Guard samples and exit high-water marks disagree in {case} {label}')
+    stop_file = case / f'{label}-STOP.json'
+    stop = read(stop_file) if stop_file.exists() else None
+    if bool(stop) != exit['stop']:
+        raise ValueError(f'Guard stop and exit record disagree in {case} {label}')
+
+    for stage in phases.values():
+        peak_time = time(stage['privatePeakUtc'])
+        nearby = stage.pop('nearestInProcessSample')
+        earlier = stage.pop('lastImageStateBeforePrivatePeak')
+        if nearby:
+            stage['inProcessAtPrivatePeak'] = dict(
+                utc=time(nearby['utc']).isoformat(), offsetFromGuardPeakMs=milliseconds(time(nearby['utc']) - peak_time),
+                **{k: nearby[k] for k in ('privateBytes', 'workingSetBytes', 'managedEstimatedLiveBytes', 'managedCommittedAtLastGc',
+                                          'managedHeapAtLastGc', 'managedFragmentedAtLastGc', 'totalAllocatedBytes', 'gen2')})
+        if earlier:
+            state = earlier['state']
+            ids = {}
+            for item in state['buffers']:
+                key = item['Id']
+                if key not in ids:
+                    ids[key] = {k: item[k] for k in ('Id', 'Width', 'Height', 'Orientation', 'PixelBytes', 'Layout')}
+                    ids[key]['owners'] = []
+                ids[key]['owners'].append(item['Owner'])
+            stage['lastChangedImageState'] = dict(
+                utc=time(earlier['utc']).isoformat(), ageAtGuardPeakMs=milliseconds(peak_time - time(earlier['utc'])),
+                activePath=state['activePath'], page=state['page'], rawMasters=state['rawMasters'],
+                buffers=list(ids.values()))
+
+    exit_fields = dict(exitCode=exit['ExitCode'], guardStop=exit['stop'], sampledPrivatePeakBytes=exit['peakPrivateBytes'],
+                       osPeakWorkingSetBytes=exit['osPeakWorkingSetBytes'], sampledPrivatePeakPhase=private_phase,
+                       osPeakWorkingSetPhase=workset_phase, sampledPrivateHeadroomBytes=LIMIT - exit['peakPrivateBytes'],
+                       workingSetHeadroomBytes=LIMIT - exit['osPeakWorkingSetBytes'])
+    if stop:
+        exit_fields['stopSample'] = stop
+        exit_fields['stopReasons'] = [key for key in ('privateBytes', 'osPeakWorkingSetBytes') if stop[key] > LIMIT] or ['duration']
+    return dict(pid=summary['pid'], version=summary['version'], resume=summary['resume'],
+                launchUtc=time(launch['creationUtc']).isoformat(), exit=exit_fields, phases=phases)
+
+
+def milliseconds(delta):
+    return round(delta.total_seconds() * 1000, 3)
+
+
+def profile_evidence(cases):
+    return dict(guardBytes=LIMIT, processScope='ordinary desktop EXE only', cases=cases,
+                phaseClock='Phase durations run from the first to the last guard sample assigned that phase. Guard UTC estimates use process creation plus the guard timer elapsed milliseconds.',
+                workingSet='The guard uses the Windows lifetime high-water mark. It can only place the first observation of each new high-water mark in a phase. The observer separately samples current working set.',
+                managedEstimate='The in-process sampler is independent of the guard. Its offset is signed. GC.GetTotalMemory(false) can include objects awaiting collection. Committed bytes describe the most recent GC.',
+                imageScope='The observer records weakly identified target/editor holders on changes. Age is measured from the last recorded change. A repeated backing object is listed once with all owners. Transient native codec buffers, WPF intermediary allocations, render scratch, and objects awaiting GC are outside this inventory.')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--reference', type=Path)
+    parser.add_argument('--baseline', type=Path)
+    parser.add_argument('--after', type=Path)
+    parser.add_argument('--baseline-package', type=Path)
+    parser.add_argument('--after-package', type=Path)
+    parser.add_argument('--case', action='append', nargs=2, metavar=('LABEL', 'DIRECTORY'), type=str,
+                        help='Summarize a completed or stopped desktop replay. May be repeated.')
+    parser.add_argument('--output', type=Path, required=True)
+    args = parser.parse_args()
+    if args.case:
+        if any((args.reference, args.baseline, args.after, args.baseline_package, args.after_package)):
+            parser.error('--case and the horizontal parity arguments take separate runs')
+        cases = {label: summarize_profile(Path(directory)) for label, directory in args.case}
+        if len(cases) != len(args.case):
+            parser.error('case labels must be unique')
+        evidence = profile_evidence(cases)
+        args.output.write_text(json.dumps(evidence, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+        return
+
+    if not all((args.reference, args.baseline, args.after, args.baseline_package, args.after_package)):
+        parser.error('horizontal parity requires --reference, --baseline, --after and both package directories')
+    cases = {label: summarize_case(getattr(args, label)) for label in ('reference', 'baseline', 'after')}
+    for label, case in cases.items():
+        if len(case['tiff']) != len(EXPORTS) or case['originals'] != cases['reference']['originals']:
+            raise ValueError(f'{label} is missing the complete seven-output replay on the two reference files')
+        guards = [item['exit'] for item in case['processRuns'].values()]
+        if any(exit['ExitCode'] != 0 or exit['stop'] or max(exit['peakPrivateBytes'], exit['osPeakWorkingSetBytes']) > LIMIT for exit in guards):
+            raise ValueError(f'{label} has an incomplete process or a guard stop')
+        for slot in EXPORTS:
+            expected = cases['reference']['tiff'][slot]
+            actual = case['tiff'][slot]
+            if any(actual[key] != expected[key] for key in ('fileSha256', 'nativeRGB', 'iccSHA256', 'orientation', 'size', 'format', 'bitDepth')):
+                raise ValueError(f'{label} differs from fixed reference pixels, geometry, ICC or TIFF bytes in {slot}')
+    for label in ('baseline', 'after'):
+        cases[label]['packageBinaries'] = binary_identity(getattr(args, f'{label}_package'))
+    evidence = dict(guardBytes=LIMIT, processScope='ordinary desktop EXE only', allSevenNativeTiffsEqual=True,
+                    managedEstimate='GC.GetTotalMemory(false) includes allocations awaiting a collection. Committed bytes are from the most recent GC.',
+                    phaseClock='Phase durations use actual guard sample boundaries. They include automation, window scheduling and dialog interaction.',
+                    workingSet='The observer reports sampling-time working set. The guard reports the OS lifetime high-water mark.',
+                    imageScope='Weakly identified editor and target holders. Transient native buffers and objects awaiting GC are outside this inventory.',
+                    cases=cases)
+    args.output.write_text(json.dumps(evidence, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+
+
+if __name__ == '__main__':
+    main()
