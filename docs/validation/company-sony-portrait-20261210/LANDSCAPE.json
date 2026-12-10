@@ -1,0 +1,204 @@
+{
+  "sourceCommit": "934d02058fc32ed0edd6f584549b2efd46f248c9",
+  "build": [
+    {
+      "name": "KitaoPhotoSelector.exe",
+      "sha256": "9bda3268ce224a02879a71fa9f8a10ee1ef9f8ed317ce6ec2b2d59eeff43daba",
+      "bytes": 179200,
+      "version": "2.3.0+934d02058fc32ed0edd6f584549b2efd46f248c9"
+    },
+    {
+      "name": "KitaoPhotoSelector.dll",
+      "sha256": "5e9b225b9c4c6271059b2929d91e21c9a591e71756bb8188be9451c5f1887eb8",
+      "bytes": 4233216,
+      "version": "2.3.0+934d02058fc32ed0edd6f584549b2efd46f248c9"
+    },
+    {
+      "name": "RAWSelectionAssistant.Core.dll",
+      "sha256": "7f0531928f8c53ea54a62c574f37bc44bd67fd935ec96b8986c640981779211e",
+      "bytes": 7814656,
+      "version": "2.3.0+934d02058fc32ed0edd6f584549b2efd46f248c9"
+    }
+  ],
+  "baseline": {
+    "sourceCommit": "c50a9ed4",
+    "ordinaryCase": "full08",
+    "receipt": "../company-sony-raw-delivery-20261209/desktop/FULL08_DELIVERY.json",
+    "workflowProjectId": "f57a8320-d65c-4c38-8f75-dcd15d64a218",
+    "albumId": "ed4e2af9-4185-4886-a6e8-2aea4d6add56"
+  },
+  "ordinaryCase": "landscape-final-01",
+  "workflowProjectId": "381007ee-7bed-4d75-8b10-d99bd3ed9a7f",
+  "albumId": "c88aa495-9f84-4075-baf5-f225e33184cf",
+  "isolatedDesktop": true,
+  "desktopBrowser": "158.0.8127.108",
+  "physicalPhone": false,
+  "portraitExitBeforeFreshLaunch": {
+    "normalExit": true,
+    "portraitPid": 39224,
+    "landscapeLaunchedUtc": "2026-12-10T11:56:17.9506829Z"
+  },
+  "sourcePhotos": {
+    "A": {
+      "sourceSHA256": "639a6d4db881f1359e3ea7e1137b314e59417d24e6d4d862b7202111a2c823b2",
+      "studioTargetId": "2b926454-ec93-4025-82f9-58a2892f1db3",
+      "confirmed": false,
+      "sentVersionId": "b0041b3b-8563-4404-84fd-64d0f0bb4c02",
+      "onlineImageId": "6e0d1ed3-3968-4d72-b500-6f87b99ad1d9",
+      "rating": 4
+    },
+    "B": {
+      "sourceSHA256": "250784580ea527442c09004417bb0eead484f2bf3ee8f9121a776ac65bb50d0f",
+      "studioTargetId": "cb6a0d5d-ca3e-48f3-87a2-ffdbe8892392",
+      "confirmed": true,
+      "sentVersionId": "e6c0ac28-388d-4c27-8ea0-3b4cdc26f457",
+      "onlineImageId": "c6d27e13-6632-4765-bd9e-62b8176aedb0",
+      "rating": 5
+    }
+  },
+  "confirmedVersionId": "e6c0ac28-388d-4c27-8ea0-3b4cdc26f457",
+  "confirmedEV": 1.25,
+  "newMainVersionId": "afdec6f2-5487-4cb1-8307-e4652124af65",
+  "newMainEV": -1.5,
+  "measuredFirstFrameMs": 10901.5749,
+  "processGuards": {
+    "fresh": {
+      "normalExit": true,
+      "exitCode": 0,
+      "pid": 32020,
+      "stop": false,
+      "peakPrivateBytes": 1482461184,
+      "osPeakWorkingSetBytes": 1341276160,
+      "samples": 823
+    },
+    "grade": {
+      "normalExit": true,
+      "exitCode": 0,
+      "pid": 43596,
+      "stop": false,
+      "peakPrivateBytes": 1720569856,
+      "osPeakWorkingSetBytes": 1681326080,
+      "samples": 2817
+    },
+    "reopen": {
+      "normalExit": true,
+      "exitCode": 0,
+      "pid": 33144,
+      "stop": false,
+      "peakPrivateBytes": 1141379072,
+      "osPeakWorkingSetBytes": 1064435712,
+      "samples": 745
+    },
+    "manual-tail": {
+      "normalExit": true,
+      "exitCode": 0,
+      "pid": 33164,
+      "stop": false,
+      "peakPrivateBytes": 1299902464,
+      "osPeakWorkingSetBytes": 1273286656,
+      "samples": 715
+    }
+  },
+  "nativeTIFFReadback": "All files independently decoded using their RGB16 TIFF strips; file SHA-256, native pixel SHA-256, ICC SHA-256, orientation, dimensions and bit depth compared with each corresponding full08 output.",
+  "allSevenMatch": true,
+  "outputs": {
+    "approved-control": {
+      "equalsFull08": true,
+      "fileSHA256": "2336b2280a00aad5a501642e07a264112b8c97457c534900f1f70f45327ae271",
+      "nativePixelSHA256": "c5033e47f1b5c78b7960aa17e58ce587d890ac3032b3066321db90b79286cab2",
+      "iccSHA256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+      "orientation": 1,
+      "size": [
+        6024,
+        4024
+      ],
+      "bitDepth": 16,
+      "format": "TIFF",
+      "sourceSHA256": "250784580ea527442c09004417bb0eead484f2bf3ee8f9121a776ac65bb50d0f"
+    },
+    "first": {
+      "equalsFull08": true,
+      "fileSHA256": "2336b2280a00aad5a501642e07a264112b8c97457c534900f1f70f45327ae271",
+      "nativePixelSHA256": "c5033e47f1b5c78b7960aa17e58ce587d890ac3032b3066321db90b79286cab2",
+      "iccSHA256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+      "orientation": 1,
+      "size": [
+        6024,
+        4024
+      ],
+      "bitDepth": 16,
+      "format": "TIFF",
+      "sourceSHA256": "250784580ea527442c09004417bb0eead484f2bf3ee8f9121a776ac65bb50d0f"
+    },
+    "second": {
+      "equalsFull08": true,
+      "fileSHA256": "2336b2280a00aad5a501642e07a264112b8c97457c534900f1f70f45327ae271",
+      "nativePixelSHA256": "c5033e47f1b5c78b7960aa17e58ce587d890ac3032b3066321db90b79286cab2",
+      "iccSHA256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+      "orientation": 1,
+      "size": [
+        6024,
+        4024
+      ],
+      "bitDepth": 16,
+      "format": "TIFF",
+      "sourceSHA256": "250784580ea527442c09004417bb0eead484f2bf3ee8f9121a776ac65bb50d0f"
+    },
+    "current-main": {
+      "equalsFull08": true,
+      "fileSHA256": "a9d277093765931acd82286b27c55f07d701b45c81b0fc80f7b691203823538a",
+      "nativePixelSHA256": "a1e9208780695648e693812f78220937c3239413dd09a2b9f1672d0dc482fe48",
+      "iccSHA256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+      "orientation": 1,
+      "size": [
+        6024,
+        4024
+      ],
+      "bitDepth": 16,
+      "format": "TIFF",
+      "sourceSHA256": "250784580ea527442c09004417bb0eead484f2bf3ee8f9121a776ac65bb50d0f"
+    },
+    "reopen-main": {
+      "equalsFull08": true,
+      "fileSHA256": "a9d277093765931acd82286b27c55f07d701b45c81b0fc80f7b691203823538a",
+      "nativePixelSHA256": "a1e9208780695648e693812f78220937c3239413dd09a2b9f1672d0dc482fe48",
+      "iccSHA256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+      "orientation": 1,
+      "size": [
+        6024,
+        4024
+      ],
+      "bitDepth": 16,
+      "format": "TIFF",
+      "sourceSHA256": "250784580ea527442c09004417bb0eead484f2bf3ee8f9121a776ac65bb50d0f"
+    },
+    "a-control": {
+      "equalsFull08": true,
+      "fileSHA256": "28898e2c3bf88810918fd478e4dbbc8ded63c81b98cef325fb4aeb47f207838c",
+      "nativePixelSHA256": "9c992b6b7c122eb5f9b29bfb4a56511046c40999e18403780fa0652fdbf90c70",
+      "iccSHA256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+      "orientation": 1,
+      "size": [
+        4736,
+        3132
+      ],
+      "bitDepth": 16,
+      "format": "TIFF",
+      "sourceSHA256": "639a6d4db881f1359e3ea7e1137b314e59417d24e6d4d862b7202111a2c823b2"
+    },
+    "manual-customer": {
+      "equalsFull08": true,
+      "fileSHA256": "2336b2280a00aad5a501642e07a264112b8c97457c534900f1f70f45327ae271",
+      "nativePixelSHA256": "c5033e47f1b5c78b7960aa17e58ce587d890ac3032b3066321db90b79286cab2",
+      "iccSHA256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+      "orientation": 1,
+      "size": [
+        6024,
+        4024
+      ],
+      "bitDepth": 16,
+      "format": "TIFF",
+      "sourceSHA256": "250784580ea527442c09004417bb0eead484f2bf3ee8f9121a776ac65bb50d0f"
+    }
+  }
+}
