@@ -201,6 +201,8 @@ public sealed partial class ReferenceColorWorkspaceViewModel
         SetStatus("SessionRestored", restored.Length, missing);
         if(staged is not null)
         {
+            if (active is { RawDefinition: null, RawMaster: { } master })
+                PrepareRawThumbnail(active, master, token);
             // Ownership of these exact target instances is now held only by this workspace.
             staged.Targets.Clear();staged.ActiveTarget=null;staged._sourceCache.Clear();
             _comparisonKey=staged._comparisonKey;_comparisonImage=staged._comparisonImage;

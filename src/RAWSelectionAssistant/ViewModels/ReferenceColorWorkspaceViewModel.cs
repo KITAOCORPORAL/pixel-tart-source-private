@@ -702,9 +702,8 @@ public sealed partial class ReferenceColorWorkspaceViewModel : ObservableObject,
             if (RawMatchTiff16ProductPipeline.IsRaw(item.Path))
             {
                 var master = item.RawMaster ??= await DecodeStudioRawAsync(item.Path, token);
-                var pixels = _rawPipeline.DisplaySource(master.Image, 320, token);
-                item.SourceThumbnail = RawDisplayBitmapAdapter.ToBitmap(pixels); item.Thumbnail = item.SourceThumbnail; ScheduleTargetThumbnail(item);
-                item.PixelWidth = master.Width; item.PixelHeight = master.Height; item.Status = ReferenceTargetStatus.Pending;
+                PrepareRawThumbnail(item, master, token);
+                item.Status = ReferenceTargetStatus.Pending;
                 return;
             }
             await Task.Run(() =>
@@ -717,6 +716,19 @@ public sealed partial class ReferenceColorWorkspaceViewModel : ObservableObject,
         }
         catch (OperationCanceledException) { }
         catch (Exception ex) when (ex is System.Runtime.InteropServices.COMException or InvalidDataException or IOException or UnauthorizedAccessException or NotSupportedException or ArgumentException or InvalidOperationException) { item.Status = ReferenceTargetStatus.Failed; item.Error = ex is RawDecodeException {NativeCode:-2} ? "当前LibRaw不支持此RAW编码；源文件未修改" : ex is RawDecodeException ? "RAW 相机文件无法进行 16 位解码" : "缩略图无法读取"; }
+    }
+
+    private void PrepareRawThumbnail(ReferenceTargetItem target, FrozenRawMaster master, CancellationToken token)
+    {
+        if (target.SourceThumbnail is null)
+        {
+            var pixels = _rawPipeline.DisplaySource(master.Image, 320, token);
+            target.SourceThumbnail = RawDisplayBitmapAdapter.ToBitmap(pixels);
+            target.Thumbnail = target.SourceThumbnail;
+        }
+        target.PixelWidth = master.Width;
+        target.PixelHeight = master.Height;
+        ScheduleTargetThumbnail(target);
     }
 
     private async Task ActivateTargetAsync(ReferenceTargetItem target)

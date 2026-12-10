@@ -147,6 +147,72 @@ public sealed class ProfessionalRawWorkspaceTests
         await File.WriteAllTextAsync(Path.Combine(evidence,"product-real.json"),System.Text.Json.JsonSerializer.Serialize(results,new System.Text.Json.JsonSerializerOptions{WriteIndented=true}));
     }
     [TestMethod]
+    public Task ReopenedActiveRawRestoresSourceAndAdjustedFilmstripWithOneDecode() => RuntimeCorrectionWpfTests.RunSta(async () =>
+    {
+        RuntimeCorrectionWpfTests.EnsureTestApplication();
+        var root = Directory.CreateTempSubdirectory("Kitao-ReopenRawStrip-");
+        try
+        {
+            var input = Path.Combine(root.FullName, "portrait.arw");
+            await File.WriteAllBytesAsync(input, [1, 2, 3]);
+            var session = Path.Combine(root.FullName, "portrait.ptstudio.json");
+            var dialogs = new Dialogs(root.FullName);
+            var versions = new StudioVersionRepository(Path.Combine(root.FullName, "versions"));
+            byte[] expectedSource, expectedAdjusted;
+            using (var first = new ReferenceColorWorkspaceViewModel(dialogs, rawDecoder: new FakeLegacy(), versionRepository: versions))
+            {
+                Assert.IsTrue(await first.LoadTargetAsync(input));
+                first.Editor.Exposure = 1.25;
+                await first.SaveSessionAsync(session);
+                await first.FlushThumbnailsAsync();
+                expectedSource = Pixels(first.ActiveTarget!.SourceThumbnail!);
+                expectedAdjusted = Pixels(first.ActiveTarget.Thumbnail!);
+                Assert.IsTrue(expectedAdjusted[0] > expectedSource[0], "Exposure must brighten the initial filmstrip image.");
+            }
+
+            var decoder = new FakeLegacy();
+            using var reopened = new ReferenceColorWorkspaceViewModel(dialogs, rawDecoder: decoder, versionRepository: versions);
+            await reopened.LoadSessionAsync(session);
+            await reopened.FlushThumbnailsAsync();
+            var target = reopened.ActiveTarget!;
+            Assert.AreEqual(1, decoder.Decodes, "Reopening the active RAW must decode the full file once.");
+            Assert.IsNotNull(target.SourceThumbnail, "Active source thumbnail missing after session transfer.");
+            CollectionAssert.AreEqual(expectedSource, Pixels(target.SourceThumbnail));
+            Assert.IsNotNull(target.Thumbnail);
+            CollectionAssert.AreEqual(expectedAdjusted, Pixels(target.Thumbnail));
+
+            var view = new RAWSelectionAssistant.Views.PhotoGradePageView { DataContext = reopened };
+            var window = new System.Windows.Window { Content = view, Width = 1280, Height = 800, Left = -4000, ShowInTaskbar = false };
+            try
+            {
+                window.Show();
+                await System.Windows.Threading.Dispatcher.Yield(System.Windows.Threading.DispatcherPriority.ApplicationIdle);
+                window.UpdateLayout();
+                var strip = (System.Windows.Controls.ListBox)view.FindName("PhotoStrip");
+                var item = strip.ItemContainerGenerator.ContainerFromItem(target);
+                Assert.IsNotNull(item);
+                var image = FindFilmstripImage(item);
+                Assert.IsNotNull(image);
+                Assert.AreSame(target.Thumbnail, image.Source);
+                Assert.AreEqual(1, decoder.Decodes);
+            }
+            finally { window.Close(); view.DataContext = null; }
+        }
+        finally { root.Delete(true); }
+    });
+
+    private static System.Windows.Controls.Image? FindFilmstripImage(System.Windows.DependencyObject parent)
+    {
+        for (int i = 0; i < System.Windows.Media.VisualTreeHelper.GetChildrenCount(parent); i++)
+        {
+            var child = System.Windows.Media.VisualTreeHelper.GetChild(parent, i);
+            if (child is System.Windows.Controls.Image image) return image;
+            if (FindFilmstripImage(child) is { } nested) return nested;
+        }
+        return null;
+    }
+
+    [TestMethod]
     public async Task LegacyRawSessionTransferKeepsHighPrecisionSourceForSubsequentEditing()
     {
         var root=Path.Combine(Path.GetTempPath(),"Kitao-LegacyTransfer-"+Guid.NewGuid());Directory.CreateDirectory(root);
