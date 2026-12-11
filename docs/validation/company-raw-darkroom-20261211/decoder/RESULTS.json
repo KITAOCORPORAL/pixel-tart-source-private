@@ -5,28 +5,47 @@
   "baselineNativeVersion": "0.21.1-Release",
   "oldAndNewDecoderAdmission": [
     {
+      "role": "company-YCC",
       "inputSha256": "6f596bb234ee5de206c66594bc84205349c363fd6a89ae188ff76dab7c5e53b9",
       "open": -2,
       "unpack": null,
       "dcrawProcess": null,
-      "role": "company-YCC",
-      "dedicatedSidecarOpen": -2
+      "dedicatedSidecarOpen": 0,
+      "dedicatedSidecarDevelop": 0,
+      "releasedContext": true,
+      "releasedImage": true,
+      "lastStage": 3,
+      "rawRaster": [
+        5120,
+        3584
+      ],
+      "width": 4624,
+      "height": 3080,
+      "bits": 16,
+      "bytes": 85451520,
+      "rgb48Sha256": "fd0ba3b8304c09374c0229abfde41c3a047e2205ec61cfa994d23546aa2b254f"
     },
     {
+      "role": "A-landscape-Bayer",
       "inputSha256": "73c79fd9fbd73dff89548b611aaedc3c5a7e3412ec190c23881ea8434ff2214c",
       "open": 0,
       "unpack": 0,
       "dcrawProcess": 0,
-      "role": "A-landscape-Bayer",
-      "dedicatedSidecarOpen": -2
+      "dedicatedSidecarOpen": -2,
+      "dedicatedSidecarDevelop": null,
+      "releasedContext": false,
+      "releasedImage": false
     },
     {
+      "role": "B-portrait-Bayer",
       "inputSha256": "142d6b48607724aea500ac64929e9df1ac7de0178065f0e09d6030155ff60eb8",
       "open": 0,
       "unpack": 0,
       "dcrawProcess": 0,
-      "role": "B-portrait-Bayer",
-      "dedicatedSidecarOpen": 0
+      "dedicatedSidecarOpen": -2,
+      "dedicatedSidecarDevelop": null,
+      "releasedContext": false,
+      "releasedImage": false
     }
   ],
   "newSidecar": {
@@ -35,13 +54,15 @@
     "librawTag": "0.22.2",
     "commit": "b93f6e45c194f5df9b02a43b1af9a54b4f41f33f",
     "output": {
-      "open": 0,
+      "dedicatedSidecarOpen": 0,
+      "dedicatedSidecarDevelop": 0,
+      "releasedContext": true,
+      "releasedImage": true,
+      "lastStage": 3,
       "rawRaster": [
         5120,
         3584
       ],
-      "develop": 0,
-      "lastStage": 3,
       "width": 4624,
       "height": 3080,
       "bits": 16,
@@ -86,5 +107,11 @@
     "A": "4deb99c773f3266baa7cbe997556a28718b8f3ecf2281d5ab93ac16774eaff29",
     "B": "824c2a2145176c1b392e590690fbc59d6c93050b9656f1c466032250744f3d70"
   },
-  "companyOriginalLocalOnly": true
+  "companyOriginalLocalOnly": true,
+  "admissionMethod": "check_admission.py bound library results by the SHA-256 of each open file. It called open, develop, close and free on the eligible file and rejected both Bayer files in the sidecar.",
+  "managedChecks": {
+    "framework": "MSTest 4.0.2 / .NET 10.0.10",
+    "newSourceAndBayerRegressionsPassed": 3,
+    "targetedCasesIncludingExistingRawMatchSuitePassed": 20
+  }
 }
