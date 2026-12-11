@@ -33,6 +33,9 @@ public sealed partial class TetherReferenceModeViewModel : ObservableObject, IDi
     private long _scheduledEditRevision;
     private long _stoppedEditRevision;
     private Task? _interactivePump;
+    private TaskCompletionSource? _interactiveDelayWake;
+    private long? _exposureDragStartRevision;
+    private long _exposureReleaseRevision;
     private ReferenceLook? _selectedLook;
     private ReferenceLook? _persistedLook;
     private BitmapSource? _matchedImage;
@@ -127,6 +130,7 @@ public sealed partial class TetherReferenceModeViewModel : ObservableObject, IDi
     {
         CancelDetailPreviewRequest();
         _stoppedEditRevision = _scheduledEditRevision;
+        _interactiveDelayWake?.TrySetResult();
         Interlocked.Increment(ref _revision); RetireBrushRefinedFrame();
         if (!IsBusy) return;
         State = ProcessingState.Cancelling; StatusText = "正在停止…";
@@ -492,9 +496,45 @@ public sealed partial class TetherReferenceModeViewModel : ObservableObject, IDi
         _editTransactionBefore = CloneHistoryStack(EffectiveEditingStack()); _editTransactionSelection = _selectedAdjustmentNodeId;
         _transactionRedo = _redoStacks.ToArray(); _transactionRedoSelections = _redoSelections.ToArray();
     }
+    internal bool BeginExposureDrag()
+    {
+        if (IndependentRawMode || ReadOnlyTarget || _editTransactionBefore is not null) return false;
+        BeginEditTransaction();
+        if (_editTransactionBefore is null) return false;
+        _exposureDragStartRevision = _scheduledEditRevision;
+        _interactiveDelayWake?.TrySetResult();
+        return true;
+    }
+
+    internal void EndExposureDrag()
+    {
+        if (_exposureDragStartRevision is not null) CommitEditTransaction();
+    }
+
+    private void CompleteExposureDrag(bool commit)
+    {
+        if (_exposureDragStartRevision is not { } started) return;
+        _exposureDragStartRevision = null;
+        if (_scheduledEditRevision > started)
+        {
+            if (commit && _scheduledEditRevision > _stoppedEditRevision)
+            {
+                _exposureReleaseRevision = _scheduledEditRevision;
+                if (State == ProcessingState.RenderingPreview)
+                {
+                    Interlocked.Increment(ref _revision);
+                    _render?.Cancel();
+                }
+            }
+            else if (!commit) _stoppedEditRevision = _scheduledEditRevision;
+        }
+        _interactiveDelayWake?.TrySetResult();
+    }
+
     internal bool CancelEditTransaction()
     {
         if (_editTransactionBefore is not { } before) return false;
+        CompleteExposureDrag(commit: false);
         _editTransactionBefore = null; _selectedAdjustmentNodeId = _editTransactionSelection; _editTransactionSelection = null;
         _redoStacks.Clear(); foreach (var stack in _transactionRedo.Reverse()) _redoStacks.Push(stack);
         _redoSelections.Clear(); foreach (var selection in _transactionRedoSelections.Reverse()) _redoSelections.Push(selection);
@@ -504,6 +544,7 @@ public sealed partial class TetherReferenceModeViewModel : ObservableObject, IDi
     public void CommitEditTransaction()
     {
         if (_editTransactionBefore is not { } before) return;
+        CompleteExposureDrag(commit: true);
         _editTransactionBefore = null;
         if (System.Text.Json.JsonSerializer.Serialize(before)!=System.Text.Json.JsonSerializer.Serialize(AdjustmentStack)) { _undoStacks.Push(before); _undoSelections.Push(_editTransactionSelection); }
         _editTransactionSelection = null;
@@ -1032,6 +1073,7 @@ public sealed partial class TetherReferenceModeViewModel : ObservableObject, IDi
         if (_editTransactionBefore is null || State == ProcessingState.RenderingHighQuality)
         { Interlocked.Increment(ref _revision); _render?.Cancel(); }
         RetireBrushRefinedFrame();
+        if (_exposureDragStartRevision is not null) _interactiveDelayWake?.TrySetResult();
         // One serial, latest-input pump. Restarting a debounce on every mouse
         // movement starved preview during a continuous curve/slider gesture.
         // Coalesce pending edits while a proxy frame is computing; do not
@@ -1044,17 +1086,43 @@ public sealed partial class TetherReferenceModeViewModel : ObservableObject, IDi
         Interlocked.Increment(ref _pendingDebounceWork);
         try
         {
+            // Yield once so the input handler finishes updating the selected tool and bindings.
+            await Task.Yield();
+            // A held exposure thumb needs the latest completed proxy. Release skips the
+            // quiet-period delay and goes directly to the latest refined recipe.
+            long proxyRevision = 0;
             while (!_lifetime.IsCancellationRequested)
             {
-                await Task.Delay(80, _lifetime.Token);
                 var request = Volatile.Read(ref _scheduledEditRevision);
                 if (request <= _stoppedEditRevision) return;
+                if (_exposureDragStartRevision is null && request == _exposureReleaseRevision)
+                {
+                    await RenderAsync(interactive: false);
+                    if (request == Volatile.Read(ref _scheduledEditRevision)) return;
+                    continue;
+                }
+                if (_exposureDragStartRevision is not null)
+                {
+                    if (request != proxyRevision)
+                    {
+                        proxyRevision = request;
+                        await RenderAsync(interactive: true);
+                        continue;
+                    }
+                    await WaitForInteractiveEditAsync();
+                    continue;
+                }
+                await WaitForInteractiveEditAsync(80);
+                if (_exposureDragStartRevision is not null || _exposureReleaseRevision == Volatile.Read(ref _scheduledEditRevision)) continue;
+                request = Volatile.Read(ref _scheduledEditRevision);
+                if (request <= _stoppedEditRevision) return;
+                proxyRevision = request;
                 await RenderAsync(interactive: true);
                 if (request <= _stoppedEditRevision) return;
-                if (request != Volatile.Read(ref _scheduledEditRevision)) continue;
-                await Task.Delay(300, _lifetime.Token);
+                if (_exposureDragStartRevision is not null || request != Volatile.Read(ref _scheduledEditRevision)) continue;
+                await WaitForInteractiveEditAsync(300);
                 if (request <= _stoppedEditRevision) return;
-                if (request != Volatile.Read(ref _scheduledEditRevision)) continue;
+                if (_exposureDragStartRevision is not null || request != Volatile.Read(ref _scheduledEditRevision)) continue;
                 await RenderAsync(interactive: false);
                 if (request == Volatile.Read(ref _scheduledEditRevision)) return;
             }
@@ -1062,6 +1130,18 @@ public sealed partial class TetherReferenceModeViewModel : ObservableObject, IDi
         catch (OperationCanceledException) when (_lifetime.IsCancellationRequested) { }
         finally { Interlocked.Decrement(ref _pendingDebounceWork); OnPropertyChanged(nameof(IsSettled)); }
     }
+    private async Task WaitForInteractiveEditAsync(int milliseconds = Timeout.Infinite)
+    {
+        var wake = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        _interactiveDelayWake = wake;
+        try
+        {
+            if (milliseconds == Timeout.Infinite) await wake.Task.WaitAsync(_lifetime.Token);
+            else await Task.WhenAny(wake.Task, Task.Delay(milliseconds, _lifetime.Token));
+        }
+        finally { _interactiveDelayWake = null; }
+    }
+
     private async Task RenderAsync(CancellationToken outer = default, bool interactive = false)
     {
         if(IndependentRawMode)return;

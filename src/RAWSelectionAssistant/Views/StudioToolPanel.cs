@@ -142,10 +142,28 @@ public sealed class StudioToolPanel : StackPanel
                             """);
                     }
                     slider.Tag = parameter.Key; Text(slider, System.Windows.Automation.AutomationProperties.NameProperty, parameter.Label);
+                    const string clippingTip = "按住 Alt 查看 sRGB 输出裁切（通道达到输出端点时着色）";
+                    var exposureDragEnabled = CompactRows && type == ColorStudioNodeType.BasicTone && parameter.Key == "exposure";
+                    if (exposureDragEnabled)
+                    {
+                        slider.ToolTip = clippingTip;
+                        TetherReferenceModeViewModel? dragEditor = null;
+                        slider.AddHandler(Thumb.DragStartedEvent, new DragStartedEventHandler((_, _) =>
+                        {
+                            if (_editor is { } editor && editor.BeginExposureDrag()) dragEditor = editor;
+                        }), true);
+                        void FinishExposureDrag()
+                        {
+                            dragEditor?.EndExposureDrag();
+                            dragEditor = null;
+                        }
+                        slider.AddHandler(Thumb.DragCompletedEvent, new DragCompletedEventHandler((_, _) => FinishExposureDrag()), true);
+                        slider.Unloaded += (_, _) => FinishExposureDrag();
+                    }
                     slider.ValueChanged += (_, _) =>
                     {
                         if (_refreshing) return;
-                        try { _editor?.SetToolParameter(parameter, slider.Value); slider.ToolTip = null; }
+                        try { _editor?.SetToolParameter(parameter, slider.Value); slider.ToolTip = exposureDragEnabled ? clippingTip : null; }
                         catch (ArgumentException error) { slider.ToolTip = error.Message; Refresh(); }
                     };
                     slider.MouseDoubleClick += (_, e) => { _editor?.SetToolParameter(parameter, parameter.DefaultValue); e.Handled = true; };
