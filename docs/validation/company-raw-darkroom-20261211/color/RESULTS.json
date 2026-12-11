@@ -1,0 +1,921 @@
+{
+  "nativeSha256": "87bf94f27f345384420383f247178f825c0101928fedd3a4887ff60e9d4a76eb",
+  "deltaE00": {
+    "dataSha256": "44aebb39107128328add54fbef5ac8ee89909e50508f448a1580adea2058a4b8",
+    "numberOfPairs": 34,
+    "pairs": [
+      {
+        "pair": 1,
+        "reference": 2.0425,
+        "forward": 2.042459680156574,
+        "reverse": 2.042459680156574,
+        "absoluteError": 4.031984342578454e-05,
+        "swapDifference": 0.0
+      },
+      {
+        "pair": 2,
+        "reference": 2.8615,
+        "forward": 2.861510174747494,
+        "reverse": 2.861510174747494,
+        "absoluteError": 1.0174747493874037e-05,
+        "swapDifference": 0.0
+      },
+      {
+        "pair": 3,
+        "reference": 3.4412,
+        "forward": 3.4411905986907065,
+        "reverse": 3.4411905986907065,
+        "absoluteError": 9.401309293277649e-06,
+        "swapDifference": 0.0
+      },
+      {
+        "pair": 4,
+        "reference": 1.0,
+        "forward": 0.9999988647524548,
+        "reverse": 0.9999988647524548,
+        "absoluteError": 1.1352475451920085e-06,
+        "swapDifference": 0.0
+      },
+      {
+        "pair": 5,
+        "reference": 1.0,
+        "forward": 1.0000047010743254,
+        "reverse": 1.0000047010743254,
+        "absoluteError": 4.701074325375032e-06,
+        "swapDifference": 0.0
+      },
+      {
+        "pair": 6,
+        "reference": 1.0,
+        "forward": 1.0000129676236045,
+        "reverse": 1.0000129676236045,
+        "absoluteError": 1.296762360447623e-05,
+        "swapDifference": 0.0
+      },
+      {
+        "pair": 7,
+        "reference": 2.3669,
+        "forward": 2.3668588191717523,
+        "reverse": 2.3668588191717523,
+        "absoluteError": 4.118082824744462e-05,
+        "swapDifference": 0.0
+      },
+      {
+        "pair": 8,
+        "reference": 2.3669,
+        "forward": 2.3668588191717523,
+        "reverse": 2.3668588191717523,
+        "absoluteError": 4.118082824744462e-05,
+        "swapDifference": 0.0
+      },
+      {
+        "pair": 9,
+        "reference": 7.1792,
+        "forward": 7.179172011348979,
+        "reverse": 7.179172011348979,
+        "absoluteError": 2.798865102082715e-05,
+        "swapDifference": 0.0
+      },
+      {
+        "pair": 10,
+        "reference": 7.1792,
+        "forward": 7.179162640001562,
+        "reverse": 7.179162640001562,
+        "absoluteError": 3.735999843801352e-05,
+        "swapDifference": 0.0
+      },
+      {
+        "pair": 11,
+        "reference": 7.2195,
+        "forward": 7.219472152285754,
+        "reverse": 7.219472152285754,
+        "absoluteError": 2.7847714245687882e-05,
+        "swapDifference": 0.0
+      },
+      {
+        "pair": 12,
+        "reference": 7.2195,
+        "forward": 7.2194742124714,
+        "reverse": 7.2194742124714,
+        "absoluteError": 2.5787528599607867e-05,
+        "swapDifference": 0.0
+      },
+      {
+        "pair": 13,
+        "reference": 4.8045,
+        "forward": 4.804521685774752,
+        "reverse": 4.804521685774752,
+        "absoluteError": 2.1685774751922793e-05,
+        "swapDifference": 0.0
+      },
+      {
+        "pair": 14,
+        "reference": 4.8045,
+        "forward": 4.8045245082117685,
+        "reverse": 4.8045245082117685,
+        "absoluteError": 2.450821176847029e-05,
+        "swapDifference": 0.0
+      },
+      {
+        "pair": 15,
+        "reference": 4.7461,
+        "forward": 4.746071113806684,
+        "reverse": 4.746071113806684,
+        "absoluteError": 2.888619331642417e-05,
+        "swapDifference": 0.0
+      },
+      {
+        "pair": 16,
+        "reference": 4.3065,
+        "forward": 4.306482095827058,
+        "reverse": 4.306482095827058,
+        "absoluteError": 1.790417294156299e-05,
+        "swapDifference": 0.0
+      },
+      {
+        "pair": 17,
+        "reference": 27.1492,
+        "forward": 27.14923130074626,
+        "reverse": 27.14923130074626,
+        "absoluteError": 3.1300746258011714e-05,
+        "swapDifference": 0.0
+      },
+      {
+        "pair": 18,
+        "reference": 22.8977,
+        "forward": 22.897692469806906,
+        "reverse": 22.897692469806906,
+        "absoluteError": 7.530193094851256e-06,
+        "swapDifference": 0.0
+      },
+      {
+        "pair": 19,
+        "reference": 31.903,
+        "forward": 31.903004646863884,
+        "reverse": 31.903004646863884,
+        "absoluteError": 4.646863885682251e-06,
+        "swapDifference": 0.0
+      },
+      {
+        "pair": 20,
+        "reference": 19.4535,
+        "forward": 19.453521433392584,
+        "reverse": 19.453521433392584,
+        "absoluteError": 2.1433392586089894e-05,
+        "swapDifference": 0.0
+      },
+      {
+        "pair": 21,
+        "reference": 1.0,
+        "forward": 1.000026343370256,
+        "reverse": 1.000026343370256,
+        "absoluteError": 2.6343370256087795e-05,
+        "swapDifference": 0.0
+      },
+      {
+        "pair": 22,
+        "reference": 1.0,
+        "forward": 0.999972872973027,
+        "reverse": 0.999972872973027,
+        "absoluteError": 2.7127026973050583e-05,
+        "swapDifference": 0.0
+      },
+      {
+        "pair": 23,
+        "reference": 1.0,
+        "forward": 1.0000494989772715,
+        "reverse": 1.0000494989772715,
+        "absoluteError": 4.9498977271467126e-05,
+        "swapDifference": 0.0
+      },
+      {
+        "pair": 24,
+        "reference": 1.0,
+        "forward": 1.0000347617151735,
+        "reverse": 1.0000347617151735,
+        "absoluteError": 3.4761715173470265e-05,
+        "swapDifference": 0.0
+      },
+      {
+        "pair": 25,
+        "reference": 1.2644,
+        "forward": 1.2644200135991917,
+        "reverse": 1.2644200135991917,
+        "absoluteError": 2.0013599191681664e-05,
+        "swapDifference": 0.0
+      },
+      {
+        "pair": 26,
+        "reference": 1.263,
+        "forward": 1.2629592982622329,
+        "reverse": 1.2629592982622329,
+        "absoluteError": 4.0701737767046e-05,
+        "swapDifference": 0.0
+      },
+      {
+        "pair": 27,
+        "reference": 1.8731,
+        "forward": 1.8730705001183627,
+        "reverse": 1.8730705001183627,
+        "absoluteError": 2.949988163725159e-05,
+        "swapDifference": 0.0
+      },
+      {
+        "pair": 28,
+        "reference": 1.8645,
+        "forward": 1.8644952341594638,
+        "reverse": 1.8644952341594638,
+        "absoluteError": 4.765840536213872e-06,
+        "swapDifference": 0.0
+      },
+      {
+        "pair": 29,
+        "reference": 2.0373,
+        "forward": 2.0372582697089734,
+        "reverse": 2.0372582697089734,
+        "absoluteError": 4.173029102672032e-05,
+        "swapDifference": 0.0
+      },
+      {
+        "pair": 30,
+        "reference": 1.4146,
+        "forward": 1.4145779224938044,
+        "reverse": 1.4145779224938044,
+        "absoluteError": 2.2077506195650187e-05,
+        "swapDifference": 0.0
+      },
+      {
+        "pair": 31,
+        "reference": 1.4441,
+        "forward": 1.4441290780930247,
+        "reverse": 1.4441290780930247,
+        "absoluteError": 2.907809302477027e-05,
+        "swapDifference": 0.0
+      },
+      {
+        "pair": 32,
+        "reference": 1.5381,
+        "forward": 1.538117005439684,
+        "reverse": 1.538117005439684,
+        "absoluteError": 1.700543968397028e-05,
+        "swapDifference": 0.0
+      },
+      {
+        "pair": 33,
+        "reference": 0.6377,
+        "forward": 0.6377276718841146,
+        "reverse": 0.6377276718841146,
+        "absoluteError": 2.7671884114566225e-05,
+        "swapDifference": 0.0
+      },
+      {
+        "pair": 34,
+        "reference": 0.9082,
+        "forward": 0.9082328396025249,
+        "reverse": 0.9082328396025249,
+        "absoluteError": 3.283960252487006e-05,
+        "swapDifference": 0.0
+      }
+    ],
+    "worst": {
+      "pair": 23,
+      "reference": 1.0,
+      "forward": 1.0000494989772715,
+      "reverse": 1.0000494989772715,
+      "absoluteError": 4.9498977271467126e-05,
+      "swapDifference": 0.0
+    },
+    "identicalNeutral": {
+      "0": 0.0,
+      "1": 0.0,
+      "18": 0.0,
+      "50": 0.0,
+      "100": 0.0
+    }
+  },
+  "whiteChecks": [
+    {
+      "source": "LinearSRgb",
+      "destination": "LinearSRgb",
+      "sourceWhiteXYZ": [
+        0.9504559270516716,
+        1.0,
+        1.0890577507598784
+      ],
+      "expectedWhiteXYZ": [
+        0.9504559270516716,
+        1.0,
+        1.0890577507598784
+      ],
+      "observedWhiteXYZ": [
+        0.9504559292394862,
+        1.0000000273705105,
+        1.0890576994725776
+      ],
+      "whiteError": 5.1287300850688666e-08,
+      "reverseFromIndependentTarget": [
+        0.9504559292394862,
+        1.0000000273705105,
+        1.0890576994725776
+      ],
+      "reverseWhiteError": 5.1287300850688666e-08,
+      "matrixError": 7.943999998961948e-08,
+      "roundTripError": 1.0257460347773417e-07
+    },
+    {
+      "source": "LinearSRgb",
+      "destination": "ProPhotoRgb",
+      "sourceWhiteXYZ": [
+        0.9504559270516716,
+        1.0,
+        1.0890577507598784
+      ],
+      "expectedWhiteXYZ": [
+        0.9642956764295677,
+        1.0,
+        0.8251046025104602
+      ],
+      "observedWhiteXYZ": [
+        0.9642956660812443,
+        1.0000000361162846,
+        0.8251045485672053
+      ],
+      "whiteError": 5.394325497398711e-08,
+      "reverseFromIndependentTarget": [
+        0.9504559292394859,
+        1.0000000273705107,
+        1.0890576994725776
+      ],
+      "reverseWhiteError": 5.1287300850688666e-08,
+      "matrixError": 7.726059064738777e-08,
+      "roundTripError": 1.2391966097702323e-07
+    },
+    {
+      "source": "LinearSRgb",
+      "destination": "AcesCg",
+      "sourceWhiteXYZ": [
+        0.9504559270516716,
+        1.0,
+        1.0890577507598784
+      ],
+      "expectedWhiteXYZ": [
+        0.9526460745698463,
+        1.0,
+        1.0088251843515859
+      ],
+      "observedWhiteXYZ": [
+        0.9526460728872569,
+        1.000000030019544,
+        1.008825132287822
+      ],
+      "whiteError": 5.2063763966714305e-08,
+      "reverseFromIndependentTarget": [
+        0.9504559292394863,
+        1.0000000273705107,
+        1.0890576994725778
+      ],
+      "reverseWhiteError": 5.128730062864406e-08,
+      "matrixError": 7.888308575440539e-08,
+      "roundTripError": 1.0776181436078502e-07
+    },
+    {
+      "source": "ProPhotoRgb",
+      "destination": "LinearSRgb",
+      "sourceWhiteXYZ": [
+        0.9642956764295677,
+        1.0,
+        0.8251046025104602
+      ],
+      "expectedWhiteXYZ": [
+        0.9504559270516716,
+        1.0,
+        1.0890577507598784
+      ],
+      "observedWhiteXYZ": [
+        0.9504559292394859,
+        1.0000000273705107,
+        1.0890576994725776
+      ],
+      "whiteError": 5.1287300850688666e-08,
+      "reverseFromIndependentTarget": [
+        0.9642956660812443,
+        1.0000000361162846,
+        0.8251045485672053
+      ],
+      "reverseWhiteError": 5.394325497398711e-08,
+      "matrixError": 8.192549677196737e-08,
+      "roundTripError": 9.211301299494323e-08
+    },
+    {
+      "source": "ProPhotoRgb",
+      "destination": "ProPhotoRgb",
+      "sourceWhiteXYZ": [
+        0.9642956764295677,
+        1.0,
+        0.8251046025104602
+      ],
+      "expectedWhiteXYZ": [
+        0.9642956764295677,
+        1.0,
+        0.8251046025104602
+      ],
+      "observedWhiteXYZ": [
+        0.9642956660812443,
+        1.0000000361162846,
+        0.825104548567205
+      ],
+      "whiteError": 5.3943255196031714e-08,
+      "reverseFromIndependentTarget": [
+        0.9642956660812443,
+        1.0000000361162846,
+        0.825104548567205
+      ],
+      "reverseWhiteError": 5.3943255196031714e-08,
+      "matrixError": 7.943999998961948e-08,
+      "roundTripError": 1.0788651239046487e-07
+    },
+    {
+      "source": "ProPhotoRgb",
+      "destination": "AcesCg",
+      "sourceWhiteXYZ": [
+        0.9642956764295677,
+        1.0,
+        0.8251046025104602
+      ],
+      "expectedWhiteXYZ": [
+        0.9526460745698463,
+        1.0,
+        1.0088251843515859
+      ],
+      "observedWhiteXYZ": [
+        0.9526460728872569,
+        1.000000030019544,
+        1.0088251322878221
+      ],
+      "whiteError": 5.20637637446697e-08,
+      "reverseFromIndependentTarget": [
+        0.9642956660812442,
+        1.0000000361162846,
+        0.8251045485672055
+      ],
+      "reverseWhiteError": 5.3943254751942504e-08,
+      "matrixError": 8.127775337138377e-08,
+      "roundTripError": 9.593145666730862e-08
+    },
+    {
+      "source": "AcesCg",
+      "destination": "LinearSRgb",
+      "sourceWhiteXYZ": [
+        0.9526460745698463,
+        1.0,
+        1.0088251843515859
+      ],
+      "expectedWhiteXYZ": [
+        0.9504559270516716,
+        1.0,
+        1.0890577507598784
+      ],
+      "observedWhiteXYZ": [
+        0.9504559292394863,
+        1.0000000273705107,
+        1.0890576994725778
+      ],
+      "whiteError": 5.128730062864406e-08,
+      "reverseFromIndependentTarget": [
+        0.9526460728872569,
+        1.000000030019544,
+        1.008825132287822
+      ],
+      "reverseWhiteError": 5.2063763966714305e-08,
+      "matrixError": 8.001927385287155e-08,
+      "roundTripError": 9.935717115716614e-08
+    },
+    {
+      "source": "AcesCg",
+      "destination": "ProPhotoRgb",
+      "sourceWhiteXYZ": [
+        0.9526460745698463,
+        1.0,
+        1.0088251843515859
+      ],
+      "expectedWhiteXYZ": [
+        0.9642956764295677,
+        1.0,
+        0.8251046025104602
+      ],
+      "observedWhiteXYZ": [
+        0.9642956660812442,
+        1.0000000361162846,
+        0.8251045485672055
+      ],
+      "whiteError": 5.3943254751942504e-08,
+      "reverseFromIndependentTarget": [
+        0.9526460728872569,
+        1.000000030019544,
+        1.0088251322878221
+      ],
+      "reverseWhiteError": 5.20637637446697e-08,
+      "matrixError": 7.77646437313817e-08,
+      "roundTripError": 1.1900570706657732e-07
+    },
+    {
+      "source": "AcesCg",
+      "destination": "AcesCg",
+      "sourceWhiteXYZ": [
+        0.9526460745698463,
+        1.0,
+        1.0088251843515859
+      ],
+      "expectedWhiteXYZ": [
+        0.9526460745698463,
+        1.0,
+        1.0088251843515859
+      ],
+      "observedWhiteXYZ": [
+        0.9526460728872572,
+        1.000000030019544,
+        1.0088251322878221
+      ],
+      "whiteError": 5.20637637446697e-08,
+      "reverseFromIndependentTarget": [
+        0.9526460728872572,
+        1.000000030019544,
+        1.0088251322878221
+      ],
+      "reverseWhiteError": 5.20637637446697e-08,
+      "matrixError": 7.943999998961948e-08,
+      "roundTripError": 1.0412752926569624e-07
+    }
+  ],
+  "rgbCases": 63,
+  "worstRGB": {
+    "source": "ProPhotoRgb",
+    "destination": "LinearSRgb",
+    "input": [
+      -0.07,
+      0.23,
+      1.35
+    ],
+    "expected": [
+      -0.7238513006643114,
+      0.2953702496640702,
+      1.5338133505097653
+    ],
+    "observed": [
+      -0.7237805846158739,
+      0.2953870127181787,
+      1.5343803006088357
+    ],
+    "absoluteError": 0.0005669500990703735,
+    "roundTripError": 2.859213231454216e-07
+  },
+  "worstRoundTrip": {
+    "source": "LinearSRgb",
+    "destination": "AcesCg",
+    "input": [
+      -0.07,
+      0.23,
+      1.35
+    ],
+    "expected": [
+      0.09913576486411518,
+      0.22400856954896844,
+      1.198007712416526
+    ],
+    "observed": [
+      0.09911191099522393,
+      0.2239984948830537,
+      1.1977251645125369
+    ],
+    "absoluteError": 0.00028254790398918317,
+    "roundTripError": 5.023998513320471e-07
+  },
+  "perRoute": [
+    {
+      "source": "LinearSRgb",
+      "destination": "LinearSRgb",
+      "input": [
+        1,
+        1,
+        1
+      ],
+      "expected": [
+        0.9999999999999996,
+        1.0000000000000002,
+        1.0000000000000002
+      ],
+      "observed": [
+        1,
+        1,
+        1
+      ],
+      "absoluteError": 4.440892098500626e-16,
+      "roundTripError": 0.0
+    },
+    {
+      "source": "LinearSRgb",
+      "destination": "ProPhotoRgb",
+      "input": [
+        -0.07,
+        0.23,
+        1.35
+      ],
+      "expected": [
+        0.22865047951667056,
+        0.23204033575353722,
+        1.194258471924776
+      ],
+      "observed": [
+        0.22862187099804412,
+        0.2320153167024152,
+        1.1938248796066298
+      ],
+      "absoluteError": 0.00043359231814621424,
+      "roundTripError": 4.981383567304043e-07
+    },
+    {
+      "source": "LinearSRgb",
+      "destination": "AcesCg",
+      "input": [
+        -0.07,
+        0.23,
+        1.35
+      ],
+      "expected": [
+        0.09913576486411518,
+        0.22400856954896844,
+        1.198007712416526
+      ],
+      "observed": [
+        0.09911191099522393,
+        0.2239984948830537,
+        1.1977251645125369
+      ],
+      "absoluteError": 0.00028254790398918317,
+      "roundTripError": 5.023998513320471e-07
+    },
+    {
+      "source": "ProPhotoRgb",
+      "destination": "LinearSRgb",
+      "input": [
+        -0.07,
+        0.23,
+        1.35
+      ],
+      "expected": [
+        -0.7238513006643114,
+        0.2953702496640702,
+        1.5338133505097653
+      ],
+      "observed": [
+        -0.7237805846158739,
+        0.2953870127181787,
+        1.5343803006088357
+      ],
+      "absoluteError": 0.0005669500990703735,
+      "roundTripError": 2.859213231454216e-07
+    },
+    {
+      "source": "ProPhotoRgb",
+      "destination": "ProPhotoRgb",
+      "input": [
+        1,
+        1,
+        1
+      ],
+      "expected": [
+        0.9999999999999999,
+        1.0000000000000004,
+        1.0000000000000002
+      ],
+      "observed": [
+        1,
+        1,
+        1
+      ],
+      "absoluteError": 4.440892098500626e-16,
+      "roundTripError": 0.0
+    },
+    {
+      "source": "ProPhotoRgb",
+      "destination": "AcesCg",
+      "input": [
+        -0.07,
+        0.23,
+        1.35
+      ],
+      "expected": [
+        -0.27083508058717437,
+        0.24048732510410875,
+        1.3515743258401016
+      ],
+      "observed": [
+        -0.27084957592215886,
+        0.24049601861318565,
+        1.3517473929087807
+      ],
+      "absoluteError": 0.00017306706867903365,
+      "roundTripError": 1.8920401326227854e-07
+    },
+    {
+      "source": "AcesCg",
+      "destination": "LinearSRgb",
+      "input": [
+        -0.07,
+        0.23,
+        1.35
+      ],
+      "expected": [
+        -0.3747652344384913,
+        0.257262807895552,
+        1.5285300198553253
+      ],
+      "observed": [
+        -0.3747053144840832,
+        0.2572685974021057,
+        1.5288968928409672
+      ],
+      "absoluteError": 0.000366872985641864,
+      "roundTripError": 2.9139320706361715e-07
+    },
+    {
+      "source": "AcesCg",
+      "destination": "ProPhotoRgb",
+      "input": [
+        -0.07,
+        0.23,
+        1.35
+      ],
+      "expected": [
+        0.10144046930420922,
+        0.23090397020189388,
+        1.3468347080428613
+      ],
+      "observed": [
+        0.10145137697985726,
+        0.23089383904916416,
+        1.3466627409761207
+      ],
+      "absoluteError": 0.00017196706674060813,
+      "roundTripError": 2.0848902004821923e-07
+    },
+    {
+      "source": "AcesCg",
+      "destination": "AcesCg",
+      "input": [
+        1,
+        1,
+        1
+      ],
+      "expected": [
+        1.0000000000000002,
+        1.0,
+        1.0000000000000002
+      ],
+      "observed": [
+        1,
+        1,
+        1
+      ],
+      "absoluteError": 2.220446049250313e-16,
+      "roundTripError": 0.0
+    }
+  ],
+  "chartCases": [
+    {
+      "source": "LinearSRgb",
+      "destination": "LinearSRgb",
+      "observed": [
+        0.30852071042308066,
+        0.12770156944796948,
+        0.37750587252397405
+      ],
+      "expected": [
+        0.3085697608354149,
+        0.1276986388819482,
+        0.37741530162319603
+      ],
+      "absoluteError": 9.057090077801977e-05
+    },
+    {
+      "source": "LinearSRgb",
+      "destination": "ProPhotoRgb",
+      "observed": [
+        0.2585597302613803,
+        0.15251808349430834,
+        0.34682769271697406
+      ],
+      "expected": [
+        0.2585320040593802,
+        0.15252472213210608,
+        0.3468719933833565
+      ],
+      "absoluteError": 4.430066638244634e-05
+    },
+    {
+      "source": "LinearSRgb",
+      "destination": "AcesCg",
+      "observed": [
+        0.2504217104365929,
+        0.14375393824616278,
+        0.34863460312312555
+      ],
+      "expected": [
+        0.2504216924107987,
+        0.14375394427167315,
+        0.3486346119471308
+      ],
+      "absoluteError": 1.802579419063477e-08
+    },
+    {
+      "source": "ProPhotoRgb",
+      "destination": "LinearSRgb",
+      "observed": [
+        0.32723355559014367,
+        0.12322261038435167,
+        0.3800502546036487
+      ],
+      "expected": [
+        0.3272855834397185,
+        0.12321978338654772,
+        0.3799590734816665
+      ],
+      "absoluteError": 9.118112198219785e-05
+    },
+    {
+      "source": "ProPhotoRgb",
+      "destination": "ProPhotoRgb",
+      "observed": [
+        0.26734545262970544,
+        0.15051871341836753,
+        0.34881784091642265
+      ],
+      "expected": [
+        0.2673167841136497,
+        0.15052526566442465,
+        0.34886239589056556
+      ],
+      "absoluteError": 4.455497414290743e-05
+    },
+    {
+      "source": "ProPhotoRgb",
+      "destination": "AcesCg",
+      "observed": [
+        0.2604961804477741,
+        0.1409976746174175,
+        0.350742303585735
+      ],
+      "expected": [
+        0.2604961620393747,
+        0.14099768075506683,
+        0.3507423125352554
+      ],
+      "absoluteError": 1.8408399415914545e-08
+    },
+    {
+      "source": "AcesCg",
+      "destination": "LinearSRgb",
+      "observed": [
+        0.31399591952141304,
+        0.12654608713626894,
+        0.3781290340617174
+      ],
+      "expected": [
+        0.314045841153001,
+        0.12654318326488306,
+        0.37803831373114494
+      ],
+      "absoluteError": 9.072033057244688e-05
+    },
+    {
+      "source": "AcesCg",
+      "destination": "ProPhotoRgb",
+      "observed": [
+        0.2611644892125349,
+        0.15206506570565026,
+        0.3473232851913131
+      ],
+      "expected": [
+        0.2611364836501502,
+        0.15207168477275035,
+        0.3473676492010593
+      ],
+      "absoluteError": 4.436400974616728e-05
+    },
+    {
+      "source": "AcesCg",
+      "destination": "AcesCg",
+      "observed": [
+        0.2534162951918006,
+        0.1430878994679939,
+        0.34916279776166104
+      ],
+      "expected": [
+        0.2534162770743682,
+        0.14308790550406056,
+        0.34916280662871163
+      ],
+      "absoluteError": 1.811743238766539e-08
+    }
+  ]
+}
