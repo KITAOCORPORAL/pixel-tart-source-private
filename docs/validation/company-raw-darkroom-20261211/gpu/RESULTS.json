@@ -1,0 +1,182 @@
+{
+  "sourceSHA256": "A35EBB2FBEC929DAA5BEB20D1CE5C15A8AAC7B1A7A231455387F3DF8A7442E07",
+  "referenceSHA256": "639A6D4DB881F1359E3EA7E1137B314E59417D24E6D4D862B7202111A2C823B2",
+  "Width": 2784,
+  "Height": 1872,
+  "Orientation": 1,
+  "proxyWidth": 320,
+  "proxyHeight": 215,
+  "SourceBitDepth": "16",
+  "WorkingColorSpace": "sRGB",
+  "adapter": {
+    "AdapterName": "NVIDIA GeForce GTX 1650",
+    "DedicatedMemoryBytes": 4126146560,
+    "SharedMemoryBytes": 17094553600,
+    "DriverVersion": "",
+    "FeatureLevel": "DX12",
+    "BackendType": "ComputeSharp-DX12",
+    "BackendAvailable": true,
+    "DeviceCreated": true,
+    "SmokeTestPassed": true,
+    "FailureReason": null,
+    "MemoryBudget": {
+      "DedicatedBytes": 4126146560,
+      "SharedBytes": 17094553600,
+      "Tier": "LOW",
+      "RepresentativeSampleBudget": 256,
+      "TileSize": 384,
+      "ParallelTiles": 1
+    }
+  },
+  "analysisBackend": "Gpu",
+  "UsedCpuFallback": false,
+  "rows": [
+    {
+      "route": "Auto vs CPU pixel execution, same resolved transform",
+      "backend": "Gpu",
+      "UsedCpuFallback": false,
+      "failure": null,
+      "stage": "None",
+      "TransformHash": "1C48DA4F627B07FB97CB946022BEAE1B8F58B2610B9737737D41988071B9B3B2",
+      "ProcessingGenerationId": "26dbdc4e-ab94-4007-8e14-13e9fbe7a6ef",
+      "cpuSHA256": "852F03E8FCA90E2AA7E1DCE32F96CF1F74A03D28C930AED7DA184624EBACE9F0",
+      "actualSHA256": "613634D6C20D6A91F03CCB093112527D46CA27592F7709914D195F7B59674AEF",
+      "metrics": {
+        "Pass": true,
+        "Mean": 1.1373094483048568E-07,
+        "P95": 3.5762786865234375E-07,
+        "P99": 5.960464477539062E-07,
+        "Max": 1.3709068298339844E-06,
+        "Counts": [
+          41,
+          0,
+          0,
+          0,
+          0
+        ],
+        "MaxX": 38,
+        "MaxY": 42,
+        "NonFinite": 0
+      }
+    },
+    {
+      "route": "Auto vs independent CPU analysis and CPU pixels",
+      "backend": "Gpu",
+      "UsedCpuFallback": false,
+      "failure": null,
+      "stage": "None",
+      "TransformHash": "1C48DA4F627B07FB97CB946022BEAE1B8F58B2610B9737737D41988071B9B3B2",
+      "ProcessingGenerationId": "26dbdc4e-ab94-4007-8e14-13e9fbe7a6ef",
+      "cpuSHA256": "4F1BA8831B9C1953874296C4FD6F3446E9067EA16FE7FDEE557670F1D41EE4CB",
+      "actualSHA256": "613634D6C20D6A91F03CCB093112527D46CA27592F7709914D195F7B59674AEF",
+      "metrics": {
+        "Pass": true,
+        "Mean": 1.1373931401483209E-07,
+        "P95": 3.5762786865234375E-07,
+        "P99": 5.960464477539062E-07,
+        "Max": 1.3709068298339844E-06,
+        "Counts": [
+          41,
+          0,
+          0,
+          0,
+          0
+        ],
+        "MaxX": 38,
+        "MaxY": 42,
+        "NonFinite": 0
+      }
+    },
+    {
+      "route": "Injected GPU unavailable",
+      "backend": "Cpu",
+      "UsedCpuFallback": true,
+      "failure": "BackendUnavailable",
+      "stage": "Initialization",
+      "TransformHash": "1C48DA4F627B07FB97CB946022BEAE1B8F58B2610B9737737D41988071B9B3B2",
+      "ProcessingGenerationId": "26dbdc4e-ab94-4007-8e14-13e9fbe7a6ef",
+      "cpuSHA256": "852F03E8FCA90E2AA7E1DCE32F96CF1F74A03D28C930AED7DA184624EBACE9F0",
+      "actualSHA256": "852F03E8FCA90E2AA7E1DCE32F96CF1F74A03D28C930AED7DA184624EBACE9F0",
+      "metrics": {
+        "Pass": true,
+        "Mean": 0,
+        "P95": 0,
+        "P99": 0,
+        "Max": 0,
+        "Counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "MaxX": 0,
+        "MaxY": 0,
+        "NonFinite": 0
+      }
+    },
+    {
+      "route": "Injected GPU dispatch",
+      "backend": "Cpu",
+      "UsedCpuFallback": true,
+      "failure": "ExecutionFailure",
+      "stage": "PixelApplication",
+      "TransformHash": "1C48DA4F627B07FB97CB946022BEAE1B8F58B2610B9737737D41988071B9B3B2",
+      "ProcessingGenerationId": "26dbdc4e-ab94-4007-8e14-13e9fbe7a6ef",
+      "cpuSHA256": "852F03E8FCA90E2AA7E1DCE32F96CF1F74A03D28C930AED7DA184624EBACE9F0",
+      "actualSHA256": "852F03E8FCA90E2AA7E1DCE32F96CF1F74A03D28C930AED7DA184624EBACE9F0",
+      "metrics": {
+        "Pass": true,
+        "Mean": 0,
+        "P95": 0,
+        "P99": 0,
+        "Max": 0,
+        "Counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "MaxX": 0,
+        "MaxY": 0,
+        "NonFinite": 0
+      }
+    },
+    {
+      "route": "Injected GPU allocation",
+      "backend": "Cpu",
+      "UsedCpuFallback": true,
+      "failure": "OutOfMemory",
+      "stage": "PixelApplication",
+      "TransformHash": "1C48DA4F627B07FB97CB946022BEAE1B8F58B2610B9737737D41988071B9B3B2",
+      "ProcessingGenerationId": "26dbdc4e-ab94-4007-8e14-13e9fbe7a6ef",
+      "cpuSHA256": "852F03E8FCA90E2AA7E1DCE32F96CF1F74A03D28C930AED7DA184624EBACE9F0",
+      "actualSHA256": "852F03E8FCA90E2AA7E1DCE32F96CF1F74A03D28C930AED7DA184624EBACE9F0",
+      "metrics": {
+        "Pass": true,
+        "Mean": 0,
+        "P95": 0,
+        "P99": 0,
+        "Max": 0,
+        "Counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "MaxX": 0,
+        "MaxY": 0,
+        "NonFinite": 0
+      }
+    }
+  ],
+  "rejectedInputDomainLabels": [
+    "Linear sRGB",
+    "Linear ProPhoto D50",
+    "ACEScg",
+    "scRGB",
+    "Rec.2100 PQ"
+  ]
+}
