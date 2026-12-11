@@ -1,0 +1,125 @@
+{
+  "status": "PASS",
+  "case": "final01",
+  "package": "candidate-d28795e4-release",
+  "sourceSha256": "6f596bb234ee5de206c66594bc84205349c363fd6a89ae188ff76dab7c5e53b9",
+  "sourceBytes": 24563712,
+  "project": {
+    "projectId": "3e639d2f-634d-4e69-80ac-990d8afa329a",
+    "targetId": "ef20d93e-123e-42ae-ba23-bd3d15941488",
+    "baseVersionId": "a8b402fa-b3de-68c2-e925-e4b47260c33f",
+    "gradedVersionId": "e0c16be9-d901-4cd6-868b-2aca6e73354d"
+  },
+  "sessions": {
+    "fresh": {
+      "Id": 50508,
+      "ExitCode": 0,
+      "stop": false,
+      "samples": 2551,
+      "peakPrivateBytes": 757805056,
+      "osPeakWorkingSetBytes": 792432640,
+      "productVersion": "2.3.0+d28795e43b5620f98b95d77b57d23663c23defb9",
+      "mappedFiles": {
+        "KitaoPhotoSelector.exe": "44381afe2fb48bd901692ea032912deae6f7f7604f87433184b3baeb95ee5c3d",
+        "KitaoPhotoSelector.dll": "b531b4b5861b5cb2f2dba5be8391453749c2a432e787204fd66ebb5d69331721",
+        "RAWSelectionAssistant.Core.dll": "b2cc8a77135aee96ebc5c98f8841cfc80b89220c4c25f74365bbd08bdfc08ee1",
+        "KitaoSonyYcc0222.dll": "114eba3c0524556bf230bf26df957c17da434dc7f241402b4f9a1a159eaca3fb",
+        "raw_r.dll": "f500c0732feb21b188d5b52cea05fd824d5b3c8016eb2ca68d8312acc9f914b9"
+      },
+      "maxSampleGapMs": 94
+    },
+    "reopen": {
+      "Id": 33412,
+      "ExitCode": 0,
+      "stop": false,
+      "samples": 762,
+      "peakPrivateBytes": 719020032,
+      "osPeakWorkingSetBytes": 700334080,
+      "productVersion": "2.3.0+d28795e43b5620f98b95d77b57d23663c23defb9",
+      "mappedFiles": {
+        "KitaoPhotoSelector.exe": "44381afe2fb48bd901692ea032912deae6f7f7604f87433184b3baeb95ee5c3d",
+        "KitaoPhotoSelector.dll": "b531b4b5861b5cb2f2dba5be8391453749c2a432e787204fd66ebb5d69331721",
+        "RAWSelectionAssistant.Core.dll": "b2cc8a77135aee96ebc5c98f8841cfc80b89220c4c25f74365bbd08bdfc08ee1",
+        "KitaoSonyYcc0222.dll": "114eba3c0524556bf230bf26df957c17da434dc7f241402b4f9a1a159eaca3fb",
+        "raw_r.dll": "f500c0732feb21b188d5b52cea05fd824d5b3c8016eb2ca68d8312acc9f914b9"
+      },
+      "maxSampleGapMs": 78
+    }
+  },
+  "exports": {
+    "ungraded": {
+      "task": "62a765b0-7e3c-41ae-83e3-ff3a5b80ae63",
+      "variant": "a8b402fa-b3de-68c2-e925-e4b47260c33f",
+      "adjustment": "7D470A4FF53E57DBD86982DF1C20CFB3FFB0ABBC061AB3CEF04825EA7D40E67A",
+      "fileSha256": "15dd1d68247898f93bf3e06bed8cdfef8eb8e318cc9da0240a2220cc8b36ec3e",
+      "width": 3080,
+      "height": 4624,
+      "bitsPerChannel": 16,
+      "orientationTag": 1,
+      "icc": "sRGB IEC61966-2.1",
+      "iccBytes": 3144,
+      "iccSha256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e"
+    },
+    "tiff": {
+      "task": "59c42d38-dbcf-4108-959a-b5e76926b4dd",
+      "variant": "e0c16be9-d901-4cd6-868b-2aca6e73354d",
+      "adjustment": "0A29A3089E6FDE1A7C52E85A9425E28509F6904BBB9E203CBC01EBDEE6832971",
+      "fileSha256": "97a9c8827c7dd3ab5551ea6f14a8ee3d0ede13ad22631bebcd149a02e53b4ca9",
+      "width": 3080,
+      "height": 4624,
+      "bitsPerChannel": 16,
+      "orientationTag": 1,
+      "icc": "sRGB IEC61966-2.1",
+      "iccBytes": 3144,
+      "iccSha256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e"
+    },
+    "jpeg": {
+      "task": "1f59cf77-2c69-406c-b418-073b4f048b3e",
+      "variant": "e0c16be9-d901-4cd6-868b-2aca6e73354d",
+      "adjustment": "0A29A3089E6FDE1A7C52E85A9425E28509F6904BBB9E203CBC01EBDEE6832971",
+      "fileSha256": "c5966ab7fae722709c4d0d26dc637b48eb33b38178c82ca4a887080f3090a2c6",
+      "width": 3080,
+      "height": 4624,
+      "bitsPerChannel": 8,
+      "orientationTag": 1,
+      "icc": "sRGB IEC61966-2.1",
+      "iccBytes": 3144,
+      "iccSha256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e"
+    }
+  },
+  "decoded": {
+    "rawpy": "0.28.0",
+    "libraw": [
+      0,
+      22,
+      2
+    ],
+    "camera": "Sony ILCE-7M4",
+    "sourceExifOrientation": 8,
+    "sensorSubIfd": [
+      5120,
+      3584
+    ],
+    "decodedBeforeRotation": [
+      4624,
+      3080
+    ],
+    "availableInsetCrop": [
+      4096,
+      3072
+    ],
+    "nativeSourceRasterSha256": "fd0ba3b8304c09374c0229abfde41c3a047e2205ec61cfa994d23546aa2b254f",
+    "nativeOutputPixelSha256": {
+      "ungraded": "4829350e31cba75bc6000214a19cd0c0e8295747e2ee8c73024d5e9f844259b6",
+      "tiff": "546d9c01accafffb19f51d46aeb7b0c12a892fbd0337bed22ed5b33f757b2879",
+      "jpeg": "a5ccbbf55ab6d661b8e1abce6ca8f03766b479478c1722e2fa0840ecc9e5e155"
+    },
+    "spatialSamples": 14241920,
+    "untouchedMismatchPixels": 0,
+    "exposureChangedPixels": 14099399,
+    "plusOneFormulaMaxAbsCode16": 0,
+    "jpegVsGradedMeanAbsCode8": 1.8982859520813673,
+    "jpegVsGradedMaxAbsCode8": 146,
+    "jpegVsBaseMeanAbsCode8": 27.37542089362483
+  }
+}

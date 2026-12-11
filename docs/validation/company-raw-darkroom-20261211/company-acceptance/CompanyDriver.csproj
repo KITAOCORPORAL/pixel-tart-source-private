@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType><TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../company-confirmed-edit-20261208/replay/WindowDriver.cs" />
+    <Compile Include="../../company-sony-raw-delivery-20261209/desktop/Keys.cs" />
+  </ItemGroup>
+</Project>
