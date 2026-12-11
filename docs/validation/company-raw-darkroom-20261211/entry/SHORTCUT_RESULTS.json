@@ -1,0 +1,134 @@
+{
+  "entryName": "打开光镜 RAW 暗室交付候选.lnk",
+  "shortcutSha256": "10db9464c9e321e62d2f3653d5d6bf5269cd4064a48786c23e43352cca3d2cff",
+  "productSource": "d28795e43b5620f98b95d77b57d23663c23defb9",
+  "productVersion": "2.3.0+d28795e43b5620f98b95d77b57d23663c23defb9",
+  "method": "Two ShellExecuteEx opens of the actual desktop link on a newly created non-input Windows desktop. Visible photo window then closed by its UI.",
+  "project": "bayer-confirmed-full01/project.ptstudio.json",
+  "deliveryProofSha256": "82d631fdc69b45d3a519ad0eb813025db0d36827ab1e5927aa99e65eaa689a5a",
+  "photos": [
+    {
+      "role": "B",
+      "inputSha256": "142d6b48607724aea500ac64929e9df1ac7de0178065f0e09d6030155ff60eb8",
+      "manualSelected": false,
+      "customerSelected": true
+    },
+    {
+      "role": "A",
+      "inputSha256": "73c79fd9fbd73dff89548b611aaedc3c5a7e3412ec190c23881ea8434ff2214c",
+      "manualSelected": true,
+      "customerSelected": false
+    }
+  ],
+  "visiblePhotoPage": true,
+  "filmstripRows": 2,
+  "activeRow": "B",
+  "customerBadgeOnA": false,
+  "customerBadgeOnB": true,
+  "customerLock": {
+    "selectionVersion": 1,
+    "confirmedRevision": 5,
+    "frozenVersionName": "客户送选纹理亮版",
+    "frozenExposureEv": 1.25,
+    "currentMainVersionName": "摄影师暗版",
+    "currentMainExposureEv": -1.5,
+    "separateVersionIdentities": true
+  },
+  "mappedProductFiles": [
+    {
+      "path": "candidate-d28795e4-release/KitaoPhotoSelector.exe",
+      "sha256": "44381afe2fb48bd901692ea032912deae6f7f7604f87433184b3baeb95ee5c3d"
+    },
+    {
+      "path": "candidate-d28795e4-release/KitaoPhotoSelector.dll",
+      "sha256": "b531b4b5861b5cb2f2dba5be8391453749c2a432e787204fd66ebb5d69331721"
+    },
+    {
+      "path": "candidate-d28795e4-release/RAWSelectionAssistant.Core.dll",
+      "sha256": "b2cc8a77135aee96ebc5c98f8841cfc80b89220c4c25f74365bbd08bdfc08ee1"
+    }
+  ],
+  "firstAndSecondOpen": {
+    "reusedSameWindow": true,
+    "appPid": 24032,
+    "appCreatedUtc": "2026-12-11T03:49:48.4668972Z",
+    "servicePid": 48100,
+    "serviceCreatedUtc": "2026-12-11T03:49:47.6606323Z",
+    "samePidAndCreationTime": true
+  },
+  "service": {
+    "relativePackage": "selection-service",
+    "previousPackageProductBaseline": "934d02058fc32ed0edd6f584549b2efd46f248c9",
+    "serverAndContractsSourceUnchanged": true,
+    "sha256": {
+      "PixelTart.SelectionApi.Server.exe": "b1a44be45f02a974ce6eaa16ec229717bffe2f31bbc276b636dfb6dfc374167a",
+      "PixelTart.SelectionApi.Server.dll": "e9521ff017ea55b7a684c2c40110d4823eea3ab61db7b8d408bcc0b0a6742080"
+    },
+    "activeReceiptRetired": true,
+    "listenerRetired": true
+  },
+  "guard": {
+    "limitPerMetricBytes": 2147483648,
+    "appExitCode": 0,
+    "serviceExitCode": 1,
+    "stop": false,
+    "samples": 263,
+    "maxSampleGapMs": 68,
+    "peakPrivateBytes": 1455816704,
+    "osPeakWorkingSetBytes": 1382199296
+  },
+  "verifiedUnchangedProjectInputs": [
+    {
+      "relativePath": "service-state/Data/selection-v1.json",
+      "unchanged": true
+    },
+    {
+      "relativePath": "service-state/service-instance.id",
+      "unchanged": true
+    },
+    {
+      "relativePath": "runtime/OnlineSelection/workspace.json",
+      "unchanged": true
+    },
+    {
+      "relativePath": "sources/A/FRAME.ARW",
+      "unchanged": true
+    },
+    {
+      "relativePath": "sources/B/FRAME.ARW",
+      "unchanged": true
+    },
+    {
+      "relativePath": "DELIVERY.json",
+      "unchanged": true
+    }
+  ],
+  "existingDesktopLinks": [
+    {
+      "name": "打开光镜 A7M4 竖拍交付示例.lnk",
+      "sha256": "e4a4e8579812d822fa17259b2a43ba14b1fb732f578c2d9ac6da73250b21eb80",
+      "unchanged": true
+    },
+    {
+      "name": "打开光镜 Sony RAW 示例项目.lnk",
+      "sha256": "8e3cd96bcfc716faab979eb90dedaad3e5b3533574d5578e24c446db7561bdde",
+      "unchanged": true
+    },
+    {
+      "name": "打开光镜暗室.lnk",
+      "sha256": "424ebe33f2752c0df3f5aecdf2df6f331f07670bab1f50f2ec87e248254a9edd",
+      "unchanged": true
+    },
+    {
+      "name": "打开光镜画笔验收（5b0966b2）.lnk",
+      "sha256": "4ac7f9032465d08a131aa49ab32f942bf1dcbdc0bc5508ab8bc75c18d03e3ff0",
+      "unchanged": true
+    },
+    {
+      "name": "打开光镜完整候选.lnk",
+      "sha256": "4ce50197ae6056fa94e1b55de7453f2560d598d2273a14e724d00b0f7aedee7e",
+      "unchanged": true
+    }
+  ],
+  "fullLocalSmokeReceiptSha256": "9ef1a12a638faa8f47d7a698d56c23f1d20a6fd50169b1b32c44f42d0cdab53e"
+}
