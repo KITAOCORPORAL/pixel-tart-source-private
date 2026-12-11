@@ -11,16 +11,22 @@ namespace RAWSelectionAssistant.Services;
 public static class ColorStudioBitmapRenderer
 {
     public static BitmapSource Render(BitmapSource source, ColorAdjustmentStack stack, ReferenceLook? reference, CancellationToken token = default)
+        => Render(source, stack, reference, token, inspectClipping: false);
+
+    internal static BitmapSource RenderClippingPreview(BitmapSource source, ColorAdjustmentStack stack, ReferenceLook? reference, CancellationToken token)
+        => Render(source, stack, reference, token, inspectClipping: true);
+
+    private static BitmapSource Render(BitmapSource source, ColorAdjustmentStack stack, ReferenceLook? reference, CancellationToken token, bool inspectClipping)
     {
         token.ThrowIfCancellationRequested();
         if (source.Format == PixelFormats.Rgb128Float || source.Format == PixelFormats.Rgba128Float || source.Format == PixelFormats.Prgba128Float)
-            return RenderFloat(source, stack, reference, token);
+            return RenderFloat(source, stack, reference, token, inspectClipping);
         if(source.Format.BitsPerPixel>32)
         {
             if((source.Format==PixelFormats.Rgb48 || source.Format==PixelFormats.Rgba64) &&
-                (long)source.PixelWidth*source.PixelHeight>4L*1024*1024 && CanRenderBoundedExposure(stack,reference))
+                !inspectClipping && (long)source.PixelWidth*source.PixelHeight>4L*1024*1024 && CanRenderBoundedExposure(stack,reference))
                 return RenderBoundedExposure(source,stack,token);
-            return RenderHighPrecision(source,stack,reference,token);
+            return RenderHighPrecision(source,stack,reference,token,inspectClipping);
         }
         var input = HistogramService.EnsureBgra32(source);
         var bgra = new byte[input.PixelWidth * input.PixelHeight * 4];
@@ -35,6 +41,11 @@ public static class ColorStudioBitmapRenderer
         var buffer = new VisualPixelBuffer(input.PixelWidth, input.PixelHeight, rgb, alpha);
         var analysis = ColorStudioProcessingAnalysis.Create(buffer, stack, reference, token);
         var rendered = new ColorStudioRenderPipeline().Render(buffer, analysis, reference, stack, token, captureNodeDiagnostics: false);using var renderedOwner=rendered.ProcessingPixels;var result=rendered.Pixels;
+        if (inspectClipping)
+        {
+            if (renderedOwner is null) throw new NotSupportedException("此历史配方仅保留 8 位处理结果，无法检查量化前的通道。");
+            result = SrgbOutputClipping.Inspect(renderedOwner, token);
+        }
         for (var pixel = 0; pixel < result.PixelCount; pixel++)
         {
             bgra[pixel * 4] = result.Rgb24.Span[pixel * 3 + 2];
@@ -46,7 +57,7 @@ public static class ColorStudioBitmapRenderer
         return output;
     }
 
-    private static BitmapSource RenderFloat(BitmapSource source, ColorAdjustmentStack stack, ReferenceLook? reference, CancellationToken token)
+    private static BitmapSource RenderFloat(BitmapSource source, ColorAdjustmentStack stack, ReferenceLook? reference, CancellationToken token, bool inspectClipping)
     {
         var rgba = new FormatConvertedBitmap(source, PixelFormats.Rgba128Float, null, 0);
         var samples = new float[checked(source.PixelWidth * source.PixelHeight * 4)]; rgba.CopyPixels(samples, source.PixelWidth * 16, 0);
@@ -60,6 +71,7 @@ public static class ColorStudioBitmapRenderer
         var displayRgb = master.ToVisualRgb24(); var alpha = Enumerable.Range(0, source.PixelWidth * source.PixelHeight).Select(p => (byte)Math.Clamp(Math.Round(samples[p * 4 + 3] * 255), 0, 255)).ToArray();
         var display = new VisualPixelBuffer(source.PixelWidth, source.PixelHeight, displayRgb.Rgb24, alpha); var analysis = ColorStudioProcessingAnalysis.Create(display, stack, reference, token);
         using var processed = new ColorStudioRenderPipeline().Render(master, analysis, reference, stack, token, captureNodeDiagnostics: false, alpha: alpha).ProcessingPixels!;var result=processed.Rgb32;
+        if (inspectClipping) return ToClippingBitmap(processed, alpha, token);
         for (var p = 0; p < rgb.Length / 3; p++) for (var c = 0; c < 3; c++)
         {
             var index = p * 3 + c;
@@ -118,7 +130,7 @@ public static class ColorStudioBitmapRenderer
         finally { Marshal.FreeHGlobal(memory); }
     }
 
-    private static BitmapSource RenderHighPrecision(BitmapSource source,ColorAdjustmentStack stack,ReferenceLook? reference,CancellationToken token)
+    private static BitmapSource RenderHighPrecision(BitmapSource source,ColorAdjustmentStack stack,ReferenceLook? reference,CancellationToken token,bool inspectClipping)
     {
         var rgba=new FormatConvertedBitmap(source,PixelFormats.Rgba64,null,0);var bytes=new byte[rgba.PixelWidth*rgba.PixelHeight*8];rgba.CopyPixels(bytes,rgba.PixelWidth*8,0);
         var samples=new ushort[bytes.Length/2];Buffer.BlockCopy(bytes,0,samples,0,bytes.Length);var rgb=new ushort[samples.Length/4*3];
@@ -126,10 +138,26 @@ public static class ColorStudioBitmapRenderer
         using var master=new RAWSelectionAssistant.Core.Services.Color.HighBitDepthImageBuffer(source.PixelWidth,source.PixelHeight,rgb,"16","sRGB");
         var displayRgb=master.ToVisualRgb24();var alpha=Enumerable.Range(0,source.PixelWidth*source.PixelHeight).Select(p=>(byte)(samples[p*4+3]/257)).ToArray();
         var display=new VisualPixelBuffer(source.PixelWidth,source.PixelHeight,displayRgb.Rgb24,alpha);var analysis=ColorStudioProcessingAnalysis.Create(display,stack,reference,token);
-        using var processed=new ColorStudioRenderPipeline().Render(master,analysis,reference,stack,token,captureNodeDiagnostics:false,alpha:alpha).ProcessingPixels!;var result=processed.ToRgb48();
+        using var processed=new ColorStudioRenderPipeline().Render(master,analysis,reference,stack,token,captureNodeDiagnostics:false,alpha:alpha).ProcessingPixels!;
+        if (inspectClipping) return ToClippingBitmap(processed, alpha, token);
+        var result=processed.ToRgb48();
         for(var p=0;p<result.Length/3;p++)for(var c=0;c<3;c++)samples[p*4+c]=result[p*3+c];
         Buffer.BlockCopy(samples,0,bytes,0,bytes.Length);var output=BitmapSource.Create(source.PixelWidth,source.PixelHeight,source.DpiX,source.DpiY,PixelFormats.Rgba64,null,bytes,source.PixelWidth*8);output.Freeze();return output;
     }
+    private static BitmapSource ToClippingBitmap(HighBitDepthImageBuffer image, byte[] alpha, CancellationToken token)
+    {
+        var marked = SrgbOutputClipping.Inspect(image, token).Rgb24.Span;
+        var bgra = new byte[checked(alpha.Length * 4)];
+        for (int p = 0; p < alpha.Length; p++)
+        {
+            bgra[p * 4] = marked[p * 3 + 2]; bgra[p * 4 + 1] = marked[p * 3 + 1];
+            bgra[p * 4 + 2] = marked[p * 3]; bgra[p * 4 + 3] = alpha[p];
+        }
+        var output = BitmapSource.Create(image.Width, image.Height, 96, 96, PixelFormats.Bgra32, null, bgra, image.Width * 4);
+        output.Freeze();
+        return output;
+    }
+
     public static BitmapSource ShowSelection(BitmapSource source, ColorAdjustmentStackNode node, CancellationToken token = default)
     {
         var input = HistogramService.EnsureBgra32(source);

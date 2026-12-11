@@ -17,6 +17,13 @@ public sealed partial class ColorStudioImageViewport : FrameworkElement
     public BitmapSource? Matched { get => (BitmapSource?)GetValue(MatchedProperty); set => SetValue(MatchedProperty, value); }
     public string Mode { get => (string)GetValue(ModeProperty); set => SetValue(ModeProperty, value); }
     public double Split { get => (double)GetValue(SplitProperty); set => SetValue(SplitProperty, value); }
+    private BitmapSource? clippingPreview;
+    internal void ShowClippingPreview(BitmapSource? image)
+    {
+        if (ReferenceEquals(image, clippingPreview)) return;
+        clippingPreview = image;
+        InvalidateVisual();
+    }
     public static readonly DependencyProperty TilesProperty=DependencyProperty.Register(nameof(Tiles),typeof(IReadOnlyList<RAWSelectionAssistant.ViewModels.StudioDetailTile>),typeof(ColorStudioImageViewport),new FrameworkPropertyMetadata(null,FrameworkPropertyMetadataOptions.AffectsRender));
     public IReadOnlyList<RAWSelectionAssistant.ViewModels.StudioDetailTile>? Tiles {get=>(IReadOnlyList<RAWSelectionAssistant.ViewModels.StudioDetailTile>?)GetValue(TilesProperty);set=>SetValue(TilesProperty,value);}
     public static readonly DependencyProperty DetailOriginalProperty=DependencyProperty.Register(nameof(DetailOriginal),typeof(BitmapSource),typeof(ColorStudioImageViewport),new FrameworkPropertyMetadata(null,FrameworkPropertyMetadataOptions.AffectsRender));
@@ -89,6 +96,12 @@ public sealed partial class ColorStudioImageViewport : FrameworkElement
         if (Original is null && Matched is null || ActualWidth <= 0 || ActualHeight <= 0)
         { RecordMatchedDraw(null, Rect.Empty); return; }
         var full = new Rect(RenderSize);
+        if (clippingPreview is not null)
+        {
+            dc.DrawImage(clippingPreview, State.ImageRect(full));
+            RecordMatchedDraw(null, Rect.Empty);
+            return;
+        }
         var brush = TryFindResource("TextValueBrush") as Brush ?? Brushes.Gray;
         void Draw(BitmapSource? image, Rect viewport, Rect clip,BitmapSource? detail=null,bool original=false)
         {
