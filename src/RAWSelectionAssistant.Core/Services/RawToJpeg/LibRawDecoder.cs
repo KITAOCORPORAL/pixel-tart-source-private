@@ -17,6 +17,12 @@ public sealed class RawDecodeException(string errorCode, string message, Excepti
     public string? NativeName {get;init;}
 }
 
+// Only valid while the decoder-owned ProcessedImage (or Sony YCC bitmap) is alive.
+internal readonly record struct RawBitmap(int Width, int Height, int Bits, int Channels, int DataSize, IntPtr Data)
+{
+    internal unsafe ReadOnlySpan<T> Samples<T>(int count) where T : unmanaged => new((void*)Data, count);
+}
+
 public sealed class LibRawDecoder : IRawDecoder
 {
     private readonly ConcurrentDictionary<string, byte> _verifiedExtensions = new(StringComparer.OrdinalIgnoreCase);
@@ -96,7 +102,7 @@ public sealed class LibRawDecoder : IRawDecoder
     }
 
     private T DecodeCore<T>(string sourcePath, string extension, RawToJpegOptions options, CancellationToken cancellationToken,
-        int viewingEdge, Func<ProcessedImage, RawImageMetadata, int, CancellationToken, T> copyPixels)
+        int viewingEdge, Func<RawBitmap, RawImageMetadata, int, CancellationToken, T> copyPixels)
     {
         cancellationToken.ThrowIfCancellationRequested();
         var before = new FileInfo(sourcePath);
@@ -110,31 +116,25 @@ public sealed class LibRawDecoder : IRawDecoder
         {
             // MakeDcrawMemoryImage owns an independent allocation. Only the processed
             // image survives Develop; the unpacked sensor and decoder buffers can go.
-            using var processed = Develop(out var metadata);
-            if (processed.ImageType != ProcessedImageType.Bitmap || processed.Channels != 3 || (processed.Bits != 8 && processed.Bits != 16))
-                throw new RawDecodeException(ErrorCodeCatalog.DecodeFailed, "The decoder did not return an RGB bitmap with a supported bit depth.");
-
-            var bytesPerSample = processed.Bits / 8;
-            var stride = checked(processed.Width * processed.Channels * bytesPerSample);
-            var required = checked(stride * processed.Height);
-            if (processed.Width <= 0 || processed.Height <= 0 || processed.DataSize < required)
-                throw new RawDecodeException(ErrorCodeCatalog.CorruptedImage, "The decoded bitmap is incomplete.");
-
-            cancellationToken.ThrowIfCancellationRequested();
-            var result = copyPixels(processed, metadata, viewingEdge, cancellationToken);
+            ProcessedImage developed;
+            RawImageMetadata metadata;
             try
             {
-                before.Refresh();
-                if (!before.Exists || before.Length != expectedLength || before.LastWriteTimeUtc != expectedModified)
-                    throw new RawDecodeException(ErrorCodeCatalog.SourceChanged, "The RAW source changed during decoding.");
-
-                _verifiedExtensions.TryAdd(extension.ToUpperInvariant(), 0);
-                return result;
+                developed = Develop(out metadata);
             }
-            catch
+            catch (LibRawException ex) when (stage == "OpenFile" && (int)ex.ErrorCode == -2 &&
+                OperatingSystem.IsWindows() && Environment.Is64BitProcess && extension.Equals(".arw", StringComparison.OrdinalIgnoreCase))
             {
-                if (result is IDisposable owned) owned.Dispose();
+                if (SonyYccRawDecoder.TryDecode(sourcePath, options, viewingEdge, cancellationToken, Finish, out var sonyResult))
+                    return sonyResult;
                 throw;
+            }
+            using (developed)
+            {
+                if (developed.ImageType != ProcessedImageType.Bitmap)
+                    throw new RawDecodeException(ErrorCodeCatalog.DecodeFailed, "The decoder did not return an RGB bitmap.");
+                return Finish(new(developed.Width, developed.Height, developed.Bits, developed.Channels,
+                    checked((int)developed.DataSize), developed.DataPointer), metadata);
             }
         }
         catch (OperationCanceledException) { throw; }
@@ -150,6 +150,29 @@ public sealed class LibRawDecoder : IRawDecoder
                 : ErrorCodeCatalog.DecodeFailed;
             if(stage=="OpenFile"&&ex is LibRawException unsupported&&unsupported.ErrorCode.ToString()=="FileUnsupported")code="RAW_NATIVE_FILE_UNSUPPORTED";
             throw new RawDecodeException(code, "The RAW file could not be decoded safely.", ex){Stage=stage,NativeCode=ex is LibRawException native?(int)native.ErrorCode:null,NativeName=ex is LibRawException named?named.ErrorCode.ToString():null};
+        }
+
+        T Finish(RawBitmap bitmap, RawImageMetadata metadata)
+        {
+            if (bitmap.Channels != 3 || bitmap.Bits is not (8 or 16) || bitmap.Data == IntPtr.Zero ||
+                bitmap.Width <= 0 || bitmap.Height <= 0 ||
+                bitmap.DataSize < checked(bitmap.Width * bitmap.Height * 3 * (bitmap.Bits / 8)))
+                throw new RawDecodeException(ErrorCodeCatalog.CorruptedImage, "The decoder returned an incomplete RGB bitmap.");
+            cancellationToken.ThrowIfCancellationRequested();
+            var result = copyPixels(bitmap, metadata, viewingEdge, cancellationToken);
+            try
+            {
+                before.Refresh();
+                if (!before.Exists || before.Length != expectedLength || before.LastWriteTimeUtc != expectedModified)
+                    throw new RawDecodeException(ErrorCodeCatalog.SourceChanged, "The RAW source changed during decoding.");
+                _verifiedExtensions.TryAdd(extension.ToUpperInvariant(), 0);
+                return result;
+            }
+            catch
+            {
+                if (result is IDisposable owned) owned.Dispose();
+                throw;
+            }
         }
 
         ProcessedImage Develop(out RawImageMetadata metadata)
@@ -187,24 +210,24 @@ public sealed class LibRawDecoder : IRawDecoder
         }
     }
 
-    private static HighBitDepthImageBuffer CopyUprightMaster(ProcessedImage processed, RawImageMetadata metadata, int _, CancellationToken token)
+    private static HighBitDepthImageBuffer CopyUprightMaster(RawBitmap processed, RawImageMetadata metadata, int _, CancellationToken token)
     {
         if (processed.Bits != 16)
             throw new RawDecodeException(ErrorCodeCatalog.DecodeFailed, "The camera RAW did not provide genuine 16-bit RGB output.");
         if (!string.Equals(metadata.ColorSpace, "sRGB", StringComparison.OrdinalIgnoreCase))
             throw new RawDecodeException(ErrorCodeCatalog.DecodeFailed, "The RAW output color space is not supported by Color Studio.");
         var count = checked(processed.Width * processed.Height * 3);
-        return RawImageOrientation.ConvertRgb48Upright(processed.Width, processed.Height, processed.AsSpan<ushort>()[..count], metadata, 16, token);
+        return RawImageOrientation.ConvertRgb48Upright(processed.Width, processed.Height, processed.Samples<ushort>(count), metadata, 16, token);
     }
 
-    private static RawDecodedImage CopyDecodedImage(ProcessedImage processed, RawImageMetadata metadata, int viewingEdge, CancellationToken token)
+    private static RawDecodedImage CopyDecodedImage(RawBitmap processed, RawImageMetadata metadata, int viewingEdge, CancellationToken token)
     {
         int width = processed.Width, height = processed.Height;
         int samples = checked(width * height * 3);
         if (processed.Bits == 8)
-            return new(width, height, checked(width * 3), processed.AsSpan<byte>()[..samples].ToArray(), metadata);
+            return new(width, height, checked(width * 3), processed.Samples<byte>(samples).ToArray(), metadata);
 
-        var original = processed.AsSpan<ushort>()[..samples];
+        var original = processed.Samples<ushort>(samples);
         if (viewingEdge == 0)
             return RawDecodedImage.FromRgb48(width, height, checked(width * 6), original.ToArray(), metadata);
 
@@ -227,7 +250,7 @@ public sealed class LibRawDecoder : IRawDecoder
 
     private static string? NullIfBlank(string? value) => string.IsNullOrWhiteSpace(value) ? null : value.Trim();
 
-    private static ushort ReadViewingOrientation(string sourcePath)
+    internal static ushort ReadViewingOrientation(string sourcePath)
     {
         try
         {

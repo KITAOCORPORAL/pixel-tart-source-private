@@ -26,5 +26,13 @@
           CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
+  <ItemGroup Condition="'$(RuntimeIdentifier)' == '' Or '$(RuntimeIdentifier)' == 'win-x64'">
+    <None Update="Native/SonyYcc/KitaoSonyYcc0222.dll" TargetPath="KitaoSonyYcc0222.dll"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Update="Native/SonyYcc/*.txt;Native/SonyYcc/*.zip;Native/SonyYcc/*.cpp;Native/SonyYcc/*.cmd"
+          TargetPath="Licenses/SonyYcc/%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
   <ItemGroup><EmbeddedResource Include="Resources/OriginalFrames/*" /><EmbeddedResource Include="Resources/InstantColor/*" /></ItemGroup>
 </Project>

@@ -1,0 +1,90 @@
+{
+  "productBaselineSource": "934d02058fc32ed0edd6f584549b2efd46f248c9",
+  "loadedBaselineDll": "E:\\Kitao-IsolatedRuns\\company-sony-portrait-20261210\\candidate-934d0205-release\\raw_r.dll",
+  "baselineDllSha256": "f500c0732feb21b188d5b52cea05fd824d5b3c8016eb2ca68d8312acc9f914b9",
+  "baselineNativeVersion": "0.21.1-Release",
+  "oldAndNewDecoderAdmission": [
+    {
+      "inputSha256": "6f596bb234ee5de206c66594bc84205349c363fd6a89ae188ff76dab7c5e53b9",
+      "open": -2,
+      "unpack": null,
+      "dcrawProcess": null,
+      "role": "company-YCC",
+      "dedicatedSidecarOpen": -2
+    },
+    {
+      "inputSha256": "73c79fd9fbd73dff89548b611aaedc3c5a7e3412ec190c23881ea8434ff2214c",
+      "open": 0,
+      "unpack": 0,
+      "dcrawProcess": 0,
+      "role": "A-landscape-Bayer",
+      "dedicatedSidecarOpen": -2
+    },
+    {
+      "inputSha256": "142d6b48607724aea500ac64929e9df1ac7de0178065f0e09d6030155ff60eb8",
+      "open": 0,
+      "unpack": 0,
+      "dcrawProcess": 0,
+      "role": "B-portrait-Bayer",
+      "dedicatedSidecarOpen": 0
+    }
+  ],
+  "newSidecar": {
+    "artifact": "KitaoSonyYcc0222.dll",
+    "sha256": "114eba3c0524556bf230bf26df957c17da434dc7f241402b4f9a1a159eaca3fb",
+    "librawTag": "0.22.2",
+    "commit": "b93f6e45c194f5df9b02a43b1af9a54b4f41f33f",
+    "output": {
+      "open": 0,
+      "rawRaster": [
+        5120,
+        3584
+      ],
+      "develop": 0,
+      "lastStage": 3,
+      "width": 4624,
+      "height": 3080,
+      "bits": 16,
+      "bytes": 85451520,
+      "rgb48Sha256": "fd0ba3b8304c09374c0229abfde41c3a047e2205ec61cfa994d23546aa2b254f"
+    },
+    "cleanRebuildByteIdentical": true,
+    "imports": [
+      "KERNEL32.dll",
+      "WS2_32.dll"
+    ]
+  },
+  "separatelyBuiltReference": {
+    "rawpyVersion": "0.28.0",
+    "libRaw": [
+      0,
+      22,
+      2
+    ],
+    "seconds": 0.4657263999688439,
+    "bits": 16,
+    "width": 4624,
+    "height": 3080,
+    "sha256": "fd0ba3b8304c09374c0229abfde41c3a047e2205ec61cfa994d23546aa2b254f",
+    "uprightOrientation8Sha256": "4829350e31cba75bc6000214a19cd0c0e8295747e2ee8c73024d5e9f844259b6",
+    "minRgb": [
+      0,
+      0,
+      0
+    ],
+    "maxRgb": [
+      65535,
+      65535,
+      65535
+    ],
+    "allRawSamplesMatchProduct": true,
+    "proxyWidth": 1600,
+    "proxyHeight": 1066,
+    "unrotatedProxySha256": "5cbbf52a34d6436b1ba2f507f92ccbf9dcd8c3fd80ea469d57728909680b7d7a"
+  },
+  "frozenBayerRgb48": {
+    "A": "4deb99c773f3266baa7cbe997556a28718b8f3ecf2281d5ab93ac16774eaff29",
+    "B": "824c2a2145176c1b392e590690fbc59d6c93050b9656f1c466032250744f3d70"
+  },
+  "companyOriginalLocalOnly": true
+}
