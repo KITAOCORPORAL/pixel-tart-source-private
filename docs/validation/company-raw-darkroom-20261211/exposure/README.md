@@ -9,6 +9,7 @@
 | `934d0205` 基线 | 4 | 760 ms（667–792） | 850 ms（815–934） | 每笔 0 |
 | `ac9c1d58` 曝光调度修订 | 4 | 138 ms（120–194） | 411 ms（395–450） | 每笔 4–5 |
 | 加入相框可见性修订的隔离诊断包 | 6 | 246 ms（118–446） | 505 ms（401–901） | 每笔 1–5 |
+| `d28795e4` 完整候选，同机并行验证 | 6 | 354 ms（161–502） | 579 ms（461–955） | 每笔 1–5 |
 
 Windows 消息回放可能合并移动，14 个同坐标序列在个别运行落到不同 EV。按每笔实际最终 EV 核对区分帧变化和配方差异。相同 `+2.649271844660349 EV` 的前后程序，1600 长边预览的五点 RGB 逐项一致，画面矩形一致。专门的 WPF 回归还逐像素比较精细渲染，验证旧渲染无法在新输入后发布，并确认一笔一次撤销。 [逐笔、配方、守卫和退出回执](RESULTS.json)
 
@@ -16,7 +17,9 @@ Windows 消息回放可能合并移动，14 个同坐标序列在个别运行落
 
 `505d1ae0` 按光片页现有的可见状态触发相框缩略任务，隐藏时停止。只改这两个源码文件的普通诊断包两次均完成 3 笔、保存并正常退出，观察到 0 个隐藏相框任务。私有峰值为 1661.0 / 1774.9 MiB，Windows 记录的峰值工作集为 1646.6 / 1755.6 MiB。对照的未修订运行在第 2 笔私有峰值 2052.7 MiB 时被原守卫停止，峰值工作集为 1872.3 MiB。所有运行沿用私有字节和系统峰值工作集两项 2 GiB 守卫。新 WPF 测试确认打开光片页从当前配方生成相框卡，离开后当前任务无法发布。`R54ClosureUiTests` 在基线及相框可见性修订包均停在原有的节点工具查找（第 24 行），两项独立专项回归通过。 [原始运行目录](<E:/Kitao-IsolatedRuns/company-raw-darkroom-20261211/exposure>)
 
+完整普通候选 `d28795e43b5620f98b95d77b57d23663c23defb9` 两个新进程各完成 3 笔，私有峰值 1759.4 / 1717.3 MiB，峰值工作集 1732.1 / 1712.8 MiB，所有精细绘图都返回当前 B 的实际松手曝光。落盘末笔分别是 `+3.425970873786369 EV` 和 `+3.2317961165050915 EV`。同一曝光与基线对照时，五点 RGB 和画面矩形一致。每次精细画出后保留的绘图没有被旧帧替换。两次均正常退出，观察到 0 个隐藏相框任务。公司机同时运行另三个同候选进程和横竖图客户交付回放，前后进程 CPU 读数见回执。 [完整候选逐笔回执](RESULTS.json)
+
 ```powershell
 & ./run.ps1 -Case $newIsolatedRun -Product $publishedPackage -Fixture $verifiedA7M4Case -Sdk $dotnet10 -Gestures 3
-python -B ./summarize.py $runs --group baseline baseline-07 baseline-08 baseline-09 baseline-03 --group exposureOnly fixed-01 fixed-02 fixed-03 frame-ungated --group hiddenCardsGated frame-gated-01 frame-gated-02
+python -B ./summarize.py $runs --group baseline baseline-07 baseline-08 baseline-09 baseline-03 --group exposureOnly fixed-01 fixed-02 fixed-03 frame-ungated --group hiddenCardsGated frame-gated-01 frame-gated-02 --group finalCandidate final-01 final-02
 ```

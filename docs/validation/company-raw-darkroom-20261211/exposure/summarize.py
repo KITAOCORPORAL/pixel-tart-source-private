@@ -67,6 +67,19 @@ def summarize(case):
     private_peak = max(lines(case / "exposure-samples.jsonl"), key=lambda sample: sample["privateBytes"])
     if saved.is_file():
         assert gestures and abs(read(saved)["exposure"] - gestures[-1]["finalExposureEv"]) < 1e-8
+    def other_processes(stamp):
+        path = case / f"competing-processes-{stamp}.json"
+        if not path.is_file():
+            return {}
+        return {p["Id"]: p for p in read(path) if p["ProcessName"] in ("KitaoPhotoSelector", "Driver")}
+
+    competing_at_start = other_processes("start")
+    competing_at_end = other_processes("end")
+    concurrent = []
+    for pid, proc in competing_at_start.items():
+        after = competing_at_end.get(pid)
+        concurrent.append({"pid": pid, "name": proc["ProcessName"],
+                           "cpuSecondsIncrease": round(after["CPU"] - proc["CPU"], 2) if after is not None else None})
     return {
         "case": case.name,
         "product": read(case / "launch.json")["version"],
@@ -77,6 +90,7 @@ def summarize(case):
         "guard": guard,
         "privatePeakPhase": private_peak["phase"],
         "guardStop": read(stop) if stop.is_file() else None,
+        "concurrentProductOrReplayProcesses": concurrent,
     }
 
 

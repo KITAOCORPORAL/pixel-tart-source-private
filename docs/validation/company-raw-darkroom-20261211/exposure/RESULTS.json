@@ -51,7 +51,8 @@
           "phase": "save final exposure recipe",
           "privateBytes": 2167476224,
           "osPeakWorkingSetBytes": 1951363072
-        }
+        },
+        "concurrentProductOrReplayProcesses": []
       },
       {
         "case": "baseline-08",
@@ -101,7 +102,8 @@
           "phase": "save final exposure recipe",
           "privateBytes": 2154311680,
           "osPeakWorkingSetBytes": 1947959296
-        }
+        },
+        "concurrentProductOrReplayProcesses": []
       },
       {
         "case": "baseline-09",
@@ -151,7 +153,8 @@
           "phase": "save final exposure recipe",
           "privateBytes": 2154524672,
           "osPeakWorkingSetBytes": 1946599424
-        }
+        },
+        "concurrentProductOrReplayProcesses": []
       },
       {
         "case": "baseline-03",
@@ -201,7 +204,8 @@
           "phase": "gesture 1",
           "privateBytes": 2150973440,
           "osPeakWorkingSetBytes": 1940586496
-        }
+        },
+        "concurrentProductOrReplayProcesses": []
       }
     ]
   },
@@ -252,7 +256,8 @@
           "osPeakWorkingSetBytes": 1964351488
         },
         "privatePeakPhase": "save final exposure recipe",
-        "guardStop": null
+        "guardStop": null,
+        "concurrentProductOrReplayProcesses": []
       },
       {
         "case": "fixed-02",
@@ -302,7 +307,8 @@
           "phase": "save final exposure recipe",
           "privateBytes": 2148945920,
           "osPeakWorkingSetBytes": 1967644672
-        }
+        },
+        "concurrentProductOrReplayProcesses": []
       },
       {
         "case": "fixed-03",
@@ -347,7 +353,8 @@
           "osPeakWorkingSetBytes": 1949700096
         },
         "privatePeakPhase": "save final exposure recipe",
-        "guardStop": null
+        "guardStop": null,
+        "concurrentProductOrReplayProcesses": []
       },
       {
         "case": "frame-ungated",
@@ -397,7 +404,8 @@
           "phase": "gesture 1",
           "privateBytes": 2152366080,
           "osPeakWorkingSetBytes": 1963257856
-        }
+        },
+        "concurrentProductOrReplayProcesses": []
       }
     ]
   },
@@ -502,7 +510,8 @@
           "osPeakWorkingSetBytes": 1726562304
         },
         "privatePeakPhase": "gesture 2",
-        "guardStop": null
+        "guardStop": null,
+        "concurrentProductOrReplayProcesses": []
       },
       {
         "case": "frame-gated-02",
@@ -601,7 +610,256 @@
           "osPeakWorkingSetBytes": 1840844800
         },
         "privatePeakPhase": "gesture 2",
-        "guardStop": null
+        "guardStop": null,
+        "concurrentProductOrReplayProcesses": []
+      }
+    ]
+  },
+  "finalCandidate": {
+    "medianFirstValueToDrawMs": 353.57,
+    "medianReleaseToRefinedDrawMs": 578.72,
+    "runs": [
+      {
+        "case": "final-01",
+        "product": "2.3.0+d28795e43b5620f98b95d77b57d23663c23defb9",
+        "gestures": [
+          {
+            "gesture": 1,
+            "valueChanges": 14,
+            "durationMs": 750.88,
+            "firstPostedMoveToChangedDrawMs": 364.93,
+            "firstValueToChangedDrawMs": 355.54,
+            "releaseToRefinedDrawMs": 954.77,
+            "changedDrawsBeforeRelease": 1,
+            "finalExposureEv": 2.8434466019419076,
+            "finalPreviewRgbProbes": [
+              139,
+              209,
+              255,
+              0,
+              119,
+              180,
+              120,
+              113,
+              105,
+              103,
+              117,
+              74,
+              132,
+              175,
+              209
+            ]
+          },
+          {
+            "gesture": 2,
+            "valueChanges": 14,
+            "durationMs": 748.43,
+            "firstPostedMoveToChangedDrawMs": 457.51,
+            "firstValueToChangedDrawMs": 449.53,
+            "releaseToRefinedDrawMs": 497.66,
+            "changedDrawsBeforeRelease": 3,
+            "finalExposureEv": 0.31917475728160877,
+            "finalPreviewRgbProbes": [
+              128,
+              192,
+              235,
+              0,
+              54,
+              85,
+              55,
+              51,
+              47,
+              46,
+              53,
+              31,
+              69,
+              94,
+              113
+            ]
+          },
+          {
+            "gesture": 3,
+            "valueChanges": 14,
+            "durationMs": 749.21,
+            "firstPostedMoveToChangedDrawMs": 518.15,
+            "firstValueToChangedDrawMs": 502.34,
+            "releaseToRefinedDrawMs": 615.15,
+            "changedDrawsBeforeRelease": 1,
+            "finalExposureEv": 3.425970873786369,
+            "finalPreviewRgbProbes": [
+              139,
+              209,
+              255,
+              0,
+              138,
+              208,
+              140,
+              132,
+              123,
+              120,
+              136,
+              87,
+              146,
+              193,
+              230
+            ]
+          }
+        ],
+        "frameCardTasksObservedRunning": 0,
+        "savedExposureEv": 3.425970873786369,
+        "guard": {
+          "Id": 54248,
+          "ExitCode": 0,
+          "stop": false,
+          "samples": 839,
+          "peakPrivateBytes": 1844826112,
+          "osPeakWorkingSetBytes": 1816219648
+        },
+        "privatePeakPhase": "gesture 2",
+        "guardStop": null,
+        "concurrentProductOrReplayProcesses": [
+          {
+            "pid": 35760,
+            "name": "Driver",
+            "cpuSecondsIncrease": 7.55
+          },
+          {
+            "pid": 21464,
+            "name": "KitaoPhotoSelector",
+            "cpuSecondsIncrease": 43.09
+          },
+          {
+            "pid": 35888,
+            "name": "KitaoPhotoSelector",
+            "cpuSecondsIncrease": 27.61
+          },
+          {
+            "pid": 50508,
+            "name": "KitaoPhotoSelector",
+            "cpuSecondsIncrease": 21.33
+          }
+        ]
+      },
+      {
+        "case": "final-02",
+        "product": "2.3.0+d28795e43b5620f98b95d77b57d23663c23defb9",
+        "gestures": [
+          {
+            "gesture": 1,
+            "valueChanges": 14,
+            "durationMs": 724.32,
+            "firstPostedMoveToChangedDrawMs": 360.78,
+            "firstValueToChangedDrawMs": 351.6,
+            "releaseToRefinedDrawMs": 781.0,
+            "changedDrawsBeforeRelease": 2,
+            "finalExposureEv": 2.649271844660332,
+            "finalPreviewRgbProbes": [
+              139,
+              209,
+              255,
+              0,
+              113,
+              171,
+              114,
+              107,
+              100,
+              97,
+              111,
+              70,
+              127,
+              168,
+              201
+            ]
+          },
+          {
+            "gesture": 2,
+            "valueChanges": 14,
+            "durationMs": 747.06,
+            "firstPostedMoveToChangedDrawMs": 175.86,
+            "firstValueToChangedDrawMs": 169.44,
+            "releaseToRefinedDrawMs": 460.58,
+            "changedDrawsBeforeRelease": 5,
+            "finalExposureEv": 0.12500000000006628,
+            "finalPreviewRgbProbes": [
+              124,
+              186,
+              228,
+              0,
+              50,
+              80,
+              51,
+              48,
+              44,
+              43,
+              49,
+              29,
+              65,
+              88,
+              107
+            ]
+          },
+          {
+            "gesture": 3,
+            "valueChanges": 14,
+            "durationMs": 739.21,
+            "firstPostedMoveToChangedDrawMs": 175.78,
+            "firstValueToChangedDrawMs": 161.12,
+            "releaseToRefinedDrawMs": 542.29,
+            "changedDrawsBeforeRelease": 3,
+            "finalExposureEv": 3.2317961165050915,
+            "finalPreviewRgbProbes": [
+              139,
+              209,
+              255,
+              0,
+              131,
+              199,
+              133,
+              125,
+              117,
+              114,
+              129,
+              83,
+              141,
+              187,
+              223
+            ]
+          }
+        ],
+        "frameCardTasksObservedRunning": 0,
+        "savedExposureEv": 3.2317961165050915,
+        "guard": {
+          "Id": 11716,
+          "ExitCode": 0,
+          "stop": false,
+          "samples": 863,
+          "peakPrivateBytes": 1800761344,
+          "osPeakWorkingSetBytes": 1796038656
+        },
+        "privatePeakPhase": "gesture 2",
+        "guardStop": null,
+        "concurrentProductOrReplayProcesses": [
+          {
+            "pid": 35760,
+            "name": "Driver",
+            "cpuSecondsIncrease": 7.14
+          },
+          {
+            "pid": 21464,
+            "name": "KitaoPhotoSelector",
+            "cpuSecondsIncrease": null
+          },
+          {
+            "pid": 35888,
+            "name": "KitaoPhotoSelector",
+            "cpuSecondsIncrease": 23.23
+          },
+          {
+            "pid": 50508,
+            "name": "KitaoPhotoSelector",
+            "cpuSecondsIncrease": 24.11
+          }
+        ]
       }
     ]
   }
