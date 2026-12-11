@@ -1,0 +1,388 @@
+{
+  "frozenSource": "d28795e43b5620f98b95d77b57d23663c23defb9",
+  "baselineSource": "934d02058fc32ed0edd6f584549b2efd46f248c9",
+  "baselineCase": "E:\\Kitao-IsolatedRuns\\company-sony-portrait-20261210\\a7m4-verified",
+  "case": "E:\\Kitao-IsolatedRuns\\company-raw-darkroom-20261211\\bayer-confirmed-full01",
+  "baselineWasOpenedByCurrentProcess": false,
+  "newWorkflowAndAlbum": true,
+  "productMapping": {
+    "pid": 49352,
+    "created": 1796960428.7911732,
+    "projectArguments": [
+      "--workflow-project=c1025e09-e60c-4ef7-b13b-42de9a9656b1",
+      "--studio-resume=E:\\Kitao-IsolatedRuns\\company-raw-darkroom-20261211\\bayer-confirmed-full01\\project.ptstudio.json"
+    ],
+    "images": {
+      "KitaoPhotoSelector.exe": {
+        "path": "E:\\Kitao-IsolatedRuns\\company-raw-darkroom-20261211\\candidate-d28795e4-release\\KitaoPhotoSelector.exe",
+        "sha256": "44381afe2fb48bd901692ea032912deae6f7f7604f87433184b3baeb95ee5c3d"
+      },
+      "KitaoPhotoSelector.dll": {
+        "path": "E:\\Kitao-IsolatedRuns\\company-raw-darkroom-20261211\\candidate-d28795e4-release\\KitaoPhotoSelector.dll",
+        "sha256": "b531b4b5861b5cb2f2dba5be8391453749c2a432e787204fd66ebb5d69331721"
+      },
+      "RAWSelectionAssistant.Core.dll": {
+        "path": "E:\\Kitao-IsolatedRuns\\company-raw-darkroom-20261211\\candidate-d28795e4-release\\RAWSelectionAssistant.Core.dll",
+        "sha256": "b2cc8a77135aee96ebc5c98f8841cfc80b89220c4c25f74365bbd08bdfc08ee1"
+      },
+      "raw_r.dll": {
+        "path": "E:\\Kitao-IsolatedRuns\\company-raw-darkroom-20261211\\candidate-d28795e4-release\\raw_r.dll",
+        "sha256": "f500c0732feb21b188d5b52cea05fd824d5b3c8016eb2ca68d8312acc9f914b9"
+      }
+    },
+    "sidecarMapped": false
+  },
+  "admissionProbe": {
+    "baselineDll": "E:\\Kitao-IsolatedRuns\\company-sony-portrait-20261210\\candidate-934d0205-release\\raw_r.dll",
+    "baselineDllSha256": "f500c0732feb21b188d5b52cea05fd824d5b3c8016eb2ca68d8312acc9f914b9",
+    "baselineVersion": "0.21.1-Release",
+    "sidecarDll": "E:\\Kitao-IsolatedRuns\\company-raw-darkroom-20261211\\candidate-d28795e4-release\\KitaoSonyYcc0222.dll",
+    "sidecarDllSha256": "114eba3c0524556bf230bf26df957c17da434dc7f241402b4f9a1a159eaca3fb",
+    "samples": [
+      {
+        "role": "company-YCC",
+        "inputSha256": "6f596bb234ee5de206c66594bc84205349c363fd6a89ae188ff76dab7c5e53b9",
+        "open": -2,
+        "unpack": null,
+        "dcrawProcess": null,
+        "dedicatedSidecarOpen": 0,
+        "dedicatedSidecarDevelop": 0,
+        "releasedContext": true,
+        "releasedImage": true,
+        "lastStage": 3,
+        "rawRaster": [
+          5120,
+          3584
+        ],
+        "width": 4624,
+        "height": 3080,
+        "bits": 16,
+        "bytes": 85451520,
+        "rgb48Sha256": "fd0ba3b8304c09374c0229abfde41c3a047e2205ec61cfa994d23546aa2b254f"
+      },
+      {
+        "role": "A-landscape-Bayer",
+        "inputSha256": "73c79fd9fbd73dff89548b611aaedc3c5a7e3412ec190c23881ea8434ff2214c",
+        "open": 0,
+        "unpack": 0,
+        "dcrawProcess": 0,
+        "dedicatedSidecarOpen": -2,
+        "dedicatedSidecarDevelop": null,
+        "releasedContext": false,
+        "releasedImage": false
+      },
+      {
+        "role": "B-portrait-Bayer",
+        "inputSha256": "142d6b48607724aea500ac64929e9df1ac7de0178065f0e09d6030155ff60eb8",
+        "open": 0,
+        "unpack": 0,
+        "dcrawProcess": 0,
+        "dedicatedSidecarOpen": -2,
+        "dedicatedSidecarDevelop": null,
+        "releasedContext": false,
+        "releasedImage": false
+      }
+    ]
+  },
+  "currentWorkflowProjectId": "c1025e09-e60c-4ef7-b13b-42de9a9656b1",
+  "currentAlbumId": "271df554-ac5a-4f0e-93c3-4e464cb507a1",
+  "confirmedRevision": 5,
+  "frozenBrightId": "50a09711-61aa-43a3-b479-7db9cf858b9d",
+  "brightEv": 1.25,
+  "currentMainId": "a684015d-6a72-49e8-8d5d-aec0e227775c",
+  "darkEV": -1.5,
+  "browserVersion": "158.0.8127.108",
+  "manuallyCheckedOnlyA": true,
+  "geometry": {
+    "A": {
+      "raw": "73c79fd9fbd73dff89548b611aaedc3c5a7e3412ec190c23881ea8434ff2214c",
+      "model": "ILCE-7M4",
+      "exifOrientation": 1,
+      "sourceBits": 14,
+      "apsCSizeCapture": 0,
+      "upright": [
+        7028,
+        4688
+      ],
+      "rawVisualAttribution": null,
+      "customerCssGeometry": [
+        330,
+        220
+      ],
+      "identityCorrelation": 0.99827,
+      "edgeOffsetsDisplayPx": {
+        "top": [
+          0,
+          0
+        ],
+        "bottom": [
+          0,
+          0
+        ],
+        "left": [
+          0,
+          0
+        ],
+        "right": [
+          0,
+          0
+        ]
+      },
+      "passedStages": [
+        "rawToNeutralDarkroom",
+        "neutralDarkroomToFilmstrip",
+        "neutralDarkroomToThumbnail",
+        "darkroom",
+        "filmstrip",
+        "filmstripProxy",
+        "browserCss",
+        "browserJpeg",
+        "finalJpeg",
+        "jpegAgainstBaselineEncoder"
+      ]
+    },
+    "B": {
+      "raw": "142d6b48607724aea500ac64929e9df1ac7de0178065f0e09d6030155ff60eb8",
+      "model": "ILCE-7M4",
+      "exifOrientation": 8,
+      "sourceBits": 12,
+      "apsCSizeCapture": 0,
+      "upright": [
+        4688,
+        7028
+      ],
+      "rawVisualAttribution": "Photograph by Ryan Breitkreutz (@ryanbreitkreutz), via Signature Edits (@signatureeditsco). Tonal development and comparisons by Kitao.",
+      "customerCssGeometry": [
+        147,
+        220
+      ],
+      "identityCorrelation": 0.9961,
+      "edgeOffsetsDisplayPx": {
+        "top": [
+          0,
+          0
+        ],
+        "bottom": [
+          0,
+          0
+        ],
+        "left": [
+          1,
+          0
+        ],
+        "right": [
+          0,
+          0
+        ]
+      },
+      "passedStages": [
+        "rawToNeutralDarkroom",
+        "neutralDarkroomToFilmstrip",
+        "neutralDarkroomToThumbnail",
+        "darkroom",
+        "filmstrip",
+        "filmstripProxy",
+        "browserCss",
+        "browserJpeg",
+        "finalJpeg",
+        "jpegAgainstBaselineEncoder"
+      ]
+    }
+  },
+  "scanToFirstFrameMs": 19552.3436,
+  "enterDarkroomToFirstFrameMs": 12653.1196,
+  "ordinaryProcessesPassed": 6,
+  "allNineFilesEqual": true,
+  "outputs": {
+    "approved-control": {
+      "photo": "B",
+      "inputRawSha256": "142d6b48607724aea500ac64929e9df1ac7de0178065f0e09d6030155ff60eb8",
+      "baselineEdit": "698abf76-8dea-4317-bf5f-0c9796bce395",
+      "candidateEdit": "50a09711-61aa-43a3-b479-7db9cf858b9d",
+      "baselineFingerprint": "FBE2A60FD58E64AA2E720590F63C1EEAAF6F80B800067538BF366A6F81F249FA",
+      "candidateFingerprint": "63FC0DF1C0312F763232653F749CB4E8B94DA29C30DA5784338B32B77E69C276",
+      "baselinePath": "E:\\Kitao-IsolatedRuns\\company-sony-portrait-20261210\\a7m4-verified\\approved-control\\FRAME_仿色.tif",
+      "candidatePath": "E:\\Kitao-IsolatedRuns\\company-raw-darkroom-20261211\\bayer-confirmed-full01\\approved-control\\FRAME_仿色.tif",
+      "equalCompleteFileAndDecodedRaster": true,
+      "commonFileSha256": "5011d10e2a7dd56b052b691642fbd5b560c2bb120fedb4d953154aefb9a91313",
+      "format": "TIFF",
+      "size": [
+        4688,
+        7028
+      ],
+      "orientation": 1,
+      "iccSHA256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+      "bitDepth": 16,
+      "nativeRGB": "f32030664519885e9f122de210e8ce39a68c978c6fc15db150a8953525d41ddd"
+    },
+    "first": {
+      "photo": "B",
+      "inputRawSha256": "142d6b48607724aea500ac64929e9df1ac7de0178065f0e09d6030155ff60eb8",
+      "baselineEdit": "698abf76-8dea-4317-bf5f-0c9796bce395",
+      "candidateEdit": "50a09711-61aa-43a3-b479-7db9cf858b9d",
+      "baselineFingerprint": "5F9D951B603657610DF85FD71D510F39B8025BEDFEA7E76DAEFD7AF10A98E4EC",
+      "candidateFingerprint": "02350B8F9F7AB012BE107588AEC6EE015BF025DA4F0F156142AB7FD2017F9B56",
+      "baselinePath": "E:\\Kitao-IsolatedRuns\\company-sony-portrait-20261210\\a7m4-verified\\first\\FRAME_仿色.tif",
+      "candidatePath": "E:\\Kitao-IsolatedRuns\\company-raw-darkroom-20261211\\bayer-confirmed-full01\\first\\FRAME_仿色.tif",
+      "equalCompleteFileAndDecodedRaster": true,
+      "commonFileSha256": "5011d10e2a7dd56b052b691642fbd5b560c2bb120fedb4d953154aefb9a91313",
+      "format": "TIFF",
+      "size": [
+        4688,
+        7028
+      ],
+      "orientation": 1,
+      "iccSHA256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+      "bitDepth": 16,
+      "nativeRGB": "f32030664519885e9f122de210e8ce39a68c978c6fc15db150a8953525d41ddd"
+    },
+    "second": {
+      "photo": "B",
+      "inputRawSha256": "142d6b48607724aea500ac64929e9df1ac7de0178065f0e09d6030155ff60eb8",
+      "baselineEdit": "698abf76-8dea-4317-bf5f-0c9796bce395",
+      "candidateEdit": "50a09711-61aa-43a3-b479-7db9cf858b9d",
+      "baselineFingerprint": "5F9D951B603657610DF85FD71D510F39B8025BEDFEA7E76DAEFD7AF10A98E4EC",
+      "candidateFingerprint": "02350B8F9F7AB012BE107588AEC6EE015BF025DA4F0F156142AB7FD2017F9B56",
+      "baselinePath": "E:\\Kitao-IsolatedRuns\\company-sony-portrait-20261210\\a7m4-verified\\second\\FRAME_仿色.tif",
+      "candidatePath": "E:\\Kitao-IsolatedRuns\\company-raw-darkroom-20261211\\bayer-confirmed-full01\\second\\FRAME_仿色.tif",
+      "equalCompleteFileAndDecodedRaster": true,
+      "commonFileSha256": "5011d10e2a7dd56b052b691642fbd5b560c2bb120fedb4d953154aefb9a91313",
+      "format": "TIFF",
+      "size": [
+        4688,
+        7028
+      ],
+      "orientation": 1,
+      "iccSHA256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+      "bitDepth": 16,
+      "nativeRGB": "f32030664519885e9f122de210e8ce39a68c978c6fc15db150a8953525d41ddd"
+    },
+    "current-main": {
+      "photo": "B",
+      "inputRawSha256": "142d6b48607724aea500ac64929e9df1ac7de0178065f0e09d6030155ff60eb8",
+      "baselineEdit": "5707db7b-9b89-40da-9ce0-076e21a35e8c",
+      "candidateEdit": "a684015d-6a72-49e8-8d5d-aec0e227775c",
+      "baselineFingerprint": "72A4A8FC26C46DDAD6D2AE8DCC833AF39A394A922CE5CAFE3649CFC1B9523035",
+      "candidateFingerprint": "88D794C6E6E61D12B038BEA11A1CB04D4E606751C9A1AB421D4604E0EF0BF879",
+      "baselinePath": "E:\\Kitao-IsolatedRuns\\company-sony-portrait-20261210\\a7m4-verified\\current-main\\FRAME_仿色.tif",
+      "candidatePath": "E:\\Kitao-IsolatedRuns\\company-raw-darkroom-20261211\\bayer-confirmed-full01\\current-main\\FRAME_仿色.tif",
+      "equalCompleteFileAndDecodedRaster": true,
+      "commonFileSha256": "6ebbe61d340c87665da8205d65f94889fd9f7af7335ef112cbc6450d38a605ae",
+      "format": "TIFF",
+      "size": [
+        4688,
+        7028
+      ],
+      "orientation": 1,
+      "iccSHA256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+      "bitDepth": 16,
+      "nativeRGB": "410759cf62a5ee5083182d434e50730c0109beaf779c3dc32c9ed32e871a2a9e"
+    },
+    "reopen-main": {
+      "photo": "B",
+      "inputRawSha256": "142d6b48607724aea500ac64929e9df1ac7de0178065f0e09d6030155ff60eb8",
+      "baselineEdit": "5707db7b-9b89-40da-9ce0-076e21a35e8c",
+      "candidateEdit": "a684015d-6a72-49e8-8d5d-aec0e227775c",
+      "baselineFingerprint": "72A4A8FC26C46DDAD6D2AE8DCC833AF39A394A922CE5CAFE3649CFC1B9523035",
+      "candidateFingerprint": "88D794C6E6E61D12B038BEA11A1CB04D4E606751C9A1AB421D4604E0EF0BF879",
+      "baselinePath": "E:\\Kitao-IsolatedRuns\\company-sony-portrait-20261210\\a7m4-verified\\reopen-main\\FRAME_仿色.tif",
+      "candidatePath": "E:\\Kitao-IsolatedRuns\\company-raw-darkroom-20261211\\bayer-confirmed-full01\\reopen-main\\FRAME_仿色.tif",
+      "equalCompleteFileAndDecodedRaster": true,
+      "commonFileSha256": "6ebbe61d340c87665da8205d65f94889fd9f7af7335ef112cbc6450d38a605ae",
+      "format": "TIFF",
+      "size": [
+        4688,
+        7028
+      ],
+      "orientation": 1,
+      "iccSHA256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+      "bitDepth": 16,
+      "nativeRGB": "410759cf62a5ee5083182d434e50730c0109beaf779c3dc32c9ed32e871a2a9e"
+    },
+    "a-control": {
+      "photo": "A",
+      "inputRawSha256": "73c79fd9fbd73dff89548b611aaedc3c5a7e3412ec190c23881ea8434ff2214c",
+      "baselineEdit": "405e7720-1375-0dc2-2299-d293c74a67f9",
+      "candidateEdit": "405e7720-1375-0dc2-2299-d293c74a67f9",
+      "baselineFingerprint": "7D470A4FF53E57DBD86982DF1C20CFB3FFB0ABBC061AB3CEF04825EA7D40E67A",
+      "candidateFingerprint": "7D470A4FF53E57DBD86982DF1C20CFB3FFB0ABBC061AB3CEF04825EA7D40E67A",
+      "baselinePath": "E:\\Kitao-IsolatedRuns\\company-sony-portrait-20261210\\a7m4-verified\\a-control\\FRAME_仿色.tif",
+      "candidatePath": "E:\\Kitao-IsolatedRuns\\company-raw-darkroom-20261211\\bayer-confirmed-full01\\a-control\\FRAME_仿色.tif",
+      "equalCompleteFileAndDecodedRaster": true,
+      "commonFileSha256": "74ef2387a8851c831f875587486a0577c8960e0d5577740a70f24afd900b23e2",
+      "format": "TIFF",
+      "size": [
+        7028,
+        4688
+      ],
+      "orientation": 1,
+      "iccSHA256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+      "bitDepth": 16,
+      "nativeRGB": "4deb99c773f3266baa7cbe997556a28718b8f3ecf2281d5ab93ac16774eaff29"
+    },
+    "manual-customer": {
+      "photo": "B",
+      "inputRawSha256": "142d6b48607724aea500ac64929e9df1ac7de0178065f0e09d6030155ff60eb8",
+      "baselineEdit": "698abf76-8dea-4317-bf5f-0c9796bce395",
+      "candidateEdit": "50a09711-61aa-43a3-b479-7db9cf858b9d",
+      "baselineFingerprint": "5F9D951B603657610DF85FD71D510F39B8025BEDFEA7E76DAEFD7AF10A98E4EC",
+      "candidateFingerprint": "02350B8F9F7AB012BE107588AEC6EE015BF025DA4F0F156142AB7FD2017F9B56",
+      "baselinePath": "E:\\Kitao-IsolatedRuns\\company-sony-portrait-20261210\\a7m4-verified\\manual-customer\\FRAME_仿色.tif",
+      "candidatePath": "E:\\Kitao-IsolatedRuns\\company-raw-darkroom-20261211\\bayer-confirmed-full01\\manual-customer\\FRAME_仿色.tif",
+      "equalCompleteFileAndDecodedRaster": true,
+      "commonFileSha256": "5011d10e2a7dd56b052b691642fbd5b560c2bb120fedb4d953154aefb9a91313",
+      "format": "TIFF",
+      "size": [
+        4688,
+        7028
+      ],
+      "orientation": 1,
+      "iccSHA256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+      "bitDepth": 16,
+      "nativeRGB": "f32030664519885e9f122de210e8ce39a68c978c6fc15db150a8953525d41ddd"
+    },
+    "jpeg-confirmed": {
+      "photo": "B",
+      "inputRawSha256": "142d6b48607724aea500ac64929e9df1ac7de0178065f0e09d6030155ff60eb8",
+      "baselineEdit": "698abf76-8dea-4317-bf5f-0c9796bce395",
+      "candidateEdit": "50a09711-61aa-43a3-b479-7db9cf858b9d",
+      "baselineFingerprint": "5F9D951B603657610DF85FD71D510F39B8025BEDFEA7E76DAEFD7AF10A98E4EC",
+      "candidateFingerprint": "02350B8F9F7AB012BE107588AEC6EE015BF025DA4F0F156142AB7FD2017F9B56",
+      "baselinePath": "E:\\Kitao-IsolatedRuns\\company-sony-portrait-20261210\\a7m4-verified\\jpeg-confirmed\\FRAME_仿色.jpg",
+      "candidatePath": "E:\\Kitao-IsolatedRuns\\company-raw-darkroom-20261211\\bayer-confirmed-full01\\jpeg-confirmed\\FRAME_仿色.jpg",
+      "equalCompleteFileAndDecodedRaster": true,
+      "commonFileSha256": "6cf0b0fe584b534af8042a74d3ba9b51464bbea6ef1970d8dd325a978fba044c",
+      "format": "JPEG",
+      "size": [
+        4688,
+        7028
+      ],
+      "orientation": 1,
+      "iccSHA256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+      "bitDepth": 8,
+      "nativeRGB": "6b7e6436d2d7df470fecdc337086ba856e1d70ad81b6a5bd2a8101ea56016a1c"
+    },
+    "jpeg-a": {
+      "photo": "A",
+      "inputRawSha256": "73c79fd9fbd73dff89548b611aaedc3c5a7e3412ec190c23881ea8434ff2214c",
+      "baselineEdit": "405e7720-1375-0dc2-2299-d293c74a67f9",
+      "candidateEdit": "405e7720-1375-0dc2-2299-d293c74a67f9",
+      "baselineFingerprint": "7D470A4FF53E57DBD86982DF1C20CFB3FFB0ABBC061AB3CEF04825EA7D40E67A",
+      "candidateFingerprint": "7D470A4FF53E57DBD86982DF1C20CFB3FFB0ABBC061AB3CEF04825EA7D40E67A",
+      "baselinePath": "E:\\Kitao-IsolatedRuns\\company-sony-portrait-20261210\\a7m4-verified\\jpeg-a\\FRAME_仿色.jpg",
+      "candidatePath": "E:\\Kitao-IsolatedRuns\\company-raw-darkroom-20261211\\bayer-confirmed-full01\\jpeg-a\\FRAME_仿色.jpg",
+      "equalCompleteFileAndDecodedRaster": true,
+      "commonFileSha256": "02089c380ad6f4e18eceb36cbc2aa28b4e16f569775e2cdb2d9efe91967fb7ed",
+      "format": "JPEG",
+      "size": [
+        7028,
+        4688
+      ],
+      "orientation": 1,
+      "iccSHA256": "2b3aa1645779a9e634744faf9b01e9102b0c9b88fd6deced7934df86b949af7e",
+      "bitDepth": 8,
+      "nativeRGB": "eb51847ce968e2fe60ce63450f5bdffaf818f59941fa47b52490c282aeedb1c8"
+    }
+  },
+  "localCompositionDetail": "E:\\Kitao-IsolatedRuns\\company-raw-darkroom-20261211\\bayer-confirmed-full01\\readback\\COMPOSITION.json"
+}
