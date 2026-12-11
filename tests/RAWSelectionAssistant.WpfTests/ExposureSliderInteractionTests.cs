@@ -1,3 +1,4 @@
+using System.IO;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
@@ -88,6 +89,42 @@ public sealed class ExposureSliderInteractionTests
             window.Close();
             panel.DataContext = null;
         }
+    });
+
+    [TestMethod]
+    public Task DarkroomChangesRenderFrameCardsOnlyWhileTheFilmPaneIsVisible() => RunSta(async () =>
+    {
+        EnsureTestApplication();
+        var root = Directory.CreateTempSubdirectory("frame-visibility-");
+        using var workspace = new ReferenceColorWorkspaceViewModel(new CompanyViewingMeasurementsTests.Dialogs());
+        try
+        {
+            workspace.SetLightPrintPreviewVisible(false);
+            var darkroomWork = workspace.FramePhotoPreviewWork;
+            const int width = 64;
+            var file = Path.Combine(root.FullName, "photo.png");
+            var image = BitmapSource.Create(width, width, 96, 96, PixelFormats.Rgb24, null,
+                Enumerable.Repeat((byte)64, width * width * 3).ToArray(), width * 3);
+            StudioQuickExport.Encode(image, file, file, StudioExportFormat.Png);
+            await workspace.LoadTargetAsync(file);
+            var exposure = ColorStudioToolCatalog.GetParameters(ColorStudioNodeType.BasicTone).Single(p => p.Key == "exposure");
+            workspace.Editor.SetToolParameter(exposure, .75);
+            await Until(() => workspace.Editor.IsSettled);
+            Assert.AreSame(darkroomWork, workspace.FramePhotoPreviewWork);
+            Assert.IsEmpty(workspace.FramePhotoPreviews);
+
+            workspace.SetLightPrintPreviewVisible(true);
+            var filmWork = workspace.FramePhotoPreviewWork;
+            Assert.AreNotSame(darkroomWork, filmWork);
+            workspace.SetLightPrintPreviewVisible(false);
+            await filmWork;
+            Assert.IsEmpty(workspace.FramePhotoPreviews, "An unopened frame render must not publish after leaving the film pane.");
+
+            workspace.SetLightPrintPreviewVisible(true);
+            await workspace.FramePhotoPreviewWork;
+            Assert.HasCount(LightPrintFrames.Available.Count, workspace.FramePhotoPreviews);
+        }
+        finally { workspace.SetLightPrintPreviewVisible(false); root.Delete(true); }
     });
 
     private static IEnumerable<DependencyObject> Descendants(DependencyObject parent)

@@ -11,7 +11,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel
     internal void QueueFramePhotoPreviews()
     {
         var target=ActiveTarget;var version=target?.ActiveEditVersionId;var source=Editor.MatchedImage??Editor.SourceImage;
-        if(_disposed)return;
+        if (_disposed || !_lightPrintPreviewVisible || !LightPrintRecipeVisible) return;
         if(target is null||source is null){CancelFramePhotoPreviews();FramePhotoPreviews=new Dictionary<string,BitmapSource>();OnPropertyChanged(nameof(FramePhotoPreviews));return;}
         if(nodePreviewPending||IsLoading||IsExporting||IsInstantGenerating)return;
         if(framePhotoTarget==target.Id&&framePhotoVersion==version&&ReferenceEquals(framePhotoSource,source)&&(framePhotoCancellation is not null||FramePhotoPreviews.Count==LightPrintFrames.Available.Count))return;

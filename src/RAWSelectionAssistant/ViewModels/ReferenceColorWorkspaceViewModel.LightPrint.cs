@@ -10,7 +10,12 @@ public sealed partial class ReferenceColorWorkspaceViewModel
  {
   if(_lightPrintPreviewVisible==visible)return;
   _lightPrintPreviewVisible=visible;
-  if(!visible)CancelLightPrintTask(true);
+  if (visible) QueueFramePhotoPreviews();
+  else
+  {
+   CancelFramePhotoPreviews();
+   CancelLightPrintTask(true);
+  }
  }
  private CancellationTokenSource? _lightPrintPreviewCancellation;
  private long _lightPrintPreviewRevision;
