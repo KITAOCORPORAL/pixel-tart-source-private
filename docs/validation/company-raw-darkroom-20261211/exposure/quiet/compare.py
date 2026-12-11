@@ -43,7 +43,8 @@ def main():
                                                       if r["pid"] not in own and r["name"].lower() != "exposuredriver.exe"]
         assert len(run["gestures"]) == 1
     gestures = [r["gestures"][0] for r in result["runs"]]
-    assert len({g["finalExposureEv"] for g in gestures}) == 1
+    values = [g["finalExposureEv"] for g in gestures]
+    assert max(values) - min(values) < 1e-12
     assert len({tuple(g["finalPreviewRgbProbes"]) for g in gestures}) == 1
     result["postedMouseOffsets"] = common[0]
     result["sampling"] = "1 s host CPU and process CPU deltas; counters for product, driver and build/test processes."
