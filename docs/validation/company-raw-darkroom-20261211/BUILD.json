@@ -1,0 +1,51 @@
+{
+  "source": "d28795e43b5620f98b95d77b57d23663c23defb9",
+  "base": "83a67409e757fe27574ecc3a1ff1a36403cf836a",
+  "branch": "feature/company-raw-darkroom-20261211",
+  "configuration": "Release",
+  "rid": "win-x64",
+  "selfContained": true,
+  "flags": "Normal product defaults; revision included in assembly metadata",
+  "entry": "E:\\Kitao-IsolatedRuns\\company-raw-darkroom-20261211\\candidate-d28795e4-release\\KitaoPhotoSelector.exe",
+  "sdk": "10.0.302",
+  "frameworks": [
+    {
+      "name": "Microsoft.NETCore.App",
+      "version": "10.0.10"
+    },
+    {
+      "name": "Microsoft.WindowsDesktop.App",
+      "version": "10.0.10"
+    }
+  ],
+  "loaded": {
+    "KitaoPhotoSelector.exe": {
+      "bytes": 179200,
+      "sha256": "44381afe2fb48bd901692ea032912deae6f7f7604f87433184b3baeb95ee5c3d",
+      "fileProductVersion": "2.3.0+d28795e43b5620f98b95d77b57d23663c23defb9"
+    },
+    "KitaoPhotoSelector.dll": {
+      "bytes": 4243968,
+      "sha256": "b531b4b5861b5cb2f2dba5be8391453749c2a432e787204fd66ebb5d69331721",
+      "fileProductVersion": "2.3.0+d28795e43b5620f98b95d77b57d23663c23defb9"
+    },
+    "RAWSelectionAssistant.Core.dll": {
+      "bytes": 7820800,
+      "sha256": "b2cc8a77135aee96ebc5c98f8841cfc80b89220c4c25f74365bbd08bdfc08ee1",
+      "fileProductVersion": "2.3.0+d28795e43b5620f98b95d77b57d23663c23defb9"
+    },
+    "KitaoSonyYcc0222.dll": {
+      "bytes": 1285632,
+      "sha256": "114eba3c0524556bf230bf26df957c17da434dc7f241402b4f9a1a159eaca3fb",
+      "fileProductVersion": null
+    },
+    "raw_r.dll": {
+      "bytes": 1102848,
+      "sha256": "f500c0732feb21b188d5b52cea05fd824d5b3c8016eb2ca68d8312acc9f914b9",
+      "fileProductVersion": null
+    }
+  },
+  "liveMappingReceipt": "company-acceptance/RESULTS.json",
+  "privateBytesLimit": 2147483648,
+  "windowsPeakWorkingSetLimit": 2147483648
+}
