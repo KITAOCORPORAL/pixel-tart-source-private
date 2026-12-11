@@ -90,8 +90,8 @@ def main():
         runs = [summarize(options.root / case) for case in cases]
         gestures = [gesture for run in runs for gesture in run["gestures"]]
         results[group] = {
-            "medianFirstValueToDrawMs": median(g["firstValueToChangedDrawMs"] for g in gestures),
-            "medianReleaseToRefinedDrawMs": median(g["releaseToRefinedDrawMs"] for g in gestures),
+            "medianFirstValueToDrawMs": round(median(g["firstValueToChangedDrawMs"] for g in gestures), 2),
+            "medianReleaseToRefinedDrawMs": round(median(g["releaseToRefinedDrawMs"] for g in gestures), 2),
             "runs": runs,
         }
     print(json.dumps(results, ensure_ascii=False, indent=2))

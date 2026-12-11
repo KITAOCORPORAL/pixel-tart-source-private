@@ -171,4 +171,3 @@ public static class StartupHook
         timer.Start();
     }
 }
-

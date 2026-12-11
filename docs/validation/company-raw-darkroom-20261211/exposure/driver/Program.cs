@@ -174,6 +174,3 @@ internal static partial class Driver
         if (Math.Abs(exposure - finalValue) > .00001) throw new InvalidDataException("Saved exposure differs from the settled slider.");
     }
 }
-
-
-

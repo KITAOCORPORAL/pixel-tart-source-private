@@ -41,4 +41,3 @@ if ($LASTEXITCODE) { throw 'Ordinary project creation from copied ARWs failed.' 
 $driverDir = Join-Path $caseRoot 'driver'
 & python -B $launcher --cwd $driverDir -- (Join-Path $driverDir 'ExposureDriver.exe') $caseRoot $productExe (Join-Path $caseRoot 'observer/ExposureObserver.dll') $Gestures
 if ($LASTEXITCODE) { throw "Private replay failed. Read $caseRoot\ui.log." }
-

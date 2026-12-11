@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "medianFirstValueToDrawMs": 759.5450000000001,
-    "medianReleaseToRefinedDrawMs": 849.6800000000001,
+    "medianFirstValueToDrawMs": 759.55,
+    "medianReleaseToRefinedDrawMs": 849.68,
     "runs": [
       {
         "case": "baseline-07",
@@ -206,7 +206,7 @@
     ]
   },
   "exposureOnly": {
-    "medianFirstValueToDrawMs": 138.425,
+    "medianFirstValueToDrawMs": 138.43,
     "medianReleaseToRefinedDrawMs": 411.01,
     "runs": [
       {
@@ -403,7 +403,7 @@
   },
   "hiddenCardsGated": {
     "medianFirstValueToDrawMs": 246.06,
-    "medianReleaseToRefinedDrawMs": 504.895,
+    "medianReleaseToRefinedDrawMs": 504.89,
     "runs": [
       {
         "case": "frame-gated-01",
