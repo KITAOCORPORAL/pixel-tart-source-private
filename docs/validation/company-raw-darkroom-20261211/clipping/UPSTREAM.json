@@ -1,0 +1,46 @@
+{
+  "sources": {
+    "darktable": "46ee70a0a9c6041680566049294968da79b4c4ff6551c4bb83b49e57c6acd40a",
+    "rawtherapee": "de0a21666b9fe089d1abd0dab83e93b0db6676fe5c39ae95d7da86ed0842ce9d"
+  },
+  "tested": "two upstream highlight decisions, common sRGB, post-transform",
+  "patchMasks": [
+    0,
+    4,
+    2,
+    1,
+    6,
+    5,
+    3,
+    7
+  ],
+  "darktableAnyPatch": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "rawTherapeeQuantizedPatch": [
+    4,
+    4,
+    2,
+    1,
+    6,
+    5,
+    3,
+    7
+  ],
+  "photoSize": [
+    960,
+    720
+  ],
+  "photoEv": 3,
+  "floatAnyHighlights": 54581,
+  "darktableAnyMismatches": 0,
+  "extraPixelsAfterRoundingTo8Bit": 537,
+  "photoChannelMaskMismatchesAfter8Bit": 537
+}

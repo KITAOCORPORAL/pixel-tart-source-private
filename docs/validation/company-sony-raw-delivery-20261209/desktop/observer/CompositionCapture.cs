@@ -51,7 +51,7 @@ internal static class CompositionCapture
 
     static double[] Box(Rect rect) => [rect.Left, rect.Top, rect.Width, rect.Height];
 
-    static object Capture(Drawing drawing, Size elementSize, string path)
+    internal static object Capture(Drawing drawing, Size elementSize, string path)
     {
         var (whole, visible) = PhotoRectangle(drawing, new Rect(elementSize));
         if (visible.IsEmpty || visible.Width < 1 || visible.Height < 1)

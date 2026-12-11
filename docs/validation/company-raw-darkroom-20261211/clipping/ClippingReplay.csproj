@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType><StartupObject>ClippingEntry</StartupObject>
+    <TargetFramework>net10.0-windows</TargetFramework><UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+    <SonyDesktop>../../company-sony-raw-delivery-20261209/desktop</SonyDesktop>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="observer/**/*.cs" />
+    <Compile Include="$(SonyDesktop)/*.cs" />
+    <Compile Include="$(SonyDesktop)/../delivery/Driver.Delivery.cs" />
+    <Compile Include="../../company-confirmed-edit-20261208/replay/WindowDriver.cs" />
+    <Reference Include="KitaoPhotoSelector" HintPath="$(ProductDir)/KitaoPhotoSelector.dll" />
+    <Reference Include="RAWSelectionAssistant.Core" HintPath="$(ProductDir)/RAWSelectionAssistant.Core.dll" />
+    <Reference Include="PixelTart.SelectionApi.Contracts" HintPath="$(ProductDir)/PixelTart.SelectionApi.Contracts.dll" />
+    <Reference Include="System.Security.Cryptography.ProtectedData" HintPath="$(ProductDir)/System.Security.Cryptography.ProtectedData.dll" />
+    <Reference Include="Microsoft.Data.Sqlite" HintPath="$(ProductDir)/Microsoft.Data.Sqlite.dll" />
+    <Reference Include="SQLitePCLRaw.core" HintPath="$(ProductDir)/SQLitePCLRaw.core.dll" />
+    <Reference Include="SQLitePCLRaw.batteries_v2" HintPath="$(ProductDir)/SQLitePCLRaw.batteries_v2.dll" />
+    <Reference Include="SQLitePCLRaw.provider.e_sqlite3" HintPath="$(ProductDir)/SQLitePCLRaw.provider.e_sqlite3.dll" />
+  </ItemGroup>
+</Project>
