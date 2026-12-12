@@ -138,6 +138,41 @@ public sealed class RawMatchTiff16ProductPipelineTests
     }
 
     [TestMethod]
+    [DataRow(1.25, 16)]
+    [DataRow(-1.5, 37)]
+    [DataRow(1.25, 47)]
+    public async Task ExposureBatchesPreserveFullTiffAndRejectInvalidInput(double exposure, int height)
+    {
+        var root = Directory.CreateTempSubdirectory();
+        try
+        {
+            const int width = 521;
+            string source = Path.Combine(root.FullName, "test.arw"), output = Path.Combine(root.FullName, "out.tif");
+            await File.WriteAllTextAsync(source, "isolated frozen master");
+            var data = Enumerable.Range(0, width * height * 3).Select(i => ((i * 197) & 65535) / 65535f).ToArray();
+            using var input = new RAWSelectionAssistant.Core.Services.Color.HighBitDepthImageBuffer(width, height, data, "16", orientation: 8);
+            var master = new FrozenRawMaster(source, Convert.ToHexString(SHA256.HashData(await File.ReadAllBytesAsync(source))), Guid.NewGuid(), input);
+            var decoder = new FakeDecoder();
+            var pipeline = new RawMatchTiff16ProductPipeline(decoder);
+            var stack = new ColorAdjustmentStack([new(Guid.NewGuid(), ColorStudioNodeType.BasicTone, "曝光",
+                NumericParameters: new Dictionary<string, double> { ["exposure"] = exposure, ["highlights"] = -30 })]);
+            using var full = pipeline.Render(input, null, stack).ProcessingPixels!;
+            using var expected = new MemoryStream();
+            TiffExport.WriteRgb48(expected, full, new(Software: "光镜", Orientation: input.Orientation));
+            await pipeline.ExportAsync(master, output, null, stack);
+            CollectionAssert.AreEqual(expected.ToArray(), await File.ReadAllBytesAsync(output));
+            Assert.AreEqual(0, decoder.DecodeCount);
+
+            var invalid = Path.Combine(root.FullName, "invalid.tif");
+            data[width * 3 * 9] = float.NaN;
+            await Assert.ThrowsExactlyAsync<ArgumentException>(() => pipeline.ExportAsync(master, invalid, null, stack));
+            Assert.IsFalse(File.Exists(invalid));
+            Assert.IsEmpty(Directory.GetFiles(root.FullName, "*.tmp"));
+        }
+        finally { root.Delete(true); }
+    }
+
+    [TestMethod]
     public async Task ProfessionalDecodeMatchPreviewAndAtomicTiffShareFrozenState()
     {
         var root = Path.Combine(Path.GetTempPath(), "PixelTart-ProductRaw-" + Guid.NewGuid().ToString("N"));
