@@ -6,7 +6,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
-  <ItemGroup><Compile Remove="observer/**/*.cs" /><Compile Include="../delivery/Driver.Delivery.cs" /><Compile Include="../../company-confirmed-edit-20261208/replay/WindowDriver.cs" />
+  <ItemGroup><Compile Remove="observer/**/*.cs" />
+    <Compile Include="../../home-selection-delivery-20261212/replay/SelectionPass.cs" /><Compile Include="../delivery/Driver.Delivery.cs" /><Compile Include="../../company-confirmed-edit-20261208/replay/WindowDriver.cs" />
     <Reference Include="KitaoPhotoSelector" HintPath="$(ProductDir)/KitaoPhotoSelector.dll" />
     <Reference Include="PixelTart.SelectionApi.Contracts" HintPath="$(ProductDir)/PixelTart.SelectionApi.Contracts.dll" />
     <Reference Include="System.Security.Cryptography.ProtectedData" HintPath="$(ProductDir)/System.Security.Cryptography.ProtectedData.dll" />

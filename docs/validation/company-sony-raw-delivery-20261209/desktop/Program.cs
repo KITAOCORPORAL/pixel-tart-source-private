@@ -72,6 +72,7 @@ internal static partial class Driver
         if(owner is not null){File.WriteAllBytes(P("private/service-owner.dpapi"),ProtectedData.Protect(System.Text.Encoding.UTF8.GetBytes(owner),null,DataProtectionScope.CurrentUser));var endpoint=new Uri(Environment.GetEnvironmentVariable("PIXELTART_SELECTION_ENDPOINT")!);Write("private/service-profile.json",new{schemaVersion=1,port=endpoint.Port,instanceId=File.ReadAllText(P("service-state/service-instance.id")).Trim()});}
         var setup=Environment.GetEnvironmentVariable("SONY_FLOW_PHASE")??"full";
         if(!RunPass("fresh",false,StartFresh))return 1;
+        if (setup is "selection" or "delivery") return SelectionPass(setup == "delivery");
         if(File.Exists(P("blocked-raw.json")) || setup=="fresh")return 0;
         if(!RunPass("grade",true,()=>{EditReopened();if(setup=="full")RunDelivery(false);
             if(setup=="prepare"){Mark("prepare two selected ARWs for customer");InvokeVisibleId("PhotoSendOnlineSelection",ControlType.Button);Wait(e=>Name(e,"OnlineUploadProxies")&&!e.Current.IsOffscreen,"real two-photo customer preparation",110);Inventory("prepared-ui.json");}} ))return 1;

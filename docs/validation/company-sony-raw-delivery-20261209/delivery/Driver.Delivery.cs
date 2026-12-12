@@ -82,6 +82,11 @@ internal static partial class Driver
         Wait(e => e.Current.Name.Contains("服务确认 2 张"), "two ARW previews uploaded", 60);
         Click("OnlinePublish");
         Wait(e => Name(e, "OnlineCopyLink"), "customer invitation", 45);
+        WriteCustomerInvitation();
+    }
+
+    static void WriteCustomerInvitation()
+    {
         var online=P("runtime/OnlineSelection");
         using var state=JsonDocument.Parse(File.ReadAllBytes(Path.Combine(online,"workspace.json")));
         var album=state.RootElement.GetProperty("Projects").EnumerateArray().Single().GetProperty("Id").GetGuid();
@@ -95,7 +100,8 @@ internal static partial class Driver
 
     static void DeliveryWaitForConfirmation()
     {
-        Until(() => File.Exists(P("browser.json")), "customer confirmation", 120);
+        Until(() => File.Exists(P("browser.json")) || File.Exists(P("client-error.txt")), "customer confirmation", 120);
+        if (!File.Exists(P("browser.json"))) throw new IOException("HTTP confirmation failed");
         Mark("sync customer confirmation");
         Click("OnlineRefreshResults");
         Click("交付结果");

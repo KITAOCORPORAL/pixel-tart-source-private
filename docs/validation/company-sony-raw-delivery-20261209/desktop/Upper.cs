@@ -29,7 +29,7 @@ internal static partial class Driver
         var b=new System.Text.StringBuilder(4096);ReadText(edit,13,b.Capacity,b,2,1000,out _);if(b.ToString()!=path)throw new IOException("save filename mismatch");
         PostMessage(dialog,0x111,1,ok);Until(()=>!Windows().Contains(dialog),"save dialog completion");
     }
-    static JsonElement UpperPhoto(JsonElement d,string label) => d.GetProperty("targets").EnumerateArray().Single(t=>string.Equals(t.GetProperty("path").GetString(),P("sources/"+label+"/FRAME.ARW"),StringComparison.OrdinalIgnoreCase));
+    static JsonElement UpperPhoto(JsonElement d,string label) => d.GetProperty("targets").EnumerateArray().Single(t=>string.Equals(t.GetProperty("path").GetString(),SourcePath(label),StringComparison.OrdinalIgnoreCase));
     static JsonElement ActiveVersion(JsonElement t)=>t.GetProperty("editVersions").EnumerateArray().Single(v=>v.GetProperty("id").GetGuid()==t.GetProperty("activeEditVersionId").GetGuid());
     static AutomationElement[] UpperCards()
     {
@@ -74,7 +74,7 @@ internal static partial class Driver
             var result = P("snap-" + key + ".json");
             Until(() => File.Exists(result), "read-only photo pixel observation " + tag, 55);
             snapshot = Doc(result);
-            if (expectedLabel is null || string.Equals(snapshot.GetProperty("targetPath").GetString(), P($"sources/{expectedLabel}/FRAME.ARW"), StringComparison.OrdinalIgnoreCase))
+            if (expectedLabel is null || string.Equals(snapshot.GetProperty("targetPath").GetString(), SourcePath(expectedLabel), StringComparison.OrdinalIgnoreCase))
                 return snapshot;
             Thread.Sleep(125);
         }

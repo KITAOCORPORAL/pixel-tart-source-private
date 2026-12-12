@@ -1,0 +1,77 @@
+[
+  {
+    "case": "after01",
+    "workflow": "19737270-74de-4831-81e2-a045cc60abb7",
+    "album": "a4a19266-9590-4c48-a0a3-091401617eaf",
+    "revision": 5,
+    "approvedId": "0ef603f8-01de-4519-8950-720496c42d14",
+    "mainId": "32166123-72a8-4768-877e-c54394a1a21f",
+    "archiveRawNameMatch": "NotFound",
+    "coreSHA256": "e8e4a7317c9da4140e0005d3f5cd8518296c2f95e6186e964b8347528fc54ec7",
+    "productVersion": "2.3.0",
+    "outputFilesSHA256": {
+      "approved-control": "bbebbea13a1657634d1faf7c85f4be32e7b2d0c8cf487e4c7b64962b2147f41d",
+      "current-main": "f0ef1aed62f3722526db0242e11b05ea50d43df8223604397ea20f3a9ccaa6ef",
+      "first": "bbebbea13a1657634d1faf7c85f4be32e7b2d0c8cf487e4c7b64962b2147f41d",
+      "second": "bbebbea13a1657634d1faf7c85f4be32e7b2d0c8cf487e4c7b64962b2147f41d",
+      "a-control": "0cb04ac3d83a16e984daa39ac8d91d3080fd49068e56fba84da3e37e6ed82c43",
+      "reopen-main": "f0ef1aed62f3722526db0242e11b05ea50d43df8223604397ea20f3a9ccaa6ef"
+    },
+    "guardPids": [
+      36816,
+      45908,
+      45976
+    ],
+    "allNormal": true
+  },
+  {
+    "case": "after02",
+    "workflow": "22ddb5d9-396b-40e2-b479-f009c9889451",
+    "album": "abc7e966-cc91-4e33-8086-a5c788a5b78c",
+    "revision": 5,
+    "approvedId": "499b83d7-c3fa-4023-8099-75976808d44a",
+    "mainId": "93a917b7-1bbc-4150-b674-908b973d9ddc",
+    "archiveRawNameMatch": "NotFound",
+    "coreSHA256": "e8e4a7317c9da4140e0005d3f5cd8518296c2f95e6186e964b8347528fc54ec7",
+    "productVersion": "2.3.0+8b11c26f1c0bae29ecd91e27576366e4bf979d75",
+    "outputFilesSHA256": {
+      "approved-control": "bbebbea13a1657634d1faf7c85f4be32e7b2d0c8cf487e4c7b64962b2147f41d",
+      "current-main": "f0ef1aed62f3722526db0242e11b05ea50d43df8223604397ea20f3a9ccaa6ef",
+      "first": "bbebbea13a1657634d1faf7c85f4be32e7b2d0c8cf487e4c7b64962b2147f41d",
+      "second": "bbebbea13a1657634d1faf7c85f4be32e7b2d0c8cf487e4c7b64962b2147f41d",
+      "a-control": "0cb04ac3d83a16e984daa39ac8d91d3080fd49068e56fba84da3e37e6ed82c43",
+      "reopen-main": "f0ef1aed62f3722526db0242e11b05ea50d43df8223604397ea20f3a9ccaa6ef"
+    },
+    "guardPids": [
+      45732,
+      21580,
+      47544
+    ],
+    "allNormal": true
+  },
+  {
+    "case": "replay-check",
+    "workflow": "0bf4547c-c6eb-49f8-bd53-5bd10cd987e0",
+    "album": "ebdf5ae7-3863-4d39-9a10-297210f1dc98",
+    "revision": 5,
+    "approvedId": "4e2db5c3-4309-47a2-9953-9c01b5491472",
+    "mainId": "653fec2d-a548-4223-a3d6-a768ff0bf77c",
+    "archiveRawNameMatch": "NotFound",
+    "coreSHA256": "e8e4a7317c9da4140e0005d3f5cd8518296c2f95e6186e964b8347528fc54ec7",
+    "productVersion": "2.3.0+8b11c26f1c0bae29ecd91e27576366e4bf979d75",
+    "outputFilesSHA256": {
+      "approved-control": "bbebbea13a1657634d1faf7c85f4be32e7b2d0c8cf487e4c7b64962b2147f41d",
+      "current-main": "f0ef1aed62f3722526db0242e11b05ea50d43df8223604397ea20f3a9ccaa6ef",
+      "first": "bbebbea13a1657634d1faf7c85f4be32e7b2d0c8cf487e4c7b64962b2147f41d",
+      "second": "bbebbea13a1657634d1faf7c85f4be32e7b2d0c8cf487e4c7b64962b2147f41d",
+      "a-control": "0cb04ac3d83a16e984daa39ac8d91d3080fd49068e56fba84da3e37e6ed82c43",
+      "reopen-main": "f0ef1aed62f3722526db0242e11b05ea50d43df8223604397ea20f3a9ccaa6ef"
+    },
+    "guardPids": [
+      36988,
+      47280,
+      46220
+    ],
+    "allNormal": true
+  }
+]

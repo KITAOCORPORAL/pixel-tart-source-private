@@ -225,9 +225,16 @@ public sealed class OnlineSelectionProxyClosureWpfTests
             ClientName = string.Empty,
             TargetCountText = "0"
         };
-        var invalidStatus = WaitForStatusAsync(invalid, "目标数量必须是大于零的数字。");
+        // Missing project name takes precedence over a malformed count. Both
+        // validations complete before any file dialog or asynchronous operation.
         invalid.CreateAndImportCommand.Execute(null);
-        await invalidStatus;
+        Assert.AreEqual("请填写项目名", invalid.StatusText);
+        Assert.AreEqual(0, invalidDialogs.ChooseFilesCalls);
+        Assert.IsNull(invalid.SelectedProject);
+
+        invalid.ProjectName = "检查目标数量";
+        invalid.CreateAndImportCommand.Execute(null);
+        Assert.AreEqual("目标数量必须是大于零的数字。", invalid.StatusText);
         Assert.AreEqual(0, invalidDialogs.ChooseFilesCalls);
         Assert.IsNull(invalid.SelectedProject);
 

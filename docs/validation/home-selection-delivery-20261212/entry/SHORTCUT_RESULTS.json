@@ -1,0 +1,70 @@
+{
+  "method": "Physical desktop .lnk opened twice through Windows ShellExecuteEx in a dedicated non-input desktop; product closed using the visible window button.",
+  "entryName": "打开光镜送选与交付测试.lnk",
+  "shortcutSha256": "3545d0509aadcc898a0dbc8dec518d88b6fa9037ff9c1b3390826b1ed1de61e8",
+  "observedPhotoPage": true,
+  "filmstripRows": 2,
+  "manualChecked": "A",
+  "customerBadgeOnA": false,
+  "customerBadgeOnB": true,
+  "activeFilmstripRow": "B",
+  "activeFilmstripIndex": 0,
+  "reuseConfirmed": true,
+  "productVersion": "2.3.0+8b11c26f1c0bae29ecd91e27576366e4bf979d75",
+  "appPid": 24568,
+  "appExitCode": 0,
+  "servicePid": 42768,
+  "serviceExitCode": 1,
+  "activeRetired": true,
+  "guard": {
+    "appExitCode": 0,
+    "stop": false,
+    "samples": 161,
+    "peakPrivateBytes": 825004032,
+    "osPeakWorkingSetBytes": 796053504,
+    "maxGapMs": 78,
+    "elapsedMs": 10016,
+    "endedUtc": "2026-12-12T23:52:16.8+08:00",
+    "serviceExitCode": 1
+  },
+  "projectId": "22ddb5d9-396b-40e2-b479-f009c9889451",
+  "albumId": "abc7e966-cc91-4e33-8086-a5c788a5b78c",
+  "mappedImages": {
+    "KitaoPhotoSelector.exe": "d14db8646e2dd58049a6d8450994a623a37c4bab4895bd92da3c61141cb79a46",
+    "KitaoPhotoSelector.dll": "5c6ef1287c9ffa5c5820139a05b2dc917d72beca38b1c36a82e2ca6dbbefe807",
+    "RAWSelectionAssistant.Core.dll": "e8e4a7317c9da4140e0005d3f5cd8518296c2f95e6186e964b8347528fc54ec7"
+  },
+  "serviceBinarySHA256": {
+    "PixelTart.SelectionApi.Server.exe": "9c756d0ba3d035df967122be30161f20aef9b5670bc313dfd4b14943af62ed0a",
+    "PixelTart.SelectionApi.Server.dll": "b336fdad0edbc26bc135030a3d3116152bd92fc3d36d4d19c6d0b7c157e800f4"
+  },
+  "serviceContentSHA256": {
+    "PixelTart.SelectionApi.Server.runtimeconfig.json": "ba9d22fd9c06db0ea9a06e85079966bb1992e8640bb7d3de28c133a9902b8924",
+    "PixelTart.SelectionApi.Server.deps.json": "940f7ac14ea654b921a95cd842665a7a05eb8596b07411d748b0724f532e11f4",
+    "wwwroot/selection.html": "682b9849ac21bed76a3d38fc0241ffd1e68b5d88cc2ed18e95dc16e6a956cccf",
+    "wwwroot/selection-client.js": "26bf1ccb7649536feb050e6f9ffa3d51ab2d23d4dca0622bf536e2c20349fd81",
+    "wwwroot/selection-client.css": "e344f4ef8c35c6ed44013c43879b0dce93cb1ac0031b5922bce2eacb226673e1"
+  },
+  "packagedNativeSHA256": {
+    "raw_r.dll": "f500c0732feb21b188d5b52cea05fd824d5b3c8016eb2ca68d8312acc9f914b9",
+    "KitaoSonyYcc0222.dll": "114eba3c0524556bf230bf26df957c17da434dc7f241402b4f9a1a159eaca3fb"
+  },
+  "deliveryReportSHA256": "5a9cac93f1625ae0c2ec449f10f5f3702ae65ba70d3d806449fefe87a2af6cdc",
+  "productSource": "8b11c26f1c0bae29ecd91e27576366e4bf979d75",
+  "serviceSource": "5f58a48bc8a0a573bdf7765ba7a49428f4098162",
+  "runtime": [
+    {
+      "name": "Microsoft.NETCore.App",
+      "version": "10.0.12"
+    },
+    {
+      "name": "Microsoft.WindowsDesktop.App",
+      "version": "10.0.12"
+    }
+  ],
+  "sdk": "10.0.401",
+  "configuration": "Release win-x64 self-contained",
+  "nativeObservedDuringARW": [
+    "raw_r.dll"
+  ]
+}

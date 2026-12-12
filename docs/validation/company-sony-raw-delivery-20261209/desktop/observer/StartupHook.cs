@@ -94,6 +94,7 @@ public static class StartupHook
     }
     static void Monitor(string root)
     {
+        SelectionObserver.Start(root);
         string? last=null;
         var timer=new DispatcherTimer(DispatcherPriority.Background){Interval=TimeSpan.FromMilliseconds(80)};
         timer.Tick+=(_,_)=>{
