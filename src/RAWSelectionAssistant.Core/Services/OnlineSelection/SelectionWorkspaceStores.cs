@@ -62,23 +62,27 @@ public sealed class JsonSelectionWorkspaceStore : ISelectionWorkspaceStore
     public async Task SaveAsync(SelectionWorkspaceSnapshot snapshot, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(snapshot);
-        await _gate.WaitAsync(cancellationToken).ConfigureAwait(false);
         var directory = Path.GetDirectoryName(FilePath) ?? throw new InvalidOperationException("工作区文件目录无效。");
-        Directory.CreateDirectory(directory);
         var temporaryPath = FilePath + "." + Guid.NewGuid().ToString("N") + ".tmp";
+        var ownsTemporaryFile = false;
+        await _gate.WaitAsync(cancellationToken).ConfigureAwait(false);
         try
         {
+            Directory.CreateDirectory(directory);
             await using (var stream = new FileStream(temporaryPath, FileMode.CreateNew, FileAccess.Write, FileShare.None, 32 * 1024, FileOptions.Asynchronous | FileOptions.SequentialScan))
             {
+                ownsTemporaryFile = true;
                 await JsonSerializer.SerializeAsync(stream, snapshot, SerializerOptions, cancellationToken).ConfigureAwait(false);
                 await stream.FlushAsync(cancellationToken).ConfigureAwait(false);
                 stream.Flush(flushToDisk: true);
             }
+            cancellationToken.ThrowIfCancellationRequested();
             File.Move(temporaryPath, FilePath, overwrite: true);
+            ownsTemporaryFile = false;
         }
         finally
         {
-            if (File.Exists(temporaryPath))
+            if (ownsTemporaryFile)
             {
                 try { File.Delete(temporaryPath); } catch { /* 保留正式快照，不让清理异常覆盖主结果。 */ }
             }

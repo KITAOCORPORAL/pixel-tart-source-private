@@ -258,6 +258,31 @@ public sealed class OnlineSelectionV1Tests
     }
 
     [TestMethod]
+    public async Task JsonWorkspaceStore_FailedDirectoryCreationDoesNotBlockRetry()
+    {
+        using var temp = new TempDirectory();
+        var blocker = temp.CreateFile("selection", "keep"u8.ToArray());
+        var store = new JsonSelectionWorkspaceStore(temp.Combine("selection", "workspace.json"));
+        var project = Project();
+        var asset = Asset(project.Id);
+        var confirmed = FinalResult(project, asset, true) with { IsLocked = true, Revision = 5 };
+        var snapshot = new SelectionWorkspaceSnapshot([project], [asset],
+            [SelectionRule.Default(project.Id, project.TargetCount)], [confirmed]);
+
+        await Assert.ThrowsAsync<IOException>(() => store.SaveAsync(snapshot));
+        Assert.AreEqual("keep", File.ReadAllText(blocker));
+        File.Move(blocker, temp.Combine("preserved"));
+        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(3));
+        await store.SaveAsync(snapshot, timeout.Token);
+        var loaded = await store.LoadAsync(timeout.Token);
+        Assert.AreEqual(project.Id, loaded.Projects.Single().Id);
+        Assert.AreEqual(5L, loaded.FinalResults.Single().Revision);
+        Assert.IsTrue(loaded.FinalResults.Single().IsLocked);
+        Assert.AreEqual(asset.Id, loaded.FinalResults.Single().Items.Single().ImageId);
+        Assert.HasCount(1, Directory.GetFiles(blocker));
+    }
+
+    [TestMethod]
     public async Task JsonWorkspaceStore_CorruptSnapshotFailsWithoutReplacingOriginal()
     {
         using var temp = new TempDirectory();
