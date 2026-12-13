@@ -235,13 +235,18 @@ public sealed class TaskSnapshotViewModel : ObservableObject
     private MediaTaskFailureDetail? FailureDetail => MediaTaskFailurePayload.TryParse(_snapshot.ErrorMessage, out var detail) ? detail : null;
     public string ErrorSummary => IsFailure ? LocalizeError(_snapshot.ErrorCode, _snapshot.ErrorMessage) : string.Empty;
     public string PrimaryFailureReason => IsFailure ? ErrorSummary : string.Empty;
-    public string FailedFileText => $"{Math.Max(1, _snapshot.Summary.Failed + _snapshot.Summary.WaitingForAttention)} 张照片处理失败";
+    private bool Cancelled => State == TaskLifecycleState.Cancelled ||
+        (State == TaskLifecycleState.PartiallyCompleted && _snapshot.ErrorCode == ErrorCodeCatalog.CancelledByUser);
+    public string FailedFileText => _snapshot.Summary.Failed > 0 ? $"{_snapshot.Summary.Failed} 张照片处理失败" :
+        _snapshot.Summary.WaitingForAttention > 0 ? $"{_snapshot.Summary.WaitingForAttention} 张照片待确认" :
+        Cancelled ? "任务已取消" : StateLabel;
     public string SuccessfulFileText => _snapshot.Summary.Succeeded > 0 ? $"已完成 {_snapshot.Summary.Succeeded} 张" : string.Empty;
     public string FailureFileName => FailureDetail?.FileName ?? CurrentFile;
     public string FailureStage => FailureDetail?.Stage ?? "任务处理";
-    public string FailureResult => "失败";
+    public string FailureResult => Cancelled ? "已取消" : "失败";
     public string SourceSafetyText => "源照片未修改";
-    public string OutputSafetyText => FailureDetail?.OutputOwned == true ? "已生成但未通过最终验证" : "未生成";
+    public string OutputSafetyText => FailureDetail?.OutputOwned == true ? "已生成但未通过最终验证" :
+        _snapshot.Summary.Succeeded > 0 ? SuccessfulFileText : Cancelled ? "请核对输出目录" : "未生成";
     public string RetryabilityText => FailureDetail?.Retryable == false ? "暂时无法重试" : "可以重试";
     public string UserAdvice => FailureDetail is null
         ? "请检查照片是否仍可访问，然后重试。"

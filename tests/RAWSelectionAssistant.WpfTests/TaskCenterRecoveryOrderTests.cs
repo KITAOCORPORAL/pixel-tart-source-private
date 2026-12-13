@@ -84,6 +84,19 @@ public sealed class TaskCenterRecoveryOrderTests
         Assert.AreEqual(TaskLifecycleState.Running, center.VisibleTasks[0].State);
     }
 
+    [TestMethod]
+    [DataRow(0, TaskLifecycleState.Cancelled)]
+    [DataRow(2, TaskLifecycleState.PartiallyCompleted)]
+    public void CancellationDoesNotInventOneFailedPhoto(int finished, TaskLifecycleState state)
+    {
+        var snapshot = new TaskSnapshotViewModel(new(Guid.NewGuid(), null, "复制已匹配文件", state, 0, "文件操作", null,
+            new TaskResultSummary(30, finished, 0, 0, 0, 0, 0, 0), null, null, "CancelledByUser", null, Start));
+        Assert.DoesNotContain("处理失败", snapshot.FailedFileText);
+        Assert.AreEqual("已取消", snapshot.FailureResult);
+        Assert.IsTrue(snapshot.CanRetry);
+        if (finished > 0) StringAssert.Contains(snapshot.OutputSafetyText, "2");
+    }
+
     private sealed class History(params TaskRuntimeState[] rows) : ITaskEngine
     {
         public Guid Retried { get; private set; }
