@@ -1,8 +1,30 @@
 # RC5 测试失败治理
 
-当前状态：**PARTIAL**。三轮均完整执行六工程常规全量、完整隔离WPF、原52项与R53补验。最后一轮冻结产品和测试 `ef460de5740f22be916b6eda9e546b7580823d39`。仍有失败，不能作为全仓通过报告。首轮环境清除错误另记FAIL；后两轮修正后完整重跑，所有原成绩保留。
+当前状态：**PARTIAL**。前四轮均完整执行六工程常规全量、完整隔离WPF、原52项与R53补验。最近已完成冻结版本 `0b66dbb410fa6f7751cd007fea1a64e236a963a2`；第五轮 `70b59411ce74b2f0da855d9b1bb18d552c5c412f` 已启动，未完成前不把它当最终通过。仍有失败。首轮环境错误另记FAIL，所有原成绩保留。
 
-## 第三轮最终结果（final03）
+## 第四轮结果（final04）
+
+构建回执 `2026-12-13T19:34:43.4263025Z`。普通Windows x64 Release，全量和专项结束前src/tests保持clean；新输出根，不覆盖前三轮。[summary.json](evidence/tests/final04/summary.json)、[vs-final03.tsv](evidence/tests/final04/vs-final03.tsv) 包含程序集/原TRX SHA和逐项结果。
+
+|工程|PASS|FAIL|NotExecuted|
+|---|---:|---:|---:|
+|DocumentPrototype|1|0|0|
+|ModularHarness|14|0|0|
+|NativeAcceptance|19|0|1|
+|DPI|74|17|0|
+|Core|1869|16|24|
+|WPF 常规完整|1888|85|66|
+|六工程合计|3865|118|91|
+
+4074条，对第三轮16新增全PASS，3849原PASS保持、118原FAIL保持、91原未运行保持；无新增退步。对RC4是47新增全PASS、49旧FAIL→PASS、117旧FAIL保持、1旧PASS→FAIL（splitter），0漏项。
+
+隔离完整WPF **1906 PASS /67 FAIL /66 NotExecuted =2039**，与第三轮同成绩，与本轮常规WPF多重集合精确一致0漏0多；19常规FAIL→隔离PASS、1常规PASS→隔离FAIL仍为Photographer清理文件锁。原52项52/52 PASS、company5/5 PASS、R53 2/2 PASS。收藏/已用导出及HTTP链仍失败；所有逐条记录保留。[candidate-failures.tsv](evidence/tests/final04/candidate-failures.tsv)、[governed-wpf.tsv](evidence/tests/final04/governed-wpf.tsv)。
+
+新增P0两类在Core完整运行及独立新testhost均 **FilePublicationSafetyTests 6/6 PASS、MatchedCopyRecoveryTests 10/10 PASS**，包括提交文件后取消/撤销日志、取消未提交文件、半文件恢复和重试相关原断言。专项 [p0-independent.tsv](evidence/tests/final04/p0-independent.tsv)。splitter与Photographer独立原条件2/2 PASS，但不覆盖全量FAIL。
+
+40份child环境回执保持CMS边界；普通/main/私人输入组absent，合成CMS配置专用根，人工门禁false、无endpoint、无natural衍生目录。普通WPF671.3秒，治理main624.23秒，R53调度188.7495ms/复杂20k点蒙版362.3786ms，均并发1、最终99，仍保留1000ms原预算。[environment.json](evidence/tests/final04/environment.json)、[r53-original-standard.json](evidence/tests/final04/r53-original-standard.json)。这些结果不能关闭后来实际UI发现的终态任务排序/重试入口问题，故第五轮另验。
+
+## 第三轮结果（final03，保留历史）
 
 构建回执 `2026-12-13T18:11:42.3550105Z`。普通Windows x64 Release，无诊断功能常量；产品/测试在全部完整运行及独立诊断结束前保持clean。详细证据见 [final03/summary.json](evidence/tests/final03/summary.json)、[vs-final02.tsv](evidence/tests/final03/vs-final02.tsv)。
 

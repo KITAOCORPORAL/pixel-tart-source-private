@@ -60,6 +60,9 @@ def main():
     diagnostic=root/'diagnostic-independent/run.trx'
     if diagnostic.exists():
         supplements+=read(diagnostic,'diagnostic-independent','RAWSelectionAssistant.WpfTests')
+    p0=root/'p0-independent/run.trx'
+    if p0.exists():
+        supplements+=read(p0,'p0-independent','RAWSelectionAssistant.Tests')
     # RC4 TSV names are already redacted. Normalize candidate names by the same
     # function before matching; keep every occurrence when redaction collides.
     normalized=set()

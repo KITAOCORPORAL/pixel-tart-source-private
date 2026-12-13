@@ -1,0 +1,367 @@
+{
+  "status": "PASS-env-boundary",
+  "checks": [
+    {
+      "run": "diagnostic-independent",
+      "cms_root": "absent",
+      "source_root_explicit": true,
+      "isolated_runtime": true,
+      "human_acceptance_enabled": false,
+      "selection_endpoint_configured": false,
+      "sha256": "d56f142aa5d0fd1dbf25adbe58ca64c286cc236ba7cdb479958913c37518fb02"
+    },
+    {
+      "run": "full/RAWSelectionAssistant.WpfTests",
+      "cms_root": "absent",
+      "source_root_explicit": true,
+      "isolated_runtime": true,
+      "human_acceptance_enabled": false,
+      "selection_endpoint_configured": false,
+      "sha256": "d56f142aa5d0fd1dbf25adbe58ca64c286cc236ba7cdb479958913c37518fb02"
+    },
+    {
+      "run": "governed/RAWSelectionAssistant.WpfTests/main",
+      "cms_root": "absent",
+      "source_root_explicit": true,
+      "isolated_runtime": true,
+      "human_acceptance_enabled": false,
+      "selection_endpoint_configured": false,
+      "sha256": "d56f142aa5d0fd1dbf25adbe58ca64c286cc236ba7cdb479958913c37518fb02"
+    },
+    {
+      "run": "isolated/CanvasPhotoPreviewTests/pass0",
+      "cms_root": "absent",
+      "source_root_explicit": true,
+      "isolated_runtime": true,
+      "human_acceptance_enabled": false,
+      "selection_endpoint_configured": false,
+      "sha256": "d56f142aa5d0fd1dbf25adbe58ca64c286cc236ba7cdb479958913c37518fb02"
+    },
+    {
+      "run": "isolated/CanvasPhotoPreviewTests/pass1",
+      "cms_root": "absent",
+      "source_root_explicit": true,
+      "isolated_runtime": true,
+      "human_acceptance_enabled": false,
+      "selection_endpoint_configured": false,
+      "sha256": "d56f142aa5d0fd1dbf25adbe58ca64c286cc236ba7cdb479958913c37518fb02"
+    },
+    {
+      "run": "isolated/ColorToolsFilmWorkflowTests/pass0",
+      "cms_root": "absent",
+      "source_root_explicit": true,
+      "isolated_runtime": true,
+      "human_acceptance_enabled": false,
+      "selection_endpoint_configured": false,
+      "sha256": "d56f142aa5d0fd1dbf25adbe58ca64c286cc236ba7cdb479958913c37518fb02"
+    },
+    {
+      "run": "isolated/ColorToolsFilmWorkflowTests/pass1",
+      "cms_root": "absent",
+      "source_root_explicit": true,
+      "isolated_runtime": true,
+      "human_acceptance_enabled": false,
+      "selection_endpoint_configured": false,
+      "sha256": "d56f142aa5d0fd1dbf25adbe58ca64c286cc236ba7cdb479958913c37518fb02"
+    },
+    {
+      "run": "isolated/company/BusyLibraryReportsInlineAndPreservesCurrentCanvas",
+      "cms_root": "absent",
+      "source_root_explicit": true,
+      "isolated_runtime": true,
+      "human_acceptance_enabled": false,
+      "selection_endpoint_configured": false,
+      "sha256": "d56f142aa5d0fd1dbf25adbe58ca64c286cc236ba7cdb479958913c37518fb02"
+    },
+    {
+      "run": "isolated/company/CompleteAppCreateMixedCanvasSaveAndInsertFixedSnapshot",
+      "cms_root": "absent",
+      "source_root_explicit": true,
+      "isolated_runtime": true,
+      "human_acceptance_enabled": false,
+      "selection_endpoint_configured": false,
+      "sha256": "d56f142aa5d0fd1dbf25adbe58ca64c286cc236ba7cdb479958913c37518fb02"
+    },
+    {
+      "run": "isolated/company/IndependentCompleteAppReopenEditAndManuallyUpdateSnapshot",
+      "cms_root": "absent",
+      "source_root_explicit": true,
+      "isolated_runtime": true,
+      "human_acceptance_enabled": false,
+      "selection_endpoint_configured": false,
+      "sha256": "d56f142aa5d0fd1dbf25adbe58ca64c286cc236ba7cdb479958913c37518fb02"
+    },
+    {
+      "run": "isolated/company/LinkedBookingContinuePlanningClosesSavedOverlayAndKeepsProjectIdentity",
+      "cms_root": "absent",
+      "source_root_explicit": true,
+      "isolated_runtime": true,
+      "human_acceptance_enabled": false,
+      "selection_endpoint_configured": false,
+      "sha256": "d56f142aa5d0fd1dbf25adbe58ca64c286cc236ba7cdb479958913c37518fb02"
+    },
+    {
+      "run": "isolated/company/ThirdCompleteAppReopenKeepsBothSnapshotIdentitiesAndLayerStates",
+      "cms_root": "absent",
+      "source_root_explicit": true,
+      "isolated_runtime": true,
+      "human_acceptance_enabled": false,
+      "selection_endpoint_configured": false,
+      "sha256": "d56f142aa5d0fd1dbf25adbe58ca64c286cc236ba7cdb479958913c37518fb02"
+    },
+    {
+      "run": "isolated/favorite/Phase1FavoriteViaVisibleMaterialShelf",
+      "cms_root": "absent",
+      "source_root_explicit": true,
+      "isolated_runtime": true,
+      "human_acceptance_enabled": false,
+      "selection_endpoint_configured": false,
+      "sha256": "d56f142aa5d0fd1dbf25adbe58ca64c286cc236ba7cdb479958913c37518fb02"
+    },
+    {
+      "run": "isolated/favorite/Phase2RestartFilterFavoriteAddAndSave",
+      "cms_root": "absent",
+      "source_root_explicit": true,
+      "isolated_runtime": true,
+      "human_acceptance_enabled": false,
+      "selection_endpoint_configured": false,
+      "sha256": "d56f142aa5d0fd1dbf25adbe58ca64c286cc236ba7cdb479958913c37518fb02"
+    },
+    {
+      "run": "isolated/favorite/Phase3ReopenProjectExportAlphaAndUnfavorite",
+      "cms_root": "absent",
+      "source_root_explicit": true,
+      "isolated_runtime": true,
+      "human_acceptance_enabled": false,
+      "selection_endpoint_configured": false,
+      "sha256": "d56f142aa5d0fd1dbf25adbe58ca64c286cc236ba7cdb479958913c37518fb02"
+    },
+    {
+      "run": "isolated/http/HttpConvergedRejectsWrongProjectReceiptOverHttp",
+      "cms_root": "absent",
+      "source_root_explicit": true,
+      "isolated_runtime": true,
+      "human_acceptance_enabled": false,
+      "selection_endpoint_configured": false,
+      "sha256": "d56f142aa5d0fd1dbf25adbe58ca64c286cc236ba7cdb479958913c37518fb02"
+    },
+    {
+      "run": "isolated/http/HttpConvergedReopenReturnsToSameWorkflow",
+      "cms_root": "absent",
+      "source_root_explicit": true,
+      "isolated_runtime": true,
+      "human_acceptance_enabled": false,
+      "selection_endpoint_configured": false,
+      "sha256": "d56f142aa5d0fd1dbf25adbe58ca64c286cc236ba7cdb479958913c37518fb02"
+    },
+    {
+      "run": "isolated/http/HttpPhase1OfflineDraftAndProxyPersist",
+      "cms_root": "absent",
+      "source_root_explicit": true,
+      "isolated_runtime": true,
+      "human_acceptance_enabled": false,
+      "selection_endpoint_configured": false,
+      "sha256": "d56f142aa5d0fd1dbf25adbe58ca64c286cc236ba7cdb479958913c37518fb02"
+    },
+    {
+      "run": "isolated/http/HttpPhase2RestartUploadPublishAndCopyLink",
+      "cms_root": "absent",
+      "source_root_explicit": true,
+      "isolated_runtime": true,
+      "human_acceptance_enabled": false,
+      "selection_endpoint_configured": false,
+      "sha256": "d56f142aa5d0fd1dbf25adbe58ca64c286cc236ba7cdb479958913c37518fb02"
+    },
+    {
+      "run": "isolated/http/HttpPhase3RefreshConfirmedResultAndSyncWorkflow",
+      "cms_root": "absent",
+      "source_root_explicit": true,
+      "isolated_runtime": true,
+      "human_acceptance_enabled": false,
+      "selection_endpoint_configured": false,
+      "sha256": "d56f142aa5d0fd1dbf25adbe58ca64c286cc236ba7cdb479958913c37518fb02"
+    },
+    {
+      "run": "isolated/http/HttpPhase4ReopenPersistsConfirmedResultAndRevoke",
+      "cms_root": "absent",
+      "source_root_explicit": true,
+      "isolated_runtime": true,
+      "human_acceptance_enabled": false,
+      "selection_endpoint_configured": false,
+      "sha256": "d56f142aa5d0fd1dbf25adbe58ca64c286cc236ba7cdb479958913c37518fb02"
+    },
+    {
+      "run": "isolated/LighttableReclaimTests/pass0",
+      "cms_root": "absent",
+      "source_root_explicit": true,
+      "isolated_runtime": true,
+      "human_acceptance_enabled": false,
+      "selection_endpoint_configured": false,
+      "sha256": "d56f142aa5d0fd1dbf25adbe58ca64c286cc236ba7cdb479958913c37518fb02"
+    },
+    {
+      "run": "isolated/LightTableWorkflowTests/pass0",
+      "cms_root": "absent",
+      "source_root_explicit": true,
+      "isolated_runtime": true,
+      "human_acceptance_enabled": false,
+      "selection_endpoint_configured": false,
+      "sha256": "d56f142aa5d0fd1dbf25adbe58ca64c286cc236ba7cdb479958913c37518fb02"
+    },
+    {
+      "run": "isolated/LightTableWorkflowTests/pass1",
+      "cms_root": "absent",
+      "source_root_explicit": true,
+      "isolated_runtime": true,
+      "human_acceptance_enabled": false,
+      "selection_endpoint_configured": false,
+      "sha256": "d56f142aa5d0fd1dbf25adbe58ca64c286cc236ba7cdb479958913c37518fb02"
+    },
+    {
+      "run": "isolated/PlanningCanvasConsistencyTests/pass0",
+      "cms_root": "absent",
+      "source_root_explicit": true,
+      "isolated_runtime": true,
+      "human_acceptance_enabled": false,
+      "selection_endpoint_configured": false,
+      "sha256": "d56f142aa5d0fd1dbf25adbe58ca64c286cc236ba7cdb479958913c37518fb02"
+    },
+    {
+      "run": "isolated/PlanningCanvasConsistencyTests/pass1",
+      "cms_root": "absent",
+      "source_root_explicit": true,
+      "isolated_runtime": true,
+      "human_acceptance_enabled": false,
+      "selection_endpoint_configured": false,
+      "sha256": "d56f142aa5d0fd1dbf25adbe58ca64c286cc236ba7cdb479958913c37518fb02"
+    },
+    {
+      "run": "isolated/PlanningSummaryCanvasSnapshotTests/pass0",
+      "cms_root": "absent",
+      "source_root_explicit": true,
+      "isolated_runtime": true,
+      "human_acceptance_enabled": false,
+      "selection_endpoint_configured": false,
+      "sha256": "d56f142aa5d0fd1dbf25adbe58ca64c286cc236ba7cdb479958913c37518fb02"
+    },
+    {
+      "run": "isolated/R53CmsClosureTests/pass0",
+      "cms_root": "configured",
+      "source_root_explicit": true,
+      "isolated_runtime": true,
+      "human_acceptance_enabled": false,
+      "selection_endpoint_configured": false,
+      "sha256": "55592b2b7f1d31fdac01511ac2034a6370d5e37ec50417ee0307a2177c8dbf6a"
+    },
+    {
+      "run": "isolated/R53CmsClosureTests/pass1",
+      "cms_root": "configured",
+      "source_root_explicit": true,
+      "isolated_runtime": true,
+      "human_acceptance_enabled": false,
+      "selection_endpoint_configured": false,
+      "sha256": "55592b2b7f1d31fdac01511ac2034a6370d5e37ec50417ee0307a2177c8dbf6a"
+    },
+    {
+      "run": "isolated/R53CmsClosureTests/private-input-blocked",
+      "cms_root": "absent",
+      "source_root_explicit": true,
+      "isolated_runtime": true,
+      "human_acceptance_enabled": false,
+      "selection_endpoint_configured": false,
+      "sha256": "d56f142aa5d0fd1dbf25adbe58ca64c286cc236ba7cdb479958913c37518fb02"
+    },
+    {
+      "run": "isolated/R54DevelopedStageTests/pass0",
+      "cms_root": "absent",
+      "source_root_explicit": true,
+      "isolated_runtime": true,
+      "human_acceptance_enabled": false,
+      "selection_endpoint_configured": false,
+      "sha256": "d56f142aa5d0fd1dbf25adbe58ca64c286cc236ba7cdb479958913c37518fb02"
+    },
+    {
+      "run": "isolated/R54DevelopedStageTests/pass1",
+      "cms_root": "absent",
+      "source_root_explicit": true,
+      "isolated_runtime": true,
+      "human_acceptance_enabled": false,
+      "selection_endpoint_configured": false,
+      "sha256": "d56f142aa5d0fd1dbf25adbe58ca64c286cc236ba7cdb479958913c37518fb02"
+    },
+    {
+      "run": "isolated/R54HomeDesignFixTests/pass0",
+      "cms_root": "absent",
+      "source_root_explicit": true,
+      "isolated_runtime": true,
+      "human_acceptance_enabled": false,
+      "selection_endpoint_configured": false,
+      "sha256": "d56f142aa5d0fd1dbf25adbe58ca64c286cc236ba7cdb479958913c37518fb02"
+    },
+    {
+      "run": "isolated/R54HomeDesignFixTests/pass1",
+      "cms_root": "absent",
+      "source_root_explicit": true,
+      "isolated_runtime": true,
+      "human_acceptance_enabled": false,
+      "selection_endpoint_configured": false,
+      "sha256": "d56f142aa5d0fd1dbf25adbe58ca64c286cc236ba7cdb479958913c37518fb02"
+    },
+    {
+      "run": "isolated/R54StageLayoutTests/pass0",
+      "cms_root": "absent",
+      "source_root_explicit": true,
+      "isolated_runtime": true,
+      "human_acceptance_enabled": false,
+      "selection_endpoint_configured": false,
+      "sha256": "d56f142aa5d0fd1dbf25adbe58ca64c286cc236ba7cdb479958913c37518fb02"
+    },
+    {
+      "run": "isolated/usage/UsedPhase1AddRemoveMultiplicityUndoRedoAndSave",
+      "cms_root": "absent",
+      "source_root_explicit": true,
+      "isolated_runtime": true,
+      "human_acceptance_enabled": false,
+      "selection_endpoint_configured": false,
+      "sha256": "d56f142aa5d0fd1dbf25adbe58ca64c286cc236ba7cdb479958913c37518fb02"
+    },
+    {
+      "run": "isolated/usage/UsedPhase2RestartSwitchCanvasAndUnfavoriteKeepsUsage",
+      "cms_root": "absent",
+      "source_root_explicit": true,
+      "isolated_runtime": true,
+      "human_acceptance_enabled": false,
+      "selection_endpoint_configured": false,
+      "sha256": "d56f142aa5d0fd1dbf25adbe58ca64c286cc236ba7cdb479958913c37518fb02"
+    },
+    {
+      "run": "isolated/usage/UsedPhase3SwitchLibraryRestoreOriginalAndExport",
+      "cms_root": "absent",
+      "source_root_explicit": true,
+      "isolated_runtime": true,
+      "human_acceptance_enabled": false,
+      "selection_endpoint_configured": false,
+      "sha256": "d56f142aa5d0fd1dbf25adbe58ca64c286cc236ba7cdb479958913c37518fb02"
+    },
+    {
+      "run": "isolated/WorkspaceSaveRecoveryTests/pass0",
+      "cms_root": "absent",
+      "source_root_explicit": true,
+      "isolated_runtime": true,
+      "human_acceptance_enabled": false,
+      "selection_endpoint_configured": false,
+      "sha256": "d56f142aa5d0fd1dbf25adbe58ca64c286cc236ba7cdb479958913c37518fb02"
+    },
+    {
+      "run": "isolated/WorkspaceSaveRecoveryTests/pass1",
+      "cms_root": "absent",
+      "source_root_explicit": true,
+      "isolated_runtime": true,
+      "human_acceptance_enabled": false,
+      "selection_endpoint_configured": false,
+      "sha256": "d56f142aa5d0fd1dbf25adbe58ca64c286cc236ba7cdb479958913c37518fb02"
+    }
+  ],
+  "private_natural_output_directory_exists": false,
+  "limits": "Environment receipt and null-root early failure are evidence; no OS file-access tracing claimed."
+}
