@@ -1,0 +1,24 @@
+{
+  "sourceCommit": "ef460de5740f22be916b6eda9e546b7580823d39",
+  "scope": "Local Windows entry only. Profile contains host paths and is not distributed in the portable archive.",
+  "launcher": "pythonw.exe",
+  "launcherVersion": "3.12.10",
+  "wrapperSha256": "b35ea67c2b59f9947867b18b83a455e88d2d39f985326a4febfdd2c05fcc5b73",
+  "profileSha256": "2d8e5a59ba356238dd81125b63899355b0466862462b3f3bd5d319b64ac36786",
+  "shortcutSha256": "8fa1e6f4279373e5a0af012e27cd23605b779011805366a16b602dcb0cbf5bb5",
+  "checks": {
+    "shortcutMatchesSmoke": true,
+    "rc4Unchanged": true,
+    "wrapperMatchesSource": true,
+    "shortcutUsesWrapper": true,
+    "experienceMatches": true,
+    "productMatches": true,
+    "sourceMatches": true,
+    "versionMatches": true,
+    "archiveMatches": true,
+    "KitaoPhotoSelector.exe": true,
+    "KitaoPhotoSelector.dll": true,
+    "RAWSelectionAssistant.Core.dll": true,
+    "PixelTart.Modules.AssetLibrary.dll": true
+  }
+}

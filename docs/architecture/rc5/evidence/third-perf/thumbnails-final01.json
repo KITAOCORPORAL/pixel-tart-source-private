@@ -1,0 +1,119 @@
+{
+  "scope": "Real published WPF thumbnail provider; actual JPEG decode then last100 memory cache hits, no UI window, no disk cache, synthetic copies not camera originals",
+  "rows": [
+    {
+      "size": 100,
+      "productAssemblySha256": "e4482a608f8f3b9cd203d8184473781ab0f70f6b1c9b245f1438cbc927c5dd40",
+      "actualJpegDecodes": 100,
+      "distinctOriginalPhotos": 0,
+      "syntheticContentCount": 1,
+      "firstThumbnail": {
+        "count": 100,
+        "p50Ms": 1.1498,
+        "p95Ms": 1.9162,
+        "maxMs": 81.1609
+      },
+      "last100Warm": {
+        "count": 100,
+        "p50Ms": 0.1265,
+        "p95Ms": 0.2077,
+        "maxMs": 0.336
+      },
+      "memoryReferenceHits": 100,
+      "warmRequests": 100,
+      "cacheBytes": 30720000,
+      "memoryBudgetBytes": 67108864,
+      "cpuMs": 218.75,
+      "allocatedBytes": 2834608,
+      "gen0Collections": 20,
+      "alreadyCancelledMs": 2.1282,
+      "cancelObserved": true
+    },
+    {
+      "size": 500,
+      "productAssemblySha256": "e4482a608f8f3b9cd203d8184473781ab0f70f6b1c9b245f1438cbc927c5dd40",
+      "actualJpegDecodes": 500,
+      "distinctOriginalPhotos": 0,
+      "syntheticContentCount": 1,
+      "firstThumbnail": {
+        "count": 500,
+        "p50Ms": 1.0904,
+        "p95Ms": 1.6135,
+        "maxMs": 4.4977
+      },
+      "last100Warm": {
+        "count": 100,
+        "p50Ms": 0.1436,
+        "p95Ms": 0.2526,
+        "maxMs": 0.5492
+      },
+      "memoryReferenceHits": 100,
+      "warmRequests": 100,
+      "cacheBytes": 66969600,
+      "memoryBudgetBytes": 67108864,
+      "cpuMs": 640.625,
+      "allocatedBytes": 7861000,
+      "gen0Collections": 115,
+      "alreadyCancelledMs": 1.0996,
+      "cancelObserved": true
+    },
+    {
+      "size": 1000,
+      "productAssemblySha256": "e4482a608f8f3b9cd203d8184473781ab0f70f6b1c9b245f1438cbc927c5dd40",
+      "actualJpegDecodes": 1000,
+      "distinctOriginalPhotos": 0,
+      "syntheticContentCount": 1,
+      "firstThumbnail": {
+        "count": 1000,
+        "p50Ms": 1.0227,
+        "p95Ms": 1.561,
+        "maxMs": 2.4694
+      },
+      "last100Warm": {
+        "count": 100,
+        "p50Ms": 0.0442,
+        "p95Ms": 0.0952,
+        "maxMs": 0.1825
+      },
+      "memoryReferenceHits": 100,
+      "warmRequests": 100,
+      "cacheBytes": 66969600,
+      "memoryBudgetBytes": 67108864,
+      "cpuMs": 1593.75,
+      "allocatedBytes": 14325064,
+      "gen0Collections": 239,
+      "alreadyCancelledMs": 0.9824,
+      "cancelObserved": true
+    },
+    {
+      "size": 5000,
+      "productAssemblySha256": "e4482a608f8f3b9cd203d8184473781ab0f70f6b1c9b245f1438cbc927c5dd40",
+      "actualJpegDecodes": 5000,
+      "distinctOriginalPhotos": 0,
+      "syntheticContentCount": 1,
+      "firstThumbnail": {
+        "count": 5000,
+        "p50Ms": 0.9917,
+        "p95Ms": 1.5381,
+        "maxMs": 6.8034
+      },
+      "last100Warm": {
+        "count": 100,
+        "p50Ms": 0.1096,
+        "p95Ms": 0.1499,
+        "maxMs": 0.2265
+      },
+      "memoryReferenceHits": 100,
+      "warmRequests": 100,
+      "cacheBytes": 66969600,
+      "memoryBudgetBytes": 67108864,
+      "cpuMs": 7656.25,
+      "allocatedBytes": 66170224,
+      "gen0Collections": 1240,
+      "alreadyCancelledMs": 1.0995,
+      "cancelObserved": true
+    }
+  ],
+  "privatePeakBytes": 100499456,
+  "limitBytes": 2147483648
+}

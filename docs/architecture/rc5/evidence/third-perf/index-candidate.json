@@ -1,0 +1,166 @@
+{
+  "scope": "Synthetic copies, SHA checked before timing (warm OS cache). First scan into empty SQLite index then three full rescans; actual product delegates with timers. Reopen excluded.",
+  "coreSha256": "77bfb35f24238f169e72c523479acd21b381d39303c72c14495b0b3567ad24e3",
+  "rows": [
+    {
+      "size": 100,
+      "pass": 1,
+      "totalMs": 89.74,
+      "metadataCalls": 100,
+      "metadataMs": 59.2544,
+      "replaceMs": 2.9855,
+      "otherMs": 27.500099999999996,
+      "reopened": 100
+    },
+    {
+      "size": 100,
+      "pass": 2,
+      "totalMs": 23.6447,
+      "metadataCalls": 100,
+      "metadataMs": 17.4728,
+      "replaceMs": 1.0717,
+      "otherMs": 5.100200000000001,
+      "reopened": 100
+    },
+    {
+      "size": 100,
+      "pass": 3,
+      "totalMs": 22.3769,
+      "metadataCalls": 100,
+      "metadataMs": 17.0569,
+      "replaceMs": 1.0405,
+      "otherMs": 4.2795000000000005,
+      "reopened": 100
+    },
+    {
+      "size": 100,
+      "pass": 4,
+      "totalMs": 14.1349,
+      "metadataCalls": 100,
+      "metadataMs": 10.6005,
+      "replaceMs": 0.9946,
+      "otherMs": 2.5397999999999996,
+      "reopened": 100
+    },
+    {
+      "size": 500,
+      "pass": 1,
+      "totalMs": 101.1034,
+      "metadataCalls": 500,
+      "metadataMs": 78.725,
+      "replaceMs": 4.2417,
+      "otherMs": 18.136699999999998,
+      "reopened": 500
+    },
+    {
+      "size": 500,
+      "pass": 2,
+      "totalMs": 77.8501,
+      "metadataCalls": 500,
+      "metadataMs": 59.7749,
+      "replaceMs": 5.1787,
+      "otherMs": 12.896499999999996,
+      "reopened": 500
+    },
+    {
+      "size": 500,
+      "pass": 3,
+      "totalMs": 77.1783,
+      "metadataCalls": 500,
+      "metadataMs": 58.763,
+      "replaceMs": 5.1624,
+      "otherMs": 13.252899999999995,
+      "reopened": 500
+    },
+    {
+      "size": 500,
+      "pass": 4,
+      "totalMs": 80.0169,
+      "metadataCalls": 500,
+      "metadataMs": 60.3793,
+      "replaceMs": 5.1239,
+      "otherMs": 14.513700000000007,
+      "reopened": 500
+    },
+    {
+      "size": 1000,
+      "pass": 1,
+      "totalMs": 223.2698,
+      "metadataCalls": 1000,
+      "metadataMs": 175.4685,
+      "replaceMs": 7.497,
+      "otherMs": 40.3043,
+      "reopened": 1000
+    },
+    {
+      "size": 1000,
+      "pass": 2,
+      "totalMs": 221.9844,
+      "metadataCalls": 1000,
+      "metadataMs": 172.2372,
+      "replaceMs": 9.2377,
+      "otherMs": 40.50949999999999,
+      "reopened": 1000
+    },
+    {
+      "size": 1000,
+      "pass": 3,
+      "totalMs": 242.2709,
+      "metadataCalls": 1000,
+      "metadataMs": 187.835,
+      "replaceMs": 8.1283,
+      "otherMs": 46.30760000000001,
+      "reopened": 1000
+    },
+    {
+      "size": 1000,
+      "pass": 4,
+      "totalMs": 236.5179,
+      "metadataCalls": 1000,
+      "metadataMs": 182.7887,
+      "replaceMs": 9.0315,
+      "otherMs": 44.69769999999999,
+      "reopened": 1000
+    },
+    {
+      "size": 5000,
+      "pass": 1,
+      "totalMs": 851.4431,
+      "metadataCalls": 5000,
+      "metadataMs": 657.9835,
+      "replaceMs": 22.1299,
+      "otherMs": 171.32969999999992,
+      "reopened": 5000
+    },
+    {
+      "size": 5000,
+      "pass": 2,
+      "totalMs": 1158.3296,
+      "metadataCalls": 5000,
+      "metadataMs": 844.8762,
+      "replaceMs": 96.0841,
+      "otherMs": 217.36929999999998,
+      "reopened": 5000
+    },
+    {
+      "size": 5000,
+      "pass": 3,
+      "totalMs": 1152.9444,
+      "metadataCalls": 5000,
+      "metadataMs": 895.5831,
+      "replaceMs": 44.1083,
+      "otherMs": 213.25300000000016,
+      "reopened": 5000
+    },
+    {
+      "size": 5000,
+      "pass": 4,
+      "totalMs": 1195.904,
+      "metadataCalls": 5000,
+      "metadataMs": 892.3461,
+      "replaceMs": 89.1904,
+      "otherMs": 214.3675,
+      "reopened": 5000
+    }
+  ]
+}

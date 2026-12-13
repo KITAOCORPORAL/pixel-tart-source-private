@@ -23,3 +23,6 @@ e91ac7c721ea67c1174d1e8cbc18b05777bcff5d	Guard output preflight, save while edit
 1dd545efeae61ab9dc510e135d193922a65b6c48	Recheck interrupted first writes against the original Windows file identity and reuse the receipt after restart
 c9621fa1919e60bb7c991463e428721426d04a0d	Restore saved selection counts in the history snapshot without merging same-name album images
 ef460de5740f22be916b6eda9e546b7580823d39	Show verified customer RAW copies in project history only for the matching locked revision and image set
+3397551c5cad7923a1c16d8c19fa79f0bc062de2	Protect the only verified copy from cancellation and journal failure before removing a moved source
+6063c2e22dac699be8e3348438d41cdf832e2ece	Stage file copies and reverse moves beside their targets before verified no-overwrite publication
+0b66dbb410fa6f7751cd007fea1a64e236a963a2	Freeze matched copy plans and safely resume unstarted photographs after cancellation or restart

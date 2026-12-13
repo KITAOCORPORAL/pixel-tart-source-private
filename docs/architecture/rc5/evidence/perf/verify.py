@@ -57,9 +57,9 @@ check("sustained complete ten cycles", len(data["rows"]) == 10 and sum(x["reques
 check("sustained last100 cache hits", all(x["memoryReferenceHits"] == x["warmRequests"] == 100 for x in data["rows"]))
 check("sustained cache within budget", all(x["cacheBytes"] <= x["budgetBytes"] for x in data["rows"]))
 check("sustained under 2GiB", data["privatePeakBytes"] < data["limitBytes"])
-if root.name in ("packaged-perf", "second-perf", "final-perf"):
+if root.name in ("packaged-perf", "second-perf", "third-perf", "fourth-perf", "final-perf"):
     evidence = Path(__file__).resolve().parent.parent
-    rel = evidence / {"packaged-perf": "first-build", "second-perf": "second-build", "final-perf": "."}[root.name]
+    rel = evidence / {"packaged-perf": "first-build", "second-perf": "second-build", "third-perf": "third-build", "fourth-perf": "fourth-build", "final-perf": "."}[root.name]
     baseline = json.loads((evidence / "../../20261213/evidence/workbench-entry/RC4.json").read_bytes())["binarySha256"]
     final = json.loads((rel / "package.json").read_bytes())["binarySha256"]
     for tag, bins, thumb in [("base", baseline, "thumbnails01"), ("candidate", final, "thumbnails-final01")]:
@@ -72,7 +72,7 @@ if root.name in ("packaged-perf", "second-perf", "final-perf"):
         thumbnails = load(thumb)
         check(tag + " thumbnails integrity", [x["size"] for x in thumbnails["rows"]] == [100, 500, 1000, 5000] and all(x["productAssemblySha256"] == bins["PixelTart.Modules.AssetLibrary.dll"] and x["memoryReferenceHits"] == x["warmRequests"] == 100 and x["cancelObserved"] and x["cacheBytes"] <= x["memoryBudgetBytes"] for x in thumbnails["rows"]))
         check(tag + " library and thumbnail memory", all(x["privatePeakBytes"] < x["limitBytes"] for x in (lib, thumbnails)))
-        if root.name == "final-perf":
+        if root.name in ("third-perf", "fourth-perf", "final-perf"):
             idx = load("index-baseline" if tag == "base" else "index-candidate")
             check(tag + " index study Core matches", idx["coreSha256"] == bins["RAWSelectionAssistant.Core.dll"])
             check(tag + " empty index and three rescans at each size", [(q["size"], q["pass"]) for q in idx["rows"]] == [(n, i) for n in (100, 500, 1000, 5000) for i in range(1, 5)])

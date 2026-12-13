@@ -1,0 +1,20 @@
+{
+  "exit": 0,
+  "seconds": 12.5791859,
+  "sdk": "10.0.401",
+  "sourceCommit": "ef460de5740f22be916b6eda9e546b7580823d39",
+  "solution": "RAWSelectionAssistant.sln",
+  "configuration": "Release",
+  "warnings": 529,
+  "errors": 0,
+  "buildLogSha256": "c63dc905883891feab6094d5b401372bc127d5a4327c025880e7f067c43ba675",
+  "publishWarnings": [
+    "src/PixelTart.Modules.AssetLibrary/FreeCanvas/CanvasJpegNativePreview.cs(19,122): warning CS9191",
+    "src/RAWSelectionAssistant.Core/Services/OnboardingService.cs(13,21): warning CS9113",
+    "src/RAWSelectionAssistant.Core/Services/OnboardingService.cs(15,18): warning CS9113",
+    "src/RAWSelectionAssistant.Core/Services/Projects/PlanningCurrentRootImport.cs(81,190): warning CS8602",
+    "src/RAWSelectionAssistant.Core/Services/Projects/PlanningProjectPackage.cs(90,34): warning CS8602",
+    "src/RAWSelectionAssistant/ViewModels/MainViewModel.cs(1034,32): warning CS0067",
+    "src/RAWSelectionAssistant/Views/PhotoGradePageView.R54.cs(22,21): warning CS0649"
+  ]
+}

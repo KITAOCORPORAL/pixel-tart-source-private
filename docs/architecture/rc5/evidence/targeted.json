@@ -67,6 +67,147 @@
     "failedTests": [],
     "trxSha256": "0d4d29f2249dda92c447da9c5ebc296fa7c2294eb2340e2b149dd857303f413a"
   },
+  "history-count-green": {
+    "total": 100,
+    "passed": 100,
+    "failed": 0,
+    "notExecuted": 0,
+    "failedTests": [],
+    "trxSha256": "e02d7f207bfee8a853e26539ee8bac3f5ea9cac738a88317139b5880bd2fceb0"
+  },
+  "history-red": {
+    "total": 1,
+    "passed": 0,
+    "failed": 1,
+    "notExecuted": 0,
+    "failedTests": [
+      "ReopenCountsDistinctLocalNumbersButRetainsTwoSameNameOnlineImages"
+    ],
+    "trxSha256": "2c0664ac223a506fa4affeddab2f58085d6f180979c5e5850093730c08321f4c"
+  },
+  "history-wpf-green": {
+    "total": 24,
+    "passed": 24,
+    "failed": 0,
+    "notExecuted": 0,
+    "failedTests": [],
+    "trxSha256": "e868c740bd84fb71ef5eda1128a3f71b8f202d2a98e7766dba0df6862e0d2a54"
+  },
+  "interrupted-wpf": {
+    "total": 102,
+    "passed": 102,
+    "failed": 0,
+    "notExecuted": 0,
+    "failedTests": [],
+    "trxSha256": "d5c6663c735d4d302184352a5132381fe9027334de31b96ad95716841bcbf7a2"
+  },
+  "interrupted-write-02": {
+    "total": 129,
+    "passed": 129,
+    "failed": 0,
+    "notExecuted": 0,
+    "failedTests": [],
+    "trxSha256": "ab31dd62de948b0b9a956b8f0ecd3af5b51b5458a04df174e1e014d053498cc9"
+  },
+  "interrupted-write-03": {
+    "total": 129,
+    "passed": 129,
+    "failed": 0,
+    "notExecuted": 0,
+    "failedTests": [],
+    "trxSha256": "efb621987b7263b777f9dd36ffc52fc72820289f71a98fae1f86a09f4000936a"
+  },
+  "publication-green": {
+    "total": 96,
+    "passed": 96,
+    "failed": 0,
+    "notExecuted": 0,
+    "failedTests": [],
+    "trxSha256": "df050b9800243d5450b370ab15980325c108c220c147eed3aafcf054a96d2c1f"
+  },
+  "publication-red": {
+    "total": 3,
+    "passed": 0,
+    "failed": 3,
+    "notExecuted": 0,
+    "failedTests": [
+      "CancellationDuringJournalPreservesCommittedFileAndStopsBeforeNext (Move)",
+      "JournalFailureLeavesBothVerifiedCopiesAndNeverDeletesOriginal",
+      "CancellationDuringJournalPreservesCommittedFileAndStopsBeforeNext (Copy)"
+    ],
+    "trxSha256": "711c78d08fd58e65388d2875fcb95c8c263ca457accb2527e4ecf650489303ae"
+  },
+  "restore-green": {
+    "total": 186,
+    "passed": 186,
+    "failed": 0,
+    "notExecuted": 0,
+    "failedTests": [],
+    "trxSha256": "1dd2c94f53fa656461e73db9e5a809bc46185c9c64115bb14aee2d6923ade378"
+  },
+  "restore-green2": {
+    "total": 189,
+    "passed": 189,
+    "failed": 0,
+    "notExecuted": 0,
+    "failedTests": [],
+    "trxSha256": "5ba25dd18acc1b0725527ee9a471c5e24e4a881826ddbb4e429425cdff51526a"
+  },
+  "restore-red": {
+    "total": 7,
+    "passed": 4,
+    "failed": 3,
+    "notExecuted": 0,
+    "failedTests": [
+      "Reopen_OnlyFillsMissingFiles_WithoutOriginalDelegate (3,False)",
+      "Reopen_OnlyFillsMissingFiles_WithoutOriginalDelegate (1,True)",
+      "Reopen_OnlyFillsMissingFiles_WithoutOriginalDelegate (1,False)"
+    ],
+    "trxSha256": "f8af5a395b2f7f4add4f5bf1f62fa9af3bbff725d9dc540714fb0f4f967060aa"
+  },
+  "restore-wpf": {
+    "total": 48,
+    "passed": 40,
+    "failed": 8,
+    "notExecuted": 0,
+    "failedTests": [
+      "IndependentProcessReopensRecoveredCanvasAndBothLibraryLeases",
+      "ConcurrentSaveFailureSharesAttemptAndPreservesLiveLeaseUntilRetry",
+      "FailedHostCloseNeverReturnsFalseSuccessAndCanRetryAfterSave",
+      "ConcurrentPageAndHostDisposalShareOneExecutionAndWaitForBackgroundDrain",
+      "ExistingSaveConfirmationRejectsCloseUntilWriteRecovery",
+      "IrreversibleCleanupFailureKeepsOriginalFaultAndDoesNotRestartCleanup",
+      "FailedSwitchRepairsSavesThenSwitchesBackWithoutPoisonedDispose",
+      "CandidateCleanupFailureStillReleasesCandidateLeaseAndSwitchGate"
+    ],
+    "trxSha256": "b9fa50913f45bd1c745d904315dcde43378807886529b02b08d8f95a852e2168"
+  },
+  "restore-wpf2": {
+    "total": 48,
+    "passed": 47,
+    "failed": 1,
+    "notExecuted": 0,
+    "failedTests": [
+      "IndependentProcessReopensRecoveredCanvasAndBothLibraryLeases"
+    ],
+    "trxSha256": "af8955954763bc15a30534611c49c7f47f9608d58da7e14670a4ead71f5194f3"
+  },
+  "restore-wpf3": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "notExecuted": 0,
+    "failedTests": [],
+    "trxSha256": "b4383f3cf7ddc18357a2b1aff45b2c428a990fc5f8c0c612400b6503f9460339"
+  },
+  "review-contracts": {
+    "total": 23,
+    "passed": 23,
+    "failed": 0,
+    "notExecuted": 0,
+    "failedTests": [],
+    "trxSha256": "f193491203d5eb658c4c894832aef1fb46ab08bd4b7d4e305059cea441fa6591"
+  },
   "review-core1": {
     "total": 11,
     "passed": 11,
@@ -98,6 +239,26 @@
     "notExecuted": 0,
     "failedTests": [],
     "trxSha256": "5696d8a9806e6fbc0aae246faa8bd47bdd6fbdd08d9661fe23f057111934213a"
+  },
+  "staging-green": {
+    "total": 121,
+    "passed": 121,
+    "failed": 0,
+    "notExecuted": 0,
+    "failedTests": [],
+    "trxSha256": "a8b22171ea55579db535a1474d57c16ca84282c51a60e18c07e6c1025082dce7"
+  },
+  "staging-red": {
+    "total": 6,
+    "passed": 3,
+    "failed": 3,
+    "notExecuted": 0,
+    "failedTests": [
+      "CompetingDestinationCreatedDuringVerificationIsNotRemovedOrOverwritten",
+      "CancelRestoringMoveCanRetryWithoutAConflictOrPartialOriginal",
+      "CancelDuringVerificationNeverExposesTheFinalNameAndLeavesNoTemporaryFile"
+    ],
+    "trxSha256": "75991f4ad570d0e2e6e4264026645c6c2e6960c2452d894e592c8865e190e016"
   },
   "stop-green": {
     "total": 35,
@@ -134,63 +295,5 @@
       "ARepeatedNotificationAfterSwitchingLibrariesDoesNotCreateAnotherAsset"
     ],
     "trxSha256": "d4224e08046daaf1e53cad04ec5054c52b940451af44536ccbc3e4a835b9ade6"
-  },
-  "interrupted-wpf": {
-    "total": 102,
-    "passed": 102,
-    "failed": 0,
-    "notExecuted": 0,
-    "failedTests": [],
-    "trxSha256": "d5c6663c735d4d302184352a5132381fe9027334de31b96ad95716841bcbf7a2"
-  },
-  "interrupted-write-02": {
-    "total": 129,
-    "passed": 129,
-    "failed": 0,
-    "notExecuted": 0,
-    "failedTests": [],
-    "trxSha256": "ab31dd62de948b0b9a956b8f0ecd3af5b51b5458a04df174e1e014d053498cc9"
-  },
-  "interrupted-write-03": {
-    "total": 129,
-    "passed": 129,
-    "failed": 0,
-    "notExecuted": 0,
-    "failedTests": [],
-    "trxSha256": "efb621987b7263b777f9dd36ffc52fc72820289f71a98fae1f86a09f4000936a"
-  },
-  "review-contracts": {
-    "total": 23,
-    "passed": 23,
-    "failed": 0,
-    "notExecuted": 0,
-    "failedTests": [],
-    "trxSha256": "f193491203d5eb658c4c894832aef1fb46ab08bd4b7d4e305059cea441fa6591"
-  },
-  "history-red": {
-    "total": 1,
-    "passed": 0,
-    "failed": 1,
-    "notExecuted": 0,
-    "failedTests": [
-      "ReopenCountsDistinctLocalNumbersButRetainsTwoSameNameOnlineImages"
-    ],
-    "trxSha256": "2c0664ac223a506fa4affeddab2f58085d6f180979c5e5850093730c08321f4c"
-  },
-  "history-count-green": {
-    "total": 100,
-    "passed": 100,
-    "failed": 0,
-    "notExecuted": 0,
-    "failedTests": [],
-    "trxSha256": "e02d7f207bfee8a853e26539ee8bac3f5ea9cac738a88317139b5880bd2fceb0"
-  },
-  "history-wpf-green": {
-    "total": 24,
-    "passed": 24,
-    "failed": 0,
-    "notExecuted": 0,
-    "failedTests": [],
-    "trxSha256": "e868c740bd84fb71ef5eda1128a3f71b8f202d2a98e7766dba0df6862e0d2a54"
   }
 }

@@ -1,0 +1,106 @@
+{
+  "scope": "Published desktop VM SyncSelectedColorNodes on detached JPEG targets. One synthetic content, no decode, UI, file save, real RAW, preview or rendering. Nine changes including initial application. Timing excludes verification.",
+  "desktopSha256": "7f7f1018bb7d3708505b88835957c90c744ff4bfa1c2d9c889a8c5fe31082210",
+  "coreSha256": "f839cadbbbc28fa30b2791beac6c3875a8d1aa7ae1aef12e361ae783f23b28d9",
+  "rows": [
+    {
+      "size": 100,
+      "samplesMs": [
+        8.4342,
+        2.8425,
+        0.4869,
+        0.4581,
+        0.5072,
+        0.4672,
+        0.4725,
+        0.5115,
+        0.5291
+      ],
+      "p50Ms": 0.5072,
+      "p95Ms": 8.4342,
+      "cpuMs": 15.625,
+      "allocatedBytes": 4010416,
+      "gcCollections": [
+        0,
+        0,
+        0
+      ],
+      "verifiedItems": 900
+    },
+    {
+      "size": 500,
+      "samplesMs": [
+        0.4812,
+        2.3356,
+        2.5169,
+        2.5449,
+        2.7015,
+        5.7632,
+        1.7073,
+        1.6791,
+        1.6529
+      ],
+      "p50Ms": 2.3356,
+      "p95Ms": 5.7632,
+      "cpuMs": 46.875,
+      "allocatedBytes": 19938008,
+      "gcCollections": [
+        1,
+        0,
+        0
+      ],
+      "verifiedItems": 4500
+    },
+    {
+      "size": 1000,
+      "samplesMs": [
+        0.6968,
+        3.5048,
+        6.557,
+        3.2177,
+        3.1917,
+        3.695,
+        5.8549,
+        3.3585,
+        3.7217
+      ],
+      "p50Ms": 3.5048,
+      "p95Ms": 6.557,
+      "cpuMs": 31.25,
+      "allocatedBytes": 39836816,
+      "gcCollections": [
+        2,
+        1,
+        0
+      ],
+      "verifiedItems": 9000
+    },
+    {
+      "size": 5000,
+      "samplesMs": [
+        12.0412,
+        29.2651,
+        43.0709,
+        20.802,
+        22.9759,
+        29.1655,
+        23.0732,
+        35.5215,
+        41.519
+      ],
+      "p50Ms": 29.1655,
+      "p95Ms": 43.0709,
+      "cpuMs": 328.125,
+      "allocatedBytes": 199341760,
+      "gcCollections": [
+        13,
+        6,
+        3
+      ],
+      "verifiedItems": 45000
+    }
+  ],
+  "privatePeakBytes": 67973120,
+  "workingSetPeakBytes": 102694912,
+  "limitBytes": 2147483648
+}

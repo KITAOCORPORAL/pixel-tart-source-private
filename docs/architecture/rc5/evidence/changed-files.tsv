@@ -8,11 +8,15 @@ A	src/RAWSelectionAssistant.Core/Services/Database/IdentityBridgeRepository.Capt
 M	src/RAWSelectionAssistant.Core/Services/Database/IdentityBridgeRepository.Recovery.cs
 M	src/RAWSelectionAssistant.Core/Services/Database/SqliteDomainRepositories.cs
 M	src/RAWSelectionAssistant.Core/Services/Database/SqliteTetherRepositories.cs
+M	src/RAWSelectionAssistant.Core/Services/FileOperations/FileOperationExecutor.cs
+M	src/RAWSelectionAssistant.Core/Services/MediaCopyService.cs
 A	src/RAWSelectionAssistant.Core/Services/OnlineSelection/SelectionRawIdentityResolver.cs
 M	src/RAWSelectionAssistant.Core/Services/OnlineSelection/SelectionResultSyncService.cs
 A	src/RAWSelectionAssistant.Core/Services/Projects/PlanningCaptureCorrections.cs
 M	src/RAWSelectionAssistant.Core/Services/Projects/PlanningCenter.cs
 M	src/RAWSelectionAssistant.Core/Services/Projects/StudioEditVersion.cs
+A	src/RAWSelectionAssistant.Core/Services/Tasks/MatchedCopyRecovery.cs
+M	src/RAWSelectionAssistant.Core/Services/Tasks/RecoveryCoordinator.cs
 M	src/RAWSelectionAssistant.Core/Services/Tasks/TaskEngine.cs
 M	src/RAWSelectionAssistant.Core/Services/Tasks/TaskOperationBridge.cs
 A	src/RAWSelectionAssistant.Core/Services/Tethering/CaptureFileIdentity.cs
@@ -23,6 +27,7 @@ M	src/RAWSelectionAssistant.Core/Services/Tethering/WatchFolderCameraAdapter.cs
 M	src/RAWSelectionAssistant/App.xaml.cs
 M	src/RAWSelectionAssistant/MainWindow.xaml
 M	src/RAWSelectionAssistant/MainWindow.xaml.cs
+M	src/RAWSelectionAssistant/Services/ApplicationCompositionRoot.cs
 M	src/RAWSelectionAssistant/Utilities/RelayCommand.cs
 A	src/RAWSelectionAssistant/ViewModels/CaptureReviewViewModel.cs
 M	src/RAWSelectionAssistant/ViewModels/MainViewModel.OnlineSelection.cs
@@ -52,7 +57,9 @@ M	tests/RAWSelectionAssistant.DpiTests/Version230TetherDpiGateTests.cs
 M	tests/RAWSelectionAssistant.Tests/BookingCalendarSafetyContractTests.cs
 A	tests/RAWSelectionAssistant.Tests/BookingReminderShutdownTests.cs
 A	tests/RAWSelectionAssistant.Tests/CaptureReviewTests.cs
+A	tests/RAWSelectionAssistant.Tests/FilePublicationSafetyTests.cs
 M	tests/RAWSelectionAssistant.Tests/IdentityBridgeFoundationTests.cs
+A	tests/RAWSelectionAssistant.Tests/MatchedCopyRecoveryTests.cs
 A	tests/RAWSelectionAssistant.Tests/MediaIndexWriteTests.cs
 A	tests/RAWSelectionAssistant.Tests/ProjectHistoryReadTests.cs
 A	tests/RAWSelectionAssistant.Tests/SelectionRawIdentityTests.cs

@@ -2,18 +2,18 @@
 
 **两个局部改善可以重复观察，连续切片未过。** 对照 RC4 发行包，第三包 `ef460de5` 在 5000 个小项目上重复读取历史的中位数减少 55.1%，替换 5000 条索引的中位数减少 25.9%。完整扫描、参数同步与 TIFF16 导出没有一致提升。下一项最值得做的是减少未变照片的重复读，并把快速切片时过期的预览工作及时取消。
 
-## 比较范围
+## 前三版比较范围
 
 - 实机 i7-14700KF，20 核 28 线程，63.78 GiB 内存，RTX 5060 Ti 报告 16311 MiB，驱动 610.88。保留 2 GiB 回归场景。部分独立测试和采样并行，未清 OS 缓存，未作显著性检验。未在 GTX 1650 上复跑。
 - 规模实验是同一份 640×480 合成 JPEG 的 100、500、1000、5000 个独立文件路径，真实原片数为 0。历史查询用另外 N 个项目，各一来源和一条选片输入。图像实测另用两张不同 Sony RAW。所有工作库均独立。
 - 各表均为 RC4 → RC5。成对数值用 P50/P95，时间均为毫秒。每组 9 次时 P95 即最大值。首次值、单次批量和真实工作流单独标明。累计 CPU 可超过墙钟时间，进程读写量包含缓存，不代表磁盘物理吞吐。
-- [阶段原始记录](evidence/perf/INTERMEDIATE.md)保留旧结果及失效工具说明。三个正式包分别按 DLL 摘要校验，[首版 85 项](evidence/packaged-perf/verified.json)、[二版 85 项](evidence/second-perf/verified.json)、[末版 101 项](evidence/final-perf/verified.json)全部一致。这些核对仅验证证据与输出，另有交互失败。
+- [阶段原始记录](evidence/perf/INTERMEDIATE.md)保留旧结果及失效工具说明。前三个正式包分别按 DLL 摘要校验，[首版 85 项](evidence/packaged-perf/verified.json)、[二版 85 项](evidence/second-perf/verified.json)、[三版 101 项](evidence/third-perf/verified.json)全部一致。这些核对仅验证证据与输出，另有交互失败。
 
 ## 数据库改动与用户等待
 
 `SqliteDomainRepositories.cs` 中 `SqliteProjectRepository.ListAsync` 把项目及其来源、选片的 1+2N 次查询改为一个延迟读事务内的三个查询，按项目 ID 恢复顺序与重复项。`SqliteMediaIndexRepository.ReplaceAsync` 在同一事务内复用预编译插入，保留逐条取消和整批回滚。没有数据库格式变更。见[查询计划](evidence/perf/query-plans.json)、[32 项回归](evidence/perf/index-regression.json)和[技术来源](evidence/perf/references.json)。SQLite 的异步接口可能同步执行，这里计的是服务调用，未把它当作窗口响应时间。
 
-[RC4 服务原值](evidence/final-perf/library-base01.json)与[RC5 服务原值](evidence/final-perf/library-candidate01.json)中，历史首读各一次，历史重复、索引替换和重开均九次，全扫描含持久化三次。该工具已排序各组样本，首轮索引另测。
+[RC4 服务原值](evidence/third-perf/library-base01.json)与[RC5 服务原值](evidence/third-perf/library-candidate01.json)中，历史首读各一次，历史重复、索引替换和重开均九次，全扫描含持久化三次。该工具已排序各组样本，首轮索引另测。
 
 | 规模 | 历史首读 | 历史重复 | 仅替换索引 | 完整扫描 | 索引重开 |
 | --- | --- | --- | --- | --- | --- |
@@ -34,7 +34,7 @@
 
 ### 首次索引和未变化文件的重复读取
 
-另开空 SQLite 数据库，用 [IndexStudy](evidence/perf/IndexStudy.cs) 对正式 `MediaIndexService.ScanAsync`、`JpegMetadataService.Read` 和 `SqliteMediaIndexRepository.ReplaceAsync` 计时。每次扫描后从库重开并数到 N，核验不计时。每个源预先校验 SHA，因此是空索引、热文件缓存。每个规模只有一次首次值，然后单独重扫三次。计时包装会有少量开销，不能混入上一组计算。见 [RC4](evidence/final-perf/index-baseline.json) 和 [RC5](evidence/final-perf/index-candidate.json)。
+另开空 SQLite 数据库，用 [IndexStudy](evidence/perf/IndexStudy.cs) 对正式 `MediaIndexService.ScanAsync`、`JpegMetadataService.Read` 和 `SqliteMediaIndexRepository.ReplaceAsync` 计时。每次扫描后从库重开并数到 N，核验不计时。每个源预先校验 SHA，因此是空索引、热文件缓存。每个规模只有一次首次值，然后单独重扫三次。计时包装会有少量开销，不能混入上一组计算。见 [RC4](evidence/third-perf/index-baseline.json) 和 [RC5](evidence/third-perf/index-candidate.json)。
 
 | 照片 | 首次扫描 | 首次读 JPEG 信息 | 首次存索引 | 重扫 P50 | RC5 每轮元数据读取次数 |
 | --- | --- | --- | --- | --- | --- |
@@ -56,7 +56,7 @@
 | 1000 | 373.122 → 280.654 | 0.624/0.862 → 0.551/0.908 | 1.071/1.216 → 1.002/1.155 | 1.017/1.530 → 1.023/1.561 | 3.385/6.854 → 3.562/6.317 |
 | 5000 | 1524.991 → 1375.136 | 0.822/2.882 → 0.817/2.358 | 2.837/3.283 → 2.842/3.153 | 1.012/1.616 → 0.992/1.538 | 26.178/41.940 → 32.642/45.713 |
 
-[缩略图 RC4](evidence/final-perf/thumbnails01.json)与[缩略图 RC5](evidence/final-perf/thumbnails-final01.json)每规模重访末 100 张均 100/100 内存对象命中，此比例仅适用于末段。[10 轮短测](evidence/final-perf/sustained01.json)共 50000 次请求外加 1000 次末段重访，50.915 秒，缓存 63.87/64 MiB，私有峰 95.44 MiB，工作集峰 136.73 MiB。未验证数小时泄漏。5000 张的[同步 RC4](evidence/final-perf/sync-base.json)和[同步 RC5](evidence/final-perf/sync-candidate.json)显示本次 RC5 较慢。
+[缩略图 RC4](evidence/third-perf/thumbnails01.json)与[缩略图 RC5](evidence/third-perf/thumbnails-final01.json)每规模重访末 100 张均 100/100 内存对象命中，此比例仅适用于末段。[10 轮短测](evidence/third-perf/sustained01.json)共 50000 次请求外加 1000 次末段重访，50.915 秒，缓存 63.87/64 MiB，私有峰 95.44 MiB，工作集峰 136.73 MiB。未验证数小时泄漏。5000 张的[同步 RC4](evidence/third-perf/sync-base.json)和[同步 RC5](evidence/third-perf/sync-candidate.json)显示本次 RC5 较慢。
 
 ## 批量输出、送选与取消
 
@@ -67,13 +67,13 @@
 | JPEG | 4111.877 → 3832.720 | 510.106/572.341 → 484.400/539.582 | 54.578/90.543 → 53.125/87.363 | 22046.875 → 21531.250 |
 | TIFF16 | 9593.813 → 10298.881 | 1216.597/1471.529 → 1317.225/1489.346 | 733.180/981.591 → 790.980/1023.663 | 37375.000 → 38421.875 |
 
-- [导出 RC4](evidence/final-perf/export-base02.json)与[导出 RC5](evidence/final-perf/export-candidate01.json)共 12 对文件和像素摘要、尺寸、位深一致。私有峰 1742.29 → 1741.65 MiB，工作集峰 1656.67 → 1716.63 MiB，包含回读占用。TIFF 在途取消耗时 16.750 → 15.891 ms，RC5 重做 758.53 ms。取消用 `cancelLatencyMs`，旧字段 `elapsedMs` 还包括重试。
-- [送选 RC4](evidence/final-perf/proxy-base01.json)与[送选 RC5](evidence/final-perf/proxy-candidate01.json)用六份 TIFF 和两张 RAW 做八个代理，2560 像素、Q85、sRGB。输出文件和像素逐一一致，两次 RAW 解码。批段 3783.18 → 3859.51 ms，在途取消 87.65 → 82.43 ms，RC5 重做 103.24 ms。两类取消各一次，均没有提交成品、遗留临时文件，重试摘要一致。
+- [导出 RC4](evidence/third-perf/export-base02.json)与[导出 RC5](evidence/third-perf/export-candidate01.json)共 12 对文件和像素摘要、尺寸、位深一致。私有峰 1742.29 → 1741.65 MiB，工作集峰 1656.67 → 1716.63 MiB，包含回读占用。TIFF 在途取消耗时 16.750 → 15.891 ms，RC5 重做 758.53 ms。取消用 `cancelLatencyMs`，旧字段 `elapsedMs` 还包括重试。
+- [送选 RC4](evidence/third-perf/proxy-base01.json)与[送选 RC5](evidence/third-perf/proxy-candidate01.json)用六份 TIFF 和两张 RAW 做八个代理，2560 像素、Q85、sRGB。输出文件和像素逐一一致，两次 RAW 解码。批段 3783.18 → 3859.51 ms，在途取消 87.65 → 82.43 ms，RC5 重做 103.24 ms。两类取消各一次，均没有提交成品、遗留临时文件，重试摘要一致。
 - 以上是发布程序集的服务调用。未改调色节点、行并行上限、分辨率、位深或质量标准。不能外推数千张不同 RAW 的吞吐。
 
 ## Windows 正式窗口
 
-[启动五对](evidence/startup.json)全数正常退出。进程启动至工作台及关闭按钮可用中位 3582.82 → 3571.05 ms，逐对差的中位为 +84.97 ms。轮询分辨率 120 ms，启动提速没有得到证实。
+[启动五对](evidence/third-build/startup.json)全数正常退出。进程启动至工作台及关闭按钮可用中位 3582.82 → 3571.05 ms，逐对差的中位为 +84.97 ms。轮询分辨率 120 ms，启动提速没有得到证实。
 
 [正式包压力检查](evidence/stress/final.json)使用真实两张 RAW 和只读绘图观察器。计时截至 WPF 绘图记录，不能等同于显示器扫描输出。驱动正常返回只证明执行结束，验收仍用原判据。
 
@@ -86,7 +86,7 @@
 
 [二版切片](evidence/stress/second.json)曾只看到 26 → 12 帧，同样失败。末版拖动后 A 为 4 星 0 EV，B 为 5 星 +0.125 EV。拖动阶段私有峰 1585.77 → 1854.51 MiB、工作集峰 1461.99 → 1671.13 MiB、CPU 43.63 → 41.58 秒。RC5 靠近 2 GiB 回归预算。压力脚本记录的 GPU 为整卡，不能全归因于光镜。
 
-[最终同项目五阶段采样](evidence/workflow-resource.json)共 306 次，按进程标识、启动时间、路径和版本限定，约每 1.6 秒一次。GPU 为进程最高单引擎观测值。缺两次显存和一次引擎读数，保留空值。更密集内存守卫记录见[工作流报告](evidence/delivery/FINAL_RESULTS.md)，调色私有峰为 1007.03 MiB。
+[最终同项目五阶段采样](evidence/third-build/workflow-resource.json)共 306 次，按进程标识、启动时间、路径和版本限定，约每 1.6 秒一次。GPU 为进程最高单引擎观测值。缺两次显存和一次引擎读数，保留空值。更密集内存守卫记录见[工作流报告](evidence/delivery/FINAL_RESULTS.md)，调色私有峰为 1007.03 MiB。
 
 | 窗口阶段 | 点数 | CPU 秒 | 引擎峰 % | 专用/共享显存峰 MiB | 私有/工作集峰 MiB |
 | --- | --- | --- | --- | --- | --- |

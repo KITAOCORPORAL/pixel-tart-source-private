@@ -1,6 +1,8 @@
 # RC5 关闭、后台任务与恢复独立审计
 
-本目录是任务五的补验，不是普通最终EXE验收。产品修复 `8c7fc63c` 仅限 `BookingReminderServices.cs` 和独立新增 `BookingReminderShutdownTests.cs`。未改App、MainWindow、像素或其他正式测试。所有数据库、草稿、临时构建位于全新 `artifacts/gj-rc5/lifecycle`，不用真实用户库，不强杀进程，不启用浏览器或切换输入桌面。
+> 阶段记录，保留此时的风险判断。后续 `416e95e1`、`147445bc`、`e91ac7c7`、`1dd545ef` 已改动任务取消、退出顺序与半写恢复。最终结论见[身份与恢复](../../02_IDENTITY_AND_RECOVERY.md)。
+
+本目录是任务五的补验，不是普通最终EXE验收。产品修复 `a47a1e40` 仅限 `BookingReminderServices.cs` 和独立新增 `BookingReminderShutdownTests.cs`。未改App、MainWindow、像素或其他正式测试。所有数据库、草稿、临时构建位于全新 `artifacts/gj-rc5/lifecycle`，不用真实用户库，不强杀进程，不启用浏览器或切换输入桌面。
 
 ## 已复现并修复
 
@@ -20,7 +22,7 @@
 | 策划VM自动保存 | `PlanningCenterViewModel.Document.cs` 编辑revision＋450ms debounce；`FlushAsync` | cancel debounce，saveGate等前次写，先durable draft→shot文件→document文件；成功才清pending和draft，异常false留草稿；MainWindow await返回false则不进Releasing | 锁文件/恢复有真实服务和既有WPF证据。尚未在普通root中精确卡住策划写入后点关闭 |
 | 任务中心/CompositionRoot.TaskEngine | `ApplicationCompositionRoot.CreateAsync` 注册file bridge/RAW/batch/publishing；RunOperation/工具开始任务 | 每任务CTS；Cancel只置Cancelling和发token，WaitForCompletion才等handler和terminal持久化。没有全局Stop/Dispose/拒绝新enqueue接口 | **P1未闭合**：普通根关闭未统一cancel＋drain，Registry Shutdown不能覆盖这些独立业务实例；见tasks.json。可能退出后记录Interrupted并待恢复，不保证正常关闭每个在途文件任务已停止 |
 | 文件复制/TaskOperationBridge/FileOperationExecutor | MainVM.RunOperationAsync或工具写目标目录 | linked task/operation token；每项safe boundary，CopyCreateNew分块token，校验和undo journal；取消清自身未完成输出、已完成留存；RecoveryCoordinator按OperationItems继续/回滚 | 实际文件恢复现有tests通过；普通根在copy中关闭UNVERIFIED；不把任务Cancelled与数据已提交混淆 |
-| 联机TetherCaptureVM/WatchFolderRuntime | 开始联机/监控目录 | 根先await VM Dispose：lifetime取消/adapter新发现上下文禁用→session退订event、complete channel、stop watcher、cancel、await两个worker＋manual reconcile＋scheduled snapshot→Stopped记录/快照→dispose事件源/gates→VM后台任务→ReferenceMode等资源 | 本轮他线78bd2bb6与02f4cbbf负责收片关闭修复；本目录只核源码，不重复claim其普通验收 |
+| 联机TetherCaptureVM/WatchFolderRuntime | 开始联机/监控目录 | 根先await VM Dispose：lifetime取消/adapter新发现上下文禁用→session退订event、complete channel、stop watcher、cancel、await两个worker＋manual reconcile＋scheduled snapshot→Stopped记录/快照→dispose事件源/gates→VM后台任务→ReferenceMode等资源 | 本轮他线78bd2bb6与92705c39负责收片关闭修复；本目录只核源码，不重复claim其普通验收 |
 | RAW解码LibRawDecoder/调用者 | 暗室load、工具RAW转换、代理RAW分支 | 调用级token及LibRaw本地句柄作用域；正在native解码只能按实际检查点响应。工具由TaskEngine持有，暗室由VM activation/preview CTS持有 | 没有全应用统一RAW owner；本目录未在native解码中关闭root。先前真实RAW/TIFF probe只证明服务取消与输出 |
 | TIFF导出/ReferenceColorWorkspaceVM | 暗室ExportAsync持有_exportCancellation，栈和冻结源 | `FlushR53BeforeCloseAsync` Targets非空且IsLoading/IsExporting/IsInstantGenerating则false，保持根打开；Dispose仅发取消，由导出finally释放其CTS。TIFF pipeline临时写与commit检查token | 正常产品设计为等待导出完成后再退出，不是根自动取消TIFF。性能目录验证真实行级取消/无残片/重试，不等于此root交互通过 |
 | 送选准备OnlineSelectionViewModels | 创建选片/导入→GenerateProxyAsync→本地proxy→Save | 单调用token，临时文件自行清理/原片不动；部分重试入口CancellationToken.None；未发现该VM根级Dispose/drain，OnlineSelectionModule是注册占位，不持有业务VM | **P1未闭合**：没有普通关闭统一准备任务ownership。真实代理取消见perf，但任务准备中关闭root UNVERIFIED |
