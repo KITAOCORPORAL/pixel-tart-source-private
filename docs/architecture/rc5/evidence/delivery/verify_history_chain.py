@@ -68,6 +68,21 @@ def verify(case):
     require(plan['ProjectId'] == workflow and plan['BookingId'] == bookings[0]['Id'], 'Planning project/booking relation differs')
     workspace = read(case / 'runtime/OnlineSelection/workspace.json')
     require(len(workspace['Projects']) == 1 and workspace['Projects'][0]['WorkflowProjectId'] == workflow, 'Album workflow differs')
+    raw_copy_receipts = workspace.get('RawCopies')
+    receipt_proof = None
+    if raw_copy_receipts is not None:
+        confirmed = workspace['FinalResults'][0]
+        selected_ids = sorted(item['ImageId'] for item in confirmed['Items'] if item['Selected'])
+        matching = [r for r in raw_copy_receipts if r['WorkflowProjectId'] == workflow and
+                    r['AlbumId'] == delivery['albumId'] and r['SelectionVersion'] == confirmed['SelectionVersion'] and
+                    r['Revision'] == confirmed['Revision'] and r['ConfirmedAtUtc'] == confirmed['ConfirmedAtUtc'] and
+                    r['ImageIds'] == selected_ids]
+        require(len(raw_copy_receipts) == len(matching) == 1 and confirmed['IsLocked'],
+                'RAW copy receipt absent, stale, duplicated or attached to another confirmation')
+        require(set(matching[0]) == {'WorkflowProjectId', 'AlbumId', 'SelectionVersion', 'Revision',
+                                    'ConfirmedAtUtc', 'ImageIds'}, 'RAW copy receipt contains unexpected data')
+        receipt_proof = dict(count=1, retryDidNotDuplicate=True, matchesLockedRevision=True,
+                             imageIds=selected_ids, containsPaths=False)
     targets = doc['targets']
     require(len(targets) == 2 and len(photos) == 2 and len(bridges) == 2, 'Expected exactly two original and received identities')
     library_files = list((case / 'MiddleShotQA.ptlibrary').rglob('library.db'))
@@ -111,6 +126,7 @@ def verify(case):
                     legacyCountersShowZero=ui_names.count('0') >= 3,
                     customerInputCount=len(inputs), verifiedRawDeliveryCount=1,
                     limitation='Legacy history row counters do not report the separate online-selection RAW delivery workflow')),
+                rawCopyReceipt=receipt_proof,
                 rawContentJoins=paired, libraryCaptureAndStudioIdentityNotConflated=True)
 
 

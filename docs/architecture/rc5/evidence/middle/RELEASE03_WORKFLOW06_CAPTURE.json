@@ -1,0 +1,140 @@
+{
+  "status": "PASS",
+  "scope": "Native normal UI on non-input private desktop, authorized distinct real RAW copies; read-only artifact verification.",
+  "checks": {
+    "all12Stages": true,
+    "distinctSourceImages": true,
+    "databaseIntegrity": true,
+    "receivedRatingAndColorPersisted": true,
+    "twoDistinctPersistedShots": true,
+    "singleFreshProjectRetained": true,
+    "currentStoredA": true,
+    "manualCorrectionTwiceWithoutHistoryRewrite": true,
+    "twoFrozenCorrect": true,
+    "sourceCopiesUnchanged": true,
+    "historicalRelationsRetained": true,
+    "overviewCountTwoVerified": true,
+    "twoBookingAssetLinks": true,
+    "bridgeAndLibrarySourceHashes": true,
+    "twoReadyBridgeAndBookingPairs": true,
+    "normalStartBThenPreviousA": true,
+    "normalExit": true
+  },
+  "stages": [
+    {
+      "stage": "middle-01-workbench",
+      "status": "PASS"
+    },
+    {
+      "stage": "middle-03-calendar",
+      "status": "PASS"
+    },
+    {
+      "stage": "middle-04-planning-two-shots",
+      "status": "PASS"
+    },
+    {
+      "stage": "middle-05-booking-link",
+      "status": "PASS"
+    },
+    {
+      "stage": "middle-06-library",
+      "status": "PASS"
+    },
+    {
+      "stage": "middle-07-start-from-planning-B",
+      "status": "PASS"
+    },
+    {
+      "stage": "middle-08-watch-receive-B",
+      "status": "PASS"
+    },
+    {
+      "stage": "middle-09-previous-shot-A",
+      "status": "PASS"
+    },
+    {
+      "stage": "middle-10-watch-receive-A",
+      "status": "PASS"
+    },
+    {
+      "stage": "middle-11-planning-count",
+      "status": "PASS"
+    },
+    {
+      "stage": "middle-11b-review-panel",
+      "status": "PASS"
+    },
+    {
+      "stage": "middle-12-close",
+      "status": "PASS"
+    }
+  ],
+  "productVersion": "2.3.0+ef460de5740f22be916b6eda9e546b7580823d39",
+  "exeSha256": "f192386df6c65784937e23dd0b46c4ac768cd2560aa43a97c24a5e73c4e91fb2",
+  "receivedCount": 2,
+  "capturedRelationsCount": 4,
+  "relationshipKinds": {
+    "Tether": 2,
+    "Library": 2
+  },
+  "frozenContexts": [
+    {
+      "label": "B",
+      "present": true,
+      "correctShot": true,
+      "projectMatches": true,
+      "frozenShotId": "f99edc92-be76-4fe0-8d73-26a5600985f2",
+      "expectedShotId": "f99edc92-be76-4fe0-8d73-26a5600985f2",
+      "tetherAssetId": "30edc2c8-c608-4c92-aa4e-ab3a5258f2d3",
+      "sourceSha256": "5f1f9b5b7899d983042ca038e7718b4ef6bb9d0f54ce05c15b66bf86316c02dd"
+    },
+    {
+      "label": "A",
+      "present": true,
+      "correctShot": true,
+      "projectMatches": true,
+      "frozenShotId": "e28c35e9-49d9-4b79-a8cb-42af093349d2",
+      "expectedShotId": "e28c35e9-49d9-4b79-a8cb-42af093349d2",
+      "tetherAssetId": "a5db0198-a250-4ada-8a71-10b694112b68",
+      "sourceSha256": "e5737fc8debb5ddea8d557de050565f3516635e093d246450ea2b3d1a27947a3"
+    }
+  ],
+  "planningSummaryRelationCount": 4,
+  "overviewCountStatus": "PASS",
+  "bookingAssetLinkCount": 2,
+  "assetPairs": [
+    {
+      "file": "SHOT_B.ARW",
+      "readyBridgeAndBookingIdentity": true,
+      "tetherAssetId": "30edc2c8-c608-4c92-aa4e-ab3a5258f2d3",
+      "assetId": "6b7223b7-cd98-445b-ad1e-35ecaddd245b",
+      "libraryId": "a7c733b0-24fc-42f2-af85-429f5cc3aa4e",
+      "sourceHashMatches": true,
+      "bookingId": "82ab932b-fed1-4a89-ab77-fd466d020edd"
+    },
+    {
+      "file": "SHOT_A.ARW",
+      "readyBridgeAndBookingIdentity": true,
+      "tetherAssetId": "a5db0198-a250-4ada-8a71-10b694112b68",
+      "assetId": "1c1938c5-7055-4a1d-95fb-b8c8144754ec",
+      "libraryId": "a7c733b0-24fc-42f2-af85-429f5cc3aa4e",
+      "sourceHashMatches": true,
+      "bookingId": "82ab932b-fed1-4a89-ab77-fd466d020edd"
+    }
+  ],
+  "shotIdentities": [
+    {
+      "label": "A",
+      "shotId": "e28c35e9-49d9-4b79-a8cb-42af093349d2",
+      "order": 0,
+      "createdUtc": "2026-12-13T18:22:51.3732001+00:00"
+    },
+    {
+      "label": "B",
+      "shotId": "f99edc92-be76-4fe0-8d73-26a5600985f2",
+      "order": 1,
+      "createdUtc": "2026-12-13T18:22:54.9092295+00:00"
+    }
+  ]
+}

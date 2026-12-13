@@ -54,11 +54,22 @@ Require(after.EditVersions!.All(v=>v.Id!=frozen.Version.Id)&&JsonSerializer.Seri
     "Removing ordinary variant changed confirmed snapshot");
 Require(after.ActiveEditVersionId==target.ActiveEditVersionId&&after.Selected==target.Selected,"Photographer version/selection changed");
 Require(originals.All(pair=>Hash(pair.Key)==pair.Value),"Locked original workflow artifacts changed");
+var oldWorkspace=JsonSerializer.Deserialize<SelectionWorkspaceSnapshot>(File.ReadAllText(sourceWorkspace))!;
+SelectionWorkspaceSnapshot WithoutCopies()=>JsonSerializer.Deserialize<SelectionWorkspaceSnapshot>(
+    JsonSerializer.Serialize(new{oldWorkspace.Projects,oldWorkspace.Assets,oldWorkspace.Rules,oldWorkspace.FinalResults}))!;
+var old=WithoutCopies();Require(old.RawCopies.Count==0,"Legacy workspace invented RAW copy records");
+var oldRow=new PhotoProjectRecord{Id=album.WorkflowProjectId!.Value,Name="历史只读核对",SourceOnlineSelectionProjectId=album.Id};
+SelectionRawCopyReceipt.DescribeHistory([oldRow],old);
+Require(oldRow.CustomerDelivery=="已选 1 · 无复制记录","Legacy project incorrectly claims completed RAW copy");
+var liveRow=new PhotoProjectRecord{Id=oldRow.Id,Name=oldRow.Name,SourceOnlineSelectionProjectId=album.Id};
+SelectionRawCopyReceipt.DescribeHistory([liveRow],oldWorkspace);
+Require(liveRow.CustomerDelivery=="已选 1 · RAW 已复制 1","Recorded copy missing from current history calculation");
 var report=new{status="PASS",scope="Packaged Core API on real-source isolated copies; no ordinary Windows UI for boundary scenarios",
     workflowProjectId=album.WorkflowProjectId,coreSha256=Hash(typeof(SelectionRawIdentityResolver).Assembly.Location),
     checks=new{samePathReplacementRejected=true,renameResolvedByContent=true,offlineNotFound=true,onlineRestoredMatched=true,
         frozenOrdinaryVariantRemovedFromIndependentSession=true,confirmedSnapshotSurvivesReopen=true,
-        photographerActiveAndManualPreserved=true,originalWorkflowFilesUnchanged=true},
+        photographerActiveAndManualPreserved=true,originalWorkflowFilesUnchanged=true,
+        legacyMissingRawCopiesDefaultsEmpty=true,legacyHistoryDoesNotInventCopy=true,currentHistoryUsesMatchingReceipt=true},
     realWindowForTheseScenarios=false,customerPixelReexportAfterVariantDeletion=false};
 await File.WriteAllTextAsync(Path.Combine(probe,"BOUNDARY.json"),JsonSerializer.Serialize(report,new JsonSerializerOptions{WriteIndented=true}));
 Console.WriteLine("Packaged Core isolated real-RAW boundary verification: PASS");return 0;

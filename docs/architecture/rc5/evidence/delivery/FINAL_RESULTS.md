@@ -1,6 +1,50 @@
 # 正式候选同项目完整验收
 
-## 当前正式第二版：workflow04
+## 当前正式第三版：workflow06
+
+**PASS — 完整工作流及项目历史交付列。** 当前版本 `2.3.0+ef460de5740f22be916b6eda9e546b7580823d39`，EXE SHA-256 `f192386df6c65784937e23dd0b46c4ac768cd2560aa43a97c24a5e73c4e91fb2`，以本机release03/package.json逐项核包、服务及实际加载映像一致；第二版/首版记录保留在后文，不混用。
+
+最终通过case为`final/workflow06`（首次启动`2026-12-13T18:20:55.0679145Z`），唯一项目`c5008eeb-f055-4006-99da-8fb4bfb0bf7e`，相册`3dd6d66a-156d-483d-b95e-3807492ead68`。完整fresh→middle→grade→reopen→history-delivery五个普通进程均正常退出0。17项收片检查、实际客户HTTP、RAW定位复制、六个原生RGB16输出全像素、源摘要/项目链及确认/暗主/手选独立状态全部通过。
+
+### 历史展示与复制记录
+
+正常窗口实际DataGrid按列头和GridItem列号严格核：选片`1`、匹配文件`—`、已复制`—`、客户交付`已选 1 · RAW 已复制 1`；实际截图已目视查看。第二版0/0/0展示问题在第三版已闭环，当前历史展示为PASS。
+
+workspace新增RawCopies只读核对：恰一条，WorkflowProjectId、AlbumId、SelectionVersion=1、Revision=5、ConfirmedAtUtc和已选ImageIds精确匹配已锁定确认；重启再次复制未增重复收据；字段只有身份/版本/时间/图ID，无源或输出路径。原归档仍B=Matched/A=NotSelected。真实RAW副本摘要和记录内容交叉核验，记录不替代文件存在与内容验证。
+
+### 实测
+
+| 第三版阶段 | 峰私有内存 MiB | 工作集 MiB | 退出 |
+|---|---:|---:|---:|
+| fresh | 828.64 | OS峰861.17 | 0 |
+| middle | 520.34 | 采样峰449.91 | 0 |
+| grade | 1007.03 | OS峰1055.52 | 0 |
+| reopen | 807.55 | OS峰848.38 | 0 |
+| history-delivery | 832.32 | OS峰791.08 | 0 |
+
+客户首JPEG请求到RGB解码44.79 ms；送选墙钟11824.87 ms，自动化间隔7761.52 ms，扣除后4063.34 ms。其他独立任务与GPU采样并行，非独占基准，不根据单次数据声称优化幅度。GPU数据由主任务独立采样报告，本报告不虚构GPU利用率。
+
+### 原边界与旧项目核算
+
+第三版打包Core SHA `77bfb35f24238f169e72c523479acd21b381d39303c72c14495b0b3567ad24e3` 在独立`workflow06-boundary`副本重跑原8项真实RAW边界全部PASS：路径替换拒绝、改名匹配、离线NotFound/恢复Matched、普通送选版本从列表移除后独立会话重开确认快照不变、摄影师主版/手选保留、锁定原case文件SHA不变。仍不是这些边界的真实窗口验收，也未删除普通版本后重新导出成片。
+
+新增3项Core检查PASS：从独立快照省略RawCopies时默认空；旧快照历史计算明确“已选1·无复制记录”，不虚构已复制；当前完整匹配收据计算“已选1·RAW已复制1”。合计11项，见RELEASE03_BOUNDARY_CORE.json。
+
+### 保留workflow05失败现场
+
+workflow05完成收片/客户确认/同步后，在定位按钮由Ready转Busy时，driver线程池UIAutomation Invoke抛ElementNotEnabledException未捕获，Windows Application/.NET Runtime记录Driver.exe异常终止；产品25572没有崩溃，内存未超守卫。修的是验收驱动：允许核验命令先进入忙状态，重新等实际enabled定位按钮，并捕获UIA瞬态，未改src/tests或产品。workflow05不计完整通过，GPU原采样保留。
+
+随后逐一核grade创建UTC/EXE SHA、OpenDesktop原非输入桌面、EnumDesktopWindows专属PID，正常点击产品关闭窗口；产品日志记录退出、原PID不存在，未强杀。附加Process对象无法取ExitCode，cleanup回执记null，不冒充normal0。另开指定workflow06独立重跑并成功，未覆盖05。
+
+### 交付证据和剩余未验
+
+RELEASE03_WORKFLOW06*.json、middle/RELEASE03_WORKFLOW06_CAPTURE.json、RELEASE03_HISTORY*.json及RELEASE03_BOUNDARY_CORE.json为脱敏回执；RELEASE03_SCREENSHOTS.json仅含本机截图相对名/SHA。截图保留本机workflow06目录，原片/成片/邀请/DPAPI/完整UI清单不入仓。前两版证据未改写，未打开网页或浏览器。
+
+额外busy-close正常UI场景尚未取得可重复、安全的独立验收证据，不用Core或驱动模拟冒充通过；本轮不碰workflow06完成现场以追逐该结果。真实Chrome/手机及边界场景窗口级别仍保留未验。
+
+---
+
+## 正式第二版：workflow04（历史证据）
 
 **完整工作流PASS；项目历史统计展示PARTIAL。** 当前候选为 `2.3.0+1dd545efeae61ab9dc510e135d193922a65b6c48`，EXE SHA-256 `9887decc432e3e39febbc958e14be420a04cb8be3986ae71cc73a29ed2dc6611`。对应当前package.json；首版清单已由主任务移至first-build/package.json。下方workflow03是首版历史，不能替代第二版。
 

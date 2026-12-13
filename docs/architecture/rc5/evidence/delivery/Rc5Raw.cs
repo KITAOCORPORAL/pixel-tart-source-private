@@ -44,16 +44,22 @@ internal static partial class Driver
     {
         void Invoke(string id)
         {
-            var control=SelectionControl(id);ThreadPool.QueueUserWorkItem(_=>((InvokePattern)control.GetCurrentPattern(InvokePattern.Pattern)).Invoke());
+            var control=SelectionControl(id);ThreadPool.QueueUserWorkItem(_=>
+            {try{((InvokePattern)control.GetCurrentPattern(InvokePattern.Pattern)).Invoke();}
+             catch(Exception ex) when(ex is ElementNotEnabledException or ElementNotAvailableException){Log("RAW action transient: "+ex.GetType().Name);}});
         }
         Invoke("OnlineVerifyRaw");
+        // Verification disables all actions while hashing; do not capture a location button
+        // from the previous ready state before that queued command begins.
+        Thread.Sleep(500);
         var chosen=SelectionControl("OnlineLocateRaw",e=>
         {
             var parent=TreeWalker.ControlViewWalker.GetParent(e);
             return parent.FindAll(TreeScope.Descendants,Condition.TrueCondition).Cast<AutomationElement>()
                 .Any(x=>x.Current.Name.Contains("已按项目") || x.Current.Name.Contains("已核验手动"));
         });
-        ThreadPool.QueueUserWorkItem(_=>((InvokePattern)chosen.GetCurrentPattern(InvokePattern.Pattern)).Invoke());
+        ThreadPool.QueueUserWorkItem(_=>{try{((InvokePattern)chosen.GetCurrentPattern(InvokePattern.Pattern)).Invoke();}
+            catch(Exception ex) when(ex is ElementNotEnabledException or ElementNotAvailableException){Log("RAW location transient: "+ex.GetType().Name);}});
         PickRaw(SourcePath("B"));
         Until(()=>
         {
