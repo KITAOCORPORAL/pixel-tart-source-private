@@ -17,6 +17,11 @@ legacy=importlib.util.module_from_spec(spec);spec.loader.exec_module(legacy)
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def tsv(path):
     with path.open(encoding='utf-8-sig',newline='') as stream:return list(csv.DictReader(stream,delimiter='\t'))
+def write_tsv(path,fields,rows):
+    with path.open('w',encoding='utf-8',newline='') as stream:
+        writer=csv.DictWriter(stream,fieldnames=fields,delimiter='\t',quoting=csv.QUOTE_ALL,lineterminator='\n')
+        writer.writeheader()
+        for row in rows:writer.writerow({field:legacy.public(row.get(field,'')) for field in fields})
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
@@ -52,6 +57,9 @@ def main():
     coreRepeat=root/'core-independent/R53InteractionTests/run.trx'
     if coreRepeat.exists():
         supplements+=read(coreRepeat,'core-independent/R53InteractionTests','RAWSelectionAssistant.Tests')
+    diagnostic=root/'diagnostic-independent/run.trx'
+    if diagnostic.exists():
+        supplements+=read(diagnostic,'diagnostic-independent','RAWSelectionAssistant.WpfTests')
     # RC4 TSV names are already redacted. Normalize candidate names by the same
     # function before matching; keep every occurrence when redaction collides.
     normalized=set()
@@ -89,11 +97,11 @@ def main():
     args.output.mkdir(parents=True,exist_ok=False)
     (args.output/'summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     fields=['run','project','class','method','row_name','outcome','category','reason','source']
-    legacy.write_tsv(args.output/'candidate.tsv',fields,candidate)
-    legacy.write_tsv(args.output/'candidate-failures.tsv',fields,[r for r in candidate if r['outcome']!='Passed'])
-    legacy.write_tsv(args.output/'supplements.tsv',fields,supplements)
-    if governed:legacy.write_tsv(args.output/'governed-wpf.tsv',fields,governed)
-    legacy.write_tsv(args.output/'vs-rc4.tsv',list(comparison[0]),comparison)
+    write_tsv(args.output/'candidate.tsv',fields,candidate)
+    write_tsv(args.output/'candidate-failures.tsv',fields,[r for r in candidate if r['outcome']!='Passed'])
+    write_tsv(args.output/'supplements.tsv',fields,supplements)
+    if governed:write_tsv(args.output/'governed-wpf.tsv',fields,governed)
+    write_tsv(args.output/'vs-rc4.tsv',list(comparison[0]),comparison)
     print(json.dumps({key:summary[key] for key in ('status','sourceCommit','rc4','rc5','missing_rc4_rows','projects')},ensure_ascii=False))
 
 if __name__=='__main__':main()

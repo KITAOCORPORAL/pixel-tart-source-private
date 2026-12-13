@@ -1,0 +1,114 @@
+{
+  "SCHEDULER.json": {
+    "firstFrameMs": 184.5609,
+    "duringFrames": 16,
+    "total": 18,
+    "maxConcurrency": 1,
+    "last": 99,
+    "frames": [
+      {
+        "Rev": 1,
+        "Value": 0,
+        "Ms": 184.5609
+      },
+      {
+        "Rev": 7,
+        "Value": 6,
+        "Ms": 370.8476
+      },
+      {
+        "Rev": 13,
+        "Value": 12,
+        "Ms": 558.6094
+      },
+      {
+        "Rev": 19,
+        "Value": 18,
+        "Ms": 744.637
+      },
+      {
+        "Rev": 25,
+        "Value": 24,
+        "Ms": 931.1051
+      },
+      {
+        "Rev": 31,
+        "Value": 30,
+        "Ms": 1119.4617
+      },
+      {
+        "Rev": 37,
+        "Value": 36,
+        "Ms": 1308.3777
+      },
+      {
+        "Rev": 43,
+        "Value": 42,
+        "Ms": 1496.8267
+      },
+      {
+        "Rev": 49,
+        "Value": 48,
+        "Ms": 1683.768
+      },
+      {
+        "Rev": 55,
+        "Value": 54,
+        "Ms": 1870.8089
+      },
+      {
+        "Rev": 61,
+        "Value": 60,
+        "Ms": 2061.4396
+      },
+      {
+        "Rev": 66,
+        "Value": 65,
+        "Ms": 2249.4938
+      },
+      {
+        "Rev": 73,
+        "Value": 72,
+        "Ms": 2437.6542
+      },
+      {
+        "Rev": 79,
+        "Value": 78,
+        "Ms": 2626.0738
+      },
+      {
+        "Rev": 85,
+        "Value": 84,
+        "Ms": 2811.4724
+      },
+      {
+        "Rev": 91,
+        "Value": 90,
+        "Ms": 2999.6345
+      },
+      {
+        "Rev": 97,
+        "Value": 96,
+        "Ms": 3188.3003
+      },
+      {
+        "Rev": 100,
+        "Value": 99,
+        "Ms": 3377.5015
+      }
+    ],
+    "scope": "180ms reproducible worker under20ms continuous2s input; scheduler not physical pointer"
+  },
+  "COMPLEX_OVERLAY.json": {
+    "sourceWidth": 6000,
+    "sourceHeight": 4000,
+    "strokes": 20,
+    "points": 20000,
+    "firstFrameMs": 193.0812,
+    "duringFrames": 74,
+    "total": 75,
+    "last": 99,
+    "maxConcurrency": 1,
+    "scope": "Actual compiled mask sampler under continuous inputs; not physical pointer"
+  }
+}

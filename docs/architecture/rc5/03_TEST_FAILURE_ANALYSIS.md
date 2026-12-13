@@ -1,6 +1,41 @@
 # RC5 测试失败治理
 
-当前状态：专项已通过，正式候选冻结后的六工程全量待执行。不能将本文件当作 RC5 全仓通过报告。
+当前状态：**PARTIAL**。冻结源码 `3e16dd8c5065de0ae24c9664cbb08f8d80af23b5` 已完成六工程常规全量、完整隔离 WPF、原52项与R53补验；仍有失败，不能作为全仓通过报告。首轮环境清除错误另记为FAIL，后续修复后必须重新完整运行，不能覆盖本轮记录。
+
+## 正式首轮结果（final01）
+
+构建回执原始时间 `2026-12-13T16:54:51.5462942Z`；最后测试观察时间 `2026-12-14T01:23:36.8708785+08:00`。普通 Windows x64 Release，无诊断功能常量；产品与测试源码全程clean。所有构建/临时/运行输出均在独立大磁盘 artifacts 根。实际程序集SHA、原TRX SHA及逐条结果见 [final01/summary.json](evidence/tests/final01/summary.json)。
+
+|工程|PASS|FAIL|NotExecuted|
+|---|---:|---:|---:|
+|DocumentPrototype|1|0|0|
+|ModularHarness|14|0|0|
+|NativeAcceptance|19|0|1|
+|DPI|74|17|0|
+|Core|1848|16|24|
+|WPF 常规完整|1890|82|66|
+|六工程合计|3846|115|91|
+
+4052条与RC4逐条对账：25新增全部PASS、54旧FAIL→PASS、112旧FAIL仍FAIL、3旧PASS→FAIL、91原未运行保持；原用例0缺失。常规WPF耗672.67秒，治理main耗620.63秒，不把测试套件耗时当产品操作速度。
+
+第二套完整隔离WPF：**1903 PASS /69 FAIL /66 NotExecuted =2038**，与常规WPF用例多重集合完全相等，0漏项/0多项。普通与隔离各自保留，不能用独立PASS抹除普通FAIL。原52项历史全量FAIL/独立PASS本轮再次 **52/52 PASS**，见 [priority52.tsv](evidence/tests/final01/priority52.tsv)。company完整App5/5 PASS；收藏前两阶段和已用标记前两阶段通过，二者第三阶段原生重开/导出失败；HTTP六阶段缺服务/前置确认未通过。
+
+完整清单：[candidate-failures.tsv](evidence/tests/final01/candidate-failures.tsv)、[vs-rc4.tsv](evidence/tests/final01/vs-rc4.tsv)、[governed-wpf.tsv](evidence/tests/final01/governed-wpf.tsv)、[supplements.tsv](evidence/tests/final01/supplements.tsv)。TSV用QUOTE_ALL和LF，空值真实保留；原257分类所有列值经解析比较不变。
+
+### 新失败和复验
+
+- `StudioDesignSystemContractTests.FormalViewTypography_UsesNamedTokens`：新增 `CaptureReviewView.xaml` 有20/12/16/12四处数字字号，未使用命名字体token，实际UI治理缺口。
+- `InputRoutingHitTestSmokeTests.EscapeAndAutomationContracts_AreShellOwnedAndStable`：测试从第一个 `if (e.Key == Key.Escape)` 截到Ctrl+B，新增CaptureReview短分支使切片包含后续F11/全屏切换命令；实际主Escape块仍调用关闭协调器。属于源码切片假设失效，不能据此认定Escape执行了业务命令。
+- `EmbeddedAssetLibraryWpfTests.RealSplitterDragKeepsSideWidthBindingsAndCollapseRestoresTheDraggedWidths`：两套完整宿主均在原1秒拖动/绑定断言失败，独立新testhost原条件PASS，保留环境/生命周期待查，未放宽时间。
+- 治理套另有 `PhotographerTrialPageTests.NamesModesPreviewsAndHistoryUseActualProductState` 清理a.png文件占用失败，独立新testhost原条件PASS。文件锁有实际异常证据，仍未证明产品泄漏根因。
+
+### 首轮环境错误及修正
+
+本机PowerShell7.7调用 `[Environment]::SetEnvironmentVariable(name,$null)` 实际得到空字符串；.NET返回非null，子进程也保留空key。CMS测试用 `?? throw`，因此普通全量一条硬编码Canon衍生照片测试越过缺root检查并PASS，产物落本轮大磁盘 `build/bin/.../natural`。**这违背了本轮不读取该私人输入的边界，是执行器错误；不能宣称该轮安全隔离通过。** 未上传、未提交照片或派生像素，未改原件。原始结果与本错误完整保留。
+
+执行器已改为 `Remove-Item -LiteralPath Env:...` 真正删除，并断言CMS变量必须null；.NET及Python子进程均验证key不存在。随后4项独立诊断运行：splitter与Photographer两项PASS，两私人输入项都在get_Output缺root处FAIL，0Skip，未到文件读取。此修正不改变首轮普通成绩，末版必须完整重跑。
+
+R53固定原标准独立2/2 PASS：调度器首帧184.5609ms、复杂20k点蒙版首帧193.0812ms，最大并发均1，最终输入99；见 [r53-original-standard.json](evidence/tests/final01/r53-original-standard.json)。这些是真实采样器测试，未证明物理鼠标响应或产品性能改进。
 
 ## RC4 逐项核对
 
@@ -70,4 +105,4 @@ R53 原标准保持：20笔/20000点、512×342实际蒙版采样、20ms连续10
 
 ## 尚未关闭
 
-六工程最终全量、52项原WPF失败逐项复验、剩余旧UI合同判定、HTTP服务与原生文件对话框完整链路、真实照片/DPI产物/硬件不足项。任何缺项均保持 FAIL/PARTIAL/UNVERIFIED，不宣称全仓通过。
+末版修复后的六工程及完整隔离重跑、剩余旧UI合同判定、HTTP服务与原生文件对话框完整链路、真实照片/DPI产物/硬件不足项。首轮及52项复验已完成但不代表这些缺口关闭；任何缺项均保持 FAIL/PARTIAL/UNVERIFIED，不宣称全仓通过。

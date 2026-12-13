@@ -12,10 +12,10 @@ $Root=[IO.Path]::GetFullPath($Root)
 $build=Join-Path $Root 'build'
 $projects=@('PixelTart.DocumentPrototype.Tests','PixelTart.ModularHarness.Tests','PixelTart.NativeAcceptance','RAWSelectionAssistant.DpiTests','RAWSelectionAssistant.Tests','RAWSelectionAssistant.WpfTests')
 $original=@{}
-Get-ChildItem Env: | Where-Object {$_.Name -match '^(KITAO_|PIXEL_?TART)'} | ForEach-Object {$original[$_.Name]=$_.Value;[Environment]::SetEnvironmentVariable($_.Name,$null)}
+Get-ChildItem Env: | Where-Object {$_.Name -match '^(KITAO_|PIXEL_?TART)'} | ForEach-Object {$original[$_.Name]=$_.Value;Remove-Item -LiteralPath ('Env:'+$_.Name)}
 $original['TEMP']=$env:TEMP;$original['TMP']=$env:TMP
 function Set-Isolation([string]$directory){
- Get-ChildItem Env: | Where-Object {$_.Name -match '^(KITAO_|PIXEL_?TART)'} | ForEach-Object {[Environment]::SetEnvironmentVariable($_.Name,$null)}
+ Get-ChildItem Env: | Where-Object {$_.Name -match '^(KITAO_|PIXEL_?TART)'} | ForEach-Object {Remove-Item -LiteralPath ('Env:'+$_.Name)}
  $env:KITAO_TEST_RESOURCE_ROOT=$repo
  $env:PIXEL_TART_ISOLATED_RUNTIME='1'
  $env:PIXEL_TART_ISOLATED_RUNTIME_ROOT=Join-Path $directory 'runtime'
@@ -36,7 +36,8 @@ function Set-Outputs([string]$directory){
  }
  # Two CMS methods hard-code a private Canon derivative and check this root first.
  # Preserve their explicit missing-root failures without reading unapproved media.
- [Environment]::SetEnvironmentVariable('KITAO_CMS_CLOSURE',$null)
+ Remove-Item -LiteralPath Env:KITAO_CMS_CLOSURE -ErrorAction SilentlyContinue
+ if($null -ne [Environment]::GetEnvironmentVariable('KITAO_CMS_CLOSURE')){throw 'Private-input root must be absent, not empty.'}
  $env:KITAO_R53_INTERACTION=Join-Path $directory 'r53';New-Item -ItemType Directory -Path $env:KITAO_R53_INTERACTION -Force | Out-Null
 }
 function Run-Test([string]$project,[string]$directory,[string]$filter=''){
@@ -128,6 +129,6 @@ try{
   }
  }
 }finally{
- Get-ChildItem Env: | Where-Object {$_.Name -match '^(KITAO_|PIXEL_?TART)'} | ForEach-Object {[Environment]::SetEnvironmentVariable($_.Name,$null)}
+ Get-ChildItem Env: | Where-Object {$_.Name -match '^(KITAO_|PIXEL_?TART)'} | ForEach-Object {Remove-Item -LiteralPath ('Env:'+$_.Name)}
  foreach($pair in $original.GetEnumerator()){[Environment]::SetEnvironmentVariable($pair.Key,$pair.Value)}
 }

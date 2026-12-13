@@ -60,7 +60,7 @@ def main():
             'evidence':explanation, 'rc4_independent': ' | '.join(x['run']+':'+x['outcome'] for x in extra)})
     assert len(output)==257 and sum(x['outcome']=='Failed' for x in output)==166
     with (OUT/'rc4-classification.tsv').open('w',encoding='utf-8',newline='') as stream:
-        writer=csv.DictWriter(stream,fieldnames=list(output[0]),delimiter='\t');writer.writeheader();writer.writerows(output)
+        writer=csv.DictWriter(stream,fieldnames=list(output[0]),delimiter='\t',quoting=csv.QUOTE_ALL,lineterminator='\n');writer.writeheader();writer.writerows(output)
     summary={'rc4_failed':166,'rc4_skipped':91,'failed_groups':dict(collections.Counter(x['analysis_group'] for x in output if x['outcome']=='Failed')),
              'source_sha256':{str(p.relative_to(ROOT)).replace('\\','/'):hashlib.sha256(p.read_bytes()).hexdigest() for p in (SOURCE/'final01').glob('*.tsv')},
              'limitations':['A is a triage queue, not proof of a product defect.','Groups B/G remain provisional unless independently demonstrated.','Full-run FAIL and supplementary PASS remain separate.','D has no independently proved RC4 root cause; no file lock inferred from unrelated exception text.']}
