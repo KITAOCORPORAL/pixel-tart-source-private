@@ -13,6 +13,15 @@ namespace RAWSelectionAssistant.WpfTests;
 public sealed class TetherStartupPreferenceTests
 {
     [TestMethod]
+    public async Task InvalidPreferencePathDoesNotStrandTheWorkspaceWriter()
+    {
+        var store = new TetherWorkspacePreferenceStore("invalid\0name.json");
+        await Assert.ThrowsAsync<ArgumentException>(() => store.SaveAsync(new()));
+        using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(3));
+        Assert.AreEqual(new TetherWorkspacePreferences(), await store.LoadAsync(deadline.Token));
+    }
+
+    [TestMethod]
     public Task FirstLoadAndSaveWithoutSelectionOrGeneratedTemplateNeverReadVisualGroups()=>RunSta(async()=>
     {
         EnsureTestApplication();var directory=Directory.CreateTempSubdirectory("Kitao-startup-empty-").FullName;

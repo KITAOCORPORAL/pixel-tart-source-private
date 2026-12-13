@@ -25,13 +25,33 @@ public sealed class TetherWorkspacePreferenceStore(string? path = null)
     }
     public async Task SaveAsync(TetherWorkspacePreferences value, CancellationToken token = default)
     {
-        await _gate.WaitAsync(token); var full=Path.GetFullPath(_path); var temporary=full+"."+Guid.NewGuid().ToString("N")+".tmp";
+        token.ThrowIfCancellationRequested();
+        var full = Path.GetFullPath(_path);
+        var temporary = full + "." + Guid.NewGuid().ToString("N") + ".tmp";
+        var ownsTemporary = false;
+        await _gate.WaitAsync(token);
         try
         {
-            Directory.CreateDirectory(Path.GetDirectoryName(full)!); await using(var stream=new FileStream(temporary,FileMode.CreateNew,FileAccess.Write,FileShare.None))
-            { await JsonSerializer.SerializeAsync(stream,value with { InspectorWidth=Math.Clamp(value.InspectorWidth,320,480) },cancellationToken:token); await stream.FlushAsync(token); stream.Flush(true); }
-            File.Move(temporary,full,true);
+            Directory.CreateDirectory(Path.GetDirectoryName(full)!);
+            await using (var stream = new FileStream(temporary, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+            {
+                ownsTemporary = true;
+                await JsonSerializer.SerializeAsync(stream, value with { InspectorWidth = Math.Clamp(value.InspectorWidth, 320, 480) }, cancellationToken: token);
+                await stream.FlushAsync(token);
+                stream.Flush(true);
+            }
+            token.ThrowIfCancellationRequested();
+            File.Move(temporary, full, true);
+            ownsTemporary = false;
         }
-        finally { if(File.Exists(temporary))File.Delete(temporary); _gate.Release(); }
+        finally
+        {
+            try { if (ownsTemporary) File.Delete(temporary); }
+            catch (Exception error) when (error is IOException or UnauthorizedAccessException)
+            {
+                System.Diagnostics.Trace.TraceWarning("Preference stage cleanup deferred ({0}).", error.GetType().Name);
+            }
+            finally { _gate.Release(); }
+        }
     }
 }
