@@ -1,5 +1,48 @@
 # 正式候选同项目完整验收
 
+## 当前正式第二版：workflow04
+
+**完整工作流PASS；项目历史统计展示PARTIAL。** 当前候选为 `2.3.0+1dd545efeae61ab9dc510e135d193922a65b6c48`，EXE SHA-256 `9887decc432e3e39febbc958e14be420a04cb8be3986ae71cc73a29ed2dc6611`。对应当前package.json；首版清单已由主任务移至first-build/package.json。下方workflow03是首版历史，不能替代第二版。
+
+第二版使用全新`final/workflow04`，首次启动`2026-12-13T17:35:02.0996987Z`；唯一项目`be038f73-b2f2-4ec7-b378-b50bb853e0d1`，相册`bde4738d-4160-4a6d-a4c1-aac65d43dafc`。fresh→档期/策划两镜头/库/联机B与A/评分4+绿/面板A→B→A→grade送选/HTTP→RAW定位复制→暗主/确认亮版独立导出→reopen重复核对完整通过，无本轮失败重跑。17项收片核验、六个原生RGB16输出全像素、正式包与实际映像摘要均PASS；原archive B=Matched/A=NotSelected。四进程正常退出0；额外history-read独立正常窗口退出0，总计五个普通进程。
+
+| 第二版阶段 | 峰私有内存 MiB | 工作集 MiB | 退出 |
+|---|---:|---:|---:|
+| fresh | 812.70 | OS峰862.48 | 0 |
+| middle | 528.38 | 采样峰441.77 | 0 |
+| grade | 998.62 | OS峰1059.39 | 0 |
+| reopen | 874.92 | OS峰894.07 | 0 |
+| history-read | 888.94 | OS峰822.64 | 0 |
+
+客户首JPEG请求到RGB解码70.40 ms，送选墙钟9302.25 ms、自动化间隔5396.50 ms、扣除后3905.75 ms。其他独立测试仍并行，此单次测量不代表独占硬件基准或性能改进幅度。
+
+### 新增项目历史与数据流检查
+
+真实窗口只导航“项目历史”、读取表格并截图，不执行打开/归档/删除。唯一项目名实际可见。随后只读SQLite事务核对Projects唯一ID、未归档、创建/更新时间、原来源目录、SelectionInputs一条、对应相册、档期和策划项目均一致；数据库完整性通过。
+
+**展示缺口PARTIAL：** 项目历史行的“选片/匹配文件/已复制”仍各为0，虽然数据库已有客户选片输入1条且独立RAW交付已复制1张。该行沿用旧工作区计数，不能表达新在线选片/独立交付进度。本轮只报告，不改产品；不把“项目可见”提升为“历史统计完整”。
+
+A/B各自核原片FRAME.ARW→看守SHOT_A/B.ARW→Tether桥接SourceContentHash→AssetItems.ContentHash→暗室Target.SourceHash→送选RawSource.SourceHash全部一致，所有业务关系均归同原项目/档期。不同TetherAssetId、素材库AssetId和StudioTargetId保留各自身份，仅以摘要证明源内容相同，不混为同一个资产ID。详见RELEASE02_HISTORY_CHAIN.json。
+
+### 补充边界验证，仅打包Core
+
+workflow04原片、workspace和工作文件先后SHA一致。另建`final/workflow04-boundary`副本，使用第二版实际Core SHA `c2e8b37c8e29d8db8a516c8ecde94ae794c79fd3032726ab3b911cdc8d7df9d7`，未修改原case或src/tests：
+
+| 场景 | 实际结果 | 验证层级 |
+|---|---|---|
+| 同一路径B内容替换为A | NotFound，显式定位拒绝不同摘要 | 打包Core+真实RAW副本；无普通窗口 |
+| B移动改名为RENAMED.ARW | 按摘要Matched | 打包Core+真实RAW副本；无普通窗口 |
+| 原片离线再恢复 | 离线NotFound，恢复Matched | 打包Core+真实RAW副本；无普通窗口 |
+| 移除普通列表中曾送选的编辑版本 | 独立会话保存/重开后冻结确认快照不变，后续暗主和手选保留 | 打包Core序列化真实会话副本；未通过UI删除、未在删除后重新导出成片 |
+
+RELEASE02_BOUNDARY_CORE.json明确`realWindowForTheseScenarios=false`、`customerPixelReexportAfterVariantDeletion=false`，不冒充UI或像素再导出通过。
+
+正式第二版证据为RELEASE02_WORKFLOW04*.json、middle/RELEASE02_WORKFLOW04_CAPTURE.json、RELEASE02_HISTORY*.json及RELEASE02_BOUNDARY_CORE.json。截图只留本机，RELEASE02_SCREENSHOTS.json提供相对文件名/SHA。真实项目历史截图已目视查看，确认上述0计数展示缺口；网页与浏览器未打开，真实Chrome/手机仍未验。
+
+---
+
+## 首版：workflow03（历史证据）
+
 **PASS — workflow03**。普通Windows x64候选版本 `2.3.0+3e16dd8c5065de0ae24c9664cbb08f8d80af23b5`；EXE SHA-256 `be0d51a2795b8fab876eff868d7ed59a30b7c7a9651ca09ce695ac4961213e62`。Desktop/Core/AssetLibrary/服务逐文件与package.json匹配，grade实际加载映像也核对一致。未改产品或tests。
 
 独立新case `final/workflow03`，只用非输入私有桌面；项目 `9bf6b543-1dbb-4d80-aeca-a23908e1c30c` 从fresh贯穿档期、策划、联机、选片、交付与重启，无替代项目。时间沿用实际ISO offset：首次启动 `2026-12-13T17:05:51.1816476Z`，最后正常关闭按钮 `2026-12-13T17:13:22.5012449+00:00`。

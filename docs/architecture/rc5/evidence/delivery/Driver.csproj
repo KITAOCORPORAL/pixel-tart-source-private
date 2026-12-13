@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup><OutputType>WinExe</OutputType><TargetFramework>net10.0-windows</TargetFramework><UseWPF>true</UseWPF><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
   <ItemGroup>
+    <Compile Remove="BoundaryProbe.cs" />
     <Compile Include="../../../../validation/company-sony-raw-delivery-20261209/desktop/Keys.cs" />
     <Compile Include="../../../../validation/company-sony-raw-delivery-20261209/desktop/Upper.cs" />
     <Compile Include="../../../../validation/company-sony-raw-delivery-20261209/desktop/CompositionJpeg.cs" />

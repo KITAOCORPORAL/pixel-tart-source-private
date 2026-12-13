@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "workflowProjectId": "be038f73-b2f2-4ec7-b378-b50bb853e0d1",
+  "albumId": "bde4738d-4160-4a6d-a4c1-aac65d43dafc",
+  "projectHistory": {
+    "projectCount": 1,
+    "active": true,
+    "projectName": "索尼 RAW 普通入口实拍交付",
+    "createdAt": "2026-12-13T17:35:05.8474712+00:00",
+    "updatedAt": "2026-12-13T17:40:27.1115737+00:00",
+    "sourceDirectories": 1,
+    "customerSelectionInputs": 1,
+    "sourceRootPreserved": true,
+    "bookingCount": 1,
+    "originalProjectAndAlbumRelation": true,
+    "databaseIntegrity": true
+  },
+  "historyUi": {
+    "projectVisible": true,
+    "status": "PARTIAL",
+    "legacyCountersShowZero": true,
+    "customerInputCount": 1,
+    "verifiedRawDeliveryCount": 1,
+    "limitation": "Legacy history row counters do not report the separate online-selection RAW delivery workflow"
+  },
+  "rawContentJoins": [
+    {
+      "role": "A",
+      "sourceSha256": "e5737fc8debb5ddea8d557de050565f3516635e093d246450ea2b3d1a27947a3",
+      "tetherAssetId": "a8dee166-c853-4770-92c9-778d3aac97a6",
+      "libraryAssetId": "823f5cb1-0152-4398-bf51-ccfec9c97d03",
+      "studioTargetId": "7c64693b-37d4-4d44-be85-4797ef5e43c7",
+      "projectId": "be038f73-b2f2-4ec7-b378-b50bb853e0d1",
+      "sourceAndWatchAndLibraryAndStudioAgree": true
+    },
+    {
+      "role": "B",
+      "sourceSha256": "5f1f9b5b7899d983042ca038e7718b4ef6bb9d0f54ce05c15b66bf86316c02dd",
+      "tetherAssetId": "fdf6c4ae-f5cb-420b-bdbe-2dac0fddedb0",
+      "libraryAssetId": "3c0cfd8f-2477-416a-b553-a08c9673a43e",
+      "studioTargetId": "b8c5d1fe-9c27-4547-91a6-19410ce926a6",
+      "projectId": "be038f73-b2f2-4ec7-b378-b50bb853e0d1",
+      "sourceAndWatchAndLibraryAndStudioAgree": true
+    }
+  ],
+  "libraryCaptureAndStudioIdentityNotConflated": true
+}
