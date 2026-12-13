@@ -136,6 +136,43 @@ public sealed class Version210TaskEngineTests
         using var temp=new TempDirectory();var scheduler=new ConservativeTaskScheduler();var first=Definition("one") with{InputSnapshot=$"write-source:{temp.Path}"};var second=Definition("two") with{InputSnapshot=$"write-source:{temp.Path}"};var lease=await scheduler.AcquireAsync(first,CancellationToken.None);var waiting=scheduler.AcquireAsync(second,CancellationToken.None);await Task.Delay(50);Assert.IsFalse(waiting.IsCompleted);lease.Dispose();using var secondLease=await waiting;
     }
 
+    [TestMethod]
+    public async Task QueuedBridgeCancellationSettlesWithoutRunningTheDelegate()
+    {
+        var bridge = new TaskOperationBridge();
+        var release = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        using var setup = await SetupAsync(bridge, new DelegateTaskHandler("hold", async (_, token) =>
+        {
+            await release.Task.WaitAsync(token);
+            return TaskExecutionResult.Completed(TaskResultSummary.Empty);
+        }));
+        bridge.Attach(setup.Engine);
+        var hold = Definition("hold") with { InputSnapshot = "write-root:held" };
+        await setup.Engine.EnqueueAsync(hold);
+        await WaitForAsync(setup.Repository, hold.Id, TaskLifecycleState.Running);
+        try
+        {
+            var invoked = false;
+            var queued = bridge.RunAsync("queued", (_, _) =>
+            {
+                invoked = true;
+                return Task.FromResult(TaskResultSummary.Empty);
+            }, inputSnapshot: hold.InputSnapshot);
+            await WaitUntilAsync(() => Task.FromResult(setup.Engine.Current.Any(x => x.DisplayName == "queued")));
+            var id = setup.Engine.Current.Single(x => x.DisplayName == "queued").TaskId;
+            await setup.Engine.CancelAsync(id);
+            await setup.Engine.WaitForCompletionAsync(id);
+            await Assert.ThrowsAsync<OperationCanceledException>(() => queued.WaitAsync(TimeSpan.FromSeconds(3)));
+            Assert.IsFalse(invoked);
+            Assert.AreEqual(TaskLifecycleState.Cancelled, (await setup.Repository.GetAsync(id))!.State);
+        }
+        finally
+        {
+            release.TrySetResult();
+            await setup.Engine.WaitForCompletionAsync(hold.Id);
+        }
+    }
+
     private static TaskDefinition Definition(string type,int retries=3)=>new(Guid.NewGuid(),null,type,type,"",null,DateTimeOffset.UtcNow,TaskPriority.Normal,retries);
     private static async Task<TestSetup> SetupAsync(params ITaskHandler[] handlers){var temp=new TempDirectory();var db=new PixelTartDatabase(temp.Combine("db.sqlite"));await new DatabaseMigrator(db,new DatabaseBackupService(db,temp.Combine("backups"))).MigrateAsync();var repository=new SqliteTaskRepository(db);var audit=new AuditLogService(db);var notification=new NotificationCenter(db,TimeSpan.Zero);var engine=new TaskEngine(repository,new ConservativeTaskScheduler(),handlers.Length==0?[new DelegateTaskHandler("noop",(_,_)=>Task.FromResult(TaskExecutionResult.Completed(TaskResultSummary.Empty)))]:handlers,audit,notification,TimeSpan.Zero);return new(temp,repository,audit,engine);}
     private static async Task<TaskRuntimeState> WaitForAsync(ITaskRepository repository,Guid id,TaskLifecycleState state){TaskRuntimeState? current=null;for(var i=0;i<200;i++){current=await repository.GetAsync(id);if(current?.State==state)return current;await Task.Delay(20);}Assert.Fail($"Expected {state}, actual {current?.State}");return null!;}

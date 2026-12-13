@@ -18,12 +18,34 @@ public sealed class TaskOperationBridge : ITaskHandler
         var id = Guid.NewGuid();
         var pending = new PendingOperation(operation, SynchronizationContext.Current);
         if (!_operations.TryAdd(id, pending)) throw new InvalidOperationException("Duplicate task id.");
-        _operationOrder.Enqueue(id);
-        while (_operationOrder.Count > 200 && _operationOrder.TryDequeue(out var expired)) _operations.TryRemove(expired, out _);
         var definition = new TaskDefinition(id, projectId, TaskType, displayName, inputSnapshot, null, DateTimeOffset.UtcNow);
-        await engine.EnqueueAsync(definition, cancellationToken);
-        await pending.Completion.Task.WaitAsync(cancellationToken);
-        await engine.WaitForCompletionAsync(id, CancellationToken.None).ConfigureAwait(false);
+        try { await engine.EnqueueAsync(definition, cancellationToken); }
+        catch { _operations.TryRemove(id, out _); throw; }
+        try
+        {
+            // A cancelled scheduler lease never invokes ExecuteAsync. The engine is the
+            // completion authority, including when a queued operation did not start.
+            try { await engine.WaitForCompletionAsync(id, cancellationToken).ConfigureAwait(false); }
+            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+            {
+                await engine.CancelAsync(id, CancellationToken.None).ConfigureAwait(false);
+                await engine.WaitForCompletionAsync(id, CancellationToken.None).ConfigureAwait(false);
+            }
+            if (!pending.Completion.Task.IsCompleted)
+            {
+                var snapshot = engine.Current.FirstOrDefault(x => x.TaskId == id);
+                if (snapshot?.State == TaskLifecycleState.Cancelled) throw new OperationCanceledException();
+                throw new InvalidOperationException(snapshot?.ErrorMessage ?? "任务未开始执行。");
+            }
+            await pending.Completion.Task.ConfigureAwait(false);
+            cancellationToken.ThrowIfCancellationRequested();
+        }
+        finally
+        {
+            // Retain completed delegates for retry without evicting queued ones.
+            _operationOrder.Enqueue(id);
+            while (_operationOrder.Count > 200 && _operationOrder.TryDequeue(out var expired)) _operations.TryRemove(expired, out _);
+        }
         return id;
     }
 
