@@ -60,20 +60,40 @@ public sealed partial class SqliteProjectRepository(IPixelTartDatabase database)
     public async Task<IReadOnlyList<PhotoProjectRecord>> ListAsync(CancellationToken cancellationToken = default)
     {
         await using var connection = await database.OpenConnectionAsync(cancellationToken: cancellationToken).ConfigureAwait(false);
+        // Keep parent and child reads on one snapshot while closing each reader
+        // before opening the next. SQLite async APIs do not move work off-thread.
+        await using var transaction = connection.BeginTransaction(deferred: true);
         var projects = new List<PhotoProjectRecord>();
         await using var command = connection.CreateCommand();
+        command.Transaction = transaction;
         command.CommandText = "SELECT Id,Name,ProjectType,WorkflowState,RootPath,CreatedAt,UpdatedAt,SourceOnlineSelectionProjectId FROM Projects WHERE IsArchived=0 ORDER BY UpdatedAt DESC;";
         await using var reader = await command.ExecuteReaderAsync(cancellationToken).ConfigureAwait(false);
         while (await reader.ReadAsync(cancellationToken).ConfigureAwait(false))
         {
             projects.Add(new PhotoProjectRecord { SourceOnlineSelectionProjectId = reader.IsDBNull(7) ? null : Guid.Parse(reader.GetString(7)), Id = Guid.Parse(reader.GetString(0)), Name = reader.GetString(1), Category = Enum.TryParse<CollectionCategory>(reader.GetString(2), out var category) ? category : CollectionCategory.JpegAndRaw, Status = Enum.TryParse<PhotoProjectStatus>(reader.GetString(3), out var status) ? status : PhotoProjectStatus.Draft, OutputDirectory = reader.IsDBNull(4) ? string.Empty : reader.GetString(4), CreatedAt = DateTimeOffset.Parse(reader.GetString(5)), UpdatedAt = DateTimeOffset.Parse(reader.GetString(6)) });
         }
-        foreach (var project in projects)
+        // Hydrate only the visible projects in two set queries. Preparing two
+        // commands/readers per project blocks the caller for large histories.
+        // The project list remains authoritative: a concurrent archive/create
+        // cannot append a different project during child hydration.
+        if (projects.Count == 0) return projects;
+        var byId = projects.ToDictionary(project => project.Id);
+        await reader.DisposeAsync().ConfigureAwait(false);
+        await using (var source = connection.CreateCommand())
         {
-            await using var source = connection.CreateCommand(); source.CommandText = "SELECT Path FROM ProjectSources WHERE ProjectId=$project ORDER BY Priority;"; source.Parameters.AddWithValue("$project", project.Id.ToString("D"));
-            await using var sourceReader = await source.ExecuteReaderAsync(cancellationToken).ConfigureAwait(false); while (await sourceReader.ReadAsync(cancellationToken).ConfigureAwait(false)) project.SourceDirectories.Add(sourceReader.GetString(0));
-            await using var input = connection.CreateCommand(); input.CommandText = "SELECT OriginalInput FROM SelectionInputs WHERE ProjectId=$project ORDER BY CreatedAt;"; input.Parameters.AddWithValue("$project", project.Id.ToString("D"));
-            await using var inputReader = await input.ExecuteReaderAsync(cancellationToken).ConfigureAwait(false); while (await inputReader.ReadAsync(cancellationToken).ConfigureAwait(false)) project.SelectionInputs.Add(inputReader.GetString(0));
+            source.Transaction = transaction;
+            source.CommandText = "SELECT s.ProjectId,s.Path FROM ProjectSources s INNER JOIN Projects p ON p.Id=s.ProjectId WHERE p.IsArchived=0 ORDER BY s.ProjectId,s.Priority;";
+            await using var sourceReader = await source.ExecuteReaderAsync(cancellationToken).ConfigureAwait(false);
+            while (await sourceReader.ReadAsync(cancellationToken).ConfigureAwait(false))
+                if (byId.TryGetValue(Guid.Parse(sourceReader.GetString(0)), out var project)) project.SourceDirectories.Add(sourceReader.GetString(1));
+        }
+        await using (var input = connection.CreateCommand())
+        {
+            input.Transaction = transaction;
+            input.CommandText = "SELECT s.ProjectId,s.OriginalInput FROM SelectionInputs s INNER JOIN Projects p ON p.Id=s.ProjectId WHERE p.IsArchived=0 ORDER BY s.ProjectId,s.CreatedAt;";
+            await using var inputReader = await input.ExecuteReaderAsync(cancellationToken).ConfigureAwait(false);
+            while (await inputReader.ReadAsync(cancellationToken).ConfigureAwait(false))
+                if (byId.TryGetValue(Guid.Parse(inputReader.GetString(0)), out var project)) project.SelectionInputs.Add(inputReader.GetString(1));
         }
         return projects;
     }
