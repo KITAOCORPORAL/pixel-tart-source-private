@@ -149,25 +149,44 @@ public sealed class BookingReminderScheduler(
     private readonly TimeProvider _timeProvider = timeProvider ?? TimeProvider.System;
     private readonly TimeSpan _interval = interval ?? TimeSpan.FromSeconds(60);
     private readonly SemaphoreSlim _gate = new(1, 1);
+    private readonly object _lifecycleSync = new();
     private ITimer? _timer;
     private DateTimeOffset _lastCheckUtc;
     private bool _disposed;
     private bool _subscribed;
+    private bool _stopped;
+    private long _generation;
+    private Task? _stopTask;
+    private Task? _disposeTask;
 
     public bool IsRunning => _timer is not null;
 
     public async Task StartAsync(CancellationToken cancellationToken = default)
     {
-        if (_disposed) throw new ObjectDisposedException(nameof(BookingReminderScheduler));
-        if (IsRunning) return;
-        if (!_subscribed && bookingService is IBookingChangeNotifier notifier)
+        Task? previousStop;
+        lock (_lifecycleSync) previousStop = _stopTask;
+        if (previousStop is not null) await previousStop.WaitAsync(cancellationToken).ConfigureAwait(false);
+        long generation;
+        lock (_lifecycleSync)
         {
-            notifier.BookingChanged += BookingChanged;
-            _subscribed = true;
+            if (_disposed) throw new ObjectDisposedException(nameof(BookingReminderScheduler));
+            if (IsRunning) return;
+            _stopped = false;
+            _stopTask = null;
+            generation = ++_generation;
+            if (!_subscribed && bookingService is IBookingChangeNotifier notifier)
+            {
+                notifier.BookingChanged += BookingChanged;
+                _subscribed = true;
+            }
         }
         await ProcessMissedAsync(cancellationToken).ConfigureAwait(false);
-        _lastCheckUtc = _timeProvider.GetUtcNow();
-        _timer = _timeProvider.CreateTimer(_ => _ = CheckDueSafelyAsync(), null, _interval, _interval);
+        lock (_lifecycleSync)
+        {
+            if (_disposed || _stopped || generation != _generation) return;
+            _lastCheckUtc = _timeProvider.GetUtcNow();
+            _timer = _timeProvider.CreateTimer(_ => _ = CheckDueSafelyAsync(), null, _interval, _interval);
+        }
     }
 
     public Task RefreshAsync(CancellationToken cancellationToken = default) => CheckDueAsync(cancellationToken);
@@ -189,27 +208,56 @@ public sealed class BookingReminderScheduler(
 
     public Task StopAsync(CancellationToken cancellationToken = default)
     {
-        _timer?.Dispose();
-        _timer = null;
-        if (_subscribed && bookingService is IBookingChangeNotifier notifier)
+        Task stopping;
+        lock (_lifecycleSync)
         {
-            notifier.BookingChanged -= BookingChanged;
-            _subscribed = false;
+            if (_stopTask is null)
+            {
+                _stopped = true;
+                _generation++;
+                _timer?.Dispose();
+                _timer = null;
+                if (_subscribed && bookingService is IBookingChangeNotifier notifier)
+                {
+                    notifier.BookingChanged -= BookingChanged;
+                    _subscribed = false;
+                }
+                _stopTask = DrainAsync();
+            }
+            stopping = _stopTask;
         }
-        return Task.CompletedTask;
+        // Cancelling a caller's wait must not release resources underneath the worker.
+        return cancellationToken.CanBeCanceled ? stopping.WaitAsync(cancellationToken) : stopping;
     }
 
-    public async ValueTask DisposeAsync()
+    private async Task DrainAsync()
     {
-        if (_disposed) return;
-        _disposed = true;
+        await _gate.WaitAsync().ConfigureAwait(false);
+        _gate.Release();
+    }
+
+    public ValueTask DisposeAsync()
+    {
+        lock (_lifecycleSync)
+        {
+            _disposed = true;
+            return new(_disposeTask ??= DisposeCoreAsync());
+        }
+    }
+
+    private async Task DisposeCoreAsync()
+    {
         await StopAsync().ConfigureAwait(false);
-        _gate.Dispose();
+        lock (_lifecycleSync) _gate.Dispose();
     }
 
     private async Task ProcessRangeAsync(DateTimeOffset from, DateTimeOffset until, DateTimeOffset activeAt, bool missed, CancellationToken cancellationToken)
     {
-        if (!await _gate.WaitAsync(0, cancellationToken).ConfigureAwait(false)) return;
+        lock (_lifecycleSync)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            if (_stopped || _disposed || !_gate.Wait(0, cancellationToken)) return;
+        }
         try
         {
             while (true)
