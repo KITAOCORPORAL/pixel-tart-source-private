@@ -1,0 +1,33 @@
+{
+  "status": "PASS-static-plan",
+  "scope": "RC4 identity plan; no RC5 execution implied",
+  "rc4_wpf_total": 2036,
+  "rc4_main_rows": 1939,
+  "rc4_complete_special_class_rows": 97,
+  "classes": {
+    "ColorToolsFilmWorkflowTests": 2,
+    "CanvasFavoriteAppAcceptanceTests": 12,
+    "WorkspaceSaveRecoveryTests": 8,
+    "PlanningCanvasConsistencyTests": 17,
+    "R54HomeDesignFixTests": 2,
+    "R53CmsClosureTests": 15,
+    "PlanningSummaryCanvasSnapshotTests": 9,
+    "CanvasPhotoPreviewTests": 14,
+    "CompanyCanvasWorkflowTests": 5,
+    "R54DevelopedStageTests": 3,
+    "LightTableWorkflowTests": 6,
+    "R54StageLayoutTests": 2,
+    "LighttableReclaimTests": 2
+  },
+  "runtime_chains": [
+    "company",
+    "favorite",
+    "usage",
+    "http"
+  ],
+  "constraints": [
+    "Every special class is executed in full; reopen methods separate process.",
+    "Two private-input methods execute missing-root failure rather than opening private samples.",
+    "Final TRX multiset, not this static check, determines real completeness."
+  ]
+}

@@ -55,6 +55,8 @@ R53 原标准保持：20笔/20000点、512×342实际蒙版采样、20ms连续10
 
 另保留第二套完整 WPF 成绩：普通用例一个宿主，全部特殊类完整分组，跨进程阶段各自新 testhost；收藏、已用角标、HTTP链分别有新运行数据根。汇总器必须证明与普通全量用例多重集合完全相等（含重复数据行、无漏项/多项），否则不能把它叫完整全量。两套成绩并列，不替代原始失败。
 
+资源边界：`R53CmsClosureTests` 两方法 `NaturalDerivativeJpegAndExportTimingRetainsIndependentSamples` / `ActualManagedUserExportCommandTotalsAndEncodedToolGamutBoundaries` 硬编码一个已存在的私人 Canon 衍生照片。当前许可为上一轮两份 Sony RAW 和可分发素材，不自动扩展至该照片。普通全量不提供 CMS 根；隔离套把这两项在未提供 CMS 根的新进程实际运行，保留其原显式资料不足 FAIL，其他 CMS 用例获得专用根。没有跳过或删除这两项，也没有替换照片制造通过。52 条历史独立通过用例均有自有合成夹具，不依赖该私人输入。
+
 [summarize.py](evidence/tests/summarize.py) 检查六工程必需结果、计数完整性、未知 outcome、RC4用例缺失与新增，按多重集合生成逐条对照。原 FAIL 与补验 PASS 不合并成通过。
 
 ## 官方依据

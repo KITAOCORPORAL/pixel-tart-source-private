@@ -34,6 +34,9 @@ function Set-Outputs([string]$directory){
   $out=Join-Path $directory $pair.Key;New-Item -ItemType Directory -Path $out -Force | Out-Null
   [Environment]::SetEnvironmentVariable($pair.Value,$out)
  }
+ # Two CMS methods hard-code a private Canon derivative and check this root first.
+ # Preserve their explicit missing-root failures without reading unapproved media.
+ [Environment]::SetEnvironmentVariable('KITAO_CMS_CLOSURE',$null)
  $env:KITAO_R53_INTERACTION=Join-Path $directory 'r53';New-Item -ItemType Directory -Path $env:KITAO_R53_INTERACTION -Force | Out-Null
 }
 function Run-Test([string]$project,[string]$directory,[string]$filter=''){
@@ -94,11 +97,17 @@ try{
    if($name -in @('CanvasFavoriteAppAcceptanceTests','CompanyCanvasWorkflowTests')){continue}
    $dir=Join-Path $Root "isolated/$name";Set-Isolation $dir;Set-Outputs (Join-Path $dir 'outputs')
    $filter="FullyQualifiedName~.$name."
+   if($name -eq 'R53CmsClosureTests'){
+    $privateMethods='FullyQualifiedName~NaturalDerivativeJpegAndExportTimingRetainsIndependentSamples|FullyQualifiedName~ActualManagedUserExportCommandTotalsAndEncodedToolGamutBoundaries'
+    Run-Test 'RAWSelectionAssistant.WpfTests' (Join-Path $dir 'private-input-blocked') $privateMethods
+    $env:KITAO_CMS_CLOSURE=Join-Path $dir 'outputs/R53CmsClosureTests'
+    $filter+='&FullyQualifiedName!~NaturalDerivativeJpegAndExportTimingRetainsIndependentSamples&FullyQualifiedName!~ActualManagedUserExportCommandTotalsAndEncodedToolGamutBoundaries'
+   }
    if($reopen.ContainsKey($name)){
     Run-Test 'RAWSelectionAssistant.WpfTests' (Join-Path $dir 'pass0') "$filter&FullyQualifiedName!~$($reopen[$name])"
     if($name -eq 'R53CmsClosureTests'){$env:KITAO_CMS_REOPEN_SESSION=Get-ChildItem (Join-Path $dir 'outputs') -Filter workflow.ptstudio.json -Recurse | Select-Object -First 1 -ExpandProperty FullName}
     if($name -eq 'ColorToolsFilmWorkflowTests'){$prior=Get-ChildItem (Join-Path $dir 'outputs') -Filter 'wide-tools.ptstudio.json' -Recurse | Select-Object -First 1;if($prior){$env:KITAO_COLOR_TOOLS_REOPEN=$prior.DirectoryName}}
-    Run-Test 'RAWSelectionAssistant.WpfTests' (Join-Path $dir 'pass1') "$filter$($reopen[$name])"
+    Run-Test 'RAWSelectionAssistant.WpfTests' (Join-Path $dir 'pass1') "FullyQualifiedName~.$name.$($reopen[$name])"
    }else{Run-Test 'RAWSelectionAssistant.WpfTests' (Join-Path $dir 'pass0') $filter}
   }
   $groups=@(
