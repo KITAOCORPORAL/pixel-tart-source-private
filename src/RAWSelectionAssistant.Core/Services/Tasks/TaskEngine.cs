@@ -13,6 +13,63 @@ public sealed class TaskEngine : ITaskEngine, ITaskCompletionStateProvider
     private readonly ConcurrentDictionary<Guid, ExecutionControl> _controls = new();
     private readonly ConcurrentDictionary<Guid, TaskProgressSnapshot> _snapshots = new();
     private readonly TimeSpan _progressThrottle;
+    private readonly object _lifetime = new();
+    private readonly HashSet<ExecutionControl> _active = [];
+    private readonly TaskCompletionSource _admissionsSettled = new(TaskCreationOptions.RunContinuationsAsynchronously);
+    private int _admissions;
+    private Task? _stop;
+
+    public Task StopAsync()
+    {
+        lock (_lifetime)
+        {
+            if (_stop is not null) return _stop;
+            if (_admissions == 0) _admissionsSettled.TrySetResult();
+            return _stop = DrainAsync();
+        }
+    }
+
+    private async Task DrainAsync()
+    {
+        // Never run cancellation callbacks while holding the admission lock, even
+        // when no enqueue is currently between its first DB write and Start.
+        await _admissionsSettled.Task.ConfigureAwait(ConfigureAwaitOptions.ForceYielding);
+        ExecutionControl[] active;
+        lock (_lifetime) active = _active.ToArray();
+        var cancellations = active.Select(control => control.Cancellation.CancelAsync()).ToArray();
+        await Task.WhenAll(cancellations.Concat(active.Select(control => control.Execution!))).ConfigureAwait(false);
+    }
+
+    private Admission Admit()
+    {
+        lock (_lifetime)
+        {
+            if (_stop is not null) throw new InvalidOperationException("任务中心正在关闭，无法启动新任务。");
+            ++_admissions;
+            return new Admission(this);
+        }
+    }
+
+    private sealed class Admission(TaskEngine engine) : IDisposable
+    {
+        public void Dispose()
+        {
+            lock (engine._lifetime)
+            {
+                if (--engine._admissions == 0 && engine._stop is not null) engine._admissionsSettled.TrySetResult();
+            }
+        }
+    }
+
+    private async Task RunTrackedAsync(ExecutionControl control)
+    {
+        // Track the actual attempt, including an older attempt finishing its audit
+        // after a retry has replaced the task-id lookup.
+        lock (_lifetime) _active.Add(control);
+        try { await RunAsync(control).ConfigureAwait(false); }
+        finally { lock (_lifetime) _active.Remove(control); }
+    }
+
 
     public TaskEngine(ITaskRepository repository, ITaskScheduler scheduler, IEnumerable<ITaskHandler> handlers, IAuditLogService auditLog, INotificationCenter notifications, TimeSpan? progressThrottle = null)
     {
@@ -29,6 +86,7 @@ public sealed class TaskEngine : ITaskEngine, ITaskCompletionStateProvider
 
     public async Task<Guid> EnqueueAsync(TaskDefinition definition, CancellationToken cancellationToken = default)
     {
+        using var admission = Admit();
         if (!_handlers.ContainsKey(definition.Type)) throw new InvalidOperationException($"No task handler is registered for '{definition.Type}'.");
         var runtime = new TaskRuntimeState { Definition = definition };
         await _repository.SaveAsync(runtime, cancellationToken).ConfigureAwait(false);
@@ -36,7 +94,7 @@ public sealed class TaskEngine : ITaskEngine, ITaskCompletionStateProvider
         Publish(runtime, force: true);
         var control = new ExecutionControl(runtime);
         if (!_controls.TryAdd(definition.Id, control)) throw new InvalidOperationException("Task id already exists.");
-        control.Execution = RunAsync(control);
+        control.Execution = RunTrackedAsync(control);
         return definition.Id;
     }
 
@@ -77,6 +135,7 @@ public sealed class TaskEngine : ITaskEngine, ITaskCompletionStateProvider
 
     public async Task RetryAsync(Guid taskId, CancellationToken cancellationToken = default)
     {
+        using var admission = Admit();
         var existing = await _repository.GetAsync(taskId, cancellationToken).ConfigureAwait(false) ?? throw new KeyNotFoundException("Task not found.");
         if (existing.RetryCount >= existing.Definition.MaximumRetryCount)
             throw new InvalidOperationException(ErrorCodeCatalog.RetryLimitReached);
@@ -89,7 +148,7 @@ public sealed class TaskEngine : ITaskEngine, ITaskCompletionStateProvider
         await TransitionAsync(existing, TaskLifecycleState.Retrying, cancellationToken).ConfigureAwait(false);
         var control = new ExecutionControl(existing);
         _controls[taskId] = control;
-        control.Execution = RunAsync(control);
+        control.Execution = RunTrackedAsync(control);
     }
 
     public Task ResolveAttentionAsync(Guid taskId, string action, CancellationToken cancellationToken = default)
@@ -126,6 +185,8 @@ public sealed class TaskEngine : ITaskEngine, ITaskCompletionStateProvider
             var final = result.FinalState == TaskLifecycleState.Completed && result.Summary.IsPartial ? TaskLifecycleState.PartiallyCompleted : result.FinalState;
             if (final == TaskLifecycleState.Failed && string.IsNullOrWhiteSpace(runtime.LastErrorMessage))
                 runtime.LastErrorMessage = "验证失败：任务未生成可验证的完整输出，请查看任务诊断后重试。";
+            if (control.Cancellation.IsCancellationRequested && runtime.State != TaskLifecycleState.Cancelling)
+                await TransitionAsync(runtime, TaskLifecycleState.Cancelling, CancellationToken.None).ConfigureAwait(false);
             if (runtime.State == TaskLifecycleState.Cancelling)
                 final = result.Summary.Succeeded > 0 ? TaskLifecycleState.PartiallyCompleted : TaskLifecycleState.Cancelled;
             await TransitionAsync(runtime, final, CancellationToken.None).ConfigureAwait(false);
@@ -170,8 +231,8 @@ public sealed class TaskEngine : ITaskEngine, ITaskCompletionStateProvider
         await _repository.SaveCheckpointAsync(runtime.Definition.Id, runtime.Checkpoint, cancellationToken).ConfigureAwait(false);
         await PersistAndPublishAsync(runtime, true, cancellationToken).ConfigureAwait(false);
         if (!control.PauseRequested) return;
-        if (runtime.State == TaskLifecycleState.Pausing) await TransitionAsync(runtime, TaskLifecycleState.Paused, cancellationToken).ConfigureAwait(false);
         control.ResumeSignal = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+        if (runtime.State == TaskLifecycleState.Pausing) await TransitionAsync(runtime, TaskLifecycleState.Paused, cancellationToken).ConfigureAwait(false);
         await control.ResumeSignal.Task.WaitAsync(control.Cancellation.Token).ConfigureAwait(false);
         control.Cancellation.Token.ThrowIfCancellationRequested();
     }
@@ -197,8 +258,8 @@ public sealed class TaskEngine : ITaskEngine, ITaskCompletionStateProvider
     {
         var runtime = control.Runtime;
         runtime.AttentionRequest = request;
-        await TransitionAsync(runtime, TaskLifecycleState.NeedsAttention, cancellationToken).ConfigureAwait(false);
         control.AttentionSignal = new TaskCompletionSource<string?>(TaskCreationOptions.RunContinuationsAsynchronously);
+        await TransitionAsync(runtime, TaskLifecycleState.NeedsAttention, cancellationToken).ConfigureAwait(false);
         var action = await control.AttentionSignal.Task.WaitAsync(control.Cancellation.Token).ConfigureAwait(false);
         runtime.AttentionRequest = null;
         await TransitionAsync(runtime, TaskLifecycleState.Running, cancellationToken).ConfigureAwait(false);

@@ -173,6 +173,61 @@ public sealed class Version210TaskEngineTests
         }
     }
 
+    [TestMethod]
+    public async Task StopDrainsEvenWhenHandlerAcknowledgesCancellationBeforeReturning()
+    {
+        var entered = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var cancelled = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var release = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        using var setup = await SetupAsync(new DelegateTaskHandler("slow", async (_, token) =>
+        {
+            using var registration = token.Register(() => cancelled.TrySetResult());
+            entered.TrySetResult();
+            await release.Task;
+            return TaskExecutionResult.Completed(new(2, 1, 0, 0, 0, 0, 1, 1));
+        }));
+        var id = await setup.Engine.EnqueueAsync(Definition("slow"));
+        await entered.Task.WaitAsync(TimeSpan.FromSeconds(5));
+        var stop = setup.Engine.StopAsync();
+        try
+        {
+            Assert.AreSame(stop, setup.Engine.StopAsync());
+            await cancelled.Task.WaitAsync(TimeSpan.FromSeconds(5));
+            Assert.IsFalse(stop.IsCompleted);
+            await Assert.ThrowsExactlyAsync<InvalidOperationException>(() => setup.Engine.EnqueueAsync(Definition("slow")));
+            await Assert.ThrowsExactlyAsync<InvalidOperationException>(() => setup.Engine.RetryAsync(id));
+        }
+        finally { release.TrySetResult(); }
+        await stop.WaitAsync(TimeSpan.FromSeconds(5));
+        var persisted = await setup.Repository.GetAsync(id);
+        Assert.AreEqual(TaskLifecycleState.PartiallyCompleted, persisted!.State);
+        Assert.AreEqual(1, persisted.ResultSummary.Succeeded);
+        Assert.IsNotNull(persisted.CompletedAt);
+        Assert.AreEqual(1, (await setup.Engine.LoadHistoryAsync()).Count);
+    }
+
+    [TestMethod]
+    public async Task StopDuringPendingPublicationDrainsAdmissionAndUserDecision()
+    {
+        using var setup = await SetupAsync(new DelegateTaskHandler("decide", async (ctx, token) =>
+        {
+            await ctx.RequestAttentionAsync(new(Guid.NewGuid(), ctx.Definition.Id, TaskAttentionType.DuplicateConflict,
+                "冲突", "请选择", 1, ["skip"], "skip", false, DateTimeOffset.UtcNow), token);
+            return TaskExecutionResult.Completed(TaskResultSummary.Empty);
+        }));
+        Task? shutdown = null;
+        setup.Engine.SnapshotChanged += (_, snapshot) =>
+        {
+            if (snapshot.State == TaskLifecycleState.Pending) shutdown = setup.Engine.StopAsync();
+        };
+        var id = await setup.Engine.EnqueueAsync(Definition("decide"));
+        Assert.IsNotNull(shutdown);
+        await shutdown.WaitAsync(TimeSpan.FromSeconds(5));
+        var persisted = await setup.Repository.GetAsync(id);
+        Assert.AreEqual(TaskLifecycleState.Cancelled, persisted!.State);
+        Assert.IsNotNull(persisted.CompletedAt);
+    }
+
     private static TaskDefinition Definition(string type,int retries=3)=>new(Guid.NewGuid(),null,type,type,"",null,DateTimeOffset.UtcNow,TaskPriority.Normal,retries);
     private static async Task<TestSetup> SetupAsync(params ITaskHandler[] handlers){var temp=new TempDirectory();var db=new PixelTartDatabase(temp.Combine("db.sqlite"));await new DatabaseMigrator(db,new DatabaseBackupService(db,temp.Combine("backups"))).MigrateAsync();var repository=new SqliteTaskRepository(db);var audit=new AuditLogService(db);var notification=new NotificationCenter(db,TimeSpan.Zero);var engine=new TaskEngine(repository,new ConservativeTaskScheduler(),handlers.Length==0?[new DelegateTaskHandler("noop",(_,_)=>Task.FromResult(TaskExecutionResult.Completed(TaskResultSummary.Empty)))]:handlers,audit,notification,TimeSpan.Zero);return new(temp,repository,audit,engine);}
     private static async Task<TaskRuntimeState> WaitForAsync(ITaskRepository repository,Guid id,TaskLifecycleState state){TaskRuntimeState? current=null;for(var i=0;i<200;i++){current=await repository.GetAsync(id);if(current?.State==state)return current;await Task.Delay(20);}Assert.Fail($"Expected {state}, actual {current?.State}");return null!;}
