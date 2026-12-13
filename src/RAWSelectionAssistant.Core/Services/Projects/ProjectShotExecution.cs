@@ -191,7 +191,7 @@ public sealed class ProjectShotStore(string directory)
             if(PlanningLinks.TryGetValue(StorageRoot,out var planning))await planning.CommitShotEditAsync(current,updated,()=>{token.ThrowIfCancellationRequested();File.Move(temporary,path,true);return Task.CompletedTask;},token).ConfigureAwait(false);
             else File.Move(temporary,path,true);
         }
-        finally { if (File.Exists(temporary)) File.Delete(temporary); gate.Release(); }
+        finally { StagedWriteCleanup.ReleaseWriter(temporary, gate); }
     }
 }
 

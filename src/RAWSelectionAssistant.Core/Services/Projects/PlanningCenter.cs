@@ -169,7 +169,7 @@ public sealed partial class PlanningProjectStore(string directory)
             beforeCommit?.Invoke();token.ThrowIfCancellationRequested(); File.Move(temporary, path, true);
         }
         catch { rollback?.Invoke(); throw; }
-        finally { if (File.Exists(temporary)) File.Delete(temporary); gate.Release(); }
+        finally { StagedWriteCleanup.ReleaseWriter(temporary, gate); }
     }
 }
 

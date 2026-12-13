@@ -88,7 +88,7 @@ public sealed class CanvasDocumentStore(string directory)
             await File.WriteAllTextAsync(temporary, JsonSerializer.Serialize(document, new JsonSerializerOptions { WriteIndented = true }), token).ConfigureAwait(false);
             File.Move(temporary, target, true);
         }
-        finally { if (temporary is not null && File.Exists(temporary)) File.Delete(temporary); _gate.Release(); }
+        finally { StagedWriteCleanup.ReleaseWriter(temporary, _gate); }
     }
     public async Task<CanvasDocument?> LoadAsync(Guid id, CancellationToken token = default)
     {

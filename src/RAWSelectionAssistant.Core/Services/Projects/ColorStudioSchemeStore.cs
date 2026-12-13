@@ -49,6 +49,6 @@ public sealed class ColorStudioSchemeStore(string directory)
             }
             token.ThrowIfCancellationRequested(); File.Move(temporary, FilePath, true);
         }
-        finally { if (File.Exists(temporary)) File.Delete(temporary); gate.Release(); }
+        finally { StagedWriteCleanup.ReleaseWriter(temporary, gate); }
     }
 }

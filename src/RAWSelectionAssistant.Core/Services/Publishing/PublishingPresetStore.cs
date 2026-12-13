@@ -26,7 +26,7 @@ public sealed class PublishingPresetStore(string filePath)
             await File.WriteAllTextAsync(temporary, JsonSerializer.Serialize(current, new JsonSerializerOptions { WriteIndented = true }), cancellationToken).ConfigureAwait(false);
             File.Move(temporary, FilePath, true);
         }
-        finally { if (temporary is not null && File.Exists(temporary)) File.Delete(temporary); _gate.Release(); }
+        finally { StagedWriteCleanup.ReleaseWriter(temporary, _gate); }
     }
 
     public static IReadOnlyList<PublishingPreset> BuiltIns { get; } =

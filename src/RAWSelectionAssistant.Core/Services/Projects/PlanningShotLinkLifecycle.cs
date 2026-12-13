@@ -49,7 +49,7 @@ public sealed partial class PlanningProjectStore
         {
             if(replaced&&original is not null){using(var stream=new FileStream(temporary,FileMode.CreateNew,FileAccess.Write,FileShare.None)){stream.Write(original);stream.Flush(true);}File.Move(temporary,path,true);}throw;
         }
-        finally{if(File.Exists(temporary))File.Delete(temporary);gate.Release();}
+        finally { StagedWriteCleanup.ReleaseWriter(temporary, gate); }
     }
     public Task RepairShotLinkAsync(Guid project,ProjectShotStore shots,PlanningShotExternalLink expected,Guid shotId,PlanningExternalFile? replacement=null,bool importCopy=false,CancellationToken token=default)=>
         shots.WithCatalogLockAsync(project,async catalog=>

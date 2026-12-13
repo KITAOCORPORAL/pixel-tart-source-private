@@ -50,6 +50,6 @@ public sealed class ReferenceLookStore(string directory)
             { await JsonSerializer.SerializeAsync(stream, catalog, cancellationToken: token).ConfigureAwait(false); await stream.FlushAsync(token).ConfigureAwait(false); stream.Flush(true); }
             token.ThrowIfCancellationRequested(); File.Move(temporary, FilePath, true);
         }
-        finally { if (File.Exists(temporary)) File.Delete(temporary); gate.Release(); }
+        finally { StagedWriteCleanup.ReleaseWriter(temporary, gate); }
     }
 }

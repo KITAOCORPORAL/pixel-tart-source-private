@@ -64,6 +64,6 @@ public sealed class ProjectVisualReferenceStore(string directory)
             }
             token.ThrowIfCancellationRequested(); File.Move(temporary, path, true);
         }
-        finally { if (File.Exists(temporary)) File.Delete(temporary); gate.Release(); }
+        finally { StagedWriteCleanup.ReleaseWriter(temporary, gate); }
     }
 }
