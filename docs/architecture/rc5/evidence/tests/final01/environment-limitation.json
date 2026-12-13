@@ -1,0 +1,12 @@
+{
+  "status": "FAIL",
+  "scope": "First complete ordinary run; results retained, not an isolation approval",
+  "cause": "PowerShell 7.7 SetEnvironmentVariable(name, null) preserved an empty environment string. CMS test used null-only root guard.",
+  "observed": "One hard-coded private Canon derivative test passed and wrote local natural outputs under this isolated test build directory.",
+  "upload": false,
+  "private_pixels_committed": false,
+  "original_source_write": false,
+  "correction": "Remove-Item Env:name, assert actual null, and reject empty CMS root inside child runner before starting dotnet.",
+  "post_correction_diagnostic": {"splitter": "Passed", "photographer_trial": "Passed", "private_input_methods": {"Failed": 2, "Skipped": 0, "failure_stage": "missing explicit output root"}},
+  "required": "Repeat complete candidate runs after correction; do not relabel or replace the first run."
+}
