@@ -14,7 +14,7 @@ def check(name, condition):
     checks.append({"check": name, "pass": bool(condition)})
 
 
-for path in root.glob("*.json"):
+for path in sorted(p for p in root.glob("*.json") if p.name != "verified.json"):
     json.loads(path.read_text(encoding="utf-8-sig"))
     check("parse " + path.name, True)
 
