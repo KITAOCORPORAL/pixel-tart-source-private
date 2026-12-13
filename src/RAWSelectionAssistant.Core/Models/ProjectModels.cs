@@ -28,6 +28,12 @@ public sealed class PhotoProjectRecord
     public int SelectionCount { get; set; }
     public int MatchedFileCount { get; set; }
     public int CopiedFileCount { get; set; }
+    [System.Text.Json.Serialization.JsonIgnore]
+    public string CustomerDelivery { get; internal set; } = "—";
+    [System.Text.Json.Serialization.JsonIgnore]
+    public string HistoryMatched => SourceOnlineSelectionProjectId.HasValue && MatchedFileCount == 0 ? "—" : MatchedFileCount.ToString();
+    [System.Text.Json.Serialization.JsonIgnore]
+    public string HistoryCopied => SourceOnlineSelectionProjectId.HasValue && CopiedFileCount == 0 ? "—" : CopiedFileCount.ToString();
     public string Summary { get; set; } = string.Empty;
     public bool ExportReports { get; set; }
     public bool ExportCsvReport { get; set; } = true;

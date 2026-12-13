@@ -75,9 +75,41 @@ public sealed partial class OnlineSelectionProjectViewModel
         var result = FinalResult ?? throw new InvalidOperationException("尚无客户确认。");
         var outputs = await SelectionRawIdentityResolver.CopySelectedAsync(album, result,
             Assets.Select(a => a.ToModel()).ToArray(), RawSourceCandidates?.Invoke(album.WorkflowProjectId) ?? [], directory, token);
+        if (outputs.Count > 0 && album.WorkflowProjectId is Guid workflow)
+        {
+            // Commit history separately, after the last output and its hash. Never
+            // replay stale UI state into a newer confirmation while recording a copy.
+            try { await RecordCompletedCopyAsync(SelectionRawCopyReceipt.From(workflow, result), token); }
+            catch (Exception ex) when (ex is IOException or InvalidOperationException or UnauthorizedAccessException
+                or InvalidDataException or System.Text.Json.JsonException)
+            {
+                if (ReferenceEquals(Project, album) && ReferenceEquals(FinalResult, result))
+                    StatusText = $"已核验并复制 {outputs.Count} 张 RAW，交付记录未保存。请核对当前确认版本和磁盘后重试。";
+                return outputs;
+            }
+        }
         if (ReferenceEquals(Project, album) && ReferenceEquals(FinalResult, result))
             StatusText = $"已核验并复制客户选择的 {outputs.Count} 张 RAW；同名照片按相册照片身份分别保存。";
         return outputs;
+    }
+
+    private async Task RecordCompletedCopyAsync(SelectionRawCopyReceipt receipt, CancellationToken token)
+    {
+        var gate = GetStoreWriteGate(_store);
+        await gate.WaitAsync(token).ConfigureAwait(false);
+        try
+        {
+            var snapshot = await _store.LoadAsync(token).ConfigureAwait(false);
+            var album = snapshot.Projects.SingleOrDefault(p => p?.Id == receipt.AlbumId);
+            var final = snapshot.FinalResults.SingleOrDefault(r => r?.SelectionProjectId == receipt.AlbumId);
+            if (album?.WorkflowProjectId != receipt.WorkflowProjectId || final is null ||
+                !receipt.Matches(receipt.WorkflowProjectId, final))
+                throw new InvalidDataException("相册或确认版本已变化。");
+            var copies = snapshot.RawCopies ?? [];
+            if (copies.Any(c => c?.Matches(receipt.WorkflowProjectId, final) == true)) return;
+            await _store.SaveAsync(snapshot with { RawCopies = [.. copies, receipt] }, token).ConfigureAwait(false);
+        }
+        finally { gate.Release(); }
     }
 
     private void RefreshRawCommandStates()

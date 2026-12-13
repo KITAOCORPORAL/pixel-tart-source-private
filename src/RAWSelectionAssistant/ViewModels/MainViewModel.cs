@@ -2566,9 +2566,20 @@ public sealed partial class MainViewModel : ObservableObject, IShellEscapeServic
         return true;
     }
 
+    private int _historyRequest;
     private async Task ReloadProjectHistoryAsync()
     {
+        var request = ++_historyRequest;
         var projects = await _projectHistoryService.LoadVisibleAsync();
+        if (IsHistoryPage && projects.Any(p => p.SourceOnlineSelectionProjectId.HasValue))
+        {
+            SelectionWorkspaceSnapshot? workspace = null;
+            try { workspace = await OnlineSelectionPage.LoadSelectionProvenanceAsync(); }
+            catch (Exception error) when (error is IOException or UnauthorizedAccessException or InvalidDataException or System.Text.Json.JsonException)
+            { _logService.Error("项目历史暂时无法核对客户交付，保留原选片记录。", error); }
+            SelectionRawCopyReceipt.DescribeHistory(projects, workspace);
+        }
+        if (request != _historyRequest) return;
         ProjectHistory.Clear();
         foreach (var project in projects) ProjectHistory.Add(project);
         ContinueProjectCommand.RaiseCanExecuteChanged();

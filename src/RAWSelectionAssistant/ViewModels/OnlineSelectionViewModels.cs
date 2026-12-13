@@ -558,7 +558,7 @@ public sealed partial class OnlineSelectionProjectViewModel : ObservableObject
             var results = finalResult is null
                 ? snapshot.FinalResults.ToArray()
                 : snapshot.FinalResults.Where(item => item.SelectionProjectId != project.Id).Append(finalResult).ToArray();
-            await _store.SaveAsync(new(projects, assets, rules, results), cancellationToken).ConfigureAwait(false);
+            await _store.SaveAsync(snapshot with { Projects = projects, Assets = assets, Rules = rules, FinalResults = results }, cancellationToken).ConfigureAwait(false);
         }
         finally
         {
