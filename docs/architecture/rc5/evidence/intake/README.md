@@ -1,10 +1,12 @@
 # 普通窗口收片异常补验
 
+当前交付为第五包 `70b59411`。先看[七项安全场景及两次关窗重试](RELEASE05-SAFETY-SUMMARY.json)和[首次中断](RELEASE05-COPY-RETRY01.json)、[部分完成后中断](RELEASE05-COPY-RETRY02.json)。进程异常退出在[独立试验](../interruption/RESULT.json)中仍有未自动恢复的情况。下文按时间保留各版结果。
+
 独立新建摄影项目、监控目录、图库和策划，不继承或修改此前任何验收/用户项目。输入1张640×480合成JPEG，不是真实RAW；工作bench原有工具生成。产品通过正常UI入口操作，Windows私有非输入desktop，不切换用户桌面，不打开浏览器/资源管理器，不使用Computer Use。不改产品或正式tests。
 
 中间版 `root/panel01/app` 实跑5个阶段全部通过，绑定EXE SHA `3f27627a4ec2bc474b3794c5c55e8cdbb5bf153685e87cd74bf1b53f9255ed04`。原始case为全新 `root/intake-probe01`，脱敏核验见 [PROBE01_VERIFIED.json](PROBE01_VERIFIED.json)。
 
-**正式包已独立完整重跑**：源码 `3e16dd8c5065de0ae24c9664cbb08f8d80af23b5`，EXE SHA `be0d51a2795b8fab876eff868d7ed59a30b7c7a9651ca09ce695ac4961213e62`，产品版本自带相同提交；Core SHA `960fdb64dc8adaeed2ce1cac130ef7e656456d54a5a92aa6c99c3b0d53475c16`。新case `root/intake-final01`，同样5/5普通UI阶段、12/12持久化检查通过，见 [FINAL01_VERIFIED.json](FINAL01_VERIFIED.json)，与package.json发布EXE摘要匹配。
+**第一包历史记录**：源码 `3e16dd8c5065de0ae24c9664cbb08f8d80af23b5`，EXE SHA `be0d51a2795b8fab876eff868d7ed59a30b7c7a9651ca09ce695ac4961213e62`，产品版本自带相同提交；Core SHA `960fdb64dc8adaeed2ce1cac130ef7e656456d54a5a92aa6c99c3b0d53475c16`。新case `root/intake-final01`，同样5/5普通UI阶段、12/12持久化检查通过，见 [FINAL01_VERIFIED.json](FINAL01_VERIFIED.json)，与当时首包发布 EXE 摘要匹配。
 
 1. 普通入口创建项目、索引、保存；不打开图库、不建策划或分镜。
 2. 选择该项目启动看守，复制新合成JPEG到新watch目录；收片核验显示“收到1、已入库0、待入库1、未分配1”，图库离线说明和重试禁用均实际检查。

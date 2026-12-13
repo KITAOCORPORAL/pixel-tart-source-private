@@ -50,7 +50,7 @@ flowchart LR
 - 半写中断后，只有已停止、未归档、没启用项目或备份自动复制、未被其他操作认领且保留发现时文件标识的首次收片可以点 **重新核对写入**。Windows 卷和 128 位文件 ID 识别原文件对象，稳定后在同一只读句柄核对大小及写入时间。`FinishInterruptedProbeAsync` 比较原时间戳、会话、项目、重复来源和桥接状态，原地更新。再核原分镜后按正常入库流程读取内容摘要。
 - 文件 ID 无法代替内容摘要。旧介质、断开的盘、重建的同名文件、换库、已产生自动副本或不唯一的来源不自动接管。先恢复原介质，再核对。发现前已经写错或同一对象被原地改写且没有旧摘要时，无法证明发现前内容未变。
 
-[第四包五组现场](evidence/intake/RELEASE04-INTAKE01-suite.json)和[切库现场](evidence/intake/RELEASE04_SWITCH01_VERIFIED.json)包含未开库补入、原分镜纠正、监控目录关窗、半写重开、保存失败恢复和 A 库入库后切 B 再回 A。切库结果 A 一份、B 零份。`CaptureReviewTests`、`Version230WatchFolderSessionTests`、`TetherShotContextTests` 覆盖重复通知、延迟写稳、归档、旧修订和错误图库。实际拔盘、相机固件连续写入、任意多进程争用未验证。
+[第五包五组现场](evidence/intake/RELEASE05-suite.json)和[切库现场](evidence/intake/RELEASE05-LIBRARY-SWITCH01.json)包含未开库补入、原分镜纠正、监控目录关窗、半写重开、保存失败恢复和 A 库入库后切 B 再回 A。切库结果 A 一份、B 零份。[最终安全回执](evidence/intake/RELEASE05-SAFETY-SUMMARY.json)将 7 项安全场景、2 组关窗重试和 2 组服务取消分别核算。`CaptureReviewTests`、`Version230WatchFolderSessionTests`、`TetherShotContextTests` 覆盖重复通知、延迟写稳、归档、旧修订和错误图库。实际拔盘、相机固件连续写入、任意多进程争用未验证。
 
 ## 为何以前客户选中却找不到 RAW
 
@@ -61,7 +61,7 @@ flowchart LR
 3. 所有已选行必须先明确，再复制到 `相册ID/v版本-r修订/ImageId/原片名`。同摘要复用，异内容不覆盖。持读句柄、重新计算源摘要，验证临时输出后发布。已完成的单张不因下一张失败被删除。普通归片、交付 RAW 和导出客户调色成片有独立入口和凭据。
 4. 选片工作区和历史读取按当前项目及锁定修订验证。复制历史证明当时操作成功，不能证明今天目录仍在线或文件未被人改动。冻结 TIFF 或凭据丢失时不猜历史身份，可另建送选批次并保留旧确认。
 
-[同名、反序、离线、替换、手选与重启边界](evidence/delivery/RELEASE04_BOUNDARY_CORE.json)及[同一项目正式验证](evidence/delivery/RELEASE04_WORKFLOW07.json)分开记录。正式链路中的客户操作走随包服务 HTTP，拍摄端使用 WPF。颜色算法、工作空间、位深与既有版本号均未调整。
+[改名、离线、同路径替换、手选与重启边界](evidence/delivery/RELEASE05_WORKFLOW09_BOUNDARY_CORE.json)及[同一项目正式验证](evidence/delivery/RELEASE05_WORKFLOW09.json)分开记录。正式链路中的客户操作走随包服务 HTTP，拍摄端使用 WPF。[两张同名 RAW 的正式输出](evidence/delivery/RELEASE05_WORKFLOW09_DELIVERY.json)逐一对照来源、目标、版本和原生 16 位 RGB 像素。单独移除普通变体后只核验了客户快照和重启状态，未再导出图像。颜色算法、工作空间、位深与既有处理版本均未调整。
 
 ## 关窗和退出顺序
 
@@ -82,9 +82,9 @@ flowchart TD
 
 | 拥有者 | 启动、取消和结束依据 | 实测或尚存的边界 |
 |---|---|---|
-| `MainWindow.CoordinateCloseAsync`、编辑器和设置 | 普通关窗先处理智能文件夹和档期编辑，检查在线选片及暗室输出，保存画布、策划、暗室、窗口与设置，等待后重核版本。`Preparing` 失败恢复编辑，`Releasing` 之后不回滚已释放的服务 | [锁文件](evidence/intake/RELEASE04-INTAKE01-locked.json)保留草稿和旧字节，解除锁后重试并重开。若已进入释放阶段再失败则报告故障，需重开保存的项目 |
+| `MainWindow.CoordinateCloseAsync`、编辑器和设置 | 普通关窗先处理智能文件夹和档期编辑，检查在线选片及暗室输出，保存画布、策划、暗室、窗口与设置，等待后重核版本。`Preparing` 失败恢复编辑，`Releasing` 之后不回滚已释放的服务 | [锁文件](evidence/intake/RELEASE05-locked.json)保留草稿和旧字节，解除锁后重试并重开。若已进入释放阶段再失败则报告故障，需重开保存的项目 |
 | `TaskOperationBridge`、`TaskEngine` | 等待调度入队、实际执行和终态落库。即使排队取消根本没调用委托，也等引擎结束。`StopAsync` 停受理，等已准入任务注册，取消并等每个实际尝试及回调 | [专项](evidence/targeted.json)含排队取消复现和关闭排空，任务关闭不只依据最后一个同 ID 控制对象。不能据此推断所有外部插件已排空 |
-| 收片、目录看守、图库 | 先停普通任务，依次释放核验、联机、图库宿主。手动扫描与停止共享完成边界。等候扫描、取消回调之后再释放访问资源 | [索引中关窗](evidence/intake/RELEASE04_INDEX_CLOSE01.json)与[监控关窗](evidence/intake/RELEASE04-INTAKE01-watch.json)正常结束。索引覆盖归片文件扫描，不等于图库所有缩略图队列均已故障注入 |
+| 收片、目录看守、图库 | 先停普通任务，依次释放核验、联机、图库宿主。手动扫描与停止共享完成边界。等候扫描、取消回调之后再释放访问资源 | [索引中关窗](evidence/intake/RELEASE05-INDEX-CLOSE01.json)与[监控关窗](evidence/intake/RELEASE05-watch.json)正常结束。索引覆盖归片文件扫描，不等于图库所有缩略图队列均已故障注入 |
 | `ReferenceColorWorkspaceViewModel`、在线选片和任务处理器 | RAW、压缩等任务由各处理器接收取消。暗室读取、预检、送选代理和 TIFF 输出期间拒绝普通关窗，等结束再关。临时文件与完成凭据分别检查 | [第三包原生忙时验证](evidence/delivery/BUSY_NATIVE_SUPPLEMENT.md)命中两个提示并验证后续输出。弹框后自动继续编辑未走通，属 PARTIAL。硬件解码中强制退出未在窗口实测 |
 | `App.PrepareNormalShutdownAsync`、提醒调度及模块注册表 | Dispatcher 仍活着时等在途提醒查询，停止计时器并释放，等待模块关闭并检查失败，普通 `OnExit` 避免重复同步等待 | 旧[提醒提前释放](evidence/lifecycle/reminder-before.json)触发 `ObjectDisposedException`，修复后[完成再释放](evidence/lifecycle/reminder-after.json)。初始化失败和诊断路径仍有同步回退 |
 
@@ -95,6 +95,23 @@ flowchart TD
 - `0b66dbb4` 只对明确标记的正式归片启用整批清单。`MediaCopyService` 先去重、分配输出路径、计算原件 SHA-256，再在原 `TaskSteps` 预留序号 2147483647 保存清单，含任务和项目、每项 ID、大小、修改时间、摘要和目标。计划写入前取消不会产生正式输出，需要重新匹配。新策略需要额外读取整批原片，大批量和慢盘有成本。
 - `MatchedCopyRecovery` 通过原任务引擎重试，脱离已失效的页面委托。校验任务、项目、序号、只复制、目标范围、链接、唯一性和已执行项。已完成核输出字节数和 SHA-256，允许原盘这时已离线。未完成核源时间、长度、摘要并要求目标空闲，整批预检后再开始补齐。已有同名异物、缺凭据、已发布但未记完成、手动修改、清单损坏都停止自动恢复。重试只补文件和原任务，不回写已离开的项目页面或虚构导出报告。旧任务及直接调用通用执行器没有这份事后补造的清单。
 - [第四包关窗](evidence/intake/RELEASE04_COPY_RETRY01_BLOCKED.json)在临时文件真实增长至 1,310,720 字节时关闭，30 个源未变，正式残件和临时残件均为零。重开后工作台错误地先展示旧扫描与匹配卡片，导致重试不可达。[服务测试](evidence/intake/RELEASE04_COPY_SERVICE01.json)只证明一个已尝试项可恢复。两者各自保留，不能替代后续窗口重试核验。
+
+### 最终包如何恢复归片
+
+工作台右侧任务中心按最近更新时间排列，默认保留进行中任务和两条最近终态。更早的记录在 **更多 → 显示较早任务**，范围为当前加载的最近 200 条。清空已完成任务只移除完成卡片，取消、部分完成和失败保留。历史读取得到旧快照时不覆盖更新的进度。首次载入已有任务时先建命令再处理快照，避免命令为空。重试按钮前移至卡片上方，取消时不再把零个失败编成一张失败。动作遵循现有任务重试次数限制。
+
+[首次中断](evidence/intake/RELEASE05-COPY-RETRY01.json)与[已有完整输出再中断](evidence/intake/RELEASE05-COPY-RETRY02.json)均通过普通 Windows 窗口完成真实扫描、匹配、复制中关窗、重新启动、点击可见按钮、正常退出。第二次观察到 1 张已完成，下一张临时文件增长至 1,572,864 字节。再次启动后在同一任务补齐 30 张。第一张创建时间、写入时间和 SHA-256 未变，全部源文件和清单完整，无额外文件。每组为 30 份同一合成 JPEG 加填充，每份 8 MiB，不能代表 30 份不同的 RAW。两次各 5 个界面阶段及 22 项核对。
+
+### 非正常退出与恢复
+
+[独立进程试验](evidence/interruption/RESULT.json)直接加载最终包 Core。每组由单独的测试进程生成 3 份各 1 MiB 的确定性字节流，文件名后缀为 JPG，不解码。程序在指定边界自行退出，另一进程调用真实 `TaskRecoveryService` 和 `RecoveryCoordinator`，无手写任务状态、用户库或强制结束其他进程。两个数据库均从运行中识别为已中断，原任务重试 1 次。所有源内容和已发布文件保持不变，数据库完整且无外键错误。
+
+| 自退位置 | 重启结果 | 判定 |
+|---|---|---|
+| 第二张已写临时文件、尚未发布 | 1 张正式文件补到 3 张，三项完成，旧 1 MiB 临时文件仍在 | 恢复 PASS，自动清理 PARTIAL |
+| 第二张已发布、尚未记撤销和完成 | 2 张完整文件保留，只有 1 项已记账。重试遇同名输出停在 `CheckpointInvalid`，没有覆盖或虚报完成 | 文件保护 PASS，自动续传 FAIL，需要人工核对 |
+
+试验可通过 [run.ps1](evidence/interruption/run.ps1) 指定全新目录、解压后的 `GuangJing-x64` 和 [package.json](evidence/package.json) 重现。不能用扩展名筛选批量删除旧临时文件。下一步应在创建之前登记本次临时名和所有权，恢复时按任务、文件标识和完整摘要提供明确的核对或清理操作。进程自行退出没有模拟真实硬盘掉电。
 
 ### 尚未覆盖的恢复边界
 
