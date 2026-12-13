@@ -1,7 +1,7 @@
 param(
  [Parameter(Mandatory)][string]$Root,
  [Parameter(Mandatory)][ValidatePattern('^[0-9a-f]{40}$')][string]$SourceCommit,
- [ValidateSet('Build','Run','All')][string]$Stage='All',
+ [ValidateSet('Build','Run','Supplements','All')][string]$Stage='All',
  [switch]$SkipSupplements
 )
 $ErrorActionPreference='Stop'
@@ -37,6 +37,7 @@ function Set-Outputs([string]$directory){
  $env:KITAO_R53_INTERACTION=Join-Path $directory 'r53';New-Item -ItemType Directory -Path $env:KITAO_R53_INTERACTION -Force | Out-Null
 }
 function Run-Test([string]$project,[string]$directory,[string]$filter=''){
+ if(Test-Path -LiteralPath (Join-Path $directory 'run.trx')){throw 'Do not overwrite existing TRX evidence.'}
  New-Item -ItemType Directory -Path $directory -Force | Out-Null
  $projectFile=Join-Path $repo "tests/$project/$project.csproj"
  $testArgs=@('test',$projectFile,'-c','Release','--artifacts-path',$build,'--no-build','--nologo','--logger','trx;LogFileName=run.trx','--results-directory',$directory,'--blame-hang','--blame-hang-timeout','4m','--blame-hang-dump-type','none')
@@ -63,15 +64,24 @@ try{
   }
   [ordered]@{sourceCommit=$SourceCommit;configuration='Release';customBuildConstants=$false;createdUtc=[DateTime]::UtcNow.ToString('O');projects=$projects} | ConvertTo-Json | Set-Content -Encoding UTF8 (Join-Path $Root 'candidate.json')
  }
- if($Stage -in @('Run','All')){
+ if($Stage -in @('Run','Supplements','All')){
   $receipt=Get-Content (Join-Path $Root 'candidate.json') -Raw | ConvertFrom-Json
   if($receipt.sourceCommit -ne $SourceCommit){throw 'Build receipt source mismatch.'}
-  if(Test-Path -LiteralPath (Join-Path $Root 'full')){throw 'Do not overwrite existing test evidence.'}
-  foreach($project in $projects){
-   $dir=Join-Path $Root "full/$project";Set-Isolation $dir;Set-Outputs (Join-Path $dir 'outputs')
-   Run-Test $project $dir
+  if($Stage -ne 'Supplements'){
+   if(Test-Path -LiteralPath (Join-Path $Root 'full')){throw 'Do not overwrite existing test evidence.'}
+   foreach($project in $projects){
+    $dir=Join-Path $Root "full/$project";Set-Isolation $dir;Set-Outputs (Join-Path $dir 'outputs')
+    Run-Test $project $dir
+   }
+   if($SkipSupplements){return}
   }
-  if($SkipSupplements){return}
+  if(Test-Path -LiteralPath (Join-Path $Root 'isolated')){throw 'Use a fresh supplemental evidence directory.'}
+  # A second complete WPF score: every special class is excluded only here,
+  # then executed in full below. The parser must prove its multiset equals full.
+  $dir=Join-Path $Root 'governed/RAWSelectionAssistant.WpfTests/main'
+  Set-Isolation $dir;Set-Outputs (Join-Path $dir 'outputs')
+  $remaining=($roots.Keys | Sort-Object | ForEach-Object {"FullyQualifiedName!~.$_."}) -join '&'
+  Run-Test 'RAWSelectionAssistant.WpfTests' $dir $remaining
   # These are supplements, never replacements for the six full-run results.
   $reopen=@{WorkspaceSaveRecoveryTests='IndependentProcessReopens';PlanningCanvasConsistencyTests='IndependentReopenPreserves';R54DevelopedStageTests='IndependentStageReopen';R54HomeDesignFixTests='IndependentReopenRetainsSelected';LightTableWorkflowTests='IndependentViewingTableAndFilmReopen';R53CmsClosureTests='ManagedFilmPersistentSampleReopens';CanvasPhotoPreviewTests='IndependentLargePhotoReopenAndExplicitUpdate';ColorToolsFilmWorkflowTests='IndependentProcessWideToolsAndFilmReopen'}
   foreach($name in ($roots.Keys | Sort-Object)){
@@ -86,12 +96,14 @@ try{
    }else{Run-Test 'RAWSelectionAssistant.WpfTests' (Join-Path $dir 'pass0') $filter}
   }
   $groups=@(
-   @('CompanyCanvasWorkflowTests','CompleteAppCreateMixedCanvasSaveAndInsertFixedSnapshot','IndependentCompleteAppReopenEditAndManuallyUpdateSnapshot','ThirdCompleteAppReopenKeepsBothSnapshotIdentitiesAndLayerStates','BusyLibraryReportsInlineAndPreservesCurrentCanvas','LinkedBookingContinuePlanningClosesSavedOverlayAndKeepsProjectIdentity'),
-   @('CanvasFavoriteAppAcceptanceTests','Phase1FavoriteViaVisibleMaterialShelf','Phase2RestartFilterFavoriteAddAndSave','Phase3ReopenProjectExportAlphaAndUnfavorite','UsedPhase1AddRemoveMultiplicityUndoRedoAndSave','UsedPhase2RestartSwitchCanvasAndUnfavoriteKeepsUsage','UsedPhase3SwitchLibraryRestoreOriginalAndExport','HttpPhase1OfflineDraftAndProxyPersist','HttpPhase2RestartUploadPublishAndCopyLink','HttpConvergedRejectsWrongProjectReceiptOverHttp','HttpPhase3RefreshConfirmedResultAndSyncWorkflow','HttpConvergedReopenReturnsToSameWorkflow','HttpPhase4ReopenPersistsConfirmedResultAndRevoke')
+   @('company','CompanyCanvasWorkflowTests','CompleteAppCreateMixedCanvasSaveAndInsertFixedSnapshot','IndependentCompleteAppReopenEditAndManuallyUpdateSnapshot','ThirdCompleteAppReopenKeepsBothSnapshotIdentitiesAndLayerStates','BusyLibraryReportsInlineAndPreservesCurrentCanvas','LinkedBookingContinuePlanningClosesSavedOverlayAndKeepsProjectIdentity'),
+   @('favorite','CanvasFavoriteAppAcceptanceTests','Phase1FavoriteViaVisibleMaterialShelf','Phase2RestartFilterFavoriteAddAndSave','Phase3ReopenProjectExportAlphaAndUnfavorite'),
+   @('usage','CanvasFavoriteAppAcceptanceTests','UsedPhase1AddRemoveMultiplicityUndoRedoAndSave','UsedPhase2RestartSwitchCanvasAndUnfavoriteKeepsUsage','UsedPhase3SwitchLibraryRestoreOriginalAndExport'),
+   @('http','CanvasFavoriteAppAcceptanceTests','HttpPhase1OfflineDraftAndProxyPersist','HttpPhase2RestartUploadPublishAndCopyLink','HttpConvergedRejectsWrongProjectReceiptOverHttp','HttpPhase3RefreshConfirmedResultAndSyncWorkflow','HttpConvergedReopenReturnsToSameWorkflow','HttpPhase4ReopenPersistsConfirmedResultAndRevoke')
   )
   foreach($group in $groups){
-   $name=$group[0];$dir=Join-Path $Root "isolated/$name";Set-Isolation $dir;Set-Outputs (Join-Path $dir 'outputs')
-   foreach($method in $group[1..($group.Length-1)]){Run-Test 'RAWSelectionAssistant.WpfTests' (Join-Path $dir $method) "FullyQualifiedName=RAWSelectionAssistant.WpfTests.$name.$method"}
+   $name=$group[1];$dir=Join-Path $Root "isolated/$($group[0])";Set-Isolation $dir;Set-Outputs (Join-Path $dir 'outputs')
+   foreach($method in $group[2..($group.Length-1)]){Run-Test 'RAWSelectionAssistant.WpfTests' (Join-Path $dir $method) "FullyQualifiedName=RAWSelectionAssistant.WpfTests.$name.$method"}
   }
  }
 }finally{

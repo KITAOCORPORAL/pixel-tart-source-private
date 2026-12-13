@@ -45,9 +45,16 @@ def main():
         candidate+=read(path,'candidate',project)
     for path in sorted((root/'isolated').glob('**/run.trx')):
         supplements+=read(path,'isolated/'+path.parent.parent.name+'/'+path.parent.name,'RAWSelectionAssistant.WpfTests')
+    governed=[]
+    governedPath=root/'governed/RAWSelectionAssistant.WpfTests/main/run.trx'
+    if governedPath.exists():
+        governed=read(governedPath,'governed/main','RAWSelectionAssistant.WpfTests')+supplements
     # RC4 TSV names are already redacted. Normalize candidate names by the same
     # function before matching; keep every occurrence when redaction collides.
-    for row in candidate+supplements:
+    normalized=set()
+    for row in candidate+supplements+governed:
+        if id(row) in normalized:continue
+        normalized.add(id(row))
         row['row_name']=legacy.public(row['row_name'])
         if row['class'].endswith('UXSimplificationRegressionTests') and row['method']=='ProjectStatesAndViewerUseProductLanguage' and row['outcome']=='Failed':
             row['category']='source-contract-assertion'
@@ -68,12 +75,21 @@ def main():
       'missing_rc4_rows':len(missing),'supplements':legacy.extra_report(supplements,candidate),'evidence':evidence,
       'limitations':['Full FAIL remains FAIL even when independent PASS exists.','Missing hardware/authorized photos/DPI screenshots are not supplied by synthetic replacements.','Build receipt explicitly identifies source; TRX alone does not establish a Git SHA.','NotExecuted counts come from result nodes; counters total/executed arithmetic is checked.'],
       'status':'PARTIAL' if missing or any(r['outcome']=='Failed' for r in candidate) else 'PASS'}
+    if governed:
+        fullWpf=[row for row in candidate if row['project']=='RAWSelectionAssistant.WpfTests']
+        from collections import Counter
+        fullKeys=Counter(legacy.key(row) for row in fullWpf)
+        governedKeys=Counter(legacy.key(row) for row in governed)
+        summary['governed_wpf']={'counts':legacy.counts(governed),'same_test_multiset_as_full':fullKeys==governedKeys,
+            'missing_occurrences':sum((fullKeys-governedKeys).values()),'extra_occurrences':sum((governedKeys-fullKeys).values()),
+            'transition':legacy.transition_report(fullWpf,governed),'scope':'main host plus every isolated complete class; separate score, never replaces ordinary full'}
     args.output.mkdir(parents=True,exist_ok=False)
     (args.output/'summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     fields=['run','project','class','method','row_name','outcome','category','reason','source']
     legacy.write_tsv(args.output/'candidate.tsv',fields,candidate)
     legacy.write_tsv(args.output/'candidate-failures.tsv',fields,[r for r in candidate if r['outcome']!='Passed'])
     legacy.write_tsv(args.output/'supplements.tsv',fields,supplements)
+    if governed:legacy.write_tsv(args.output/'governed-wpf.tsv',fields,governed)
     legacy.write_tsv(args.output/'vs-rc4.tsv',list(comparison[0]),comparison)
     print(json.dumps({key:summary[key] for key in ('status','sourceCommit','rc4','rc5','missing_rc4_rows','projects')},ensure_ascii=False))
 
