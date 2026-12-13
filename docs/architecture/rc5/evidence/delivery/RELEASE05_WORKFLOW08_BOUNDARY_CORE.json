@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "scope": "Packaged Core API on real-source isolated copies; no ordinary Windows UI for boundary scenarios",
+  "workflowProjectId": "285f0aba-acb7-43c9-85b4-436728b4e039",
+  "coreSha256": "A97C64880F663F008E0BB33FAF3EAF13FA7D405E398FD2231C419C2E437DCFAC",
+  "checks": {
+    "samePathReplacementRejected": true,
+    "renameResolvedByContent": true,
+    "offlineNotFound": true,
+    "onlineRestoredMatched": true,
+    "frozenOrdinaryVariantRemovedFromIndependentSession": true,
+    "confirmedSnapshotSurvivesReopen": true,
+    "photographerActiveAndManualPreserved": true,
+    "originalWorkflowFilesUnchanged": true,
+    "legacyMissingRawCopiesDefaultsEmpty": true,
+    "legacyHistoryDoesNotInventCopy": true,
+    "currentHistoryUsesMatchingReceipt": true
+  },
+  "realWindowForTheseScenarios": false,
+  "customerPixelReexportAfterVariantDeletion": false
+}

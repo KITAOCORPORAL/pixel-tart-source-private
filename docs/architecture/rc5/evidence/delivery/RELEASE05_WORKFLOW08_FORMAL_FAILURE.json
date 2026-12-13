@@ -1,0 +1,14 @@
+{
+  "status": "FAIL",
+  "sourceCommit": "70b59411ce74b2f0da855d9b1bb18d552c5c412f",
+  "case": "final/workflow08",
+  "originalStrictVerifierExecuted": true,
+  "errorType": "FileNotFoundError",
+  "missingRelativeFile": "middle-memory-result.json",
+  "functionalDeliveryAndHistoryPassed": true,
+  "coreBoundaryChecksPassed": 11,
+  "middleProcessNormalExitCode": 0,
+  "independentResourceObservationsAreSeparate": true,
+  "noReceiptBackfilled": true,
+  "rootCause": "Sampling thread is background and driver returned before its original finally wrote the receipt. Original observer lifetime was not joined."
+}

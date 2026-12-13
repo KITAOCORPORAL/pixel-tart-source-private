@@ -14,7 +14,7 @@ fresh后写 `rc5-fresh-ready.json`，含唯一 workflowProjectId、项目名、�
 
 `-HistoryMode Read` 保留第二版仅检查项目可见的原history-read模式。`-HistoryMode Delivery` 在完整四阶段结束后启动第五个普通窗口，导航实际项目历史表，按列头和GridItem列号核对同一项目行：“选片”严格为1；“匹配文件”和“已复制”各为“见交付结果”或破折号；“客户交付”严格等于 `-HistoryDeliveryText`（默认“已选 1 · RAW 已复制 1”，可在第三包最终文案确认后显式传入）。只忽略空白差异，不放宽计数。
 
-新模式使用独立history-delivery回执/截图文件，不覆盖history-read或第二版RELEASE02证据。只有实际表格满足条件、截图存在、第五进程正常退出0，才会给出历史展示PASS。实际UI和数据库/源摘要关系继续由verify_history_chain.py交叉核对。此模式准备好但第三包尚未运行，不能据脚本编译宣称新展示通过。
+新模式使用独立history-delivery回执/截图文件，不覆盖history-read或第二版RELEASE02证据。只有实际表格满足条件、截图存在、第五进程正常退出0，才会给出历史展示PASS。实际UI和数据库/源摘要关系继续由verify_history_chain.py交叉核对。该模式已在第三版workflow06、第四版workflow07和第五版workflow09实际通过；新包仍须独立新case重跑，不能据旧包或脚本编译宣称当前包通过。
 
 ## 合并工作台、档期和联机验收
 
@@ -30,3 +30,5 @@ fresh后写 `rc5-fresh-ready.json`，含唯一 workflowProjectId、项目名、�
 只提交脱敏汇总。截图中的本机目录可能暴露运行环境，因此截图与case中的RAW、成片、工作文件、邀请链接、DPAPI文件、服务状态及完整UI清单均留本机。`raw-copy-first/reopen.png` 由实际产品渲染截图，只观察窗口，不能替代客户浏览器或实体手机验收。
 
 当前中间脚本自测结果与最终包结果在后续SUMMARY中分别登记，未产生完整DELIVERY.json前不宣称整链通过。
+
+第五版workflow08原严格核验因缺少中间采样回执FAIL，功能及Core检查通过；原记录保留且未回填。中间脚本只增加对原采样线程的退出等待，原2GiB阈值及采样不变；全新workflow09已完成五普通窗口、原严格核验及11项Core边界，详见FINAL_RESULTS.md和RELEASE05_WORKFLOW09*.json。

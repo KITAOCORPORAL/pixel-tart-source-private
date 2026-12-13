@@ -132,7 +132,9 @@ internal static partial class Driver
             Required("middle-10-watch-receive-A",()=>{File.Copy(P("sources/A/FRAME.ARW"),P("watch/SHOT_A.ARW"),false);Until(()=>Find("SHOT_A.ARW",enabled:false)!=null||Find("SHOT_A",enabled:false)!=null,"A receipt",25);Thread.Sleep(4000);Click("停止看守文件夹会话");Thread.Sleep(600);});
             Required("middle-11-planning-count",()=>{Click("返回当前项目策划",ControlType.Button);Click("PlanningPage0");Thread.Sleep(600);Wait("已拍素材 2 张",ControlType.Text);Write("count-visible.json",new{overviewOpened=true,visibleText="已拍素材 2 张",expectedCount=2});});
             if(Environment.GetEnvironmentVariable("GJ_RC5_REVIEW_PANEL")=="1")Required("middle-11b-review-panel",ReviewPanel);
-            Required("middle-12-close",()=>{Click("关闭窗口");if(!app.WaitForExit(20000)||app.ExitCode!=0)throw new IOException("Normal close incomplete");});
+            Required("middle-12-close",()=>{Click("关闭窗口");if(!app.WaitForExit(20000)||app.ExitCode!=0)throw new IOException("Normal close incomplete");
+                if(middleMemoryThread is null || !middleMemoryThread.Join(5000) || !File.Exists(P("middle-memory-result.json")))
+                    throw new IOException("Original middle sampling thread did not finish its receipt");});
             Write("rc5-shots-done.json",new{status="PASS",projectName="索尼 RAW 普通入口实拍交付",forcedKill=false});return 0;
         }catch(Exception e){Log(e.ToString());Write("rc5-shots-failed.json",new{phase,errorType=e.GetType().Name});return 1;}
         finally{if(app!=null&&!app.HasExited){try{app.CloseMainWindow();app.WaitForExit(15000);}catch{}if(!app.HasExited)Log("Owned middle process retained; no forced shutdown.");}Write("middle-exit.private.json",new{exited=app!=null&&app.HasExited,exitCode=app!=null&&app.HasExited?(int?)app.ExitCode:null});}

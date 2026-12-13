@@ -15,7 +15,13 @@ $base=$base.Replace('app=Process.Start(si)!;', 'using(var fresh=JsonDocument.Par
 [IO.File]::WriteAllText("$tools/Base.cs",$base)
 Copy-Item -LiteralPath "$PSScriptRoot/Scenario.cs" -Destination "$tools/Scenario.cs"
 Copy-Item -LiteralPath "$workbench/WatchClose.cs" -Destination "$tools/WatchClose.cs"
-$watch=[IO.File]::ReadAllText("$tools/WatchClose.cs").Replace('"memory-guard.json"','"middle-memory-guard.json"').Replace('"memory-result.json"','"middle-memory-result.json"');[IO.File]::WriteAllText("$tools/WatchClose.cs",$watch)
+$watch=[IO.File]::ReadAllText("$tools/WatchClose.cs").Replace('"memory-guard.json"','"middle-memory-guard.json"').Replace('"memory-result.json"','"middle-memory-result.json"')
+# Keep the original thresholds and samples. Own and join the existing sampling thread
+# after ordinary process exit, before the driver can tear down its background threads.
+if(!$watch.Contains('new Thread(()=>{') -or !$watch.Contains('}){IsBackground=true}.Start();')){throw 'Expected sampling thread boundary changed.'}
+$watch=$watch.Replace('static nint memoryJob;','static nint memoryJob; static Thread? middleMemoryThread;')
+$watch=$watch.Replace('new Thread(()=>{','middleMemoryThread = new Thread(()=>{').Replace('}){IsBackground=true}.Start();','}){IsBackground=true}; middleMemoryThread.Start();')
+[IO.File]::WriteAllText("$tools/WatchClose.cs",$watch)
 Copy-Item -LiteralPath "$PSScriptRoot/../../../../validation/company-sony-raw-delivery-20261209/desktop/Keys.cs" -Destination "$tools/Keys.cs"
 @'
 <Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>WinExe</OutputType><TargetFramework>net10.0-windows</TargetFramework><UseWPF>true</UseWPF><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><EnableDefaultCompileItems>false</EnableDefaultCompileItems></PropertyGroup><ItemGroup><Compile Include="Base.cs"/><Compile Include="Scenario.cs"/><Compile Include="Keys.cs"/><Compile Include="WatchClose.cs"/></ItemGroup></Project>

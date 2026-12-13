@@ -1,8 +1,43 @@
 # 正式候选同项目完整验收
 
-## 当前正式第四版：workflow07
+## 当前正式第五版：workflow09
 
-**PASS — 普通完整工作流、历史交付和11项Core边界。** 产品冻结源码 `0b66dbb410fa6f7751cd007fea1a64e236a963a2`，版本 `2.3.0+0b66dbb410fa6f7751cd007fea1a64e236a963a2`，EXE SHA `98ea4d4efec370d0f3887f7cb945d448e991c3c55e3e35ab833036dec86e4587`。开跑前package.json文件SHA `4adfec26b75e8b6abd883a70f4313b93d991cc04ecfd8fd604bbefc1546f57ce`、各产品/服务映像均核对；最终verify_formal再次核实际grade加载映像与冻结包一致。
+**PASS — 普通完整工作流、原严格包核验、历史交付和11项Core边界。** 冻结产品源码 `70b59411ce74b2f0da855d9b1bb18d552c5c412f`，版本 `2.3.0+70b59411ce74b2f0da855d9b1bb18d552c5c412f`，EXE SHA `a7978bde27a23ea1c932331e1719e4b0e5a10e6e64b240471517f2a59c6d86eb`。根 `package.json` SHA `77997fcf8f617f8fa246aa2a10d7588f5811ead751184ef9655ac95b1ea35b26`；开跑与结束均核产品/服务摘要，原 `verify_formal.py` 实际执行PASS，实际grade加载映像一致。历史包绑定各自归档，不随根清单更新。
+
+全新 `final/workflow09` 首次启动 `2026-12-13T20:21:13.9696297Z`，唯一项目 `566c019b-c70c-43a0-b6e0-5383771d2685`、相册 `3dee43f4-2640-458b-8fd6-0ba9c581140e`。fresh/middle/grade/reopen/history-delivery五个普通进程均正常退出0；没有强制停止或2GiB停止。
+
+- 真实普通入口创建来源索引、暗室打星/保存；同项目档期、策划两镜头和独立图库，联机B→切A、评分4/绿色、概览2及面板A→B→A两次修订；17项收片检查全部PASS，原历史不变。
+- 真实公开HTTP客户B确认，未打开浏览器。归片原archive B=Matched/A=NotSelected；RAW实际定位、隔离复制及重启重试摘要一致。
+- 同项目原片→收片→桥接→图库→暗室→送选摘要/身份关系PASS。RawCopies恰1条且精确匹配锁定v1/r5/时间/ImageId，重启重试未重复，不含路径。
+- 客户亮B +1.25 EV、摄影师后续暗主B -1.5 EV及手选A分别保存并重开保持。六个独立导出任务、全尺寸原生RGB16 TIFF逐像素/方向/ICC/回执核验PASS；本轮未修改像素处理。
+- 第五窗口实际历史表按列头/GridItem列号严格核：选片1、本地匹配/复制—、客户交付“已选1 · RAW已复制1”。history/reopen/panel截图已实际目视，无异常弹窗覆盖。
+- 独立副本引用第五包Core SHA `a97c64880f663f008e0bb33faf3eaf13fa7d405e398fd2231c419c2e437dcfac`，原8项及旧快照/收据核算3项共11项全部PASS；原workflow09四文件SHA不变。此为Core边界检查，尚不等于这些边界的真实UI删除/离线操作或删普通变体后再导出像素验收。
+
+| 第五版阶段 | 峰私有内存 MiB | 工作集 MiB | 退出 |
+|---|---:|---:|---:|
+| fresh | 830.68 | OS峰868.94 | 0 |
+| middle | 522.51 | 采样峰469.38 | 0 |
+| grade | 1009.35 | OS峰1063.77 | 0 |
+| reopen | 821.52 | OS峰855.73 | 0 |
+| history-delivery | 810.02 | OS峰776.04 | 0 |
+
+middle原线程回执1431个样本、warning=false、forcedKill=false，原2GiB阈值不变。客户首JPEG请求到RGB解码69.64ms；送选墙钟9449.75ms、自动化间隔5167.36ms、扣除后4282.39ms。资源观察及其他独立测试并行，单次数据不作优化幅度结论；GPU使用由主任务独立资源报告提供。
+
+脱敏回执为 `RELEASE05_WORKFLOW09*.json` 及 `middle/RELEASE05_WORKFLOW09_CAPTURE.json`；截图清单只存相对文件名/SHA。实际截图仅本机workflow09目录的history-delivery、reopen-after、raw-copy-first/reopen、middle-review-assigned-A等。RAW、成片、邀请、完整日志、工作文件及DPAPI不入仓。
+
+### workflow08严格失败及观察器修正
+
+原 `final/workflow08` 的五窗口、17项收片、六原生RGB16输出、HTTP、RAW前后摘要、唯一复制收据、历史列和11项Core边界均通过，**原严格 `verify_formal.py` 实际FAIL**：缺少 `middle-memory-result.json`。原失败堆栈留在本机 `formal-original-failure.log`，脱敏记录为 `RELEASE05_WORKFLOW08_FORMAL_FAILURE.json`。middle进程正常退出0，但后台采样线程的finally未在驱动退出前写完；独立外部观察数据只作单独证据，未回填08缺失文件，也未放宽严格核验。
+
+仅修改验收工具：`middle/run.ps1` 对原采样线程保留句柄，`middle/Scenario.cs` 在普通关闭成功后等待原线程最多5秒并要求其原文件已存在；采样、限额、字段和产品代码不变。临时驱动构建0警告0错误。workflow09从新case重新完成全部流程，原采样finally真实写出1431样本，原严格核验PASS；08所有失败现场保留。08功能/Core脱敏回执与09分开保存，不混用。
+
+**边界：** 正常主线及11项Core不包含复制中途取消；取消与断点恢复依据主任务独立intake/interruption证据，不能从本段推断。第三包busy原始PARTIAL/BLOCKED保留，本次未重复。真实Chrome/实体手机、边界窗口级交互及删普通变体后再导出仍未验。本轮产品/tests只读，提交仅delivery/middle工具和验收资料。
+
+---
+
+## 正式第四版：workflow07（历史证据）
+
+**PASS — 普通完整工作流、历史交付和11项Core边界。** 产品冻结源码 `0b66dbb410fa6f7751cd007fea1a64e236a963a2`，版本 `2.3.0+0b66dbb410fa6f7751cd007fea1a64e236a963a2`，EXE SHA `98ea4d4efec370d0f3887f7cb945d448e991c3c55e3e35ab833036dec86e4587`。绑定归档 `fourth-build/package.json`；开跑前清单文件SHA `4adfec26b75e8b6abd883a70f4313b93d991cc04ecfd8fd604bbefc1546f57ce`、各产品/服务映像均核对；最终verify_formal再次核实际grade加载映像与冻结包一致。
 
 指定全新`final/workflow07`，首次启动`2026-12-13T19:36:40.3622441Z`；唯一项目`d11b9707-2418-47a6-92fe-d0f5d7ee5a7f`，相册`dac4eb39-f478-467d-a7e1-89b20332656e`。无本轮失败重跑，fresh/middle/grade/reopen/history-delivery五个普通进程均正常退出0，无强制终止或2GiB停止。
 
@@ -79,7 +114,7 @@ RELEASE03_WORKFLOW06*.json、middle/RELEASE03_WORKFLOW06_CAPTURE.json、RELEASE0
 
 ## 正式第二版：workflow04（历史证据）
 
-**完整工作流PASS；项目历史统计展示PARTIAL。** 当前候选为 `2.3.0+1dd545efeae61ab9dc510e135d193922a65b6c48`，EXE SHA-256 `9887decc432e3e39febbc958e14be420a04cb8be3986ae71cc73a29ed2dc6611`。对应当前package.json；首版清单已由主任务移至first-build/package.json。下方workflow03是首版历史，不能替代第二版。
+**完整工作流PASS；项目历史统计展示PARTIAL。** 第二版历史候选为 `2.3.0+1dd545efeae61ab9dc510e135d193922a65b6c48`，EXE SHA-256 `9887decc432e3e39febbc958e14be420a04cb8be3986ae71cc73a29ed2dc6611`。绑定归档second-build/package.json，不能读取随当前候选更新的根package.json替代；首版绑定first-build/package.json。下方workflow03是首版历史，不能替代第二版。
 
 第二版使用全新`final/workflow04`，首次启动`2026-12-13T17:35:02.0996987Z`；唯一项目`be038f73-b2f2-4ec7-b378-b50bb853e0d1`，相册`bde4738d-4160-4a6d-a4c1-aac65d43dafc`。fresh→档期/策划两镜头/库/联机B与A/评分4+绿/面板A→B→A→grade送选/HTTP→RAW定位复制→暗主/确认亮版独立导出→reopen重复核对完整通过，无本轮失败重跑。17项收片核验、六个原生RGB16输出全像素、正式包与实际映像摘要均PASS；原archive B=Matched/A=NotSelected。四进程正常退出0；额外history-read独立正常窗口退出0，总计五个普通进程。
 
