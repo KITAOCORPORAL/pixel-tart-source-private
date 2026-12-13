@@ -40,7 +40,7 @@ workflow05完成收片/客户确认/同步后，在定位按钮由Ready转Busy�
 
 RELEASE03_WORKFLOW06*.json、middle/RELEASE03_WORKFLOW06_CAPTURE.json、RELEASE03_HISTORY*.json及RELEASE03_BOUNDARY_CORE.json为脱敏回执；RELEASE03_SCREENSHOTS.json仅含本机截图相对名/SHA。截图保留本机workflow06目录，原片/成片/邀请/DPAPI/完整UI清单不入仓。前两版证据未改写，未打开网页或浏览器。
 
-额外busy-close正常UI场景尚未取得可重复、安全的独立验收证据，不用Core或驱动模拟冒充通过；本轮不碰workflow06完成现场以追逐该结果。真实Chrome/手机及边界场景窗口级别仍保留未验。
+额外busy-close已另在独立临时副本实跑：送选生成期间两次观察到实际OutputBusy提示且窗口保留，后台两输出摘要正确，后续模态框UIA衔接受阻，计PARTIAL；TIFF组未可靠捕获点击时仍在途，计UNVERIFIED。全部实验实例安全正常消息退出、无强杀，未改workflow06。详见BUSY_CLOSE_RESULTS.md/json；不把这些边界提升为完整PASS。真实Chrome/手机及边界场景窗口级别仍保留未验。
 
 ---
 

@@ -1,0 +1,177 @@
+{
+  "productSourceCommit": "ef460de5740f22be916b6eda9e546b7580823d39",
+  "exeSha256": "f192386df6c65784937e23dd0b46c4ac768cd2560aa43a97c24a5e73c4e91fb2",
+  "scope": "Independent ordinary UI on copied test workspaces, no browser, no forced termination",
+  "cases": [
+    {
+      "case": "busy-tiff-01",
+      "attemptResult": {
+        "status": "BLOCKED",
+        "outputBusyMessageObserved": false,
+        "outputCompletedAfterDismiss": false,
+        "error": "TimeoutException: export picker closed",
+        "forcedKill": false
+      },
+      "busyMessageTexts": [],
+      "newCompletedHashedOutputs": [],
+      "productExitLogObserved": true,
+      "cleanup": {
+        "owned": true,
+        "desktopNonInput": true,
+        "dialogTitles": [
+          "光镜未关闭",
+          "快速导出 2 张 · TIF · sRGB"
+        ],
+        "normalCloseMessagesOnly": true,
+        "processExited": true,
+        "exitCode": null,
+        "forcedKill": false
+      },
+      "realBusyWindowProven": false
+    },
+    {
+      "case": "busy-selection-01",
+      "attemptResult": {
+        "status": "BLOCKED",
+        "outputBusyMessageObserved": false,
+        "outputCompletedAfterDismiss": false,
+        "error": "TimeoutException: selection output command in progress",
+        "forcedKill": false
+      },
+      "busyMessageTexts": [],
+      "newCompletedHashedOutputs": [
+        {
+          "outputHash": "0CB04AC3D83A16E984DAA39AC8D91D3080FD49068E56FBA84DA3E37E6ED82C43",
+          "receiptCompletedAt": "2026-12-13T18:38:59.271508+00:00",
+          "hashValid": true
+        },
+        {
+          "outputHash": "F0EF1AED62F3722526DB0242E11B05EA50D43DF8223604397EA20F3A9CCAA6EF",
+          "receiptCompletedAt": "2026-12-13T18:38:58.5544112+00:00",
+          "hashValid": true
+        }
+      ],
+      "productExitLogObserved": true,
+      "cleanup": null,
+      "realBusyWindowProven": false
+    },
+    {
+      "case": "busy-selection-02",
+      "attemptResult": {
+        "status": "BLOCKED",
+        "outputBusyMessageObserved": true,
+        "outputCompletedAfterDismiss": false,
+        "error": "InvalidOperationException: Operation is not valid due to the current state of the object.",
+        "forcedKill": false
+      },
+      "busyMessageTexts": [
+        "确定",
+        "正在读取照片、送选或导出，请待任务结束后再关闭。"
+      ],
+      "newCompletedHashedOutputs": [
+        {
+          "outputHash": "0CB04AC3D83A16E984DAA39AC8D91D3080FD49068E56FBA84DA3E37E6ED82C43",
+          "receiptCompletedAt": "2026-12-13T18:40:18.2503418+00:00",
+          "hashValid": true
+        },
+        {
+          "outputHash": "F0EF1AED62F3722526DB0242E11B05EA50D43DF8223604397EA20F3A9CCAA6EF",
+          "receiptCompletedAt": "2026-12-13T18:40:17.2734927+00:00",
+          "hashValid": true
+        }
+      ],
+      "productExitLogObserved": true,
+      "cleanup": {
+        "owned": true,
+        "desktopNonInput": true,
+        "dialogTitles": [
+          "光镜未关闭"
+        ],
+        "normalCloseMessagesOnly": true,
+        "processExited": true,
+        "exitCode": 0,
+        "forcedKill": false
+      },
+      "realBusyWindowProven": true
+    },
+    {
+      "case": "busy-tiff-02",
+      "attemptResult": {
+        "status": "BLOCKED",
+        "outputBusyMessageObserved": false,
+        "outputCompletedAfterDismiss": false,
+        "error": "COMException: 灾难性故障 (0x8000FFFF (E_UNEXPECTED))",
+        "forcedKill": false
+      },
+      "busyMessageTexts": [],
+      "newCompletedHashedOutputs": [
+        {
+          "outputHash": "F0EF1AED62F3722526DB0242E11B05EA50D43DF8223604397EA20F3A9CCAA6EF",
+          "receiptCompletedAt": "2026-12-13T18:41:14.4791076+00:00",
+          "hashValid": true
+        }
+      ],
+      "productExitLogObserved": true,
+      "cleanup": null,
+      "realBusyWindowProven": false
+    },
+    {
+      "case": "busy-selection-03",
+      "attemptResult": {
+        "status": "BLOCKED",
+        "outputBusyMessageObserved": true,
+        "outputCompletedAfterDismiss": false,
+        "error": "InvalidOperationException: App exited in startup",
+        "forcedKill": false
+      },
+      "busyMessageTexts": [
+        "确定",
+        "正在读取照片、送选或导出，请待任务结束后再关闭。"
+      ],
+      "newCompletedHashedOutputs": [
+        {
+          "outputHash": "0CB04AC3D83A16E984DAA39AC8D91D3080FD49068E56FBA84DA3E37E6ED82C43",
+          "receiptCompletedAt": "2026-12-13T18:44:05.7825998+00:00",
+          "hashValid": true
+        },
+        {
+          "outputHash": "F0EF1AED62F3722526DB0242E11B05EA50D43DF8223604397EA20F3A9CCAA6EF",
+          "receiptCompletedAt": "2026-12-13T18:44:05.1831815+00:00",
+          "hashValid": true
+        }
+      ],
+      "productExitLogObserved": true,
+      "cleanup": {
+        "owned": true,
+        "desktopNonInput": true,
+        "dialogTitles": [],
+        "normalCloseMessagesOnly": true,
+        "processExited": true,
+        "exitCode": null,
+        "forcedKill": false
+      },
+      "realBusyWindowProven": true
+    },
+    {
+      "case": "busy-tiff-03",
+      "attemptResult": {
+        "status": "BLOCKED",
+        "outputBusyMessageObserved": false,
+        "outputCompletedAfterDismiss": false,
+        "error": "InvalidOperationException: App exited in startup",
+        "forcedKill": false
+      },
+      "busyMessageTexts": [],
+      "newCompletedHashedOutputs": [
+        {
+          "outputHash": "F0EF1AED62F3722526DB0242E11B05EA50D43DF8223604397EA20F3A9CCAA6EF",
+          "receiptCompletedAt": "2026-12-13T18:46:07.7294733+00:00",
+          "hashValid": true
+        }
+      ],
+      "productExitLogObserved": true,
+      "cleanup": null,
+      "realBusyWindowProven": false
+    }
+  ]
+}
