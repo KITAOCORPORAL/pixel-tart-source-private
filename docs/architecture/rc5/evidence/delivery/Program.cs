@@ -55,6 +55,7 @@ internal static partial class Driver
         root=Path.GetFullPath(args[0]);executable=Path.GetFullPath(args[1]);work=P("project.ptstudio.json"); desktop=GetThreadDesktop(GetCurrentThreadId());
         var input=OpenInputDesktop(0,false,1);var name=DesktopName(desktop);var allow=name!=DesktopName(input)&&name==Environment.GetEnvironmentVariable("KITAO_QA_CREATED_DESKTOP")&&name.StartsWith("KitaoQA_");if(input!=0)CloseDesktop(input);if(!allow){Log("private desktop validation: "+name+" / scheduled "+Environment.GetEnvironmentVariable("KITAO_QA_CREATED_DESKTOP"));return 4;}
         if(args.Length==3 && args[2]=="rc5-selection") return SelectionPass(true);
+        if(args.Length==3 && args[2]=="history-delivery") return RunPass("history-delivery",true,HistoryDelivery)?0:1;
         if(args.Length==3 && args[2]=="history-read") return RunPass("history-read",true,()=>
         {
             DeliveryWaitDarkroom();Click("PrimaryNavigationHistory");

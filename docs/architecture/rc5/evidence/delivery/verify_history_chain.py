@@ -53,6 +53,15 @@ def verify(case):
     require(len(inputs) == 1 and inputs[0]['ProjectId'] == workflow and inputs[0]['OriginalInput'] == 'FRAME.tif', 'Customer selection history differs')
     ui_rows = read(case / 'history-read-ui.private.json') if (case / 'history-read-ui.private.json').is_file() else []
     ui_names = [r['Name'] for r in ui_rows]
+    history_delivery = read(case / 'history-delivery.json') if (case / 'history-delivery.json').is_file() else None
+    if history_delivery is not None:
+        history_exit = read(case / 'history-delivery-exit.json')
+        history_launch = read(case / 'history-delivery-launch.json')
+        require(history_delivery['status'] == 'PASS' and history_delivery['project'] == workflow and
+                history_delivery['selectedCount'] == len(inputs) == 1 and history_delivery['rawCopiedCount'] == 1 and
+                history_delivery['actualTableColumns'] and history_delivery['localCountersSeparated'] and
+                history_exit['ExitCode'] == 0 and not history_exit['stop'] and
+                history_exit['Id'] == history_launch['Id'], 'Actual history delivery UI proof incomplete')
     planning_files = list((case / 'runtime/Data/ProjectPlanning').glob('*.planning.json'))
     require(len(planning_files) == 1, 'Expected single planning document')
     plan = read(planning_files[0])
@@ -94,11 +103,14 @@ def verify(case):
                     createdAt=project['CreatedAt'], updatedAt=project['UpdatedAt'], sourceDirectories=len(sources),
                     customerSelectionInputs=len(inputs), sourceRootPreserved=True, bookingCount=1,
                     originalProjectAndAlbumRelation=True, databaseIntegrity=True),
-                historyUi=dict(projectVisible=project['Name'] in ui_names,
+                historyUi=(dict(projectVisible=True, status='PASS', actualTableColumns=True,
+                    selectedCount=history_delivery['selectedCount'], rawCopiedCount=history_delivery['rawCopiedCount'],
+                    localCountersSeparated=True, customerDeliveryText=history_delivery['customerDeliveryText'],
+                    normalExit=True) if history_delivery is not None else dict(projectVisible=project['Name'] in ui_names,
                     status='PARTIAL' if ui_names.count('0') >= 3 else 'UNVERIFIED',
                     legacyCountersShowZero=ui_names.count('0') >= 3,
                     customerInputCount=len(inputs), verifiedRawDeliveryCount=1,
-                    limitation='Legacy history row counters do not report the separate online-selection RAW delivery workflow'),
+                    limitation='Legacy history row counters do not report the separate online-selection RAW delivery workflow')),
                 rawContentJoins=paired, libraryCaptureAndStudioIdentityNotConflated=True)
 
 

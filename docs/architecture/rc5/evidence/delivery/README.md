@@ -10,6 +10,12 @@
 
 fresh后写 `rc5-fresh-ready.json`，含唯一 workflowProjectId、项目名、工作文件及A/B来源；主库位于 case/runtime/Data/pixel-tart.db，来源 case/sources/A/FRAME.ARW 与 B/FRAME.ARW，工作文件 case/project.ptstudio.json。
 
+## 可选项目历史验收
+
+`-HistoryMode Read` 保留第二版仅检查项目可见的原history-read模式。`-HistoryMode Delivery` 在完整四阶段结束后启动第五个普通窗口，导航实际项目历史表，按列头和GridItem列号核对同一项目行：“选片”严格为1；“匹配文件”和“已复制”各为“见交付结果”或破折号；“客户交付”严格等于 `-HistoryDeliveryText`（默认“已选 1 · RAW 已复制 1”，可在第三包最终文案确认后显式传入）。只忽略空白差异，不放宽计数。
+
+新模式使用独立history-delivery回执/截图文件，不覆盖history-read或第二版RELEASE02证据。只有实际表格满足条件、截图存在、第五进程正常退出0，才会给出历史展示PASS。实际UI和数据库/源摘要关系继续由verify_history_chain.py交叉核对。此模式准备好但第三包尚未运行，不能据脚本编译宣称新展示通过。
+
 ## 合并工作台、档期和联机验收
 
 - `-MiddleScript <ps1>`：fresh正常关闭后启动此脚本，参数 `-Case <case> -Product <exe>`。继承当前私有桌面、测试服务和隔离环境；脚本自身必须用同case隔离运行根，验证真实项目ID。最多等待30分钟，外部进程失败/仍在运行时保留现场，不擅自杀进程。

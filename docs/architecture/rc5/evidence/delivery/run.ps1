@@ -1,7 +1,9 @@
 param([Parameter(Mandatory)][string]$Case,[Parameter(Mandatory)][string]$ProductDir,
     [string]$ServiceDir=$env:GJ_QA_SERVICE,[string]$Python='python',
     [string]$PhotoA=$env:GJ_QA_PHOTO_A,[string]$PhotoB=$env:GJ_QA_PHOTO_B,
-    [string]$MiddleScript,[switch]$WaitMiddle,[switch]$ResumeAfterMiddle)
+    [string]$MiddleScript,[switch]$WaitMiddle,[switch]$ResumeAfterMiddle,
+    [ValidateSet('None','Read','Delivery')][string]$HistoryMode='None',
+    [string]$HistoryDeliveryText='已选 1 · RAW 已复制 1')
 $ErrorActionPreference='Stop'
 if(!$ServiceDir -or !$PhotoA -or !$PhotoB){throw 'Provide ServiceDir, PhotoA and PhotoB or GJ_QA_SERVICE/GJ_QA_PHOTO_A/GJ_QA_PHOTO_B.'}
 $env:GJ_QA_PYTHON=(Get-Command $Python -CommandType Application).Source
@@ -30,3 +32,12 @@ if($LASTEXITCODE){throw 'RC5 replay stopped; explicit isolated case retained.'}
 if($LASTEXITCODE){throw 'Independent RC5 delivery verification failed.'}
 & $Python -B "$oldReplay/compare.py" --single $Case --output "$Case/MEASUREMENT.json"
 if($LASTEXITCODE){throw 'RC5 timing evidence incomplete.'}
+if($HistoryMode -ne 'None'){
+    $env:SONY_OBSERVER=(Resolve-Path -LiteralPath "$tools/observer/PhotoObserver.dll").Path
+    $env:GJ_QA_HISTORY_DELIVERY_TEXT=$HistoryDeliveryText
+    $historyStage=if($HistoryMode -eq 'Delivery'){'history-delivery'}else{'history-read'}
+    & $Python -B $env:GJ_RC5_DESKTOP_DRIVER -- "$tools/driver/Driver.exe" $Case "$product/KitaoPhotoSelector.exe" $historyStage
+    if($LASTEXITCODE){throw 'Ordinary project history verification failed; original evidence retained.'}
+    & $Python -B "$PSScriptRoot/verify_history_chain.py" $Case
+    if($LASTEXITCODE){throw 'Read-only history and source relation checks failed.'}
+}
