@@ -11,6 +11,46 @@ namespace RAWSelectionAssistant.WpfTests;
 public sealed class OnlineSelectionPersistenceWpfTests
 {
     [TestMethod]
+    public async Task SwitchDuringHandoff_DoesNotAttachFirstWorkflowToNewAlbum()
+    {
+        using var temp = new TestDirectory();
+        var first = Project("甲", 1);
+        var next = Project("乙", 1);
+        var a = Asset(first.Id, "FRAME.tif");
+        var b = Asset(next.Id, "FRAME.tif");
+        var result = Result(first, a, true, false, "甲") with { IsLocked = true, Revision = 5 };
+        var store = new InMemorySelectionWorkspaceStore(new([first, next], [a, b],
+            [SelectionRule.Default(first.Id, 1), SelectionRule.Default(next.Id, 1)], [result]));
+        var page = Page(store);
+        var entered = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var linked = new TaskCompletionSource<Guid>(TaskCreationOptions.RunContinuationsAsynchronously);
+        page.WorkflowHandoff = (project, receipt, assets, _) =>
+        {
+            Assert.AreEqual(first.Id, project.Id);
+            Assert.AreSame(result, receipt);
+            Assert.AreEqual(a.Id, assets.Single().Id);
+            entered.SetResult();
+            return linked.Task;
+        };
+        await page.OpenProjectAsync(first, assets: [a], finalResult: result);
+        var operation = page.SyncResultsAsync(temp.Path);
+        await entered.Task.WaitAsync(TimeSpan.FromSeconds(5));
+        await page.OpenProjectAsync(next, assets: [b]);
+        var workflow = Guid.NewGuid();
+        linked.SetResult(workflow);
+        await operation;
+        Assert.AreEqual(next.Id, page.Project!.Id);
+        Assert.IsNull(page.Project.WorkflowProjectId);
+        Assert.IsNull(page.FinalResult);
+        Assert.IsFalse(page.IsBusy);
+        var saved = await store.LoadAsync();
+        Assert.IsNull(saved.Projects.Single(x => x.Id == next.Id).WorkflowProjectId);
+        Assert.AreEqual(workflow, saved.Projects.Single(x => x.Id == first.Id).WorkflowProjectId);
+        Assert.AreSame(result, saved.FinalResults.Single());
+        Assert.AreEqual(b.Id, saved.Assets.Single(x => x.ProjectId == next.Id).Id);
+    }
+
+    [TestMethod]
     public async Task ConcurrentProjectSaves_PreserveEachProjectsAssetsRulesAndFinalResults()
     {
         var store = new SnapshotBeforeDelayStore();

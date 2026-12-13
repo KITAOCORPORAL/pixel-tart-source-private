@@ -393,23 +393,48 @@ public sealed partial class OnlineSelectionProjectViewModel : ObservableObject
 
     public async Task SyncResultsAsync(string? archiveDirectory = null, CancellationToken cancellationToken = default)
     {
-        if (Project is null || FinalResult is null) return;
+        var album = Project;
+        var receipt = FinalResult;
+        var rule = Rule;
+        if (album is null || receipt is null || rule is null || IsBusy) return;
         if (string.IsNullOrWhiteSpace(archiveDirectory))
         {
             StatusText = "请选择明确的选片结果归档目录。";
             return;
         }
+        var handoff = WorkflowHandoff;
+        var assets = Assets.Select(asset => asset.ToModel()).ToArray();
+        bool IsCurrent() => ReferenceEquals(Project, album) && ReferenceEquals(FinalResult, receipt);
         IsBusy = true;
         try
         {
-            var rawPaths = Assets.Select(asset => asset.LocalSourcePath).Where(path => !string.IsNullOrWhiteSpace(path));
-            var result = await _syncService.SynchronizeAsync(FinalResult, rawPaths, archiveDirectory, cancellationToken).ConfigureAwait(true);
-            StatusText = result.Message;
-            if (result.State == SelectionSyncState.Completed) Project = Project with { Status = SelectionProjectStatus.ClientConfirmed, UpdatedAtUtc = DateTimeOffset.UtcNow };
-            if(WorkflowHandoff is not null&&FinalResult.IsLocked){var workflowId=await WorkflowHandoff(Project,FinalResult,Assets.Select(x=>x.ToModel()).ToArray(),archiveDirectory).ConfigureAwait(true);Project=Project with{WorkflowProjectId=workflowId};StatusText=result.State==SelectionSyncState.Completed?"客户结果已归档并返回对应归片项目；未执行复制。":"客户结果已归档并返回对应归片项目；RAW 匹配仍需确认，未执行复制。";}
-            await SaveAsync(cancellationToken).ConfigureAwait(true);
+            var result = await _syncService.SynchronizeAsync(receipt, assets.Select(a => a.LocalSourcePath),
+                archiveDirectory, cancellationToken).ConfigureAwait(true);
+            if (!IsCurrent()) return;
+            cancellationToken.ThrowIfCancellationRequested();
+            var updated = result.State == SelectionSyncState.Completed
+                ? album with { Status = SelectionProjectStatus.ClientConfirmed, UpdatedAtUtc = DateTimeOffset.UtcNow }
+                : album;
+            var message = result.Message;
+            if (handoff is not null && receipt.IsLocked)
+            {
+                var workflowId = await handoff(updated, receipt, assets, archiveDirectory).ConfigureAwait(true);
+                updated = updated with { WorkflowProjectId = workflowId };
+                message = result.State == SelectionSyncState.Completed
+                    ? "客户结果已归档并返回对应归片项目；未执行复制。"
+                    : "客户结果已归档并返回对应归片项目；RAW 匹配仍需确认，未执行复制。";
+            }
+            // A completed handoff belongs to the captured album, even if the page has been reused.
+            await MergeAndSaveAsync(updated, rule, assets, receipt, cancellationToken).ConfigureAwait(true);
+            if (!IsCurrent()) return;
+            Project = updated;
+            StatusText = message;
         }
-        catch(Exception error)when(error is System.IO.IOException or System.IO.InvalidDataException or UnauthorizedAccessException or InvalidOperationException or ArgumentException or System.Text.Json.JsonException){StatusText="结果同步未完成，已确认结果和原片保留："+error.Message;}
+        catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException
+            or InvalidOperationException or ArgumentException or System.Text.Json.JsonException)
+        {
+            if (IsCurrent()) StatusText = "结果同步未完成，已确认结果和原片保留：" + error.Message;
+        }
         finally { IsBusy = false; }
     }
 
