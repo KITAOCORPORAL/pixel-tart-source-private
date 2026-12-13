@@ -487,10 +487,17 @@ public partial class App : Application
         }
     }
 
+    internal Task StopNormalTasksAsync() => _compositionRoot?.TaskEngine.StopAsync() ?? Task.CompletedTask;
+
     private Task? _normalShutdown;
     internal Task PrepareNormalShutdownAsync() => _normalShutdown ??= PrepareNormalShutdownCoreAsync();
     private async Task PrepareNormalShutdownCoreAsync()
     {
+        if (_compositionRoot is not null)
+        {
+            await _compositionRoot.BookingReminderScheduler.StopAsync();
+            await _compositionRoot.BookingReminderScheduler.DisposeAsync();
+        }
         if (_moduleRegistry is not null)
         {
             await _moduleRegistry.ShutdownAsync();
@@ -505,11 +512,16 @@ public partial class App : Application
 #if ASSET_LIBRARY_P3_AUTOMATED_ACCEPTANCE
         CompleteP3AutomatedExit(e);
 #else
+        var prepared = _normalShutdown?.IsCompletedSuccessfully == true;
         try
         {
-            _compositionRoot?.BookingReminderScheduler.StopAsync().GetAwaiter().GetResult();
-            _mainViewModel?.SaveSettingsAsync().GetAwaiter().GetResult();
-            if (_mainViewModel?.TetherPage is not null) _mainViewModel.TetherPage.DisposeAsync().AsTask().GetAwaiter().GetResult();
+            // Startup failures and automated hosts may bypass the ordinary window.
+            if (!prepared)
+            {
+                _compositionRoot?.BookingReminderScheduler.StopAsync().GetAwaiter().GetResult();
+                _mainViewModel?.SaveSettingsAsync().GetAwaiter().GetResult();
+                if (_mainViewModel?.TetherPage is not null) _mainViewModel.TetherPage.DisposeAsync().AsTask().GetAwaiter().GetResult();
+            }
         }
         catch (Exception ex)
         {
@@ -525,7 +537,7 @@ public partial class App : Application
         _singleInstance?.Dispose();
         _mainViewModel?.WorkbenchSchedule?.Dispose();
         _mainViewModel?.ReminderNotifications?.Dispose();
-        if (_compositionRoot is not null) _compositionRoot.BookingReminderScheduler.DisposeAsync().AsTask().GetAwaiter().GetResult();
+        if (!prepared && _compositionRoot is not null) _compositionRoot.BookingReminderScheduler.DisposeAsync().AsTask().GetAwaiter().GetResult();
         _weatherHttpClient?.Dispose();
         _appearanceService?.Dispose();
 #if ASSET_LIBRARY_P1_AUTOMATED_ACCEPTANCE
@@ -555,7 +567,7 @@ public partial class App : Application
         }
         _assetLibraryP2AutomatedController?.FinalizeOnApplicationExit(e.ApplicationExitCode);
 #else
-        _moduleRegistry?.ShutdownAsync().GetAwaiter().GetResult();
+        if (!prepared) _moduleRegistry?.ShutdownAsync().GetAwaiter().GetResult();
 #endif
         _logService?.Info("应用程序已退出。");
         base.OnExit(e);

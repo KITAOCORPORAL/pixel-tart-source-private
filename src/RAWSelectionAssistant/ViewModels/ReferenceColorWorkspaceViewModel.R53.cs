@@ -55,16 +55,23 @@ public sealed partial class ReferenceColorWorkspaceViewModel
     }
     /// <summary>Called by the real shell close path. A failed save keeps the window open.</summary>
     public long CloseEditRevision => _r53EditRevision;
+    internal bool HasPendingOutput => IsLoading || IsExporting || IsInstantGenerating ||
+        PrepareOnlineSelectionCommand.IsRunning || PreparePublishingCommand.IsRunning ||
+        ExportSelectedCommand.IsRunning || ExportCustomerSelectionCommand.IsRunning ||
+        ExportAllCommand.IsRunning || RetryFailedExportCommand.IsRunning;
+
     public async Task<bool> FlushR53BeforeCloseAsync()
     {
-        _r53Autosave.Stop();
-        if (Targets.Count == 0) return true;
-        if (IsLoading || IsExporting || IsInstantGenerating)
+        // Identity verification starts before the export token exists. Keep autosave
+        // and the editor live when the user has to wait for the in-flight output.
+        if (HasPendingOutput)
         {
             R53SaveStatus = "请等待当前任务完成后退出";
             OnPropertyChanged(nameof(R53SaveStatus));
             return false;
         }
+        _r53Autosave.Stop();
+        if (Targets.Count == 0) return true;
         var path = SessionPath;
         if (path is null)
         {

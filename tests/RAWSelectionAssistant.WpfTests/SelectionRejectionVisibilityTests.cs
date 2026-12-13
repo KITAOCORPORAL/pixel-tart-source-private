@@ -16,6 +16,31 @@ public sealed class SelectionRejectionVisibilityTests
         await vm.PrepareOnlineSelectionCommand.ExecuteAsync(null);
         CollectionAssert.AreEqual(new[]{"请填写项目名"},dialogs.Messages);Assert.AreEqual(0,handoffs);Assert.AreEqual("请填写项目名",vm.StatusText);
     });
+    [TestMethod]
+    public Task CloseDuringPreflightPreservesPendingSendEvenBeforeExportTokenExists() => RunSta(async () =>
+    {
+        var dialogs = new Dialogs();
+        using var vm = new ReferenceColorWorkspaceViewModel(dialogs);
+        vm.BindWorkflowProject(Guid.NewGuid());
+        var target = new ReferenceTargetItem(Path.Combine(Path.GetTempPath(), "preflight-only.jpg")) { IsSelected = true };
+        vm.Targets.Add(target);
+        var check = new TaskCompletionSource<string?>(TaskCreationOptions.RunContinuationsAsynchronously);
+        vm.OpenOnlineSelection = _ => throw new InvalidOperationException("Rejected send reached handoff");
+        vm.ValidateOnlineSelection = _ => check.Task;
+        var send = vm.PrepareOnlineSelectionCommand.ExecuteAsync(null);
+        try
+        {
+            Assert.IsFalse(vm.IsExporting);
+            Assert.IsTrue(vm.PrepareOnlineSelectionCommand.IsRunning);
+            Assert.IsFalse(await vm.FlushR53BeforeCloseAsync());
+            Assert.AreSame(target, vm.Targets.Single());
+            Assert.IsEmpty(dialogs.Messages);
+        }
+        finally { check.TrySetResult("保留修改"); await send; }
+        Assert.IsFalse(vm.PrepareOnlineSelectionCommand.IsRunning);
+        CollectionAssert.AreEqual(new[] { "保留修改" }, dialogs.Messages);
+    });
+
     private sealed class Dialogs:IDialogService
     {
         public List<string> Messages {get;}=[];public void ShowInfo(string m)=>Messages.Add(m);public void ShowError(string m)=>throw new IOException(m);

@@ -230,6 +230,14 @@ public partial class MainWindow : Window
                 library.RequestSmartFolderClose(() => _ = Dispatcher.BeginInvoke(new Action(Close)));
                 return;
             }
+            bool OutputBusy() => viewModel?.OnlineSelectionPage is { IsBusy: true } or { ProjectPage.IsBusy: true } ||
+                viewModel?.ReferenceColorPage.HasPendingOutput == true;
+            if (OutputBusy())
+            {
+                CloseDetail = "正在读取照片、送选或导出，请待任务结束后再关闭。";
+                MessageBox.Show(this, CloseDetail, "光镜未关闭", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
             if (!TryCloseBookingEditorVisual()) return;
             IsEnabled = false;
             var canvasSnapshot = page is null ? null : await page.PrepareCanvasCloseAsync();
@@ -237,11 +245,18 @@ public partial class MainWindow : Window
             if (viewModel?.PlanningPage is {} planning && !await planning.FlushAsync()) return;
             if (viewModel?.ReferenceColorPage is {} darkroom && !await darkroom.FlushR53BeforeCloseAsync()) return;
             var darkroomRevision=viewModel?.ReferenceColorPage.CloseEditRevision;
+            if (viewModel is not null && Application.Current is App)
+            {
+                viewModel.CaptureWindowState(ActualWidth, ActualHeight, Left, Top);
+                await viewModel.SaveSettingsAsync();
+            }
             if(canvasSnapshot is not null)await canvasSnapshot.View.PauseForCloseAsync();
+            if (OutputBusy()) { CloseDetail = "准备期间启动了新的输出任务"; return; }
             if(darkroomRevision!=viewModel?.ReferenceColorPage.CloseEditRevision) {CloseDetail="暗室保存后版本已改变";return;}
             // Recheck the exact target/revision after the other participants awaited.
             if (!ReferenceEquals(viewModel, _viewModel) || !ReferenceEquals(page, GetHostedAssetLibraryPage()) || page?.IsCanvasCloseCurrent(canvasSnapshot) == false) {CloseDetail="准备期间目标或保存版本已改变";return;}
             ClosePhase = "Releasing"; releasing = true;
+            if (Application.Current is App owner) await owner.StopNormalTasksAsync();
             if (viewModel?.CaptureReview is { } review) await review.DisposeAsync();
             if (viewModel?.TetherPage is {} tether) await tether.DisposeAsync();
             if (AssetLibraryWorkspace.Content is PixelTart.Modules.AssetLibrary.AssetLibraryWorkspaceHost host) await host.DisposeAsync();
@@ -249,7 +264,6 @@ public partial class MainWindow : Window
             // App.OnExit previously synchronously waited on module Shutdown, which
             // can start dispatcher-affine cleanup. Drain it while the dispatcher lives.
             if (Application.Current is App app) await app.PrepareNormalShutdownAsync();
-            viewModel?.CaptureWindowState(ActualWidth, ActualHeight, Left, Top);
             _finalClose = true;
             Close();
             if (!_closeCompleted) throw new InvalidOperationException("最终关闭被其他处理器取消；保存文件已保留，工作区已停止，请重新打开已保存项目。");
