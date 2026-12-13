@@ -1,0 +1,42 @@
+{
+  "sqlite": {
+    "url": "https://sqlite.org/isolation.html",
+    "sha256": "23395653f04984e4310b287ed548202d874e06ecd2cba17f32b2714e5b7ebef7",
+    "bytes": 17364
+  },
+  "dispatcher": {
+    "url": "https://learn.microsoft.com/en-us/dotnet/desktop/wpf/advanced/threading-model",
+    "sha256": "6f691403e9161becbf4b9d66bef8d8139bc8dc5859434d4efc573f82b63dbc54",
+    "bytes": 107241
+  },
+  "watch": {
+    "url": "https://learn.microsoft.com/en-us/dotnet/api/system.io.filesystemwatcher.created?view=net-10.0",
+    "sha256": "d6f71bdcc97819d93adda742fe1ce49ab8e1051ab46c4835fa8323949f11ff88",
+    "bytes": 69658
+  },
+  "toolkit": {
+    "url": "https://raw.githubusercontent.com/CommunityToolkit/dotnet/main/src/CommunityToolkit.Mvvm/Input/AsyncRelayCommand.cs",
+    "sha256": "5d55b8505e8f42e74d14723c328adada4e32e6b50cf4da6b3c662f86c8bb900e",
+    "bytes": 15241
+  },
+  "darktable": {
+    "url": "https://raw.githubusercontent.com/darktable-org/darktable/master/src/common/image.c",
+    "sha256": "30fcfaf5a399a7da3adce6d6016148a737719111615ca4dadefb366280393581",
+    "bytes": 134635
+  },
+  "file-information": {
+    "url": "https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-getfileinformationbyhandleex",
+    "bytes": 58165,
+    "sha256": "842ac4cc357df806097b7b0585a9ea7d4d8ae2a5af2a241f1250884cd583c48a"
+  },
+  "identity": {
+    "url": "https://learn.microsoft.com/en-us/windows/win32/api/winbase/ns-winbase-file_id_info",
+    "bytes": 50630,
+    "sha256": "94517761ce289a5f0f7bd3d5ba0bccbe16a9df9e889b2dae389eb468a37573a6"
+  },
+  "openhandle": {
+    "url": "https://learn.microsoft.com/en-us/dotnet/api/system.io.file.openhandle?view=net-10.0",
+    "bytes": 62768,
+    "sha256": "eebc8031263187e2d460fae7cd8a8368e53e5891f253e89112be66de180be1f6"
+  }
+}

@@ -1,0 +1,6 @@
+/package.json -text whitespace=cr-at-eol
+/first-build/package.json -text whitespace=cr-at-eol
+**/*.png binary
+/second-build/package.json -text whitespace=cr-at-eol
+/changed-files.tsv text eol=lf
+/source-commits.tsv text eol=lf

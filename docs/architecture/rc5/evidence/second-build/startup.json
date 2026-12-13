@@ -1,0 +1,389 @@
+{
+  "status": "PASS",
+  "runs": [
+    {
+      "status": "PASS",
+      "processStartedUtc": "2026-12-13T17:36:35.1690049Z",
+      "readinessObservedUtc": "2026-12-13T17:36:40.3522503Z",
+      "processStartToWorkbenchObservedMs": 5183.2454,
+      "launchCallToWorkbenchObservedMs": 5186.073,
+      "requestedScreenshotAfterReadinessMs": 126.3355,
+      "normalCloseMs": 3344.1663,
+      "visibleWorkbenchAndCloseControls": true,
+      "privateNonInputDesktop": true,
+      "exitCode": 0,
+      "productVersion": "2.3.0+03f2d0506722301cf874a66e9f8d8b9a79ddfc8b",
+      "exeSha256": "2b4cd53ef1957eb02f2ed1c467289d928fbccc68fa0dd070ceb7f974763f9f87",
+      "forcedKill": false,
+      "pair": 1,
+      "label": "baseline",
+      "memory": {
+        "samples": 78,
+        "peakPrivateBytes": 288915456,
+        "peakWorkingSetBytes": 305807360,
+        "cpuSeconds": 4.484375,
+        "warning": false,
+        "limitBytes": 2147483648,
+        "forcedKill": false
+      },
+      "screenshotSha256": "1fb26ef0c44befc2d65eb81bcaa90c5d361bcd8327a128b5edf74c91bf472ace",
+      "mainIntegrity": [
+        "ok"
+      ],
+      "foreignKeyViolations": 0,
+      "projectCount": 0
+    },
+    {
+      "status": "PASS",
+      "processStartedUtc": "2026-12-13T17:36:43.9689717Z",
+      "readinessObservedUtc": "2026-12-13T17:36:49.2166431Z",
+      "processStartToWorkbenchObservedMs": 5247.6714,
+      "launchCallToWorkbenchObservedMs": 5250.4666,
+      "requestedScreenshotAfterReadinessMs": 129.6446,
+      "normalCloseMs": 3262.8919,
+      "visibleWorkbenchAndCloseControls": true,
+      "privateNonInputDesktop": true,
+      "exitCode": 0,
+      "productVersion": "2.3.0+1dd545efeae61ab9dc510e135d193922a65b6c48",
+      "exeSha256": "9887decc432e3e39febbc958e14be420a04cb8be3986ae71cc73a29ed2dc6611",
+      "forcedKill": false,
+      "pair": 1,
+      "label": "candidate",
+      "memory": {
+        "samples": 78,
+        "peakPrivateBytes": 304091136,
+        "peakWorkingSetBytes": 305041408,
+        "cpuSeconds": 4.46875,
+        "warning": false,
+        "limitBytes": 2147483648,
+        "forcedKill": false
+      },
+      "screenshotSha256": "c34583cfa9d79256f1a076292555a1bd502b48ef4ac8fb7d654f44a74d2ec9a6",
+      "mainIntegrity": [
+        "ok"
+      ],
+      "foreignKeyViolations": 0,
+      "projectCount": 0
+    },
+    {
+      "status": "PASS",
+      "processStartedUtc": "2026-12-13T17:36:52.7586041Z",
+      "readinessObservedUtc": "2026-12-13T17:36:58.2704322Z",
+      "processStartToWorkbenchObservedMs": 5511.8281,
+      "launchCallToWorkbenchObservedMs": 5514.3935,
+      "requestedScreenshotAfterReadinessMs": 252.8712,
+      "normalCloseMs": 3660.5829,
+      "visibleWorkbenchAndCloseControls": true,
+      "privateNonInputDesktop": true,
+      "exitCode": 0,
+      "productVersion": "2.3.0+03f2d0506722301cf874a66e9f8d8b9a79ddfc8b",
+      "exeSha256": "2b4cd53ef1957eb02f2ed1c467289d928fbccc68fa0dd070ceb7f974763f9f87",
+      "forcedKill": false,
+      "pair": 2,
+      "label": "baseline",
+      "memory": {
+        "samples": 85,
+        "peakPrivateBytes": 285868032,
+        "peakWorkingSetBytes": 305938432,
+        "cpuSeconds": 4.359375,
+        "warning": false,
+        "limitBytes": 2147483648,
+        "forcedKill": false
+      },
+      "screenshotSha256": "1fb26ef0c44befc2d65eb81bcaa90c5d361bcd8327a128b5edf74c91bf472ace",
+      "mainIntegrity": [
+        "ok"
+      ],
+      "foreignKeyViolations": 0,
+      "projectCount": 0
+    },
+    {
+      "status": "PASS",
+      "processStartedUtc": "2026-12-13T17:37:02.3473393Z",
+      "readinessObservedUtc": "2026-12-13T17:37:07.6877479Z",
+      "processStartToWorkbenchObservedMs": 5340.4086,
+      "launchCallToWorkbenchObservedMs": 5344.4424,
+      "requestedScreenshotAfterReadinessMs": 259.6154,
+      "normalCloseMs": 3604.311,
+      "visibleWorkbenchAndCloseControls": true,
+      "privateNonInputDesktop": true,
+      "exitCode": 0,
+      "productVersion": "2.3.0+1dd545efeae61ab9dc510e135d193922a65b6c48",
+      "exeSha256": "9887decc432e3e39febbc958e14be420a04cb8be3986ae71cc73a29ed2dc6611",
+      "forcedKill": false,
+      "pair": 2,
+      "label": "candidate",
+      "memory": {
+        "samples": 83,
+        "peakPrivateBytes": 300048384,
+        "peakWorkingSetBytes": 306438144,
+        "cpuSeconds": 4.046875,
+        "warning": false,
+        "limitBytes": 2147483648,
+        "forcedKill": false
+      },
+      "screenshotSha256": "c34583cfa9d79256f1a076292555a1bd502b48ef4ac8fb7d654f44a74d2ec9a6",
+      "mainIntegrity": [
+        "ok"
+      ],
+      "foreignKeyViolations": 0,
+      "projectCount": 0
+    },
+    {
+      "status": "PASS",
+      "processStartedUtc": "2026-12-13T17:37:11.6957978Z",
+      "readinessObservedUtc": "2026-12-13T17:37:16.6437778Z",
+      "processStartToWorkbenchObservedMs": 4947.98,
+      "launchCallToWorkbenchObservedMs": 4950.7136,
+      "requestedScreenshotAfterReadinessMs": 262.8776,
+      "normalCloseMs": 3268.4409,
+      "visibleWorkbenchAndCloseControls": true,
+      "privateNonInputDesktop": true,
+      "exitCode": 0,
+      "productVersion": "2.3.0+03f2d0506722301cf874a66e9f8d8b9a79ddfc8b",
+      "exeSha256": "2b4cd53ef1957eb02f2ed1c467289d928fbccc68fa0dd070ceb7f974763f9f87",
+      "forcedKill": false,
+      "pair": 3,
+      "label": "baseline",
+      "memory": {
+        "samples": 76,
+        "peakPrivateBytes": 288632832,
+        "peakWorkingSetBytes": 305381376,
+        "cpuSeconds": 4.46875,
+        "warning": false,
+        "limitBytes": 2147483648,
+        "forcedKill": false
+      },
+      "screenshotSha256": "1fb26ef0c44befc2d65eb81bcaa90c5d361bcd8327a128b5edf74c91bf472ace",
+      "mainIntegrity": [
+        "ok"
+      ],
+      "foreignKeyViolations": 0,
+      "projectCount": 0
+    },
+    {
+      "status": "PASS",
+      "processStartedUtc": "2026-12-13T17:37:20.3276737Z",
+      "readinessObservedUtc": "2026-12-13T17:37:25.1909422Z",
+      "processStartToWorkbenchObservedMs": 4863.2685,
+      "launchCallToWorkbenchObservedMs": 4866.1399,
+      "requestedScreenshotAfterReadinessMs": 248.3988,
+      "normalCloseMs": 3395.0901,
+      "visibleWorkbenchAndCloseControls": true,
+      "privateNonInputDesktop": true,
+      "exitCode": 0,
+      "productVersion": "2.3.0+1dd545efeae61ab9dc510e135d193922a65b6c48",
+      "exeSha256": "9887decc432e3e39febbc958e14be420a04cb8be3986ae71cc73a29ed2dc6611",
+      "forcedKill": false,
+      "pair": 3,
+      "label": "candidate",
+      "memory": {
+        "samples": 77,
+        "peakPrivateBytes": 302796800,
+        "peakWorkingSetBytes": 305422336,
+        "cpuSeconds": 4.3125,
+        "warning": false,
+        "limitBytes": 2147483648,
+        "forcedKill": false
+      },
+      "screenshotSha256": "c34583cfa9d79256f1a076292555a1bd502b48ef4ac8fb7d654f44a74d2ec9a6",
+      "mainIntegrity": [
+        "ok"
+      ],
+      "foreignKeyViolations": 0,
+      "projectCount": 0
+    },
+    {
+      "status": "PASS",
+      "processStartedUtc": "2026-12-13T17:37:28.9792336Z",
+      "readinessObservedUtc": "2026-12-13T17:37:32.7405149Z",
+      "processStartToWorkbenchObservedMs": 3761.2813,
+      "launchCallToWorkbenchObservedMs": 3764.0318,
+      "requestedScreenshotAfterReadinessMs": 257.7538,
+      "normalCloseMs": 3122.4134,
+      "visibleWorkbenchAndCloseControls": true,
+      "privateNonInputDesktop": true,
+      "exitCode": 0,
+      "productVersion": "2.3.0+03f2d0506722301cf874a66e9f8d8b9a79ddfc8b",
+      "exeSha256": "2b4cd53ef1957eb02f2ed1c467289d928fbccc68fa0dd070ceb7f974763f9f87",
+      "forcedKill": false,
+      "pair": 4,
+      "label": "baseline",
+      "memory": {
+        "samples": 64,
+        "peakPrivateBytes": 287989760,
+        "peakWorkingSetBytes": 303104000,
+        "cpuSeconds": 4.15625,
+        "warning": false,
+        "limitBytes": 2147483648,
+        "forcedKill": false
+      },
+      "screenshotSha256": "1fb26ef0c44befc2d65eb81bcaa90c5d361bcd8327a128b5edf74c91bf472ace",
+      "mainIntegrity": [
+        "ok"
+      ],
+      "foreignKeyViolations": 0,
+      "projectCount": 0
+    },
+    {
+      "status": "PASS",
+      "processStartedUtc": "2026-12-13T17:37:36.2562746Z",
+      "readinessObservedUtc": "2026-12-13T17:37:39.958167Z",
+      "processStartToWorkbenchObservedMs": 3701.8924,
+      "launchCallToWorkbenchObservedMs": 3704.4178,
+      "requestedScreenshotAfterReadinessMs": 126.0761,
+      "normalCloseMs": 2612.1305,
+      "visibleWorkbenchAndCloseControls": true,
+      "privateNonInputDesktop": true,
+      "exitCode": 0,
+      "productVersion": "2.3.0+1dd545efeae61ab9dc510e135d193922a65b6c48",
+      "exeSha256": "9887decc432e3e39febbc958e14be420a04cb8be3986ae71cc73a29ed2dc6611",
+      "forcedKill": false,
+      "pair": 4,
+      "label": "candidate",
+      "memory": {
+        "samples": 58,
+        "peakPrivateBytes": 299622400,
+        "peakWorkingSetBytes": 301551616,
+        "cpuSeconds": 3.8125,
+        "warning": false,
+        "limitBytes": 2147483648,
+        "forcedKill": false
+      },
+      "screenshotSha256": "c34583cfa9d79256f1a076292555a1bd502b48ef4ac8fb7d654f44a74d2ec9a6",
+      "mainIntegrity": [
+        "ok"
+      ],
+      "foreignKeyViolations": 0,
+      "projectCount": 0
+    },
+    {
+      "status": "PASS",
+      "processStartedUtc": "2026-12-13T17:37:42.8453635Z",
+      "readinessObservedUtc": "2026-12-13T17:37:46.7283703Z",
+      "processStartToWorkbenchObservedMs": 3883.0068,
+      "launchCallToWorkbenchObservedMs": 3886.0839,
+      "requestedScreenshotAfterReadinessMs": 136.0166,
+      "normalCloseMs": 2901.7692,
+      "visibleWorkbenchAndCloseControls": true,
+      "privateNonInputDesktop": true,
+      "exitCode": 0,
+      "productVersion": "2.3.0+03f2d0506722301cf874a66e9f8d8b9a79ddfc8b",
+      "exeSha256": "2b4cd53ef1957eb02f2ed1c467289d928fbccc68fa0dd070ceb7f974763f9f87",
+      "forcedKill": false,
+      "pair": 5,
+      "label": "baseline",
+      "memory": {
+        "samples": 62,
+        "peakPrivateBytes": 289558528,
+        "peakWorkingSetBytes": 302280704,
+        "cpuSeconds": 4.21875,
+        "warning": false,
+        "limitBytes": 2147483648,
+        "forcedKill": false
+      },
+      "screenshotSha256": "1fb26ef0c44befc2d65eb81bcaa90c5d361bcd8327a128b5edf74c91bf472ace",
+      "mainIntegrity": [
+        "ok"
+      ],
+      "foreignKeyViolations": 0,
+      "projectCount": 0
+    },
+    {
+      "status": "PASS",
+      "processStartedUtc": "2026-12-13T17:37:49.9016018Z",
+      "readinessObservedUtc": "2026-12-13T17:37:53.2053129Z",
+      "processStartToWorkbenchObservedMs": 3303.7111,
+      "launchCallToWorkbenchObservedMs": 3306.311,
+      "requestedScreenshotAfterReadinessMs": 125.3387,
+      "normalCloseMs": 2769.7142,
+      "visibleWorkbenchAndCloseControls": true,
+      "privateNonInputDesktop": true,
+      "exitCode": 0,
+      "productVersion": "2.3.0+1dd545efeae61ab9dc510e135d193922a65b6c48",
+      "exeSha256": "9887decc432e3e39febbc958e14be420a04cb8be3986ae71cc73a29ed2dc6611",
+      "forcedKill": false,
+      "pair": 5,
+      "label": "candidate",
+      "memory": {
+        "samples": 56,
+        "peakPrivateBytes": 300535808,
+        "peakWorkingSetBytes": 302170112,
+        "cpuSeconds": 3.71875,
+        "warning": false,
+        "limitBytes": 2147483648,
+        "forcedKill": false
+      },
+      "screenshotSha256": "c34583cfa9d79256f1a076292555a1bd502b48ef4ac8fb7d654f44a74d2ec9a6",
+      "mainIntegrity": [
+        "ok"
+      ],
+      "foreignKeyViolations": 0,
+      "projectCount": 0
+    }
+  ],
+  "summary": {
+    "baseline": {
+      "count": 5,
+      "medianMs": 4947.98,
+      "minMs": 3761.2813,
+      "maxMs": 5511.8281,
+      "samplesMs": [
+        5183.2454,
+        5511.8281,
+        4947.98,
+        3761.2813,
+        3883.0068
+      ],
+      "allNormalExit": true
+    },
+    "candidate": {
+      "count": 5,
+      "medianMs": 4863.2685,
+      "minMs": 3303.7111,
+      "maxMs": 5340.4086,
+      "samplesMs": [
+        5247.6714,
+        5340.4086,
+        4863.2685,
+        3701.8924,
+        3303.7111
+      ],
+      "allNormalExit": true
+    }
+  },
+  "pairedDeltas": [
+    {
+      "pair": 1,
+      "candidateMinusBaselineMs": 64.42600000000039
+    },
+    {
+      "pair": 2,
+      "candidateMinusBaselineMs": -171.41949999999997
+    },
+    {
+      "pair": 3,
+      "candidateMinusBaselineMs": -84.71149999999943
+    },
+    {
+      "pair": 4,
+      "candidateMinusBaselineMs": -59.38889999999992
+    },
+    {
+      "pair": 5,
+      "candidateMinusBaselineMs": -579.2957000000001
+    }
+  ],
+  "candidateSourceCommit": "1dd545efeae61ab9dc510e135d193922a65b6c48",
+  "candidateManifestSha256": "4d4d87a785fa7dbb6e49bd05e46a973ad3a9421937151eeedec65bb51051ac47",
+  "hostLoadNote": "Other QA on independent private desktops. Five interleaved pairs. No cache purge or process priority overrides.",
+  "pairedDeltaMedianMs": -84.71149999999943,
+  "order": "baseline1,candidate1,baseline2,candidate2,baseline3,candidate3,baseline4,candidate4,baseline5,candidate5",
+  "metric": "Process OS StartTime UTC to external UIAutomation observation of visible/enabled WorkbenchRoot and normal Close button; 120 ms polling, no render-fence claim.",
+  "limits": [
+    "Fresh product data root per launch, but OS file cache/JIT environment not reset; not a cold/warm-cache controlled experiment.",
+    "Screenshot requested only after readiness marker; capture wait is reported separately.",
+    "Same driver/observer and 2 GiB allocation limit, no forced termination or cache flushing.",
+    "Five paired observations under actual concurrent host load do not prove causal speedup/regression or whole-product performance."
+  ]
+}

@@ -1,0 +1,25 @@
+commit	subject
+a01371a439693293ca58e964d69cec29ba85eda3	Hydrate project history with three snapshot queries instead of per-project readers
+78bd2bb633d6d02f8bad1c8d315eab6dd4900ea0	Drain manual folder scans and share shutdown across cancelling waiters before releasing resources
+5901e3b09deafde79d3282bd1cd22aca8b811f1e	Exercise current asynchronous booking close lifecycle in safety regressions
+4e9e00e68cc78478eb0e0d90bd838b382a7236f1	Verify frozen selection RAW identities and copy confirmed originals without changing photographer choices
+0fec3eb371912df9a561aebcdcfff8238d7c6f57	Verify saved canvas shutdown through the current root window lifecycle
+50712ad617ee29f62464626eecc6659a940d22ab	Reuse the prepared media index insert while preserving transactional replacement and cancellation
+70c857d7aa3ac7c47d910b312e0cf6ff1840ac29	Disable RAW location actions for unselected customer photos
+d54bd0f83a3d7be477bb6732deec09d9117e388e	Align diagnostic title assertions with the current GuangJing product brand
+db5ee82432614eb40d7ab163ed06dd38ea60bc68	Resolve DPI test resources explicitly when build outputs leave the checkout
+1337d239a75f0b32a0decf7f484fb22e3872b5fe	Bind native package contracts to explicit source and actual Release output
+7d1cfa73dd9fda861503f38ab271d8571f6ab94a	Fence repeated handoffs across library switches and recheck annotation destinations
+92705c3917399f8c33bb4cca518a4ef202f2268f	Capture shot, booking and active library on first file notification before the processing queue
+a47a1e4046c70159cc6abbd48a639671fc742eac	Drain in-flight booking reminder checks before releasing scheduler resources
+bd69f1bd647b15ee4a381c3215510d029323f4c2	Read project receipts and retry a single import, preserving original shot history through corrections
+1b63c2294b91af408e7c9b348497b900e82b3d61	Keep ordinary export receipts importable without inventing frozen RAW identity
+e4ec734bdf668d96464b6d6bd281be7593a432ac	Expose one capture review with per-photo retry, shot correction and provenance across five workspaces
+416e95e12713b2c351133ca33476a180e4fff48b	Settle cancelled queued file operations even when the scheduler never starts their delegate
+147445bc7a32571bc4aa630448f14869cbc32aa8	Close task admission and await real attempts, cancellation callbacks and terminal persistence on shutdown
+e91ac7c721ea67c1174d1e8cbc18b05777bcff5d	Guard output preflight, save while editable and await tasks and reminders before normal WPF exit
+3e16dd8c5065de0ae24c9664cbb08f8d80af23b5	Restrict folder retry to failed receipts of the same capture session and mounted library
+13bad32bbc3a8c28e163cb686ecf5d64446471ed	Use studio type tokens in capture review and close its input popup before dismissing the panel
+1dd545efeae61ab9dc510e135d193922a65b6c48	Recheck interrupted first writes against the original Windows file identity and reuse the receipt after restart
+c9621fa1919e60bb7c991463e428721426d04a0d	Restore saved selection counts in the history snapshot without merging same-name album images
+ef460de5740f22be916b6eda9e546b7580823d39	Show verified customer RAW copies in project history only for the matching locked revision and image set
