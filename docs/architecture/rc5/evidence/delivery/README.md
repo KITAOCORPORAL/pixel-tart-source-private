@@ -21,6 +21,6 @@ fresh后写 `rc5-fresh-ready.json`，含唯一 workflowProjectId、项目名、�
 
 `verify_delivery.py <case>` 基于原16位全像素检查，增加 RAW复制摘要及重启回执，并核对同步保留摄影师勾选（客户B确认不替换手选框）。`DELIVERY.json`、raw-copy-first/reopen.json、三个进程退出与内存回执、HTTP JPEG解码和输出TIFF均需实际存在才计通过。
 
-只提交脱敏汇总与经目视检查的截图。case中的RAW、成片、工作文件、邀请链接、DPAPI文件、服务状态及完整UI清单均留本机。`raw-copy-first/reopen.png` 由实际产品渲染截图，只观察窗口，不能替代客户浏览器或实体手机验收。
+只提交脱敏汇总。截图中的本机目录可能暴露运行环境，因此截图与case中的RAW、成片、工作文件、邀请链接、DPAPI文件、服务状态及完整UI清单均留本机。`raw-copy-first/reopen.png` 由实际产品渲染截图，只观察窗口，不能替代客户浏览器或实体手机验收。
 
 当前中间脚本自测结果与最终包结果在后续SUMMARY中分别登记，未产生完整DELIVERY.json前不宣称整链通过。
