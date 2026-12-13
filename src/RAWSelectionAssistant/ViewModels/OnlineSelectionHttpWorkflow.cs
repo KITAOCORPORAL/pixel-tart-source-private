@@ -23,11 +23,61 @@ public sealed partial class OnlineSelectionProjectViewModel
   try{if(!await EnsureRemoteProjectAsync(ct))return;var project=Project;var rule=Rule;var final=FinalResult;var originalAssets=Assets.Select(x=>x.ToModel()).ToArray();var queue=new SelectionUploadQueue(_provider);foreach(var asset in originalAssets.Where(a=>!string.IsNullOrWhiteSpace(a.ProxyJpegPath)&&string.IsNullOrWhiteSpace(a.CloudAssetId)))queue.Enqueue(asset);await queue.RunAsync(ct);var results=queue.Items.ToDictionary(x=>x.AssetId,x=>x.Asset);var snapshot=originalAssets.Select(x=>results.GetValueOrDefault(x.Id,x)).ToArray();await MergeAndSaveAsync(project,rule,snapshot,final,ct);if(Project?.Id!=project.Id)return;foreach(var item in Assets)if(results.TryGetValue(item.Id,out var updated))item.Apply(updated);StatusText=queue.Items.Any(x=>x.State==SelectionAssetStatus.Failed)?"上传未全部确认，可用同一素材身份重试上传。":"服务已确认上传，可按当前规则发布。";RaiseSummaries();}
   finally{IsBusy=false;}
  }
- public async Task RefreshCustomerResultsAsync(CancellationToken ct=default)
+ public async Task RefreshCustomerResultsAsync(CancellationToken ct = default)
  {
-  if(Project is null||_provider is not IHttpOnlineSelectionWorkflow http)return;IsBusy=true;
-  try{var id=Project.Id;var result=await _provider.GetFinalSelectionAsync(id,ct);if(Project?.Id!=id)return;if(!result.Success||result.Value is null){StatusText=result.Message;return;}var value=result.Value;var ids=Assets.Select(a=>a.Id).ToHashSet();if(value.SelectionProjectId!=id||value.ConfirmedAtUtc==default||!value.IsLocked||value.SelectionVersion!=http.ExpectedSelectionVersion(id)||value.Revision<(FinalResult?.Revision??0)||value.Items.Count!=ids.Count||value.Items.Select(x=>x.ImageId).Distinct().Count()!=value.Items.Count||value.Items.Any(x=>x.SelectionProjectId!=id||!ids.Contains(x.ImageId))){StatusText="客户结果项目、素材或版本无效，未保存。";return;}value=value with{Items=value.Items.Select(item=>item with{OriginalFileName=Assets.Single(a=>a.Id==item.ImageId).OriginalFileName}).ToArray()};ApplyFinalResult(value);Project=Project with{Status=SelectionProjectStatus.ClientConfirmed};await SaveAsync(ct);StatusText=$"客户已确认 {value.Items.Count(x=>x.Selected)} 张，结果已校验并保存，可同步归片。";}
-  finally{IsBusy=false;}
+     var album = Project;
+     var rule = Rule;
+     var previous = FinalResult;
+     if (album is null || rule is null || _provider is not IHttpOnlineSelectionWorkflow http) return;
+     bool IsCurrent() => ReferenceEquals(Project, album) && ReferenceEquals(FinalResult, previous);
+     IsBusy = true;
+     try
+     {
+         var result = await _provider.GetFinalSelectionAsync(album.Id, ct);
+         if (!IsCurrent()) return;
+         if (!result.Success || result.Value is null) { StatusText = result.Message; return; }
+         var value = result.Value;
+         if (value.SelectionProjectId != album.Id || value.ConfirmedAtUtc == default || !value.IsLocked ||
+             value.SelectionVersion != http.ExpectedSelectionVersion(album.Id) || value.Revision < (previous?.Revision ?? 0) ||
+             !TryBindLocalNames(album.Id, value.Items, out var bound))
+         {
+             StatusText = "客户结果项目、素材或版本无效，未保存。";
+             return;
+         }
+         var confirmed = album with { Status = SelectionProjectStatus.ClientConfirmed };
+         value = value with { Items = bound };
+         await MergeAndSaveAsync(confirmed, rule, Assets.Select(a => a.ToModel()).ToArray(), value, ct);
+         if (!IsCurrent()) return;
+         Project = confirmed;
+         ApplyFinalResult(value);
+         StatusText = $"客户已确认 {value.Items.Count(x => x.Selected)} 张，结果已校验并保存，可同步归片。";
+     }
+     catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException)
+     {
+         if (IsCurrent()) StatusText = "客户结果读取或保存失败，未替换当前选择，请重试。";
+     }
+     finally { IsBusy = false; }
+ }
+
+ private bool TryBindLocalNames(Guid albumId, IReadOnlyList<SelectionFinalItem> items, out SelectionFinalItem[] bound)
+ {
+     bound = [];
+     if (items is null || items.Count != Assets.Count) return false;
+     var remaining = new Dictionary<Guid, string>(Assets.Count);
+     foreach (var asset in Assets)
+         if (asset.ProjectId != albumId || asset.Id == Guid.Empty || !remaining.TryAdd(asset.Id, asset.OriginalFileName))
+             return false;
+
+     // Consume each local ID exactly once. The server may reorder photos or use different names.
+     bound = new SelectionFinalItem[items.Count];
+     for (var i = 0; i < items.Count; i++)
+     {
+         var item = items[i];
+         if (item is null || item.SelectionProjectId != albumId || !remaining.Remove(item.ImageId, out var localName))
+             return false;
+         bound[i] = item with { OriginalFileName = localName };
+     }
+     return true;
  }
  private async Task UnpublishHttpAsync(){if(Project is null)return;IsBusy=true;try{var id=Project.Id;var r=await _provider.UnpublishAsync(id);if(Project?.Id!=id)return;if(r.Success){Project=Project with{Status=SelectionProjectStatus.Closed};await SaveAsync();}StatusText=r.Success?"发布已撤销，客户链接立即失效。":r.Message;}finally{IsBusy=false;}}
 }

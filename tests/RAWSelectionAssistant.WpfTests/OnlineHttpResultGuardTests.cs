@@ -20,6 +20,88 @@ public sealed class OnlineHttpResultGuardTests
  {
   var p=SelectionProjectFactory.CreateDraft("guard","synthetic",1);var a=new SelectionAsset(Guid.NewGuid(),p.Id,"local-name.jpg","",null,SelectionAssetStatus.Ready,0,false,DateTimeOffset.UtcNow,DateTimeOffset.UtcNow,CloudAssetId:"confirmed");var r=SelectionRule.Default(p.Id,1);var remote=new SelectionFinalResult(p.Id,DateTimeOffset.UtcNow,[new(p.Id,a.Id,"remote-name-not-used-for-matching",true,false,null,false)]){SelectionVersion=1,Revision=9,IsLocked=true};var store=new InMemorySelectionWorkspaceStore(new([p],[a],[r],[]));var page=new OnlineSelectionProjectViewModel(new GuardOnlyProvider(remote),store,new SelectionResultSyncService(new FileNameNormalizer()));await page.OpenProjectAsync(p,r,[a]);await page.RefreshCustomerResultsAsync();var saved=(await store.LoadAsync()).FinalResults.Single();Assert.AreEqual(9L,saved.Revision);Assert.AreEqual("local-name.jpg",saved.Items.Single().OriginalFileName);Assert.AreEqual(1,page.SelectedCount);
  });
+ [TestMethod]
+ public Task AmbiguousLocalIdentityCannotReplaceLockedReceipt() => RunSta(async () =>
+ {
+     var project = SelectionProjectFactory.CreateDraft("guard", "synthetic", 1);
+     var time = DateTimeOffset.UtcNow;
+     var asset = new SelectionAsset(Guid.NewGuid(), project.Id, "FRAME.JPG", "", null, SelectionAssetStatus.Ready, 0, false, time, time);
+     var item = new SelectionFinalItem(project.Id, asset.Id, asset.OriginalFileName, true, false, null, false);
+     var original = new SelectionFinalResult(project.Id, time, [item]) { Revision = 8, IsLocked = true };
+     var remote = original with { Revision = 9 };
+     var rule = SelectionRule.Default(project.Id, 1);
+     var store = new InMemorySelectionWorkspaceStore(new([project], [asset], [rule], [original]));
+     var page = new OnlineSelectionProjectViewModel(new GuardOnlyProvider(remote), store, new SelectionResultSyncService(new FileNameNormalizer()));
+     await page.OpenProjectAsync(project, rule, [asset, asset with { OriginalFileName = "OTHER.JPG" }], original);
+     await page.RefreshCustomerResultsAsync();
+     Assert.AreSame(original, page.FinalResult);
+     Assert.AreSame(original, (await store.LoadAsync()).FinalResults.Single());
+     Assert.IsFalse(page.IsBusy);
+     StringAssert.Contains(page.StatusText, "无效");
+ });
+
+ [TestMethod]
+ public Task ReverseOrderSameNameAndDuplicateRemoteItemsKeepTheirIdentity() => RunSta(async () =>
+ {
+     var project = SelectionProjectFactory.CreateDraft("guard", "synthetic", 1);
+     var time = DateTimeOffset.UtcNow;
+     var first = new SelectionAsset(Guid.NewGuid(), project.Id, "FRAME.JPG", "", null, SelectionAssetStatus.Ready, 0, false, time, time);
+     var other = first with { Id = Guid.NewGuid() };
+     var item = new SelectionFinalItem(project.Id, first.Id, "remote", false, true, "A", false);
+     var chosen = item with { ImageId = other.Id, Selected = true, Favorite = false, CustomerNote = "B" };
+     var good = new SelectionFinalResult(project.Id, time, [chosen,item]) { Revision = 9, IsLocked = true };
+     var store = new InMemorySelectionWorkspaceStore();
+     var page = new OnlineSelectionProjectViewModel(new GuardOnlyProvider(good), store, new SelectionResultSyncService(new FileNameNormalizer()));
+     await page.OpenProjectAsync(project, assets: [first,other]);
+     await page.RefreshCustomerResultsAsync();
+     var saved = (await store.LoadAsync()).FinalResults.Single();
+     Assert.AreEqual(other.Id, saved.Items[0].ImageId);
+     Assert.IsTrue(saved.Items.All(i => i.OriginalFileName == first.OriginalFileName));
+     Assert.IsTrue(page.Assets[0].IsFavorite);
+     Assert.IsFalse(page.Assets[0].IsSelected);
+     Assert.AreEqual("A", page.Assets[0].CustomerNote);
+     Assert.IsTrue(page.Assets[1].IsSelected);
+     Assert.AreEqual("B", page.Assets[1].CustomerNote);
+     var invalid = good with { Items = [item,item], Revision = 10 };
+     var reloaded = new OnlineSelectionProjectViewModel(new GuardOnlyProvider(invalid), store, new SelectionResultSyncService(new FileNameNormalizer()));
+     await reloaded.OpenProjectAsync(project, assets: [first,other], finalResult: saved);
+     await reloaded.RefreshCustomerResultsAsync();
+     Assert.AreSame(saved, (await store.LoadAsync()).FinalResults.Single());
+     Assert.AreSame(saved, reloaded.FinalResult);
+ });
+
+ [TestMethod]
+ public Task FailedWriteDoesNotPublishUnpersistedResultAndSamePageCanRetry() => RunSta(async () =>
+ {
+     var time = DateTimeOffset.UtcNow;
+     var project = SelectionProjectFactory.CreateDraft("guard", "synthetic", 1);
+     var photo = new SelectionAsset(Guid.NewGuid(), project.Id, "FRAME.JPG", "", null, SelectionAssetStatus.Ready, 0, false, time, time);
+     var previous = new SelectionFinalResult(project.Id, time, [new(project.Id, photo.Id, "FRAME.JPG", false, false, null, false)]) { IsLocked = true, Revision = 8 };
+     var remote = previous with { Revision = 9, Items = [previous.Items.Single() with { Selected = true }] };
+     var rule = SelectionRule.Default(project.Id, 1);
+     var root = Directory.CreateTempSubdirectory("selection-write-");
+     try
+     {
+         var store = new JsonSelectionWorkspaceStore(Path.Combine(root.FullName, "albums.json"));
+         await store.SaveAsync(new([project], [photo], [rule], [previous]));
+         var page = new OnlineSelectionProjectViewModel(new GuardOnlyProvider(remote), store, new SelectionResultSyncService(new FileNameNormalizer()));
+         await page.OpenProjectAsync(project, rule, [photo], previous);
+         using (File.Open(store.FilePath, FileMode.Open, FileAccess.Read, FileShare.Read))
+         {
+             await page.RefreshCustomerResultsAsync();
+             StringAssert.Contains(page.StatusText, "失败");
+             Assert.AreSame(previous, page.FinalResult);
+             Assert.AreEqual(0, page.SelectedCount);
+             Assert.AreEqual(8L, (await store.LoadAsync()).FinalResults.Single().Revision);
+             Assert.HasCount(1, root.GetFiles());
+         }
+         await page.RefreshCustomerResultsAsync();
+         Assert.AreEqual(9L, (await store.LoadAsync()).FinalResults.Single().Revision);
+         Assert.AreEqual(1, page.SelectedCount);
+     }
+     finally { root.Delete(recursive: true); }
+ });
+
  // This fake is only for malformed-response guards; real HTTP acceptance uses the running service separately.
  private sealed class GuardOnlyProvider(SelectionFinalResult result):IHttpOnlineSelectionWorkflow
  {
