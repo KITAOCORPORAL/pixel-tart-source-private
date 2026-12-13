@@ -22,8 +22,6 @@ public sealed class TaskCenterViewModel : ObservableObject
         _engine = engine;
         _recovery = recovery;
         _context = SynchronizationContext.Current;
-        foreach (var snapshot in engine.Current) Upsert(snapshot);
-        engine.SnapshotChanged += (_, snapshot) => Dispatch(() => Upsert(snapshot));
         PauseCommand = new AsyncRelayCommand(parameter => ActAsync(parameter, _engine.PauseAsync), parameter => Resolve(parameter)?.CanPause == true);
         ResumeCommand = new AsyncRelayCommand(parameter => ActAsync(parameter, _engine.ResumeAsync), parameter => Resolve(parameter)?.CanResume == true);
         CancelCommand = new AsyncRelayCommand(parameter => ActAsync(parameter, _engine.CancelAsync), parameter => Resolve(parameter)?.CanCancel == true);
@@ -31,9 +29,11 @@ public sealed class TaskCenterViewModel : ObservableObject
         ResolveAttentionCommand = new AsyncRelayCommand(parameter => ResolveAttentionAsync(parameter), parameter => Resolve(parameter)?.CanResolveAttention == true);
         RollbackCommand = new AsyncRelayCommand(RollbackAsync, parameter => Resolve(parameter)?.CanRollback == true && _recovery is not null);
         AbandonCommand = new AsyncRelayCommand(AbandonAsync, parameter => Resolve(parameter)?.CanAbandon == true && _recovery is not null);
-        ClearCompletedCommand = new RelayCommand(_ => ClearCompleted(), _ => Tasks.Any(x => x.IsTerminal));
+        ClearCompletedCommand = new RelayCommand(_ => ClearCompleted(), _ => Tasks.Any(x => x.State == TaskLifecycleState.Completed));
         SelectTaskCommand = new RelayCommand(OpenDetailsSurface);
         CloseDetailsCommand = new RelayCommand(_ => CloseDetailsSurface());
+        engine.SnapshotChanged += (_, snapshot) => Dispatch(() => Upsert(snapshot));
+        foreach (var snapshot in engine.Current) Upsert(snapshot);
     }
 
     public ObservableCollection<TaskSnapshotViewModel> Tasks { get; } = [];
@@ -61,7 +61,17 @@ public sealed class TaskCenterViewModel : ObservableObject
     public int AttentionCount => Tasks.Count(x => x.State == TaskLifecycleState.NeedsAttention);
     public bool HasTasks => Tasks.Count > 0;
     public bool HasNoTasks => !HasTasks;
-    public IReadOnlyList<TaskSnapshotViewModel> VisibleTasks => Tasks.Where(item => !item.IsTerminal).Concat(Tasks.Where(item => item.IsTerminal).Take(2)).ToArray();
+    private bool _showTaskHistory;
+    public bool ShowTaskHistory
+    {
+        get => _showTaskHistory;
+        set
+        {
+            if (SetProperty(ref _showTaskHistory, value)) OnPropertyChanged(nameof(VisibleTasks));
+        }
+    }
+    public IReadOnlyList<TaskSnapshotViewModel> VisibleTasks => Tasks.Where(item => !item.IsTerminal)
+        .Concat(ShowTaskHistory ? Tasks.Where(item => item.IsTerminal) : Tasks.Where(item => item.IsTerminal).Take(2)).ToArray();
     public string EmptyMessage => "暂无待处理任务";
     public AsyncRelayCommand PauseCommand { get; }
     public AsyncRelayCommand ResumeCommand { get; }
@@ -134,12 +144,23 @@ public sealed class TaskCenterViewModel : ObservableObject
     private void Upsert(TaskProgressSnapshot snapshot)
     {
         var item = Tasks.FirstOrDefault(x => x.Id == snapshot.TaskId);
+        // History is newest first. Prepending every row reversed it and hid the
+        // last cancelled copy behind its completed scan and match on restart.
+        if (item is not null && item.UpdatedAt > snapshot.UpdatedAt) return;
+        var position = 0;
+        while (position < Tasks.Count && Tasks[position] != item && Tasks[position].UpdatedAt > snapshot.UpdatedAt)
+            position++;
         if (item is null)
         {
             item = new TaskSnapshotViewModel(snapshot);
-            Tasks.Insert(0, item);
+            Tasks.Insert(position, item);
         }
-        else item.Update(snapshot);
+        else
+        {
+            item.Update(snapshot);
+            var previous = Tasks.IndexOf(item);
+            if (previous != position) Tasks.Move(previous, position);
+        }
         SelectedTask ??= item;
         OnPropertyChanged(nameof(ActiveCount));
         OnPropertyChanged(nameof(AttentionCount));
@@ -151,7 +172,7 @@ public sealed class TaskCenterViewModel : ObservableObject
 
     private void ClearCompleted()
     {
-        foreach (var item in Tasks.Where(x => x.IsTerminal).ToArray()) Tasks.Remove(item);
+        foreach (var item in Tasks.Where(x => x.State == TaskLifecycleState.Completed).ToArray()) Tasks.Remove(item);
         SelectedTask = Tasks.FirstOrDefault();
         OnPropertyChanged(nameof(ActiveCount));
         OnPropertyChanged(nameof(AttentionCount));
@@ -206,6 +227,7 @@ public sealed class TaskSnapshotViewModel : ObservableObject
         var name when name.Contains("复制", StringComparison.OrdinalIgnoreCase) => "来源：文件复制",
         _ => "来源：本地任务"
     };
+    public DateTimeOffset UpdatedAt => _snapshot.UpdatedAt;
     public string UpdatedAtText => $"更新 {_snapshot.UpdatedAt.ToLocalTime():MM-dd HH:mm}";
     public string CurrentStep => _snapshot.CurrentStep;
     public string CurrentFile => string.IsNullOrWhiteSpace(_snapshot.CurrentFile) ? string.Empty : Path.GetFileName(_snapshot.CurrentFile);

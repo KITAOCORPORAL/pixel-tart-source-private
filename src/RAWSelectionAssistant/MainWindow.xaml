@@ -610,7 +610,7 @@
                                             </StackPanel>
                                         </Border>
                                         <ItemsControl ItemsSource="{Binding TaskCenter.VisibleTasks}">
-                                            <!-- ItemsSource="{Binding TaskCenter.Tasks}" remains a legacy source contract; VisibleTasks bounds completed history to two rows. -->
+                                            <!-- ItemsSource="{Binding TaskCenter.Tasks}" remains a legacy source contract; The default view shows two recent terminal tasks. -->
                                             <ItemsControl.ItemTemplate>
                                                 <DataTemplate>
                                                     <Border Style="{StaticResource PixelTart.SectionSurface}" Padding="12,10" Margin="0,0,0,8" AutomationProperties.Name="{Binding DisplayName}">
@@ -672,7 +672,12 @@
                                     <Grid Margin="4,4,4,8"><TextBlock Text="未找到文件" Style="{StaticResource CaptionText}" /><TextBlock Text="{Binding NotFoundCount}" HorizontalAlignment="Right" /></Grid>
                                     <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
                                         <Button Content="打开任务历史" Style="{StaticResource GhostButton}" HorizontalAlignment="Stretch" Command="{Binding NavigateCommand}" CommandParameter="History" />
-                                        <Menu Grid.Column="1" Background="Transparent" Margin="6,0,0,0" VerticalAlignment="Center"><MenuItem Header="更多" AutomationProperties.Name="更多任务操作"><MenuItem Header="清空已完成任务" Command="{Binding TaskCenter.ClearCompletedCommand}" /></MenuItem></Menu>
+                                        <Menu Grid.Column="1" Background="Transparent" Margin="6,0,0,0" VerticalAlignment="Center">
+                                            <MenuItem Header="更多" AutomationProperties.Name="更多任务操作">
+                                                <MenuItem Header="显示较早任务" IsCheckable="True" IsChecked="{Binding TaskCenter.ShowTaskHistory, Mode=TwoWay}" />
+                                                <MenuItem Header="清空已完成任务" Command="{Binding TaskCenter.ClearCompletedCommand}" />
+                                            </MenuItem>
+                                        </Menu>
                                     </Grid>
                                 </StackPanel>
                             </Border>
