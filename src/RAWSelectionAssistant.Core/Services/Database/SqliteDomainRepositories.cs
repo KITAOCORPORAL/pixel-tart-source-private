@@ -120,12 +120,20 @@ public sealed class SqliteMediaIndexRepository(IPixelTartDatabase database) : IM
         await using var connection = await database.OpenConnectionAsync(write: true, cancellationToken).ConfigureAwait(false);
         await using var transaction = (SqliteTransaction)await connection.BeginTransactionAsync(cancellationToken).ConfigureAwait(false);
         await using (var clear = connection.CreateCommand()) { clear.Transaction = transaction; clear.CommandText = "DELETE FROM MediaFiles WHERE ProjectId IS NULL;"; await clear.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false); }
+        await using var command = connection.CreateCommand(); command.Transaction = transaction;
+        command.CommandText = "INSERT INTO MediaFiles(Id,ProjectId,FullPath,NormalizedPath,FileName,Extension,FileSize,ModifiedAt,Format,MetadataState,OptionalHash,IsAvailable) VALUES($id,NULL,$path,$normalized,$file,$extension,$size,$modified,$format,$metadata,NULL,1);";
+        foreach (var name in new[] { "$id", "$path", "$normalized", "$file", "$extension", "$modified", "$format", "$metadata" })
+            command.Parameters.Add(name, SqliteType.Text);
+        command.Parameters.Add("$size", SqliteType.Integer);
+        command.Prepare();
         foreach (var item in media)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            await using var command = connection.CreateCommand(); command.Transaction = transaction;
-            command.CommandText = "INSERT INTO MediaFiles(Id,ProjectId,FullPath,NormalizedPath,FileName,Extension,FileSize,ModifiedAt,Format,MetadataState,OptionalHash,IsAvailable) VALUES($id,NULL,$path,$normalized,$file,$extension,$size,$modified,$format,$metadata,NULL,1);";
-            command.Parameters.AddWithValue("$id", Guid.NewGuid().ToString("D")); command.Parameters.AddWithValue("$path", item.FullPath); command.Parameters.AddWithValue("$normalized", Path.GetFullPath(item.FullPath).ToUpperInvariant()); command.Parameters.AddWithValue("$file", item.FileName); command.Parameters.AddWithValue("$extension", item.Extension); command.Parameters.AddWithValue("$size", item.Size); command.Parameters.AddWithValue("$modified", new DateTimeOffset(item.LastWriteTimeUtc.ToUniversalTime()).ToString("O")); command.Parameters.AddWithValue("$format", item.Category.ToString()); command.Parameters.AddWithValue("$metadata", item.JpegQuality is null ? "Unknown" : "Read");
+            command.Parameters["$id"].Value = Guid.NewGuid().ToString("D"); command.Parameters["$path"].Value = item.FullPath;
+            command.Parameters["$normalized"].Value = Path.GetFullPath(item.FullPath).ToUpperInvariant(); command.Parameters["$file"].Value = item.FileName;
+            command.Parameters["$extension"].Value = item.Extension; command.Parameters["$size"].Value = item.Size;
+            command.Parameters["$modified"].Value = new DateTimeOffset(item.LastWriteTimeUtc.ToUniversalTime()).ToString("O");
+            command.Parameters["$format"].Value = item.Category.ToString(); command.Parameters["$metadata"].Value = item.JpegQuality is null ? "Unknown" : "Read";
             await command.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
         }
         await transaction.CommitAsync(cancellationToken).ConfigureAwait(false);
