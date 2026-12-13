@@ -12,6 +12,10 @@ public sealed class TetherShotExecutionViewModel : ObservableObject
     private readonly ProjectShotStore _store;
     private readonly PlanningProjectStore _planning;
     private readonly ProjectShotExecution _execution = new();
+    private readonly PlanningExecutionContextService _contexts;
+    private readonly SemaphoreSlim _transition = new(1, 1);
+    private volatile ShootExecutionContext? _captureContext;
+    internal ShootExecutionContext? CaptureContext => _captureContext;
     private Guid? _projectId;
     private ProjectShot? _current;
     private ShotReferenceKind _selectedKind = ShotReferenceKind.Lighting;
@@ -22,10 +26,13 @@ public sealed class TetherShotExecutionViewModel : ObservableObject
     private bool _quickPreviewOpen;
     public Func<Guid?, Task>? EffectiveLookChanged { get; set; }
 
-    public TetherShotExecutionViewModel(ProjectShotStore? store = null, PlanningProjectStore? planning = null)
+    public TetherShotExecutionViewModel(ProjectShotStore? store = null, PlanningProjectStore? planning = null,
+        PlanningExecutionContextService? contexts = null)
     {
         _store = store ?? new(Path.Combine(AppDataPaths.DataDirectory, "ProjectShots"));
         _planning = planning ?? new(Path.Combine(AppDataPaths.DataDirectory, "ProjectPlanning"));
+        var visuals = Path.Combine(AppDataPaths.DataDirectory, "ProjectVisuals");
+        _contexts = contexts ?? new(_store, _planning, new(visuals), new(visuals));
         PreviousShotCommand = new AsyncRelayCommand(_ => MoveAsync(-1), _ => Current is not null && CurrentIndex > 0);
         NextShotCommand = new AsyncRelayCommand(_ => MoveAsync(1), _ => Current is not null && CurrentIndex < Shots.Count - 1);
         MarkInProgressCommand = new AsyncRelayCommand(_ => SetShotStatusAsync(ProjectShotStatus.InProgress), _ => Current is not null);
@@ -64,27 +71,91 @@ public sealed class TetherShotExecutionViewModel : ObservableObject
 
     public async Task LoadAsync(Guid? projectId, CancellationToken token = default)
     {
-        _projectId = projectId; Shots.Clear(); _execution.Load([]); Current = null;
-        if (projectId is null) { StatusText = "当前文件夹监看没有关联项目，拍摄参考不可用。"; return; }
-        var catalog = await _store.LoadAsync(projectId.Value, token);
-        foreach (var shot in catalog.Shots) Shots.Add(shot);
-        _execution.Load(catalog.Shots); Current = _execution.Current;
-        StatusText = Current is null ? "当前项目还没有可执行的拍摄参考。" : "拍摄参考只读取引用，不复制或修改原图。";
-        await NotifyLookAsync();
+        await _transition.WaitAsync(token);
+        try
+        {
+            if (projectId is not Guid project)
+            {
+                Publish(null, [], null);
+                return;
+            }
+            var (active, context) = await _contexts.LoadForCaptureAsync(project, token);
+            token.ThrowIfCancellationRequested();
+            Publish(project, active, context);
+            await NotifyLookAsync();
+        }
+        catch (Exception ex) when (IsStorageFailure(ex))
+        {
+            Publish(projectId, [], null);
+            StatusText = "当前分镜读取失败。新照片暂不关联分镜，请检查策划文件后重新载入。";
+        }
+        finally { _transition.Release(); }
     }
 
-    public async Task SelectAsync(Guid shotId)
+    private static bool IsStorageFailure(Exception ex) => ex is IOException or UnauthorizedAccessException
+        or InvalidDataException or System.Text.Json.JsonException or ArgumentException;
+
+    private void Publish(Guid? project, ProjectShot[] shots, ShootExecutionContext? context)
     {
-        if (Shots.All(shot => shot.ShotId != shotId)) return;
-        Current = _execution.Select(shotId);
-        if (Current.Status == ProjectShotStatus.NotStarted) Current = _execution.SetStatus(ProjectShotStatus.InProgress);
-        await SaveCurrentAsync(); await NotifyLookAsync();
+        _projectId = project;
+        _execution.Load(shots, context?.CurrentShotId);
+        // Discovery runs off the UI thread. Only publish a complete immutable snapshot,
+        // never the mutable cursor used while a different shot is being saved.
+        _captureContext = context;
+        Shots.Clear();
+        foreach (var shot in shots) Shots.Add(shot);
+        Current = _execution.Current;
+        StatusText = project is null ? "当前文件夹监看没有关联项目，拍摄参考不可用。"
+            : Current is null ? "当前项目还没有可执行的拍摄参考。"
+            : context is null ? "仅预览参考，未指定当前分镜。新照片暂不关联分镜。"
+            : "拍摄参考只读取引用，不复制或修改原图。";
     }
 
-    private async Task MoveAsync(int delta) { Current = _execution.Move(delta); if (Current is not null && Current.Status == ProjectShotStatus.NotStarted) Current = _execution.SetStatus(ProjectShotStatus.InProgress); await SaveCurrentAsync(); await NotifyLookAsync(); }
-    private async Task SetShotStatusAsync(ProjectShotStatus status) { Current = _execution.SetStatus(status); await SaveCurrentAsync(); }
-    private async Task SetPoseCompletedAsync(ProjectShotReference? reference) { if (reference is null) return; Current = _execution.SetPoseStatus(reference.ReferenceId, PoseExecutionStatus.Completed, advance: true); await SaveCurrentAsync(); }
-    private async Task TogglePinAsync(ProjectShotReference? reference) { if (reference is null) return; Current = _execution.SetPinned(reference.ReferenceId, !reference.IsPinned); await SaveCurrentAsync(); OnPropertyChanged(nameof(HasPinnedReference));OnPropertyChanged(nameof(PinnedReference));await LoadSelectedPinnedAsync(); }
+    public Task SelectAsync(Guid shotId) => EditAsync(cursor =>
+        cursor.Shots.Any(s => s.ShotId == shotId) ? BeginShot(cursor, cursor.Select(shotId)) : null, changeLook: true);
+
+    private static ProjectShot BeginShot(ProjectShotExecution cursor, ProjectShot shot) =>
+        shot.Status == ProjectShotStatus.NotStarted ? cursor.SetStatus(ProjectShotStatus.InProgress) : shot;
+
+    private Task MoveAsync(int delta) => EditAsync(cursor =>
+        cursor.Move(delta) is { } shot ? BeginShot(cursor, shot) : null, changeLook: true);
+
+    private Task SetShotStatusAsync(ProjectShotStatus status) => EditAsync(cursor => cursor.SetStatus(status));
+    private Task SetPoseCompletedAsync(ProjectShotReference? reference) => EditAsync(cursor =>
+        reference is null ? null : cursor.SetPoseStatus(reference.ReferenceId, PoseExecutionStatus.Completed, advance: true));
+    private async Task TogglePinAsync(ProjectShotReference? reference)
+    {
+        if (reference is null) return;
+        await EditAsync(cursor => cursor.SetPinned(reference.ReferenceId, !reference.IsPinned), selectShot: false);
+        await LoadSelectedPinnedAsync();
+    }
+
+    private async Task EditAsync(Func<ProjectShotExecution, ProjectShot?> edit, bool changeLook = false, bool selectShot = true)
+    {
+        var original = Current;
+        if (original is null) return;
+        await _transition.WaitAsync();
+        try
+        {
+            if (!ReferenceEquals(Current, original) || _projectId != original.ProjectId) return;
+            var shot = edit(_execution);
+            if (shot is null) return;
+            await _store.SaveAsync(shot);
+            if (selectShot) await _planning.SetCurrentShotAsync(shot.ProjectId, shot.ShotId);
+            var (active, context) = await _contexts.LoadForCaptureAsync(shot.ProjectId);
+            Publish(shot.ProjectId, active, context);
+            if (changeLook) await NotifyLookAsync();
+        }
+        catch (Exception ex) when (IsStorageFailure(ex))
+        {
+            // Do not continue assigning files to the old shot if only part of the save completed.
+            _captureContext = null;
+            _execution.Load(Shots, Current?.ShotId);
+            StatusText = "分镜保存或读取失败。新照片暂不关联分镜，请重新载入策划。";
+        }
+        finally { _transition.Release(); }
+    }
+
     private async Task OpenQuickPreviewAsync(ProjectShotReference? reference)
     {
         if(reference is null)return; SelectedReference=reference;var path=ResolvePath(reference);if(path is null){StatusText="该参考当前只有素材标识，需在素材库可用时加载。";return;}
@@ -93,9 +164,7 @@ public sealed class TetherShotExecutionViewModel : ObservableObject
     }
     private async Task LoadSelectedPinnedAsync(){var path=ResolvePath(PinnedReference);if(path is null){PinnedReferenceImage=null;return;}try{PinnedReferenceImage=await BitmapFileLoader.LoadAsync(path,1024,CancellationToken.None);}catch{PinnedReferenceImage=null;}}
     private static string? ResolvePath(ProjectShotReference? reference)=>reference?.ExternalReference is { Length:>0 } value && File.Exists(value)?value:null;
-    private async Task SaveCurrentAsync() { if (Current is not null) { await _store.SaveAsync(Current);if(_projectId is Guid project)await _planning.SetCurrentShotAsync(project,Current.ShotId); ReplaceCollection(Current); } }
     private Task NotifyLookAsync() => EffectiveLookChanged?.Invoke(Current?.ReferenceLookId) ?? Task.CompletedTask;
-    private void ReplaceCollection(ProjectShot shot) { var index = Shots.ToList().FindIndex(item => item.ShotId == shot.ShotId); if (index >= 0) Shots[index] = shot; RefreshReferences(); RaiseCommands(); }
     private void RefreshReferences() { VisibleReferences.Clear(); if (Current is not null) foreach (var reference in Current.References.Where(item => item.Kind == SelectedKind)) VisibleReferences.Add(reference); SelectedReference = VisibleReferences.FirstOrDefault(item => item.PoseStatus == PoseExecutionStatus.Current) ?? VisibleReferences.FirstOrDefault(); OnPropertyChanged(nameof(HasPinnedReference));OnPropertyChanged(nameof(PinnedReference)); }
     private void RaiseCommands() { PreviousShotCommand.RaiseCanExecuteChanged(); NextShotCommand.RaiseCanExecuteChanged(); MarkInProgressCommand.RaiseCanExecuteChanged(); MarkShotCompletedCommand.RaiseCanExecuteChanged(); }
 }

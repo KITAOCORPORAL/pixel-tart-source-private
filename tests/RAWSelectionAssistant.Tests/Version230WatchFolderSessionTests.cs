@@ -278,6 +278,39 @@ public sealed class Version230WatchFolderSessionTests
     }
 
     [TestMethod]
+    public async Task RecoveryWaitsForCaptureContextBeforeDiscoveringExistingFiles()
+    {
+        using var setup = await SetupAsync();
+        var record = RunningRecord(setup, DateTimeOffset.UtcNow, copyToProject: false);
+        await setup.Sessions.AddAsync(record);
+        setup.Temp.CreateFile("watch/recovered.jpg", [1, 2, 3]);
+        var (adapter, _) = setup.Adapter(new StableProbe());
+        var entered = new TaskCompletionSource<Guid?>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var ready = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var discovered = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+        adapter.PrepareCaptureContext = (project, token) =>
+        {
+            entered.SetResult(project);
+            return ready.Task.WaitAsync(token);
+        };
+        adapter.CaptureDiscovered = (_, _) =>
+        {
+            discovered.TrySetResult(ready.Task.IsCompletedSuccessfully);
+            return Task.CompletedTask;
+        };
+        using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(10));
+        var recovery = adapter.RecoverLatestAsync(deadline.Token);
+        Assert.AreEqual(record.ProjectId, await entered.Task.WaitAsync(deadline.Token));
+        Assert.IsFalse(recovery.IsCompleted);
+        Assert.IsFalse(discovered.Task.IsCompleted);
+        ready.SetResult();
+        await using var session = await recovery;
+        Assert.IsNotNull(session);
+        await session.ReconcileAsync(deadline.Token);
+        Assert.IsTrue(await discovered.Task.WaitAsync(deadline.Token));
+    }
+
+    [TestMethod]
     public async Task RecoverLatest_RestartsPersistedRunningSession()
     {
         using var setup = await SetupAsync();

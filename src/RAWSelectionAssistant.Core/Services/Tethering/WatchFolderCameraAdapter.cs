@@ -21,6 +21,7 @@ public sealed class WatchFolderCameraAdapter(
     private readonly object _sync = new();
     private WatchFolderCameraSession? _activeSession;
 
+    public Func<Guid?, CancellationToken, Task>? PrepareCaptureContext { get; set; }
     public Func<TetherAssetRecord, CancellationToken, Task>? CaptureDiscovered { get; set; }
     public CameraProviderType ProviderType => CameraProviderType.WatchFolder;
     public string DisplayName => "看守文件夹";
@@ -64,6 +65,8 @@ public sealed class WatchFolderCameraAdapter(
 
     private async Task<ICameraSession> CreateAndStartAsync(TetherSessionRecord session, bool verifySha256, bool recovering, CancellationToken cancellationToken)
     {
+        // The persisted session owns the project on restart, even if the request named a different one.
+        if (PrepareCaptureContext is { } prepare) await prepare(session.ProjectId, cancellationToken).ConfigureAwait(false);
         if (recovering) await sessionRepository.UpdateAsync(session, cancellationToken).ConfigureAwait(false);
         var runtime = new WatchFolderCameraSession(session, verifySha256, sessionRepository, assetRepository, stabilityProbe, pairingService,
             proxyCache, transferService, auditLog, notifications, _eventSourceFactory(session.WatchDirectory), ClearActive, libraryHandoff, CaptureDiscovered);

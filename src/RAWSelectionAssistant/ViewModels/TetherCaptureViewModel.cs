@@ -139,7 +139,6 @@ public sealed class TetherCaptureViewModel : ObservableObject, IAsyncDisposable
     private bool _nextCaptureIncludeProject=true,_nextCaptureIncludeDate=true;
     private int _nextCaptureCounter=1;
     private NextCaptureAdjustment _nextCaptureAdjustment;
-    private ShootExecutionContext? _executionContext;
 
     public TetherCaptureViewModel(
         WatchFolderCameraAdapter adapter,
@@ -179,8 +178,14 @@ public sealed class TetherCaptureViewModel : ObservableObject, IAsyncDisposable
         ColorSettings = color ?? new TetherColorViewModel(dialogs);
         ReferenceMode = new TetherReferenceModeViewModel(dialogs: dialogs);
         ReferenceMode.PostProcessor = ColorSettings.RenderAfterReferenceLookAsync;
-        ShotExecution = new TetherShotExecutionViewModel();
+        ShotExecution = new TetherShotExecutionViewModel(planning: _planningStore);
         ShotExecution.EffectiveLookChanged = ReferenceMode.SelectLookAsync;
+        if (adapter is not null)
+        {
+            var dispatcher = Dispatcher.CurrentDispatcher;
+            adapter.PrepareCaptureContext = (project, token) => dispatcher.InvokeAsync(
+                () => PrepareCaptureContextAsync(project, token), DispatcherPriority.Normal, token).Task.Unwrap();
+        }
         ColorSettings.AttachClientAnnotationHandler(SaveClientAnnotationFromMonitorAsync);
         ColorSettings.AttachAssetImageLoader(LoadAssetImageForClientAsync);
 
@@ -288,7 +293,7 @@ public sealed class TetherCaptureViewModel : ObservableObject, IAsyncDisposable
     public RelayCommand ChooseBackupDestinationCommand { get; }
     public AsyncRelayCommand StartCommand { get; }
     public AsyncRelayCommand StopCommand { get; }
-    public ShootExecutionContext? CaptureContext => _executionContext;
+    public ShootExecutionContext? CaptureContext => ShotExecution.CaptureContext;
     public Func<Guid,Task>? RelocateLibraryAsset { get; set; }
     public AsyncRelayCommand UndoPhotographerAnnotationCommand {get;private set;}=null!;
     public AsyncRelayCommand RedoPhotographerAnnotationCommand {get;private set;}=null!;
@@ -487,9 +492,19 @@ public sealed class TetherCaptureViewModel : ObservableObject, IAsyncDisposable
     public string NextCaptureFreeSpace { get { try { if(string.IsNullOrWhiteSpace(NextCaptureFolder))return "未选择目标文件夹";var drive=new DriveInfo(Path.GetPathRoot(Path.GetFullPath(NextCaptureFolder))!);return $"剩余空间 {FormatBytes(drive.AvailableFreeSpace)}";}catch{return "剩余空间暂时不可读取";} } }
     public IReadOnlyList<TetherChoice<NextCaptureAdjustment>> NextCaptureAdjustmentOptions { get; }=[new(NextCaptureAdjustment.None,"无"),new(NextCaptureAdjustment.PreviousRatingAndLabel,"上一张评分 / 标签"),new(NextCaptureAdjustment.CurrentColorScheme,"当前色彩方案"),new(NextCaptureAdjustment.ProjectDefaultColorScheme,"项目默认色彩方案")];
 
+    private async Task PrepareCaptureContextAsync(Guid? projectId, CancellationToken token)
+    {
+        await ReferenceMode.SetProjectAsync(projectId, token);
+        await ShotExecution.LoadAsync(projectId, token);
+    }
+
     public async Task ApplyExecutionContextAsync(ShootExecutionContext context, CancellationToken cancellationToken = default)
     {
-        _executionContext=context;
+        if (_activeSession is not null && _activeSession.Session.ProjectId != context.ProjectId)
+        {
+            StatusText = "正在看守其他项目，请先停止当前会话再切换项目。";
+            return;
+        }
         var option = ProjectOptions.FirstOrDefault(item => item.Id == context.ProjectId);
         if (option is null)
         {
@@ -498,9 +513,13 @@ public sealed class TetherCaptureViewModel : ObservableObject, IAsyncDisposable
             ProjectOptions.Add(option);
         }
         SelectedProject = option;
-        await ReferenceMode.SetProjectAsync(context.ProjectId, cancellationToken);
-        await ShotExecution.LoadAsync(context.ProjectId, cancellationToken);
-        if (context.CurrentShotId is Guid shotId) await ShotExecution.SelectAsync(shotId);
+        await PrepareCaptureContextAsync(context.ProjectId, cancellationToken);
+        // The planning command already committed the selection. Never reapply a stale request.
+        if (context.CurrentShotId != CaptureContext?.CurrentShotId)
+        {
+            StatusText = "策划分镜已变化，请核对当前分镜后再拍摄。";
+            return;
+        }
         StatusText = "已载入策划中心的当前拍摄与参考；可选择看守文件夹开始现场拍摄。";
     }
 
@@ -515,8 +534,6 @@ public sealed class TetherCaptureViewModel : ObservableObject, IAsyncDisposable
         if (recovered is not null)
         {
             Attach(recovered);
-            SelectedProject = ProjectOptions.FirstOrDefault(item => item.Id == recovered.Session.ProjectId) ?? ProjectOptions[0];
-            await ReferenceMode.SetProjectAsync(recovered.Session.ProjectId, cancellationToken);
             await LoadDisplaySettingsAsync(recovered.Session.Id, cancellationToken);
             ApplySnapshot(new(recovered.Session, await LoadAssetsAsync(recovered.Session.Id, cancellationToken), 0, true));
             StatusText = "已恢复上次未停止的看守会话，并按数据库状态继续。";
@@ -621,6 +638,7 @@ public sealed class TetherCaptureViewModel : ObservableObject, IAsyncDisposable
     private async Task DisposeCoreAsync()
     {
         _lifetime.Cancel();
+        if (_adapter is not null) _adapter.PrepareCaptureContext = null;
         _requestCoordinator.CancelCurrent();
         _blinkTimer.Stop();
         foreach (var item in Assets) item.ReleaseThumbnail();
@@ -739,12 +757,10 @@ public sealed class TetherCaptureViewModel : ObservableObject, IAsyncDisposable
         try
         {
             var session = await _adapter.StartAsync(new(WatchDirectory, ProjectId: SelectedProject?.Id, ImportExisting: ImportExisting, CopyToProject: CopyToProject,
-                ProjectDestination: ProjectDestination, CopyToBackup: CopyToBackup, BackupDestination: BackupDestination, VerifySha256: VerifySha256));
+                ProjectDestination: ProjectDestination, CopyToBackup: CopyToBackup, BackupDestination: BackupDestination, VerifySha256: VerifySha256), _lifetime.Token);
             Attach(session);
             Assets.Clear(); _assetIndex.Clear(); _knownReadyAssets.Clear();
             await LoadDisplaySettingsAsync(session.Session.Id, _lifetime.Token);
-            await ReferenceMode.SetProjectAsync(session.Session.ProjectId, _lifetime.Token);
-            await ShotExecution.LoadAsync(session.Session.ProjectId, _lifetime.Token);
             StatusText = ImportExisting ? "看守已启动，正在检查顶层已有文件。" : "看守已启动，只接收本次开始后创建的顶层文件。";
         }
         catch (Exception ex) when (ex is ArgumentException or DirectoryNotFoundException or IOException or UnauthorizedAccessException or InvalidOperationException)
@@ -758,6 +774,16 @@ public sealed class TetherCaptureViewModel : ObservableObject, IAsyncDisposable
     private void Attach(ICameraSession session)
     {
         _activeSession = session;
+        if (SelectedProject?.Id != session.Session.ProjectId)
+        {
+            var option = ProjectOptions.FirstOrDefault(item => item.Id == session.Session.ProjectId);
+            if (option is null)
+            {
+                option = new(session.Session.ProjectId, session.Session.ProjectId is null ? "无项目" : "恢复的拍摄项目");
+                ProjectOptions.Add(option);
+            }
+            SelectedProject = option;
+        }
         HasRecoverableSession = false;
         session.SnapshotChanged += Session_SnapshotChanged;
         WatchDirectory = session.Session.WatchDirectory;

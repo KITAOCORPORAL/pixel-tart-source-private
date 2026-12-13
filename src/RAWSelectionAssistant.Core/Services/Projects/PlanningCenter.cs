@@ -125,11 +125,23 @@ public sealed partial class PlanningProjectStore(string directory)
     private static readonly ConcurrentDictionary<string, SemaphoreSlim> Gates = new(StringComparer.OrdinalIgnoreCase);
     private string FilePath(Guid projectId) => Path.Combine(Path.GetFullPath(directory), $"{projectId:N}.planning.json");
 
-    public async Task<PlanningProjectState> LoadAsync(Guid projectId, CancellationToken token = default)
+    public Task<PlanningProjectState> LoadAsync(Guid projectId, CancellationToken token = default) =>
+        LoadCoreAsync(projectId, recoverCopies: true, token);
+
+    internal Task<PlanningProjectState> ReadForCaptureAsync(Guid projectId, CancellationToken token) =>
+        LoadCoreAsync(projectId, recoverCopies: false, token);
+
+    private async Task<PlanningProjectState> LoadCoreAsync(Guid projectId, bool recoverCopies, CancellationToken token)
     {
         if (projectId == Guid.Empty) throw new ArgumentException("A project is required.", nameof(projectId));
         var path = FilePath(projectId); var gate = Gates.GetOrAdd(path, _ => new(1, 1)); await gate.WaitAsync(token).ConfigureAwait(false);
-        try { var state=await ReadAsync(projectId,path,token).ConfigureAwait(false);if(state.Document is {} doc)LastRecovery=PlanningCopyRecovery.Recover(StorageRoot,projectId,doc);return state; } finally { gate.Release(); }
+        try
+        {
+            var state = await ReadAsync(projectId, path, token).ConfigureAwait(false);
+            if (recoverCopies && state.Document is { } doc) LastRecovery = PlanningCopyRecovery.Recover(StorageRoot, projectId, doc);
+            return state;
+        }
+        finally { gate.Release(); }
     }
 
     public Task SaveAsync(PlanningProjectState value, CancellationToken token = default) => UpdateAsync(value.ProjectId, _ => value, token);
@@ -196,9 +208,32 @@ public sealed class PlanningExecutionContextService(ProjectShotStore shots, Plan
     public async Task<ShootExecutionContext> BuildAsync(Guid projectId, Guid? sessionLookId = null, CancellationToken token = default)
     {
         var state = await planning.LoadAsync(projectId, token).ConfigureAwait(false);
-        var catalog = await shots.LoadAsync(projectId, token).ConfigureAwait(false);
-        var active = catalog.Shots.Where(shot => !shot.IsArchived).OrderBy(shot => shot.Order).ToArray();
+        var active = await ActiveShotsAsync(projectId, token).ConfigureAwait(false);
         var current = active.FirstOrDefault(shot => shot.ShotId == state.CurrentShotId) ?? active.FirstOrDefault();
+        return await CreateAsync(state, active, current, sessionLookId, token).ConfigureAwait(false);
+    }
+
+    // A reference shown by default is not permission to assign incoming files to that shot.
+    public async Task<(ProjectShot[] Active, ShootExecutionContext? Context)> LoadForCaptureAsync(
+        Guid projectId, CancellationToken token = default)
+    {
+        var active = await ActiveShotsAsync(projectId, token).ConfigureAwait(false);
+        if (active.Length == 0) return (active, null);
+        var state = await planning.ReadForCaptureAsync(projectId, token).ConfigureAwait(false);
+        var current = active.FirstOrDefault(shot => shot.ShotId == state.CurrentShotId);
+        return (active, current is null ? null : await CreateAsync(state, active, current, null, token).ConfigureAwait(false));
+    }
+
+    private async Task<ProjectShot[]> ActiveShotsAsync(Guid projectId, CancellationToken token)
+    {
+        var catalog = await shots.LoadAsync(projectId, token).ConfigureAwait(false);
+        return catalog.Shots.Where(shot => !shot.IsArchived).OrderBy(shot => shot.Order).ToArray();
+    }
+
+    private async Task<ShootExecutionContext> CreateAsync(PlanningProjectState state, ProjectShot[] active,
+        ProjectShot? current, Guid? sessionLookId, CancellationToken token)
+    {
+        var projectId = state.ProjectId;
         var visual = await visuals.LoadAsync(projectId, token).ConfigureAwait(false);
         var lookCatalog = await looks.LoadAsync(token).ConfigureAwait(false);
         lookCatalog.ProjectDefaults.TryGetValue(projectId, out var projectDefaultLookId);
