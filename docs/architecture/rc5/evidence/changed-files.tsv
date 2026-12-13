@@ -37,6 +37,7 @@ M	src/RAWSelectionAssistant/ViewModels/OnlineSelectionViewModels.cs
 M	src/RAWSelectionAssistant/ViewModels/PlanningCenterViewModel.Foundation.cs
 M	src/RAWSelectionAssistant/ViewModels/ReferenceColorWorkspaceViewModel.R53.cs
 M	src/RAWSelectionAssistant/ViewModels/ReferenceColorWorkspaceViewModel.cs
+M	src/RAWSelectionAssistant/ViewModels/TaskCenterViewModels.cs
 M	src/RAWSelectionAssistant/ViewModels/TetherCaptureViewModel.cs
 M	src/RAWSelectionAssistant/ViewModels/TetherShotExecutionViewModel.cs
 A	src/RAWSelectionAssistant/Views/CaptureReviewView.xaml
@@ -72,4 +73,5 @@ A	tests/RAWSelectionAssistant.WpfTests/OnlineSelectionRawWorkflowTests.cs
 M	tests/RAWSelectionAssistant.WpfTests/PhysicalPointerDiagnosticContractTests.cs
 M	tests/RAWSelectionAssistant.WpfTests/RuntimeCorrectionWpfTests.cs
 M	tests/RAWSelectionAssistant.WpfTests/SelectionRejectionVisibilityTests.cs
+A	tests/RAWSelectionAssistant.WpfTests/TaskCenterRecoveryOrderTests.cs
 M	tests/RAWSelectionAssistant.WpfTests/TetherShotContextTests.cs

@@ -25,6 +25,24 @@
     ],
     "trxSha256": "7a425be8941299ed428925c23ac7148272c6725df47ee3af2fbe01a4e9087eb0"
   },
+  "checkout-panel-layout": {
+    "total": 194,
+    "passed": 194,
+    "failed": 0,
+    "notExecuted": 0,
+    "failedTests": [],
+    "trxSha256": "2455a433c7fb5bc4591235867dec3a742edfd209a25efab549c466f425096fc8",
+    "scope": "Release WPF, official checkout before commit"
+  },
+  "checkout-panel-order": {
+    "total": 192,
+    "passed": 192,
+    "failed": 0,
+    "notExecuted": 0,
+    "failedTests": [],
+    "trxSha256": "635bdfa2399cff3995d8818091e92cd8923ff781554db8a70401d87e0cbc655d",
+    "scope": "Release WPF, official checkout before commit"
+  },
   "close-guards": {
     "total": 43,
     "passed": 43,
@@ -116,6 +134,18 @@
     "notExecuted": 0,
     "failedTests": [],
     "trxSha256": "efb621987b7263b777f9dd36ffc52fc72820289f71a98fae1f86a09f4000936a"
+  },
+  "panel-complete": {
+    "total": 204,
+    "passed": 202,
+    "failed": 2,
+    "notExecuted": 0,
+    "failedTests": [
+      "CompressionUsesTheSharedTaskAndFileConflictLanguage",
+      "ProjectStatesAndViewerUseProductLanguage"
+    ],
+    "trxSha256": "0b96e1d70c3b4e8c937b75f789780b8c4c04b887953a0c662bdaa5a4ea5f9889",
+    "scope": "Isolated source-copy WPF, both failures reproduced on release04"
   },
   "panel-green": {
     "total": 118,

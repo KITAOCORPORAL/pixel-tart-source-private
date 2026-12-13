@@ -26,3 +26,5 @@ ef460de5740f22be916b6eda9e546b7580823d39	Show verified customer RAW copies in pr
 3397551c5cad7923a1c16d8c19fa79f0bc062de2	Protect the only verified copy from cancellation and journal failure before removing a moved source
 6063c2e22dac699be8e3348438d41cdf832e2ece	Stage file copies and reverse moves beside their targets before verified no-overwrite publication
 0b66dbb410fa6f7751cd007fea1a64e236a963a2	Freeze matched copy plans and safely resume unstarted photographs after cancellation or restart
+15b889fe2faa32c649ba09113a13b88a91d4105f	Restore most recent task rows first and retain access to older retryable work
+70b59411ce74b2f0da855d9b1bb18d552c5c412f	Expose retry above task diagnostics and report cancellations without invented failures
