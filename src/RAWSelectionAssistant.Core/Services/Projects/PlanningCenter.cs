@@ -200,6 +200,8 @@ public sealed record ShootExecutionContext(Guid ProjectId, Guid? BookingId, Guid
     // Optional on RC4 receipts. An explicitly empty destination requires an operator retry.
     public Guid? DiscoveryLibraryId { get; init; }
     public bool DiscoveredWithoutLibrary { get; init; }
+    // Optional source guard for explicit recovery of an interrupted first write.
+    public string? DiscoveryFileId { get; init; }
 
     public ShotCaptureRelation BindCapture(Guid libraryId, Guid assetId, DateTimeOffset capturedAt)
     {

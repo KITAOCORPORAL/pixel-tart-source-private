@@ -75,6 +75,9 @@ public sealed class TetherLibraryHandoffService(IdentityBridgeRepository bridge,
         if (!File.Exists(path)) return "SOURCE_MISSING";
         string hash;
         await using var input = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
+        if (asset.ProjectCopyPath is null && frozen?.DiscoveryFileId is { } sourceId &&
+            (CaptureFileIdentity.Read(input.SafeFileHandle) != sourceId || asset.FileSize != input.Length ||
+             asset.ModifiedAtUtc?.UtcDateTime != File.GetLastWriteTimeUtc(input.SafeFileHandle))) return "SOURCE_CHANGED";
         hash = Convert.ToHexString(await SHA256.HashDataAsync(input, token)).ToLowerInvariant();
         var key = $"tether:{asset.Id:D}:{library.LibraryId:D}";
         using var execution = bridge.TryAcquireExecutionLock(key);

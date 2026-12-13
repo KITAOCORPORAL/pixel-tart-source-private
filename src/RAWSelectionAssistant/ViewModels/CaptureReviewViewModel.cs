@@ -59,6 +59,7 @@ public sealed class CaptureReviewViewModel : ObservableObject, IAsyncDisposable
         Close = new(_ => Dismiss());
         Refresh = new(_ => RunAsync(LoadAsync), _ => Available);
         Assign = new(_ => RunAsync(AssignAsync), _ => Editable && Shot is not null && Selected!.Photo.EffectiveShot != Shot.Id);
+        Recheck = new(_ => RunAsync(RecheckAsync), _ => Available && Selected?.Photo.CanRecheckWrite == true);
         Retry = new(_ => RunAsync(RetryAsync), _ => Editable && _snapshot!.LibraryId.HasValue &&
             (Selected!.Photo.LibraryId is null || Selected.Photo.LibraryId == _snapshot.LibraryId) &&
             Selected.Photo.Progress is CaptureProgress.Waiting or CaptureProgress.Failed && Selected.Photo.Reason != "IDENTITY_CONFLICT");
@@ -69,6 +70,7 @@ public sealed class CaptureReviewViewModel : ObservableObject, IAsyncDisposable
     public AsyncRelayCommand Refresh { get; }
     public AsyncRelayCommand Assign { get; }
     public AsyncRelayCommand Retry { get; }
+    public AsyncRelayCommand Recheck { get; }
     public bool Visible { get => _visible; private set => SetProperty(ref _visible,value); }
     public bool Busy { get => _busy; private set { SetProperty(ref _busy, value); OnPropertyChanged(nameof(CanChoose)); Commands(); } }
     public bool CanChoose => !Busy && !_stopped;
@@ -109,7 +111,7 @@ public sealed class CaptureReviewViewModel : ObservableObject, IAsyncDisposable
         item.Photo.Reason != "CAPTURE_CONTEXT_CONFLICT";
     private void Commands()
     {
-        Open.RaiseCanExecuteChanged(); Refresh.RaiseCanExecuteChanged(); Assign.RaiseCanExecuteChanged(); Retry.RaiseCanExecuteChanged();
+        Open.RaiseCanExecuteChanged(); Refresh.RaiseCanExecuteChanged(); Assign.RaiseCanExecuteChanged(); Retry.RaiseCanExecuteChanged(); Recheck.RaiseCanExecuteChanged();
     }
     private string ShotName(Guid? id) => id is null ? "未分配" : Shots.FirstOrDefault(x => x.Id == id)?.Label ??
         _snapshot?.Shots.FirstOrDefault(x => x.ShotId == id)?.Name + "（历史分镜）";
@@ -119,6 +121,7 @@ public sealed class CaptureReviewViewModel : ObservableObject, IAsyncDisposable
         "LIBRARY_CHANGED" => "当前图库与收片目标不一致。请重新打开原图库。",
         "HANDOFF_INTERRUPTED" => "上次入库被中断，可重试此张。", "HANDOFF_RUNNING" => "入库核验中，请稍后刷新。",
         "SOURCE_MISSING" => "原片或项目副本不在线，请重新接入原盘。",
+        "CAPTURE_STALE" => "收片状态已改变、同路径有其他记录或还有复制任务，请刷新并核对会话。",
         "SOURCE_NOT_STABLE" => "文件尚未写完或未能读取，请恢复看守后重新核对。",
         "ANNOTATION_CONFLICT" or "ANNOTATION_CONCURRENT_CONFLICT" => "标注有冲突，请在联机拍摄中核对两份标注。",
         "IDENTITY_CONFLICT" or "CAPTURE_CONTEXT_CONFLICT" or "SOURCE_CHANGED" => "来源身份不一致，已保留原记录，请核对文件与图库。",
@@ -193,7 +196,8 @@ public sealed class CaptureReviewViewModel : ObservableObject, IAsyncDisposable
         _all = result.Photos.Select(p => new ReviewItem(p, p.Progress switch
         {
             CaptureProgress.Filed => "已入库", CaptureProgress.Waiting => "待入库", CaptureProgress.Processing => "处理中", _ => "失败"
-        }, Name(p.OriginalShot), Name(p.EffectiveShot), Explain(p.Reason))).ToArray();
+        }, Name(p.OriginalShot), Name(p.EffectiveShot), p.CanRecheckWrite
+            ? "上次未确认写入完成。请先确认相机已传完此文件，再重新核对写入。" : Explain(p.Reason))).ToArray();
         NotifySummary(); Filter(keep);
         Shot = Shots.FirstOrDefault(x => x.Id == Selected?.Photo.EffectiveShot);
         OnPropertyChanged(nameof(Shot));
@@ -207,6 +211,16 @@ public sealed class CaptureReviewViewModel : ObservableObject, IAsyncDisposable
         await _afterEdit(project);
         await LoadAsync(epoch);
         if (epoch == _epoch) Message = "已保存归属，原始收片记录保持不变。";
+    }
+    private async Task RecheckAsync(int epoch)
+    {
+        var project = Project!.Id; var selected = Selected!.Photo;
+        Message = "正在核对原文件及写入状态…";
+        var error = await Task.Run(() => _service.RecheckWriteAsync(project, selected, _lifetime.Token));
+        if (_stopped) return;
+        if (error is null) await _afterEdit(project);
+        await LoadAsync(epoch);
+        if (epoch == _epoch) Message = error is null ? "原文件已写稳。请打开目标图库，点“重试此张入库”。" : Explain(error);
     }
     private async Task RetryAsync(int epoch)
     {

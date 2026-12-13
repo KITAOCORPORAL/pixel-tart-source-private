@@ -370,7 +370,10 @@ internal sealed class WatchFolderCameraSession : ICameraSession
                 Path.GetExtension(path).ToLowerInvariant(), WatchFolderPathPolicy.MediaKind(path), null, null, observation?.Seen ?? now, TetherStabilityState.Pending,
                 TetherProcessingState.Pending, TetherPreviewState.None, now);
             if (existing is null && observation?.Context is { } frozen && frozen.ProjectId == asset.ProjectId)
-                await _captureStore!.FreezeAsync(asset.Id, frozen, cancellationToken).ConfigureAwait(false);
+                await _captureStore!.FreezeAsync(asset.Id, frozen with
+                {
+                    DiscoveryFileId = CaptureFileIdentity.TryRead(path)
+                }, cancellationToken).ConfigureAwait(false);
             if (existing is null && _captureDiscovered is not null) await _captureDiscovered(asset, cancellationToken).ConfigureAwait(false);
             if (existing is null) asset = await _assetRepository.UpsertDiscoveredAsync(asset, cancellationToken).ConfigureAwait(false);
             _observations.TryRemove(normalized, out _);

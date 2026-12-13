@@ -7,7 +7,7 @@ namespace RAWSelectionAssistant.Core.Services.Tethering;
 
 public enum CaptureProgress { Processing, Waiting, Filed, Failed }
 public sealed record CapturePhoto(TetherAssetRecord Receipt, Guid? OriginalShot, Guid? EffectiveShot,
-    long CorrectionRevision, Guid? LibraryId, Guid? AssetId, CaptureProgress Progress, string? Reason);
+    long CorrectionRevision, Guid? LibraryId, Guid? AssetId, CaptureProgress Progress, string? Reason, bool CanRecheckWrite = false);
 public sealed record CaptureReview(Guid ProjectId, bool Archived, Guid? BookingId, string? Booking,
     Guid? CurrentShot, IReadOnlyList<ProjectShot> Shots, Guid? LibraryId, string? LibraryName,
     IReadOnlyList<CapturePhoto> Photos)
@@ -45,9 +45,10 @@ public sealed class CaptureReviewService(IdentityBridgeRepository bridge, ITethe
             var destination = row.LibraryId;
             var change = changes.GetValueOrDefault(asset.Id);
             var (progress, reason) = Status(row);
+            bool recoverable = false;
             // Legacy and interrupted captures can lack a planning relation. A missing
             // receipt never inherits today's current shot/booking.
-            if (initial is null || destination is null)
+            if (initial is null || destination is null || asset.StabilityState != TetherStabilityState.Stable)
             {
                 try
                 {
@@ -56,6 +57,10 @@ public sealed class CaptureReviewService(IdentityBridgeRepository bridge, ITethe
                     {
                         if (frozen.ProjectId != project || (initial.HasValue && initial != frozen.CurrentShotId))
                             throw new InvalidDataException();
+                        recoverable = !archived && row.StoppedWithoutCopy && !row.Ambiguous &&
+                            row.Operation is null && row.LinkState is null && asset.ReadyAtUtc is null &&
+                            !string.IsNullOrEmpty(frozen.DiscoveryFileId) &&
+                            asset.StabilityState is TetherStabilityState.Pending or TetherStabilityState.Probing or TetherStabilityState.TimedOut;
                         initial = frozen.CurrentShotId;
                         destination ??= frozen.DiscoveryLibraryId;
                     }
@@ -66,7 +71,7 @@ public sealed class CaptureReviewService(IdentityBridgeRepository bridge, ITethe
             if (ids is { Length: > 1 }) (progress, reason) = (CaptureProgress.Failed, "CAPTURE_CONTEXT_CONFLICT");
             if (progress == CaptureProgress.Waiting && destination.HasValue && destination != library?.LibraryId)
                 reason = library is null ? "LIBRARY_OFFLINE" : "LIBRARY_CHANGED";
-            photos.Add(new(asset, initial, change?.ShotId ?? initial, change?.Revision ?? 0, destination, row.AssetId, progress, reason));
+            photos.Add(new(asset, initial, change?.ShotId ?? initial, change?.Revision ?? 0, destination, row.AssetId, progress, reason, recoverable && reason != "CAPTURE_CONTEXT_CONFLICT"));
         }
         return new(project, archived, plan.BookingId, booking, plan.CurrentShotId, catalog.Shots, library?.LibraryId,
             library?.DisplayName, photos);
@@ -91,6 +96,39 @@ public sealed class CaptureReviewService(IdentityBridgeRepository bridge, ITethe
             return row.Running ? (CaptureProgress.Processing, "HANDOFF_RUNNING") : (CaptureProgress.Waiting, "HANDOFF_INTERRUPTED");
         if (photo.LastErrorCode is not null) return (CaptureProgress.Failed, photo.LastErrorCode);
         return (CaptureProgress.Waiting, null);
+    }
+
+    public async Task<string?> RecheckWriteAsync(Guid project, CapturePhoto receipt, CancellationToken token = default)
+    {
+        var observed = receipt.Receipt;
+        if (observed.ProjectId != project || observed.ReadyAtUtc.HasValue || receipt.Progress != CaptureProgress.Failed ||
+            observed.StabilityState is not (TetherStabilityState.Pending or TetherStabilityState.Probing or TetherStabilityState.TimedOut))
+            return "CAPTURE_STALE";
+        using var guard = bridge.TryAcquireExecutionLock($"capture:{observed.Id:D}");
+        if (guard is null) return "HANDOFF_RUNNING";
+        var photo = await assets.GetAsync(observed.Id, token).ConfigureAwait(false);
+        if (photo != observed || photo.ProjectId != project) return "CAPTURE_STALE";
+        var frozen = await contexts.LoadAsync(photo.Id, token).ConfigureAwait(false);
+        if (frozen is null || frozen.ProjectId != project || frozen.CurrentShotId != receipt.OriginalShot ||
+            string.IsNullOrEmpty(frozen.DiscoveryFileId)) return "CAPTURE_CONTEXT_CONFLICT";
+        var path = photo.SourcePath;
+        if (!File.Exists(path)) return "SOURCE_MISSING";
+        if (WatchFolderPathPolicy.NormalizePath(path) != photo.NormalizedSourcePath ||
+            File.GetAttributes(path).HasFlag(FileAttributes.ReparsePoint)) return "SOURCE_CHANGED";
+        var stable = await new FileStabilityProbe().WaitForStableAsync(path, token).ConfigureAwait(false);
+        if (stable.State != TetherStabilityState.Stable || stable.Length is not > 0 || !stable.ModifiedAtUtc.HasValue)
+            return "SOURCE_NOT_STABLE";
+        // Keep the verified file handle open through the compare-and-set. Do not
+        // accept a different file which reused the original name while offline.
+        await using var input = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
+        if (CaptureFileIdentity.Read(input.SafeFileHandle) != frozen.DiscoveryFileId || input.Length != stable.Length ||
+            File.GetLastWriteTimeUtc(input.SafeFileHandle) != stable.ModifiedAtUtc.Value.UtcDateTime) return "SOURCE_CHANGED";
+        token.ThrowIfCancellationRequested();
+        var ready = DateTimeOffset.UtcNow;
+        if (!await bridge.FinishInterruptedProbeAsync(photo, stable, ready, token).ConfigureAwait(false)) return "CAPTURE_STALE";
+        if (frozen.CurrentShotId.HasValue)
+            await planning.AddCaptureRelationAsync(frozen.BindTetherCapture(photo.Id, ready), CancellationToken.None).ConfigureAwait(false);
+        return null;
     }
 
     private async Task<TetherAssetRecord> CheckedAssetAsync(Guid project, Guid id, CancellationToken token)

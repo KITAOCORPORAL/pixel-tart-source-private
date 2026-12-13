@@ -304,12 +304,95 @@ public sealed class Version230WatchFolderSessionTests
         }
     }
 
+    [TestMethod]
+    [DataRow("finish")]
+    [DataRow("replace")]
+    [DataRow("archive")]
+    [DataRow("cancel")]
+    public async Task RecheckInterruptedWriteUsesFrozenSourceAndOriginalReceipt(string action)
+    {
+        using var setup = await SetupAsync();
+        var probe = new DelayedProbe();
+        var contexts = new TetherCaptureContextStore(setup.Temp.Combine("contexts"));
+        var plans = new PlanningProjectStore(setup.Temp.Combine("plans"));
+        var project = new PhotoProjectRecord { Name = "Interrupted" };
+        var catalog = new SqliteProjectRepository(setup.Database);
+        await catalog.UpsertAsync(project);
+        var source = new FakeEventSource(setup.WatchDirectory);
+        var bridge = new IdentityBridgeRepository(setup.Database);
+        var a = Guid.NewGuid(); var b = Guid.NewGuid();
+        var adapter = new WatchFolderCameraAdapter(setup.Sessions, setup.Assets, probe, new TetherPairingService(setup.Assets),
+            new FakeProxyCache(), new RecordingTransfer(), new NullAudit(), new NullNotifications(), _ => source)
+        {
+            CaptureStore = contexts,
+            DiscoverySnapshot = _ => new ShootExecutionContext(project.Id, null, a, [a,b], [], null, null, null, [], null, 1)
+                { DiscoveredWithoutLibrary = true }
+        };
+        await using var session = await adapter.StartAsync(new(setup.WatchDirectory, project.Id));
+        var path = setup.Temp.Combine("watch", "slow.jpg");
+        await using (var output = new FileStream(path, FileMode.CreateNew, FileAccess.Write, FileShare.Read))
+        {
+            output.WriteByte(1); output.Flush(true);
+            source.Publish(WatchFolderEventKind.Created, path);
+            await probe.Entered.Task.WaitAsync(TimeSpan.FromSeconds(5));
+            var stopping = session.StopAsync();
+            await probe.Cancelled.Task.WaitAsync(TimeSpan.FromSeconds(5));
+            probe.Release.TrySetResult();
+            await stopping.WaitAsync(TimeSpan.FromSeconds(5));
+            output.WriteByte(2); output.Flush(true);
+        }
+        var handoff = new TetherLibraryHandoffService(bridge, _ => Task.FromResult<RAWSelectionAssistant.Core.Services.AssetLibrary.AssetLibraryContainerDescriptor?>(null));
+        var service = new CaptureReviewService(bridge, setup.Assets, handoff, contexts, plans,
+            new(setup.Temp.Combine("shots")), _ => Task.FromResult<RAWSelectionAssistant.Core.Services.AssetLibrary.AssetLibraryContainerDescriptor?>(null));
+        var receipt = (await service.ReadAsync(project.Id)).Photos.Single();
+        Assert.AreEqual(CaptureProgress.Failed, receipt.Progress);
+        Assert.IsTrue(receipt.CanRecheckWrite);
+        Assert.AreEqual(a, receipt.OriginalShot);
+        await plans.SetCurrentShotAsync(project.Id, b);
+        if (action == "replace")
+        {
+            File.Move(path, path + ".original");
+            await File.WriteAllBytesAsync(path, [1,2]);
+        }
+        if (action == "archive")
+        {
+            await using var db = await setup.Database.OpenConnectionAsync(write: true);
+            await using var cmd = db.CreateCommand();
+            cmd.CommandText = "UPDATE Projects SET IsArchived=1 WHERE Id=$id;";
+            cmd.Parameters.AddWithValue("$id", project.Id.ToString("D"));
+            Assert.AreEqual(1, await cmd.ExecuteNonQueryAsync());
+        }
+        if (action == "cancel")
+        {
+            using var cancel = new CancellationTokenSource(80);
+            await Assert.ThrowsAsync<OperationCanceledException>(() => service.RecheckWriteAsync(project.Id, receipt, cancel.Token));
+        }
+        else
+        {
+            var error = await service.RecheckWriteAsync(project.Id, receipt);
+            Assert.AreEqual(action switch { "finish" => null, "replace" => "SOURCE_CHANGED", _ => "CAPTURE_STALE" }, error);
+        }
+        var after = (await service.ReadAsync(project.Id)).Photos.Single();
+        Assert.AreEqual(receipt.Receipt.Id, after.Receipt.Id);
+        Assert.AreEqual(a, after.OriginalShot);
+        Assert.AreEqual(action == "finish" ? CaptureProgress.Waiting : CaptureProgress.Failed, after.Progress);
+        if (action == "finish")
+        {
+            Assert.IsFalse(after.CanRecheckWrite);
+            Assert.AreEqual(2L, after.Receipt.FileSize);
+            Assert.AreEqual("CAPTURE_STALE", await service.RecheckWriteAsync(project.Id, receipt));
+            Assert.AreEqual(a, (await plans.LoadAsync(project.Id)).CapturedAssets!.Single().ShotId);
+        }
+    }
+
     private sealed class DelayedProbe : IFileStabilityProbe
     {
         public TaskCompletionSource Entered { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        public TaskCompletionSource Cancelled { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
         public TaskCompletionSource Release { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
         public async Task<FileStabilityResult> WaitForStableAsync(string path, CancellationToken token = default)
         {
+            using var registration = token.Register(() => Cancelled.TrySetResult());
             Entered.TrySetResult();
             // Some I/O providers only observe cancellation when an OS call returns.
             await Release.Task.WaitAsync(TimeSpan.FromSeconds(15));
