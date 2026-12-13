@@ -1,0 +1,216 @@
+{
+  "suite": "raw-core-ordinary",
+  "counters": [],
+  "tests": [
+    {
+      "name": "ProjectFactory_GeneratesOpaquePublicIdWithoutCustomerData",
+      "outcome": "Passed",
+      "duration": "00:00:00.0046102"
+    },
+    {
+      "name": "ProxyJpeg_CreateNewAutoNumbersAndLeavesSourceUntouched",
+      "outcome": "Passed",
+      "duration": "00:00:00.0339592"
+    },
+    {
+      "name": "ChangedReceiptAndRasterOrWrongProject_AreRejected",
+      "outcome": "Passed",
+      "duration": "00:00:00.1353576"
+    },
+    {
+      "name": "JsonWorkspaceStore_WritesAndReloadsSnapshotInTemporaryDirectory",
+      "outcome": "Passed",
+      "duration": "00:00:00.0429983"
+    },
+    {
+      "name": "ProjectStatus_HasChinesePresentation (Draft,\"准备中\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0021739"
+    },
+    {
+      "name": "ProjectStatus_HasChinesePresentation (ClientConfirmed,\"已完成\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0019600"
+    },
+    {
+      "name": "DuplicateContent_ExplicitChoicePersistsAcrossJsonRestart_CopyIsIdempotentAndNoOverwrite",
+      "outcome": "Passed",
+      "duration": "00:00:00.1654777"
+    },
+    {
+      "name": "ProjectStatus_HasChinesePresentation (Selecting,\"客户选择中\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0017886"
+    },
+    {
+      "name": "FinalSelection_AmbiguousRawRequiresAttentionWithoutCopyMoveDelete",
+      "outcome": "Passed",
+      "duration": "00:00:00.0444676"
+    },
+    {
+      "name": "AssetStatus_HasChinesePresentation (Failed,\"上传失败\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0022162"
+    },
+    {
+      "name": "ResultArchive_CreateNewAutoNumbersFlushesAndNeverOverwritesExistingArchive",
+      "outcome": "Passed",
+      "duration": "00:00:00.0233845"
+    },
+    {
+      "name": "ProxyJpeg_UnsupportedNeverCreatesOutput",
+      "outcome": "Passed",
+      "duration": "00:00:00.0103586"
+    },
+    {
+      "name": "AssetStatus_HasChinesePresentation (DeletedCloudCopy,\"云端副本已删除\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0017781"
+    },
+    {
+      "name": "AssetStatus_HasChinesePresentation (LocalOnly,\"仅本地\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0022003"
+    },
+    {
+      "name": "ProjectStatus_HasChinesePresentation (Published,\"待客户选择\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0057538"
+    },
+    {
+      "name": "AssetStatus_HasChinesePresentation (Ready,\"已就绪\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0021337"
+    },
+    {
+      "name": "MovedRenamed_ReplacedOfflineAndReconnected_RequireSameHash",
+      "outcome": "Passed",
+      "duration": "00:00:00.1445862"
+    },
+    {
+      "name": "PublishGate_RequiresProjectRuleAndReadyAsset",
+      "outcome": "Passed",
+      "duration": "00:00:00.0054895"
+    },
+    {
+      "name": "JsonWorkspaceStore_FailedDirectoryCreationDoesNotBlockRetry",
+      "outcome": "Passed",
+      "duration": "00:00:00.0545100"
+    },
+    {
+      "name": "UploadQueue_OneFailureDoesNotBlockOtherAssets",
+      "outcome": "Passed",
+      "duration": "00:00:00.0089486"
+    },
+    {
+      "name": "JsonWorkspaceStore_RoundTripsMultipleProjectsAssetsRulesAndFinalResults",
+      "outcome": "Passed",
+      "duration": "00:00:00.0554744"
+    },
+    {
+      "name": "FakeProvider_IsCompiledOnlyByTestProject",
+      "outcome": "Passed",
+      "duration": "00:00:00.2208470"
+    },
+    {
+      "name": "SameNameReverseOrder_UsesFrozenContent_ArchiveContainsNoPaths",
+      "outcome": "Passed",
+      "duration": "00:00:00.1465620"
+    },
+    {
+      "name": "ProjectStatus_HasChinesePresentation (Archived,\"已归档\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0018232"
+    },
+    {
+      "name": "AssetStatus_HasChinesePresentation (Uploading,\"上传中\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0057763"
+    },
+    {
+      "name": "CloudDeleteContract_DoesNotTouchLocalFile",
+      "outcome": "Passed",
+      "duration": "00:00:00.0070589"
+    },
+    {
+      "name": "CancellationAndNotSelected_PublishNoRaw",
+      "outcome": "Passed",
+      "duration": "00:00:00.1296093"
+    },
+    {
+      "name": "ProjectStatus_HasChinesePresentation (Closed,\"已关闭\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0057811"
+    },
+    {
+      "name": "ProjectStatus_HasChinesePresentation (Uploading,\"准备中\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0017655"
+    },
+    {
+      "name": "FinalSelection_IgnoresSameNamedJpegAndOnlyMatchesRawExtensions",
+      "outcome": "Passed",
+      "duration": "00:00:00.0446191"
+    },
+    {
+      "name": "ResultArchive_RequiresExplicitDestinationDirectory",
+      "outcome": "Passed",
+      "duration": "00:00:00.0010261"
+    },
+    {
+      "name": "DefaultProvider_IsNoneAndNeverPretendsConfigured",
+      "outcome": "Passed",
+      "duration": "00:00:00.0021160"
+    },
+    {
+      "name": "ClientProjection_HidesPathsCloudIdsAndOperationalState",
+      "outcome": "Passed",
+      "duration": "00:00:00.0316345"
+    },
+    {
+      "name": "AssetStatus_HasChinesePresentation (Queued,\"等待上传\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0057413"
+    },
+    {
+      "name": "NoneProvider_AllOperationsReturnExplicitNotConfigured",
+      "outcome": "Passed",
+      "duration": "00:00:00.0039768"
+    },
+    {
+      "name": "FinalSelection_MatchesRawByStableBaseNameAndArchivesWithoutRawPath",
+      "outcome": "Passed",
+      "duration": "00:00:00.0448960"
+    },
+    {
+      "name": "OrdinaryExportReceipt_AllowsImportWithoutInventingRawIdentity",
+      "outcome": "Passed",
+      "duration": "00:00:00.1267880"
+    },
+    {
+      "name": "ProductionCoreContainsNoHttpLocalhostOrCredentials",
+      "outcome": "Passed",
+      "duration": "00:00:00.0076319"
+    },
+    {
+      "name": "ProxyJpeg_FailureCleansOnlyOwnedStagingAndPreservesCompetitorFile",
+      "outcome": "Passed",
+      "duration": "00:00:00.0136334"
+    },
+    {
+      "name": "UploadQueue_PauseAndResumeHaveExplicitState",
+      "outcome": "Passed",
+      "duration": "00:00:00.0084806"
+    },
+    {
+      "name": "JsonWorkspaceStore_CorruptSnapshotFailsWithoutReplacingOriginal",
+      "outcome": "Passed",
+      "duration": "00:00:00.0378230"
+    },
+    {
+      "name": "ProjectStatus_HasChinesePresentation (Ready,\"准备中\")",
+      "outcome": "Passed",
+      "duration": "00:00:00.0018991"
+    }
+  ]
+}

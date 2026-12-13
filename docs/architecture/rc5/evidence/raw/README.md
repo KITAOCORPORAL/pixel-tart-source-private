@@ -27,11 +27,13 @@ RC4 的 `OnlineSelectionProjectViewModel.SyncResultsAsync` 将 `SelectionAsset.L
 
 - PASS：Release 构建 0 错误（现有 10 警告），首次完整构建 19.37 秒；无性能改善声明。
 - PASS：核心 41/41（新增身份合同5项 + 既有 OnlineSelectionV1 36项），188 ms。
+- PASS：普通导出回执兼容补充后核心42/42，257 ms；普通导出TIFF仍可导入，缺冻结身份时明确NotFound，不假配原片。
 - PASS：WPF 18/18（新增公开API持久化1项 + 既有确认与在线选片17项），548 ms。
 - 首轮核心 1 FAIL / 40 PASS：测试夹具 Windows `/` 与 `\` 路径文字不一致；规范夹具完整路径后 41/41，不放宽匹配条件。
 - 覆盖：同名异内容倒序；移动改名；同路径内容替换；离线/上线；同摘要多候选人工定位；JSON重新加载；确认版本ID保存；重复复制；已有异内容拒绝覆盖；取消前无输出；冻结 TIFF 改变；跨项目回执拒绝；摄影师勾选独立。
 - `TESTS.json` 为脱敏测试逐项回执。原始 TRX 和构建输出位于本机 `artifacts/gj-rc5/raw/`，不提交原片、工作区、账户或邀请。
 - 普通 Windows 完整同名真实 RAW 送选/HTTP JPEG/复制/导出/重开：等待最终候选版独立验收；组件测试不能替代普通窗口。
+- 中间普通包4e9e00e6已完整完成上述流程并独立RGB16全像素验证，见 ../delivery/SUMMARY.md；后续正式新包仍须源绑定重跑。
 
 ## 外部依据与许可
 
