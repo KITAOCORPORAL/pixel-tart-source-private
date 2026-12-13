@@ -117,6 +117,50 @@
     "failedTests": [],
     "trxSha256": "efb621987b7263b777f9dd36ffc52fc72820289f71a98fae1f86a09f4000936a"
   },
+  "panel-green": {
+    "total": 118,
+    "passed": 118,
+    "failed": 0,
+    "notExecuted": 0,
+    "failedTests": [],
+    "trxSha256": "4892a71bea371b4bcc07f0c88cde74b246167bf5c748c3ec3566a30ffeb63ae3",
+    "scope": "Isolated source-copy WPF regression prior to the final checkout and package"
+  },
+  "panel-red": {
+    "total": 4,
+    "passed": 0,
+    "failed": 4,
+    "notExecuted": 0,
+    "failedTests": [
+      "LiveSnapshotAtConstructionCanBeDisplayed",
+      "ClearCompletedKeepsRecoverableWork",
+      "LiveUpdateMovesExistingTaskToFrontAndStaleHistoryCannotUndoIt",
+      "ReopenCopyAfterScanAndMatch_OffersRetryForTheLatestCancelledItem"
+    ],
+    "trxSha256": "4ea159618509117b2b0c6c83610d287690f95d75f693b6b5f2ba2f585621a6a0",
+    "scope": "Isolated source-copy WPF regression prior to the final checkout and package"
+  },
+  "panel-status-green": {
+    "total": 120,
+    "passed": 120,
+    "failed": 0,
+    "notExecuted": 0,
+    "failedTests": [],
+    "trxSha256": "0abcb8cfb292aacdd9e5cf9109427cd4ee6a7faa7a9572325a0253902fab749c",
+    "scope": "Isolated source-copy WPF regression prior to the final checkout and package"
+  },
+  "panel-status-red": {
+    "total": 7,
+    "passed": 5,
+    "failed": 2,
+    "notExecuted": 0,
+    "failedTests": [
+      "CancellationDoesNotInventOneFailedPhoto (2,PartiallyCompleted)",
+      "CancellationDoesNotInventOneFailedPhoto (0,Cancelled)"
+    ],
+    "trxSha256": "8f5934bc08635a3f972f8c45a8586e330cd44d18cc72cbafdd06801fa6963171",
+    "scope": "Isolated source-copy WPF regression prior to the final checkout and package"
+  },
   "publication-green": {
     "total": 96,
     "passed": 96,
