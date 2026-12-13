@@ -1,4 +1,4 @@
-"""Read only the explicit synthetic QA case; no product/database writes."""
+"""Read only the explicit isolated real-RAW QA case; no product/database writes."""
 import argparse, hashlib, json, sqlite3
 from pathlib import Path
 
@@ -19,12 +19,18 @@ try:
    rows=[dict(x) for x in con.execute('select * from TetherAssets')]
    bridges=[dict(x) for x in con.execute('select * from TetherAssetLibraryLinks')]
   report['receivedCount']=len(rows)
+  if any(s['stage']=='middle-11b-review-panel' for s in stages):
+   with sqlite3.connect(db.as_uri()+'?mode=ro',uri=True) as con:
+    annotations=con.execute('select Rating,ColorLabel from TetherAnnotations').fetchall()
+   checks['receivedRatingAndColorPersisted']=any(rating==4 and color=='绿' for rating,color in annotations)
  plans=list((root/'runtime/Data/ProjectPlanning').glob('*.planning.json')); catalogs=list((root/'runtime/Data/ProjectShots').glob('*.shots.json'))
  if len(plans)==len(catalogs)==1:
   plan=load(plans[0]);catalog=load(catalogs[0]);ordered=sorted(catalog['Shots'],key=lambda x:x['Order']);shots={'A':ordered[0]['ShotId'],'B':ordered[1]['ShotId']} if len(ordered)==2 else {}
   checks['twoDistinctPersistedShots']=len(shots)==2 and shots['A']!=shots['B']
   relations=plan.get('CapturedAssets') or [];report['capturedRelationsCount']=len(relations)
   report['relationshipKinds']={kind:sum(x.get('SourceKind','Library')==kind for x in relations) for kind in ('Tether','Library')}
+  fresh=load(root/'rc5-fresh-ready.json')
+  checks['singleFreshProjectRetained']=plan.get('ProjectId')==fresh['workflowProjectId'] and all(row['ProjectId']==fresh['workflowProjectId'] for row in rows)
   checks['currentStoredA']='A' in shots and plan.get('CurrentShotId')==shots['A']
   contexts=[]
   for row in rows:
