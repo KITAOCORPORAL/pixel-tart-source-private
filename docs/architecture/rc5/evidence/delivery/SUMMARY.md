@@ -22,3 +22,13 @@
 `PROBE04_RAW_COPY.png` 已实际查看：正常在线选片页、确认1/2、来源RAW已核验、复制1张状态可见，无弹窗覆盖。截图为隔离测试路径/账户，无真实客户凭证。完整case只在本机保留，原片/成片/DPAPI/邀请/日志不提交。
 
 最终候选版及带收片核验面板的同项目中间流程仍待新版重新运行。客户真实Chrome绘制、手机及不同GPU实机均未在此验收。
+
+## 带新面板的同项目整链预验
+
+panel-probe01：普通中间包2.3.0、EXE SHA-256 `3f27627a4ec2bc474b3794c5c55e8cdbb5bf153685e87cd74bf1b53f9255ed04`。fresh→同项目档期/策划两镜头/库/联机收B与A/评分4+绿/核验面板两次修订→grade→reopen完整PASS。没有在送选前替换项目，四个普通进程均正常退出0。原片、冻结确认版本、后续暗主、摄影师手选独立核验与六个原生RGB16输出全像素均通过。
+
+`PANEL01_DELIVERY.json`、`PANEL01_MEASUREMENT.json` 和 ../middle/PANEL01_VERIFIED.json 相互绑定同项目；原归档客户B=Matched、A=NotSelected。`PANEL01_REOPEN.png`已目视查看，重启后客户亮版确认详情、当前摄影师暗主及手选A同时存在，未覆盖。
+
+客户首JPEG请求→解码55.43 ms；送选墙钟8852.41 ms，扣自动化间隔3513.84 ms。峰私有内存：fresh825.7、middle521.6、grade999.6、reopen806.7 MiB；grade OS峰工作集1054.6 MiB，无2 GiB守卫停止。此为单次同机预验，不是前后优化统计。
+
+中间包未嵌源码版本，正式候选仍须按最终2.3.0+SHA另行复跑。真实Chrome显示与手机仍未验证。
