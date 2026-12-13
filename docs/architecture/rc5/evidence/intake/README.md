@@ -25,3 +25,33 @@
 截图仅留本机artifacts，没有复制入Git。已实际查看正式`intake-final01/04-manual-assigned.png`和`intake-watch-final01/watch-reopened-pending.png`，确认说明、项目、状态、手调历史完整可见。可同时核`intake-final01/02-no-library.png`、`03-retry-filed.png`。UI本机截图时间依运行机时区，JSON启动时间保留UTC，不能将截图时刻换算为产品构建日期。
 
 复跑：`run.ps1 -Case <从未存在的新隔离根> -Product <普通EXE>`；看守关闭重启加`-WatchClose`。新建同名`-tools`兄弟目录，TEMP及全部构建写新工具根；复用既有只读workbench/desktop/Keys/observer源。完成后 `python verify.py --case <新根> --output <脱敏结果JSON>`，看守分支加`--watch-close`。中间回执不覆盖、正式两次新case，src/tests全程只读。
+
+## 追加：JPEG尚在写入时正常关闭
+
+新增独立 `DelayedWrite.cs`，`run.ps1 -DelayedWrite` 使用全新case。合成15952字节JPEG以1024字节块间隔150ms写到7976字节，Flush(true)且保持写句柄打开；不是把完整JPEG预先写好后假称处理中。产品FileStabilityProbe无法在写句柄存续时判稳定，普通收片面板实际断言“处理中1、已入库0”。根关闭正常退出后才写余下7976字节并核原源/成品全字节SHA一致。
+
+正式case02及03已实际验证半文件＋Processing→正常关闭（2858.0815/2521.8258ms、exit0）→源完成且SHA不变→新PID普通重启→旧收片显示失败1/未分配1、重试禁用。case04再次观察相同问题，关闭2530.1167ms。数据库旧receipt保留Probing/Pending、ReadyAtUtc=null，源没有被删除或截短。**恢复缺口已告知主代理：旧不稳定收片没有自动重新探测，CaptureReview.Editable要求Stable导致该张Retry禁用。** 源码提示Stopped会话不会由默认Start复用，但默认Start后旧receipt是否恢复未完成UI验收，不能把这个推断当实测。
+
+前置工具失败全部留独立根：case01把仅会话中可见的“文件处理”工具组误设为启动页必需，写文件前就BLOCKED；case02高级“导入启动前已有文件”在启动页不显示；case03多余重新选已恢复目录时原生picker超时。它们不覆盖已通过回执、不当产品失败。对自有PID的后续清理均先核launch PID/创建时刻/EXE摘要/非输入desktop，只请求普通关闭；case02/03都有应用退出日志。没有强杀、移动用户文件、直接改DB或开启浏览器。
+
+高级ImportExisting/检查器/顶层核对能否在同项目恢复旧receipt尚未完成，不据默认路径失败断言“所有途径都无法恢复”。没有添加产品修复，也没有测关闭取消后编辑。初次自建`__pycache__/verify.cpython-312.pyc`已单文件移动到本机 `root/intake-pyc-owned`，其他文件未动，后续Python使用-B。
+
+case04默认Start控件的UIA可见匹配也BLOCKED，保留其阶段原文而非冒称实际完成；[DELAYED_OLD02_VERIFIED.json](DELAYED_OLD02_VERIFIED.json)与[DELAYED_OLD04_VERIFIED.json](DELAYED_OLD04_VERIFIED.json)分别记录安全/源字节验证和已确认的核验恢复FAIL，整体PARTIAL。原driver退出观察超时而退出回执为false，后续对身份匹配PID仅普通关闭，case01~04均已不存在；case02~04应用日志各有“应用程序已退出”。不根据进程不存在单独伪造exit0。
+
+## 第二版正式包复验结果
+
+源码 `1dd545efeae61ab9dc510e135d193922a65b6c48`，EXE SHA `9887decc432e3e39febbc958e14be420a04cb8be3986ae71cc73a29ed2dc6611`；清单为当前package.json，第一版清单另存first-build/package.json。旧第一版结果均保留原SHA，不挪作新版通过。
+
+| 第二版独立case | 普通UI阶段 | 脱敏实测结果 |
+| --- | --- | --- |
+| `intake-repair-release02-02` | 8/8 PASS | [RELEASE02_REPAIR02_VERIFIED.json](RELEASE02_REPAIR02_VERIFIED.json)，20/20核对PASS |
+| `intake-normal-release02-01` | 5/5 PASS | [RELEASE02_NORMAL01_VERIFIED.json](RELEASE02_NORMAL01_VERIFIED.json)，13/13核对PASS |
+| `intake-watch-release02-01` | 5/5 PASS | [RELEASE02_WATCH01_VERIFIED.json](RELEASE02_WATCH01_VERIFIED.json)，11/11核对PASS |
+
+专属恢复流程 `-RecoverInterrupted` 已完整执行：半写7976/15952B、实际Processing1→普通关窗2871.1125ms exit0→退出后补完源且SHA一致→同项目新PID普通重启失败1→点击`CaptureReviewRecheck`→1待入库→新建图库→单张retry→总1/已入库1→普通关闭exit0。停止会话没有被重新开启，同冻结context对应的**原receipt GUID**稳定为Stable/Ready，唯一Ready bridge/operation，实际查`asset-library-v16.db`唯一AssetItems资产，bridge/asset/source SHA一致。原片、原收片和未分配历史不改写，没有重复接片。
+
+`verify_delayed.py --repaired` 强制实际唯一图库数据库（.db或.sqlite）；未找到、找到多库、缺AssetItems或行数不为1均不能通过，缺项初值false；同时核中央/图库完整性。新按钮在稳定后会隐藏，脚本只发一次Recheck，等待刷新可用后实际状态，不等待按钮永久存在。普通入库后手调13项再次验证；watch普通关窗3954.1697ms并重启，仍1待入库、Stopped会话，无误入库。
+
+`intake-repair-release02-01` 首次使用旧工具紧接retry发送Refresh，触发UI命令竞争，后续附着工具读ExitCode也出错；虽然补操作后真实库已1asset且日志已退出，阶段和退出回执不完整，保留 [RELEASE02_REPAIR01_BLOCKED.json](RELEASE02_REPAIR01_BLOCKED.json) 为BLOCKED/恢复UNVERIFIED，不列入完整通过。新case02只等counts、不紧接刷新，整段正常取得exit0后才计PASS。工具在Refresh禁用期间的一次ElementNotEnabled日志不等于业务异常，最终实际UI和数据库合同均通过；正式8阶段原回执保留。
+
+已查看新版`intake-repair-release02-02/repair-one-filed.png`与`intake-normal-release02-01/04-manual-assigned.png`：恢复1张素材和手调历史正确，未出现缺图或控件遮挡；截图仅本地，不进Git。其它可查看`slow-processing-before-close.png`、`repair-rechecked-waiting.png`、`intake-watch-release02-01/watch-reopened-pending.png`。边界仍为1张合成JPEG、非RAW/真实大文件/磁盘满/强制中断/取消关闭继续编辑；不推广为所有相机与所有容量已通过。

@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "scope": "Ordinary Windows Release executable, UIA on a private non-input desktop, one generated synthetic JPEG. Read-only SQLite/JSON verification; no database setup or hidden import commands.",
+  "checks": {
+    "fiveNormalUiStages": true,
+    "centralDatabaseIntegrity": true,
+    "singleFreshProjectAndReceipt": true,
+    "oneReadyBridgeNoDuplicate": true,
+    "singleReadyIdempotentOperation": true,
+    "oneFrozenUnassignedContext": true,
+    "oneShotManualCorrectionFromUnassigned": true,
+    "exactlyOneActualLibraryDatabase": true,
+    "libraryIntegrity": true,
+    "oneLibraryAssetSameIdentity": true,
+    "sourceHashAndBridgeAndAssetMatch": true,
+    "sourceUnchanged": true,
+    "normalExit": true
+  },
+  "stages": [
+    {
+      "stage": "01-new-isolated-project-no-library",
+      "status": "PASS"
+    },
+    {
+      "stage": "02-no-library-unassigned-receipt",
+      "status": "PASS"
+    },
+    {
+      "stage": "03-open-new-library-retry-one",
+      "status": "PASS"
+    },
+    {
+      "stage": "04-add-shot-and-manual-assign",
+      "status": "PASS"
+    },
+    {
+      "stage": "05-normal-close",
+      "status": "PASS"
+    }
+  ],
+  "exeSha256": "9887decc432e3e39febbc958e14be420a04cb8be3986ae71cc73a29ed2dc6611",
+  "productVersion": "2.3.0+1dd545efeae61ab9dc510e135d193922a65b6c48",
+  "packageSourceCommit": "1dd545efeae61ab9dc510e135d193922a65b6c48",
+  "matchesFinalPackage": true,
+  "receiptCount": 1,
+  "readyBridgeCount": 1,
+  "operationCount": 1,
+  "projectCount": 1,
+  "manualCorrectionCount": 1,
+  "libraryAssetCount": 1,
+  "sourceSha256": "c6e4eafeabc0993e8a7795e39213b4a6d9626bb95dfa870d17d290f376f7f713"
+}

@@ -35,7 +35,8 @@ try:
   plan=load(plans[0]);shots=load(catalogs[0])['Shots'];corrections=plan.get('CaptureCorrections')or[]
   checks['oneShotManualCorrectionFromUnassigned']=len(shots)==len(corrections)==1 and corrections[0]['TetherAssetId']==rows[0]['Id']and corrections[0].get('PreviousShotId')is None and corrections[0]['ShotId']==shots[0]['ShotId']
   report['manualCorrectionCount']=len(corrections)
- libs=list(root.glob('IntakeQA.ptlibrary/**/*.db'))
+ libs=[p for p in (root/'IntakeQA.ptlibrary').rglob('*')if p.is_file()and p.suffix.lower()in('.sqlite','.db')]
+ if not a.watch_close:checks['exactlyOneActualLibraryDatabase']=len(libs)==1
  if len(libs)==1:
   with sqlite3.connect(libs[0].as_uri()+'?mode=ro',uri=True)as con:
    con.row_factory=sqlite3.Row;assets=[dict(x)for x in con.execute('select * from AssetItems')];checks['libraryIntegrity']=con.execute('pragma integrity_check').fetchone()[0]=='ok'and not con.execute('pragma foreign_key_check').fetchall()

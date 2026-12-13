@@ -1,0 +1,69 @@
+{
+  "status": "PARTIAL",
+  "scope": "Ordinary final Windows Release on private non-input desktop, one generated synthetic JPEG with chunked first half, an open writer then delayed second half only after process exit. No product/test/database writes or forced process termination.",
+  "checks": {
+    "criticalFirstFiveUiStages": true,
+    "sameFinalExeBothLaunches": true,
+    "realPartialOpenWriterAndVisibleProcessing": true,
+    "normalCloseBeforeSourceComplete": true,
+    "completedOnlyAfterExit": true,
+    "sourceFullBytesPreserved": true,
+    "databaseIntegrity": true,
+    "oneProjectRetained": true,
+    "allSessionsStoppedNoDuplicateReceipt": true,
+    "sourceNeverFalselyReadyBeforeRecheck": true,
+    "originalContextUnassignedRetained": true,
+    "sameOriginalReceiptIdentity": true
+  },
+  "stages": [
+    {
+      "stage": "01-new-isolated-project-no-library",
+      "status": "PASS"
+    },
+    {
+      "stage": "slow-02-start-watch",
+      "status": "PASS"
+    },
+    {
+      "stage": "slow-03-partial-write-observed-processing",
+      "status": "PASS"
+    },
+    {
+      "stage": "slow-04-normal-close-before-write-completes",
+      "status": "PASS"
+    },
+    {
+      "stage": "slow-05-reopen-review-unstable-receipt",
+      "status": "PASS"
+    },
+    {
+      "stage": "slow-06-default-same-project-restart-does-not-repair-old-receipt",
+      "status": "BLOCKED"
+    }
+  ],
+  "exeSha256": "be0d51a2795b8fab876eff868d7ed59a30b7c7a9651ca09ce695ac4961213e62",
+  "productVersion": "2.3.0+3e16dd8c5065de0ae24c9664cbb08f8d80af23b5",
+  "partialBytesAtClose": 7976,
+  "completedBytes": 15952,
+  "closeMs": 2530.1167,
+  "driverFinalExitObserved": false,
+  "defaultRestartStatus": "UNVERIFIED; UI driver was blocked before completing default start",
+  "sessionStates": [
+    "Stopped"
+  ],
+  "receiptStates": [
+    {
+      "fileName": "DELAYED.jpg",
+      "stability": "Probing",
+      "processing": "Pending",
+      "hasReadyTimestamp": false,
+      "lastErrorCode": null
+    }
+  ],
+  "bridgeCount": 0,
+  "operationCount": 0,
+  "safetyStatus": "PASS",
+  "recoveryStatus": "FAIL",
+  "defect": "After normal close during Probing and a fully completed source, the original receipt stays Probing/Pending. Review displays SOURCE_NOT_STABLE failure and disables single retry. Full alternate recovery routes were not verified.",
+  "unverified": "Advanced ImportExisting/reconcile recovery was not completed; no claim that every possible recovery route is unavailable. No RAW, large transfer, disk full, forced crash or close-cancel tested."
+}
