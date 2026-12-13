@@ -1,0 +1,18 @@
+{
+  "status": "FAIL",
+  "scope": "Published FileOperationExecutor real mid-file cancellation and RecoveryCoordinator retry of persisted cancelled item; not ordinary window close, no process crash. Two planned inputs; only first attempted item journaled and retried, unvisited second remains outside this recovery claim.",
+  "coreSha256": "77bfb35f24238f169e72c523479acd21b381d39303c72c14495b0b3567ad24e3",
+  "actualGrowingOutputObserved": true,
+  "cancelled": true,
+  "outputCountAfterCancel": 1,
+  "retry": true,
+  "finalOutputCount": 1,
+  "allOutputsCompleteAndHashEqual": false,
+  "sourcesUnchanged": true,
+  "sourceBytesEach": 67108864,
+  "validJpegHeaderWithTrailingPadding": true,
+  "plannedInputs": 2,
+  "recoveredAttemptedItems": 1,
+  "noDuplicateOutput": true,
+  "finalState": "PartiallyCompleted"
+}

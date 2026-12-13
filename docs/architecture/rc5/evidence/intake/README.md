@@ -100,3 +100,15 @@ case04默认Start控件的UIA可见匹配也BLOCKED，保留其阶段原文而�
 最初switch01因启动时异步库shell未出现、探针过早分支而BLOCKED；switch02前两阶段通过、建B时原生folder picker工具超时，见 [RELEASE03_SWITCH02_BLOCKED.json](RELEASE03_SWITCH02_BLOCKED.json)，保留BLOCKED不列为产品失败。自有PID/创建时刻/EXE摘要/非输入desktop核实后仅普通关闭owned dialog/window，cleanup normalClose=true、无kill。switch03第二库沿用产品自动给出的隔离父目录，经UI只读核路径，避免多余picker，完整新根通过。
 
 第三版以上成功结果共7个独立场景（五组套件＋索引关闭＋切库），**33个UI阶段、97项核对通过**；额外工具受阻回执分别保留，不与正式通过混算。没有改src/tests，没有推送或提交截图。
+
+## 发布阻断：真实复制取消残留半文件（第三版）
+
+追加普通归片复制中关闭尝试 `release03-copy-close01/02` 均在真正复制前因驱动受阻：01错用步骤文案，02误选右侧筛选输入而非客户选片框，Parse按钮未启用。**普通复制中关窗UNVERIFIED**，不能沿用索引关闭通过。两自有进程均核PID/启动时间/EXE/desktop后只请求普通关闭，cleanup normalClose=true；未强杀。主代理另行负责普通UI补验，本目录不再改其驱动。
+
+随后真实发布Core `77bfb35f…ad24e3` 连续两次服务故障复现，见 [COPY_SERVICE01_FAILURE.json](COPY_SERVICE01_FAILURE.json)、[COPY_SERVICE02_FAILURE.json](COPY_SERVICE02_FAILURE.json)、[COPY_CANCELLATION_AUDIT.json](COPY_CANCELLATION_AUDIT.json)。两份64MiB输入是有效合成JPEG头＋尾部padding的独立文件，不是真实照片容量/画质基准；源不变。
+
+`FileOperationExecutor`目标文件已增长且长度未满时才发cancel；返回OperationCanceled却留下1半文件（01为2359296/67108864字节，02原值另记）。`RecoveryCoordinator.RetryFailedAsync`再试同一持久Cancelled item，返回true只说明恢复流程执行，**最终PartiallyCompleted、item Failed/DestinationNotWritable，半文件仍在且完整性失败**。数据库integrity=ok，两个源摘要一致。原输入未损坏，但取消输出不完整且妨碍重试，有错误交付/恢复受阻风险，已即时通知主代理修复，未自行改产品。
+
+实际根因位置：`Core/Services/FileOperations/FileOperationExecutor.cs::ExecuteItemAsync` 在 `await CopyCreateNewAsync`之后才置`created=true`，CopyToAsync内部取消时catch的`if(created)`为false，未删自身已创建的partial。不能把简单“目标存在就删”当正确修复，CreateNew失败时既有用户文件不属此任务。此轮probe直接引用正式程序集，真实复制和真实取消，不是假executor；监测1ms目标长度，检测到增长才Cancel。重试前仅在隔离数据库把记录标记Interrupted以调用现有恢复入口，**不是进程崩溃重启**。计划两输入但只首项被尝试/落item，未访问第二项不在这次recovery通过要求内；不伪称整个批次已恢复。
+
+复跑：`run-copy-service.ps1 -Root <全新隔离case> -ProductDir <实际发布平铺依赖目录> -SyntheticJpeg <独立合成JPEG>`。脚本新建`-tools`、独立TEMP/构建，失败保留RESULT；要求目录原有e_sqlite3.dll，不复制/修改正式包。原始首次临时build额外复制不存在runtimes路径报错，但正式包本已平铺native DLL，实际probe原生SQLite正常，不能误记产品缺库。`CopyServiceProbe.csproj`现独立可复跑，0警告0错误。新包修复须新根对照，旧FAIL不得覆盖。

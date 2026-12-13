@@ -1,0 +1,78 @@
+{
+  "scope": "Two read-only confirmations after real published FileOperationExecutor cancellation and recovery retry; no product modification.",
+  "cases": [
+    {
+      "caseLabel": "release03-copy-service01",
+      "coreSha256": "77bfb35f24238f169e72c523479acd21b381d39303c72c14495b0b3567ad24e3",
+      "actualGrowingOutputObserved": true,
+      "cancelled": true,
+      "outputSizes": [
+        2359296
+      ],
+      "expectedSize": 67108864,
+      "itemRows": [
+        {
+          "state": "Failed",
+          "errorCode": "DestinationNotWritable",
+          "actualOutputSize": null
+        }
+      ],
+      "integrity": "ok",
+      "retryFinalState": "PartiallyCompleted",
+      "sourceHashesEqual": true
+    },
+    {
+      "caseLabel": "release03-copy-service02",
+      "coreSha256": "77bfb35f24238f169e72c523479acd21b381d39303c72c14495b0b3567ad24e3",
+      "actualGrowingOutputObserved": true,
+      "cancelled": true,
+      "outputSizes": [
+        2097152
+      ],
+      "expectedSize": 67108864,
+      "itemRows": [
+        {
+          "state": "Failed",
+          "errorCode": "DestinationNotWritable",
+          "actualOutputSize": null
+        }
+      ],
+      "integrity": "ok",
+      "retryFinalState": "PartiallyCompleted",
+      "sourceHashesEqual": true
+    }
+  ],
+  "ordinaryWindowStatus": "UNVERIFIED; copy UI drivers blocked before starting copy.",
+  "ordinaryWindowAttempts": [
+    {
+      "caseLabel": "release03-copy-close01",
+      "stages": [
+        {
+          "stage": "copy-01-create-scan-jpeg-project",
+          "status": "PASS"
+        },
+        {
+          "stage": "copy-02-parse-match",
+          "status": "BLOCKED"
+        }
+      ],
+      "ownedNormalCleanup": true,
+      "forcedKill": false
+    },
+    {
+      "caseLabel": "release03-copy-close02",
+      "stages": [
+        {
+          "stage": "copy-01-create-scan-jpeg-project",
+          "status": "PASS"
+        },
+        {
+          "stage": "copy-02-parse-match",
+          "status": "BLOCKED"
+        }
+      ],
+      "ownedNormalCleanup": true,
+      "forcedKill": false
+    }
+  ]
+}
