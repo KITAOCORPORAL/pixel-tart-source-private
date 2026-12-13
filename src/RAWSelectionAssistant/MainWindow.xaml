@@ -178,6 +178,22 @@
         </Menu>
             <TextBlock Grid.Column="2" Text="{Binding ReferenceColorPage.R53SaveStatus}" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="8,0" Foreground="#6E9B91" Visibility="{Binding IsReferenceColorPage,Converter={StaticResource BooleanToVisibilityConverter}}"/>
             <StackPanel Grid.Column="3" Orientation="Horizontal" Margin="0,0,8,0" VerticalAlignment="Center" shell:WindowChrome.IsHitTestVisibleInChrome="True">
+                <Button Content="收片核验" Command="{Binding CaptureReview.Open}" AutomationProperties.AutomationId="CaptureReviewOpen"
+                        ToolTip="查看收片、入库状态与分镜归属" Margin="0,0,4,0">
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource PixelTart.Button.Ghost}">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsWorkbenchPage}" Value="True"><Setter Property="Visibility" Value="Visible"/></DataTrigger>
+                                <DataTrigger Binding="{Binding IsTetherPage}" Value="True"><Setter Property="Visibility" Value="Visible"/></DataTrigger>
+                                <DataTrigger Binding="{Binding IsPlanningPage}" Value="True"><Setter Property="Visibility" Value="Visible"/></DataTrigger>
+                                <DataTrigger Binding="{Binding IsAssetLibraryPage}" Value="True"><Setter Property="Visibility" Value="Visible"/></DataTrigger>
+                                <DataTrigger Binding="{Binding IsHistoryPage}" Value="True"><Setter Property="Visibility" Value="Visible"/></DataTrigger>
+                                <DataTrigger Binding="{Binding CaptureReview}" Value="{x:Null}"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
                 <Button Content="新建策划" Style="{StaticResource PixelTart.Button.Ghost}" Command="{Binding PlanningPage.ShowCreatePlanningCommand}"
                         AutomationProperties.AutomationId="ContextNewPlanning" Visibility="{Binding IsPlanningPage, Converter={StaticResource BooleanToVisibilityConverter}}" />
             </StackPanel>
@@ -808,6 +824,13 @@
 
         <Border x:Name="BottomStatusBar" Grid.Row="2" Height="34" ClipToBounds="True" Background="{DynamicResource SurfacePrimaryBrush}" BorderBrush="{DynamicResource DividerBrush}" BorderThickness="0,1,0,0" UseLayoutRounding="True" SnapsToDevicePixels="True">
             <Grid Margin="18,0"><TextBlock Text="{Binding CurrentPageStatus}" FontWeight="SemiBold" FontSize="{DynamicResource Type.Caption.FontSize}" VerticalAlignment="Center" /><StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center"><TextBlock Text="{Binding CurrentPageDetail}" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="{DynamicResource Type.Caption.FontSize}" TextTrimming="CharacterEllipsis" MaxWidth="520" /><TextBlock Text="{Binding BackgroundTaskStatus, StringFormat= · {0}}" Foreground="{DynamicResource AccentBrush}" FontSize="{DynamicResource Type.Caption.FontSize}" Margin="8,0,0,0" /><TextBlock Text="{Binding NotificationStatus, StringFormat= · {0}}" Foreground="{DynamicResource WarningBrush}" FontSize="{DynamicResource Type.Caption.FontSize}" Margin="8,0,0,0" /></StackPanel><TextBlock Text="{Binding CurrentPageProcessedText}" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="{DynamicResource Type.Caption.FontSize}" HorizontalAlignment="Right" VerticalAlignment="Center" /><ProgressBar Value="{Binding ProgressPercent, Mode=OneWay}" Maximum="100" VerticalAlignment="Bottom" Height="3" /></Grid>
+        </Border>
+
+        <Border Grid.Row="1" Grid.RowSpan="2" Panel.ZIndex="30500" Background="{DynamicResource OverlayBrush}"
+                Visibility="{Binding CaptureReview.Visible, Converter={StaticResource BooleanToVisibilityConverter}, FallbackValue=Collapsed}"
+                KeyboardNavigation.TabNavigation="Cycle">
+            <views:CaptureReviewView DataContext="{Binding CaptureReview}" Margin="24" MaxWidth="980" MaxHeight="630"
+                                     HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
         </Border>
 
         <Border x:Name="SettingsModal" Grid.RowSpan="3" Panel.ZIndex="850" Background="{DynamicResource OverlayBrush}" Visibility="{Binding IsSettingsModalOpen, Converter={StaticResource BooleanToVisibilityConverter}}">

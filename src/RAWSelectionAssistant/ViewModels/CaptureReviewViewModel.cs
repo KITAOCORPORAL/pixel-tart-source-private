@@ -1,0 +1,245 @@
+using System.Windows.Threading;
+using RAWSelectionAssistant.Core.Models;
+using RAWSelectionAssistant.Core.Services.Database;
+using RAWSelectionAssistant.Core.Services.Tethering;
+using RAWSelectionAssistant.Core.Utilities;
+using RAWSelectionAssistant.Utilities;
+
+namespace RAWSelectionAssistant.ViewModels;
+
+public sealed partial class MainViewModel
+{
+    public CaptureReviewViewModel? CaptureReview { get; private set; }
+    internal void AttachCaptureReview(CaptureReviewService service)
+    {
+        CaptureReview = new(service, () => IsPlanningPage && PlanningPage?.ProjectId is Guid plan ? plan :
+            (IsTetherPage || TetherPage?.IsRunning == true || IsAssetLibraryPage) && TetherPage?.SelectedProject?.Id is Guid live
+                ? live : _currentProject.Id, async id =>
+            {
+                if (PlanningPage?.ProjectId == id) await PlanningPage.RefreshCaptureCountAsync();
+                if (TetherPage?.SelectedProject?.Id == id) await TetherPage.RefreshReceiptStatusAsync();
+            });
+        if (TetherPage is { } tether) tether.ReceiptsChanged = CaptureReview.Invalidate;
+        OnPropertyChanged(nameof(CaptureReview));
+    }
+}
+
+public sealed record ReviewShot(Guid Id, string Label);
+public sealed record ReviewItem(CapturePhoto Photo, string State, string Initial, string Effective, string Note)
+{
+    public string Name => Photo.Receipt.FileName;
+    public string Time => Photo.Receipt.FirstSeenAtUtc.ToLocalTime().ToString("MM-dd HH:mm:ss");
+    public string Source => Photo.Receipt.SourcePath;
+    public string Saved => Photo.Receipt.ProjectCopyPath ?? "沿用原片位置";
+    public string History => $"拍摄时 {Initial}　 · 　当前归属 {Effective}" + (Photo.CorrectionRevision > 0 ? "（已手动调整）" : "");
+    public string Trace => $"收片 {Photo.Receipt.Id:D}\n会话 {Photo.Receipt.SessionId:D}\n图库 {Photo.LibraryId?.ToString("D") ?? "未关联"}\n素材 {Photo.AssetId?.ToString("D") ?? "待入库"}";
+}
+
+public sealed class CaptureReviewViewModel : ObservableObject, IAsyncDisposable
+{
+    private readonly CaptureReviewService _service;
+    private readonly Func<Guid?> _suggest;
+    private readonly Func<Guid, Task> _afterEdit;
+    private readonly CancellationTokenSource _lifetime = new();
+    private readonly DispatcherTimer _debounce = new(DispatcherPriority.Background) { Interval = TimeSpan.FromMilliseconds(350) };
+    private readonly HashSet<Task> _active = [];
+    private CaptureReview? _snapshot;
+    private CaptureProject? _project;
+    private ReviewItem? _selected;
+    private ReviewShot? _shot;
+    private bool _visible, _busy, _exceptions, _stopped, _dirty;
+    private string _message = "";
+    private IReadOnlyList<ReviewItem> _all = [];
+    private int _epoch;
+
+    public CaptureReviewViewModel(CaptureReviewService service, Func<Guid?> suggest, Func<Guid, Task> afterEdit)
+    {
+        _service = service; _suggest = suggest; _afterEdit = afterEdit;
+        Open = new(_ => RunAsync(OpenAsync), _ => !_stopped && !Busy);
+        Close = new(_ => Dismiss());
+        Refresh = new(_ => RunAsync(LoadAsync), _ => Available);
+        Assign = new(_ => RunAsync(AssignAsync), _ => Editable && Shot is not null && Selected!.Photo.EffectiveShot != Shot.Id);
+        Retry = new(_ => RunAsync(RetryAsync), _ => Editable && _snapshot!.LibraryId.HasValue &&
+            (Selected!.Photo.LibraryId is null || Selected.Photo.LibraryId == _snapshot.LibraryId) &&
+            Selected.Photo.Progress is CaptureProgress.Waiting or CaptureProgress.Failed && Selected.Photo.Reason != "IDENTITY_CONFLICT");
+        _debounce.Tick += OnRefreshTick;
+    }
+    public AsyncRelayCommand Open { get; }
+    public RelayCommand Close { get; }
+    public AsyncRelayCommand Refresh { get; }
+    public AsyncRelayCommand Assign { get; }
+    public AsyncRelayCommand Retry { get; }
+    public bool Visible { get => _visible; private set => SetProperty(ref _visible,value); }
+    public bool Busy { get => _busy; private set { SetProperty(ref _busy, value); OnPropertyChanged(nameof(CanChoose)); Commands(); } }
+    public bool CanChoose => !Busy && !_stopped;
+    public string Message { get => _message; private set => SetProperty(ref _message, value); }
+    public IReadOnlyList<CaptureProject> Projects { get; private set; } = [];
+    public IReadOnlyList<ReviewItem> Items { get; private set; } = [];
+    public IReadOnlyList<ReviewShot> Shots { get; private set; } = [];
+    public string Counts => _snapshot is not { } s ? "尚无收片记录" :
+        $"收到 {s.Photos.Count} 张　已入库 {s.Filed}　处理中 {s.Processing}　待入库 {s.Waiting}　失败 {s.Failed}　未分配 {s.Unassigned}";
+    public string Context => _snapshot is not { } s ? "请选择拍摄项目" :
+        $"档期　{s.Booking ?? (s.BookingId.HasValue ? "待核对" : "未关联")}　　当前分镜　{ShotName(s.CurrentShot)}";
+    public string Library => _snapshot?.LibraryName is string name ? $"图库在线 · {name}" : "图库离线或尚未打开";
+    public CaptureProject? Project
+    {
+        get => _project;
+        set
+        {
+            if (!CanChoose || value is null || !SetProperty(ref _project, value)) return;
+            ClearSelection();
+            _ = RunAsync(LoadAsync);
+        }
+    }
+    public ReviewItem? Selected
+    {
+        get => _selected;
+        set
+        {
+            if (!SetProperty(ref _selected, value)) return;
+            Shot = Shots.FirstOrDefault(x => x.Id == value?.Photo.EffectiveShot);
+            Commands();
+        }
+    }
+    public ReviewShot? Shot { get => _shot; set { if (SetProperty(ref _shot, value)) Commands(); } }
+    public bool ExceptionsOnly { get => _exceptions; set { if (SetProperty(ref _exceptions, value)) Filter(Selected?.Photo.Receipt.Id); } }
+    private bool Available => Visible && !Busy && !_stopped && Project is not null;
+    private bool Editable => Available && _snapshot is { Archived: false } s && s.ProjectId == Project?.Id &&
+        Selected is { } item && item.Photo.Receipt.ProjectId == s.ProjectId && item.Photo.Receipt.StabilityState == TetherStabilityState.Stable &&
+        item.Photo.Reason != "CAPTURE_CONTEXT_CONFLICT";
+    private void Commands()
+    {
+        Open.RaiseCanExecuteChanged(); Refresh.RaiseCanExecuteChanged(); Assign.RaiseCanExecuteChanged(); Retry.RaiseCanExecuteChanged();
+    }
+    private string ShotName(Guid? id) => id is null ? "未分配" : Shots.FirstOrDefault(x => x.Id == id)?.Label ??
+        _snapshot?.Shots.FirstOrDefault(x => x.ShotId == id)?.Name + "（历史分镜）";
+    private static string Explain(string? error) => error switch
+    {
+        null => "", "LIBRARY_OFFLINE" => "收片时未开库或图库离线。请先打开目标图库，再重试此张。",
+        "LIBRARY_CHANGED" => "当前图库与收片目标不一致。请重新打开原图库。",
+        "HANDOFF_INTERRUPTED" => "上次入库被中断，可重试此张。", "HANDOFF_RUNNING" => "入库核验中，请稍后刷新。",
+        "SOURCE_MISSING" => "原片或项目副本不在线，请重新接入原盘。",
+        "SOURCE_NOT_STABLE" => "文件尚未写完或未能读取，请恢复看守后重新核对。",
+        "ANNOTATION_CONFLICT" or "ANNOTATION_CONCURRENT_CONFLICT" => "标注有冲突，请在联机拍摄中核对两份标注。",
+        "IDENTITY_CONFLICT" or "CAPTURE_CONTEXT_CONFLICT" or "SOURCE_CHANGED" => "来源身份不一致，已保留原记录，请核对文件与图库。",
+        _ => $"请检查文件占用、磁盘和图库权限。原因 {error}"
+    };
+    private void Filter(Guid? keep)
+    {
+        Items = ExceptionsOnly ? _all.Where(x => x.Photo.Progress is CaptureProgress.Waiting or CaptureProgress.Failed ||
+            x.Photo.EffectiveShot is null || x.Note.Length != 0).ToArray() : _all;
+        OnPropertyChanged(nameof(Items));
+        Selected = Items.FirstOrDefault(x => x.Photo.Receipt.Id == keep) ?? Items.FirstOrDefault();
+        OnPropertyChanged(nameof(Selected));
+    }
+    private void ClearSelection()
+    {
+        _snapshot = null; _all = []; Shots = []; Selected = null; Shot = null;
+        Filter(null); NotifySummary();
+    }
+    private void NotifySummary()
+    {
+        foreach (var name in new[] { nameof(Counts), nameof(Context), nameof(Library), nameof(Shots) }) OnPropertyChanged(name);
+    }
+    private Task RunAsync(Func<int, Task> operation)
+    {
+        if (_stopped || Busy) return Task.CompletedTask;
+        Busy = true;
+        var task = GuardAsync(operation, ++_epoch);
+        _active.Add(task);
+        return ObserveAsync(task);
+    }
+    private async Task ObserveAsync(Task task)
+    {
+        try { await task; } finally { _active.Remove(task); }
+    }
+    private async Task GuardAsync(Func<int, Task> operation, int epoch)
+    {
+        try { await operation(epoch); }
+        catch (OperationCanceledException) when (_stopped) { }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException or InvalidOperationException
+            or ArgumentException or FormatException or System.Text.Json.JsonException or Microsoft.Data.Sqlite.SqliteException)
+        {
+            if (epoch == _epoch)
+            {
+                ClearSelection();
+                Message = ex is InvalidDataException ? ex.Message : "收片核验未完成。请检查项目与磁盘，刷新后再试。";
+            }
+        }
+        finally { Busy = false; if (_dirty) Invalidate(); }
+    }
+    private async Task OpenAsync(int epoch)
+    {
+        Visible = true; Message = "正在读取收片记录…"; ClearSelection();
+        var id = _suggest();
+        var choices = await Task.Run(() => _service.ProjectsAsync(_lifetime.Token));
+        if (epoch != _epoch) return;
+        Projects = choices;
+        _project = Projects.FirstOrDefault(x => x.Id == id) ?? Projects.FirstOrDefault(x => x.Id == _project?.Id) ?? Projects.FirstOrDefault();
+        OnPropertyChanged(nameof(Projects)); OnPropertyChanged(nameof(Project));
+        if (_project is null) { Message = "尚无摄影项目。请先在工作台创建项目，再启动看守。"; return; }
+        await LoadAsync(epoch);
+    }
+    private async Task LoadAsync(int epoch)
+    {
+        if (Project is not { } project) return;
+        var keep = Selected?.Photo.Receipt.Id;
+        var result = await Task.Run(() => _service.ReadAsync(project.Id, _lifetime.Token));
+        if (epoch != _epoch || !Visible) return;
+        _snapshot = result;
+        Shots = result.Shots.Where(x => !x.IsArchived).Select((s,i) => new ReviewShot(s.ShotId, $"{i + 1:00} · {s.Name}")).ToArray();
+        var names = Shots.ToDictionary(x => x.Id, x => x.Label);
+        string Name(Guid? id) => !id.HasValue ? "未分配" : names.GetValueOrDefault(id.Value) ?? ShotName(id);
+        _all = result.Photos.Select(p => new ReviewItem(p, p.Progress switch
+        {
+            CaptureProgress.Filed => "已入库", CaptureProgress.Waiting => "待入库", CaptureProgress.Processing => "处理中", _ => "失败"
+        }, Name(p.OriginalShot), Name(p.EffectiveShot), Explain(p.Reason))).ToArray();
+        NotifySummary(); Filter(keep);
+        Shot = Shots.FirstOrDefault(x => x.Id == Selected?.Photo.EffectiveShot);
+        OnPropertyChanged(nameof(Shot));
+        Message = result.Archived ? "已归档项目，只读查看。" : _all.Count == 0 ? "此项目尚未收到照片。" : "";
+    }
+    private async Task AssignAsync(int epoch)
+    {
+        var project = Project!.Id; var selected = Selected!.Photo; var shot = Shot!.Id;
+        await Task.Run(() => _service.AssignAsync(project, selected, shot, _lifetime.Token));
+        if (_stopped) return;
+        await _afterEdit(project);
+        await LoadAsync(epoch);
+        if (epoch == _epoch) Message = "已保存归属，原始收片记录保持不变。";
+    }
+    private async Task RetryAsync(int epoch)
+    {
+        var project = Project!.Id; var id = Selected!.Photo.Receipt.Id; var library = _snapshot!.LibraryId!.Value;
+        var error = await Task.Run(() => _service.RetryAsync(project, id, library, _lifetime.Token));
+        if (_stopped) return;
+        if (error is null) await _afterEdit(project);
+        await LoadAsync(epoch);
+        if (epoch == _epoch) Message = error is null ? "已核对入库记录。" : Explain(error);
+    }
+    internal void Invalidate()
+    {
+        if (!Visible || _stopped) return;
+        _dirty = true;
+        if (!_debounce.IsEnabled) _debounce.Start();
+    }
+    private void OnRefreshTick(object? sender, EventArgs e)
+    {
+        _debounce.Stop();
+        if (!Available) return;
+        _dirty = false;
+        _ = RunAsync(LoadAsync);
+    }
+    public void Dismiss()
+    {
+        ++_epoch; Visible = false; _dirty = false; _debounce.Stop(); ClearSelection();
+    }
+    public async ValueTask DisposeAsync()
+    {
+        if (_stopped) return;
+        _stopped = true; Dismiss(); _debounce.Tick -= OnRefreshTick;
+        _lifetime.Cancel();
+        await Task.WhenAll(_active.ToArray());
+        _lifetime.Dispose();
+    }
+}

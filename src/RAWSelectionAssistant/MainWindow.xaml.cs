@@ -242,6 +242,7 @@ public partial class MainWindow : Window
             // Recheck the exact target/revision after the other participants awaited.
             if (!ReferenceEquals(viewModel, _viewModel) || !ReferenceEquals(page, GetHostedAssetLibraryPage()) || page?.IsCanvasCloseCurrent(canvasSnapshot) == false) {CloseDetail="准备期间目标或保存版本已改变";return;}
             ClosePhase = "Releasing"; releasing = true;
+            if (viewModel?.CaptureReview is { } review) await review.DisposeAsync();
             if (viewModel?.TetherPage is {} tether) await tether.DisposeAsync();
             if (AssetLibraryWorkspace.Content is PixelTart.Modules.AssetLibrary.AssetLibraryWorkspaceHost host) await host.DisposeAsync();
             else if (page is not null) await page.DisposeAsync();
@@ -474,6 +475,7 @@ public partial class MainWindow : Window
     private void ViewModel_PageChanged(object? sender, PageChangedEventArgs e)
     {
         WorkbenchToolboxPopup.IsOpen = false;
+        _viewModel?.CaptureReview?.Dismiss();
         if(System.Windows.Shell.WindowChrome.GetWindowChrome(this) is {} chrome)chrome.CaptionHeight=e.CurrentPage=="ReferenceColor"&&_viewModel?.ReferenceColorPage.UsePhotoGradePage==true?24:52;
         QuickToolsOverflowPopup.IsOpen = false;
         ApplySurfaceMinimumSize(e.CurrentPage);
@@ -607,6 +609,12 @@ public partial class MainWindow : Window
 
     private async void Window_PreviewKeyDown(object sender, KeyEventArgs e)
     {
+        if (_viewModel?.CaptureReview is { Visible: true } review)
+        {
+            if (e.Key == Key.Escape) { review.Dismiss(); e.Handled = true; }
+            else if ((Keyboard.Modifiers & ModifierKeys.Control) != 0 && e.Key != Key.C) e.Handled = true;
+            return;
+        }
         if (_viewModel?.IsPlanningPage == true && (e.Key == Key.Escape || Keyboard.Modifiers == ModifierKeys.Control && e.Key is Key.S or Key.P or Key.F))
         {
             var planningView = FindVisualChild<RAWSelectionAssistant.Views.PlanningCenterView>(RootGrid);

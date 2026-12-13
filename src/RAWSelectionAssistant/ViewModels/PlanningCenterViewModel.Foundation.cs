@@ -33,6 +33,11 @@ public sealed partial class PlanningCenterViewModel
         ContentPage = page; return true;
     }
 
+    internal async Task RefreshCaptureCountAsync()
+    {
+        if (ProjectId is Guid id && await RefreshCaptureSummaryAsync(id, EditorGeneration)) PresentationChanged();
+    }
+
     private async Task<bool> RefreshCaptureSummaryAsync(Guid project, long generation)
     {
         string summary;

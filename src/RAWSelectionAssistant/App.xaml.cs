@@ -375,6 +375,8 @@ public partial class App : Application
                 inspiration: new SqliteInspirationTrayService(Path.Combine(AppDataPaths.Root,"InspirationTray","tray.sqlite")),
                 captureBridge: captureBridge);
             _mainViewModel.AttachPlanningPage(planningPage);
+            _mainViewModel.AttachCaptureReview(new(captureBridge, _compositionRoot.TetherAssetRepository,
+                libraryHandoff, captureContexts, capturePlans, new(Path.Combine(AppDataPaths.DataDirectory, "ProjectShots")), ResolveTetherLibrary));
 
             calendarViewModel.FinanceRequested += async (_, request) =>
             {
@@ -772,7 +774,11 @@ public partial class App : Application
                 portableSettings,
                 _mainViewModel is null ? null : () => _mainViewModel.SaveSettingsAsync())
             {
-                ActiveLibraryChanged = library => _captureLibrary = library
+                ActiveLibraryChanged = library =>
+                {
+                    _captureLibrary = library;
+                    _mainViewModel?.CaptureReview?.Invalidate();
+                }
             };
 #endif
         }));

@@ -637,6 +637,7 @@ public sealed class TetherCaptureViewModel : ObservableObject, IAsyncDisposable
 
     private async Task DisposeCoreAsync()
     {
+        ReceiptsChanged = null;
         _lifetime.Cancel();
         if (_adapter is not null)
         {
@@ -814,8 +815,23 @@ public sealed class TetherCaptureViewModel : ObservableObject, IAsyncDisposable
         ApplySnapshot(snapshot);
     }
 
+    internal Action? ReceiptsChanged { get; set; }
+    internal async Task RefreshReceiptStatusAsync()
+    {
+        var session = _activeSession;
+        if (session is null) return;
+        var rows = await _assetRepository.ListBySessionAsync(session.Session.Id, _lifetime.Token);
+        if (!ReferenceEquals(session, _activeSession) || _lifetime.IsCancellationRequested) return;
+        foreach (var row in rows)
+            if (_assetIndex.TryGetValue(row.Id, out var item) && row.UpdatedAtUtc > item.Record.UpdatedAtUtc)
+                item.Update(row, _proxyCache.ResolvePath(row.ProxyCacheKey));
+        AssetsView.Refresh();
+        NotifyCounts();
+    }
+
     private void ApplySnapshot(TetherSessionSnapshot snapshot)
     {
+        ReceiptsChanged?.Invoke();
         var incomingIds = snapshot.Assets.Select(asset => asset.Id).ToHashSet();
         foreach (var missing in _assetIndex.Keys.Where(id => !incomingIds.Contains(id)).ToArray())
         {
