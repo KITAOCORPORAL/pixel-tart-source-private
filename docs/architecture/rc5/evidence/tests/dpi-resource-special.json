@@ -1,0 +1,12 @@
+{
+  "status": "PARTIAL",
+  "artifact": "dpi-resource01/run.trx",
+  "configuration": "Release; build output outside repository ancestor chain",
+  "passed": 74,
+  "failed": 17,
+  "skipped": 0,
+  "result_multiset_equals_rc4": true,
+  "change": "Eight legacy DPI test files use existing explicit TestResources.Root instead of walking assembly ancestors. Project links Shared/TestResources.cs and writes test-resource-root.txt like the other two main test projects.",
+  "preserved": ["all 91 rows executed", "all original assertions", "17 actual missing evidence failures retained", "no screenshot manifest fabricated", "no changed DPI tolerance"],
+  "limitations": ["74 source contracts are not actual physical DPI acceptance.", "Current-run visual artifacts still missing."]
+}

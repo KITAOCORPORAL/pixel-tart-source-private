@@ -14,5 +14,5 @@ public sealed class Version230StageDColorDpiTests
     [TestMethod] public void PerMonitorV2AwarenessRemainsEnabled() { var manifest=Text("src/RAWSelectionAssistant/app.manifest"); StringAssert.Contains(manifest,"PerMonitorV2"); }
     [TestMethod] public void ClientWindowManualBoundsAccountForDpi() { var source=Text("src/RAWSelectionAssistant/ViewModels/TetherColorViewModel.cs"); StringAssert.Contains(source,"live.Left * 96d / live.DpiX"); StringAssert.Contains(source,"live.Height * 96d / live.DpiY"); }
 
-    private static string Text(string relative){for(var directory=new DirectoryInfo(AppContext.BaseDirectory);directory is not null;directory=directory.Parent)if(File.Exists(Path.Combine(directory.FullName,"RAWSelectionAssistant.sln")))return File.ReadAllText(Path.Combine(directory.FullName,relative.Replace('/',Path.DirectorySeparatorChar)));throw new DirectoryNotFoundException();}
+    private static string Text(string relative) => File.ReadAllText(Path.Combine(TestResources.Root, relative.Replace('/', Path.DirectorySeparatorChar)));
 }

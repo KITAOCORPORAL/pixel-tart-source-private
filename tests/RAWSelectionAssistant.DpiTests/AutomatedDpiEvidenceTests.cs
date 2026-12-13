@@ -125,10 +125,5 @@ public sealed class AutomatedDpiEvidenceTests
         row => $"{row.GetProperty("bytes").GetInt64()}|{row.GetProperty("sha256").GetString()}",
         StringComparer.OrdinalIgnoreCase);
 
-    private static string FindRepositoryRoot()
-    {
-        for (var directory = new DirectoryInfo(AppContext.BaseDirectory); directory is not null; directory = directory.Parent)
-            if (File.Exists(Path.Combine(directory.FullName, "RAWSelectionAssistant.sln"))) return directory.FullName;
-        throw new DirectoryNotFoundException("Repository root was not found.");
-    }
+    private static string FindRepositoryRoot() => TestResources.Root;
 }
