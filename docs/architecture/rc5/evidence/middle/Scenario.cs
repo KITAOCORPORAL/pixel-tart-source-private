@@ -21,6 +21,23 @@ internal static partial class Driver
     }
     static void NativeText(string text){Shortcut('A',true);var h=Windows().Single(w=>AutomationElement.FromHandle(w).FindFirst(TreeScope.Descendants,new PropertyCondition(AutomationElement.AutomationIdProperty,"SidebarSettingsButton"))!=null);foreach(var c in text)PostMessage(h,0x102,c,0);Thread.Sleep(200);Shortcut(0x0D);Thread.Sleep(400);}
     static void Required(string name,Action action){Stage(name,action);if(blocked>0)throw new IOException("Required stage blocked; subsequent operations stopped.");}
+    static void AddCommittedShot(int expected)
+    {
+        Click("新建镜头",ControlType.Button);
+        Until(()=>
+        {
+            if(!Directory.Exists(P("runtime/Data/ProjectShots")))return false;
+            var files=Directory.GetFiles(P("runtime/Data/ProjectShots"),"*.shots.json");
+            if(files.Length!=1)return false;
+            try
+            {
+                using var catalog=System.Text.Json.JsonDocument.Parse(File.ReadAllBytes(files[0]));
+                return catalog.RootElement.GetProperty("Shots").GetArrayLength()==expected && Find("新建镜头",ControlType.Button) is not null;
+            }
+            catch(IOException){return false;}
+        },"shot persisted and new-shot command ready "+expected,30);
+        Write("middle-shot-commit-"+expected+".json",new{expectedCount=expected,commandEnabled=true,observedUtc=DateTimeOffset.UtcNow});
+    }
     static void AnnotateCurrent()
     {
         var group=Wait("标记与备注工具组");if(group.TryGetCurrentPattern(ExpandCollapsePattern.Pattern,out var exp))((ExpandCollapsePattern)exp).Expand();
@@ -106,7 +123,7 @@ internal static partial class Driver
         if(!b.ToString().StartsWith("KitaoQA_")||b.ToString()!=Environment.GetEnvironmentVariable("KITAO_QA_CREATED_DESKTOP")||!DesktopFlag(desktop,6,out var input,4,out _)||input!=0)return 4;
         try{
             Start();StartWatchCloseGuard();Required("middle-01-workbench",()=>Wait("关闭窗口"));            Required("middle-03-calendar",()=>{Nav("WorkCalendar");Click("新建拍摄排期");Set("项目名称","RC5同项目拍摄档期");Set("客户或模特","合成测试");Set("开始时间","10:00");Set("结束时间","11:00");Set("拍摄地点","隔离验收室");Select("关联项目","索尼 RAW 普通入口实拍交付");Click("创建或保存拍摄");Thread.Sleep(600);});
-            Required("middle-04-planning-two-shots",()=>{Nav("Planning");Click("ContextNewPlanning");Set("新策划名称","RC5同项目拍摄策划");Select("关联已有项目","索尼 RAW 普通入口实拍交付");Click("PlanningCreateConfirm");Thread.Sleep(600);Click("PlanningPage2");Click("新建镜头");Click("新建镜头");Click("保存 / 重试");Thread.Sleep(600);});
+            Required("middle-04-planning-two-shots",()=>{Nav("Planning");Click("ContextNewPlanning");Set("新策划名称","RC5同项目拍摄策划");Select("关联已有项目","索尼 RAW 普通入口实拍交付");Click("PlanningCreateConfirm");Thread.Sleep(600);Click("PlanningPage2");AddCommittedShot(1);AddCommittedShot(2);Click("保存 / 重试");Thread.Sleep(600);});
             Required("middle-05-booking-link",()=>{Click("关联档期",ControlType.Button);var list=Wait("可关联档期",ControlType.List);var choice=list.FindAll(TreeScope.Descendants,new PropertyCondition(AutomationElement.ControlTypeProperty,ControlType.ListItem)).Cast<AutomationElement>().Single(x=>x.Current.Name=="RC5同项目拍摄档期"||x.FindFirst(TreeScope.Descendants,new PropertyCondition(AutomationElement.NameProperty,"RC5同项目拍摄档期"))!=null);((SelectionItemPattern)choice.GetCurrentPattern(SelectionItemPattern.Pattern)).Select();Click("关联",ControlType.Button);Thread.Sleep(600);});
             Required("middle-06-library",()=>{Click("AssetLibraryNavigationButton",ControlType.Button);Click("新建素材库",ControlType.Button);Set("NewAssetLibraryNameInput","MiddleShotQA");Click("NewAssetLibraryChooseLocationButton",ControlType.Button);FileDialog(root,true);Click("NewAssetLibraryCreateButton",ControlType.Button);Until(()=>Directory.Exists(P("MiddleShotQA.ptlibrary")),"Isolated library missing");Thread.Sleep(1200);});
             Required("middle-07-start-from-planning-B",()=>{Nav("Planning");Click("PlanningPage2");Click("更多策划操作",ControlType.Button);Click("开始拍摄",ControlType.MenuItem);Wait("选择看守文件夹",ControlType.Button);ShotIdentityCheck(1,"before-first");});

@@ -1,0 +1,87 @@
+{
+  "status": "PASS",
+  "sourceCommit": "3e16dd8c5065de0ae24c9664cbb08f8d80af23b5",
+  "version": "2.3.0+3e16dd8c5065de0ae24c9664cbb08f8d80af23b5",
+  "binarySha256": {
+    "KitaoPhotoSelector.exe": "be0d51a2795b8fab876eff868d7ed59a30b7c7a9651ca09ce695ac4961213e62",
+    "KitaoPhotoSelector.dll": "28962758d595a49e939b4de1df7a8024395ee6c71228edbbd224c491bba3d29f",
+    "RAWSelectionAssistant.Core.dll": "960fdb64dc8adaeed2ce1cac130ef7e656456d54a5a92aa6c99c3b0d53475c16",
+    "PixelTart.Modules.AssetLibrary.dll": "256d21fa836170e1d42018ea122a79d2f5b2ca572c4f8337298dfc9fcf495414"
+  },
+  "serviceSha256": "006dcb358c417dc256b38e08b40144831f8ba755a05b5a16b8aa6722acc433ee",
+  "workflowProjectId": "9bf6b543-1dbb-4d80-aeca-a23908e1c30c",
+  "albumId": "b0aae123-c00e-49bf-b9d3-692018f671fe",
+  "captureChecks": {
+    "all12Stages": true,
+    "distinctSourceImages": true,
+    "databaseIntegrity": true,
+    "receivedRatingAndColorPersisted": true,
+    "twoDistinctPersistedShots": true,
+    "singleFreshProjectRetained": true,
+    "currentStoredA": true,
+    "manualCorrectionTwiceWithoutHistoryRewrite": true,
+    "twoFrozenCorrect": true,
+    "sourceCopiesUnchanged": true,
+    "historicalRelationsRetained": true,
+    "overviewCountTwoVerified": true,
+    "twoBookingAssetLinks": true,
+    "bridgeAndLibrarySourceHashes": true,
+    "twoReadyBridgeAndBookingPairs": true,
+    "normalStartBThenPreviousA": true,
+    "normalExit": true
+  },
+  "originalArchiveStates": [
+    {
+      "selected": true,
+      "matchStatus": "Matched"
+    },
+    {
+      "selected": false,
+      "matchStatus": "NotSelected"
+    }
+  ],
+  "ordinaryProcessGuards": {
+    "fresh": {
+      "pid": 32772,
+      "productVersion": "2.3.0+3e16dd8c5065de0ae24c9664cbb08f8d80af23b5",
+      "normalExit": true,
+      "peakPrivateBytes": 866148352,
+      "osPeakWorkingSetBytes": 905846784,
+      "samples": 866
+    },
+    "grade": {
+      "pid": 26128,
+      "productVersion": "2.3.0+3e16dd8c5065de0ae24c9664cbb08f8d80af23b5",
+      "normalExit": true,
+      "peakPrivateBytes": 1053384704,
+      "osPeakWorkingSetBytes": 1109860352,
+      "samples": 2503
+    },
+    "reopen": {
+      "pid": 38776,
+      "productVersion": "2.3.0+3e16dd8c5065de0ae24c9664cbb08f8d80af23b5",
+      "normalExit": true,
+      "peakPrivateBytes": 875933696,
+      "osPeakWorkingSetBytes": 894648320,
+      "samples": 1241
+    }
+  },
+  "middleMemory": {
+    "samples": 1445,
+    "peakPrivateBytes": 564793344,
+    "peakWorkingSetBytes": 485523456,
+    "cpuSeconds": 61.625,
+    "warning": false,
+    "limitBytes": 2147483648,
+    "forcedKill": false
+  },
+  "sourceHashes": {
+    "A": "e5737fc8debb5ddea8d557de050565f3516635e093d246450ea2b3d1a27947a3",
+    "B": "5f1f9b5b7899d983042ca038e7718b4ef6bb9d0f54ce05c15b66bf86316c02dd"
+  },
+  "customerTransport": "public-http",
+  "browserOpened": false,
+  "realPhone": false,
+  "independentNativeRgb16Outputs": 6,
+  "currentMainAndCustomerAndManualIndependent": true
+}
