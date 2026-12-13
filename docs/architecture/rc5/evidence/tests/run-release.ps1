@@ -40,12 +40,18 @@ function Run-Test([string]$project,[string]$directory,[string]$filter=''){
  if(Test-Path -LiteralPath (Join-Path $directory 'run.trx')){throw 'Do not overwrite existing TRX evidence.'}
  New-Item -ItemType Directory -Path $directory -Force | Out-Null
  $projectFile=Join-Path $repo "tests/$project/$project.csproj"
+ if($project -eq 'PixelTart.NativeAcceptance'){
+  $deps=Get-ChildItem (Join-Path $build 'bin/RAWSelectionAssistant') -Filter 'KitaoPhotoSelector.deps.json' -Recurse
+  if(@($deps).Count -ne 1){throw 'Exactly one ordinary product output required for native package contract.'}
+  $env:KITAO_TEST_PRODUCT_OUTPUT=$deps.DirectoryName
+ }
  $testArgs=@('test',$projectFile,'-c','Release','--artifacts-path',$build,'--no-build','--nologo','--logger','trx;LogFileName=run.trx','--results-directory',$directory,'--blame-hang','--blame-hang-timeout','4m','--blame-hang-dump-type','none')
  if($filter){$testArgs+=@('--filter',$filter)}
  $watch=[Diagnostics.Stopwatch]::StartNew()
  if($project -eq 'RAWSelectionAssistant.WpfTests'){
   # Native WPF tests stay on a private non-input desktop. No browser or desktop switch.
-  python (Join-Path $repo 'docs/architecture/20261213/evidence/workbench/desktop.py') --cwd $repo -- (Get-Command dotnet).Source @testArgs *> (Join-Path $directory 'test.log')
+  $encoded=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes((ConvertTo-Json -Compress -InputObject $testArgs)))
+  python (Join-Path $repo 'docs/architecture/20261213/evidence/workbench/desktop.py') --cwd $repo -- (Get-Command python).Source (Join-Path $PSScriptRoot 'invoke_test.py') --arguments-base64 $encoded --log (Join-Path $directory 'test.log') *> (Join-Path $directory 'launcher.log')
  }else{ & dotnet @testArgs *> (Join-Path $directory 'test.log') }
  $exitCode=$LASTEXITCODE
  [ordered]@{project=$project;filter=$filter;exitCode=$exitCode;seconds=$watch.Elapsed.TotalSeconds;sourceCommit=$SourceCommit} | ConvertTo-Json | Set-Content -Encoding UTF8 (Join-Path $directory 'run.json')

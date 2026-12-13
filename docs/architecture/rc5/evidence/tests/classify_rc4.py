@@ -45,6 +45,8 @@ def main():
             category, explanation, status = 'B', '旧测试调用空 Window_Closing，实际入口已为 OnClosing/CoordinateCloseAsync；RC5保留安全断言改为真实窗口关闭。', 'PASS-special'
         elif row['class'].endswith('RuntimeCorrectionWpfTests') and row['method']=='ClosingOwnerWithSavedCanvasDefersCloseAndCoalescesRequests':
             category, explanation, status = 'B', '旧测试反射绑定已删除 CanvasOwnerClosing；RC5通过真实 MainWindow/已保存画布/PendingClose 验证关闭退栈与请求合并，专项1/1通过。', 'PASS-special'
+        elif row['class'].endswith(('PhysicalPointerDiagnosticContractTests','ModularHarnessEmbeddedEvidenceContractTests')):
+            category, explanation, status = 'B', '原精确标题仍匹配旧品牌像素蛋挞，当前产品使用光镜；仅更新品牌词，保留诊断后缀/门禁/所有其他断言，相关两类16/16通过。', 'PASS-special'
         elif cat == 'source-contract-assertion':
             category, explanation = 'B/G', '固定源码/布局合同与现实现不符；需按设计及运行行为判定，不自动放宽断言。'
         elif row['class'].endswith(('R3CommandLineReviewTests', 'R54ClosureUiTests', 'EveningFeedbackWpfTests', 'AssetLibraryButtonReadabilityContractTests')):

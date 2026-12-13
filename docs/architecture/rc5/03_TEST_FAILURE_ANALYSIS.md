@@ -11,8 +11,8 @@ RC4 产品源码 `03f2d0506722301cf874a66e9f8d8b9a79ddfc8b`，六工程 4027 条
 |组|数量（FAIL）|证据与处理|
 |---|---:|---|
 |A 产品行为待定位|15|保留断言失败；不凭异常名称认定产品缺陷|
-|B 历史合同已失效|4|档期3条和画布关闭1条已证旧入口不存在/为空，改为实际根窗口入口|
-|B/G 源码或布局合同待判|16|不自动改预期字符串，仍需设计和运行树证据|
+|B 历史合同已失效|6|档期3条、画布关闭1条和品牌词2条已证失效|
+|B/G 源码或布局合同待判|14|不自动改预期字符串，仍需设计和运行树证据|
 |C 测试生命周期污染|18|同一 AppDomain 重建 WPF Application；完整 App 每阶段新进程|
 |D 文件锁与并发|0 已证|不把源码中 ObjectDisposedException 字样误报成运行时异常；继续检查实际句柄/连接池|
 |E 环境依赖|80|76 缺隔离输出根、4 Windows 重解析点权限不足|
@@ -26,6 +26,9 @@ RC4 产品源码 `03f2d0506722301cf874a66e9f8d8b9a79ddfc8b`，六工程 4027 条
 
 1. `5901e3b0`：`BookingCalendarSafetyClosureTests` 不再用未初始化 MainWindow 加反射调用空 `Window_Closing`；在正式资源和 STA 上创建真实窗口，执行 `Close()`，等待 `PendingClose`。保留取消、替换拒绝、三次确认、输入保留、附件字节/mtime不变、零业务写入，并验证拒绝关闭后仍可继续编辑。Core 合同验证实际 `OnClosing → CoordinateCloseAsync` 及拒绝放弃发生在禁用编辑器之前。WPF 3/3、Core 3/3 PASS。
 2. `0fec3eb3`：`RuntimeCorrectionWpfTests.ClosingOwnerWithSavedCanvasDefersCloseAndCoalescesRequests` 不再反射绑定已删除的 `AssetLibraryPage.CanvasOwnerClosing`；通过真实 MainWindow 托管保存画布，验证退出原 Closing 栈、重复请求共享同一任务、无 Dispatcher 异常、实际 Closed 和最终状态。专项 1/1 PASS。
+3. `d54bd0f8`：两份诊断合同中的三处精确标题仅更新品牌词为“光镜”，诊断后缀、执行文件身份、编译门禁和其余检查全部保留。依据 `Branding.ProductName`、MainWindow 和物理诊断实际标题，相关两类 16/16 PASS；历史清单/截图没有重新标记。
+4. `db5ee824`：八份 DPI 测试由程序集祖先扫描改为复用已有 `TestResources.Root`，使大磁盘独立构建不会失去源码定位；项目沿用其他测试工程的资源根文件生成约定。完整 91 条仍74 PASS /17 FAIL，与 RC4 逐行多重集合完全相等；17项真实产物缺失仍保留，不生成假截图。
+5. NativeAcceptance 同样复用显式源码根；唯一包隔离合同可接收绝对 `KITAO_TEST_PRODUCT_OUTPUT`，检查实际普通 WPF Release 输出，不再依赖旧 `src/bin`。原有遍历产品项目、目录真实存在、无测试工具文件、实际 deps 不含测试宿主等检查保留。专项19 PASS /1原门禁跳过；runner传入本次构建唯一产品输出。未开启会操作前台的真实启动门禁。
 
 上述修改未改变产品代码、未删除断言、未扩大时间或画质容忍值。专项回执见 `evidence/tests/*-special.json`；原 TRX 位于独立 artifacts 测试根，不含用户照片。
 
@@ -34,6 +37,15 @@ RC4 产品源码 `03f2d0506722301cf874a66e9f8d8b9a79ddfc8b`，六工程 4027 条
 Core 工程 `[assembly: Parallelize(Scope = ExecutionScope.MethodLevel)]`，WPF 工程 `[assembly: DoNotParallelize]`。串行 WPF 仍会共享 Application/Dispatcher/静态状态，不等于跨阶段进程隔离。`RuntimeCorrectionWpfTests` 的常驻 STA/Application 不应被完整 `App.Shutdown()` 用例终止。
 
 R53 原标准保持：20笔/20000点、512×342实际蒙版采样、20ms连续100次输入、首帧 <1000ms、最终99、最大并发1。RC5 `r53-original01` 两条 2/2 PASS；复杂蒙版首帧 348.4025ms，输入期间63帧、总65帧、最大并发1。它是编译后真实采样器测量，不能冒称真实鼠标/UI响应或产品性能改进。RC4 全量超时仍保留，未用补验覆盖。
+
+## 已追到源码的正式功能边界
+
+- `TetherReferenceModeViewModel.LocalMask.cs:6`：普通 Release 的 `LocalCompositeEditingAvailable=false`，`AddMaskStroke`、图层透明度和混合模式直接拒绝。`R53CompletionTests.MaskOpacityUndoLockVariantIsolationSaveReopenAndRealExport` 的 LocalMask为空，`R53DocumentColorTests.NewBlendModePreviewMaskSaveReopenLosslessOutputAgrees` 的 CompositeVersion仍0，`R53RawLocalWorkspaceTests.RawSharedStackMaskUndoCopySaveReopenAndTiffExportStayRaw` 的 Screen仍Normal，与此门禁相符。它们不能通过放宽断言或设置诊断常量解决。
+- `ReferenceColorWorkspaceViewModel.RasterGeometry.cs:6`：`EnsureGeometryEditingAsync()` 普通 Release 返回false，对应 HomeScene 裁剪用例入口失败。
+- `ReferenceColorWorkspaceViewModel.ColorManagement.cs:16`：`CreateManagedColorVariantAsync()` 主体仅 `WHOLE_APP_DIAGNOSTIC` 编译，普通 Release 不创建颜色变体，对应 DocumentColor 的 ColorState/ActiveTarget 断言失败。是否正式开放需遵守现有色彩科学门禁；本轮测试治理不改变其默认状态。
+- `RuntimeCorrectionWpfTests` 的旧画布关闭入口已删除，已用根窗口的真实公开关闭入口替换并通过，属于已证测试失效，不是产品修复。
+
+这些事实说明部分失败来自“研究/诊断能力测试当作普通成品能力运行”的边界不清，尚未证明其像素能力已获正式开放批准。保留 FAIL，并在功能矩阵区分正式与研究能力。
 
 ## 六工程 Release 运行协议
 
