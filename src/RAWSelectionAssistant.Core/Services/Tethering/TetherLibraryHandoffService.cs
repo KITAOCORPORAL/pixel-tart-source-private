@@ -8,6 +8,9 @@ namespace RAWSelectionAssistant.Core.Services.Tethering;
 public sealed class TetherLibraryHandoffService(IdentityBridgeRepository bridge,
     Func<CancellationToken, Task<AssetLibraryContainerDescriptor?>> currentLibrary, ITetherAnnotationRepository? annotations = null, TetherCaptureContextStore? contexts = null, PlanningProjectStore? planning = null)
 {
+    // A notification is advisory. It must not change the outcome of an already committed import.
+    public IProgress<Guid>? LibraryChanges { get; init; }
+
     public async Task<string> DescribePendingAsync()
     {
         var operations = await bridge.ListIncompleteOperationsAsync();
@@ -119,7 +122,6 @@ public sealed class TetherLibraryHandoffService(IdentityBridgeRepository bridge,
                 var imported=await new PhotographerAnnotationStore(new AssetLibraryDatabase(library.DatabasePath)).CompareExchangeAsync(expected,expected with{Rating=proposal.Rating,Color=proposal.ColorLabel??"",Note=proposal.PhotographerNote},token);
                 if(!imported.Applied)throw new InvalidOperationException("ANNOTATION_CONCURRENT_CONFLICT");            }
             if (!await bridge.CompleteClaimAsync(claim, result.AssetId, token)) return "HANDOFF_STALE";
-            return null;
         }
         catch (OperationCanceledException)
         { await bridge.FailClaimAsync(claim, "HANDOFF_CANCELLED", CancellationToken.None); throw; }
@@ -130,5 +132,12 @@ public sealed class TetherLibraryHandoffService(IdentityBridgeRepository bridge,
             await bridge.FailClaimAsync(claim, code, CancellationToken.None);
             return code;
         }
+
+        try { LibraryChanges?.Report(library.LibraryId); }
+        catch (Exception error)
+        {
+            System.Diagnostics.Trace.TraceWarning("Library refresh notification failed ({0}).", error.GetType().Name);
+        }
+        return null;
     }
 }

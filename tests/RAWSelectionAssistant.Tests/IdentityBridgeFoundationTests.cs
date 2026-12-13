@@ -124,6 +124,12 @@ public sealed class IdentityBridgeFoundationTests
         Assert.AreEqual(0L, Convert.ToInt64(await ScalarAsync(connection, "SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name='TetherAssetLibraryLinks';")));
     }
 
+    private sealed class LibraryObserver : IProgress<Guid>
+    {
+        public List<Guid> Changes { get; } = [];
+        public void Report(Guid value) => Changes.Add(value);
+    }
+
     [TestMethod]
     public async Task StableTetherHandoffReplaysWithoutCopyAndRejectsChangedContent()
     {
@@ -135,11 +141,17 @@ public sealed class IdentityBridgeFoundationTests
         var library = await new AssetLibraryContainerService().CreateAsync(temp.Combine("library.ptlibrary"), "fixture");
         await using var activeHostLease = await new AssetLibraryContainerService().AcquireWriteLeaseAsync(library);
         var bridge = new IdentityBridgeRepository(db);
-        var handoff = new RAWSelectionAssistant.Core.Services.Tethering.TetherLibraryHandoffService(bridge, _ => Task.FromResult<AssetLibraryContainerDescriptor?>(library));
+        var observer = new LibraryObserver();
+        var handoff = new RAWSelectionAssistant.Core.Services.Tethering.TetherLibraryHandoffService(bridge, _ => Task.FromResult<AssetLibraryContainerDescriptor?>(library))
+        {
+            LibraryChanges = observer
+        };
         Assert.IsNull(await handoff.HandoffAsync(asset));
         var first = await bridge.GetLinkAsync(id, library.LibraryId); Assert.IsNotNull(first);
         Assert.IsNull(await handoff.HandoffAsync(asset));
-        Assert.AreEqual(first.AssetId, (await bridge.GetLinkAsync(id, library.LibraryId))!.AssetId);        var jpegPath=temp.Combine("capture.jpg"); await File.WriteAllBytesAsync(jpegPath,[8,7,6]);
+        CollectionAssert.AreEqual(new[] { library.LibraryId }, observer.Changes);
+        Assert.AreEqual(first.AssetId, (await bridge.GetLinkAsync(id, library.LibraryId))!.AssetId);
+        var jpegPath=temp.Combine("capture.jpg"); await File.WriteAllBytesAsync(jpegPath,[8,7,6]);
         var jpeg=await assets.UpsertDiscoveredAsync(asset with { Id=Guid.NewGuid(),SourcePath=jpegPath,NormalizedSourcePath=jpegPath.ToUpperInvariant(),FileName="capture.jpg",Extension=".jpg",MediaKind=TetherMediaKind.PreviewImage });
         await new RAWSelectionAssistant.Core.Services.Tethering.TetherPairingService(assets).PairAsync(jpeg);
         Assert.IsNull(await handoff.HandoffAsync(jpeg));
@@ -147,6 +159,7 @@ public sealed class IdentityBridgeFoundationTests
         CollectionAssert.AreEqual(new byte[]{1},await File.ReadAllBytesAsync(asset.SourcePath));
         await File.WriteAllBytesAsync(asset.SourcePath, [2]);
         Assert.AreEqual("IDENTITY_CONFLICT", await handoff.HandoffAsync(asset));
+        CollectionAssert.AreEqual(new[] { library.LibraryId, library.LibraryId }, observer.Changes);
         Assert.AreEqual(first.AssetId, (await bridge.GetLinkAsync(id, library.LibraryId))!.AssetId);
     }    [TestMethod]
     public async Task AnnotationProductCommitSurvivesLibraryFailureAndRestartRejectsStaleRevision()

@@ -270,7 +270,16 @@ public partial class App : Application
             }
             var captureContexts = new RAWSelectionAssistant.Core.Services.Projects.TetherCaptureContextStore(Path.Combine(AppDataPaths.DataDirectory, "TetherCaptureContexts"));
             var capturePlans = new RAWSelectionAssistant.Core.Services.Projects.PlanningProjectStore(Path.Combine(AppDataPaths.DataDirectory, "ProjectPlanning"));
-            var libraryHandoff = new TetherLibraryHandoffService(new IdentityBridgeRepository(_compositionRoot.Database), ResolveTetherLibrary, _compositionRoot.TetherAnnotationRepository, captureContexts, capturePlans);
+            var libraryHandoff = new TetherLibraryHandoffService(new IdentityBridgeRepository(_compositionRoot.Database), ResolveTetherLibrary, _compositionRoot.TetherAnnotationRepository, captureContexts, capturePlans)
+            {
+                // Progress posts back to the startup dispatcher. Do not retain a window or a library page.
+                LibraryChanges = new Progress<Guid>(libraryId =>
+                {
+                    if (MainWindow is MainWindow { IsLoaded: true, ClosePhase: "Open" } shell &&
+                        shell.AssetLibraryWorkspace.Content is AssetLibraryWorkspaceHost host)
+                        host.NotifyLibraryChanged(libraryId);
+                })
+            };
             var watchFolderAdapter = new WatchFolderCameraAdapter(
                 _compositionRoot.TetherSessionRepository,
                 _compositionRoot.TetherAssetRepository,

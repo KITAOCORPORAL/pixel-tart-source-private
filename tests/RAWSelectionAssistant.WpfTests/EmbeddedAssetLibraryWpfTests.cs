@@ -156,6 +156,56 @@ public sealed class EmbeddedAssetLibraryWpfTests
     }
 
     [TestMethod]
+    public Task CommittedTetherImportRefreshesOnlyTheAffectedLibraryAndCoalescesWhileHidden() => RunSta(() =>
+    {
+        var root = Directory.CreateTempSubdirectory("Kitao-Handoff-").FullName;
+        try
+        {
+            var containers = new AssetLibraryContainerService();
+            var library = containers.CreateAsync(Path.Combine(root, "A.ptlibrary"), "A").CompleteOnDispatcher();
+            var other = containers.CreateAsync(Path.Combine(root, "B.ptlibrary"), "B").CompleteOnDispatcher();
+            var settings = new RAWSelectionAssistant.Core.Models.AssetLibraryPortableSettings();
+            settings.RecordOpened(library.LibraryId, library.DisplayName, library.ContainerPath, DateTimeOffset.UtcNow);
+            var host = new AssetLibraryWorkspaceHost(Path.Combine(root, "legacy.db"),
+                path => new AssetLibraryPage(path, new TaskOperationBridge(), []), settings);
+            try
+            {
+                host.InitializeForProductHarnessAsync().CompleteOnDispatcher();
+                var page = host.CurrentPage!;
+                Assert.IsTrue(page.ViewModel.IsReady);
+                Assert.IsEmpty(page.ViewModel.AssetCards);
+                var file = Path.Combine(root, "incoming.jpg");
+                WriteSyntheticJpeg(file);
+                var external = new SqliteAssetLibraryRepository(library.DatabasePath);
+                try
+                {
+                    external.InitializeAsync().CompleteOnDispatcher();
+                    external.ImportWithIdentitiesAsync([new(file, ComputeContentHash: true)]).CompleteOnDispatcher();
+                }
+                finally { external.DisposeAsync().AsTask().CompleteOnDispatcher(); }
+                host.NotifyLibraryChanged(other.LibraryId);
+                host.RefreshPendingChangesAsync().CompleteOnDispatcher();
+                Assert.IsEmpty(page.ViewModel.AssetCards);
+                host.NotifyLibraryChanged(library.LibraryId);
+                host.NotifyLibraryChanged(library.LibraryId);
+                Assert.IsEmpty(page.ViewModel.AssetCards);
+                host.RefreshPendingChangesAsync().CompleteOnDispatcher();
+                var card = page.ViewModel.AssetCards.Single();
+                Assert.AreEqual("incoming.jpg", card.Asset.DisplayName);
+                Assert.AreEqual(1, page.ViewModel.SystemCollections.First().Count);
+                host.RefreshPendingChangesAsync().CompleteOnDispatcher();
+                Assert.AreSame(card, page.ViewModel.AssetCards.Single());
+                host.NotifyLibraryChanged(library.LibraryId);
+                host.SwitchToContainerAsync(other.ContainerPath).CompleteOnDispatcher();
+                host.RefreshPendingChangesAsync().CompleteOnDispatcher();
+                Assert.IsEmpty(host.CurrentPage!.ViewModel.AssetCards);
+            }
+            finally { host.DisposeAsync().AsTask().CompleteOnDispatcher(); }
+        }
+        finally { Directory.Delete(root, recursive: true); }
+    });
+
+    [TestMethod]
     public async Task RatingAndColorPersistAcrossPageRestartAndDriveCanonicalQuery()
     {
         var root = Path.Combine(Path.GetTempPath(), "PixelTart-HomeRating", Guid.NewGuid().ToString("N"));

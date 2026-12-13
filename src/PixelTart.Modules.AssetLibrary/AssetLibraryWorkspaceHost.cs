@@ -34,6 +34,8 @@ public sealed class AssetLibraryWorkspaceHost : UserControl, IAsyncDisposable
     private readonly object _disposeSync = new();
     private bool _disposeCleanupStarted;
     private int _disposed;
+    private Guid? _pendingRefresh;
+    private bool _refreshQueued;
 
     public AssetLibraryWorkspaceHost(
         string initialDatabasePath,
@@ -87,11 +89,49 @@ public sealed class AssetLibraryWorkspaceHost : UserControl, IAsyncDisposable
 
         BuildMenu(initialDatabasePath);
         Loaded += (_, _) => StartStartup(initialDatabasePath);
+        IsVisibleChanged += (_, _) => QueueLibraryRefresh();
         Unloaded += async (_, _) =>
         {
             if (Application.Current?.MainWindow?.IsLoaded == true) return;
             await DisposeAsync();
         };
+    }
+
+    // Called on the UI thread after a separate repository committed a tethered import.
+    // While hidden, keep a single invalidation and leave the visible query and selection alone.
+    public void NotifyLibraryChanged(Guid libraryId)
+    {
+        Dispatcher.VerifyAccess();
+        if (_disposeTask is not null || _descriptor?.LibraryId != libraryId) return;
+        _pendingRefresh = libraryId;
+        QueueLibraryRefresh();
+    }
+
+    private void QueueLibraryRefresh()
+    {
+        if (_refreshQueued || _pendingRefresh is null || !IsVisible || _disposeTask is not null) return;
+        _refreshQueued = true;
+        Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Background, new Action(async () =>
+        {
+            try
+            {
+                if (IsVisible) await RefreshPendingChangesAsync();
+            }
+            finally { _refreshQueued = false; QueueLibraryRefresh(); }
+        }));
+    }
+
+    internal async Task RefreshPendingChangesAsync()
+    {
+        if (_pendingRefresh is not Guid libraryId) return;
+        _pendingRefresh = null;
+        if (_disposeTask is not null || _descriptor?.LibraryId != libraryId || _page is not { } page || page.HasStartedDisposal) return;
+        try { await page.RefreshForSessionAsync(); }
+        catch (Exception error)
+        {
+            if (_disposeTask is null && ReferenceEquals(page, _page) && !page.HasStartedDisposal)
+                page.ViewModel.SetForegroundError("联机照片已入库，列表刷新失败，请重试。" + error.Message);
+        }
     }
 
     public AssetLibraryPage? CurrentPage => _page;
@@ -299,6 +339,7 @@ public sealed class AssetLibraryWorkspaceHost : UserControl, IAsyncDisposable
             _state.Text = "正在安全结束当前库的后台任务…";
             if (oldPage is not null) await oldPage.DisposeAsync();
             if (oldLease is not null) await oldLease.DisposeAsync();
+            _pendingRefresh = null;
             _page = nextPage;
             _descriptor = descriptor;
             _content.Content = nextPage;
