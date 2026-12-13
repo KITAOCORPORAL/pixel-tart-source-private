@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "ef460de5740f22be916b6eda9e546b7580823d39",
-  "scope": "Local only. Original unedited WPF captures. 01 startup/entry, 02-10 workflow06, 11-13 intake repair, 14 planning save protection, 15 switching libraries. Do not distribute private images or machine paths.",
+  "sourceCommit": "70b59411ce74b2f0da855d9b1bb18d552c5c412f",
+  "scope": "Local only. Original unedited WPF captures. 01 startup/entry, 02-10 workflow09, 11-13 intake repair, 14 planning save protection, 15 switching libraries, 16-17 retry and completion after closing during copying, 18 assigning an unassigned receipt. Do not distribute private images or machine paths.",
   "files": [
     {
       "name": "01-workbench.png",
@@ -10,62 +10,62 @@
     {
       "name": "02-calendar.png",
       "sourceName": "middle-03-calendar.png",
-      "sha256": "724670bc26d8e33990db3efa590f3aad5f688a1e6b9c3dd0fd6cda8d58ec28e2"
+      "sha256": "a8d2231dc65705505d528f89815db9dc0491bbc3d6e408052ae06bc61820f4c2"
     },
     {
       "name": "03-planning.png",
       "sourceName": "middle-04-planning-two-shots.png",
-      "sha256": "1e61e69ab3f5a0f63eebbdeb82c1023d1a98a08a70eea540344bd801c8f4b399"
+      "sha256": "44d763b9435cf404d69cd9e0c944f00ce5e5e32db240353dd6c2db45e8b64d62"
     },
     {
       "name": "04-watch.png",
       "sourceName": "middle-10-watch-receive-A.png",
-      "sha256": "3342702476f56b30820e1fceb07cb50659130e1bdd0b7b1c71d9767ed358b8e4"
+      "sha256": "143a2f2cc5dc21063e5a7d49be29f472da03c8027d6780787b9bf184e962f618"
     },
     {
       "name": "05-receipts.png",
       "sourceName": "middle-11b-review-panel.png",
-      "sha256": "439d85ff2b8102c8ba84d0af106f265e3545ef1e3ff941f1210c16f5d73ccc3b"
+      "sha256": "2e78b5590f5d239e8d135536968493ee9e19d73c61d6a49d3739e075c80f1d1d"
     },
     {
       "name": "06-assigned.png",
       "sourceName": "middle-review-assigned-B.png",
-      "sha256": "b45f60eeb8da34dceedf416311097727e164f52c818fb6aa96fa6769dcff5d86"
+      "sha256": "6a23e5a22699324b972f7b52c3cac315e8ffc442f59a8d3b4e39bf1c61b0d51e"
     },
     {
       "name": "07-reassigned.png",
       "sourceName": "middle-review-assigned-A.png",
-      "sha256": "439d85ff2b8102c8ba84d0af106f265e3545ef1e3ff941f1210c16f5d73ccc3b"
+      "sha256": "2e78b5590f5d239e8d135536968493ee9e19d73c61d6a49d3739e075c80f1d1d"
     },
     {
       "name": "08-raw-reopened.png",
       "sourceName": "raw-copy-reopen.png",
-      "sha256": "d1d928b4472ada22856ea42f3c6bb54675d69fee1c0d53d2b6661110ce022bac"
+      "sha256": "9cd29b3e2244f5dfdbe2bca36576f1acec3870a3dd309f8a390bc94666db5e00"
     },
     {
       "name": "09-studio.png",
       "sourceName": "reopen-after.png",
-      "sha256": "9ab4c28f36045ef670499a54bbf7ff33f15eadb63ab2ec95b6be9c6d51827c98"
+      "sha256": "4fbb44513d3ba822e9305a3e46dc727dc29b9f5aa6dbd9d1dd076a4f50265801"
     },
     {
       "name": "10-history.png",
       "sourceName": "history-delivery.png",
-      "sha256": "fd84769cc14910c8326ef53cd96384af6ea7f6916aaf89bd3da23f2dbfe8189f"
+      "sha256": "99adcf4b3143bd23d867417e88d27d6aa568b0391cad7b46f6ec8d93faa0985e"
     },
     {
       "name": "11-interrupted.png",
       "sourceName": "slow-reopen-old-receipt.png",
-      "sha256": "b647f56dbd801ad80b8fbf6d06a81d838b13ddb0144dda1082e185844ea499d2"
+      "sha256": "6c85034f33c534dc79eb97e1f481053e5fc1629cb0f08ee160a369ba16d98c34"
     },
     {
       "name": "12-rechecked.png",
       "sourceName": "repair-rechecked-waiting.png",
-      "sha256": "7a9a7d30cf2f06837ee6b0dd64dad6419a94e42d3c01280b6931cf70f4497da3"
+      "sha256": "feafd1e563777e34dc0526601d06380a5ed36c14159057337e22142ab759866c"
     },
     {
       "name": "13-filed.png",
       "sourceName": "repair-one-filed.png",
-      "sha256": "fdbf93d36b987f6fc8d5815cbb16428f16b0d46a0da4ff4b11d156d88c92c8d2"
+      "sha256": "3133028499e94cd421a344b9956aed24fd0d0db3f6aa29edc563642a7cbc6713"
     },
     {
       "name": "14-save-blocked.png",
@@ -75,7 +75,22 @@
     {
       "name": "15-switch.png",
       "sourceName": "switch-B-no-second-import.png",
-      "sha256": "0d18eb61c1175093ce2ea232003a754b2f0b40ea37ed4965c987fc9b88babab5"
+      "sha256": "7db48c443245f6c45b5b92e50c73f0a8d3cedccb24701cae40b93352cec858b4"
+    },
+    {
+      "name": "16-copy-retry.png",
+      "sourceName": "copy-retry-task-before.png",
+      "sha256": "8bbb329a13cc51de68cdef0a96063dcce956992c47570023bf5ccd154f775cf9"
+    },
+    {
+      "name": "17-copy-completed.png",
+      "sourceName": "copy-retry-task-completed.png",
+      "sha256": "f7fac295b038ddb04788451d806a0c48a8945014149aaad9565c0241ee6cc41c"
+    },
+    {
+      "name": "18-manual-assignment.png",
+      "sourceName": "04-manual-assigned.png",
+      "sha256": "131b2e12bb77fa5f353efc6b48237d89c31fbbb038b85d2f7b91fccc6f800560"
     }
   ]
 }
