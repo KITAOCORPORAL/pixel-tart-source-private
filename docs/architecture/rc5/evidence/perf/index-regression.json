@@ -1,0 +1,151 @@
+{
+  "counts": {
+    "total": "32",
+    "executed": "32",
+    "passed": "32",
+    "failed": "0",
+    "error": "0",
+    "timeout": "0",
+    "aborted": "0",
+    "inconclusive": "0",
+    "passedButRunAborted": "0",
+    "notRunnable": "0",
+    "notExecuted": "0",
+    "disconnected": "0",
+    "warning": "0",
+    "completed": "0",
+    "inProgress": "0",
+    "pending": "0"
+  },
+  "sha256": "fced4a8397382fc7c86beae36dbe1b29e582fcd08ad3b393cec1fd75cd8a5447",
+  "tests": [
+    {
+      "name": "InitialMigration_CreatesRequiredTable (\"UndoJournals\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "OneSelectionCannotCreateASecondWorkflowProject",
+      "outcome": "Passed"
+    },
+    {
+      "name": "InitialMigration_CreatesRequiredTable (\"OperationItems\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "FailedMigration_RollsBackAndKeepsOriginal",
+      "outcome": "Passed"
+    },
+    {
+      "name": "InitialMigration_CreatesRequiredTable (\"SelectionInputs\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "InitialMigration_CreatesRequiredTable (\"MatchDecisions\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "PreparedInsertPreservesPerFileFieldsAndReplacesOnlyGlobalIndex",
+      "outcome": "Passed"
+    },
+    {
+      "name": "InitialMigration_CreatesRequiredTable (\"Notifications\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "SetHydrationPreservesProjectIdentityOrderingDuplicatesAndArchivedIsolation",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MediaIndexRepository_HandlesTenThousandRecords",
+      "outcome": "Passed"
+    },
+    {
+      "name": "InitialMigration_CreatesRequiredTable (\"QuickTools\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "InitialMigration_CreatesRequiredTable (\"Projects\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "RepeatedMigration_DoesNotRunTwice",
+      "outcome": "Passed"
+    },
+    {
+      "name": "ReverseIdentitySurvivesRepositoryReopenAndOrdinarySave",
+      "outcome": "Passed"
+    },
+    {
+      "name": "JsonMigration_IsIdempotent",
+      "outcome": "Passed"
+    },
+    {
+      "name": "CorruptedDatabase_IsNotOverwritten",
+      "outcome": "Passed"
+    },
+    {
+      "name": "InitialMigration_CreatesRequiredTable (\"ProjectSources\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "InitialMigration_RecordsSchemaVersionOne",
+      "outcome": "Passed"
+    },
+    {
+      "name": "CorruptJson_IsReportedWithoutDeletingFile",
+      "outcome": "Passed"
+    },
+    {
+      "name": "EmptyHistoryAndPreCancelledReadDoNotChangeDatabase",
+      "outcome": "Passed"
+    },
+    {
+      "name": "CancellationAfterDeleteAndFirstInsertRollsBackOriginalIndex",
+      "outcome": "Passed"
+    },
+    {
+      "name": "DifferentSelectionCannotOverwriteExistingWorkflowIdentity",
+      "outcome": "Passed"
+    },
+    {
+      "name": "InitialMigration_CreatesRequiredTable (\"MediaFiles\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MigrationBeforeUpgrade_CreatesBackup",
+      "outcome": "Passed"
+    },
+    {
+      "name": "InitialMigration_CreatesDatabaseAtRequestedPath",
+      "outcome": "Passed"
+    },
+    {
+      "name": "InitialMigration_CreatesRequiredTable (\"Tasks\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "QuickToolsJson_IsImportedInOrder",
+      "outcome": "Passed"
+    },
+    {
+      "name": "InitialMigration_CreatesRequiredTable (\"SchemaInfo\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "InitialMigration_CreatesRequiredTable (\"AuditLogs\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "JsonProjects_AreImportedAndOriginalIsRetained",
+      "outcome": "Passed"
+    },
+    {
+      "name": "InitialMigration_CreatesRequiredTable (\"TaskSteps\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "HigherSchema_BlocksWrites",
+      "outcome": "Passed"
+    }
+  ]
+}

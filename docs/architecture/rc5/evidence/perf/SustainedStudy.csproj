@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+ <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0-windows</TargetFramework><UseWPF>true</UseWPF><EnableDefaultCompileItems>false</EnableDefaultCompileItems><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
+ <ItemGroup><Compile Include="SustainedStudy.cs" /><Reference Include="PixelTart.Modules.AssetLibrary" HintPath="$(ProductDir)/PixelTart.Modules.AssetLibrary.dll" /><Reference Include="RAWSelectionAssistant.Core" HintPath="$(ProductDir)/RAWSelectionAssistant.Core.dll" /></ItemGroup>
+</Project>

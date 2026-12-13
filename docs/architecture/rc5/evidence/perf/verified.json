@@ -1,0 +1,355 @@
+{
+  "scope": "Recorded evidence consistency only; no UI/performance threshold acceptance.",
+  "checks": [
+    {
+      "check": "parse base-index02.json",
+      "pass": true
+    },
+    {
+      "check": "parse base01.json",
+      "pass": true
+    },
+    {
+      "check": "parse base02.json",
+      "pass": true
+    },
+    {
+      "check": "parse base03.json",
+      "pass": true
+    },
+    {
+      "check": "parse candidate-final01.json",
+      "pass": true
+    },
+    {
+      "check": "parse candidate-final02.json",
+      "pass": true
+    },
+    {
+      "check": "parse candidate-index01.json",
+      "pass": true
+    },
+    {
+      "check": "parse candidate-index02.json",
+      "pass": true
+    },
+    {
+      "check": "parse candidate01.json",
+      "pass": true
+    },
+    {
+      "check": "parse export-base02.json",
+      "pass": true
+    },
+    {
+      "check": "parse export-candidate01.json",
+      "pass": true
+    },
+    {
+      "check": "parse index-regression.json",
+      "pass": true
+    },
+    {
+      "check": "parse library-base01.json",
+      "pass": true
+    },
+    {
+      "check": "parse library-candidate01.json",
+      "pass": true
+    },
+    {
+      "check": "parse proxy-base01.json",
+      "pass": true
+    },
+    {
+      "check": "parse proxy-candidate01.json",
+      "pass": true
+    },
+    {
+      "check": "parse query-plans.json",
+      "pass": true
+    },
+    {
+      "check": "parse references.json",
+      "pass": true
+    },
+    {
+      "check": "parse regression-final.json",
+      "pass": true
+    },
+    {
+      "check": "parse regression.json",
+      "pass": true
+    },
+    {
+      "check": "parse sustained01.json",
+      "pass": true
+    },
+    {
+      "check": "parse thumbnails-final01.json",
+      "pass": true
+    },
+    {
+      "check": "parse thumbnails01.json",
+      "pass": true
+    },
+    {
+      "check": "RC4 true distinct RAW count",
+      "pass": true
+    },
+    {
+      "check": "RC4 native decoder",
+      "pass": true
+    },
+    {
+      "check": "RC4 decode count",
+      "pass": true
+    },
+    {
+      "check": "RC4 export under 2GiB",
+      "pass": true
+    },
+    {
+      "check": "RC4 TIFF cancel and cleanup",
+      "pass": true
+    },
+    {
+      "check": "RC4 TIFF retry equals repeated/batch bytes",
+      "pass": true
+    },
+    {
+      "check": "RC4 TIFF frozen master reused",
+      "pass": true
+    },
+    {
+      "check": "RC5 true distinct RAW count",
+      "pass": true
+    },
+    {
+      "check": "RC5 native decoder",
+      "pass": true
+    },
+    {
+      "check": "RC5 decode count",
+      "pass": true
+    },
+    {
+      "check": "RC5 export under 2GiB",
+      "pass": true
+    },
+    {
+      "check": "RC5 TIFF cancel and cleanup",
+      "pass": true
+    },
+    {
+      "check": "RC5 TIFF retry equals repeated/batch bytes",
+      "pass": true
+    },
+    {
+      "check": "RC5 TIFF frozen master reused",
+      "pass": true
+    },
+    {
+      "check": "JPEG six outputs",
+      "pass": true
+    },
+    {
+      "check": "JPEG A1 byte/pixel equality",
+      "pass": true
+    },
+    {
+      "check": "JPEG A1 native dimensions/bit depth preserved",
+      "pass": true
+    },
+    {
+      "check": "JPEG A2 byte/pixel equality",
+      "pass": true
+    },
+    {
+      "check": "JPEG A2 native dimensions/bit depth preserved",
+      "pass": true
+    },
+    {
+      "check": "JPEG A3 byte/pixel equality",
+      "pass": true
+    },
+    {
+      "check": "JPEG A3 native dimensions/bit depth preserved",
+      "pass": true
+    },
+    {
+      "check": "JPEG B1 byte/pixel equality",
+      "pass": true
+    },
+    {
+      "check": "JPEG B1 native dimensions/bit depth preserved",
+      "pass": true
+    },
+    {
+      "check": "JPEG B2 byte/pixel equality",
+      "pass": true
+    },
+    {
+      "check": "JPEG B2 native dimensions/bit depth preserved",
+      "pass": true
+    },
+    {
+      "check": "JPEG B3 byte/pixel equality",
+      "pass": true
+    },
+    {
+      "check": "JPEG B3 native dimensions/bit depth preserved",
+      "pass": true
+    },
+    {
+      "check": "TIFF16 six outputs",
+      "pass": true
+    },
+    {
+      "check": "TIFF16 A1 byte/pixel equality",
+      "pass": true
+    },
+    {
+      "check": "TIFF16 A1 native dimensions/bit depth preserved",
+      "pass": true
+    },
+    {
+      "check": "TIFF16 A2 byte/pixel equality",
+      "pass": true
+    },
+    {
+      "check": "TIFF16 A2 native dimensions/bit depth preserved",
+      "pass": true
+    },
+    {
+      "check": "TIFF16 A3 byte/pixel equality",
+      "pass": true
+    },
+    {
+      "check": "TIFF16 A3 native dimensions/bit depth preserved",
+      "pass": true
+    },
+    {
+      "check": "TIFF16 B1 byte/pixel equality",
+      "pass": true
+    },
+    {
+      "check": "TIFF16 B1 native dimensions/bit depth preserved",
+      "pass": true
+    },
+    {
+      "check": "TIFF16 B2 byte/pixel equality",
+      "pass": true
+    },
+    {
+      "check": "TIFF16 B2 native dimensions/bit depth preserved",
+      "pass": true
+    },
+    {
+      "check": "TIFF16 B3 byte/pixel equality",
+      "pass": true
+    },
+    {
+      "check": "TIFF16 B3 native dimensions/bit depth preserved",
+      "pass": true
+    },
+    {
+      "check": "RC4 proxy input count",
+      "pass": true
+    },
+    {
+      "check": "RC4 TIFF no RAW decode",
+      "pass": true
+    },
+    {
+      "check": "RC4 RAW decoded once",
+      "pass": true
+    },
+    {
+      "check": "RC4 proxy dimensions",
+      "pass": true
+    },
+    {
+      "check": "RC4 proxy cancelled and cleaned",
+      "pass": true
+    },
+    {
+      "check": "RC4 proxy retry equals original B TIFF proxy",
+      "pass": true
+    },
+    {
+      "check": "RC5 proxy input count",
+      "pass": true
+    },
+    {
+      "check": "RC5 TIFF no RAW decode",
+      "pass": true
+    },
+    {
+      "check": "RC5 RAW decoded once",
+      "pass": true
+    },
+    {
+      "check": "RC5 proxy dimensions",
+      "pass": true
+    },
+    {
+      "check": "RC5 proxy cancelled and cleaned",
+      "pass": true
+    },
+    {
+      "check": "RC5 proxy retry equals original B TIFF proxy",
+      "pass": true
+    },
+    {
+      "check": "proxy A_1.tif byte/pixel equality",
+      "pass": true
+    },
+    {
+      "check": "proxy A_2.tif byte/pixel equality",
+      "pass": true
+    },
+    {
+      "check": "proxy A_3.tif byte/pixel equality",
+      "pass": true
+    },
+    {
+      "check": "proxy B_1.tif byte/pixel equality",
+      "pass": true
+    },
+    {
+      "check": "proxy B_2.tif byte/pixel equality",
+      "pass": true
+    },
+    {
+      "check": "proxy B_3.tif byte/pixel equality",
+      "pass": true
+    },
+    {
+      "check": "proxy A_1.ARW byte/pixel equality",
+      "pass": true
+    },
+    {
+      "check": "proxy B_1.ARW byte/pixel equality",
+      "pass": true
+    },
+    {
+      "check": "sustained complete ten cycles",
+      "pass": true
+    },
+    {
+      "check": "sustained last100 cache hits",
+      "pass": true
+    },
+    {
+      "check": "sustained cache within budget",
+      "pass": true
+    },
+    {
+      "check": "sustained under 2GiB",
+      "pass": true
+    }
+  ],
+  "passed": 87,
+  "failed": 0
+}

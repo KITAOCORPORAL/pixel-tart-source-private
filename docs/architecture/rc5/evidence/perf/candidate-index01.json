@@ -1,0 +1,402 @@
+{
+  "label": "RC5",
+  "coreSha256": "7993de98352040161355917c18c5a55a363bbcf872b73672b66fa28cb0f0f11a",
+  "originalHash": "C6E4EAFEABC0993E8A7795E39213B4A6D9626BB95DFA870D17D290F376F7F713",
+  "rows": [
+    {
+      "size": 100,
+      "historyProjectCount": 100,
+      "photographyProjectPhotoCount": 100,
+      "realDifferentOriginals": 0,
+      "distinctSyntheticImages": 1,
+      "repeatedCopies": 100,
+      "historyFirst": {
+        "samplesMs": [
+          59.7051
+        ],
+        "p50Ms": 59.7051,
+        "p95Ms": 59.7051,
+        "cpuMs": 62.5,
+        "allocatedBytes": 162248,
+        "gcCollections": [
+          0,
+          0,
+          0
+        ],
+        "managedRetainedDeltaBytes": 162632,
+        "processReadBytes": 0,
+        "processWriteBytes": 0
+      },
+      "historyRepeated": {
+        "samplesMs": [
+          0.4792,
+          0.5072,
+          0.5091,
+          0.5183,
+          0.5216,
+          0.5269,
+          0.5388,
+          0.5444,
+          0.5801
+        ],
+        "p50Ms": 0.5216,
+        "p95Ms": 0.5801,
+        "cpuMs": 0,
+        "allocatedBytes": 1135448,
+        "gcCollections": [
+          0,
+          0,
+          0
+        ],
+        "managedRetainedDeltaBytes": 1138784,
+        "processReadBytes": 0,
+        "processWriteBytes": 0
+      },
+      "indexFullRescans": {
+        "samplesMs": [
+          22.2699,
+          23.2119,
+          65.1615
+        ],
+        "p50Ms": 23.2119,
+        "p95Ms": 65.1615,
+        "cpuMs": 109.375,
+        "allocatedBytes": 7565824,
+        "gcCollections": [
+          0,
+          0,
+          0
+        ],
+        "managedRetainedDeltaBytes": 7591528,
+        "processReadBytes": 1228800,
+        "processWriteBytes": 197760
+      },
+      "indexPersistedReopen": {
+        "samplesMs": [
+          0.3309,
+          0.3312,
+          0.3338,
+          0.3386,
+          0.3425,
+          0.3426,
+          0.3534,
+          0.4202,
+          2.7061
+        ],
+        "p50Ms": 0.3425,
+        "p95Ms": 2.7061,
+        "cpuMs": 15.625,
+        "allocatedBytes": 1527512,
+        "gcCollections": [
+          0,
+          0,
+          0
+        ],
+        "managedRetainedDeltaBytes": 1532000,
+        "processReadBytes": 0,
+        "processWriteBytes": 0
+      },
+      "cancelAlreadyRequestedMs": 1.3426,
+      "cancelObserved": true,
+      "historySqlSelectCountFormula": "RC4=1+2*projectCount; candidate inspect source",
+      "cachedPhotoCount": 100
+    },
+    {
+      "size": 500,
+      "historyProjectCount": 500,
+      "photographyProjectPhotoCount": 500,
+      "realDifferentOriginals": 0,
+      "distinctSyntheticImages": 1,
+      "repeatedCopies": 500,
+      "historyFirst": {
+        "samplesMs": [
+          2.4168
+        ],
+        "p50Ms": 2.4168,
+        "p95Ms": 2.4168,
+        "cpuMs": 0,
+        "allocatedBytes": 596064,
+        "gcCollections": [
+          0,
+          0,
+          0
+        ],
+        "managedRetainedDeltaBytes": 597792,
+        "processReadBytes": 0,
+        "processWriteBytes": 0
+      },
+      "historyRepeated": {
+        "samplesMs": [
+          2.1166,
+          2.1316,
+          2.2086,
+          2.2098,
+          2.2177,
+          2.3295,
+          2.7485,
+          4.7091,
+          14.4349
+        ],
+        "p50Ms": 2.2177,
+        "p95Ms": 14.4349,
+        "cpuMs": 31.25,
+        "allocatedBytes": 5349872,
+        "gcCollections": [
+          2,
+          1,
+          1
+        ],
+        "managedRetainedDeltaBytes": -18896240,
+        "processReadBytes": 0,
+        "processWriteBytes": 0
+      },
+      "indexFullRescans": {
+        "samplesMs": [
+          87.2114,
+          88.4861,
+          97.1858
+        ],
+        "p50Ms": 88.4861,
+        "p95Ms": 97.1858,
+        "cpuMs": 281.25,
+        "allocatedBytes": 36912432,
+        "gcCollections": [
+          2,
+          1,
+          0
+        ],
+        "managedRetainedDeltaBytes": 3091680,
+        "processReadBytes": 6144000,
+        "processWriteBytes": 704520
+      },
+      "indexPersistedReopen": {
+        "samplesMs": [
+          1.2776,
+          1.283,
+          1.3013,
+          1.3077,
+          1.314,
+          1.3178,
+          1.3359,
+          1.3386,
+          1.4659
+        ],
+        "p50Ms": 1.314,
+        "p95Ms": 1.4659,
+        "cpuMs": 15.625,
+        "allocatedBytes": 7272072,
+        "gcCollections": [
+          0,
+          0,
+          0
+        ],
+        "managedRetainedDeltaBytes": 7283816,
+        "processReadBytes": 0,
+        "processWriteBytes": 0
+      },
+      "cancelAlreadyRequestedMs": 0.1008,
+      "cancelObserved": true,
+      "historySqlSelectCountFormula": "RC4=1+2*projectCount; candidate inspect source",
+      "cachedPhotoCount": 500
+    },
+    {
+      "size": 1000,
+      "historyProjectCount": 1000,
+      "photographyProjectPhotoCount": 1000,
+      "realDifferentOriginals": 0,
+      "distinctSyntheticImages": 1,
+      "repeatedCopies": 1000,
+      "historyFirst": {
+        "samplesMs": [
+          4.4058
+        ],
+        "p50Ms": 4.4058,
+        "p95Ms": 4.4058,
+        "cpuMs": 15.625,
+        "allocatedBytes": 1180864,
+        "gcCollections": [
+          0,
+          0,
+          0
+        ],
+        "managedRetainedDeltaBytes": 1184224,
+        "processReadBytes": 0,
+        "processWriteBytes": 0
+      },
+      "historyRepeated": {
+        "samplesMs": [
+          4.2902,
+          4.2952,
+          4.3069,
+          4.339,
+          4.3399,
+          4.4066,
+          4.4549,
+          4.6125,
+          18.8487
+        ],
+        "p50Ms": 4.3399,
+        "p95Ms": 18.8487,
+        "cpuMs": 46.875,
+        "allocatedBytes": 10675936,
+        "gcCollections": [
+          0,
+          0,
+          0
+        ],
+        "managedRetainedDeltaBytes": 10706344,
+        "processReadBytes": 0,
+        "processWriteBytes": 0
+      },
+      "indexFullRescans": {
+        "samplesMs": [
+          122.0008,
+          122.7831,
+          126.0404
+        ],
+        "p50Ms": 122.7831,
+        "p95Ms": 126.0404,
+        "cpuMs": 375,
+        "allocatedBytes": 73829272,
+        "gcCollections": [
+          4,
+          2,
+          0
+        ],
+        "managedRetainedDeltaBytes": 4380936,
+        "processReadBytes": 12288000,
+        "processWriteBytes": 1367840
+      },
+      "indexPersistedReopen": {
+        "samplesMs": [
+          4.1845,
+          4.2193,
+          4.2312,
+          4.3589,
+          4.3919,
+          4.5538,
+          5.1734,
+          5.6604,
+          12.97
+        ],
+        "p50Ms": 4.3919,
+        "p95Ms": 12.97,
+        "cpuMs": 46.875,
+        "allocatedBytes": 14648080,
+        "gcCollections": [
+          1,
+          1,
+          0
+        ],
+        "managedRetainedDeltaBytes": -1192192,
+        "processReadBytes": 0,
+        "processWriteBytes": 0
+      },
+      "cancelAlreadyRequestedMs": 0.0413,
+      "cancelObserved": true,
+      "historySqlSelectCountFormula": "RC4=1+2*projectCount; candidate inspect source",
+      "cachedPhotoCount": 1000
+    },
+    {
+      "size": 5000,
+      "historyProjectCount": 5000,
+      "photographyProjectPhotoCount": 5000,
+      "realDifferentOriginals": 0,
+      "distinctSyntheticImages": 1,
+      "repeatedCopies": 5000,
+      "historyFirst": {
+        "samplesMs": [
+          36.878
+        ],
+        "p50Ms": 36.878,
+        "p95Ms": 36.878,
+        "cpuMs": 46.875,
+        "allocatedBytes": 6013584,
+        "gcCollections": [
+          1,
+          0,
+          0
+        ],
+        "managedRetainedDeltaBytes": -8500784,
+        "processReadBytes": 3031040,
+        "processWriteBytes": 0
+      },
+      "historyRepeated": {
+        "samplesMs": [
+          31.3929,
+          32.0713,
+          33.0782,
+          33.1213,
+          33.3326,
+          34.1587,
+          39.5844,
+          41.0112,
+          42.0108
+        ],
+        "p50Ms": 33.3326,
+        "p95Ms": 42.0108,
+        "cpuMs": 546.875,
+        "allocatedBytes": 54213088,
+        "gcCollections": [
+          4,
+          4,
+          1
+        ],
+        "managedRetainedDeltaBytes": 9767608,
+        "processReadBytes": 25362432,
+        "processWriteBytes": 0
+      },
+      "indexFullRescans": {
+        "samplesMs": [
+          1228.7926,
+          1364.3812,
+          1429.3507
+        ],
+        "p50Ms": 1364.3812,
+        "p95Ms": 1429.3507,
+        "cpuMs": 4937.5,
+        "allocatedBytes": 367854656,
+        "gcCollections": [
+          22,
+          6,
+          3
+        ],
+        "managedRetainedDeltaBytes": -6096840,
+        "processReadBytes": 77375040,
+        "processWriteBytes": 16781184
+      },
+      "indexPersistedReopen": {
+        "samplesMs": [
+          14.1433,
+          15.1067,
+          16.8306,
+          17.5887,
+          17.6869,
+          33.0577,
+          34.5551,
+          36.7982,
+          39.7562
+        ],
+        "p50Ms": 17.6869,
+        "p95Ms": 39.7562,
+        "cpuMs": 234.375,
+        "allocatedBytes": 72691480,
+        "gcCollections": [
+          5,
+          3,
+          2
+        ],
+        "managedRetainedDeltaBytes": 38908352,
+        "processReadBytes": 331776,
+        "processWriteBytes": 0
+      },
+      "cancelAlreadyRequestedMs": 0.0437,
+      "cancelObserved": true,
+      "historySqlSelectCountFormula": "RC4=1+2*projectCount; candidate inspect source",
+      "cachedPhotoCount": 5000
+    }
+  ],
+  "privatePeakBytes": 115511296,
+  "limitBytes": 2147483648,
+  "scope": "Actual compiled Core services, synthetic JPEG copies and synthetic project-history records. No ordinary window, RAW decode or export."
+}

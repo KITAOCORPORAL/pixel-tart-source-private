@@ -1,0 +1,146 @@
+[
+  {
+    "case": "library-base01",
+    "size": 100,
+    "integrity": "ok",
+    "foreignKeyViolations": 0,
+    "queryPlans": {
+      "sources": [
+        "SCAN s USING INDEX IX_ProjectSources_ProjectId",
+        "SEARCH p USING INDEX sqlite_autoindex_Projects_1 (Id=?)",
+        "USE TEMP B-TREE FOR LAST TERM OF ORDER BY"
+      ],
+      "inputs": [
+        "SCAN s USING INDEX IX_SelectionInputs_ProjectId",
+        "SEARCH p USING INDEX sqlite_autoindex_Projects_1 (Id=?)",
+        "USE TEMP B-TREE FOR LAST TERM OF ORDER BY"
+      ]
+    }
+  },
+  {
+    "case": "library-base01",
+    "size": 500,
+    "integrity": "ok",
+    "foreignKeyViolations": 0,
+    "queryPlans": {
+      "sources": [
+        "SCAN s USING INDEX IX_ProjectSources_ProjectId",
+        "SEARCH p USING INDEX sqlite_autoindex_Projects_1 (Id=?)",
+        "USE TEMP B-TREE FOR LAST TERM OF ORDER BY"
+      ],
+      "inputs": [
+        "SCAN s USING INDEX IX_SelectionInputs_ProjectId",
+        "SEARCH p USING INDEX sqlite_autoindex_Projects_1 (Id=?)",
+        "USE TEMP B-TREE FOR LAST TERM OF ORDER BY"
+      ]
+    }
+  },
+  {
+    "case": "library-base01",
+    "size": 1000,
+    "integrity": "ok",
+    "foreignKeyViolations": 0,
+    "queryPlans": {
+      "sources": [
+        "SCAN s USING INDEX IX_ProjectSources_ProjectId",
+        "SEARCH p USING INDEX sqlite_autoindex_Projects_1 (Id=?)",
+        "USE TEMP B-TREE FOR LAST TERM OF ORDER BY"
+      ],
+      "inputs": [
+        "SCAN s USING INDEX IX_SelectionInputs_ProjectId",
+        "SEARCH p USING INDEX sqlite_autoindex_Projects_1 (Id=?)",
+        "USE TEMP B-TREE FOR LAST TERM OF ORDER BY"
+      ]
+    }
+  },
+  {
+    "case": "library-base01",
+    "size": 5000,
+    "integrity": "ok",
+    "foreignKeyViolations": 0,
+    "queryPlans": {
+      "sources": [
+        "SCAN s USING INDEX IX_ProjectSources_ProjectId",
+        "SEARCH p USING INDEX sqlite_autoindex_Projects_1 (Id=?)",
+        "USE TEMP B-TREE FOR LAST TERM OF ORDER BY"
+      ],
+      "inputs": [
+        "SCAN s USING INDEX IX_SelectionInputs_ProjectId",
+        "SEARCH p USING INDEX sqlite_autoindex_Projects_1 (Id=?)",
+        "USE TEMP B-TREE FOR LAST TERM OF ORDER BY"
+      ]
+    }
+  },
+  {
+    "case": "library-candidate01",
+    "size": 100,
+    "integrity": "ok",
+    "foreignKeyViolations": 0,
+    "queryPlans": {
+      "sources": [
+        "SCAN s USING INDEX IX_ProjectSources_ProjectId",
+        "SEARCH p USING INDEX sqlite_autoindex_Projects_1 (Id=?)",
+        "USE TEMP B-TREE FOR LAST TERM OF ORDER BY"
+      ],
+      "inputs": [
+        "SCAN s USING INDEX IX_SelectionInputs_ProjectId",
+        "SEARCH p USING INDEX sqlite_autoindex_Projects_1 (Id=?)",
+        "USE TEMP B-TREE FOR LAST TERM OF ORDER BY"
+      ]
+    }
+  },
+  {
+    "case": "library-candidate01",
+    "size": 500,
+    "integrity": "ok",
+    "foreignKeyViolations": 0,
+    "queryPlans": {
+      "sources": [
+        "SCAN s USING INDEX IX_ProjectSources_ProjectId",
+        "SEARCH p USING INDEX sqlite_autoindex_Projects_1 (Id=?)",
+        "USE TEMP B-TREE FOR LAST TERM OF ORDER BY"
+      ],
+      "inputs": [
+        "SCAN s USING INDEX IX_SelectionInputs_ProjectId",
+        "SEARCH p USING INDEX sqlite_autoindex_Projects_1 (Id=?)",
+        "USE TEMP B-TREE FOR LAST TERM OF ORDER BY"
+      ]
+    }
+  },
+  {
+    "case": "library-candidate01",
+    "size": 1000,
+    "integrity": "ok",
+    "foreignKeyViolations": 0,
+    "queryPlans": {
+      "sources": [
+        "SCAN s USING INDEX IX_ProjectSources_ProjectId",
+        "SEARCH p USING INDEX sqlite_autoindex_Projects_1 (Id=?)",
+        "USE TEMP B-TREE FOR LAST TERM OF ORDER BY"
+      ],
+      "inputs": [
+        "SCAN s USING INDEX IX_SelectionInputs_ProjectId",
+        "SEARCH p USING INDEX sqlite_autoindex_Projects_1 (Id=?)",
+        "USE TEMP B-TREE FOR LAST TERM OF ORDER BY"
+      ]
+    }
+  },
+  {
+    "case": "library-candidate01",
+    "size": 5000,
+    "integrity": "ok",
+    "foreignKeyViolations": 0,
+    "queryPlans": {
+      "sources": [
+        "SCAN s USING INDEX IX_ProjectSources_ProjectId",
+        "SEARCH p USING INDEX sqlite_autoindex_Projects_1 (Id=?)",
+        "USE TEMP B-TREE FOR LAST TERM OF ORDER BY"
+      ],
+      "inputs": [
+        "SCAN s USING INDEX IX_SelectionInputs_ProjectId",
+        "SEARCH p USING INDEX sqlite_autoindex_Projects_1 (Id=?)",
+        "USE TEMP B-TREE FOR LAST TERM OF ORDER BY"
+      ]
+    }
+  }
+]
