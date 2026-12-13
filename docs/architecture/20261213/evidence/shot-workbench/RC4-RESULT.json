@@ -1,0 +1,161 @@
+{
+  "status": "PASS",
+  "scope": "Native normal UI on non-input private desktop, synthetic JPEGs only; read-only artifact verification.",
+  "checks": {
+    "all12Stages": true,
+    "distinctSourceImages": true,
+    "databaseIntegrity": true,
+    "twoDistinctPersistedShots": true,
+    "currentStoredA": true,
+    "twoFrozenCorrect": true,
+    "sourceCopiesUnchanged": true,
+    "historicalRelationsRetained": true,
+    "overviewCountTwoVerified": true,
+    "twoBookingAssetLinks": true,
+    "bridgeAndLibrarySourceHashes": true,
+    "twoReadyBridgeAndBookingPairs": true,
+    "normalStartBThenPreviousA": true,
+    "normalExit": true
+  },
+  "stages": [
+    {
+      "stage": "01-workbench",
+      "status": "PASS"
+    },
+    {
+      "stage": "02-project",
+      "status": "PASS"
+    },
+    {
+      "stage": "03-calendar",
+      "status": "PASS"
+    },
+    {
+      "stage": "04-planning-two-shots",
+      "status": "PASS"
+    },
+    {
+      "stage": "05-booking-link",
+      "status": "PASS"
+    },
+    {
+      "stage": "06-library",
+      "status": "PASS"
+    },
+    {
+      "stage": "07-start-from-planning-B",
+      "status": "PASS"
+    },
+    {
+      "stage": "08-watch-receive-B",
+      "status": "PASS"
+    },
+    {
+      "stage": "09-previous-shot-A",
+      "status": "PASS"
+    },
+    {
+      "stage": "10-watch-receive-A",
+      "status": "PASS"
+    },
+    {
+      "stage": "11-planning-count",
+      "status": "PASS"
+    },
+    {
+      "stage": "12-close",
+      "status": "PASS"
+    }
+  ],
+  "productVersion": "2.3.0+03f2d0506722301cf874a66e9f8d8b9a79ddfc8b",
+  "exeSha256": "2b4cd53ef1957eb02f2ed1c467289d928fbccc68fa0dd070ceb7f974763f9f87",
+  "receivedCount": 2,
+  "capturedRelationsCount": 4,
+  "relationshipKinds": {
+    "Tether": 2,
+    "Library": 2
+  },
+  "frozenContexts": [
+    {
+      "label": "B",
+      "present": true,
+      "correctShot": true,
+      "projectMatches": true,
+      "frozenShotId": "f0cd7114-21ac-401c-adb7-02a1d3abd240",
+      "expectedShotId": "f0cd7114-21ac-401c-adb7-02a1d3abd240",
+      "tetherAssetId": "e5adb32f-8d02-40d9-9f3e-6a373c209fb4",
+      "sourceSha256": "1a8cfe3f6b6cc25a5ea289d84322035868e1a7bfb72ba61b0ecce2f0cb9171c4"
+    },
+    {
+      "label": "A",
+      "present": true,
+      "correctShot": true,
+      "projectMatches": true,
+      "frozenShotId": "5e07cc00-58e9-4192-b1c3-50436b5a00ec",
+      "expectedShotId": "5e07cc00-58e9-4192-b1c3-50436b5a00ec",
+      "tetherAssetId": "aeb97055-9c1d-405c-8bc7-ace89f075252",
+      "sourceSha256": "c6e4eafeabc0993e8a7795e39213b4a6d9626bb95dfa870d17d290f376f7f713"
+    }
+  ],
+  "planningSummaryRelationCount": 4,
+  "overviewCountStatus": "PASS",
+  "bookingAssetLinkCount": 2,
+  "assetPairs": [
+    {
+      "file": "SHOT_B.jpg",
+      "readyBridgeAndBookingIdentity": true,
+      "tetherAssetId": "e5adb32f-8d02-40d9-9f3e-6a373c209fb4",
+      "assetId": "b6662297-c5b3-4448-b5c4-cee758f0eb1f",
+      "libraryId": "97902f4f-0c8a-4b69-a6a8-6d5d7a6cbbdd",
+      "sourceHashMatches": true,
+      "bookingId": "b404b7bc-cd75-4e27-9bcc-cd2985aaf22f"
+    },
+    {
+      "file": "SHOT_A.jpg",
+      "readyBridgeAndBookingIdentity": true,
+      "tetherAssetId": "aeb97055-9c1d-405c-8bc7-ace89f075252",
+      "assetId": "3ca889db-3e91-4ad1-b95e-45919a7cd54c",
+      "libraryId": "97902f4f-0c8a-4b69-a6a8-6d5d7a6cbbdd",
+      "sourceHashMatches": true,
+      "bookingId": "b404b7bc-cd75-4e27-9bcc-cd2985aaf22f"
+    }
+  ],
+  "shotIdentities": [
+    {
+      "label": "A",
+      "shotId": "5e07cc00-58e9-4192-b1c3-50436b5a00ec",
+      "order": 0,
+      "createdUtc": "2026-12-13T11:44:13.3004999+00:00"
+    },
+    {
+      "label": "B",
+      "shotId": "f0cd7114-21ac-401c-adb7-02a1d3abd240",
+      "order": 1,
+      "createdUtc": "2026-12-13T11:44:14.1572493+00:00"
+    }
+  ],
+  "sourceCommit": "03f2d0506722301cf874a66e9f8d8b9a79ddfc8b",
+  "case": "shot-workbench-rc4-02",
+  "screenshots": [
+    {
+      "file": "RC4-08-watch-receive-B.png",
+      "sha256": "f8e6504d46d24034d67056a424a9426e71b99ed67f63811de3f007f34ca09f3e",
+      "bytes": 326059
+    },
+    {
+      "file": "RC4-10-watch-receive-A.png",
+      "sha256": "c1c0de564196d4377a7afc9a4925477ecb8d40b1f74d4d75fae78f7113b87059",
+      "bytes": 360603
+    },
+    {
+      "file": "RC4-11-planning-count.png",
+      "sha256": "d36b0e1d547d2750557f6b2abf9931b2227aacc8d7a1fce284468949f5fab1f0",
+      "bytes": 163447
+    }
+  ],
+  "visualReview": {
+    "status": "PASS",
+    "observation": "Viewed original three local PNGs: distinct B gradient first; two differently colored A/B thumbnails after switch; overview explicitly shows 已拍素材 2 张. No user names, credentials or absolute paths visible.",
+    "limitation": "Synthetic JPEG watch-folder flow; does not validate native camera SDK, RAW, or long-running throughput."
+  }
+}

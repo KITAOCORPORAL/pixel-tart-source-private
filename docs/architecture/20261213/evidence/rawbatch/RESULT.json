@@ -1,0 +1,139 @@
+{
+  "status": "PASS",
+  "elapsedMs": 5911.5763,
+  "sourceCount": 6,
+  "outputs": [
+    {
+      "name": "A_1.jpg",
+      "bytes": 1375297,
+      "sha256": "0AF9C14AF306B59A4DA3A59D2D6E80F98F3B5D2E86A87AD67DA9955E52479D4D",
+      "width": 3880,
+      "height": 2608,
+      "bits": 24
+    },
+    {
+      "name": "A_2.jpg",
+      "bytes": 1375297,
+      "sha256": "0AF9C14AF306B59A4DA3A59D2D6E80F98F3B5D2E86A87AD67DA9955E52479D4D",
+      "width": 3880,
+      "height": 2608,
+      "bits": 24
+    },
+    {
+      "name": "A_3.jpg",
+      "bytes": 1375297,
+      "sha256": "0AF9C14AF306B59A4DA3A59D2D6E80F98F3B5D2E86A87AD67DA9955E52479D4D",
+      "width": 3880,
+      "height": 2608,
+      "bits": 24
+    },
+    {
+      "name": "B_1.jpg",
+      "bytes": 5435601,
+      "sha256": "0116A3E20F0C0EBEB0972C20F45D43EB177AC61843B41AB01554A9F1FD22120E",
+      "width": 4608,
+      "height": 3072,
+      "bits": 24
+    },
+    {
+      "name": "B_2.jpg",
+      "bytes": 5435601,
+      "sha256": "0116A3E20F0C0EBEB0972C20F45D43EB177AC61843B41AB01554A9F1FD22120E",
+      "width": 4608,
+      "height": 3072,
+      "bits": 24
+    },
+    {
+      "name": "B_3.jpg",
+      "bytes": 5435601,
+      "sha256": "0116A3E20F0C0EBEB0972C20F45D43EB177AC61843B41AB01554A9F1FD22120E",
+      "width": 4608,
+      "height": 3072,
+      "bits": 24
+    }
+  ],
+  "originalHashes": [
+    {
+      "name": "A_1.ARW",
+      "sha256": "E5737FC8DEBB5DDEA8D557DE050565F3516635E093D246450EA2B3D1A27947A3"
+    },
+    {
+      "name": "A_2.ARW",
+      "sha256": "E5737FC8DEBB5DDEA8D557DE050565F3516635E093D246450EA2B3D1A27947A3"
+    },
+    {
+      "name": "A_3.ARW",
+      "sha256": "E5737FC8DEBB5DDEA8D557DE050565F3516635E093D246450EA2B3D1A27947A3"
+    },
+    {
+      "name": "B_1.ARW",
+      "sha256": "5F1F9B5B7899D983042CA038E7718B4EF6BB9D0F54CE05C15B66BF86316C02DD"
+    },
+    {
+      "name": "B_2.ARW",
+      "sha256": "5F1F9B5B7899D983042CA038E7718B4EF6BB9D0F54CE05C15B66BF86316C02DD"
+    },
+    {
+      "name": "B_3.ARW",
+      "sha256": "5F1F9B5B7899D983042CA038E7718B4EF6BB9D0F54CE05C15B66BF86316C02DD"
+    }
+  ],
+  "scope": "Ordinary toolbox RAW to JPG, six independent file copies of two Sony RAW samples; not six different cameras",
+  "productSource": "2f2d506b2a826087a6f5076669fa7aeb203a5108",
+  "productVersion": "2.3.0+2f2d506b2a826087a6f5076669fa7aeb203a5108",
+  "exeSha256": "2D6ADA0DE7140BCC3D2FEA79C1A3B162C44A5096154DF49B22747D3A696B6335",
+  "conversionStatus": "PASS",
+  "closeControlStatus": "BLOCKED",
+  "overallStatus": "PARTIAL",
+  "jpegQuality": 90,
+  "originalSize": true,
+  "closeLimitation": "RawToJpegCloseButton not visible, header ShowCloseButton=False. Owned process subsequently closed with Escape + WM_CLOSE after matching creation time/executable/private desktop; normal exit in application log. No forced kill.",
+  "guard": {
+    "limitBytes": 2147483648,
+    "samplingIntervalMs": 50,
+    "enabled": true,
+    "observedGuardStop": false,
+    "persistedPeakAvailable": false,
+    "limitation": "Driver failed looking up close button before guard joined; background sampler did not finish writing aggregate. Do not claim a measured memory peak. Tool later adds per-sample persistence, not executed again."
+  },
+  "screenshots": [
+    {
+      "file": "before-convert.png",
+      "sha256": "a55a7290c7c0aa05b3f5a22a4ec578cb74648d83dc6706c1feb712255cb0474c",
+      "localOnly": true
+    },
+    {
+      "file": "after-convert.png",
+      "sha256": "bb8233f6e02b49033d5108ecb812acae15ab10cceeeb9e3af3efb9b5c112f2f8",
+      "localOnly": true
+    }
+  ],
+  "visualReview": {
+    "afterConvert": "PASS",
+    "observed": "Six rows completed; original size; JPEG quality 90; footer converted six photos. Output path stays in isolated case. Screenshot not committed because it contains local path."
+  },
+  "sourcesUnchanged": true,
+  "task": {
+    "Id": "39d93432-4b90-4960-a926-0ae966e9300a",
+    "Type": "RawToJpeg",
+    "State": "Completed",
+    "Progress": 100.0,
+    "ResultSummary": {
+      "Total": 6,
+      "Succeeded": 6,
+      "Failed": 0,
+      "Skipped": 0,
+      "Cancelled": 0,
+      "WaitingForAttention": 0,
+      "BytesProcessed": 0,
+      "BytesWritten": 20432694,
+      "IsPartial": false
+    }
+  },
+  "database": {
+    "integrity": "ok",
+    "foreignKeyViolations": 0
+  },
+  "noServiceOrBrowser": true,
+  "originalAttemptBuildFailure": "rawbatch01 driver build missing unused StartWatchCloseGuard; corrected local test tool, no product run in that case."
+}

@@ -1,0 +1,119 @@
+{
+  "status": "PASS",
+  "scenario": "Normal shell close with WatchFolder session still Running",
+  "checks": {
+    "runningBeforeClose": true,
+    "stoppedAfterClose": true,
+    "sameSessionAndAsset": true,
+    "sourceUnchanged": true,
+    "normalExitSameProcess": true,
+    "noStopOrKill": true,
+    "memoryWithin2GiB": true
+  },
+  "productVersion": "2.3.0+2f2d506b2a826087a6f5076669fa7aeb203a5108",
+  "exeSha256": "2d6ada0de7140bcc3d2fea79c1a3b162c44a5096154df49b22747d3a696b6335",
+  "beforeClose": {
+    "projectId": "a8c7aea5-0ade-4f4d-8f45-be8449cc8a5a",
+    "sessionId": "c18d7d03-7607-46d3-bb39-a314d1464ea0",
+    "sessionState": "Running",
+    "stoppedAtUtc": null,
+    "tetherAssetId": "d2b64817-34c9-4b97-a54b-b0e580d7f205",
+    "stability": "Stable",
+    "processing": "Ready",
+    "preview": "Ready",
+    "libraryId": "528fccbf-b557-48fa-9677-b4fd30607a88",
+    "assetId": "28167667-cf74-408c-8441-107969d211a6",
+    "bridgeState": "Ready",
+    "operationState": "Ready",
+    "attemptCount": 2,
+    "sourceSha256": "c6e4eafeabc0993e8a7795e39213b4a6d9626bb95dfa870d17d290f376f7f713",
+    "watchSha256": "c6e4eafeabc0993e8a7795e39213b4a6d9626bb95dfa870d17d290f376f7f713",
+    "sourceBytes": 15952,
+    "mainIntegrity": [
+      "ok"
+    ],
+    "mainForeignKeyViolations": 0,
+    "libraryIntegrity": [
+      "ok"
+    ],
+    "libraryForeignKeyViolations": 0,
+    "assetCount": 1,
+    "projectAssetLinkCount": 1
+  },
+  "afterClose": {
+    "projectId": "a8c7aea5-0ade-4f4d-8f45-be8449cc8a5a",
+    "sessionId": "c18d7d03-7607-46d3-bb39-a314d1464ea0",
+    "sessionState": "Stopped",
+    "stoppedAtUtc": "2026-12-13T10:19:59.7126700+00:00",
+    "tetherAssetId": "d2b64817-34c9-4b97-a54b-b0e580d7f205",
+    "stability": "Stable",
+    "processing": "Ready",
+    "preview": "Ready",
+    "libraryId": "528fccbf-b557-48fa-9677-b4fd30607a88",
+    "assetId": "28167667-cf74-408c-8441-107969d211a6",
+    "bridgeState": "Ready",
+    "operationState": "Ready",
+    "attemptCount": 2,
+    "sourceSha256": "c6e4eafeabc0993e8a7795e39213b4a6d9626bb95dfa870d17d290f376f7f713",
+    "watchSha256": "c6e4eafeabc0993e8a7795e39213b4a6d9626bb95dfa870d17d290f376f7f713",
+    "sourceBytes": 15952,
+    "mainIntegrity": [
+      "ok"
+    ],
+    "mainForeignKeyViolations": 0,
+    "libraryIntegrity": [
+      "ok"
+    ],
+    "libraryForeignKeyViolations": 0,
+    "assetCount": 1,
+    "projectAssetLinkCount": 1
+  },
+  "normalCloseMs": 2590.1995,
+  "memory": {
+    "samples": 499,
+    "peakPrivateBytes": 892669952,
+    "peakWorkingSetBytes": 817881088,
+    "cpuSeconds": 25.46875,
+    "warning": false,
+    "limitBytes": 2147483648,
+    "forcedKill": false
+  },
+  "nativeStages": [
+    {
+      "stage": "01-workbench",
+      "status": "PASS"
+    },
+    {
+      "stage": "02-create-index-project",
+      "status": "PASS"
+    },
+    {
+      "stage": "wc01-create-library",
+      "status": "PASS"
+    },
+    {
+      "stage": "wc02-start-watch",
+      "status": "PASS"
+    },
+    {
+      "stage": "wc03-receive-without-stop",
+      "status": "PASS"
+    },
+    {
+      "stage": "wc04-normal-close-while-watching",
+      "status": "PASS"
+    }
+  ],
+  "screenshotSha256": "b60bfcb7963af516e818f317b56b3efff77d68051b80d9691343d5a97de35c62",
+  "limitations": [
+    "One synthetic 640x480 JPEG and reference-library import; not native RAW decoding or backup transfer under load.",
+    "Waited for Ready receipt and persisted Running session before close; proves active monitoring shutdown, not interruption of a decoder mid-call.",
+    "Concurrent independent QA can affect timing; no isolated CPU/GPU performance claim.",
+    "No browser, input desktop, forced termination, original-user data or overwrite of prior cases."
+  ],
+  "visualReview": {
+    "status": "PASS",
+    "screenshotSha256": "b60bfcb7963af516e818f317b56b3efff77d68051b80d9691343d5a97de35c62",
+    "observation": "Viewed wc-running-before-close.png: active WatchFolder indicator, ready count 1, needs-attention 0, and ARCH_0002.jpg gradient preview visible; no stop action issued."
+  }
+}

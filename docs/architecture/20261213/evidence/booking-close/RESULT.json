@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "productVersion": "2.3.0+03f2d0506722301cf874a66e9f8d8b9a79ddfc8b",
+  "productDllSha256": "7f7f1018bb7d3708505b88835957c90c744ff4bfa1c2d9c889a8c5fe31082210",
+  "testDllSha256": "27e4416e6aa33880f55cc66b9dba9baea515d0f4bc08c0dee2579d6c66b135ec",
+  "cases": [
+    {
+      "scenario": "unsaved-title",
+      "pendingCloseCompleted": true,
+      "refusalPreservedLiveEditor": true,
+      "stillEditable": true,
+      "sourceContentAndTimestampUnchanged": true,
+      "discardPromptsBeforeCleanup": 1,
+      "documentMutationCalls": 0,
+      "cleanupClosed": true
+    },
+    {
+      "scenario": "document-draft-only",
+      "pendingCloseCompleted": true,
+      "refusalPreservedLiveEditor": true,
+      "stillEditable": true,
+      "sourceContentAndTimestampUnchanged": true,
+      "discardPromptsBeforeCleanup": 1,
+      "documentMutationCalls": 0,
+      "cleanupClosed": true
+    }
+  ],
+  "sourceSha256": "0e4ffc24957f468d6523e1fd69dfb3c2d793538df4292c6f7bcb37fe6939d32e",
+  "scope": "Actual initialized WPF App resources and MainWindow constructor, Show and Window.Close -> OnClosing -> PendingClose, original test editor/dialog/workflow stubs. Private non-input QA desktop; App.OnStartup also initialized a new isolated runtime and database.",
+  "limitations": "Original reflected empty-handler tests remain FAIL. Target editor services are original synthetic stubs. Startup side effects were detected from existing isolated logs after the run; no whole-product acceptance claim.",
+  "startupObservation": {
+    "isolatedDatabaseCreated": true,
+    "startupLogReachedStartupOk": true,
+    "manualDatabaseMutation": false,
+    "userDatabaseTouched": false,
+    "note": "Only application-owned initialization inside the new case root; the harness does not issue SQL writes."
+  },
+  "priorToolAttempt": {
+    "case": "booking-close02",
+    "status": "BLOCKED",
+    "errorType": "Exception",
+    "cause": "Resource-only App subclass failed before safety scenarios; not counted as product failure or passing run."
+  }
+}

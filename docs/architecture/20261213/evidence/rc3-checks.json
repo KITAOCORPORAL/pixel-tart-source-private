@@ -1,0 +1,428 @@
+{
+  "status": "PARTIAL",
+  "scope": "Offline recorded-evidence consistency only; no product/browser/database launch and no new acceptance claim.",
+  "checks": [
+    {
+      "check": "package_source_count_and_integrity_receipt",
+      "status": "PASS"
+    },
+    {
+      "check": "two_packaged_executable_hashes",
+      "status": "PASS"
+    },
+    {
+      "check": "shortcut_real_product_and_reuse",
+      "status": "PASS"
+    },
+    {
+      "check": "shortcut_selection_does_not_confuse_manual_A_with_customer_B",
+      "status": "PASS"
+    },
+    {
+      "check": "shortcut_exit_receipt",
+      "status": "PASS",
+      "note": "Service exit code 1 is the recorded launcher shutdown; this gate does not reinterpret it as graceful code 0."
+    },
+    {
+      "check": "exactly_one_rc3_workbench_case",
+      "status": "PASS"
+    },
+    {
+      "check": "workbench_product_matches_package",
+      "status": "PASS"
+    },
+    {
+      "check": "workbench_checks_nonempty_unique_and_pass",
+      "status": "PASS"
+    },
+    {
+      "check": "workbench_stages_nonempty_unique_and_pass",
+      "status": "PASS"
+    },
+    {
+      "check": "workbench_databases_integrity",
+      "status": "PASS"
+    },
+    {
+      "check": "workbench_tether_library_and_visible_identity",
+      "status": "PASS"
+    },
+    {
+      "check": "workbench_project_workfile_and_source_copies",
+      "status": "PASS"
+    },
+    {
+      "check": "workbench_normal_close",
+      "status": "PASS"
+    },
+    {
+      "check": "limitations_are_not_upgraded_to_full_acceptance",
+      "status": "PASS"
+    },
+    {
+      "check": "measurement_product_and_project_binding",
+      "status": "PASS"
+    },
+    {
+      "check": "measurement_nonempty_nonnegative_timings",
+      "status": "PASS"
+    },
+    {
+      "check": "frozen_customer_version_differs_from_current_main",
+      "status": "PASS"
+    },
+    {
+      "check": "all_six_outputs_present_in_both_runs",
+      "status": "PASS"
+    },
+    {
+      "check": "source_and_http_identity_A",
+      "status": "PASS"
+    },
+    {
+      "check": "source_and_http_identity_B",
+      "status": "PASS"
+    },
+    {
+      "check": "baseline_file_and_rgb16_parity_a-control",
+      "status": "PASS"
+    },
+    {
+      "check": "source_target_version_a-control",
+      "status": "PASS"
+    },
+    {
+      "check": "baseline_file_and_rgb16_parity_approved-control",
+      "status": "PASS"
+    },
+    {
+      "check": "source_target_version_approved-control",
+      "status": "PASS"
+    },
+    {
+      "check": "baseline_file_and_rgb16_parity_current-main",
+      "status": "PASS"
+    },
+    {
+      "check": "source_target_version_current-main",
+      "status": "PASS"
+    },
+    {
+      "check": "baseline_file_and_rgb16_parity_first",
+      "status": "PASS"
+    },
+    {
+      "check": "source_target_version_first",
+      "status": "PASS"
+    },
+    {
+      "check": "baseline_file_and_rgb16_parity_reopen-main",
+      "status": "PASS"
+    },
+    {
+      "check": "source_target_version_reopen-main",
+      "status": "PASS"
+    },
+    {
+      "check": "baseline_file_and_rgb16_parity_second",
+      "status": "PASS"
+    },
+    {
+      "check": "source_target_version_second",
+      "status": "PASS"
+    },
+    {
+      "check": "customer_exports_remain_distinct_from_dark_main",
+      "status": "PASS"
+    },
+    {
+      "check": "three_processes_normal_exit_under_2GiB",
+      "status": "PASS"
+    },
+    {
+      "check": "test_summary_exact_rc3_counts_and_source",
+      "status": "PASS"
+    },
+    {
+      "check": "test_project_counts_match_total",
+      "status": "PASS"
+    },
+    {
+      "check": "two_new_failures_not_hidden",
+      "status": "PASS"
+    },
+    {
+      "check": "101_unique_test_records_with_hashes",
+      "status": "PASS"
+    },
+    {
+      "check": "supplement_groups_match_evidence_rows",
+      "status": "PASS"
+    },
+    {
+      "check": "six_full_engine_records_baseline",
+      "status": "PASS"
+    },
+    {
+      "check": "six_full_engine_records_intermediate",
+      "status": "PASS"
+    },
+    {
+      "check": "six_full_engine_records_rc2",
+      "status": "PASS"
+    },
+    {
+      "check": "six_full_engine_records_candidate",
+      "status": "PASS"
+    },
+    {
+      "check": "fixed_supplement_core-repeat",
+      "status": "PASS"
+    },
+    {
+      "check": "fixed_supplement_rc2-core-repeat",
+      "status": "PASS"
+    },
+    {
+      "check": "fixed_supplement_rc3-core-repeat",
+      "status": "PASS"
+    },
+    {
+      "check": "fixed_supplement_package-base",
+      "status": "PASS"
+    },
+    {
+      "check": "fixed_supplement_library-check",
+      "status": "PASS"
+    },
+    {
+      "check": "fixed_supplement_green-ids",
+      "status": "PASS"
+    },
+    {
+      "check": "fixed_supplement_green-index",
+      "status": "PASS"
+    },
+    {
+      "check": "fixed_supplement_green-planning",
+      "status": "PASS"
+    },
+    {
+      "check": "fixed_supplement_green-store",
+      "status": "PASS"
+    },
+    {
+      "check": "fixed_supplement_green-switch",
+      "status": "PASS"
+    },
+    {
+      "check": "fixed_supplement_green-tether",
+      "status": "PASS"
+    },
+    {
+      "check": "fixed_supplement_red-ids",
+      "status": "PASS"
+    },
+    {
+      "check": "fixed_supplement_red-planning",
+      "status": "PASS"
+    },
+    {
+      "check": "fixed_supplement_red-store",
+      "status": "PASS"
+    },
+    {
+      "check": "fixed_supplement_red-switch",
+      "status": "PASS"
+    },
+    {
+      "check": "fixed_supplement_red-tether",
+      "status": "PASS"
+    },
+    {
+      "check": "fixed_supplement_schedule-recheck1",
+      "status": "PASS"
+    },
+    {
+      "check": "fixed_supplement_mask-recheck1",
+      "status": "PASS"
+    },
+    {
+      "check": "fixed_supplement_schedule-recheck2",
+      "status": "PASS"
+    },
+    {
+      "check": "fixed_supplement_mask-recheck2",
+      "status": "PASS"
+    },
+    {
+      "check": "fixed_supplement_schedule-recheck3",
+      "status": "PASS"
+    },
+    {
+      "check": "fixed_supplement_mask-recheck3",
+      "status": "PASS"
+    },
+    {
+      "check": "fixed_supplement_mask-recheck4",
+      "status": "PASS"
+    },
+    {
+      "check": "fixed_supplement_mask-recheck5",
+      "status": "PASS"
+    },
+    {
+      "check": "fixed_supplement_mask-recheck6",
+      "status": "PASS"
+    },
+    {
+      "check": "17_fixed_extra_runs_extra",
+      "status": "PASS"
+    },
+    {
+      "check": "17_fixed_extra_runs_extra-rc2",
+      "status": "PASS"
+    },
+    {
+      "check": "17_fixed_extra_runs_extra-rc3",
+      "status": "PASS"
+    },
+    {
+      "check": "six_rc3_mask_samples_bound_to_summary",
+      "status": "PASS"
+    },
+    {
+      "check": "fixed_table_rows_tests/all.tsv",
+      "status": "PASS"
+    },
+    {
+      "check": "fixed_table_rows_tests/failures.tsv",
+      "status": "PASS"
+    },
+    {
+      "check": "retry_rc3_product_and_seven_assertions",
+      "status": "PASS"
+    },
+    {
+      "check": "retry_original_identity_503_then_200_and_no_duplicate",
+      "status": "PASS"
+    },
+    {
+      "check": "retry_service_graceful_owned_exit",
+      "status": "PASS"
+    },
+    {
+      "check": "watch_close_rc3_product_and_seven_assertions",
+      "status": "PASS"
+    },
+    {
+      "check": "watch_close_running_to_stopped_same_identity",
+      "status": "PASS"
+    },
+    {
+      "check": "six_normal_stages_and_2GiB_retry",
+      "status": "PASS"
+    },
+    {
+      "check": "six_normal_stages_and_2GiB_watch_close",
+      "status": "PASS"
+    },
+    {
+      "check": "stress_rc3_and_five_preserved_cases",
+      "status": "PASS"
+    },
+    {
+      "check": "stress_sources_and_normal_exit_2",
+      "status": "PASS"
+    },
+    {
+      "check": "stress_sources_and_normal_exit_3",
+      "status": "PASS"
+    },
+    {
+      "check": "stress_sources_and_normal_exit_4",
+      "status": "PASS"
+    },
+    {
+      "check": "stress_sources_and_normal_exit_5",
+      "status": "PASS"
+    },
+    {
+      "check": "stress_sources_and_normal_exit_6",
+      "status": "PASS"
+    },
+    {
+      "check": "stress_32_drawings_each_in_03_05_06",
+      "status": "PASS"
+    },
+    {
+      "check": "stress_04_is_not_claimed_as_success",
+      "status": "PASS"
+    },
+    {
+      "check": "stress_04_mouse_message_switching",
+      "status": "UNVERIFIED",
+      "note": "Recorded 64 native messages without alternating photo drawings. Preserved; never counted as a passing switch test."
+    },
+    {
+      "check": "stress_six_continuous_gestures_and_two_reopens",
+      "status": "PASS"
+    },
+    {
+      "check": "screenshot_manifest_nonempty_unique_required_entries",
+      "status": "PASS"
+    },
+    {
+      "check": "screenshot_hash_01-workbench.png",
+      "status": "PASS"
+    },
+    {
+      "check": "screenshot_hash_03-calendar.png",
+      "status": "PASS"
+    },
+    {
+      "check": "screenshot_hash_05b-link-schedule.png",
+      "status": "PASS"
+    },
+    {
+      "check": "screenshot_hash_06-live.png",
+      "status": "PASS"
+    },
+    {
+      "check": "screenshot_hash_07b-develop.png",
+      "status": "PASS"
+    },
+    {
+      "check": "screenshot_hash_07c-selection.png",
+      "status": "PASS"
+    },
+    {
+      "check": "screenshot_hash_07d-library.png",
+      "status": "PASS"
+    },
+    {
+      "check": "zip_size_and_sha256",
+      "status": "PASS"
+    },
+    {
+      "check": "zip_853_unique_safe_files",
+      "status": "PASS"
+    },
+    {
+      "check": "zip_crc_all_members",
+      "status": "PASS"
+    },
+    {
+      "check": "zip_executable_hash_GuangJing-x64/KitaoPhotoSelector.exe",
+      "status": "PASS"
+    },
+    {
+      "check": "zip_executable_hash_service/PixelTart.SelectionApi.Server.exe",
+      "status": "PASS"
+    }
+  ],
+  "counts": {
+    "PASS": 103,
+    "UNVERIFIED": 1
+  }
+}

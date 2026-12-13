@@ -1,0 +1,51 @@
+{
+  "productSource": "03f2d0506722301cf874a66e9f8d8b9a79ddfc8b",
+  "status": "BLOCKED",
+  "scope": "One controlled RC4 attempt using a fresh independent project then ordinary resumed process; actual visible legacy workspace switch was not found. No selection preparation or cancellation invoked in resumed stage.",
+  "newMethod": "Query exact button Name/HelpText only and ignore transient disabled/unavailable UIA elements; do not enumerate all unrelated elements before probing stop.",
+  "observed": {
+    "status": "BLOCKED",
+    "reason": "No visible ordinary legacy workspace switch",
+    "cancelInvoked": false,
+    "retryInvoked": false
+  },
+  "processes": [
+    {
+      "phase": "fresh",
+      "version": "2.3.0+03f2d0506722301cf874a66e9f8d8b9a79ddfc8b",
+      "normalExit": true,
+      "exitCode": 0,
+      "peakPrivateBytes": 858083328,
+      "osPeakWorkingSetBytes": 907104256,
+      "samples": 895,
+      "guardStopped": false,
+      "sourceLaunchSha256": "b647f7dbaba836c91a69a0931f8a3893fefbfe455168ad5ec581fceab8db7439",
+      "sourceExitSha256": "7058b2c48d010b87770185997f7a90511d949382a9d05313a9f50a5cc6709e1a"
+    },
+    {
+      "phase": "cancel",
+      "version": "2.3.0+03f2d0506722301cf874a66e9f8d8b9a79ddfc8b",
+      "normalExit": true,
+      "exitCode": 0,
+      "peakPrivateBytes": 787001344,
+      "osPeakWorkingSetBytes": 741289984,
+      "samples": 168,
+      "guardStopped": false,
+      "sourceLaunchSha256": "c7f8f17914ff429a6e989398215079d12be09a035a9f2fd60f97d93d54df13e0",
+      "sourceExitSha256": "28b7c959580e15f03b3b8adbe0b46a5a451dea61dbad1eb90324b76dfc60bcd2"
+    }
+  ],
+  "sourceHashesUnchanged": true,
+  "guardLimitBytes": 2147483648,
+  "noReflectionCommandExecution": true,
+  "noStateInjection": true,
+  "noBrowserOrService": true,
+  "noForceKill": true,
+  "noUpload": true,
+  "evidenceRootRelative": "cancel-rc4-01",
+  "limitations": [
+    "Visible switch query did not locate an actionable ordinary legacy workspace control in this restored layout. This is not proof every user layout lacks the switch.",
+    "The default photo-grade page has no StopExportCommand binding. The legacy view has a source binding, but source existence is not visibility or user-operability evidence.",
+    "Cancel and retry remain UNVERIFIED. Earlier RC3 UIA failures are preserved separately."
+  ]
+}

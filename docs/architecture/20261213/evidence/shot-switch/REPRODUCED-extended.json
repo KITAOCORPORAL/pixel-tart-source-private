@@ -1,0 +1,38 @@
+{
+  "status": "REPRODUCED",
+  "expected": "reproduced",
+  "expectedCommit": "2f2d506b2a826087a6f5076669fa7aeb203a5108",
+  "versionMatches": true,
+  "productVersion": "2.3.0\u002B2f2d506b2a826087a6f5076669fa7aeb203a5108",
+  "productSha256": "e4ebc60bf80344776d6a6923417f95753bf5266a5e82a088df0d4720b2f6ec51",
+  "coreSha256": "0e92388f440778505f779ec28326dd8568ae13b7c4dac7b36502be08b0ddf9ad",
+  "initial": {
+    "uiIsA": true,
+    "storedIsA": true,
+    "captureIsA": true
+  },
+  "afterNext": {
+    "canNext": true,
+    "uiIsB": true,
+    "storedIsB": true,
+    "captureStillA": true,
+    "frozenNewAssetIsA": true
+  },
+  "freezeChecks": {
+    "oldAssetRemainsA": true,
+    "newAssetIsB": false,
+    "distinctAssetIdsAndProjectIdentity": true
+  },
+  "identities": {
+    "projectId": "bfa74076-7c8d-47c2-acf1-d3a7506573bb",
+    "shotA": "afa3149b-a8d2-46a0-902a-e3d6de413141",
+    "shotB": "4956b840-8d4a-4eb7-a12e-6acfeb9815f5",
+    "oldAssetId": "388ee0ee-10ce-4992-bcb5-c4a36ed0415e",
+    "newAssetId": "27c96bfa-29b7-49cf-b627-cda43c1fdf61",
+    "oldFrozenShotId": "afa3149b-a8d2-46a0-902a-e3d6de413141",
+    "newFrozenShotId": "afa3149b-a8d2-46a0-902a-e3d6de413141"
+  },
+  "noDatabaseCreated": true,
+  "scope": "Actual supplied published VM ApplyExecutionContextAsync and NextShotCommand; exact discovery context branch and actual FreezeAsync. No product window, camera, photo, SQLite, browser, or user data.",
+  "limitation": "This proves VM/context mismatch and next-discovery snapshot identity. No claim that a real capture/import/export was executed."
+}

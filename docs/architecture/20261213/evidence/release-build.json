@@ -1,0 +1,82 @@
+{
+  "sourceCommit": "03f2d0506722301cf874a66e9f8d8b9a79ddfc8b",
+  "configuration": "Release",
+  "target": "win-x64",
+  "buildLogElapsedSec": 20.12,
+  "buildProcessElapsedSec": 20.3385258,
+  "errors": 0,
+  "warnings": 526,
+  "warningsByCode": {
+    "CS0067": 2,
+    "CS0649": 11,
+    "CS8602": 37,
+    "CS9113": 2,
+    "CS9191": 3,
+    "MSTEST0017": 4,
+    "MSTEST0025": 2,
+    "MSTEST0032": 2,
+    "MSTEST0037": 437,
+    "MSTEST0040": 18,
+    "MSTEST0044": 8
+  },
+  "warningCounting": "MSBuild repeats the warning list at summary. Half of raw per-code occurrences, cross-checked against the final total.",
+  "baselinePublishSeconds": 19.8530995,
+  "releaseLogSha256": {
+    "baseline-build.log": "fdbc97aa14fd8c886cb3742e80015f8b76e176ca9f480c0675349efd2707af2b",
+    "rc4/solution.log": "75c3491de1bef8d0649f4219bc1563869d410033c6d99f15f3cdbe925fa372d6",
+    "rc4/publish.log": "966dfce5d69fa44d2df8a30392ae1ef207df7f4a49da3265f4136097d427ed9a",
+    "rc4/service.log": "6db1d3c4f840c5ae80a26ec21696bb7923525cbd1e94f309029a3eb05d73f20d"
+  },
+  "note": "Different incremental restore/build states. NuGetAudit disabled for recorded build. Not a dependency-vulnerability or release sign-off.",
+  "separateReleaseBuilds": [
+    {
+      "project": "Guangjing.BrowserCapture.NativeHost",
+      "errors": 0,
+      "warnings": 0,
+      "logSha256": "638299b27af11d08ca54a6d3c753a8fe2a214da17afc9e5057221b6c7315eee7",
+      "executable": "Guangjing.Capture.NativeHost.exe",
+      "exeSha256": "b95d5dbb874b357d5157e4905b110836fa4a4e16d1ad2f32ce3b3ffffdbabc3e",
+      "launched": false,
+      "addedToDesktopZip": false
+    },
+    {
+      "project": "Guangjing.Schedule.Server",
+      "errors": 0,
+      "warnings": 4,
+      "logSha256": "347f9aa90cc07747744c5cef6654604fa991866e68bc16e9caea8ec357d6d495",
+      "executable": "Guangjing.Schedule.Server.exe",
+      "exeSha256": "e8cc34ef998b535086fbbe14f37665d2b5f57dfccf05a0282c4729096ebb84f5",
+      "launched": false,
+      "addedToDesktopZip": false
+    }
+  ],
+  "solutionMembers": [
+    "src/PixelTart.Kernel/PixelTart.Kernel.csproj",
+    "src/PixelTart.Modules.AssetLibrary/PixelTart.Modules.AssetLibrary.csproj",
+    "src/PixelTart.Modules.OnlineSelection/PixelTart.Modules.OnlineSelection.csproj",
+    "src/PixelTart.Modules.RawTool/PixelTart.Modules.RawTool.csproj",
+    "src/PixelTart.SelectionApi.Contracts/PixelTart.SelectionApi.Contracts.csproj",
+    "src/PixelTart.SelectionApi.Skeleton/PixelTart.SelectionApi.Skeleton.csproj",
+    "src/RAWSelectionAssistant.Core/RAWSelectionAssistant.Core.csproj",
+    "src/RAWSelectionAssistant/RAWSelectionAssistant.csproj",
+    "tests/PixelTart.ModularHarness.Tests/PixelTart.ModularHarness.Tests.csproj",
+    "tests/RAWSelectionAssistant.DpiTests/RAWSelectionAssistant.DpiTests.csproj",
+    "tests/RAWSelectionAssistant.Tests/RAWSelectionAssistant.Tests.csproj",
+    "tests/RAWSelectionAssistant.WpfTests/RAWSelectionAssistant.WpfTests.csproj"
+  ],
+  "sourceProjectsBuilt": [
+    "Guangjing.BrowserCapture.NativeHost",
+    "Guangjing.Schedule.Server",
+    "PixelTart.BrowserCapture.Contracts",
+    "PixelTart.Kernel",
+    "PixelTart.MatchV4.Dx12",
+    "PixelTart.Modules.AssetLibrary",
+    "PixelTart.Modules.OnlineSelection",
+    "PixelTart.Modules.RawTool",
+    "PixelTart.SelectionApi.Contracts",
+    "PixelTart.SelectionApi.Server",
+    "PixelTart.SelectionApi.Skeleton",
+    "RAWSelectionAssistant",
+    "RAWSelectionAssistant.Core"
+  ]
+}

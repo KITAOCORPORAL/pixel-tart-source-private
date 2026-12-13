@@ -1,0 +1,142 @@
+{
+  "observedUtc": "2026-12-12T16:44:12.0083707Z",
+  "head": "53bdddd1f531220d3b9b6f882f3393492fb2c7a4",
+  "os": "Microsoft Windows NT 10.0.26300.0",
+  "cpu": {
+    "Name": "Intel(R) Core(TM) i7-14700KF",
+    "NumberOfCores": 20,
+    "NumberOfLogicalProcessors": 28
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti, 16311 MiB, 610.88",
+  "competition": "Full repository tests concurrently running, per coordinating root. No ordinary product timing run during RowStudy.",
+  "processes": [
+    {
+      "Name": "dotnet",
+      "Id": 6988,
+      "CPU": 4.375,
+      "StartTime": "2026-12-13T00:43:01.9445713+08:00"
+    },
+    {
+      "Name": "dotnet",
+      "Id": 10388,
+      "CPU": 2.34375,
+      "StartTime": "2026-12-13T00:43:01.9445834+08:00"
+    },
+    {
+      "Name": "dotnet",
+      "Id": 16852,
+      "CPU": 1.203125,
+      "StartTime": "2026-12-13T00:43:07.6564007+08:00"
+    },
+    {
+      "Name": "dotnet",
+      "Id": 24864,
+      "CPU": 3.359375,
+      "StartTime": "2026-12-13T00:43:01.9445807+08:00"
+    },
+    {
+      "Name": "dotnet",
+      "Id": 33136,
+      "CPU": 2.15625,
+      "StartTime": "2026-12-13T00:43:01.9446359+08:00"
+    },
+    {
+      "Name": "dotnet",
+      "Id": 35404,
+      "CPU": 6.5625,
+      "StartTime": "2026-12-13T00:36:05.6552906+08:00"
+    },
+    {
+      "Name": "dotnet",
+      "Id": 37008,
+      "CPU": 0.828125,
+      "StartTime": "2026-12-13T00:43:07.8709663+08:00"
+    },
+    {
+      "Name": "dotnet",
+      "Id": 37100,
+      "CPU": 3.09375,
+      "StartTime": "2026-12-13T00:36:05.6551885+08:00"
+    },
+    {
+      "Name": "dotnet",
+      "Id": 37312,
+      "CPU": 1.546875,
+      "StartTime": "2026-12-13T00:44:11.6647881+08:00"
+    },
+    {
+      "Name": "dotnet",
+      "Id": 37828,
+      "CPU": 2.390625,
+      "StartTime": "2026-12-13T00:43:01.9445855+08:00"
+    },
+    {
+      "Name": "dotnet",
+      "Id": 38088,
+      "CPU": 2.671875,
+      "StartTime": "2026-12-13T00:36:05.655179+08:00"
+    },
+    {
+      "Name": "dotnet",
+      "Id": 39996,
+      "CPU": 4.5,
+      "StartTime": "2026-12-13T00:36:05.6551724+08:00"
+    },
+    {
+      "Name": "dotnet",
+      "Id": 41176,
+      "CPU": 0.703125,
+      "StartTime": "2026-12-13T00:43:02.9579484+08:00"
+    },
+    {
+      "Name": "dotnet",
+      "Id": 43476,
+      "CPU": 2.265625,
+      "StartTime": "2026-12-13T00:43:01.9446007+08:00"
+    },
+    {
+      "Name": "dotnet",
+      "Id": 43884,
+      "CPU": 4.546875,
+      "StartTime": "2026-12-13T00:36:05.6551909+08:00"
+    },
+    {
+      "Name": "dotnet",
+      "Id": 46756,
+      "CPU": 6.40625,
+      "StartTime": "2026-12-13T00:43:01.4286278+08:00"
+    },
+    {
+      "Name": "dotnet",
+      "Id": 47276,
+      "CPU": 1.90625,
+      "StartTime": "2026-12-13T00:43:01.9445783+08:00"
+    },
+    {
+      "Name": "dotnet",
+      "Id": 47444,
+      "CPU": 3.390625,
+      "StartTime": "2026-12-13T00:36:05.6551749+08:00"
+    },
+    {
+      "Name": "dotnet",
+      "Id": 47932,
+      "CPU": 4.40625,
+      "StartTime": "2026-12-13T00:36:05.655182+08:00"
+    },
+    {
+      "Name": "RowStudy",
+      "Id": 42820,
+      "CPU": 5.59375,
+      "StartTime": "2026-12-13T00:44:09.2427617+08:00"
+    },
+    {
+      "Name": "testhost",
+      "Id": 39048,
+      "CPU": 10.390625,
+      "StartTime": "2026-12-13T00:43:08.090922+08:00"
+    }
+  ],
+  "dotnet": "10.0.401",
+  "coreSha256": "E8E4A7317C9DA4140E0005D3F5CD8518296C2F95E6186E964B8347528FC54EC7"
+}

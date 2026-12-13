@@ -1,0 +1,5 @@
+# Preserve hashes and line endings of native measurements and screenshots.
+**/*.json -text whitespace=cr-at-eol
+**/*.png binary
+**/*.tsv text eol=lf
+**/*.py text eol=lf

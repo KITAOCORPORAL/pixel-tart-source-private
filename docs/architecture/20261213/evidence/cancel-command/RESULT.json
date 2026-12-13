@@ -1,0 +1,92 @@
+{
+  "status": "PASS",
+  "scope": "Component-level public commands on released RC4 assemblies; no normal window/button interaction",
+  "productVersion": "2.3.0+03f2d0506722301cf874a66e9f8d8b9a79ddfc8b",
+  "checks": {
+    "cancelCheckpointOneComplete": true,
+    "publicStopEnabled": true,
+    "firstAttemptHandoffs": 0,
+    "cancelledLeaseReleased": true,
+    "retryHandoffs": 1,
+    "retryFiles": 2,
+    "retryLeaseReleased": true,
+    "sourceHashesUnchanged": true,
+    "noStateInjection": true,
+    "noReflectionCommands": true
+  },
+  "cancelLatencyMs": 12.313699999999983,
+  "retryMs": 98.9598,
+  "validationCalls": 3,
+  "cancelStatus": "已停止准备发布",
+  "delivered": [
+    {
+      "targetId": "1389f16c-3c37-44f1-8f92-803302a3f1e5",
+      "versionId": "1389f16c-3c37-44f1-8f92-803302a3f1e5",
+      "sourceHash": "0358911e6e38f54b4ef7457fb9b93d99d8c958ded104d8de1acbadf403fa5be7",
+      "outputHash": "0358911E6E38F54B4EF7457FB9B93D99D8C958DED104D8DE1ACBADF403FA5BE7",
+      "width": 1024,
+      "height": 768,
+      "bits": 24
+    },
+    {
+      "targetId": "8af8f240-8519-4579-a398-fb33148d8582",
+      "versionId": "8af8f240-8519-4579-a398-fb33148d8582",
+      "sourceHash": "ae6fa94a6d243f9a78d22652bfc3a9c877ebb04938ed7ca2a78c396f08316c84",
+      "outputHash": "AE6FA94A6D243F9A78D22652BFC3A9C877EBB04938ED7CA2A78C396F08316C84",
+      "width": 1024,
+      "height": 768,
+      "bits": 24
+    }
+  ],
+  "dialogStub": {
+    "type": "No-UI IDialogService",
+    "Info": 0,
+    "Errors": 0
+  },
+  "handoffStub": "Read and validate staged images/receipts only; return success; no album/cloud/network persistence",
+  "leaseCount": 2,
+  "productSource": "03f2d0506722301cf874a66e9f8d8b9a79ddfc8b",
+  "assemblySha256": {
+    "KitaoPhotoSelector.dll": "7f7f1018bb7d3708505b88835957c90c744ff4bfa1c2d9c889a8c5fe31082210",
+    "RAWSelectionAssistant.Core.dll": "f839cadbbbc28fa30b2791beac6c3875a8d1aa7ae1aef12e361ae783f23b28d9"
+  },
+  "leaseEvidence": [
+    {
+      "state": "Released",
+      "ownedFileCount": 6,
+      "allOwnedFilesAbsent": true,
+      "sha256": "2e3cdd0d6d4f078ca68a0ccd709d52e72126230eeb56bb4c4c7f30a21129280c"
+    },
+    {
+      "state": "Released",
+      "ownedFileCount": 3,
+      "allOwnedFilesAbsent": true,
+      "sha256": "f0bdf826f2630621c44d8141e0225c2847da833cb58d6d025a8e623a022a52b8"
+    }
+  ],
+  "resources": {
+    "exitCode": 0,
+    "samples": 9,
+    "limitBytes": 2147483648,
+    "peakSampledPrivateBytes": 58814464,
+    "peakSampledWorkingSetBytes": 109834240,
+    "lastSampleCpuSeconds": 0.609375,
+    "samplingNominalMs": 50,
+    "sampleWindowIncludesStartupAndTwoCommands": true,
+    "sourceSha256": "945e69df3e72e54c7956636215230c1030ed23a54c04cea3d171561eb6b3d854"
+  },
+  "sourceResultSha256": "1c42c0d8f9d22226a84174f7649ba38883fd176435b0498dbadae39cc1453e52",
+  "priorAttempt": {
+    "case": "cancel-command01",
+    "status": "BLOCKED",
+    "reason": "Tool compared slash representations of isolated path literally; rejected before component construction. Paths now normalized; no product state changed."
+  },
+  "limitations": [
+    "Component commands only; does not establish actual visible Stop button operation.",
+    "Synthetic original-size 1024x768 RGB PNG input, not a RAW decoder cancellation or production cloud test.",
+    "Cancellation occurred at actual first-item completed progress before second item began; not mid-native decoder or WIC encode.",
+    "Handoff observer reads valid staged images and receipts and returns true; no actual album/API created.",
+    "No pixel math, input size, command eligibility or source identity check changed; original files unchanged.",
+    "Tiny single component process resource samples are not a full application memory benchmark."
+  ]
+}

@@ -1,0 +1,478 @@
+{
+  "schemaVersion": 1,
+  "generatedUtc": "2026-12-13T11:46:48.197313+00:00",
+  "method": "Existing artifacts only; Python sqlite3 URI mode=ro, JSON relationship and SHA-256 checks; no product/browser launch.",
+  "limitations": [
+    "Input paths and private names are not exported.",
+    "Current read-only database state is not a screenshot-time snapshot.",
+    "PASS means artifact consistency, not full product acceptance or visual validation.",
+    "Known rc2/rc2b visual discrepancies remain FAIL even when navigation and database checks pass.",
+    "RC2 initial blocked close and subsequent save/exit are separate observations."
+  ],
+  "cases": [
+    {
+      "case": "rc4",
+      "verificationStatus": "PASS",
+      "productAcceptanceStatus": "PARTIAL",
+      "checkCounts": {
+        "PASS": 43
+      },
+      "checks": [
+        {
+          "check": "stage_names_unique",
+          "status": "PASS"
+        },
+        {
+          "check": "exit_observation_same_process",
+          "status": "PASS"
+        },
+        {
+          "check": "normal_close_stage_recorded",
+          "status": "PASS"
+        },
+        {
+          "check": "synthetic_source_equals_watch_receipt",
+          "status": "PASS"
+        },
+        {
+          "check": "main_database_integrity",
+          "status": "PASS"
+        },
+        {
+          "check": "main_database_foreign_keys",
+          "status": "PASS"
+        },
+        {
+          "check": "Projects_exactly_one",
+          "status": "PASS"
+        },
+        {
+          "check": "ShootBookings_exactly_one",
+          "status": "PASS"
+        },
+        {
+          "check": "TetherSessions_exactly_one",
+          "status": "PASS"
+        },
+        {
+          "check": "TetherAssets_exactly_one",
+          "status": "PASS"
+        },
+        {
+          "check": "project_booking_session_asset_same_project",
+          "status": "PASS"
+        },
+        {
+          "check": "project_and_booking_not_archived",
+          "status": "PASS"
+        },
+        {
+          "check": "asset_belongs_to_session",
+          "status": "PASS"
+        },
+        {
+          "check": "session_stopped",
+          "status": "PASS"
+        },
+        {
+          "check": "stable_receipt_and_preview_ready",
+          "status": "PASS"
+        },
+        {
+          "check": "tether_source_is_watch_file",
+          "status": "PASS"
+        },
+        {
+          "check": "tether_source_hash_and_size",
+          "status": "PASS"
+        },
+        {
+          "check": "exactly_one_planning_and_shot_document",
+          "status": "PASS"
+        },
+        {
+          "check": "planning_booking_project_link",
+          "status": "PASS"
+        },
+        {
+          "check": "planning_document_project_identity",
+          "status": "PASS"
+        },
+        {
+          "check": "shot_catalog_project_and_nonempty",
+          "status": "PASS"
+        },
+        {
+          "check": "shot_identities_unique_and_project_bound",
+          "status": "PASS"
+        },
+        {
+          "check": "document_shots_match_catalog",
+          "status": "PASS"
+        },
+        {
+          "check": "current_shot_not_selected_and_no_capture_assignment_claimed",
+          "status": "PASS"
+        },
+        {
+          "check": "nonempty_project_reference_copies",
+          "status": "PASS"
+        },
+        {
+          "check": "project_copy_identity_source_hash_and_bytes_16a1d3d3-5c66-42a2-966b-0c564a26b489",
+          "status": "PASS"
+        },
+        {
+          "check": "library_database_integrity",
+          "status": "PASS"
+        },
+        {
+          "check": "library_database_foreign_keys",
+          "status": "PASS"
+        },
+        {
+          "check": "library_exactly_one_asset_and_project_link",
+          "status": "PASS"
+        },
+        {
+          "check": "library_exactly_one_bridge_and_operation",
+          "status": "PASS"
+        },
+        {
+          "check": "library_asset_source_hash_and_bytes",
+          "status": "PASS"
+        },
+        {
+          "check": "library_asset_is_reference_not_managed_copy",
+          "status": "PASS"
+        },
+        {
+          "check": "bridge_matches_source_and_library_asset",
+          "status": "PASS"
+        },
+        {
+          "check": "operation_matches_bridge_and_is_ready",
+          "status": "PASS"
+        },
+        {
+          "check": "project_asset_link_matches",
+          "status": "PASS"
+        },
+        {
+          "check": "no_booking_asset_link_without_frozen_current_shot",
+          "status": "PASS"
+        },
+        {
+          "check": "tether_processing_ready",
+          "status": "PASS"
+        },
+        {
+          "check": "saved_workfile_nonempty_project_bound",
+          "status": "PASS"
+        },
+        {
+          "check": "saved_workfile_source_and_version_identity",
+          "status": "PASS"
+        },
+        {
+          "check": "eventual_normal_exit_observed",
+          "status": "PASS"
+        },
+        {
+          "check": "nonempty_screenshots",
+          "status": "PASS"
+        },
+        {
+          "check": "visible_library_observer_matches_committed_asset",
+          "status": "PASS"
+        },
+        {
+          "check": "visual_review_bound_to_original_screenshot",
+          "status": "PASS"
+        }
+      ],
+      "product": {
+        "version": "2.3.0+03f2d0506722301cf874a66e9f8d8b9a79ddfc8b",
+        "exeSha256": "2b4cd53ef1957eb02f2ed1c467289d928fbccc68fa0dd070ceb7f974763f9f87",
+        "createdUtc": "2026-12-13T11:38:42.7844365Z"
+      },
+      "stageCounts": {
+        "PASS": 15
+      },
+      "stages": [
+        {
+          "stage": "01-workbench",
+          "status": "PASS",
+          "screenshotRecorded": true
+        },
+        {
+          "stage": "02-create-index-project",
+          "status": "PASS",
+          "screenshotRecorded": true
+        },
+        {
+          "stage": "03-calendar",
+          "status": "PASS",
+          "screenshotRecorded": true
+        },
+        {
+          "stage": "04-planning",
+          "status": "PASS",
+          "screenshotRecorded": true
+        },
+        {
+          "stage": "05-planning-reference",
+          "status": "PASS",
+          "screenshotRecorded": true
+        },
+        {
+          "stage": "05b-link-schedule",
+          "status": "PASS",
+          "screenshotRecorded": true
+        },
+        {
+          "stage": "05c-library",
+          "status": "PASS",
+          "screenshotRecorded": true
+        },
+        {
+          "stage": "06-tether-watch",
+          "status": "PASS",
+          "screenshotRecorded": true
+        },
+        {
+          "stage": "07-history",
+          "status": "PASS",
+          "screenshotRecorded": true
+        },
+        {
+          "stage": "07b-develop",
+          "status": "PASS",
+          "screenshotRecorded": true
+        },
+        {
+          "stage": "07b-save",
+          "status": "PASS",
+          "screenshotRecorded": true
+        },
+        {
+          "stage": "07c-selection",
+          "status": "PASS",
+          "screenshotRecorded": true
+        },
+        {
+          "stage": "07d-library",
+          "status": "PASS",
+          "screenshotRecorded": true
+        },
+        {
+          "stage": "08-module-switches",
+          "status": "PASS",
+          "screenshotRecorded": true
+        },
+        {
+          "stage": "09-normal-close",
+          "status": "PASS",
+          "screenshotRecorded": false
+        }
+      ],
+      "inputArtifactSha256": {
+        "launch.private.json": "12458e8af172573902badf04e19bea989e65cee1a58eb60f102eae390dc44bca",
+        "exit.private.json": "d78337aa945a33222a75bcd7b0c850274ed7775f113c7b1ac969b91b3a01851f",
+        "RESULTS.private.json": "be661b2ab8425d7e0843bb90ff825d926a9ab13da891f116df017175c92a67ef"
+      },
+      "exit": {
+        "initialExited": true,
+        "initialExitCode": 0,
+        "closeStageStatus": "PASS",
+        "supplementalSaveAndExit": null
+      },
+      "mainDatabase": {
+        "integrity": [
+          "ok"
+        ],
+        "foreignKeyViolations": 0
+      },
+      "projectId": "fa7cbca5-4da7-4cb8-81cb-c8bfcf192c4a",
+      "bookingId": "145e89bf-ae36-4c64-9e27-c3597c1eb63d",
+      "planning": {
+        "documentId": "30b00de9-1ce2-56dc-0372-e565c0f258a1",
+        "revision": 4,
+        "shotRevision": 1,
+        "shotIds": [
+          "107cb6f2-a029-4bed-8ee8-f4a13bf1e3b6"
+        ],
+        "sha256": "5a219305a78c437298ee3f5b21f69a8f4c5721aebc09f56d19a849943eceff8f",
+        "shotsSha256": "e540f87c2647cf076d82af687dcc248a14ebba114a75d4e861a9274063ed8f52",
+        "copies": [
+          {
+            "referenceId": "16a1d3d3-5c66-42a2-966b-0c564a26b489",
+            "sha256": "c6e4eafeabc0993e8a7795e39213b4a6d9626bb95dfa870d17d290f376f7f713",
+            "bytes": 15952,
+            "matchesSource": true,
+            "status": "PASS"
+          }
+        ]
+      },
+      "syntheticImages": {
+        "sourceSha256": "c6e4eafeabc0993e8a7795e39213b4a6d9626bb95dfa870d17d290f376f7f713",
+        "watchSha256": "c6e4eafeabc0993e8a7795e39213b4a6d9626bb95dfa870d17d290f376f7f713",
+        "sourceBytes": 15952
+      },
+      "tether": {
+        "Id": "ec8546ac-b155-42bf-952f-eca10f8f50d6",
+        "SessionId": "bcb5eea0-dadf-4bff-b8a4-e99966f5db3e",
+        "StabilityState": "Stable",
+        "ProcessingState": "Ready",
+        "PreviewState": "Ready",
+        "LastErrorCode": null
+      },
+      "library": {
+        "present": true,
+        "libraryId": "0c8e5855-e343-41df-a3ea-c87500e8bd06",
+        "database": {
+          "integrity": [
+            "ok"
+          ],
+          "foreignKeyViolations": 0
+        },
+        "contentMode": "reference",
+        "assetCount": 1,
+        "projectLinkCount": 1,
+        "bookingLinkCount": 0,
+        "assetId": "bf4cdb34-1229-44b2-8a99-880eacfc083f",
+        "importMode": "Reference",
+        "sha256": "c6e4eafeabc0993e8a7795e39213b4a6d9626bb95dfa870d17d290f376f7f713",
+        "bridgeState": "Ready",
+        "operationState": "Ready",
+        "attemptCount": 2
+      },
+      "savedStudio": {
+        "present": true,
+        "sha256": "15a69f02a760a2203cd2c626e25b9cc251d04b9889c4e88cdf334a85a03c3918",
+        "targetCount": 1,
+        "workflowProjectId": "fa7cbca5-4da7-4cb8-81cb-c8bfcf192c4a",
+        "targetsAreExternalSources": true
+      },
+      "ui": {
+        "stagePassMeansNavigationOnly": true,
+        "pixelsAnalyzedByThisScript": false,
+        "library07dScreenshot": {
+          "file": "07d-library.png",
+          "sha256": "c453b10ba89a4a9dbe8a94ae1cc6c9de5338a9b268e2e658ee39715ac7ff91c8",
+          "bytes": 114356
+        },
+        "libraryAssetDisplay": "PASS",
+        "observation": "Observer/database IDs match and independent local screenshot review confirms one displayed asset. Earlier rc2/rc2b failures remain recorded separately.",
+        "visibleObserver": {
+          "count": 1,
+          "allAssetsCount": 1,
+          "assetId": "bf4cdb34-1229-44b2-8a99-880eacfc083f"
+        },
+        "visibleObserverSha256": "b52543e19a5c16eb1fec45fd64c610993accddee3481382a5254476ede6a61cb",
+        "visualReview": {
+          "sha256": "c453b10ba89a4a9dbe8a94ae1cc6c9de5338a9b268e2e658ee39715ac7ff91c8",
+          "assetCount": 1,
+          "fileName": "ARCH_0002.jpg",
+          "dimensions": [
+            640,
+            480
+          ],
+          "result": "PASS",
+          "method": "Viewed original RC4 07d-library.png: one gradient thumbnail, matching filename, dimensions, sidebar and footer counts."
+        }
+      },
+      "boundaries": {
+        "currentShotId": null,
+        "capturedAssetRelations": 0,
+        "shotAssignmentValidated": false,
+        "bookingAssetAssignmentValidated": false,
+        "projectCopyIsPlanningReferenceNotTetherProjectCopy": true,
+        "tetherProjectCopyEnabled": false,
+        "tetherBackupCopyEnabled": false,
+        "tetherProjectCopyPresent": false,
+        "tetherBackupCopyPresent": false,
+        "customerBrowserValidated": false,
+        "endToEndSingleContinuousWorkflow": false,
+        "note": "An unselected current shot does not establish a shot capture relation. Database Ready does not prove UI refresh. Reference import does not own the original file."
+      },
+      "screenshots": [
+        {
+          "file": "01-workbench.png",
+          "sha256": "bc8902a7801418c98ee6741a2ccff154e5e00e8bcf70fb766f291f5d1aea5e6f",
+          "bytes": 147462
+        },
+        {
+          "file": "02-create-index-project.png",
+          "sha256": "7a66f9572415492f5184d4d70ffd9c05659e9cf1a86381c7ebeb4c0ea3dff5de",
+          "bytes": 113362
+        },
+        {
+          "file": "03-calendar.png",
+          "sha256": "a7a24d8767a6ee57524e7a85add3129f2edfba25c254f1262c873ba694ccd063",
+          "bytes": 134367
+        },
+        {
+          "file": "04-planning.png",
+          "sha256": "8a196ad090e16871375eb6e5d8e2d9ccd74ff545a31952bc9bd91a15ec8d2b9c",
+          "bytes": 145915
+        },
+        {
+          "file": "05-planning-reference.png",
+          "sha256": "bf8a5ea3fb54cc1b47aae5c7943e159ef9d489ea6c8cfc69d820bbbcc5ef8bf2",
+          "bytes": 199188
+        },
+        {
+          "file": "05b-link-schedule.png",
+          "sha256": "4de272ec79fc872cac6f3daf8b922794bea9f3a8273bab23bc154eaced2eba13",
+          "bytes": 203665
+        },
+        {
+          "file": "05c-library.png",
+          "sha256": "8d9b79871a83677c8070674230e95dc3d36cfcb09ba1fc12253198816737a4d7",
+          "bytes": 93408
+        },
+        {
+          "file": "06-live.png",
+          "sha256": "2b356511195ea5265040c277f6ae35406bead0600f3d0048f0b77f0c169d013c",
+          "bytes": 361631
+        },
+        {
+          "file": "06-tether-watch.png",
+          "sha256": "2b356511195ea5265040c277f6ae35406bead0600f3d0048f0b77f0c169d013c",
+          "bytes": 361631
+        },
+        {
+          "file": "07-history.png",
+          "sha256": "5fcf57cc2ccd9632c7af896aa086ac8cb83e41a4dbf0b295915d231422ca2263",
+          "bytes": 74437
+        },
+        {
+          "file": "07b-develop.png",
+          "sha256": "dc05486887786f2ba970661b50a1fb9b931fb31b24be7c0067208e64a057e079",
+          "bytes": 435978
+        },
+        {
+          "file": "07b-save.png",
+          "sha256": "3d0d5b6abb32925b9c54fc89b594fb3f40d3f9af4265257dd3c0f9b8ed99c661",
+          "bytes": 434755
+        },
+        {
+          "file": "07c-selection.png",
+          "sha256": "bdc007c4ac9f03a8f7a831de6fb4e60f4469ed4ef11f97304daa485df978e5eb",
+          "bytes": 95359
+        },
+        {
+          "file": "07d-library.png",
+          "sha256": "c453b10ba89a4a9dbe8a94ae1cc6c9de5338a9b268e2e658ee39715ac7ff91c8",
+          "bytes": 114356
+        },
+        {
+          "file": "08-module-switches.png",
+          "sha256": "d6419764f4ec347eead999f6a7984c04d971ff68c40e4a10bbf11a2362cdb70b",
+          "bytes": 165543
+        }
+      ]
+    }
+  ]
+}

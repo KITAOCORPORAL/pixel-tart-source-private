@@ -1,0 +1,572 @@
+{
+  "status": "PASS",
+  "scope": "Offline recorded-evidence consistency only; no executable/test/browser launch, no new pixel or UI acceptance.",
+  "sourceCommit": "03f2d0506722301cf874a66e9f8d8b9a79ddfc8b",
+  "generatedUtc": "2026-12-13T12:30:27.984776+00:00",
+  "checkCounts": {
+    "PASS": 101
+  },
+  "checks": [
+    {
+      "check": "package_source_and_853_manifest",
+      "status": "PASS"
+    },
+    {
+      "check": "five_product_and_service_hashes_in_full_manifest",
+      "status": "PASS"
+    },
+    {
+      "check": "external_zip_bytes_and_sha256",
+      "status": "PASS"
+    },
+    {
+      "check": "zip_exact_unique_safe_853_members",
+      "status": "PASS"
+    },
+    {
+      "check": "zip_uncompressed_size",
+      "status": "PASS"
+    },
+    {
+      "check": "all_853_zip_file_hashes_and_crc",
+      "status": "PASS"
+    },
+    {
+      "check": "all_853_extracted_file_hashes",
+      "status": "PASS"
+    },
+    {
+      "check": "actual_pe_version_KitaoPhotoSelector.exe",
+      "status": "PASS"
+    },
+    {
+      "check": "actual_pe_version_KitaoPhotoSelector.dll",
+      "status": "PASS"
+    },
+    {
+      "check": "actual_pe_version_RAWSelectionAssistant.Core.dll",
+      "status": "PASS"
+    },
+    {
+      "check": "actual_pe_version_PixelTart.Modules.AssetLibrary.dll",
+      "status": "PASS"
+    },
+    {
+      "check": "actual_pe_version_PixelTart.SelectionApi.Server.exe",
+      "status": "PASS"
+    },
+    {
+      "check": "delivery_actual_product_and_album_identity",
+      "status": "PASS"
+    },
+    {
+      "check": "customer_frozen_b_and_current_main_are_separate",
+      "status": "PASS"
+    },
+    {
+      "check": "exactly_six_outputs_in_baseline_and_rc4",
+      "status": "PASS"
+    },
+    {
+      "check": "source_and_http_identity_A",
+      "status": "PASS"
+    },
+    {
+      "check": "source_and_http_identity_B",
+      "status": "PASS"
+    },
+    {
+      "check": "baseline_file_and_native_rgb16_parity_a-control",
+      "status": "PASS"
+    },
+    {
+      "check": "source_target_version_a-control",
+      "status": "PASS"
+    },
+    {
+      "check": "baseline_file_and_native_rgb16_parity_approved-control",
+      "status": "PASS"
+    },
+    {
+      "check": "source_target_version_approved-control",
+      "status": "PASS"
+    },
+    {
+      "check": "baseline_file_and_native_rgb16_parity_current-main",
+      "status": "PASS"
+    },
+    {
+      "check": "source_target_version_current-main",
+      "status": "PASS"
+    },
+    {
+      "check": "baseline_file_and_native_rgb16_parity_first",
+      "status": "PASS"
+    },
+    {
+      "check": "source_target_version_first",
+      "status": "PASS"
+    },
+    {
+      "check": "baseline_file_and_native_rgb16_parity_reopen-main",
+      "status": "PASS"
+    },
+    {
+      "check": "source_target_version_reopen-main",
+      "status": "PASS"
+    },
+    {
+      "check": "baseline_file_and_native_rgb16_parity_second",
+      "status": "PASS"
+    },
+    {
+      "check": "source_target_version_second",
+      "status": "PASS"
+    },
+    {
+      "check": "delivery_three_normal_processes_under_2GiB",
+      "status": "PASS"
+    },
+    {
+      "check": "delivery_browser_and_phone_limits_preserved",
+      "status": "PASS"
+    },
+    {
+      "check": "legacy_raw_notfound_is_preserved",
+      "status": "PASS",
+      "note": "Legacy filename RAW matching remains NeedsAttention; frozen-version delivery parity is a separate path."
+    },
+    {
+      "check": "legacy_archive_original_hash",
+      "status": "PASS"
+    },
+    {
+      "check": "exactly_one_rc4_workbench",
+      "status": "PASS"
+    },
+    {
+      "check": "workbench_exact_43_unique_pass_assertions",
+      "status": "PASS"
+    },
+    {
+      "check": "workbench_actual_rc4_product",
+      "status": "PASS"
+    },
+    {
+      "check": "workbench_15_unique_pass_stages",
+      "status": "PASS"
+    },
+    {
+      "check": "workbench_both_database_integrity",
+      "status": "PASS"
+    },
+    {
+      "check": "workbench_visible_asset_identity_and_normal_exit",
+      "status": "PASS"
+    },
+    {
+      "check": "exact_seven_shared_rc4_screenshots",
+      "status": "PASS"
+    },
+    {
+      "check": "screenshot_sha_01-workbench.png",
+      "status": "PASS"
+    },
+    {
+      "check": "screenshot_sha_03-calendar.png",
+      "status": "PASS"
+    },
+    {
+      "check": "screenshot_sha_05b-link-schedule.png",
+      "status": "PASS"
+    },
+    {
+      "check": "screenshot_sha_06-live.png",
+      "status": "PASS"
+    },
+    {
+      "check": "screenshot_sha_07-history.png",
+      "status": "PASS"
+    },
+    {
+      "check": "screenshot_sha_07b-develop.png",
+      "status": "PASS"
+    },
+    {
+      "check": "screenshot_sha_07c-selection.png",
+      "status": "PASS"
+    },
+    {
+      "check": "screenshot_sha_07d-library.png",
+      "status": "PASS"
+    },
+    {
+      "check": "workbench_limits_not_upgraded_to_full_flow",
+      "status": "PASS"
+    },
+    {
+      "check": "startup_exact_six_alternating_records",
+      "status": "PASS"
+    },
+    {
+      "check": "startup_version_exit_memory_baseline",
+      "status": "PASS"
+    },
+    {
+      "check": "startup_statistics_baseline",
+      "status": "PASS"
+    },
+    {
+      "check": "startup_version_exit_memory_candidate",
+      "status": "PASS"
+    },
+    {
+      "check": "startup_statistics_candidate",
+      "status": "PASS"
+    },
+    {
+      "check": "startup_pairwise_arithmetic_and_load_limit",
+      "status": "PASS"
+    },
+    {
+      "check": "rawbatch_actual_rc4_and_six_completed",
+      "status": "PASS"
+    },
+    {
+      "check": "rawbatch_source_protection_and_normal_exit",
+      "status": "PASS"
+    },
+    {
+      "check": "rawbatch_outputs_match_rc3_by_actual_receipt",
+      "status": "PASS"
+    },
+    {
+      "check": "rawbatch_original_artifact_hashes",
+      "status": "PASS"
+    },
+    {
+      "check": "shot_switch_real_published_assemblies",
+      "status": "PASS"
+    },
+    {
+      "check": "shot_switch_old_A_retained_new_B_frozen",
+      "status": "PASS"
+    },
+    {
+      "check": "two_shot_native_14_assertions_and_12_stages",
+      "status": "PASS"
+    },
+    {
+      "check": "two_photos_not_four_photos",
+      "status": "PASS"
+    },
+    {
+      "check": "two_native_frozen_contexts_match_two_shots",
+      "status": "PASS"
+    },
+    {
+      "check": "two_shot_three_original_screenshot_hashes",
+      "status": "PASS"
+    },
+    {
+      "check": "first_blocked_attempt_remains_recorded",
+      "status": "PASS"
+    },
+    {
+      "check": "rc4_persistent_entry_is_actual_empty_normal_workbench",
+      "status": "PASS"
+    },
+    {
+      "check": "rc4_entry_binary_hashes_match_package",
+      "status": "PASS"
+    },
+    {
+      "check": "trx_nonempty_known_outcomes_PixelTart.DocumentPrototype.Tests",
+      "status": "PASS"
+    },
+    {
+      "check": "trx_total_matches_rows_PixelTart.DocumentPrototype.Tests",
+      "status": "PASS"
+    },
+    {
+      "check": "trx_nonempty_known_outcomes_PixelTart.ModularHarness.Tests",
+      "status": "PASS"
+    },
+    {
+      "check": "trx_total_matches_rows_PixelTart.ModularHarness.Tests",
+      "status": "PASS"
+    },
+    {
+      "check": "trx_nonempty_known_outcomes_PixelTart.NativeAcceptance",
+      "status": "PASS"
+    },
+    {
+      "check": "trx_total_matches_rows_PixelTart.NativeAcceptance",
+      "status": "PASS"
+    },
+    {
+      "check": "trx_nonempty_known_outcomes_RAWSelectionAssistant.DpiTests",
+      "status": "PASS"
+    },
+    {
+      "check": "trx_total_matches_rows_RAWSelectionAssistant.DpiTests",
+      "status": "PASS"
+    },
+    {
+      "check": "trx_nonempty_known_outcomes_RAWSelectionAssistant.Tests",
+      "status": "PASS"
+    },
+    {
+      "check": "trx_total_matches_rows_RAWSelectionAssistant.Tests",
+      "status": "PASS"
+    },
+    {
+      "check": "trx_nonempty_known_outcomes_RAWSelectionAssistant.WpfTests",
+      "status": "PASS"
+    },
+    {
+      "check": "trx_total_matches_rows_RAWSelectionAssistant.WpfTests",
+      "status": "PASS"
+    },
+    {
+      "check": "full_rc4_all_six_trx_complete",
+      "status": "PASS"
+    },
+    {
+      "check": "rc4_full_test_summary_exact_source_and_failures",
+      "status": "PASS"
+    },
+    {
+      "check": "rc4_six_project_summary_arithmetic",
+      "status": "PASS"
+    },
+    {
+      "check": "summary_all_record_paths_unique_safe_and_hashed",
+      "status": "PASS"
+    },
+    {
+      "check": "all_summary_trx_source_hashes",
+      "status": "PASS"
+    },
+    {
+      "check": "rc4_summary_equals_current_six_trx",
+      "status": "PASS"
+    },
+    {
+      "check": "shot_green_and_red_supplements_preserved",
+      "status": "PASS"
+    },
+    {
+      "check": "all_source_projects_have_build_receipts",
+      "status": "PASS"
+    },
+    {
+      "check": "build_logs_immutable",
+      "status": "PASS"
+    },
+    {
+      "check": "nine_source_commits_and_product_checkpoint",
+      "status": "PASS"
+    },
+    {
+      "check": "both_snapshot_restores_and_unchanged_sources",
+      "status": "PASS"
+    },
+    {
+      "check": "scaled_plan_identical_pairs",
+      "status": "PASS"
+    },
+    {
+      "check": "two_booking_refusals_prevent_close",
+      "status": "PASS"
+    },
+    {
+      "check": "ordinary_cancel_not_invoked",
+      "status": "PASS"
+    },
+    {
+      "check": "public_command_cancel_retry_cleanup",
+      "status": "PASS"
+    },
+    {
+      "check": "image_supplement_keeps_failure",
+      "status": "PASS"
+    },
+    {
+      "check": "image_trx_and_results_hashes",
+      "status": "PASS"
+    },
+    {
+      "check": "published_versions_and_timing_album-base-rc4",
+      "status": "PASS"
+    },
+    {
+      "check": "published_versions_and_timing_album-rc4",
+      "status": "PASS"
+    },
+    {
+      "check": "selection_5000_median_and_allocation",
+      "status": "PASS"
+    },
+    {
+      "check": "every_failure_and_skip_has_a_source_location",
+      "status": "PASS"
+    }
+  ],
+  "details": {
+    "zip": {
+      "fileCount": 853,
+      "sha256Mismatches": 0
+    },
+    "actualPEProductVersions": {
+      "KitaoPhotoSelector.exe": [
+        "2.3.0+03f2d0506722301cf874a66e9f8d8b9a79ddfc8b"
+      ],
+      "KitaoPhotoSelector.dll": [
+        "2.3.0+03f2d0506722301cf874a66e9f8d8b9a79ddfc8b"
+      ],
+      "RAWSelectionAssistant.Core.dll": [
+        "2.3.0+03f2d0506722301cf874a66e9f8d8b9a79ddfc8b"
+      ],
+      "PixelTart.Modules.AssetLibrary.dll": [
+        "2.3.0+03f2d0506722301cf874a66e9f8d8b9a79ddfc8b"
+      ],
+      "PixelTart.SelectionApi.Server.exe": [
+        "2.3.0+03f2d0506722301cf874a66e9f8d8b9a79ddfc8b"
+      ]
+    },
+    "localLibraryScreenshotSha256": "c453b10ba89a4a9dbe8a94ae1cc6c9de5338a9b268e2e658ee39715ac7ff91c8",
+    "rawbatch": {
+      "sourceCount": 6,
+      "distinctSourceHashes": 2,
+      "elapsedMs": 8085.0297,
+      "scope": "Recorded ordinary batch; two camera samples in six independent copies."
+    },
+    "fullTRX": {
+      "complete": true,
+      "missingProjects": [],
+      "observedProjectCount": 6,
+      "counts": {
+        "Passed": 3770,
+        "NotExecuted": 91,
+        "Failed": 166
+      },
+      "projectRecords": [
+        {
+          "project": "PixelTart.DocumentPrototype.Tests",
+          "sha256": "d9a7c90450d6616efbbc3ddca63e0d0ec4bc6ca5b4bc3a1288c96b714838590a",
+          "counts": {
+            "Passed": 1
+          },
+          "total": 1
+        },
+        {
+          "project": "PixelTart.ModularHarness.Tests",
+          "sha256": "ac04da736f19c9dd594a9c8a54223fe1a945c264b655ce5cf65a02710ff7cfa4",
+          "counts": {
+            "Passed": 14
+          },
+          "total": 14
+        },
+        {
+          "project": "PixelTart.NativeAcceptance",
+          "sha256": "11ed2cbc45a3b5534f8b1b351b9a4360ba422c0bd039dbe03fb7984887ef4025",
+          "counts": {
+            "Passed": 19,
+            "NotExecuted": 1
+          },
+          "total": 20
+        },
+        {
+          "project": "RAWSelectionAssistant.DpiTests",
+          "sha256": "fc9bd79564afb10fc3554d3bcfea1bfe37541c37cd9ca2a06d79c18ffe2fbfa1",
+          "counts": {
+            "Passed": 74,
+            "Failed": 17
+          },
+          "total": 91
+        },
+        {
+          "project": "RAWSelectionAssistant.Tests",
+          "sha256": "add4f5a786179d0f01a74806bfe2b4f16ca3f147fd9710eaee157922cc386722",
+          "counts": {
+            "Passed": 1823,
+            "NotExecuted": 24,
+            "Failed": 18
+          },
+          "total": 1865
+        },
+        {
+          "project": "RAWSelectionAssistant.WpfTests",
+          "sha256": "90f67f1f67d8ade731b3363e82e123b4a0c2ea98bd211d17e42645f491144785",
+          "counts": {
+            "Passed": 1839,
+            "Failed": 131,
+            "NotExecuted": 66
+          },
+          "total": 2036
+        }
+      ],
+      "meaning": "Recorded test outcomes; FAIL and NotExecuted retained, never converted into product acceptance PASS."
+    },
+    "testSummary": {
+      "candidate": {
+        "total": 4027,
+        "Passed": 3770,
+        "Failed": 166,
+        "NotExecuted": 91
+      },
+      "baseline": {
+        "total": 4012,
+        "Passed": 3754,
+        "Failed": 167,
+        "NotExecuted": 91
+      },
+      "evidenceRecords": 123,
+      "meaning": "166 recorded product-test failures and 91 skips remain; gate PASS is consistency only."
+    }
+  },
+  "evidenceFileSha256": {
+    "rc4-package.json": "4d2af3c13841c234d918c39eb26d82b6a39c4724cc6a9d541713be857d81fa9a",
+    "rc4-file-sha256.json": "8874d56a899241bc8fbc81d1d54688197979bc3a9b6b1104f2972f2b6bf2851f",
+    "rc4-DELIVERY.json": "03742af809d1cf030d145e217230dad5bd5b8fe53c4fdc2f9fd3b0f9da1936a0",
+    "before01-DELIVERY.json": "a5482d6085191f8f406c84a96e55fdc00505722f7dd7e3a1a2f36f212978cd2e",
+    "rc4-MEASUREMENT.json": "b0669932e0459021990e4680fb6d156ad2413e893cbb8970cc8755404ee76b16",
+    "rc4-archive.json": "2dcc16e56f77917bfe73fe412eeb251c8097db11d97b0344e189b1f4a68ee05d",
+    "workbench/RC4.json": "b5840ed1c8fb3a751998ab2ac9a8e394cbdc5655307bc047a5688fe0fc06cb25",
+    "screenshots/rc4/01-workbench.png": "bc8902a7801418c98ee6741a2ccff154e5e00e8bcf70fb766f291f5d1aea5e6f",
+    "screenshots/rc4/03-calendar.png": "a7a24d8767a6ee57524e7a85add3129f2edfba25c254f1262c873ba694ccd063",
+    "screenshots/rc4/05b-link-schedule.png": "4de272ec79fc872cac6f3daf8b922794bea9f3a8273bab23bc154eaced2eba13",
+    "screenshots/rc4/06-live.png": "2b356511195ea5265040c277f6ae35406bead0600f3d0048f0b77f0c169d013c",
+    "screenshots/rc4/07-history.png": "5fcf57cc2ccd9632c7af896aa086ac8cb83e41a4dbf0b295915d231422ca2263",
+    "screenshots/rc4/07b-develop.png": "dc05486887786f2ba970661b50a1fb9b931fb31b24be7c0067208e64a057e079",
+    "screenshots/rc4/07c-selection.png": "bdc007c4ac9f03a8f7a831de6fb4e60f4469ed4ef11f97304daa485df978e5eb",
+    "startup/rc4/RC4.json": "e1b8861261eaf5c9d2016c4999aa76f2216faca5351d3baaf550ae379ef5e537",
+    "rawbatch/RC4.json": "c08e57bc4e21342e44498c48ff16d0ae6767efdc576b2de9fffd726e83205afb",
+    "rawbatch/RESULT.json": "68f5ecef7227fa2325399822002eac36ca8591afb0fe3c3e0d9a87868085fc03",
+    "shot-switch/RC4.json": "561c3d7604115628850ac1ddcbe48679a6738d44e225ec86f98bfd5c5d1f08af",
+    "shot-workbench/RC4-RESULT.json": "6b484360711d784570993822e03ecbd0c782403dcb15db65ac5402b48974f55f",
+    "shot-workbench/RC4-first-attempt.json": "06e3a25f6b40ab212c4862ead4628bfbb029b5789faecbd93876b4743e059635",
+    "workbench-entry/RC4.json": "d0a4dc725d9c65230d8936cc23650e0ff17bb2c4306bea456a50640489655fdd",
+    "tests/rc4/final01/summary.json": "c4f324acff139853da389adac2ebcf2ae13772211d6b5880474aca48198bcf98",
+    "release-build.json": "735d0059bce3d7ae02c110dfd26b29fe74a6efdf0f5819b46b96a13efc3fb914",
+    "baseline-and-git.json": "0ae0cfc02989becba7c64892f5323abe347a7868bf8bf37f20d27165bba9c415",
+    "database/ordered-plan.json": "d42a998d75d3bd63fc30fddcbb9e70544eb94bc90445f11832df8d212818733f",
+    "booking-close/RESULT.json": "5c997657f0273cb091258ad1b6adc8fb23548fe4654155be8d0fe0ccf9b9c316",
+    "cancel/RC4.json": "446d706e3bfddd24b47454d6c0d407a4df7f65c4695e386b88ced00eeb74c0ad",
+    "cancel-command/RESULT.json": "e997a99d85a96281b088fc0aa355fc456afc874e2b8def98d2f3ae5e6fce788e",
+    "tests/rc4/image-check.json": "68041a400e4a490b4b3da915040612ced59890d5d8abf1b4f0aa33cf9219e61a",
+    "selection/album-base-rc4-pair1.json": "bfd1117f12fe344021a0a5f097a3608fa46d359484b6449033184b9d5f6d9bb4",
+    "selection/album-base-rc4-pair2.json": "05e4d42f47a4cf7584547245044ffb5d035fb8b86ce3b2c75413ff36ea5761bb",
+    "selection/album-base-rc4-pair3.json": "ef1cc24e32d2eb085c6cc4af2adc653e2b7f56616e05c5a60d1fc51af259bf89",
+    "selection/album-rc4-pair1.json": "f1888c40545e3f9a900b53ca7c926bfc1b2b8cbc9d3ee8f754aabc3685a0383c",
+    "selection/album-rc4-pair2.json": "62d3413771b4bcdd4db47789746120265ad596b74bb9bfd1a6ec7eb7ba3f92f4",
+    "selection/album-rc4-pair3.json": "d0b2d16ab78a960373df11e78c30a9a526951dd190422480781fd46d41c3872e"
+  },
+  "limitations": [
+    "Hashes bind existing records and optional package bytes; they do not prove all product behavior correct.",
+    "Recorded visual review remains its original claim; this script does not inspect image content.",
+    "Recorded RGB16 parity is compared, not recomputed from RAW or TIFF by this gate.",
+    "Passing evidence consistency does not erase full-test failures, unsupported inputs or environment limits."
+  ]
+}

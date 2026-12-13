@@ -1,0 +1,21 @@
+{
+  "status": "REPRODUCED",
+  "productVersion": "2.3.0\u002B2f2d506b2a826087a6f5076669fa7aeb203a5108",
+  "productSha256": "e4ebc60bf80344776d6a6923417f95753bf5266a5e82a088df0d4720b2f6ec51",
+  "coreSha256": "0e92388f440778505f779ec28326dd8568ae13b7c4dac7b36502be08b0ddf9ad",
+  "initial": {
+    "uiIsA": true,
+    "storedIsA": true,
+    "captureIsA": true
+  },
+  "afterNext": {
+    "canNext": true,
+    "uiIsB": true,
+    "storedIsB": true,
+    "captureStillA": true,
+    "frozenNewAssetIsA": true
+  },
+  "noDatabaseCreated": true,
+  "scope": "Actual published RC3 VM ApplyExecutionContextAsync and NextShotCommand; exact discovery context branch and actual FreezeAsync. No product window, camera, photo, SQLite, browser, or user data.",
+  "limitation": "This proves VM/context mismatch and next-discovery snapshot identity. No claim that a real capture/import/export was executed."
+}

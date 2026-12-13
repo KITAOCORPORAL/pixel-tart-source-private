@@ -1,0 +1,84 @@
+{
+  "status": "BLOCKED",
+  "scope": "Native normal UI on non-input private desktop, synthetic JPEGs only; read-only artifact verification.",
+  "checks": {
+    "all12Stages": false,
+    "distinctSourceImages": true,
+    "databaseIntegrity": true,
+    "twoDistinctPersistedShots": true,
+    "currentStoredA": false,
+    "twoFrozenCorrect": false,
+    "sourceCopiesUnchanged": false,
+    "twoPhotoCountNoDoubleCount": false,
+    "normalExit": false
+  },
+  "stages": [
+    {
+      "stage": "01-workbench",
+      "status": "PASS"
+    },
+    {
+      "stage": "02-project",
+      "status": "PASS"
+    },
+    {
+      "stage": "03-calendar",
+      "status": "PASS"
+    },
+    {
+      "stage": "04-planning-two-shots",
+      "status": "PASS"
+    },
+    {
+      "stage": "05-booking-link",
+      "status": "PASS"
+    },
+    {
+      "stage": "06-library",
+      "status": "PASS"
+    },
+    {
+      "stage": "07-start-from-planning-B",
+      "status": "PASS"
+    },
+    {
+      "stage": "08-watch-receive-B",
+      "status": "PASS"
+    },
+    {
+      "stage": "09-previous-shot-A",
+      "status": "BLOCKED"
+    }
+  ],
+  "productVersion": "2.3.0+2f2d506b2a826087a6f5076669fa7aeb203a5108",
+  "exeSha256": "2d6ada0de7140bcc3d2fea79c1a3b162c44a5096154df49b22747d3a696b6335",
+  "receivedCount": 1,
+  "capturedRelationsCount": 2,
+  "relationshipKinds": {
+    "Tether": 1,
+    "Library": 1
+  },
+  "frozenContexts": [
+    {
+      "label": "B",
+      "present": true,
+      "correctShot": true,
+      "projectMatches": true
+    }
+  ],
+  "planningSummaryRelationCount": 2,
+  "shotIdentities": [
+    {
+      "label": "A",
+      "shotId": "55475669-ca6a-4c34-92f9-983ed031e30f",
+      "order": 0,
+      "createdUtc": "2026-12-13T11:26:55.4797275+00:00"
+    },
+    {
+      "label": "B",
+      "shotId": "ff40d186-ed21-4129-b497-21db0d2599bb",
+      "order": 1,
+      "createdUtc": "2026-12-13T11:26:56.1347908+00:00"
+    }
+  ]
+}

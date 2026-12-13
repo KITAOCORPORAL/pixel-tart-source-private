@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "entryName": "\u5149\u955c 1213 RC3 \u5de5\u4f5c\u53f0.lnk",
+  "shortcutSha256": "04452c954656134045b3357282c2ca99f4fd229af4a4ce9b7181d0029ed9b214",
+  "actualShortcutOpened": true,
+  "nonInputDesktop": true,
+  "workbenchVisible": true,
+  "appExitCode": 0,
+  "normalCloseMs": 2344.2625,
+  "noStartupHook": true,
+  "noRegressionMemoryStop": true,
+  "noServiceStarted": true,
+  "activeRetired": true,
+  "databaseExistedBeforeSmoke": true,
+  "binarySha256": {
+    "KitaoPhotoSelector.exe": "2d6ada0de7140bcc3d2fea79c1a3b162c44a5096154df49b22747d3a696b6335",
+    "KitaoPhotoSelector.dll": "e4ebc60bf80344776d6a6923417f95753bf5266a5e82a088df0d4720b2f6ec51",
+    "RAWSelectionAssistant.Core.dll": "0e92388f440778505f779ec28326dd8568ae13b7c4dac7b36502be08b0ddf9ad",
+    "PixelTart.Modules.AssetLibrary.dll": "7c0cb5700291645b47092d39072616ab1fb24c6fd935f3d656fa999f3f0cbd0f"
+  },
+  "integrity": [
+    "ok"
+  ],
+  "foreignKeyViolations": 0,
+  "businessCounts": {
+    "Projects": 0,
+    "ProjectSources": 0,
+    "ShootBookings": 0,
+    "TetherSessions": 0,
+    "TetherAssets": 0,
+    "FinanceTransactions": 0
+  },
+  "settings": {
+    "lastPage": "Workbench",
+    "weatherEnabled": false,
+    "weatherAutoRefresh": false
+  },
+  "emptyBusinessRoot": true,
+  "freshBeforeFirstLaunch": true,
+  "priorSmokeToolFailures": {
+    "count": 2,
+    "reason": "QA driver attempted ExitCode on a Process opened by PID; products themselves exited normally with launcher receipt exit0",
+    "siteRetained": true
+  },
+  "rootLabel": "LocalApplicationData/GuangJing1213RC3Workbench",
+  "defaultUserRootUsed": false,
+  "legacyUserDataImported": false
+}

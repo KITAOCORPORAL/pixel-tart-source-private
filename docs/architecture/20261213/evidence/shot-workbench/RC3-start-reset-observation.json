@@ -1,0 +1,32 @@
+{
+  "productSource": "2f2d506b2a826087a6f5076669fa7aeb203a5108",
+  "beforeFirst": {
+    "expectedShot": "ff40d186-ed21-4129-b497-21db0d2599bb",
+    "order": 1,
+    "shotA": "55475669-ca6a-4c34-92f9-983ed031e30f",
+    "shotB": "ff40d186-ed21-4129-b497-21db0d2599bb",
+    "createdA": "2026-12-13T11:26:55.4797275+00:00",
+    "createdB": "2026-12-13T11:26:56.1347908+00:00"
+  },
+  "afterWatchStarted": [
+    {
+      "Name": "上一个拍摄段落",
+      "id": "",
+      "type": "ControlType.Button",
+      "IsEnabled": false
+    },
+    {
+      "Name": "Shot 01 / 02 · 未命名拍摄",
+      "id": "",
+      "type": "ControlType.Text",
+      "IsEnabled": true
+    },
+    {
+      "Name": "下一个拍摄段落",
+      "id": "",
+      "type": "ControlType.Button",
+      "IsEnabled": true
+    }
+  ],
+  "limitation": "Read-only UI inventory confirms first-shot reset; previous button disabled. Did not receive second photo in this case."
+}

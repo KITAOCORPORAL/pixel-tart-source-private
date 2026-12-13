@@ -1,0 +1,107 @@
+{
+  "status": "PASS",
+  "scope": "SQL plan and SQLite backup/restore on closed synthetic RC4 case only; no migration, no live database writes or product speed claim.",
+  "nativeSha256": "b7385d722c83fb52142a00477a726723745916d22a555711ee89834c1111fb2e",
+  "sqlite": "3.53.3",
+  "managedSha256": "1078d41c6c0f2cee48a8b706e3a54ce145705993f19f703d2b3bdf2abcc59088",
+  "repoSourceSha256": "9599dd6d5847b38e7578453deafdc2bfc1c249eca79f9a6eec94d891d324ac01",
+  "sql": "SELECT a.Id, l.LibraryId, l.AssetId\r\n            FROM TetherAssets a JOIN TetherAssetLibraryLinks l ON l.TetherAssetId = a.Id\r\n            WHERE a.ProjectId = $project AND l.State = \u0027Ready\u0027;",
+  "snapshot": [
+    {
+      "versionTable": "SchemaInfo",
+      "requiredVersion": 9,
+      "countTable": "TetherAssets",
+      "count": 2,
+      "mainFileSha256": "7c9174dbb72dda40d3f19bf8388da98d857373d5d10802c7ff62e82f6a26dc80",
+      "sourceMainFileUnchanged": true,
+      "integrityOfSourceBackupRestore": "ok",
+      "foreignKeyViolations": 0
+    },
+    {
+      "versionTable": "AssetLibrarySchemaInfo",
+      "requiredVersion": 7,
+      "countTable": "AssetItems",
+      "count": 2,
+      "mainFileSha256": "cff7ad67e40e1ed9aa3dd5f6468233814df2eb8bf54de418ae14835d1b81da8a",
+      "sourceMainFileUnchanged": true,
+      "integrityOfSourceBackupRestore": "ok",
+      "foreignKeyViolations": 0
+    }
+  ],
+  "plans": [
+    {
+      "stage": "two-shot-control",
+      "plan": [
+        "SEARCH l USING INDEX IX_TetherAssetLibraryLinks_State (State=?)",
+        "SEARCH a USING INDEX sqlite_autoindex_TetherAssets_1 (Id=?)"
+      ],
+      "rows": 2,
+      "allIdentitiesMatch": true,
+      "medianMs": 0.0099,
+      "samplesMs": [
+        0.0117,
+        0.0346,
+        0.0134,
+        0.0099,
+        0.0089,
+        0.012,
+        0.009,
+        0.0088,
+        0.0115,
+        0.0086,
+        0.0096
+      ]
+    },
+    {
+      "stage": "30000-extra-ready-links",
+      "plan": [
+        "SEARCH l USING INDEX IX_TetherAssetLibraryLinks_State (State=?)",
+        "SEARCH a USING INDEX sqlite_autoindex_TetherAssets_1 (Id=?)"
+      ],
+      "rows": 2,
+      "allIdentitiesMatch": true,
+      "medianMs": 7.7843,
+      "samplesMs": [
+        8.0138,
+        7.7843,
+        7.7669,
+        7.7084,
+        7.6339,
+        7.7162,
+        7.7487,
+        7.8722,
+        8.0319,
+        8.0712,
+        7.8056
+      ]
+    },
+    {
+      "stage": "same-database-after-memory-only-analyze",
+      "plan": [
+        "SEARCH a USING INDEX IX_TetherAssets_ProjectId (ProjectId=?)",
+        "SEARCH l USING INDEX sqlite_autoindex_TetherAssetLibraryLinks_1 (TetherAssetId=?)"
+      ],
+      "rows": 2,
+      "allIdentitiesMatch": true,
+      "medianMs": 0.0136,
+      "samplesMs": [
+        0.0117,
+        0.0127,
+        0.014,
+        0.0107,
+        0.0104,
+        0.0136,
+        0.0157,
+        0.0167,
+        0.0165,
+        0.0151,
+        0.0127
+      ]
+    }
+  ],
+  "extraProjects": 1000,
+  "extraReadyRows": 30000,
+  "foreignKeyViolationsOnScaledCopy": 0,
+  "analyzeMs": 10.74,
+  "limit": "Only SQL execution, stepping and materialization on one open connection in memory. All extra rows are synthetic. ANALYZE is diagnostic and not run on the product database."
+}

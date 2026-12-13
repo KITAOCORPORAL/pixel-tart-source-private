@@ -1,0 +1,140 @@
+{
+  "productSource": "2f2d506b2a826087a6f5076669fa7aeb203a5108",
+  "status": "BLOCKED",
+  "scope": "Ordinary Windows Release local selection preparation; one first attempt and one authorized fresh-process recovery. No cancellation success claimed.",
+  "noBrowser": true,
+  "noServiceStarted": true,
+  "noUploadInvoked": true,
+  "noReflectionCommandExecution": true,
+  "guardLimitBytes": 2147483648,
+  "attempts": [
+    {
+      "case": "cancel01",
+      "result": "BLOCKED",
+      "failure": "UI Automation ElementNotEnabledException while collecting visible controls after requesting preparation",
+      "failureInventorySha256": "dd4fd0f8231467eb04df024dbf808c0dac12ccdbefd6dbc7eed77c4adda16632",
+      "sampling": [
+        {
+          "phase": "cancel-samples",
+          "samples": 920,
+          "privatePeakBytes": 878469120,
+          "osPeakWorkingSetBytes": 920555520,
+          "sourceSha256": "09a0dd9fb02b9b4b8c7c0cebf5abdde46a1b86aa3962d84a92e95217bf191fc2",
+          "limitNotReached": true
+        }
+      ],
+      "observedStopExportInvoked": false,
+      "retryInvoked": false,
+      "preparedWorkspace": {
+        "projects": 1,
+        "assets": 2,
+        "finalResults": 0
+      },
+      "normalExitLogObserved": true,
+      "closeMethod": "Escape and normal WM_CLOSE on the specifically owned private desktop after matching PID, process creation and executable; no forced kill",
+      "sourceHashesUnchanged": true,
+      "visibleFailureControls": [
+        {
+          "id": "",
+          "name": "保存项目 / 重试保存",
+          "enabled": true,
+          "type": "ControlType.MenuItem"
+        },
+        {
+          "id": "",
+          "name": "保存项目 / 重试保存",
+          "enabled": true,
+          "type": "ControlType.Text"
+        },
+        {
+          "id": "",
+          "name": "保存项目 / 重试保存",
+          "enabled": true,
+          "type": "ControlType.MenuItem"
+        },
+        {
+          "id": "",
+          "name": "保存项目 / 重试保存",
+          "enabled": true,
+          "type": "ControlType.Text"
+        },
+        {
+          "id": "",
+          "name": "保存项目 / 重试保存",
+          "enabled": true,
+          "type": "ControlType.MenuItem"
+        },
+        {
+          "id": "",
+          "name": "保存项目 / 重试保存",
+          "enabled": true,
+          "type": "ControlType.Text"
+        },
+        {
+          "id": "",
+          "name": "准备中",
+          "enabled": true,
+          "type": "ControlType.Text"
+        },
+        {
+          "id": "",
+          "name": "准备中",
+          "enabled": true,
+          "type": "ControlType.Text"
+        }
+      ],
+      "firstAttemptSaveMenuStillVisible": true,
+      "freshProcessResume": false
+    },
+    {
+      "case": "cancel02",
+      "result": "BLOCKED",
+      "failure": "UI Automation ElementNotEnabledException while collecting visible controls after requesting preparation",
+      "failureInventorySha256": "68b7f5bfe4c9163d0108e8e44987e42fcb267f22fceeaadd8450f12189dd8398",
+      "sampling": [
+        {
+          "phase": "cancel-samples",
+          "samples": 260,
+          "privatePeakBytes": 776208384,
+          "osPeakWorkingSetBytes": 733466624,
+          "sourceSha256": "72f23789b2d6a645cfb6d1a6bbf2b254a3f9e92ff8505a7c86b1f9b757018808",
+          "limitNotReached": true
+        },
+        {
+          "phase": "fresh-samples",
+          "samples": 758,
+          "privatePeakBytes": 872558592,
+          "osPeakWorkingSetBytes": 905510912,
+          "sourceSha256": "512143e14fb9f1522cebf54b8522c4e4e9a7ac234b98abec9866dfe6df436e94",
+          "limitNotReached": true
+        }
+      ],
+      "observedStopExportInvoked": false,
+      "retryInvoked": false,
+      "preparedWorkspace": {
+        "projects": 1,
+        "assets": 2,
+        "finalResults": 0
+      },
+      "normalExitLogObserved": true,
+      "closeMethod": "Escape and normal WM_CLOSE on the specifically owned private desktop after matching PID, process creation and executable; no forced kill",
+      "sourceHashesUnchanged": true,
+      "visibleFailureControls": [
+        {
+          "id": "",
+          "name": "准备中",
+          "enabled": true,
+          "type": "ControlType.Text"
+        },
+        {
+          "id": "",
+          "name": "准备中",
+          "enabled": true,
+          "type": "ControlType.Text"
+        }
+      ],
+      "firstAttemptSaveMenuStillVisible": false,
+      "freshProcessResume": true
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "width": 512,
+  "height": 47,
+  "stack": "tone",
+  "logicalProcessors": 2,
+  "currentWorkers": 4,
+  "outputPixelSha256": "A3C90878003E10394E3DCD248141151177DAE0AE662E1C86003507D51B17BE20",
+  "allOutputsEqual": true,
+  "accountedBefore": 0,
+  "accountedAfter": 0,
+  "peakPrivateBytes": 16371712,
+  "peakWorkingSetBytes": 41070592,
+  "osPeakWorkingSetBytes": 41177088,
+  "runtime": "10.0.12",
+  "core": "2.3.0\u002B8b11c26f1c0bae29ecd91e27576366e4bf979d75",
+  "measurements": [
+    {
+      "mode": "before",
+      "elapsedMs": 8.8961,
+      "totalAllocatedBytes": 413440,
+      "peakScratchAccountedBytes": 380928,
+      "pixelSha256": "A3C90878003E10394E3DCD248141151177DAE0AE662E1C86003507D51B17BE20"
+    },
+    {
+      "mode": "current",
+      "elapsedMs": 5.95,
+      "totalAllocatedBytes": 293664,
+      "peakScratchAccountedBytes": 208896,
+      "pixelSha256": "A3C90878003E10394E3DCD248141151177DAE0AE662E1C86003507D51B17BE20"
+    },
+    {
+      "mode": "current",
+      "elapsedMs": 5.3064,
+      "totalAllocatedBytes": 296240,
+      "peakScratchAccountedBytes": 208896,
+      "pixelSha256": "A3C90878003E10394E3DCD248141151177DAE0AE662E1C86003507D51B17BE20"
+    },
+    {
+      "mode": "before",
+      "elapsedMs": 8.3327,
+      "totalAllocatedBytes": 409504,
+      "peakScratchAccountedBytes": 380928,
+      "pixelSha256": "A3C90878003E10394E3DCD248141151177DAE0AE662E1C86003507D51B17BE20"
+    },
+    {
+      "mode": "before",
+      "elapsedMs": 8.401,
+      "totalAllocatedBytes": 413824,
+      "peakScratchAccountedBytes": 380928,
+      "pixelSha256": "A3C90878003E10394E3DCD248141151177DAE0AE662E1C86003507D51B17BE20"
+    },
+    {
+      "mode": "current",
+      "elapsedMs": 5.1895,
+      "totalAllocatedBytes": 276968,
+      "peakScratchAccountedBytes": 184320,
+      "pixelSha256": "A3C90878003E10394E3DCD248141151177DAE0AE662E1C86003507D51B17BE20"
+    }
+  ]
+}

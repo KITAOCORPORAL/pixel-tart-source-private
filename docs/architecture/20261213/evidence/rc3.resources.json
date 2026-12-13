@@ -1,0 +1,39 @@
+{
+  "fresh": {
+    "samples": 330,
+    "lastSec": 49.561,
+    "privateMiBMedian": 291.41,
+    "privateMiBPeak": 835.76,
+    "workingMiBPeak": 870.11,
+    "cpuSeconds": 41.5312,
+    "readMiB": 140.7,
+    "writeMiB": 3.68,
+    "firstUiInventoryMs": 5026.5
+  },
+  "grade": {
+    "samples": 1038,
+    "lastSec": 156.143,
+    "privateMiBMedian": 805.64,
+    "privateMiBPeak": 963.91,
+    "workingMiBPeak": 1017.41,
+    "cpuSeconds": 112.2812,
+    "readMiB": 2528.44,
+    "writeMiB": 530.01
+  },
+  "reopen": {
+    "samples": 438,
+    "lastSec": 65.783,
+    "privateMiBMedian": 765.08,
+    "privateMiBPeak": 786.02,
+    "workingMiBPeak": 805.75,
+    "cpuSeconds": 50.2812,
+    "readMiB": 712.08,
+    "writeMiB": 223.21
+  },
+  "systemGpu": {
+    "samples": 274,
+    "percentMedian": 2.0,
+    "percentMax": 44,
+    "vramMiBMax": 2211
+  }
+}

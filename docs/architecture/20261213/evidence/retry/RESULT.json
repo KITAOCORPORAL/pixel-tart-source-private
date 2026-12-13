@@ -1,0 +1,182 @@
+{
+  "status": "PASS",
+  "checks": {
+    "sameUploadIdentityAndBytes": true,
+    "onlyFirstUploadRejected": true,
+    "onePersistedServerAsset": true,
+    "repeatButtonDidNotDuplicateUpload": true,
+    "originalUnchanged": true,
+    "normalExitSameProcess": true,
+    "memoryWithin2GiB": true
+  },
+  "productVersion": "2.3.0+2f2d506b2a826087a6f5076669fa7aeb203a5108",
+  "exeSha256": "2d6ada0de7140bcc3d2fea79c1a3b162c44a5096154df49b22747d3a696b6335",
+  "phases": {
+    "import": {
+      "albumId": "d3fbb8c8-d9a2-4c96-bc91-899f06bac6f5",
+      "assetId": "4f2e9a87-11b0-45c8-ae31-38b0d5b5c19e",
+      "status": 3,
+      "lastErrorCode": null,
+      "cloudAssetIdPresent": false,
+      "sourceSha256": "c6e4eafeabc0993e8a7795e39213b4a6d9626bb95dfa870d17d290f376f7f713",
+      "sourceBytes": 15952,
+      "proxySha256": "0eb1bf914d17aeb55947757d34509afde0d4bab8e2a50ab6172ca454d4ccf472",
+      "serverAssetCount": 0,
+      "serverAssetIds": [],
+      "serverRevision": 0
+    },
+    "failed": {
+      "albumId": "d3fbb8c8-d9a2-4c96-bc91-899f06bac6f5",
+      "assetId": "4f2e9a87-11b0-45c8-ae31-38b0d5b5c19e",
+      "status": 4,
+      "lastErrorCode": "ServiceError",
+      "cloudAssetIdPresent": false,
+      "sourceSha256": "c6e4eafeabc0993e8a7795e39213b4a6d9626bb95dfa870d17d290f376f7f713",
+      "sourceBytes": 15952,
+      "proxySha256": "0eb1bf914d17aeb55947757d34509afde0d4bab8e2a50ab6172ca454d4ccf472",
+      "serverAssetCount": 0,
+      "serverAssetIds": [],
+      "serverRevision": 0
+    },
+    "retried": {
+      "albumId": "d3fbb8c8-d9a2-4c96-bc91-899f06bac6f5",
+      "assetId": "4f2e9a87-11b0-45c8-ae31-38b0d5b5c19e",
+      "status": 3,
+      "lastErrorCode": null,
+      "cloudAssetIdPresent": true,
+      "sourceSha256": "c6e4eafeabc0993e8a7795e39213b4a6d9626bb95dfa870d17d290f376f7f713",
+      "sourceBytes": 15952,
+      "proxySha256": "0eb1bf914d17aeb55947757d34509afde0d4bab8e2a50ab6172ca454d4ccf472",
+      "serverAssetCount": 1,
+      "serverAssetIds": [
+        "4f2e9a87-11b0-45c8-ae31-38b0d5b5c19e"
+      ],
+      "serverRevision": 1
+    },
+    "repeat": {
+      "albumId": "d3fbb8c8-d9a2-4c96-bc91-899f06bac6f5",
+      "assetId": "4f2e9a87-11b0-45c8-ae31-38b0d5b5c19e",
+      "status": 3,
+      "lastErrorCode": null,
+      "cloudAssetIdPresent": true,
+      "sourceSha256": "c6e4eafeabc0993e8a7795e39213b4a6d9626bb95dfa870d17d290f376f7f713",
+      "sourceBytes": 15952,
+      "proxySha256": "0eb1bf914d17aeb55947757d34509afde0d4bab8e2a50ab6172ca454d4ccf472",
+      "serverAssetCount": 1,
+      "serverAssetIds": [
+        "4f2e9a87-11b0-45c8-ae31-38b0d5b5c19e"
+      ],
+      "serverRevision": 1
+    }
+  },
+  "proxyUploadEvents": [
+    {
+      "attempt": 1,
+      "status": 503,
+      "forwarded": false,
+      "projectId": "d3fbb8c8-d9a2-4c96-bc91-899f06bac6f5",
+      "assetId": "4f2e9a87-11b0-45c8-ae31-38b0d5b5c19e",
+      "bodySha256": "0eb1bf914d17aeb55947757d34509afde0d4bab8e2a50ab6172ca454d4ccf472"
+    },
+    {
+      "attempt": 2,
+      "status": 200,
+      "forwarded": true,
+      "projectId": "d3fbb8c8-d9a2-4c96-bc91-899f06bac6f5",
+      "assetId": "4f2e9a87-11b0-45c8-ae31-38b0d5b5c19e",
+      "bodySha256": "0eb1bf914d17aeb55947757d34509afde0d4bab8e2a50ab6172ca454d4ccf472"
+    }
+  ],
+  "memory": {
+    "samples": 298,
+    "peakPrivateBytes": 323985408,
+    "peakWorkingSetBytes": 372854784,
+    "cpuSeconds": 16.84375,
+    "warning": false,
+    "limitBytes": 2147483648,
+    "forcedKill": false
+  },
+  "nativeStages": [
+    {
+      "stage": "01-workbench",
+      "status": "PASS"
+    },
+    {
+      "stage": "02-create-import",
+      "status": "PASS"
+    },
+    {
+      "stage": "03-first-upload-fails",
+      "status": "PASS"
+    },
+    {
+      "stage": "04-normal-button-retry",
+      "status": "PASS"
+    },
+    {
+      "stage": "05-repeat-idempotent",
+      "status": "PASS"
+    },
+    {
+      "stage": "06-normal-close",
+      "status": "PASS"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "01-workbench.png",
+      "sha256": "bc8902a7801418c98ee6741a2ccff154e5e00e8bcf70fb766f291f5d1aea5e6f"
+    },
+    {
+      "file": "02-create-import.png",
+      "sha256": "3efec0daea8a0590c2f4b762666cd2d8933f98dbaeac7467f6a20a35f8149e7d"
+    },
+    {
+      "file": "03-first-upload-fails.png",
+      "sha256": "8b119b1269120e24fe0c2e320d96d0e938ae03c2eabce32501cc6f4af9129dc1"
+    },
+    {
+      "file": "04-normal-button-retry.png",
+      "sha256": "fd53f92eaf12e39915d2f7a0f3d3fede4a395d90e439d6153de15f421813760f"
+    },
+    {
+      "file": "05-repeat-idempotent.png",
+      "sha256": "fd53f92eaf12e39915d2f7a0f3d3fede4a395d90e439d6153de15f421813760f"
+    }
+  ],
+  "limits": [
+    "One synthetic JPEG, one controlled 503 before backend commit, normal retry and repeat buttons; no production cloud or upload cancel claim.",
+    "No publish, client token, browser, real account or public link created. Private owner state remains only in isolated roots."
+  ],
+  "serviceExit": {
+    "owned": true,
+    "gracefulConsoleBreakRequested": true,
+    "exitCode": 0,
+    "retained": false,
+    "forcedKill": false
+  },
+  "visualReview": {
+    "status": "PASS",
+    "observed": [
+      "03-first-upload-fails.png: server confirmed 0, upload failed, normal retry button visible",
+      "04-normal-button-retry.png: server confirmed 1, asset service-confirmed, same single gradient image"
+    ],
+    "scope": "Viewed existing local screenshots, no browser or live computer operation."
+  },
+  "priorAttempts": [
+    {
+      "case": "retry-rc3-01",
+      "result": "BLOCKED",
+      "cause": "QA picker path was not normalized; upload not reached",
+      "productExitCode": 0,
+      "serviceExitCode": 0
+    },
+    {
+      "case": "retry-rc3-02",
+      "result": "BLOCKED",
+      "cause": "QA proxy initially rejected chunked JSON project creation; upload not reached",
+      "productExitCode": 0,
+      "serviceExitCode": 0
+    }
+  ]
+}

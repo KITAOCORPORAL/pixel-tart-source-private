@@ -1,0 +1,155 @@
+{
+  "status": "PASS",
+  "elapsedMs": 8085.0297,
+  "sourceCount": 6,
+  "outputs": [
+    {
+      "name": "A_1.jpg",
+      "bytes": 1375297,
+      "sha256": "0AF9C14AF306B59A4DA3A59D2D6E80F98F3B5D2E86A87AD67DA9955E52479D4D",
+      "width": 3880,
+      "height": 2608,
+      "bits": 24
+    },
+    {
+      "name": "A_2.jpg",
+      "bytes": 1375297,
+      "sha256": "0AF9C14AF306B59A4DA3A59D2D6E80F98F3B5D2E86A87AD67DA9955E52479D4D",
+      "width": 3880,
+      "height": 2608,
+      "bits": 24
+    },
+    {
+      "name": "A_3.jpg",
+      "bytes": 1375297,
+      "sha256": "0AF9C14AF306B59A4DA3A59D2D6E80F98F3B5D2E86A87AD67DA9955E52479D4D",
+      "width": 3880,
+      "height": 2608,
+      "bits": 24
+    },
+    {
+      "name": "B_1.jpg",
+      "bytes": 5435601,
+      "sha256": "0116A3E20F0C0EBEB0972C20F45D43EB177AC61843B41AB01554A9F1FD22120E",
+      "width": 4608,
+      "height": 3072,
+      "bits": 24
+    },
+    {
+      "name": "B_2.jpg",
+      "bytes": 5435601,
+      "sha256": "0116A3E20F0C0EBEB0972C20F45D43EB177AC61843B41AB01554A9F1FD22120E",
+      "width": 4608,
+      "height": 3072,
+      "bits": 24
+    },
+    {
+      "name": "B_3.jpg",
+      "bytes": 5435601,
+      "sha256": "0116A3E20F0C0EBEB0972C20F45D43EB177AC61843B41AB01554A9F1FD22120E",
+      "width": 4608,
+      "height": 3072,
+      "bits": 24
+    }
+  ],
+  "originalHashes": [
+    {
+      "name": "A_1.ARW",
+      "sha256": "E5737FC8DEBB5DDEA8D557DE050565F3516635E093D246450EA2B3D1A27947A3"
+    },
+    {
+      "name": "A_2.ARW",
+      "sha256": "E5737FC8DEBB5DDEA8D557DE050565F3516635E093D246450EA2B3D1A27947A3"
+    },
+    {
+      "name": "A_3.ARW",
+      "sha256": "E5737FC8DEBB5DDEA8D557DE050565F3516635E093D246450EA2B3D1A27947A3"
+    },
+    {
+      "name": "B_1.ARW",
+      "sha256": "5F1F9B5B7899D983042CA038E7718B4EF6BB9D0F54CE05C15B66BF86316C02DD"
+    },
+    {
+      "name": "B_2.ARW",
+      "sha256": "5F1F9B5B7899D983042CA038E7718B4EF6BB9D0F54CE05C15B66BF86316C02DD"
+    },
+    {
+      "name": "B_3.ARW",
+      "sha256": "5F1F9B5B7899D983042CA038E7718B4EF6BB9D0F54CE05C15B66BF86316C02DD"
+    }
+  ],
+  "scope": "Ordinary toolbox RAW to JPG, six independent file copies of two Sony RAW samples; not six different cameras",
+  "productSource": "03f2d0506722301cf874a66e9f8d8b9a79ddfc8b",
+  "productVersion": "2.3.0+03f2d0506722301cf874a66e9f8d8b9a79ddfc8b",
+  "exeSha256": "2b4cd53ef1957eb02f2ed1c467289d928fbccc68fa0dd070ceb7f974763f9f87",
+  "jpegQuality": 90,
+  "originalSize": true,
+  "sourcesUnchanged": true,
+  "outputsEqualRc3": true,
+  "task": {
+    "Id": "1dfee6f0-c8bc-4fd9-93d4-183537e82929",
+    "Type": "RawToJpeg",
+    "State": "Completed",
+    "Progress": 100.0,
+    "StartedAt": "2026-12-13T11:38:42.1771168+00:00",
+    "CompletedAt": "2026-12-13T11:38:45.5011079+00:00",
+    "ResultSummary": {
+      "Total": 6,
+      "Succeeded": 6,
+      "Failed": 0,
+      "Skipped": 0,
+      "Cancelled": 0,
+      "WaitingForAttention": 0,
+      "BytesProcessed": 0,
+      "BytesWritten": 20432694,
+      "IsPartial": false
+    }
+  },
+  "database": {
+    "integrity": "ok",
+    "foreignKeyViolations": 0
+  },
+  "close": {
+    "surfaceClose": "ShellEmergencyCloseButton",
+    "normalExit": true,
+    "exitCode": 0
+  },
+  "guard": {
+    "samples": 472,
+    "privatePeak": 720523264,
+    "wsPeak": 767168512,
+    "cpuSeconds": 39.125,
+    "totalMs": 29572.9198,
+    "stop": false,
+    "exited": true,
+    "exitCode": 0,
+    "limit": 2147483648
+  },
+  "load": {
+    "samples": 472,
+    "privateMiBMedian": 300.89453125,
+    "privateMiBPeak": 687.14453125,
+    "workingMiBPeak": 731.62890625,
+    "cpuSeconds": 39.125,
+    "samplingIntervalMs": 50,
+    "scope": "Process lifespan after first ordinary window ready until normal close, not only conversion. CPU cumulative across threads."
+  },
+  "noBrowserOrService": true,
+  "visualReview": {
+    "result": "PASS",
+    "observation": "Viewed actual after-convert.png; all six completed, original size, quality90, converted6 footer. Screenshot local only due isolated absolute path."
+  },
+  "sources": {
+    "RESULT.private.json": "8618c53b4a2af00b50b0d2094b131e4e37fd75f8517a143a11889079a3ff30bb",
+    "guard.json": "3871ac1b7f217e12ce2e20b2ed1f1b9eea81da78d5cb61d72b482e38a88f7d6b",
+    "guard-samples.jsonl": "4cd2ff6d519753b4a9a1eed4c01031d234cd94d94f44f4b497fcd00de775cf2c",
+    "close.json": "dc1353702cdaadbc3b33b9e86545d1a5be9d50d9491bc6370226f1fa256542dc",
+    "after-convert.png": "c9b575ac4844b447380068d7587cae482c597de6b641c98b9a0a4a73a37e5ec7"
+  },
+  "limitations": [
+    "One ordinary batch; two actual Sony samples in three independent copies each, not six camera types.",
+    "Timing includes UI observation and is not pure decode time; RC3/RC4 each one run, no broad speed regression claim.",
+    "Guard starts after first ordinary window ready; it is not the whole process startup peak.",
+    "No CPU peak curve, GPU or disk IO attribution in this small batch."
+  ]
+}

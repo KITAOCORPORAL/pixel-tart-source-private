@@ -1,0 +1,394 @@
+{
+  "sourceFiles": 886,
+  "sourceLines": 121204,
+  "byExtension": [
+    {
+      "extension": ".cs",
+      "files": 784,
+      "physicalLines": 111826
+    },
+    {
+      "extension": ".css",
+      "files": 2,
+      "physicalLines": 2
+    },
+    {
+      "extension": ".js",
+      "files": 2,
+      "physicalLines": 168
+    },
+    {
+      "extension": ".html",
+      "files": 2,
+      "physicalLines": 2
+    },
+    {
+      "extension": ".xaml",
+      "files": 95,
+      "physicalLines": 9117
+    },
+    {
+      "extension": ".cpp",
+      "files": 1,
+      "physicalLines": 89
+    }
+  ],
+  "csTokenStartLines": 86927,
+  "classes": 1024,
+  "interfaces": 169,
+  "records": 811,
+  "methods": 7153,
+  "topFiles": [
+    {
+      "Path": "src/RAWSelectionAssistant/ViewModels/MainViewModel.cs",
+      "Lines": 2987
+    },
+    {
+      "Path": "src/PixelTart.Modules.AssetLibrary/AssetLibraryP3AutomatedAcceptanceDriver.cs",
+      "Lines": 2602
+    },
+    {
+      "Path": "src/PixelTart.Modules.AssetLibrary/AssetLibraryViewModel.cs",
+      "Lines": 2201
+    },
+    {
+      "Path": "src/PixelTart.Modules.AssetLibrary/AssetLibraryViewModel.P2Browser.cs",
+      "Lines": 1894
+    },
+    {
+      "Path": "src/RAWSelectionAssistant.Core/Services/AssetLibrary/SqliteAssetLibraryRepository.P3.cs",
+      "Lines": 1829
+    },
+    {
+      "Path": "src/RAWSelectionAssistant/Services/PhysicalPointerDiagnosticSession.cs",
+      "Lines": 1720
+    },
+    {
+      "Path": "src/RAWSelectionAssistant/Services/AssetLibraryP3AutomatedAcceptanceController.cs",
+      "Lines": 1648
+    },
+    {
+      "Path": "src/RAWSelectionAssistant/MainWindow.AutomatedDpiAcceptance.cs",
+      "Lines": 1577
+    },
+    {
+      "Path": "src/RAWSelectionAssistant/ViewModels/TetherCaptureViewModel.cs",
+      "Lines": 1517
+    },
+    {
+      "Path": "src/RAWSelectionAssistant.Core/Services/AssetLibrary/SqliteAssetLibraryRepository.V15.cs",
+      "Lines": 1503
+    },
+    {
+      "Path": "src/RAWSelectionAssistant/Services/AssetLibraryP2AutomatedAcceptanceController.cs",
+      "Lines": 1467
+    },
+    {
+      "Path": "src/RAWSelectionAssistant/Services/AssetLibraryP1AutomatedAcceptanceController.cs",
+      "Lines": 1417
+    },
+    {
+      "Path": "src/RAWSelectionAssistant/MainWindow.xaml.cs",
+      "Lines": 1392
+    },
+    {
+      "Path": "src/RAWSelectionAssistant/ViewModels/TetherReferenceModeViewModel.cs",
+      "Lines": 1362
+    },
+    {
+      "Path": "src/PixelTart.Modules.AssetLibrary/AssetLibraryPage.xaml",
+      "Lines": 1309
+    },
+    {
+      "Path": "src/RAWSelectionAssistant/ViewModels/CalendarViewModels.cs",
+      "Lines": 1301
+    },
+    {
+      "Path": "src/PixelTart.Modules.AssetLibrary/AssetLibraryPage.cs",
+      "Lines": 1214
+    },
+    {
+      "Path": "src/RAWSelectionAssistant/ViewModels/BookingEditorViewModels.cs",
+      "Lines": 1149
+    },
+    {
+      "Path": "src/RAWSelectionAssistant/ViewModels/ReferenceColorWorkspaceViewModel.cs",
+      "Lines": 1140
+    },
+    {
+      "Path": "src/RAWSelectionAssistant/MainWindow.AssetLibraryP3AutomatedAcceptance.cs",
+      "Lines": 1126
+    }
+  ],
+  "topMethods": [
+    {
+      "Location": "src/RAWSelectionAssistant/App.xaml.cs:62 App.OnStartup",
+      "Lines": 400
+    },
+    {
+      "Location": "src/RAWSelectionAssistant.Core/Services/AssetLibrary/AssetLibrarySchema.cs:11 AssetLibrarySchema.EnsureAsync",
+      "Lines": 292
+    },
+    {
+      "Location": "src/RAWSelectionAssistant/ViewModels/MainViewModel.cs:120 MainViewModel..ctor",
+      "Lines": 176
+    },
+    {
+      "Location": "src/RAWSelectionAssistant.Core/Services/Database/SqliteShootBookingRepository.cs:59 SqliteShootBookingRepository.SaveAggregateInternalAsync",
+      "Lines": 152
+    },
+    {
+      "Location": "src/RAWSelectionAssistant/Services/PlanningSummaryDocument.cs:22 PlanningSummaryDocument.Create",
+      "Lines": 144
+    },
+    {
+      "Location": "src/RAWSelectionAssistant.Core/Services/Bookings/BookingDocumentWorkflowService.cs:75 BookingDocumentWorkflowService.CopyAndAssociateAsync",
+      "Lines": 133
+    },
+    {
+      "Location": "src/RAWSelectionAssistant.Core/Services/Database/InitialSchemaMigration.cs:10 InitialSchemaMigration.ApplyAsync",
+      "Lines": 133
+    },
+    {
+      "Location": "src/RAWSelectionAssistant.Core/Services/Bookings/ShootBookingService.cs:13 ShootBookingService.SaveAsync",
+      "Lines": 125
+    },
+    {
+      "Location": "src/RAWSelectionAssistant/Services/ColorStudioAcceptanceFixture.cs:205 ColorStudioAcceptanceFixture.PrepareScenarioAsync",
+      "Lines": 125
+    },
+    {
+      "Location": "src/RAWSelectionAssistant.Core/Services/OrganizeService.cs:150 OrganizeService.ExecuteAsync",
+      "Lines": 124
+    },
+    {
+      "Location": "src/RAWSelectionAssistant/Services/PlanningDocxAdapter.cs:14 PlanningDocxAdapter.Export",
+      "Lines": 118
+    },
+    {
+      "Location": "src/RAWSelectionAssistant.Core/Services/Database/CalendarSchemaMigration.cs:10 CalendarSchemaMigration.ApplyAsync",
+      "Lines": 116
+    },
+    {
+      "Location": "src/RAWSelectionAssistant.Core/Services/RawToJpeg/RawToJpegSafeConversionService.cs:100 RawToJpegSafeConversionService.ConvertItemAsync",
+      "Lines": 116
+    },
+    {
+      "Location": "src/RAWSelectionAssistant/Views/StudioToolPanel.cs:63 StudioToolPanel.Build",
+      "Lines": 115
+    },
+    {
+      "Location": "src/PixelTart.Modules.AssetLibrary/AssetLibraryViewModel.cs:1032 AssetLibraryViewModel.RefreshAsync",
+      "Lines": 112
+    },
+    {
+      "Location": "src/RAWSelectionAssistant/ViewModels/CalendarViewModels.cs:72 WorkCalendarViewModel..ctor",
+      "Lines": 111
+    },
+    {
+      "Location": "src/RAWSelectionAssistant/ViewModels/TetherCaptureViewModel.cs:144 TetherCaptureViewModel..ctor",
+      "Lines": 111
+    },
+    {
+      "Location": "src/RAWSelectionAssistant/ViewModels/ReferenceColorWorkspaceViewModel.cs:228 ReferenceColorWorkspaceViewModel..ctor",
+      "Lines": 110
+    },
+    {
+      "Location": "src/RAWSelectionAssistant/ViewModels/TetherReferenceModeViewModel.cs:1145 TetherReferenceModeViewModel.RenderAsync",
+      "Lines": 109
+    },
+    {
+      "Location": "src/RAWSelectionAssistant.Core/Services/RawToJpeg/LibRawDecoder.cs:104 LibRawDecoder.DecodeCore",
+      "Lines": 108
+    },
+    {
+      "Location": "src/RAWSelectionAssistant/ViewModels/ReferenceColorWorkspaceViewModel.Session.cs:133 ReferenceColorWorkspaceViewModel.LoadSessionCoreAsync",
+      "Lines": 108
+    },
+    {
+      "Location": "src/RAWSelectionAssistant.Core/Services/BatchCompression/BatchCompressionSafeService.cs:108 BatchCompressionSafeService.CompressItemAsync",
+      "Lines": 106
+    },
+    {
+      "Location": "src/RAWSelectionAssistant.Core/Services/Database/BusinessSchemaMigration.cs:10 BusinessSchemaMigration.ApplyAsync",
+      "Lines": 104
+    },
+    {
+      "Location": "src/PixelTart.Modules.AssetLibrary/AssetLibraryViewModel.P2Browser.cs:1330 AssetLibraryViewModel.RefreshP2InspectorAsync",
+      "Lines": 102
+    },
+    {
+      "Location": "src/RAWSelectionAssistant/ViewModels/ReferenceColorWorkspaceViewModel.cs:125 ReferenceColorWorkspaceViewModel.PreparePublishingAsync",
+      "Lines": 102
+    }
+  ],
+  "projects": {
+    "Guangjing.BrowserCapture.NativeHost": [
+      "PixelTart.BrowserCapture.Contracts"
+    ],
+    "Guangjing.Schedule.Server": [
+      "RAWSelectionAssistant.Core"
+    ],
+    "PixelTart.BrowserCapture.Contracts": [],
+    "PixelTart.Kernel": [],
+    "PixelTart.MatchV4.Dx12": [
+      "RAWSelectionAssistant.Core"
+    ],
+    "PixelTart.Modules.AssetLibrary": [
+      "PixelTart.Kernel",
+      "RAWSelectionAssistant.Core"
+    ],
+    "PixelTart.Modules.OnlineSelection": [
+      "PixelTart.Kernel"
+    ],
+    "PixelTart.Modules.RawTool": [
+      "PixelTart.Kernel",
+      "RAWSelectionAssistant.Core"
+    ],
+    "PixelTart.SelectionApi.Contracts": [],
+    "PixelTart.SelectionApi.Server": [
+      "PixelTart.SelectionApi.Contracts"
+    ],
+    "PixelTart.SelectionApi.Skeleton": [
+      "PixelTart.SelectionApi.Contracts"
+    ],
+    "RAWSelectionAssistant.Core": [],
+    "RAWSelectionAssistant": [
+      "PixelTart.BrowserCapture.Contracts",
+      "PixelTart.Kernel",
+      "PixelTart.MatchV4.Dx12",
+      "PixelTart.Modules.AssetLibrary",
+      "PixelTart.Modules.OnlineSelection",
+      "PixelTart.Modules.RawTool",
+      "PixelTart.SelectionApi.Contracts",
+      "RAWSelectionAssistant.Core"
+    ]
+  },
+  "cycles": [],
+  "flagCounts": {
+    "task-ownership": 2,
+    "empty-catch": 201,
+    "sync-io": 248,
+    "ownership-review": 63,
+    "wait": 15,
+    "lambda-subscription": 474,
+    "loop-query": 83,
+    "long-method": 26,
+    "result-member": 20,
+    "dynamic-callback": 4
+  },
+  "duplicateBodies": [
+    [
+      "src/PixelTart.Modules.AssetLibrary/AssetLibraryPage.cs:166 AssetLibraryPage.DisposeAsync",
+      "src/PixelTart.Modules.AssetLibrary/AssetLibraryViewModel.cs:2081 AssetLibraryViewModel.DisposeAsync",
+      "src/PixelTart.Modules.AssetLibrary/AssetLibraryWorkspaceHost.cs:489 AssetLibraryWorkspaceHost.DisposeAsync"
+    ]
+  ],
+  "singleMentionNoXaml": [
+    "src/PixelTart.Modules.AssetLibrary/AssetLibraryPage.cs:270 AssetLibraryPage.TagFilter_Click",
+    "src/PixelTart.Modules.AssetLibrary/AssetLibraryPage.cs:275 AssetLibraryPage.RatingFilter_Click",
+    "src/PixelTart.Modules.AssetLibrary/AssetLibraryPage.cs:280 AssetLibraryPage.DateFilter_Click",
+    "src/PixelTart.Modules.AssetLibrary/AssetLibraryPage.cs:949 AssetLibraryPage.FindSimilarPaletteMenu_Click",
+    "src/PixelTart.Modules.AssetLibrary/AssetLibraryPage.cs:961 AssetLibraryPage.AnalyzeVisualMenu_Click",
+    "src/PixelTart.Modules.AssetLibrary/FreeCanvas/FreeCanvasView.cs:193 FreeCanvasView.ShowLayers",
+    "src/RAWSelectionAssistant.Core/Services/AssetLibrary/SqliteAssetLibraryRepository.P3.cs:1579 SqliteAssetLibraryRepository.CountP3SelectionRelationshipsAsync",
+    "src/RAWSelectionAssistant.Core/Services/AssetLibrary/SqliteAssetLibraryRepository.P3.cs:1638 SqliteAssetLibraryRepository.P3SnapshotsEqual",
+    "src/RAWSelectionAssistant.Core/Services/AssetLibrary/SqliteAssetLibraryRepository.V15.cs:634 SqliteAssetLibraryRepository.IsAfterQueryCursor",
+    "src/RAWSelectionAssistant.Core/Services/AssetLibrary/SqliteAssetLibraryRepository.V15.cs:1046 SqliteAssetLibraryRepository.RegisterPersistentUndoAsync",
+    "src/RAWSelectionAssistant.Core/Services/AssetLibrary/SqliteAssetLibraryRepository.V15.cs:1411 SqliteAssetLibraryRepository.ReadPersistedUndoAsync",
+    "src/RAWSelectionAssistant.Core/Services/AssetLibrary/SqliteAssetLibraryRepository.V15.cs:1423 SqliteAssetLibraryRepository.MarkUndoCompletedAsync",
+    "src/RAWSelectionAssistant.Core/Services/AssetLibrary/SqliteAssetLibraryRepository.V15.cs:1429 SqliteAssetLibraryRepository.DispatchPersistentUndoAsync",
+    "src/RAWSelectionAssistant.Core/Services/AssetLibrary/SqliteAssetLibraryRepository.cs:797 SqliteAssetLibraryRepository.ReadTagByIdAsync",
+    "src/RAWSelectionAssistant.Core/Services/AssetLibrary/SqliteAssetLibraryRepository.cs:834 SqliteAssetLibraryRepository.UpdateAssetMetadataInternalAsync",
+    "src/RAWSelectionAssistant/MainWindow.xaml.cs:815 MainWindow.TutorialExitButton_Click",
+    "src/RAWSelectionAssistant/ViewModels/MainViewModel.cs:1803 MainViewModel.CaptureNormalWorkspace",
+    "src/RAWSelectionAssistant/ViewModels/ReferenceColorWorkspaceViewModel.cs:976 ReferenceColorWorkspaceViewModel.EncodeJpeg",
+    "src/RAWSelectionAssistant/Views/PhotoGradePageView.FilmResources.cs:7 PhotoGradePageView.RenderFilmFrames",
+    "src/RAWSelectionAssistant/Views/PhotoGradePageView.R53.cs:101 PhotoGradePageView.R53ParameterCategory",
+    "src/RAWSelectionAssistant/Views/PhotoGradePageView.xaml.cs:158 PhotoGradePageView.ShowVariants",
+    "src/RAWSelectionAssistant/Views/PlanningCenterView.Resources.cs:58 PlanningCenterView.DrawPlanningLights",
+    "src/RAWSelectionAssistant/Views/PlanningCenterView.xaml.cs:81 PlanningCenterView.DocumentFormattingToolbar",
+    "src/RAWSelectionAssistant/Views/ReferenceColorWorkspaceView.xaml.cs:176 ReferenceColorWorkspaceView.OnPreviewCanvasMouseDoubleClick",
+    "src/RAWSelectionAssistant/Views/StudioViewingTableView.cs:23 StudioViewingTableView.UpdateLight"
+  ],
+  "census": [
+    {
+      "area": "root",
+      "tracked": 76,
+      "cs": 0,
+      "projects": 0
+    },
+    {
+      "area": "artifacts",
+      "tracked": 1027,
+      "cs": 0,
+      "projects": 0
+    },
+    {
+      "area": "build",
+      "tracked": 1,
+      "cs": 0,
+      "projects": 0
+    },
+    {
+      "area": "docs",
+      "tracked": 6392,
+      "cs": 35,
+      "projects": 22
+    },
+    {
+      "area": "extensions",
+      "tracked": 16,
+      "cs": 0,
+      "projects": 0
+    },
+    {
+      "area": "installer",
+      "tracked": 2,
+      "cs": 0,
+      "projects": 0
+    },
+    {
+      "area": "prototypes",
+      "tracked": 20,
+      "cs": 0,
+      "projects": 0
+    },
+    {
+      "area": "reports",
+      "tracked": 3,
+      "cs": 0,
+      "projects": 0
+    },
+    {
+      "area": "scripts",
+      "tracked": 6,
+      "cs": 0,
+      "projects": 0
+    },
+    {
+      "area": "src",
+      "tracked": 958,
+      "cs": 784,
+      "projects": 13
+    },
+    {
+      "area": "tests",
+      "tracked": 593,
+      "cs": 538,
+      "projects": 7
+    },
+    {
+      "area": "tools",
+      "tracked": 633,
+      "cs": 88,
+      "projects": 53
+    },
+    {
+      "area": "ui-review",
+      "tracked": 10,
+      "cs": 0,
+      "projects": 0
+    }
+  ]
+}

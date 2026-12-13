@@ -1,0 +1,269 @@
+{
+  "productSource": "03f2d0506722301cf874a66e9f8d8b9a79ddfc8b",
+  "origin": "Release test DLL, three independent processes. Repository synthetic fixtures only. Does not replace full-run outcomes.",
+  "runs": [
+    {
+      "run": "image-check-rc4/ColorToolsFilmWorkflowTests.WideToolsMaskUndoVariantResourceDraftFilmAndPublishing/run.trx",
+      "sha256": "15b179bd78af0e8171e21ffe6a5c9cf85002e06b9e37c9f3a441e1cccdee911b",
+      "method": "WideToolsMaskUndoVariantResourceDraftFilmAndPublishing",
+      "outcome": "Failed",
+      "duration": "00:00:00.1933807"
+    },
+    {
+      "run": "image-check-rc4/DarkroomPixelABTests.FixedInputPreviewAndEncodedPixels/run.trx",
+      "sha256": "c03e1c1c4f49843fc88a2343fe4995d7fe1094021fa86143974c6c4156ac81f9",
+      "method": "FixedInputPreviewAndEncodedPixels",
+      "outcome": "Passed",
+      "duration": "00:00:01.0811748"
+    },
+    {
+      "run": "image-check-rc4/V3NumericalStageTests.ExtractNativeColorAndOrientationStages/run.trx",
+      "sha256": "8640c86442ac83039e95f4af7f1256be8382e6aa954ad1da402319284c0287a3",
+      "method": "ExtractNativeColorAndOrientationStages",
+      "outcome": "Passed",
+      "duration": "00:00:00.2395322"
+    }
+  ],
+  "blocked": "IndependentProcessWideToolsAndFilmReopen: no preceding workflow files",
+  "failure": "WideToolsMaskUndoVariantResourceDraftFilmAndPublishing: vm.Editor.LinearDocumentEditing false after Display P3 fixture load. Managed variant creation method body is behind WHOLE_APP_DIAGNOSTIC.",
+  "fixtureCount": 16,
+  "stagesSha256": "2e904decc5a74de225f6caf205ec562006fa42c2fa363989a04286f69f43013b",
+  "stages": [
+    {
+      "name": "cb-ac3-420",
+      "sourceSha256": "4CD2E6F1BF92DC4E405BE67D90B42BD58314472BB15AF1C39F989EE8035DD48A",
+      "width": 1024,
+      "height": 16,
+      "orientation": 1,
+      "orientedWidth": 1024,
+      "orientedHeight": 16,
+      "profileCount": 0,
+      "nativeHash": "14B96205AB95449014B0A1E159B7887EA80E8E697BFE40E3293FE4B151C02A41",
+      "iccHash": "14B96205AB95449014B0A1E159B7887EA80E8E697BFE40E3293FE4B151C02A41",
+      "orientedHash": "14B96205AB95449014B0A1E159B7887EA80E8E697BFE40E3293FE4B151C02A41"
+    },
+    {
+      "name": "checker-0",
+      "sourceSha256": "E5B3ECE2A531C36FF9CB864B048F185CC37DCB1E9E9F95818A2662402894124B",
+      "width": 512,
+      "height": 384,
+      "orientation": 1,
+      "orientedWidth": 512,
+      "orientedHeight": 384,
+      "profileCount": 0,
+      "nativeHash": "C9990F31B62D1C20F07545C977C1E506188A5C2C085DFA291D833D1AE032C5B9",
+      "iccHash": "C9990F31B62D1C20F07545C977C1E506188A5C2C085DFA291D833D1AE032C5B9",
+      "orientedHash": "C9990F31B62D1C20F07545C977C1E506188A5C2C085DFA291D833D1AE032C5B9"
+    },
+    {
+      "name": "checker-2",
+      "sourceSha256": "2755D933A2864FEA32684B68C096B3AFE678898E27A0E78E4093B87AC98B138A",
+      "width": 512,
+      "height": 384,
+      "orientation": 1,
+      "orientedWidth": 512,
+      "orientedHeight": 384,
+      "profileCount": 0,
+      "nativeHash": "5EC43A44DB00847FEA9CC0B7572AAB228ECEB8E548A77F9B3BB5ED82191FE00F",
+      "iccHash": "5EC43A44DB00847FEA9CC0B7572AAB228ECEB8E548A77F9B3BB5ED82191FE00F",
+      "orientedHash": "5EC43A44DB00847FEA9CC0B7572AAB228ECEB8E548A77F9B3BB5ED82191FE00F"
+    },
+    {
+      "name": "chroma-0",
+      "sourceSha256": "8450E48ADA817837265BA2E5BD53F082CA367FCDE26CF1B8609B63FF7C4637FC",
+      "width": 512,
+      "height": 384,
+      "orientation": 1,
+      "orientedWidth": 512,
+      "orientedHeight": 384,
+      "profileCount": 0,
+      "nativeHash": "6A8C19208BF0C180E790C582F0D7DD5FFBF137A241A576B5AD2AB62070D4B4A6",
+      "iccHash": "6A8C19208BF0C180E790C582F0D7DD5FFBF137A241A576B5AD2AB62070D4B4A6",
+      "orientedHash": "6A8C19208BF0C180E790C582F0D7DD5FFBF137A241A576B5AD2AB62070D4B4A6"
+    },
+    {
+      "name": "chroma-2",
+      "sourceSha256": "8EE34DE1BFBDF27BCBC2E0E4E8E94CBACE45A34AFF04925DB4DDA6BACEC3F6B7",
+      "width": 512,
+      "height": 384,
+      "orientation": 1,
+      "orientedWidth": 512,
+      "orientedHeight": 384,
+      "profileCount": 0,
+      "nativeHash": "4EC76DD5A196449EFF141D6EC38F5BD00FDCC9A27FF2BE4193F918C1322EE1C4",
+      "iccHash": "4EC76DD5A196449EFF141D6EC38F5BD00FDCC9A27FF2BE4193F918C1322EE1C4",
+      "orientedHash": "4EC76DD5A196449EFF141D6EC38F5BD00FDCC9A27FF2BE4193F918C1322EE1C4"
+    },
+    {
+      "name": "cr-ac1-420",
+      "sourceSha256": "9F9DE5DF0FB07EAE9E176B3854F05865B2090B7EA765BDA16F29150B20C9389F",
+      "width": 1024,
+      "height": 16,
+      "orientation": 1,
+      "orientedWidth": 1024,
+      "orientedHeight": 16,
+      "profileCount": 0,
+      "nativeHash": "0BFD035C0175156BEC2F076CEDB75F2AB596A3A8EF7557F171BBA4924D187A2D",
+      "iccHash": "0BFD035C0175156BEC2F076CEDB75F2AB596A3A8EF7557F171BBA4924D187A2D",
+      "orientedHash": "0BFD035C0175156BEC2F076CEDB75F2AB596A3A8EF7557F171BBA4924D187A2D"
+    },
+    {
+      "name": "dc-444",
+      "sourceSha256": "DB50250A98F8AFFF9758F526972D129DEE0B0C77987D374F13E8847C86BDC754",
+      "width": 1024,
+      "height": 16,
+      "orientation": 1,
+      "orientedWidth": 1024,
+      "orientedHeight": 16,
+      "profileCount": 0,
+      "nativeHash": "148DEE3E8F139487270598699B09F700A00AD8626EC9846A1FCF89F3B947634D",
+      "iccHash": "148DEE3E8F139487270598699B09F700A00AD8626EC9846A1FCF89F3B947634D",
+      "orientedHash": "148DEE3E8F139487270598699B09F700A00AD8626EC9846A1FCF89F3B947634D"
+    },
+    {
+      "name": "hold-cb-ac3-64",
+      "sourceSha256": "9548AD86F0CBD9928D57EC519723B3802D4634080371106A6384BE78FD258A98",
+      "width": 1024,
+      "height": 16,
+      "orientation": 1,
+      "orientedWidth": 1024,
+      "orientedHeight": 16,
+      "profileCount": 0,
+      "nativeHash": "0E463221A3B3A6A74B45F9D69165B8C80DF334C06469C5CA239E307842611454",
+      "iccHash": "0E463221A3B3A6A74B45F9D69165B8C80DF334C06469C5CA239E307842611454",
+      "orientedHash": "0E463221A3B3A6A74B45F9D69165B8C80DF334C06469C5CA239E307842611454"
+    },
+    {
+      "name": "hold-icc-dark-grid",
+      "sourceSha256": "86B55D92D8E13CBB65B3C73C6B9850E9EBCE52EE6D4354ABE0AAAE4436D34550",
+      "width": 17,
+      "height": 23,
+      "orientation": 1,
+      "orientedWidth": 17,
+      "orientedHeight": 23,
+      "profileCount": 1,
+      "nativeHash": "E52D0A8EEF46B521CC000BE79E645A7B58CE924BF2D266C4E72D457F72811CC4",
+      "iccHash": "6EDA39A9056A1AD0151072478A2E7CC5663556A5B646E96C7F451AED40D64A6D",
+      "orientedHash": "6EDA39A9056A1AD0151072478A2E7CC5663556A5B646E96C7F451AED40D64A6D"
+    },
+    {
+      "name": "hold-icc-rotated",
+      "sourceSha256": "62B472508ABAE35BA467FBC40BA6E46959F2DF717A43CEF09F098D7C35A3EDFE",
+      "width": 23,
+      "height": 17,
+      "orientation": 6,
+      "orientedWidth": 17,
+      "orientedHeight": 23,
+      "profileCount": 1,
+      "nativeHash": "AFB2E82EC559F0D1C397AF1CD8B802C4BAD2B0493E864D56F55BBC14DC64BCE0",
+      "iccHash": "A640E63971B646701CAA0753866DD90E2301FD7916CFC43B66AEEC14A8274F91",
+      "orientedHash": "1705395E9DF7F5546B279C9500013AA5D1A71275357D1FDBBD7954A0CB97D617"
+    },
+    {
+      "name": "hold-y-ac3-96",
+      "sourceSha256": "5C5F1D5F072A2ADDA961CF976D68A712D52DAEFF9DD2109928D587DB15B3BBEE",
+      "width": 1024,
+      "height": 16,
+      "orientation": 1,
+      "orientedWidth": 1024,
+      "orientedHeight": 16,
+      "profileCount": 0,
+      "nativeHash": "D900DD19473B1F10DEA24C2AC177D35D625F71235BF1DC9291D41BF22C1D47F5",
+      "iccHash": "D900DD19473B1F10DEA24C2AC177D35D625F71235BF1DC9291D41BF22C1D47F5",
+      "orientedHash": "D900DD19473B1F10DEA24C2AC177D35D625F71235BF1DC9291D41BF22C1D47F5"
+    },
+    {
+      "name": "icc-ramps",
+      "sourceSha256": "331C255E5968E521AB3D975B4C59E29CA8778F463D605B47E893F53F4C00BA54",
+      "width": 256,
+      "height": 8,
+      "orientation": 1,
+      "orientedWidth": 256,
+      "orientedHeight": 8,
+      "profileCount": 1,
+      "nativeHash": "576357D28BCD9DB9DCF68E35C7B260E512457E5AAF1E1D0EB5BB15A2404E0D31",
+      "iccHash": "4F0A30551E913D72717759BE71E0A7AC7A9C7E7297C18F1492511DC98E79070C",
+      "orientedHash": "4F0A30551E913D72717759BE71E0A7AC7A9C7E7297C18F1492511DC98E79070C"
+    },
+    {
+      "name": "neutral-0",
+      "sourceSha256": "F2D657A3C670C1D955DB1B1CADBF29D26FF4B602B08B3F52A9663B2BB358B869",
+      "width": 512,
+      "height": 384,
+      "orientation": 1,
+      "orientedWidth": 512,
+      "orientedHeight": 384,
+      "profileCount": 0,
+      "nativeHash": "6E30FD36B5067F2B391682081F67ED2EE287796BBE684BD08319AA9CF94B914D",
+      "iccHash": "6E30FD36B5067F2B391682081F67ED2EE287796BBE684BD08319AA9CF94B914D",
+      "orientedHash": "6E30FD36B5067F2B391682081F67ED2EE287796BBE684BD08319AA9CF94B914D"
+    },
+    {
+      "name": "neutral-2",
+      "sourceSha256": "722EE89290490972A01C7230ABAEEE7257753FB40791CFE2498A13EA66DD96E5",
+      "width": 512,
+      "height": 384,
+      "orientation": 1,
+      "orientedWidth": 512,
+      "orientedHeight": 384,
+      "profileCount": 0,
+      "nativeHash": "68B652C7A2A02717A9353CB2CE914A5BD249CB0CE091E035DDBCA75F7840447C",
+      "iccHash": "68B652C7A2A02717A9353CB2CE914A5BD249CB0CE091E035DDBCA75F7840447C",
+      "orientedHash": "68B652C7A2A02717A9353CB2CE914A5BD249CB0CE091E035DDBCA75F7840447C"
+    },
+    {
+      "name": "y-ac1-444",
+      "sourceSha256": "75473766E1D4EC269D2B7E3270FF3231E0FAB8B699E1E55BDFBABB79A0D6939B",
+      "width": 1024,
+      "height": 16,
+      "orientation": 1,
+      "orientedWidth": 1024,
+      "orientedHeight": 16,
+      "profileCount": 0,
+      "nativeHash": "4E433CEA46119FA8E7ABD7E01355CAEBC82EB61113D5F29B5B0F4590DD7C49A1",
+      "iccHash": "4E433CEA46119FA8E7ABD7E01355CAEBC82EB61113D5F29B5B0F4590DD7C49A1",
+      "orientedHash": "4E433CEA46119FA8E7ABD7E01355CAEBC82EB61113D5F29B5B0F4590DD7C49A1"
+    },
+    {
+      "name": "y-ac3-444",
+      "sourceSha256": "351DAA77B463C99ABEEB8DC70386F07398327823E5D714381BEC05985C3F8903",
+      "width": 1024,
+      "height": 16,
+      "orientation": 1,
+      "orientedWidth": 1024,
+      "orientedHeight": 16,
+      "profileCount": 0,
+      "nativeHash": "0A489E6FAAA7BD08DEC229D7B2E464C15928F769051B5DAAC0BD4E0050FA0D00",
+      "iccHash": "0A489E6FAAA7BD08DEC229D7B2E464C15928F769051B5DAAC0BD4E0050FA0D00",
+      "orientedHash": "0A489E6FAAA7BD08DEC229D7B2E464C15928F769051B5DAAC0BD4E0050FA0D00"
+    }
+  ],
+  "pixelAbSha256": "bc6f03010998bdab55e3c00e4ee3b39c0a1ec5e1f03c839afd7d964bc4026da1",
+  "pixelAb": {
+    "sourceHash": "007F405488C1BE6286EB6B75B9531484BF607CCECEA3DF7813F7C90797085C27",
+    "preview": "D765934399AD8A062DEFCF84FEA879BFCE66D6A9E3AE767F08FCAC56BCE1BD0C",
+    "records": [
+      {
+        "format": "Png",
+        "PixelWidth": 107,
+        "PixelHeight": 130,
+        "pixelHash": "782368324797647C0DBF96C27845065E023FA494EF8A74F5991AF46A9A5CD877",
+        "fileHash": "4476658E7CE123582844D6B160C205E117236C0F2AEC3C11E8EAAA6570FE106C"
+      },
+      {
+        "format": "Tiff",
+        "PixelWidth": 107,
+        "PixelHeight": 130,
+        "pixelHash": "782368324797647C0DBF96C27845065E023FA494EF8A74F5991AF46A9A5CD877",
+        "fileHash": "ED56E096276FB4D780DDD7A73186C86B23C6CA3C276159944D711D535AB9D25B"
+      },
+      {
+        "format": "Jpeg",
+        "PixelWidth": 107,
+        "PixelHeight": 130,
+        "pixelHash": "F9A82F246E5E03E7C03C5CEACE7D0884FD7475DAA63D4F9E966955317AA9A144",
+        "fileHash": "F5038F0A1BFE8A08A5F368D782D08B3381BF7BB1A27DCD41053B59078CD42329"
+      }
+    ]
+  }
+}

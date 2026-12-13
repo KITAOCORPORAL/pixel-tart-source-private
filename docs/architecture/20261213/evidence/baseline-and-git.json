@@ -1,0 +1,49 @@
+{
+  "scope": "Inventory at the product checkpoint. Later documentation-only HEAD is not part of this package.",
+  "initialWorktrees": 51,
+  "initialLocalBranches": 51,
+  "initialDirty": 5,
+  "initialUnpublishedCommits": 8,
+  "unpublishedOtherCommitPrefixes": [
+    "45f9b93b8c46",
+    "9f2857a7cb2f",
+    "b3e96db46192",
+    "8bfd12d4f9ac",
+    "c4286287c7e7",
+    "b661338510a6",
+    "90c11a9c6182",
+    "f76cc764427c"
+  ],
+  "worktreesAfter": 52,
+  "localBranchesAfter": 52,
+  "originProductCheckpoint": {
+    "architecture/guangjing-core-20261213": "03f2d0506722301cf874a66e9f8d8b9a79ddfc8b",
+    "feature/home-selection-delivery-20261212": "53bdddd1f531220d3b9b6f882f3393492fb2c7a4",
+    "feature/company-raw-darkroom-20261211": "5f58a48bc8a0a573bdf7765ba7a49428f4098162",
+    "review/planning-field-laptop-20261210": "7235e646f61a9027e1cd17b1c6693d020ba58811"
+  },
+  "basePlanningCommon": "baa1de690afb6215c6e25ca3d16880afab4caa1a",
+  "baseVsPlanning": [
+    83,
+    43
+  ],
+  "lastHomeSource": "8b11c26f1c0bae29ecd91e27576366e4bf979d75",
+  "commits": [
+    "aafc277a61e41eab467091e1975f8d3b078e206b",
+    "fd970a86be6fac5ca9e835267fbc178052e11e0f",
+    "a1a2702bde9545f55945a9c4f261c72a7c0c1b40",
+    "ab16fd74d93128566253000e1397d5d3b1994b83",
+    "a7805501725735b2cd393aefd22691744a9645ed",
+    "206f018b5c84dab741a3e0f9eca7baa62832f2a2",
+    "2f2d506b2a826087a6f5076669fa7aeb203a5108",
+    "fa749e6e49d1571614121e44e917e9f4d3ddaa9f",
+    "03f2d0506722301cf874a66e9f8d8b9a79ddfc8b"
+  ],
+  "localEvidenceSha256": {
+    "worktrees.json": "0e9f2c33b007faaa0098890bba26b5eff9601e96f86c97d01050424ce042d6dd",
+    "branches-before.txt": "dd872f0ded531a5bd822ac6e81052d9c861cb77fac29b9833a50d7f4c01780e1",
+    "unpushed-before.txt": "3e3c963585d695fd33fe08a6d6dcb334f3884659e61f9dc103377174fa8311d9",
+    "worktrees-before.txt": "f26ae2b7115c8c7b7ee05289562135e387e1cd820a875d611092a486ede012ce"
+  },
+  "guard": "No existing worktree reset, branch merge, force push or user database migration. Initial inventory covers this host only."
+}
