@@ -5,7 +5,8 @@ import json
 import sqlite3
 from pathlib import Path
 
-p=argparse.ArgumentParser();p.add_argument('--case',required=True,type=Path);p.add_argument('--output',required=True,type=Path);p.add_argument('--repaired',action='store_true');a=p.parse_args();root=a.case.resolve()
+p=argparse.ArgumentParser();p.add_argument('--case',required=True,type=Path);p.add_argument('--output',required=True,type=Path);p.add_argument('--repaired',action='store_true');p.add_argument('--package',type=Path,default=Path(__file__).resolve().parents[1]/'package.json');a=p.parse_args();root=a.case.resolve()
+if a.output.exists():raise FileExistsError('Never overwrite previous evidence')
 def load(name):return json.loads((root/name).read_text(encoding='utf-8-sig'))
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 report={'status':'PARTIAL','scope':'Ordinary final Windows Release on private non-input desktop, one generated synthetic JPEG with chunked first half, an open writer then delayed second half only after process exit. No product/test/database writes or forced process termination.','checks':{}}
@@ -35,7 +36,7 @@ try:
  report['defect']='After normal close during Probing and a fully completed source, the original receipt stays Probing/Pending. Review displays SOURCE_NOT_STABLE failure and disables single retry. Full alternate recovery routes were not verified.'
  report['unverified']='Advanced ImportExisting/reconcile recovery was not completed; no claim that every possible recovery route is unavailable. No RAW, large transfer, disk full, forced crash or close-cancel tested.'
  if a.repaired:
-  package=json.loads((Path(__file__).resolve().parents[1]/'package.json').read_text(encoding='utf-8-sig'));report['packageSourceCommit']=package['sourceCommit'];checks['matchesActualPublishedPackage']=report['exeSha256']==package['binarySha256']['KitaoPhotoSelector.exe']
+  package=json.loads(a.package.read_text(encoding='utf-8-sig'));report['packageSourceCommit']=package['sourceCommit'];checks['matchesActualPublishedPackage']=report['exeSha256']==package['binarySha256']['KitaoPhotoSelector.exe'];checks['versionContainsPackageCommit']=package['sourceCommit']in report['productVersion']
   checks['allEightRepairStages']=len(stages)==8 and all(r['status']=='PASS'for r in stages)
   checks['normalRepairedExit']=exit['exited']and exit['exitCode']==0
   checks['sameSingleReceiptReadyAndFiled']=len(rows)==1 and rows[0]['StabilityState']=='Stable'and rows[0]['ProcessingState']=='Ready'and links==ops==1

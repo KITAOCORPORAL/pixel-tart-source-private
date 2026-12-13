@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "scope": "Ordinary final Windows UI scan then normal root close; 20001 independent paths sharing one synthetic 640x480 JPEG content. Read-only SQL observer proved task Running before close. Not portable AssetLibrary scan, RAW load, physical mouse, or completed large-library throughput.",
+  "checks": {
+    "twoUiStages": true,
+    "binaryAndVersionMatchPackage": true,
+    "actualRunningTaskObserved": true,
+    "normalExitWithoutExplicitTaskCancel": true,
+    "oneTaskDurablyCancelled": true,
+    "noActiveTasksRemain": true,
+    "databaseIntegrity": true,
+    "all20001SourceFilesByteIdentical": true,
+    "noTemporarySourceFiles": true,
+    "ownedProcessNormalExit": true
+  },
+  "stages": [
+    {
+      "stage": "index-01-new-isolated-project",
+      "status": "PASS"
+    },
+    {
+      "stage": "index-02-start-real-scan-and-close",
+      "status": "PASS"
+    }
+  ],
+  "sourceCommit": "ef460de5740f22be916b6eda9e546b7580823d39",
+  "exeSha256": "f192386df6c65784937e23dd0b46c4ac768cd2560aa43a97c24a5e73c4e91fb2",
+  "normalCloseMs": 499.5312,
+  "taskStates": [
+    {
+      "state": "Cancelled",
+      "name": "扫描照片文件",
+      "errorCode": "CancelledByUser"
+    }
+  ],
+  "mediaRows": 0
+}

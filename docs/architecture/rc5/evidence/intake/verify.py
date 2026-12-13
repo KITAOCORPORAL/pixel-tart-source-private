@@ -5,14 +5,15 @@ import json
 import sqlite3
 from pathlib import Path
 
-p=argparse.ArgumentParser();p.add_argument('--case',required=True,type=Path);p.add_argument('--output',required=True,type=Path);p.add_argument('--watch-close',action='store_true');a=p.parse_args();root=a.case.resolve()
+p=argparse.ArgumentParser();p.add_argument('--case',required=True,type=Path);p.add_argument('--output',required=True,type=Path);p.add_argument('--watch-close',action='store_true');p.add_argument('--package',type=Path,default=Path(__file__).resolve().parents[1]/'package.json');a=p.parse_args();root=a.case.resolve()
+if a.output.exists():raise FileExistsError('Never overwrite previous evidence')
 def load(path):return json.loads(path.read_text(encoding='utf-8-sig'))
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 report={'status':'BLOCKED','scope':'Ordinary Windows Release executable, UIA on a private non-input desktop, one generated synthetic JPEG. Read-only SQLite/JSON verification; no database setup or hidden import commands.','checks':{}}
 try:
  checks=report['checks'];stages=load(root/'RESULTS.private.json');report['stages']=[{'stage':x['stage'],'status':x['status']}for x in stages];checks['fiveNormalUiStages']=len(stages)==5 and all(x['status']=='PASS'for x in stages)
  launch=load(root/'launch.private.json');report['exeSha256']=launch['sha256'].lower();report['productVersion']=launch['version']
- package=load(Path(__file__).resolve().parents[1]/'package.json');report['packageSourceCommit']=package['sourceCommit'];report['matchesFinalPackage']=report['exeSha256']==package['binarySha256']['KitaoPhotoSelector.exe']
+ package=load(a.package);report['packageSourceCommit']=package['sourceCommit'];report['matchesFinalPackage']=report['exeSha256']==package['binarySha256']['KitaoPhotoSelector.exe'];checks['matchesExplicitPackage']=report['matchesFinalPackage'];checks['versionContainsPackageCommit']=package['sourceCommit']in report['productVersion']
  db=root/'runtime/Data/pixel-tart.db'
  with sqlite3.connect(db.as_uri()+'?mode=ro',uri=True)as con:
   con.row_factory=sqlite3.Row;rows=[dict(x)for x in con.execute('select * from TetherAssets')];links=[dict(x)for x in con.execute('select * from TetherAssetLibraryLinks')];ops=[dict(x)for x in con.execute('select * from CrossModuleOperations')];projects=con.execute('select count(*) from Projects').fetchone()[0];sessions=[dict(x)for x in con.execute('select * from TetherSessions')]

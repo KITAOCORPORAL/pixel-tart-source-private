@@ -72,3 +72,31 @@ case04默认Start控件的UIA可见匹配也BLOCKED，保留其阶段原文而�
 所有源合成JPEG SHA不变；两套中央数据库integrity/foreign key检查通过，独立项目/策划均1个，成功后草稿清除。已目视本机`close-locked-release02-01/locked-close-retained.png`与`close-immediate-release02-02/reopened-planning-content.png`，内容完整、可继续输入，无遮挡；截图只留artifacts。此轮未再扩为图片/富文本/分镜表格/多页策划/断电或磁盘满测试。
 
 复跑：`run-close.ps1 -Case <新根> -Product <普通EXE> -Mode immediate|locked`；`verify_close.py --case <case> --output <脱敏JSON> --mode immediate|locked`。所有退出都通过正常关闭、均未强杀；实际工作目录、PID等只留原始本机回执，不进Git。
+
+## 连续五组重验入口与第三版实测
+
+`run-suite.ps1 -Root <从未存在的套件根> -Product <新包EXE> -Package <新包清单> -SourceCommit <40位源码SHA> -ExeSha256 <64位EXE摘要> -EvidencePrefix <全新结果前缀>`。
+
+启动前核清单/指定源码SHA/实际EXE摘要三者一致，并将清单快照到本机新Root；每项再次核EXE未变化。连续顺序：`repair`→`normal`→`watch`→`immediate`→`locked`，每项独立新子目录和非输入desktop。每项调用现有正式窗口协议，无自动重试或强杀；失败留原case并继续独立下一项，脱敏JSON与最终`<前缀>-suite.json`分别记录runner、validator、实际check数量和结果，不把部分通过汇总为全通过。
+
+三个验证器新增`--package <明确清单快照>`，将实际EXE及ProductVersion内源码提交一致列为强制check；结果目标已存在直接拒绝覆盖。close验证不再硬编码第二版SHA；不重写既有二版/一版回执。
+
+第三版已实际执行全套：新Root `root/release03-intake-suite01`，发布源码 `ef460de5740f22be916b6eda9e546b7580823d39`，EXE `f192386df6c65784937e23dd0b46c4ac768cd2560aa43a97c24a5e73c4e91fb2`。真实manifest快照摘要 `469a07d43945e12450e90e8a65e48651808e271486f0f8c895311c3f1d5b49a5`。总回执 [RELEASE03-INTAKE01-suite.json](RELEASE03-INTAKE01-suite.json) **5/5场景、26/26普通UI阶段、73/73核对PASS**：repair21、normal15、watch13、immediate12、locked12，每组独立新项目/新进程，全部正常退出。增多check来自显式清单与version源码绑定，非放宽旧门限。
+
+半写关闭3181.095ms，正常watch运行关闭2798.2855ms；即时正文输入/close同native queue入队0.1117ms（不是退出耗时）。repair仍原receipt恢复后1bridge/operation/library asset，普通手调未改冻结历史；锁文件阻止关窗后继续编辑、解锁保存、重开正文一致。已目视本地`release03-intake-suite01/repair/repair-one-filed.png`与`locked/locked-close-retained.png`，仅截图读取，无隐式业务命令。
+
+## 第三版额外：实际索引运行中关窗
+
+新case `root/release03-index-close01`，`IndexClose.cs`经普通入口创建项目、选真实source目录，20001个独立路径、同一640×480合成JPEG内容（约304MiB），**不是20001不同照片或RAW**。按真实ScanButton，独立`observe_index.py`只读SQL观察 `扫描照片文件` task=Running后才允许root WM_CLOSE；499.5312ms正常exit0，没有按取消按钮。task终态持久Cancelled/CancelledByUser，无Pending/Preparing/Running/Scanning/Cancelling；MediaFiles0，取消在持久索引提交前，未发布半份索引。中央SQLite完整性/foreign key通过，所有20001源SHA逐一核对一致。2/2UI阶段、10/10核对PASS，见 [RELEASE03_INDEX_CLOSE01.json](RELEASE03_INDEX_CLOSE01.json)。
+
+这是归片MediaIndex真实扫描关闭，未覆盖portable AssetLibrary异步导入/迁移、完成后吞吐、5000RAW、物理磁盘断电；不是把受控delegate当真实扫描。只读observer无写库，无强杀，后台helper有180s自退期限。`run-index-close.ps1`的原生观察helper Hidden启动，不影响用户桌面。未针对工具小图采用画质/功能降级改变产品，源就是隔离合成夹具。
+
+## 第三版额外：看守运行时A→B→A切库
+
+新case `root/release03-library-switch03`，同第三包，5/5普通UI阶段、14/14核对PASS，见 [RELEASE03_SWITCH03_VERIFIED.json](RELEASE03_SWITCH03_VERIFIED.json)。普通入口建SwitchA库→同项目watch接收一张稳定合成JPEG并1已入库→不停止看守，正常当前库菜单新建/切SwitchB→收片仍原1已入库、单张retry禁用→正常菜单打开SwitchA→重复刷新→正常关窗exit0。只读核库：A实际AssetItems1、B0；中央receipt1、Ready bridge1、Ready operation1；bridge保持A资产ID、source/Ahash一致；中央/A/B完整性通过，会话最终Stopped。未因切换当前库把历史已入库收片复制到B，也未生成第二资产。
+
+边界：切库发生在A单张入库完成之后、watcher仍运行；不是入库事务中途切换，不是主动注入重复FileSystemWatcher通知、不含跨项目历史或真实RAW。已查看本机`release03-library-switch03/switch-B-no-second-import.png`，B后台全部素材0、核验原收片1已入库且retry禁用，界面完整。截图只留artifacts。
+
+最初switch01因启动时异步库shell未出现、探针过早分支而BLOCKED；switch02前两阶段通过、建B时原生folder picker工具超时，见 [RELEASE03_SWITCH02_BLOCKED.json](RELEASE03_SWITCH02_BLOCKED.json)，保留BLOCKED不列为产品失败。自有PID/创建时刻/EXE摘要/非输入desktop核实后仅普通关闭owned dialog/window，cleanup normalClose=true、无kill。switch03第二库沿用产品自动给出的隔离父目录，经UI只读核路径，避免多余picker，完整新根通过。
+
+第三版以上成功结果共7个独立场景（五组套件＋索引关闭＋切库），**33个UI阶段、97项核对通过**；额外工具受阻回执分别保留，不与正式通过混算。没有改src/tests，没有推送或提交截图。

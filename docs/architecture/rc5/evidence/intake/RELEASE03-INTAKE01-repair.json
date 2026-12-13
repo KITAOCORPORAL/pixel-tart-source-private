@@ -1,0 +1,87 @@
+{
+  "status": "PASS",
+  "scope": "Ordinary final Windows Release on private non-input desktop, one generated synthetic JPEG with chunked first half, an open writer then delayed second half only after process exit. No product/test/database writes or forced process termination.",
+  "checks": {
+    "criticalFirstFiveUiStages": true,
+    "sameFinalExeBothLaunches": true,
+    "realPartialOpenWriterAndVisibleProcessing": true,
+    "normalCloseBeforeSourceComplete": true,
+    "completedOnlyAfterExit": true,
+    "sourceFullBytesPreserved": true,
+    "databaseIntegrity": true,
+    "oneProjectRetained": true,
+    "allSessionsStoppedNoDuplicateReceipt": true,
+    "sourceNeverFalselyReadyBeforeRecheck": true,
+    "originalContextUnassignedRetained": true,
+    "sameOriginalReceiptIdentity": true,
+    "matchesActualPublishedPackage": true,
+    "versionContainsPackageCommit": true,
+    "allEightRepairStages": true,
+    "normalRepairedExit": true,
+    "sameSingleReceiptReadyAndFiled": true,
+    "exactlyOneActualLibraryDatabase": true,
+    "singleLibraryAsset": true,
+    "libraryIntegrity": true,
+    "bridgeAssetAndSourceShaMatch": true
+  },
+  "stages": [
+    {
+      "stage": "01-new-isolated-project-no-library",
+      "status": "PASS"
+    },
+    {
+      "stage": "slow-02-start-watch",
+      "status": "PASS"
+    },
+    {
+      "stage": "slow-03-partial-write-observed-processing",
+      "status": "PASS"
+    },
+    {
+      "stage": "slow-04-normal-close-before-write-completes",
+      "status": "PASS"
+    },
+    {
+      "stage": "slow-05-reopen-review-unstable-receipt",
+      "status": "PASS"
+    },
+    {
+      "stage": "repair-06-recheck-same-receipt",
+      "status": "PASS"
+    },
+    {
+      "stage": "repair-07-new-library-single-retry",
+      "status": "PASS"
+    },
+    {
+      "stage": "repair-08-final-normal-close",
+      "status": "PASS"
+    }
+  ],
+  "exeSha256": "f192386df6c65784937e23dd0b46c4ac768cd2560aa43a97c24a5e73c4e91fb2",
+  "productVersion": "2.3.0+ef460de5740f22be916b6eda9e546b7580823d39",
+  "partialBytesAtClose": 7976,
+  "completedBytes": 15952,
+  "closeMs": 3181.095,
+  "driverFinalExitObserved": true,
+  "defaultRestartStatus": "Not used; explicit CaptureReviewRecheck path tested.",
+  "sessionStates": [
+    "Stopped"
+  ],
+  "receiptStates": [
+    {
+      "fileName": "DELAYED.jpg",
+      "stability": "Stable",
+      "processing": "Ready",
+      "hasReadyTimestamp": true,
+      "lastErrorCode": null
+    }
+  ],
+  "bridgeCount": 1,
+  "operationCount": 1,
+  "safetyStatus": "PASS",
+  "recoveryStatus": "PASS",
+  "defect": "Original failure preserved in DELAYED_OLD02/04. This run explicitly rechecks the same receipt then files exactly one asset.",
+  "unverified": "Advanced ImportExisting/reconcile recovery was not completed; no claim that every possible recovery route is unavailable. No RAW, large transfer, disk full, forced crash or close-cancel tested.",
+  "packageSourceCommit": "ef460de5740f22be916b6eda9e546b7580823d39"
+}

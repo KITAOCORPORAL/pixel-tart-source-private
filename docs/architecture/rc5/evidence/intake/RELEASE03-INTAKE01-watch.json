@@ -1,0 +1,51 @@
+{
+  "status": "PASS",
+  "scope": "Ordinary Windows Release executable, UIA on a private non-input desktop, one generated synthetic JPEG. Read-only SQLite/JSON verification; no database setup or hidden import commands.",
+  "checks": {
+    "fiveNormalUiStages": true,
+    "matchesExplicitPackage": true,
+    "versionContainsPackageCommit": true,
+    "centralDatabaseIntegrity": true,
+    "singleFreshProjectAndReceipt": true,
+    "oneFrozenUnassignedContext": true,
+    "twoNormalProcessLaunches": true,
+    "watchCloseNoStopCommand": true,
+    "singleStoppedSessionAfterReopen": true,
+    "reopenNoImplicitLibraryImport": true,
+    "watchReopenReceiptVerified": true,
+    "sourceUnchanged": true,
+    "normalExit": true
+  },
+  "stages": [
+    {
+      "stage": "01-new-isolated-project-no-library",
+      "status": "PASS"
+    },
+    {
+      "stage": "02-no-library-unassigned-receipt",
+      "status": "PASS"
+    },
+    {
+      "stage": "watch-03-close-while-running",
+      "status": "PASS"
+    },
+    {
+      "stage": "watch-04-reopen-existing-isolated-project",
+      "status": "PASS"
+    },
+    {
+      "stage": "watch-05-second-normal-close",
+      "status": "PASS"
+    }
+  ],
+  "exeSha256": "f192386df6c65784937e23dd0b46c4ac768cd2560aa43a97c24a5e73c4e91fb2",
+  "productVersion": "2.3.0+ef460de5740f22be916b6eda9e546b7580823d39",
+  "packageSourceCommit": "ef460de5740f22be916b6eda9e546b7580823d39",
+  "matchesFinalPackage": true,
+  "receiptCount": 1,
+  "readyBridgeCount": 0,
+  "operationCount": 0,
+  "projectCount": 1,
+  "normalWatchCloseMs": 2798.2855,
+  "sourceSha256": "c6e4eafeabc0993e8a7795e39213b4a6d9626bb95dfa870d17d290f376f7f713"
+}

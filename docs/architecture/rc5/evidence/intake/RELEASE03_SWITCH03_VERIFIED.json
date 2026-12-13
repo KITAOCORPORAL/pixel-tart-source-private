@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "scope": "One synthetic JPEG received into A through ordinary watch UI, switch to B while watching, verify retry disabled, reopen A and refresh; private non-input desktop, no duplicate-event injection.",
+  "checks": {
+    "fiveNormalUiStages": true,
+    "packageAndSourceMatch": true,
+    "centralIntegrity": true,
+    "oneReceipt": true,
+    "oneReadyBridgeAndOperation": true,
+    "stoppedAfterNormalClose": true,
+    "SwitchAExactlyOneDatabase": true,
+    "SwitchAIntegrity": true,
+    "SwitchBExactlyOneDatabase": true,
+    "SwitchBIntegrity": true,
+    "AHasOneAssetBHasZero": true,
+    "bridgeKeepsAIdentity": true,
+    "sourceAndAAssetHashMatch": true,
+    "normalExit": true
+  },
+  "stages": [
+    {
+      "stage": "switch-01-new-project-and-A",
+      "status": "PASS"
+    },
+    {
+      "stage": "switch-02-receive-A-one",
+      "status": "PASS"
+    },
+    {
+      "stage": "switch-03-running-session-switch-to-B",
+      "status": "PASS"
+    },
+    {
+      "stage": "switch-04-reopen-A-refresh-no-duplicate",
+      "status": "PASS"
+    },
+    {
+      "stage": "switch-05-normal-close-running-watch",
+      "status": "PASS"
+    }
+  ],
+  "sourceCommit": "ef460de5740f22be916b6eda9e546b7580823d39",
+  "exeSha256": "f192386df6c65784937e23dd0b46c4ac768cd2560aa43a97c24a5e73c4e91fb2",
+  "assetCounts": {
+    "SwitchA": 1,
+    "SwitchB": 0
+  }
+}
