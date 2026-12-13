@@ -1,0 +1,28 @@
+{
+  "rc4_failed": 166,
+  "rc4_skipped": 91,
+  "failed_groups": {
+    "F": 26,
+    "B/G": 16,
+    "H": 1,
+    "E": 80,
+    "B": 4,
+    "C": 18,
+    "A": 15,
+    "G": 6
+  },
+  "source_sha256": {
+    "docs/architecture/20261213/evidence/tests/rc4/final01/candidate-failures.tsv": "90c536dc5ef08dd4bf6f6ec51979270d7b9116a5cb26d9545a2e14275cac0ae9",
+    "docs/architecture/20261213/evidence/tests/rc4/final01/candidate.tsv": "e17a6cad8c9b3399780a533d196d2e7d412b6412d57b30ae20cca86b56028f60",
+    "docs/architecture/20261213/evidence/tests/rc4/final01/failures.tsv": "7fc54ab5a5001e2a6a838fea714d3ad9145c50b3fd976af5f5a6b13dc6cda833",
+    "docs/architecture/20261213/evidence/tests/rc4/final01/supplements.tsv": "ddf3884c0d420b331f2a79836f6eb264e096767031e0d9565e3448fec4159645",
+    "docs/architecture/20261213/evidence/tests/rc4/final01/vs-baseline.tsv": "02924c7491e6a16a5223873adb92a9da55f5d0b61af86b13abd324226d3d96de",
+    "docs/architecture/20261213/evidence/tests/rc4/final01/vs-rc3.tsv": "f13267e3f3de03a365bbbd878fee11b4804a8b1210b4ef21178c5a295f517361"
+  },
+  "limitations": [
+    "A is a triage queue, not proof of a product defect.",
+    "Groups B/G remain provisional unless independently demonstrated.",
+    "Full-run FAIL and supplementary PASS remain separate.",
+    "D has no independently proved RC4 root cause; no file lock inferred from unrelated exception text."
+  ]
+}

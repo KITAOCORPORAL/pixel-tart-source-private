@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "scope": "Read-only RC4 identity check of the RC5 comparison parser; not an RC5 test execution",
+  "source": "RC4 original six TRX files compared with committed RC4 candidate.tsv",
+  "rows": 4027,
+  "passed": 3770,
+  "failed": 166,
+  "skipped": 91,
+  "missing": 0,
+  "transitions": 0,
+  "checks": ["six projects present", "TRX row totals", "passed/failed/executed arithmetic", "skip nodes", "duplicate display names preserved", "matching redacted display names consistently"]
+}

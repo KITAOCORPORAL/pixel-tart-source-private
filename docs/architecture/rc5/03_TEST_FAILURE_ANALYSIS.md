@@ -1,0 +1,57 @@
+# RC5 测试失败治理
+
+当前状态：专项已通过，正式候选冻结后的六工程全量待执行。不能将本文件当作 RC5 全仓通过报告。
+
+## RC4 逐项核对
+
+RC4 产品源码 `03f2d0506722301cf874a66e9f8d8b9a79ddfc8b`，六工程 4027 条：3770 PASS、166 FAIL、91 NotExecuted。原始全量结果保持不变。
+
+逐条表：[rc4-classification.tsv](evidence/tests/rc4-classification.tsv)。每行保留 project/class/method/TRX 显示名、原结果、baseline 与 RC3 结果、源码位置、分类依据、RC4 独立补验。输入四份要求的 TSV 的 SHA-256 见 [rc4-classification-summary.json](evidence/tests/rc4-classification-summary.json)。同名数据行按多重集合比较，不靠名称去重。
+
+|组|数量（FAIL）|证据与处理|
+|---|---:|---|
+|A 产品行为待定位|15|保留断言失败；不凭异常名称认定产品缺陷|
+|B 历史合同已失效|4|档期3条和画布关闭1条已证旧入口不存在/为空，改为实际根窗口入口|
+|B/G 源码或布局合同待判|16|不自动改预期字符串，仍需设计和运行树证据|
+|C 测试生命周期污染|18|同一 AppDomain 重建 WPF Application；完整 App 每阶段新进程|
+|D 文件锁与并发|0 已证|不把源码中 ObjectDisposedException 字样误报成运行时异常；继续检查实际句柄/连接池|
+|E 环境依赖|80|76 缺隔离输出根、4 Windows 重解析点权限不足|
+|F 缺样本或产物|26|17 缺真实 DPI 产物、9 缺明确输入清单/硬件配置|
+|G UI入口或布局|6|固定按钮数量、尺寸、绑定与实际树不符，保留失败|
+|H 时间波动|1|复杂蒙版固定1000ms首帧预算；独立原标准复验见下|
+
+91 条 NotExecuted 单列，不算通过。RC4 52 条 WPF 全量 FAIL 在独立补验 PASS，不能全部叫“污染”：其中多数原运行缺专用根；原 FAIL 与独立 PASS 并存。
+
+## 已实施的测试修复
+
+1. `5901e3b0`：`BookingCalendarSafetyClosureTests` 不再用未初始化 MainWindow 加反射调用空 `Window_Closing`；在正式资源和 STA 上创建真实窗口，执行 `Close()`，等待 `PendingClose`。保留取消、替换拒绝、三次确认、输入保留、附件字节/mtime不变、零业务写入，并验证拒绝关闭后仍可继续编辑。Core 合同验证实际 `OnClosing → CoordinateCloseAsync` 及拒绝放弃发生在禁用编辑器之前。WPF 3/3、Core 3/3 PASS。
+2. `0fec3eb3`：`RuntimeCorrectionWpfTests.ClosingOwnerWithSavedCanvasDefersCloseAndCoalescesRequests` 不再反射绑定已删除的 `AssetLibraryPage.CanvasOwnerClosing`；通过真实 MainWindow 托管保存画布，验证退出原 Closing 栈、重复请求共享同一任务、无 Dispatcher 异常、实际 Closed 和最终状态。专项 1/1 PASS。
+
+上述修改未改变产品代码、未删除断言、未扩大时间或画质容忍值。专项回执见 `evidence/tests/*-special.json`；原 TRX 位于独立 artifacts 测试根，不含用户照片。
+
+## 性能用例与隔离
+
+Core 工程 `[assembly: Parallelize(Scope = ExecutionScope.MethodLevel)]`，WPF 工程 `[assembly: DoNotParallelize]`。串行 WPF 仍会共享 Application/Dispatcher/静态状态，不等于跨阶段进程隔离。`RuntimeCorrectionWpfTests` 的常驻 STA/Application 不应被完整 `App.Shutdown()` 用例终止。
+
+R53 原标准保持：20笔/20000点、512×342实际蒙版采样、20ms连续100次输入、首帧 <1000ms、最终99、最大并发1。RC5 `r53-original01` 两条 2/2 PASS；复杂蒙版首帧 348.4025ms，输入期间63帧、总65帧、最大并发1。它是编译后真实采样器测量，不能冒称真实鼠标/UI响应或产品性能改进。RC4 全量超时仍保留，未用补验覆盖。
+
+## 六工程 Release 运行协议
+
+[run-release.ps1](evidence/tests/run-release.ps1) 要求确切已提交源码，产品/测试 dirty 即拒绝；构建和运行位于新隔离根，输出、TEMP、运行数据均在空间充足磁盘，显式 `KITAO_TEST_RESOURCE_ROOT`。清除继承的 KITAO/PIXELTART 测试环境，保留原门禁，不引入照片授权。
+
+先完成六工程独立完整运行，再额外运行已要求输出根的场景。跨进程重开按生成→重开顺序；完整 App 每方法新 testhost。WPF 通过既有 `desktop.py` 在非输入桌面运行，不打开浏览器、不切换前台。每个失败保留独立 TRX/退出码/耗时；一个工程失败不会跳过其他工程。HTTP验收缺实际服务或客户确认时如实失败/未验证，不伪造结果。
+
+[summarize.py](evidence/tests/summarize.py) 检查六工程必需结果、计数完整性、未知 outcome、RC4用例缺失与新增，按多重集合生成逐条对照。原 FAIL 与补验 PASS 不合并成通过。
+
+## 官方依据
+
+- [WPF线程模型](https://learn.microsoft.com/en-us/dotnet/desktop/wpf/advanced/threading-model)：Dispatcher线程亲和，阻塞等待不能当作安全退出。
+- [WPF Application](https://learn.microsoft.com/en-us/dotnet/api/system.windows.application?view=windowsdesktop-10.0)：每 AppDomain 唯一 Application。
+- [MSTest 生命周期](https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-mstest-writing-tests-lifecycle)：测试清理并不自动重建进程全局状态。
+- [选择测试](https://learn.microsoft.com/en-us/dotnet/core/testing/selective-unit-tests)、[dotnet test](https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-test)：过滤和独立运行是定位手段，不能替代完整发现与逐项对账。
+
+五份官方页面已实际下载，状态和 SHA-256 保留于隔离测试根 `research/sources.json`。未复用第三方实现代码。
+
+## 尚未关闭
+
+六工程最终全量、52项原WPF失败逐项复验、剩余旧UI合同判定、HTTP服务与原生文件对话框完整链路、真实照片/DPI产物/硬件不足项。任何缺项均保持 FAIL/PARTIAL/UNVERIFIED，不宣称全仓通过。
