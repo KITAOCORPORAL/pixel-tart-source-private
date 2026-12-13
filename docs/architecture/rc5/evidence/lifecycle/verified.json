@@ -1,0 +1,19 @@
+{
+  "scope": "Recorded evidence consistency, not ordinary desktop release acceptance.",
+  "checks": {
+    "original scheduler failure reproduced": true,
+    "fixed scheduler drains": true,
+    "different measured binaries": true,
+    "cancel request is not completion": true,
+    "explicit task drain reaches cancelled": true,
+    "interrupted record and checkpoint survive reopen": true,
+    "no global engine shutdown was hidden": true,
+    "planning saved bytes preserved on failure": true,
+    "durable planning draft retries": true,
+    "100 regression passed": true,
+    "recovery failure retained": true,
+    "five existing WPF cases passed": true
+  },
+  "passed": 12,
+  "failed": 0
+}

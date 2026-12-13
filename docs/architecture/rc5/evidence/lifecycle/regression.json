@@ -1,0 +1,537 @@
+{
+  "scope": "regression01 built from shared checkout including scheduler change; WPF uses existing independent release assembly, no final ordinary package claim.",
+  "runs": [
+    {
+      "run": "regression01",
+      "assemblySha256": "75f222bfc1d24d71b46e30ce0e399ee285147cbb904fe2123c53690fa3be8094",
+      "trxSha256": "c1464affdf7fccd3cf8db585e23153a0fc8abeb6de502cfdd84953c76fa7e453",
+      "counts": {
+        "Passed": 100
+      },
+      "tests": [
+        {
+          "name": "MissedReminder_AtTwentyFourHourBoundary_IsReported",
+          "outcome": "Passed"
+        },
+        {
+          "name": "LegalStateTransitions_AreAccepted (Running,Interrupted)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "LegalStateTransitions_AreAccepted (Pending,Preparing)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "FailedNotification_ReleasesClaimForSafeRetry",
+          "outcome": "Passed"
+        },
+        {
+          "name": "MissedReminder_InsideTwentyFourHours_IsReported",
+          "outcome": "Passed"
+        },
+        {
+          "name": "LegalStateTransitions_AreAccepted (Cancelling,Cancelled)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "BookingTimeEdit_RecalculatesRelativeReminderAtomically",
+          "outcome": "Passed"
+        },
+        {
+          "name": "CompletePersistsStatusAndDisablesFutureReminderInSameOperation",
+          "outcome": "Passed"
+        },
+        {
+          "name": "Scheduler_SerializesSameDestination",
+          "outcome": "Passed"
+        },
+        {
+          "name": "ReminderService_NewReminderDefaultsOff",
+          "outcome": "Passed"
+        },
+        {
+          "name": "Scheduler_AllowsDifferentDestinations",
+          "outcome": "Passed"
+        },
+        {
+          "name": "RemoveReminder_OnlyDeletesReminderRecord",
+          "outcome": "Passed"
+        },
+        {
+          "name": "Recovery_MarksActiveTasksInterrupted",
+          "outcome": "Passed"
+        },
+        {
+          "name": "ReminderAudit_ContainsIdentifiersButNoClientOrAddress",
+          "outcome": "Passed"
+        },
+        {
+          "name": "RelativeReminder_ReadsResolvedUtcTrigger",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TriggerClaim_IsAtomicAndCanOnlySucceedOnce",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IllegalStateTransitions_AreRejected (Failed,Completed)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IllegalStateTransitions_AreRejected (Interrupted,Completed)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IllegalStateTransitions_AreRejected (Completed,Running)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "Scheduler_DoesNotDuplicateAcrossRepeatedChecks",
+          "outcome": "Passed"
+        },
+        {
+          "name": "Scheduler_StartsOnceAndStopsWithoutResidency",
+          "outcome": "Passed"
+        },
+        {
+          "name": "Engine_CancelStopsAtBoundary",
+          "outcome": "Passed"
+        },
+        {
+          "name": "LegalStateTransitions_AreAccepted (Running,PartiallyCompleted)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "LegalStateTransitions_AreAccepted (Pausing,Paused)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TriggerAndNotification_AreCommittedTogetherEvenIfUiSubscriberFails",
+          "outcome": "Passed"
+        },
+        {
+          "name": "AbandonInterruptedTask_PreservesFilesAndCancelsRecord",
+          "outcome": "Passed"
+        },
+        {
+          "name": "LegalStateTransitions_AreAccepted (Paused,Running)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "StopAndConcurrentDisposeWaitForInFlightQueryBeforeReleasingGate",
+          "outcome": "Passed"
+        },
+        {
+          "name": "Repository_RoundTripsTaskRuntime",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IllegalStateTransitions_AreRejected (Pending,Completed)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "CompletedBookingNeverPublishesReminder",
+          "outcome": "Passed"
+        },
+        {
+          "name": "Workbench_ExcludesCancelledBookings",
+          "outcome": "Passed"
+        },
+        {
+          "name": "MissedReminder_OlderThanTwentyFourHours_IsNotReported",
+          "outcome": "Passed"
+        },
+        {
+          "name": "BookingChanges_NotifyWorkbenchAndSchedulerRefreshHooks",
+          "outcome": "Passed"
+        },
+        {
+          "name": "LegalStateTransitions_AreAccepted (Scanning,Running)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "WorkbenchFuture_ShowsAtMostFiveButKeepsTrueTotal",
+          "outcome": "Passed"
+        },
+        {
+          "name": "LegalStateTransitions_AreAccepted (Running,Failed)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "SystemClockMovingForward_ProcessesTheElapsedWindow",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IllegalStateTransitions_AreRejected (Paused,Completed)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "LegalStateTransitions_AreAccepted (Running,Retrying)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "Engine_IgnoresProgressAfterTerminalSnapshot",
+          "outcome": "Passed"
+        },
+        {
+          "name": "Engine_CompletesAndRetainsHistory",
+          "outcome": "Passed"
+        },
+        {
+          "name": "LegalStateTransitions_AreAccepted (Running,Cancelling)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "ArchivedBooking_CannotReenableReminder",
+          "outcome": "Passed"
+        },
+        {
+          "name": "InterruptedCopy_ContinuesOnlyPendingItems",
+          "outcome": "Passed"
+        },
+        {
+          "name": "CancelledStopWaitDoesNotDisposeGateBeforeWorkerFinishes",
+          "outcome": "Passed"
+        },
+        {
+          "name": "InterruptedMove_RequiresExplicitHighRiskConfirmation",
+          "outcome": "Passed"
+        },
+        {
+          "name": "Engine_PauseAndResumeAtSafeBoundary",
+          "outcome": "Passed"
+        },
+        {
+          "name": "Engine_NeedsAttentionWaitsForDecision",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IllegalStateTransitions_AreRejected (Preparing,Completed)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "ReminderEdit_UpdatesSameRecordWithoutCreatingDuplicate",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IllegalStateTransitions_AreRejected (Cancelled,Running)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "PartialSummary_IsCalculated (1,1,0,0,True)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "WorkbenchToday_IncludesBookingStartedOnPreviousDate",
+          "outcome": "Passed"
+        },
+        {
+          "name": "LegalStateTransitions_AreAccepted (NeedsAttention,Running)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "LegalStateTransitions_AreAccepted (Retrying,Running)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "StageD_DoesNotAddSchemaMigrationOrProjectRelationships",
+          "outcome": "Passed"
+        },
+        {
+          "name": "MissedReminder_AtTwentyThreeHoursFiftyNineMinutes_IsReported",
+          "outcome": "Passed"
+        },
+        {
+          "name": "SystemClockMovingBackward_DoesNotRepeatClaimedReminder",
+          "outcome": "Passed"
+        },
+        {
+          "name": "MissedReminderWindow_IsExactlyTwentyFourHours",
+          "outcome": "Passed"
+        },
+        {
+          "name": "ReminderAfterBookingEnd_IsRejected",
+          "outcome": "Passed"
+        },
+        {
+          "name": "LegalStateTransitions_AreAccepted (Failed,Retrying)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "WorkbenchFuture_GroupsTomorrowThroughSevenDays",
+          "outcome": "Passed"
+        },
+        {
+          "name": "LegalStateTransitions_AreAccepted (Interrupted,Retrying)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "WorkbenchFuture_CrossesMonthAndYearBoundaries",
+          "outcome": "Passed"
+        },
+        {
+          "name": "FinishedBooking_IsNotReportedAsMissed",
+          "outcome": "Passed"
+        },
+        {
+          "name": "WorkbenchToday_IncludesCrossMidnightAndOrdersOngoingFirst",
+          "outcome": "Passed"
+        },
+        {
+          "name": "ConcurrentSchedulers_StillPersistExactlyOneNotification",
+          "outcome": "Passed"
+        },
+        {
+          "name": "LegalStateTransitions_AreAccepted (Validating,WaitingForConfirmation)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "Engine_RetryHonorsMaximumCount",
+          "outcome": "Passed"
+        },
+        {
+          "name": "LegalStateTransitions_AreAccepted (Running,Pausing)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "Scheduler_SerializesSameWritableSource",
+          "outcome": "Passed"
+        },
+        {
+          "name": "PartialSummary_IsCalculated (1,0,1,0,True)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "NotificationInsertFailure_RollsBackReminderTriggerInSameTransaction",
+          "outcome": "Passed"
+        },
+        {
+          "name": "LegalStateTransitions_AreAccepted (Running,NeedsAttention)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TaskDefinition_IsImmutableRecord",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TriggeredDismissedAndCancelledReminders_AreNotReportedAgain",
+          "outcome": "Passed"
+        },
+        {
+          "name": "ArchiveDisablesReminder_AndRestoreKeepsItOff",
+          "outcome": "Passed"
+        },
+        {
+          "name": "EditingStatusToCompletedAlsoDisablesFutureReminder",
+          "outcome": "Passed"
+        },
+        {
+          "name": "PartialSummary_IsCalculated (1,0,0,1,True)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "ReminderService_EnableAndDisableRoundTrips",
+          "outcome": "Passed"
+        },
+        {
+          "name": "LegalStateTransitions_AreAccepted (Validating,Running)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "Workbench_ShowsDocumentCountAndEnabledReminderFlag",
+          "outcome": "Passed"
+        },
+        {
+          "name": "LockedStageAtCancellationPreservesDocumentAndDoesNotBlockNextSave",
+          "outcome": "Passed"
+        },
+        {
+          "name": "LegalStateTransitions_AreAccepted (Preparing,Scanning)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "WorkbenchItem_UsesProjectNameGenericLocationAndChecklistWithoutPrivateMoneyOrPhone",
+          "outcome": "Passed"
+        },
+        {
+          "name": "CancellingBooking_CancelsScheduledReminder",
+          "outcome": "Passed"
+        },
+        {
+          "name": "IllegalStateTransitions_AreRejected (NeedsAttention,Completed)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "NotificationText_IsPrivacySanitizedAndHasActions",
+          "outcome": "Passed"
+        },
+        {
+          "name": "StopDuringStartupCannotInstallLateTimerAndAllowsExplicitRestart",
+          "outcome": "Passed"
+        },
+        {
+          "name": "RollbackSafeOutputs_UsesUndoJournalPreconditions",
+          "outcome": "Passed"
+        },
+        {
+          "name": "BookingTimeEdit_DoesNotChangeCustomAbsoluteOrTriggeredReminder",
+          "outcome": "Passed"
+        },
+        {
+          "name": "StageDSource_UsesTimeProviderAndNoBlockingSleep",
+          "outcome": "Passed"
+        },
+        {
+          "name": "LegalStateTransitions_AreAccepted (Running,Completed)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "LegalStateTransitions_AreAccepted (Preparing,Running)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "LegalStateTransitions_AreAccepted (Preparing,Validating)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "LegalStateTransitions_AreAccepted (Scanning,Validating)",
+          "outcome": "Passed"
+        },
+        {
+          "name": "WorkbenchFuture_UsesTimeZoneBoundariesAcrossDst",
+          "outcome": "Passed"
+        },
+        {
+          "name": "TriggerState_IsPersistedBeforeNotificationPublish",
+          "outcome": "Passed"
+        },
+        {
+          "name": "PartialSummary_IsCalculated (1,0,0,0,False)",
+          "outcome": "Passed"
+        }
+      ]
+    },
+    {
+      "run": "recovery01",
+      "assemblySha256": "75f222bfc1d24d71b46e30ce0e399ee285147cbb904fe2123c53690fa3be8094",
+      "trxSha256": "09649338e41f5df06a9110b894071ac8923db27e867bd1145402d1452ae05da5",
+      "counts": {
+        "Passed": 18,
+        "Failed": 1
+      },
+      "tests": [
+        {
+          "name": "CopiesKeepIdentityNamesHashesAndRebindAfterEntireSyntheticDirectoryMoves",
+          "outcome": "Passed"
+        },
+        {
+          "name": "Copy_ExistingDifferentFileIsNeverOverwritten",
+          "outcome": "Passed"
+        },
+        {
+          "name": "ParallelDuplicateImportsShareOneIdentityAndCannotOverwriteAnotherSource",
+          "outcome": "Passed"
+        },
+        {
+          "name": "ForgedRelativeIdentityAndCrossDocumentReceiptFailClosed",
+          "outcome": "Passed"
+        },
+        {
+          "name": "RawCancel_PersistsCommittedItemAndRetryDoesNotDuplicateOutput",
+          "outcome": "Passed"
+        },
+        {
+          "name": "CancellationAfterDeleteAndFirstInsertRollsBackOriginalIndex",
+          "outcome": "Passed"
+        },
+        {
+          "name": "Copy_DuplicateSourceIsCopiedOnlyOnce",
+          "outcome": "Passed"
+        },
+        {
+          "name": "Copy_UnresolvedConflictIsRejected",
+          "outcome": "Passed"
+        },
+        {
+          "name": "RawTerminalPersistenceFailure_KeepsCheckpointAndInterruptedRecoveryUsesRawHandler",
+          "outcome": "Passed"
+        },
+        {
+          "name": "Copy_CancellationRemovesOnlyNewPartialFileAndKeepsExistingTarget",
+          "outcome": "Passed"
+        },
+        {
+          "name": "BatchMissingLockedOversizedAndCancelledSourcesLeaveNoReferencesOrHalfFiles",
+          "outcome": "Passed"
+        },
+        {
+          "name": "BatchTerminalPersistenceFailure_KeepsCheckpointAndInterruptedRecoveryUsesBatchHandler",
+          "outcome": "Passed"
+        },
+        {
+          "name": "SaveFailureRollsBackCopiesAndPreservesOldPlanningBytes",
+          "outcome": "Passed"
+        },
+        {
+          "name": "MissingOrTamperedOwnedCopyNeverFallsBackToExistingOriginalAndLegacyRemainsExternal",
+          "outcome": "Passed"
+        },
+        {
+          "name": "PreparedInsertPreservesPerFileFieldsAndReplacesOnlyGlobalIndex",
+          "outcome": "Passed"
+        },
+        {
+          "name": "Copy_ChinesePathWorksAndPreservesContent",
+          "outcome": "Passed"
+        },
+        {
+          "name": "DuplicateImportsAreIdempotentSameNamesDoNotCollideAndChangedSourceDoesNotReplaceSnapshot",
+          "outcome": "Passed"
+        },
+        {
+          "name": "SourceAndDestinationReparsePointsAreRejectedWithoutFollowingThem",
+          "outcome": "Failed"
+        },
+        {
+          "name": "BatchCancel_PersistsCommittedItemAndRetryDoesNotDuplicateOutput",
+          "outcome": "Passed"
+        }
+      ]
+    },
+    {
+      "run": "wpf01",
+      "assemblySha256": "13079cec2e219362a8645fffb5766a467842be61e91929d4358da015567491c5",
+      "trxSha256": "351114e6889023f1b706a96d0aa78424c00322c7391ad33a620f4d7e08c8a4fe",
+      "counts": {
+        "Passed": 5
+      },
+      "tests": [
+        {
+          "name": "FailedHostCloseNeverReturnsFalseSuccessAndCanRetryAfterSave",
+          "outcome": "Passed"
+        },
+        {
+          "name": "ConcurrentPageAndHostDisposalShareOneExecutionAndWaitForBackgroundDrain",
+          "outcome": "Passed"
+        },
+        {
+          "name": "InvalidDraftAndIoFailureBlockSwitchAndRecoverAcrossNewWorkspace",
+          "outcome": "Passed"
+        },
+        {
+          "name": "ShellFlushCapturesUncommittedRowAndInvalidTextRemainsRecoverable",
+          "outcome": "Passed"
+        },
+        {
+          "name": "ExistingSaveConfirmationRejectsCloseUntilWriteRecovery",
+          "outcome": "Passed"
+        }
+      ]
+    }
+  ],
+  "knownFailure": "SourceAndDestinationReparsePointsAreRejectedWithoutFollowingThem: CreateSymbolicLink failed because the current account lacks the required Windows privilege; preserved as Failed, no privilege escalation or weakened assertion.",
+  "officialReference": {
+    "url": "https://learn.microsoft.com/en-us/dotnet/api/system.threading.timer.disposeasync",
+    "downloadSha256": "675cf1db02b188a8ffd95eb9ea79e41517f174c4c321ef78aa1c8fb20ec5028c"
+  }
+}

@@ -1,0 +1,40 @@
+using System.Diagnostics;
+using System.Reflection;
+using System.Security.Cryptography;
+using System.Text.Json;
+using RAWSelectionAssistant.Core.Models;
+using RAWSelectionAssistant.Core.Services;
+using RAWSelectionAssistant.Core.Services.Bookings;
+using RAWSelectionAssistant.Core.Services.Database;
+using RAWSelectionAssistant.Core.Services.Tasks;
+using RAWSelectionAssistant.Core.Services.Projects;
+
+if(args.Length!=2)throw new ArgumentException("case-root label");
+var root=Path.GetFullPath(args[0]);if(Directory.Exists(root))throw new IOException("Fresh case required");Directory.CreateDirectory(root);
+var entered=new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+var release=new TaskCompletionSource<IReadOnlyList<ReminderDefinition>>(TaskCreationOptions.RunContinuationsAsynchronously);
+var repository=ProbeProxy.Create<IReminderRepository>((method,parameters)=>{if(method.Name=="ListDueActiveAsync"){entered.TrySetResult();return release.Task;}throw new NotSupportedException(method.Name);});
+var scheduler=new BookingReminderScheduler(repository,null!,null!,null!);
+var work=scheduler.ProcessMissedAsync();await entered.Task.WaitAsync(TimeSpan.FromSeconds(5));
+var stop=scheduler.StopAsync();var stopCompletedBeforeWork=stop.IsCompleted;var dispose=scheduler.DisposeAsync().AsTask();var disposeCompletedBeforeWork=dispose.IsCompleted;release.TrySetResult([]);
+string? failure=null;try{await work;}catch(Exception error){failure=error.GetType().Name;}
+await Task.WhenAll(stop,dispose);
+var result=new{label=args[1],coreSha256=Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(typeof(BookingReminderScheduler).Assembly.Location))).ToLowerInvariant(),scope="Real scheduler on controlled blocked reminder repository; service-only lifecycle race, no ordinary root window, no user data, no process termination.",stopCompletedBeforeWork,disposeCompletedBeforeWork,workExceptionAfterRelease=failure,workCompleted=work.IsCompleted,expectedSafetyPass=!stopCompletedBeforeWork&&!disposeCompletedBeforeWork&&failure is null};
+File.WriteAllText(Path.Combine(root,"REMINDER.json"),JsonSerializer.Serialize(result,new JsonSerializerOptions{WriteIndented=true}));Console.WriteLine(JsonSerializer.Serialize(result));
+
+var database=new PixelTartDatabase(Path.Combine(root,"isolated.sqlite"));var migration=await new DatabaseMigrator(database,new DatabaseBackupService(database,Path.Combine(root,"backups"))).MigrateAsync();if(!migration.Success)throw new Exception(migration.ErrorMessage);
+var tasks=new SqliteTaskRepository(database);var audit=new AuditLogService(database);var started=new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);var finish=new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);bool tokenObserved=false;
+var handler=new DelegateTaskHandler("HeldBoundary",async(context,token)=>{await context.SafeBoundaryAsync("first durable boundary",0,cancellationToken:token);started.TrySetResult();await finish.Task;tokenObserved=token.IsCancellationRequested;token.ThrowIfCancellationRequested();return TaskExecutionResult.Completed(TaskResultSummary.Empty);});
+var engine=new TaskEngine(tasks,new ConservativeTaskScheduler(),[handler],audit,new NotificationCenter(database,TimeSpan.Zero));var definition=new TaskDefinition(Guid.NewGuid(),null,"HeldBoundary","Synthetic held worker","",null,DateTimeOffset.UtcNow);await engine.EnqueueAsync(definition);await started.Task.WaitAsync(TimeSpan.FromSeconds(5));await engine.CancelAsync(definition.Id);var cancelledState=(await tasks.GetAsync(definition.Id))!.State;var completion=engine.WaitForCompletionAsync(definition.Id);var cancellationWasOnlyRequest=!completion.IsCompleted;finish.TrySetResult();await completion.WaitAsync(TimeSpan.FromSeconds(5));var final=(await tasks.GetAsync(definition.Id))!.State;
+if(!cancellationWasOnlyRequest||!tokenObserved||final!=TaskLifecycleState.Cancelled)throw new Exception("Engine cancel/drain contract not observed");
+var interruptedId=Guid.NewGuid();var interruptedDefinition=definition with{Id=interruptedId,DisplayName="Synthetic interrupted record"};await tasks.SaveAsync(new TaskRuntimeState{Definition=interruptedDefinition,State=TaskLifecycleState.Running,Checkpoint=new("copy boundary",1,"synthetic",DateTimeOffset.UtcNow)});
+await tasks.SaveCheckpointAsync(interruptedId,new("copy boundary",1,"synthetic",DateTimeOffset.UtcNow));
+var reopenedDatabase=new PixelTartDatabase(database.DatabasePath);var reopenedTasks=new SqliteTaskRepository(reopenedDatabase);await new TaskRecoveryService(reopenedTasks,new AuditLogService(reopenedDatabase)).RecoverInterruptedAsync();var recovered=(await reopenedTasks.GetAsync(interruptedId))!;bool checkpointRetained;await using(var connection=await reopenedDatabase.OpenConnectionAsync())await using(var command=connection.CreateCommand()){command.CommandText="SELECT COUNT(*) FROM TaskSteps WHERE TaskId=$id AND Sequence=1 AND Checkpoint='synthetic'";command.Parameters.AddWithValue("$id",interruptedId.ToString("D"));checkpointRetained=Convert.ToInt32(await command.ExecuteScalarAsync())==1;}if(recovered.State!=TaskLifecycleState.Interrupted||!checkpointRetained)throw new Exception("Recovery state/checkpoint missing");
+File.WriteAllText(Path.Combine(root,"TASKS.json"),JsonSerializer.Serialize(new{scope="Real TaskEngine, SQLite and recovery; blocked synthetic handler proves cancel-vs-drain. Running record is deliberately persisted to model interrupted state, no process crash/kill.",cancelReturnedState=cancelledState.ToString(),cancellationWasOnlyRequest,tokenObserved,finalState=final.ToString(),reopenedState=recovered.State.ToString(),checkpointRetained=true,engineHasShutdown=typeof(TaskEngine).GetMethods().Any(m=>m.Name is "StopAsync" or "ShutdownAsync" or "DisposeAsync")},new JsonSerializerOptions{WriteIndented=true}));
+
+var plans=new PlanningProjectStore(Path.Combine(root,"planning"));var project=Guid.NewGuid();var document=new PlanningDocument{Title="Synthetic saved baseline"}.EnsureIdentity(project);await plans.UpdateDocumentAsync(project,document,new());var savedPath=Directory.GetFiles(plans.StorageRoot,"*.planning.json").Single();var original=File.ReadAllBytes(savedPath);var draft=document with{Title="Synthetic unsaved journal draft"};await plans.WriteDraftAsync(project,draft,new());bool failed=false;
+using(var hold=new FileStream(savedPath,FileMode.Open,FileAccess.Read,FileShare.Read)){try{await plans.UpdateDocumentAsync(project,draft,new());}catch(Exception error)when(error is IOException or UnauthorizedAccessException){failed=true;}}
+if(!failed||!original.SequenceEqual(File.ReadAllBytes(savedPath)))throw new Exception("Save failure did not preserve original");var freshPlans=new PlanningProjectStore(plans.StorageRoot);var reopenedDraft=await freshPlans.LoadDraftAsync(project);if(reopenedDraft?.Document.Title!=draft.Title)throw new Exception("Durable draft lost");await freshPlans.UpdateDocumentAsync(project,reopenedDraft.Document,reopenedDraft.Summary);freshPlans.ClearDraft(project);if((await freshPlans.LoadAsync(project)).Document?.Title!=draft.Title)throw new Exception("Retry missing");
+File.WriteAllText(Path.Combine(root,"PLANNING.json"),JsonSerializer.Serialize(new{scope="Real PlanningProjectStore in isolated root: locked target failure, unchanged saved bytes, new-store durable draft replay and retry; not root window close or VM autosave.",saveFailureObserved=failed,oldBytesPreserved=true,draftReopened=true,retrySaved=true,draftCleared=await freshPlans.LoadDraftAsync(project) is null,remainingTmp=Directory.GetFiles(plans.StorageRoot,"*.tmp").Length},new JsonSerializerOptions{WriteIndented=true}));
+public class ProbeProxy:DispatchProxy{public Func<MethodInfo,object?[]?,object?> Handler=null!;protected override object? Invoke(MethodInfo? method,object?[]? args)=>Handler(method!,args);public static T Create<T>(Func<MethodInfo,object?[]?,object?> handler)where T:class{var proxy=Create<T,ProbeProxy>();((ProbeProxy)(object)proxy).Handler=handler;return proxy;}}
+

@@ -1,0 +1,10 @@
+{
+  "scope": "Real TaskEngine, SQLite and recovery; blocked synthetic handler proves cancel-vs-drain. Running record is deliberately persisted to model interrupted state, no process crash/kill.",
+  "cancelReturnedState": "Cancelling",
+  "cancellationWasOnlyRequest": true,
+  "tokenObserved": true,
+  "finalState": "Cancelled",
+  "reopenedState": "Interrupted",
+  "checkpointRetained": true,
+  "engineHasShutdown": false
+}

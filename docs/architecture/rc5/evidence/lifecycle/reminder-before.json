@@ -1,0 +1,10 @@
+{
+  "label": "RC5-before-reminder-fix",
+  "coreSha256": "7993de98352040161355917c18c5a55a363bbcf872b73672b66fa28cb0f0f11a",
+  "scope": "Real scheduler on controlled blocked reminder repository; service-only lifecycle race, no ordinary root window, no user data, no process termination.",
+  "stopCompletedBeforeWork": true,
+  "disposeCompletedBeforeWork": true,
+  "workExceptionAfterRelease": "ObjectDisposedException",
+  "workCompleted": true,
+  "expectedSafetyPass": false
+}

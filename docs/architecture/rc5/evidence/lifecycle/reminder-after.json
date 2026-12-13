@@ -1,0 +1,10 @@
+{
+  "label": "RC5-after-reminder-fix",
+  "coreSha256": "28a52889140a32d1610011cae20c29c910d88a7c9fc8a95d12900e5e1152fd6b",
+  "scope": "Real scheduler on controlled blocked reminder repository; service-only lifecycle race, no ordinary root window, no user data, no process termination.",
+  "stopCompletedBeforeWork": false,
+  "disposeCompletedBeforeWork": false,
+  "workExceptionAfterRelease": null,
+  "workCompleted": true,
+  "expectedSafetyPass": true
+}
