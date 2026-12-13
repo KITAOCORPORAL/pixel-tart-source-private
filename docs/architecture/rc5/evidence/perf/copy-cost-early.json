@@ -1,0 +1,221 @@
+{
+  "scope": "Stopped at first failed in-process return-state assertion. Late-state check performed independently on each DB after process exit. Never merged with the full follow-up sample.",
+  "samples": [
+    {
+      "pair": 1,
+      "initial": {
+        "label": "rc4",
+        "success": true,
+        "coreSha256": "F839CADBBBC28FA30B2791BEAC6C3875A8D1AA7AE1AEF12E361AE783F23B28D9",
+        "elapsedMs": 816.1069,
+        "cpuMs": 703.125,
+        "allocatedBytes": 7223104,
+        "collections": [
+          1,
+          1,
+          1
+        ],
+        "readBytes": 503316480,
+        "writeBytes": 253742960,
+        "completed": 30,
+        "plans": 0,
+        "verifiedPairs": 30,
+        "distinctStreams": 30
+      },
+      "afterExit": "Running",
+      "filesMatch": true
+    },
+    {
+      "pair": 1,
+      "initial": {
+        "label": "rc5",
+        "success": true,
+        "coreSha256": "A97C64880F663F008E0BB33FAF3EAF13FA7D405E398FD2231C419C2E437DCFAC",
+        "elapsedMs": 1317.6364,
+        "cpuMs": 1343.75,
+        "allocatedBytes": 19506128,
+        "collections": [
+          1,
+          1,
+          1
+        ],
+        "readBytes": 1258291200,
+        "writeBytes": 253850080,
+        "completed": 30,
+        "plans": 1,
+        "verifiedPairs": 30,
+        "distinctStreams": 30
+      },
+      "afterExit": "Completed",
+      "filesMatch": true
+    },
+    {
+      "pair": 2,
+      "initial": {
+        "label": "rc4",
+        "success": true,
+        "coreSha256": "F839CADBBBC28FA30B2791BEAC6C3875A8D1AA7AE1AEF12E361AE783F23B28D9",
+        "elapsedMs": 662.6676,
+        "cpuMs": 562.5,
+        "allocatedBytes": 7197496,
+        "collections": [
+          1,
+          1,
+          1
+        ],
+        "readBytes": 503316480,
+        "writeBytes": 253747080,
+        "completed": 30,
+        "plans": 0,
+        "verifiedPairs": 30,
+        "distinctStreams": 30
+      },
+      "afterExit": "Completed",
+      "filesMatch": true
+    },
+    {
+      "pair": 2,
+      "initial": {
+        "label": "rc5",
+        "success": true,
+        "coreSha256": "A97C64880F663F008E0BB33FAF3EAF13FA7D405E398FD2231C419C2E437DCFAC",
+        "elapsedMs": 1362.4851,
+        "cpuMs": 1390.625,
+        "allocatedBytes": 19565664,
+        "collections": [
+          1,
+          1,
+          1
+        ],
+        "readBytes": 1258291200,
+        "writeBytes": 253850080,
+        "completed": 30,
+        "plans": 1,
+        "verifiedPairs": 30,
+        "distinctStreams": 30
+      },
+      "afterExit": "Completed",
+      "filesMatch": true
+    },
+    {
+      "pair": 3,
+      "initial": {
+        "label": "rc4",
+        "success": true,
+        "coreSha256": "F839CADBBBC28FA30B2791BEAC6C3875A8D1AA7AE1AEF12E361AE783F23B28D9",
+        "elapsedMs": 617.1771,
+        "cpuMs": 625,
+        "allocatedBytes": 7199312,
+        "collections": [
+          1,
+          1,
+          1
+        ],
+        "readBytes": 503316480,
+        "writeBytes": 253734720,
+        "completed": 30,
+        "plans": 0,
+        "verifiedPairs": 30,
+        "distinctStreams": 30
+      },
+      "afterExit": "Running",
+      "filesMatch": true
+    },
+    {
+      "pair": 3,
+      "initial": {
+        "label": "rc5",
+        "success": true,
+        "coreSha256": "A97C64880F663F008E0BB33FAF3EAF13FA7D405E398FD2231C419C2E437DCFAC",
+        "elapsedMs": 1314.5451,
+        "cpuMs": 1531.25,
+        "allocatedBytes": 19516072,
+        "collections": [
+          1,
+          1,
+          1
+        ],
+        "readBytes": 1258291200,
+        "writeBytes": 253850080,
+        "completed": 30,
+        "plans": 1,
+        "verifiedPairs": 30,
+        "distinctStreams": 30
+      },
+      "afterExit": "Completed",
+      "filesMatch": true
+    },
+    {
+      "pair": 4,
+      "initial": {
+        "label": "rc4",
+        "success": true,
+        "coreSha256": "F839CADBBBC28FA30B2791BEAC6C3875A8D1AA7AE1AEF12E361AE783F23B28D9",
+        "elapsedMs": 705.3918,
+        "cpuMs": 703.125,
+        "allocatedBytes": 7211192,
+        "collections": [
+          1,
+          1,
+          1
+        ],
+        "readBytes": 503316480,
+        "writeBytes": 253747080,
+        "completed": 30,
+        "plans": 0,
+        "verifiedPairs": 30,
+        "distinctStreams": 30
+      },
+      "afterExit": "Completed",
+      "filesMatch": true
+    },
+    {
+      "pair": 4,
+      "initial": {
+        "label": "rc5",
+        "success": true,
+        "coreSha256": "A97C64880F663F008E0BB33FAF3EAF13FA7D405E398FD2231C419C2E437DCFAC",
+        "elapsedMs": 1443.593,
+        "cpuMs": 1406.25,
+        "allocatedBytes": 19547552,
+        "collections": [
+          1,
+          1,
+          1
+        ],
+        "readBytes": 1258291200,
+        "writeBytes": 253850080,
+        "completed": 30,
+        "plans": 1,
+        "verifiedPairs": 30,
+        "distinctStreams": 30
+      },
+      "afterExit": "Completed",
+      "filesMatch": true
+    },
+    {
+      "pair": 5,
+      "initial": {
+        "label": "rc4",
+        "success": false,
+        "coreSha256": "F839CADBBBC28FA30B2791BEAC6C3875A8D1AA7AE1AEF12E361AE783F23B28D9",
+        "elapsedMs": 839.2993,
+        "cpuMs": 531.25,
+        "allocatedBytes": 7516488,
+        "collections": [
+          1,
+          1,
+          1
+        ],
+        "readBytes": 503316480,
+        "writeBytes": 253751200,
+        "completed": 30,
+        "plans": 0,
+        "verifiedPairs": 30,
+        "distinctStreams": 30
+      },
+      "afterExit": "Running",
+      "filesMatch": true
+    }
+  ]
+}

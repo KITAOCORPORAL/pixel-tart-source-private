@@ -1,7 +1,7 @@
 {
   "label": "candidate",
-  "coreSha256": "77bfb35f24238f169e72c523479acd21b381d39303c72c14495b0b3567ad24e3",
-  "desktopEncoderSha256": "0359e3520bc216dacfddeb086873087e4c335045c32b12829fffc34e5a482fc3",
+  "coreSha256": "a97c64880f663f008e0bb33faf3eaf13fa7d405e398fd2231c419c2e437dcfac",
+  "desktopEncoderSha256": "6e64e77cb14dc6b29888dc2280611bd3c9a1324a756bfaa3f35c9230a9325cdd",
   "native": {
     "IsAvailable": true,
     "DecoderName": "LibRaw",
@@ -38,9 +38,9 @@
   "formats": [
     {
       "format": "JPEG",
-      "elapsedMs": 3832.7205,
-      "cpuMs": 21531.25,
-      "allocatedBytes": 500838576,
+      "elapsedMs": 3940.5034,
+      "cpuMs": 22281.25,
+      "allocatedBytes": 500869024,
       "gcCollections": [
         27,
         27,
@@ -52,8 +52,8 @@
         {
           "label": "A",
           "copy": 1,
-          "decodeMs": 452.2189,
-          "encodeMs": 87.3634,
+          "decodeMs": 488.4876,
+          "encodeMs": 83.6021,
           "fileSha256": "0af9c14af306b59a4da3a59d2d6e80f98f3b5d2e86a87ad67da9955e52479d4d",
           "pixelSha256": "f40e4fede37e0a724c5b98db69b5e9311401571a4c65adabc4b794cd16f1dc21",
           "width": 3880,
@@ -64,8 +64,8 @@
         {
           "label": "A",
           "copy": 2,
-          "decodeMs": 412.8618,
-          "encodeMs": 35.4977,
+          "decodeMs": 428.3889,
+          "encodeMs": 32.8725,
           "fileSha256": "0af9c14af306b59a4da3a59d2d6e80f98f3b5d2e86a87ad67da9955e52479d4d",
           "pixelSha256": "f40e4fede37e0a724c5b98db69b5e9311401571a4c65adabc4b794cd16f1dc21",
           "width": 3880,
@@ -76,8 +76,8 @@
         {
           "label": "A",
           "copy": 3,
-          "decodeMs": 422.1026,
-          "encodeMs": 30.6197,
+          "decodeMs": 452.7498,
+          "encodeMs": 30.9573,
           "fileSha256": "0af9c14af306b59a4da3a59d2d6e80f98f3b5d2e86a87ad67da9955e52479d4d",
           "pixelSha256": "f40e4fede37e0a724c5b98db69b5e9311401571a4c65adabc4b794cd16f1dc21",
           "width": 3880,
@@ -88,8 +88,8 @@
         {
           "label": "B",
           "copy": 1,
-          "decodeMs": 441.1086,
-          "encodeMs": 50.7963,
+          "decodeMs": 464.738,
+          "encodeMs": 58.2186,
           "fileSha256": "0116a3e20f0c0ebeb0972c20f45d43eb177ac61843b41ab01554a9f1fd22120e",
           "pixelSha256": "cec06771189f531a6d8c099ee905357406dc79f614430f81e919a2914be7f567",
           "width": 4608,
@@ -100,8 +100,8 @@
         {
           "label": "B",
           "copy": 2,
-          "decodeMs": 421.4423,
-          "encodeMs": 55.4534,
+          "decodeMs": 454.0279,
+          "encodeMs": 58.5357,
           "fileSha256": "0116a3e20f0c0ebeb0972c20f45d43eb177ac61843b41ab01554a9f1fd22120e",
           "pixelSha256": "cec06771189f531a6d8c099ee905357406dc79f614430f81e919a2914be7f567",
           "width": 4608,
@@ -112,8 +112,8 @@
         {
           "label": "B",
           "copy": 3,
-          "decodeMs": 447.197,
-          "encodeMs": 58.9622,
+          "decodeMs": 438.0249,
+          "encodeMs": 55.6273,
           "fileSha256": "0116a3e20f0c0ebeb0972c20f45d43eb177ac61843b41ab01554a9f1fd22120e",
           "pixelSha256": "cec06771189f531a6d8c099ee905357406dc79f614430f81e919a2914be7f567",
           "width": 4608,
@@ -125,22 +125,22 @@
     },
     {
       "format": "TIFF16",
-      "elapsedMs": 10298.8815,
-      "cpuMs": 38421.875,
-      "allocatedBytes": 3043690368,
+      "elapsedMs": 9486.6733,
+      "cpuMs": 35703.125,
+      "allocatedBytes": 3043503712,
       "gcCollections": [
         11,
         10,
         7
       ],
       "readBytes": 1870047390,
-      "writeBytes": 510679201,
+      "writeBytes": 510679200,
       "outputs": [
         {
           "label": "A",
           "copy": 1,
-          "decodeMs": 465.6833,
-          "encodeMs": 1023.663,
+          "decodeMs": 478.8679,
+          "encodeMs": 813.2816,
           "fileSha256": "7ec4c247cec23bffb56906761c0e650bc1f7a36c407ee0badad224f39d2f6b70",
           "pixelSha256": "2543b35e1167020452c1fcdfef219b42019440ed554f9fbea6be02adf0da2565",
           "width": 3880,
@@ -151,8 +151,8 @@
         {
           "label": "A",
           "copy": 2,
-          "decodeMs": 456.3438,
-          "encodeMs": 686.5696,
+          "decodeMs": 446.4638,
+          "encodeMs": 713.1068,
           "fileSha256": "7ec4c247cec23bffb56906761c0e650bc1f7a36c407ee0badad224f39d2f6b70",
           "pixelSha256": "2543b35e1167020452c1fcdfef219b42019440ed554f9fbea6be02adf0da2565",
           "width": 3880,
@@ -163,8 +163,8 @@
         {
           "label": "A",
           "copy": 3,
-          "decodeMs": 459.94,
-          "encodeMs": 648.7963,
+          "decodeMs": 445.9476,
+          "encodeMs": 553.3252,
           "fileSha256": "7ec4c247cec23bffb56906761c0e650bc1f7a36c407ee0badad224f39d2f6b70",
           "pixelSha256": "2543b35e1167020452c1fcdfef219b42019440ed554f9fbea6be02adf0da2565",
           "width": 3880,
@@ -175,8 +175,8 @@
         {
           "label": "B",
           "copy": 1,
-          "decodeMs": 492.4496,
-          "encodeMs": 857.988,
+          "decodeMs": 469.0206,
+          "encodeMs": 742.1324,
           "fileSha256": "0813563588dc7d4c793d4c4932a2b7ee258bd50ef01a53122c4db02670a29f1b",
           "pixelSha256": "455ec26720e65122de51128f587887b0908d86b0dd497c8dce96f043c331fb89",
           "width": 4608,
@@ -187,8 +187,8 @@
         {
           "label": "B",
           "copy": 2,
-          "decodeMs": 521.9488,
-          "encodeMs": 805.2983,
+          "decodeMs": 539.1744,
+          "encodeMs": 774.6046,
           "fileSha256": "0813563588dc7d4c793d4c4932a2b7ee258bd50ef01a53122c4db02670a29f1b",
           "pixelSha256": "455ec26720e65122de51128f587887b0908d86b0dd497c8dce96f043c331fb89",
           "width": 4608,
@@ -199,8 +199,8 @@
         {
           "label": "B",
           "copy": 3,
-          "decodeMs": 530.5406,
-          "encodeMs": 776.6626,
+          "decodeMs": 482.3583,
+          "encodeMs": 783.6795,
           "fileSha256": "0813563588dc7d4c793d4c4932a2b7ee258bd50ef01a53122c4db02670a29f1b",
           "pixelSha256": "455ec26720e65122de51128f587887b0908d86b0dd497c8dce96f043c331fb89",
           "width": 4608,
@@ -211,19 +211,19 @@
       ]
     }
   ],
-  "privatePeakBytes": 1826254848,
-  "workingSetPeakBytes": 1800019968,
-  "memorySampleCount": 277,
+  "privatePeakBytes": 1824563200,
+  "workingSetPeakBytes": 1798307840,
+  "memorySampleCount": 262,
   "limitBytes": 2147483648,
   "scope": "Published LibRaw/JPEG encoder and TIFF16 product services; no ordinary UI, no task queue, no customer server.",
   "cancellation": {
     "cancelRequestedAfterMs": 50,
     "cancelled": true,
-    "cancelLatencyMs": 15.8906,
-    "elapsedMs": 2342.1174,
+    "cancelLatencyMs": 1.6142,
+    "elapsedMs": 2203.6746,
     "committedOutputAfterCancel": false,
     "remainingTmpFiles": 0,
-    "retryMs": 758.5326,
+    "retryMs": 773.5436,
     "retryRepeatAndBatchBytesEqual": true,
     "retrySha256": "0813563588dc7d4c793d4c4932a2b7ee258bd50ef01a53122c4db02670a29f1b",
     "frozenMasterDecodeCalls": 1,

@@ -1,25 +1,25 @@
 {
   "scope": "Published desktop VM SyncSelectedColorNodes on detached JPEG targets. One synthetic content, no decode, UI, file save, real RAW, preview or rendering. Nine changes including initial application. Timing excludes verification.",
-  "desktopSha256": "0359e3520bc216dacfddeb086873087e4c335045c32b12829fffc34e5a482fc3",
-  "coreSha256": "77bfb35f24238f169e72c523479acd21b381d39303c72c14495b0b3567ad24e3",
+  "desktopSha256": "6e64e77cb14dc6b29888dc2280611bd3c9a1324a756bfaa3f35c9230a9325cdd",
+  "coreSha256": "a97c64880f663f008e0bb33faf3eaf13fa7d405e398fd2231c419c2e437dcfac",
   "rows": [
     {
       "size": 100,
       "samplesMs": [
-        8.5269,
-        2.8754,
-        0.4929,
-        0.5011,
-        0.6322,
-        0.5121,
-        0.5032,
-        0.5364,
-        0.4849
+        8.412,
+        3.1561,
+        0.4819,
+        0.4782,
+        0.4853,
+        0.4972,
+        0.4726,
+        0.5142,
+        0.4704
       ],
-      "p50Ms": 0.5121,
-      "p95Ms": 8.5269,
+      "p50Ms": 0.4853,
+      "p95Ms": 8.412,
       "cpuMs": 15.625,
-      "allocatedBytes": 4018608,
+      "allocatedBytes": 4033448,
       "gcCollections": [
         0,
         0,
@@ -30,20 +30,20 @@
     {
       "size": 500,
       "samplesMs": [
-        0.5056,
-        2.4379,
-        2.5795,
-        2.6328,
-        2.7925,
-        4.7835,
-        1.6319,
-        1.6515,
-        1.6391
+        0.4915,
+        2.3834,
+        2.5016,
+        2.657,
+        2.7752,
+        5.9352,
+        1.6942,
+        1.7146,
+        1.7009
       ],
-      "p50Ms": 2.4379,
-      "p95Ms": 4.7835,
-      "cpuMs": 31.25,
-      "allocatedBytes": 19930360,
+      "p50Ms": 2.3834,
+      "p95Ms": 5.9352,
+      "cpuMs": 15.625,
+      "allocatedBytes": 19938424,
       "gcCollections": [
         1,
         0,
@@ -54,20 +54,20 @@
     {
       "size": 1000,
       "samplesMs": [
-        0.6854,
-        3.3505,
-        6.317,
-        5.2059,
-        3.273,
-        3.562,
-        5.7312,
-        3.2547,
-        4.074
+        0.7134,
+        3.3712,
+        7.0012,
+        3.2716,
+        4.4931,
+        3.8077,
+        6.2888,
+        4.9607,
+        6.5603
       ],
-      "p50Ms": 3.562,
-      "p95Ms": 6.317,
+      "p50Ms": 4.4931,
+      "p95Ms": 7.0012,
       "cpuMs": 46.875,
-      "allocatedBytes": 39863552,
+      "allocatedBytes": 39840624,
       "gcCollections": [
         2,
         1,
@@ -78,20 +78,20 @@
     {
       "size": 5000,
       "samplesMs": [
-        13.5332,
-        27.9104,
-        45.7128,
-        24.8885,
-        37.85,
-        40.2006,
-        30.904,
-        34.5381,
-        32.6424
+        11.7942,
+        31.8556,
+        45.7972,
+        25.2402,
+        24.2356,
+        45.1767,
+        28.9272,
+        34.4022,
+        43.8983
       ],
-      "p50Ms": 32.6424,
-      "p95Ms": 45.7128,
-      "cpuMs": 390.625,
-      "allocatedBytes": 198572232,
+      "p50Ms": 31.8556,
+      "p95Ms": 45.7972,
+      "cpuMs": 296.875,
+      "allocatedBytes": 199352160,
       "gcCollections": [
         13,
         6,
@@ -100,7 +100,7 @@
       "verifiedItems": 45000
     }
   ],
-  "privatePeakBytes": 67842048,
-  "workingSetPeakBytes": 102686720,
+  "privatePeakBytes": 67407872,
+  "workingSetPeakBytes": 102838272,
   "limitBytes": 2147483648
 }

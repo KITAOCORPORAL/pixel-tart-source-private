@@ -9,24 +9,24 @@
       "syntheticContentCount": 1,
       "firstThumbnail": {
         "count": 100,
-        "p50Ms": 0.9722,
-        "p95Ms": 1.2762,
-        "maxMs": 78.1899
+        "p50Ms": 1.3453,
+        "p95Ms": 1.8056,
+        "maxMs": 82.109
       },
       "last100Warm": {
         "count": 100,
-        "p50Ms": 0.1147,
-        "p95Ms": 0.2005,
-        "maxMs": 0.3606
+        "p50Ms": 0.0848,
+        "p95Ms": 0.1312,
+        "maxMs": 0.2765
       },
       "memoryReferenceHits": 100,
       "warmRequests": 100,
       "cacheBytes": 30720000,
       "memoryBudgetBytes": 67108864,
-      "cpuMs": 218.75,
-      "allocatedBytes": 2839952,
+      "cpuMs": 281.25,
+      "allocatedBytes": 2832784,
       "gen0Collections": 20,
-      "alreadyCancelledMs": 1.8611,
+      "alreadyCancelledMs": 1.4927,
       "cancelObserved": true
     },
     {
@@ -37,24 +37,24 @@
       "syntheticContentCount": 1,
       "firstThumbnail": {
         "count": 500,
-        "p50Ms": 1.0536,
-        "p95Ms": 1.5558,
-        "maxMs": 5.0298
+        "p50Ms": 1.1591,
+        "p95Ms": 1.6085,
+        "maxMs": 6.0678
       },
       "last100Warm": {
         "count": 100,
-        "p50Ms": 0.1396,
-        "p95Ms": 0.2885,
-        "maxMs": 0.4955
+        "p50Ms": 0.0629,
+        "p95Ms": 0.1037,
+        "maxMs": 0.2007
       },
       "memoryReferenceHits": 100,
       "warmRequests": 100,
       "cacheBytes": 66969600,
       "memoryBudgetBytes": 67108864,
-      "cpuMs": 593.75,
-      "allocatedBytes": 7876368,
+      "cpuMs": 984.375,
+      "allocatedBytes": 7863912,
       "gen0Collections": 115,
-      "alreadyCancelledMs": 1.1965,
+      "alreadyCancelledMs": 1.0946,
       "cancelObserved": true
     },
     {
@@ -65,24 +65,24 @@
       "syntheticContentCount": 1,
       "firstThumbnail": {
         "count": 1000,
-        "p50Ms": 1.0166,
-        "p95Ms": 1.5301,
-        "maxMs": 2.7952
+        "p50Ms": 1.1508,
+        "p95Ms": 1.6524,
+        "maxMs": 2.6982
       },
       "last100Warm": {
         "count": 100,
-        "p50Ms": 0.1296,
-        "p95Ms": 0.2276,
-        "maxMs": 0.338
+        "p50Ms": 0.0675,
+        "p95Ms": 0.1059,
+        "maxMs": 0.1205
       },
       "memoryReferenceHits": 100,
       "warmRequests": 100,
       "cacheBytes": 66969600,
       "memoryBudgetBytes": 67108864,
-      "cpuMs": 1218.75,
-      "allocatedBytes": 14347152,
+      "cpuMs": 1718.75,
+      "allocatedBytes": 14342824,
       "gen0Collections": 239,
-      "alreadyCancelledMs": 0.9692,
+      "alreadyCancelledMs": 1.4219,
       "cancelObserved": true
     },
     {
@@ -93,27 +93,27 @@
       "syntheticContentCount": 1,
       "firstThumbnail": {
         "count": 5000,
-        "p50Ms": 1.0123,
-        "p95Ms": 1.6156,
-        "maxMs": 3.2239
+        "p50Ms": 1.0349,
+        "p95Ms": 1.5575,
+        "maxMs": 65.6711
       },
       "last100Warm": {
         "count": 100,
-        "p50Ms": 0.0856,
-        "p95Ms": 0.1641,
-        "maxMs": 0.1861
+        "p50Ms": 0.0565,
+        "p95Ms": 0.111,
+        "maxMs": 0.1667
       },
       "memoryReferenceHits": 100,
       "warmRequests": 100,
       "cacheBytes": 66969600,
       "memoryBudgetBytes": 67108864,
-      "cpuMs": 7562.5,
-      "allocatedBytes": 66109440,
-      "gen0Collections": 1239,
-      "alreadyCancelledMs": 1.0659,
+      "cpuMs": 7015.625,
+      "allocatedBytes": 66134608,
+      "gen0Collections": 1240,
+      "alreadyCancelledMs": 1.5408,
       "cancelObserved": true
     }
   ],
-  "privatePeakBytes": 101318656,
+  "privatePeakBytes": 100241408,
   "limitBytes": 2147483648
 }

@@ -3,117 +3,117 @@
   "rows": [
     {
       "size": 100,
-      "productAssemblySha256": "e4482a608f8f3b9cd203d8184473781ab0f70f6b1c9b245f1438cbc927c5dd40",
+      "productAssemblySha256": "c02f99a3d676a6cc72d6844f512ca0acdeba1db893f1a859166c09f8e2b29540",
       "actualJpegDecodes": 100,
       "distinctOriginalPhotos": 0,
       "syntheticContentCount": 1,
       "firstThumbnail": {
         "count": 100,
-        "p50Ms": 1.1498,
-        "p95Ms": 1.9162,
-        "maxMs": 81.1609
+        "p50Ms": 1.1692,
+        "p95Ms": 1.7962,
+        "maxMs": 79.9014
       },
       "last100Warm": {
         "count": 100,
-        "p50Ms": 0.1265,
-        "p95Ms": 0.2077,
-        "maxMs": 0.336
+        "p50Ms": 0.0884,
+        "p95Ms": 0.1222,
+        "maxMs": 0.1961
       },
       "memoryReferenceHits": 100,
       "warmRequests": 100,
       "cacheBytes": 30720000,
       "memoryBudgetBytes": 67108864,
-      "cpuMs": 218.75,
-      "allocatedBytes": 2834608,
+      "cpuMs": 375,
+      "allocatedBytes": 2835344,
       "gen0Collections": 20,
-      "alreadyCancelledMs": 2.1282,
+      "alreadyCancelledMs": 1.5859,
       "cancelObserved": true
     },
     {
       "size": 500,
-      "productAssemblySha256": "e4482a608f8f3b9cd203d8184473781ab0f70f6b1c9b245f1438cbc927c5dd40",
+      "productAssemblySha256": "c02f99a3d676a6cc72d6844f512ca0acdeba1db893f1a859166c09f8e2b29540",
       "actualJpegDecodes": 500,
       "distinctOriginalPhotos": 0,
       "syntheticContentCount": 1,
       "firstThumbnail": {
         "count": 500,
-        "p50Ms": 1.0904,
-        "p95Ms": 1.6135,
-        "maxMs": 4.4977
+        "p50Ms": 1.1423,
+        "p95Ms": 1.6854,
+        "maxMs": 13.5845
       },
       "last100Warm": {
         "count": 100,
-        "p50Ms": 0.1436,
-        "p95Ms": 0.2526,
-        "maxMs": 0.5492
+        "p50Ms": 0.0437,
+        "p95Ms": 0.1153,
+        "maxMs": 0.1963
       },
       "memoryReferenceHits": 100,
       "warmRequests": 100,
       "cacheBytes": 66969600,
       "memoryBudgetBytes": 67108864,
-      "cpuMs": 640.625,
-      "allocatedBytes": 7861000,
+      "cpuMs": 625,
+      "allocatedBytes": 7896608,
       "gen0Collections": 115,
-      "alreadyCancelledMs": 1.0996,
+      "alreadyCancelledMs": 1.1117,
       "cancelObserved": true
     },
     {
       "size": 1000,
-      "productAssemblySha256": "e4482a608f8f3b9cd203d8184473781ab0f70f6b1c9b245f1438cbc927c5dd40",
+      "productAssemblySha256": "c02f99a3d676a6cc72d6844f512ca0acdeba1db893f1a859166c09f8e2b29540",
       "actualJpegDecodes": 1000,
       "distinctOriginalPhotos": 0,
       "syntheticContentCount": 1,
       "firstThumbnail": {
         "count": 1000,
-        "p50Ms": 1.0227,
-        "p95Ms": 1.561,
-        "maxMs": 2.4694
+        "p50Ms": 1.135,
+        "p95Ms": 1.6273,
+        "maxMs": 3.1366
       },
       "last100Warm": {
         "count": 100,
-        "p50Ms": 0.0442,
-        "p95Ms": 0.0952,
-        "maxMs": 0.1825
+        "p50Ms": 0.0424,
+        "p95Ms": 0.1112,
+        "maxMs": 0.1455
       },
       "memoryReferenceHits": 100,
       "warmRequests": 100,
       "cacheBytes": 66969600,
       "memoryBudgetBytes": 67108864,
-      "cpuMs": 1593.75,
-      "allocatedBytes": 14325064,
+      "cpuMs": 1203.125,
+      "allocatedBytes": 14339736,
       "gen0Collections": 239,
-      "alreadyCancelledMs": 0.9824,
+      "alreadyCancelledMs": 1.0878,
       "cancelObserved": true
     },
     {
       "size": 5000,
-      "productAssemblySha256": "e4482a608f8f3b9cd203d8184473781ab0f70f6b1c9b245f1438cbc927c5dd40",
+      "productAssemblySha256": "c02f99a3d676a6cc72d6844f512ca0acdeba1db893f1a859166c09f8e2b29540",
       "actualJpegDecodes": 5000,
       "distinctOriginalPhotos": 0,
       "syntheticContentCount": 1,
       "firstThumbnail": {
         "count": 5000,
-        "p50Ms": 0.9917,
-        "p95Ms": 1.5381,
-        "maxMs": 6.8034
+        "p50Ms": 0.8607,
+        "p95Ms": 1.4047,
+        "maxMs": 3.0877
       },
       "last100Warm": {
         "count": 100,
-        "p50Ms": 0.1096,
-        "p95Ms": 0.1499,
-        "maxMs": 0.2265
+        "p50Ms": 0.0715,
+        "p95Ms": 0.1109,
+        "maxMs": 0.1728
       },
       "memoryReferenceHits": 100,
       "warmRequests": 100,
       "cacheBytes": 66969600,
       "memoryBudgetBytes": 67108864,
-      "cpuMs": 7656.25,
-      "allocatedBytes": 66170224,
+      "cpuMs": 6578.125,
+      "allocatedBytes": 65984328,
       "gen0Collections": 1240,
-      "alreadyCancelledMs": 1.0995,
+      "alreadyCancelledMs": 2.6233,
       "cancelObserved": true
     }
   ],
-  "privatePeakBytes": 100499456,
+  "privatePeakBytes": 101265408,
   "limitBytes": 2147483648
 }

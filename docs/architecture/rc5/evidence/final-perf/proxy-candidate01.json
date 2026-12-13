@@ -1,7 +1,7 @@
 {
   "label": "candidate",
-  "coreSha256": "77bfb35f24238f169e72c523479acd21b381d39303c72c14495b0b3567ad24e3",
-  "desktopRendererSha256": "0359e3520bc216dacfddeb086873087e4c335045c32b12829fffc34e5a482fc3",
+  "coreSha256": "a97c64880f663f008e0bb33faf3eaf13fa7d405e398fd2231c419c2e437dcfac",
+  "desktopRendererSha256": "6e64e77cb14dc6b29888dc2280611bd3c9a1324a756bfaa3f35c9230a9325cdd",
   "scope": "Real SelectionProxyJpegService and WPF renderer; six full TIFF16 files from two authorized RAW originals plus two RAW files; no ordinary UI or server publication.",
   "distinctOriginalPhotos": 2,
   "tiffCopies": 6,
@@ -16,7 +16,7 @@
       "kind": ".tif",
       "input": "A_1.tif",
       "sourceSha256": "7ec4c247cec23bffb56906761c0e650bc1f7a36c407ee0badad224f39d2f6b70",
-      "elapsedMs": 160.1066,
+      "elapsedMs": 155.4141,
       "rawDecodeCalls": 0,
       "output": {
         "width": 2560,
@@ -31,7 +31,7 @@
       "kind": ".tif",
       "input": "A_2.tif",
       "sourceSha256": "7ec4c247cec23bffb56906761c0e650bc1f7a36c407ee0badad224f39d2f6b70",
-      "elapsedMs": 83.2009,
+      "elapsedMs": 80.0711,
       "rawDecodeCalls": 0,
       "output": {
         "width": 2560,
@@ -46,7 +46,7 @@
       "kind": ".tif",
       "input": "A_3.tif",
       "sourceSha256": "7ec4c247cec23bffb56906761c0e650bc1f7a36c407ee0badad224f39d2f6b70",
-      "elapsedMs": 87.6438,
+      "elapsedMs": 82.3407,
       "rawDecodeCalls": 0,
       "output": {
         "width": 2560,
@@ -61,7 +61,7 @@
       "kind": ".tif",
       "input": "B_1.tif",
       "sourceSha256": "0813563588dc7d4c793d4c4932a2b7ee258bd50ef01a53122c4db02670a29f1b",
-      "elapsedMs": 109.6829,
+      "elapsedMs": 98.1652,
       "rawDecodeCalls": 0,
       "output": {
         "width": 2560,
@@ -76,7 +76,7 @@
       "kind": ".tif",
       "input": "B_2.tif",
       "sourceSha256": "0813563588dc7d4c793d4c4932a2b7ee258bd50ef01a53122c4db02670a29f1b",
-      "elapsedMs": 98.9797,
+      "elapsedMs": 103.9965,
       "rawDecodeCalls": 0,
       "output": {
         "width": 2560,
@@ -91,7 +91,7 @@
       "kind": ".tif",
       "input": "B_3.tif",
       "sourceSha256": "0813563588dc7d4c793d4c4932a2b7ee258bd50ef01a53122c4db02670a29f1b",
-      "elapsedMs": 115.8549,
+      "elapsedMs": 108.0142,
       "rawDecodeCalls": 0,
       "output": {
         "width": 2560,
@@ -104,9 +104,9 @@
     },
     {
       "kind": ".arw",
-      "input": "JPEG-A_1.ARW",
+      "input": "FRAME.ARW",
       "sourceSha256": "e5737fc8debb5ddea8d557de050565f3516635e093d246450ea2b3d1a27947a3",
-      "elapsedMs": 541.9331,
+      "elapsedMs": 498.5486,
       "rawDecodeCalls": 1,
       "output": {
         "width": 2560,
@@ -119,9 +119,9 @@
     },
     {
       "kind": ".arw",
-      "input": "JPEG-B_1.ARW",
+      "input": "FRAME.ARW",
       "sourceSha256": "5f1f9b5b7899d983042ca038e7718b4ef6bb9d0f54ce05c15b66bf86316c02dd",
-      "elapsedMs": 547.0909,
+      "elapsedMs": 522.2052,
       "rawDecodeCalls": 1,
       "output": {
         "width": 2560,
@@ -133,25 +133,25 @@
       }
     }
   ],
-  "batchMs": 3859.5074,
-  "batchCpuMs": 10671.875,
-  "batchAllocatedBytes": 202194144,
+  "batchMs": 3712.967,
+  "batchCpuMs": 10187.5,
+  "batchAllocatedBytes": 202136392,
   "gcCollections": [
+    30,
     29,
-    28,
-    28
+    29
   ],
   "rawDecodeCalls": 2,
-  "privatePeakBytes": 301535232,
-  "workingSetPeakBytes": 287457280,
+  "privatePeakBytes": 300015616,
+  "workingSetPeakBytes": 285753344,
   "cancellation": {
     "requestedDelayMs": 10,
     "cancelled": true,
-    "cancelOperationMs": 99.5934,
-    "cancelLatencyMs": 82.4315,
+    "cancelOperationMs": 111.1964,
+    "cancelLatencyMs": 89.7726,
     "committedOutputAfterCancel": 0,
     "remainingTmpFiles": 0,
-    "retryMs": 103.2404,
+    "retryMs": 110.4279,
     "retryOutput": {
       "width": 2560,
       "height": 1707,

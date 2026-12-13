@@ -1,0 +1,398 @@
+{
+  "scope": "30 different deterministic 8 MiB byte streams with JPG suffix. No images decoded, no user data. Warm source cache. Service + database task parent, excluding setup, UI, reports and post-verification. Alternating order across seven pairs. Concurrent host activity. Process I/O includes cache.",
+  "samples": [
+    {
+      "pair": 1,
+      "result": {
+        "label": "rc4",
+        "success": true,
+        "contentVerified": true,
+        "atReturn": "Completed",
+        "afterChecks": "Completed",
+        "coreSha256": "F839CADBBBC28FA30B2791BEAC6C3875A8D1AA7AE1AEF12E361AE783F23B28D9",
+        "elapsedMs": 819.5302,
+        "cpuMs": 562.5,
+        "allocatedBytes": 7220400,
+        "collections": [
+          1,
+          1,
+          1
+        ],
+        "readBytes": 503316480,
+        "writeBytes": 253742960,
+        "completed": 30,
+        "plans": 0,
+        "verifiedPairs": 30,
+        "distinctStreams": 30
+      },
+      "exitCode": 0,
+      "afterProcessExit": "Completed",
+      "passed": true
+    },
+    {
+      "pair": 1,
+      "result": {
+        "label": "rc5",
+        "success": true,
+        "contentVerified": true,
+        "atReturn": "Completed",
+        "afterChecks": "Completed",
+        "coreSha256": "A97C64880F663F008E0BB33FAF3EAF13FA7D405E398FD2231C419C2E437DCFAC",
+        "elapsedMs": 1512.9552,
+        "cpuMs": 1609.375,
+        "allocatedBytes": 19560488,
+        "collections": [
+          1,
+          1,
+          1
+        ],
+        "readBytes": 1258291200,
+        "writeBytes": 253850080,
+        "completed": 30,
+        "plans": 1,
+        "verifiedPairs": 30,
+        "distinctStreams": 30
+      },
+      "exitCode": 0,
+      "afterProcessExit": "Completed",
+      "passed": true
+    },
+    {
+      "pair": 2,
+      "result": {
+        "label": "rc5",
+        "success": true,
+        "contentVerified": true,
+        "atReturn": "Completed",
+        "afterChecks": "Completed",
+        "coreSha256": "A97C64880F663F008E0BB33FAF3EAF13FA7D405E398FD2231C419C2E437DCFAC",
+        "elapsedMs": 1381.5342,
+        "cpuMs": 1406.25,
+        "allocatedBytes": 19232152,
+        "collections": [
+          1,
+          1,
+          1
+        ],
+        "readBytes": 1258291200,
+        "writeBytes": 253850080,
+        "completed": 30,
+        "plans": 1,
+        "verifiedPairs": 30,
+        "distinctStreams": 30
+      },
+      "exitCode": 0,
+      "afterProcessExit": "Completed",
+      "passed": true
+    },
+    {
+      "pair": 2,
+      "result": {
+        "label": "rc4",
+        "success": true,
+        "contentVerified": true,
+        "atReturn": "Completed",
+        "afterChecks": "Completed",
+        "coreSha256": "F839CADBBBC28FA30B2791BEAC6C3875A8D1AA7AE1AEF12E361AE783F23B28D9",
+        "elapsedMs": 863.3306,
+        "cpuMs": 687.5,
+        "allocatedBytes": 7302728,
+        "collections": [
+          1,
+          1,
+          1
+        ],
+        "readBytes": 503316480,
+        "writeBytes": 253755320,
+        "completed": 30,
+        "plans": 0,
+        "verifiedPairs": 30,
+        "distinctStreams": 30
+      },
+      "exitCode": 0,
+      "afterProcessExit": "Completed",
+      "passed": true
+    },
+    {
+      "pair": 3,
+      "result": {
+        "label": "rc4",
+        "success": false,
+        "contentVerified": true,
+        "atReturn": "Running",
+        "afterChecks": "Running",
+        "coreSha256": "F839CADBBBC28FA30B2791BEAC6C3875A8D1AA7AE1AEF12E361AE783F23B28D9",
+        "elapsedMs": 716.274,
+        "cpuMs": 640.625,
+        "allocatedBytes": 7182584,
+        "collections": [
+          1,
+          1,
+          1
+        ],
+        "readBytes": 503316480,
+        "writeBytes": 253742960,
+        "completed": 30,
+        "plans": 0,
+        "verifiedPairs": 30,
+        "distinctStreams": 30
+      },
+      "exitCode": 1,
+      "afterProcessExit": "Running",
+      "passed": false
+    },
+    {
+      "pair": 3,
+      "result": {
+        "label": "rc5",
+        "success": true,
+        "contentVerified": true,
+        "atReturn": "Completed",
+        "afterChecks": "Completed",
+        "coreSha256": "A97C64880F663F008E0BB33FAF3EAF13FA7D405E398FD2231C419C2E437DCFAC",
+        "elapsedMs": 1475.4574,
+        "cpuMs": 1343.75,
+        "allocatedBytes": 19517968,
+        "collections": [
+          1,
+          1,
+          1
+        ],
+        "readBytes": 1258291200,
+        "writeBytes": 253850080,
+        "completed": 30,
+        "plans": 1,
+        "verifiedPairs": 30,
+        "distinctStreams": 30
+      },
+      "exitCode": 0,
+      "afterProcessExit": "Completed",
+      "passed": true
+    },
+    {
+      "pair": 4,
+      "result": {
+        "label": "rc5",
+        "success": true,
+        "contentVerified": true,
+        "atReturn": "Completed",
+        "afterChecks": "Completed",
+        "coreSha256": "A97C64880F663F008E0BB33FAF3EAF13FA7D405E398FD2231C419C2E437DCFAC",
+        "elapsedMs": 1356.3047,
+        "cpuMs": 1484.375,
+        "allocatedBytes": 19482096,
+        "collections": [
+          1,
+          1,
+          1
+        ],
+        "readBytes": 1258291200,
+        "writeBytes": 253850080,
+        "completed": 30,
+        "plans": 1,
+        "verifiedPairs": 30,
+        "distinctStreams": 30
+      },
+      "exitCode": 0,
+      "afterProcessExit": "Completed",
+      "passed": true
+    },
+    {
+      "pair": 4,
+      "result": {
+        "label": "rc4",
+        "success": false,
+        "contentVerified": true,
+        "atReturn": "Completed",
+        "afterChecks": "Running",
+        "coreSha256": "F839CADBBBC28FA30B2791BEAC6C3875A8D1AA7AE1AEF12E361AE783F23B28D9",
+        "elapsedMs": 799.0457,
+        "cpuMs": 625,
+        "allocatedBytes": 7287720,
+        "collections": [
+          1,
+          1,
+          1
+        ],
+        "readBytes": 503316480,
+        "writeBytes": 253747080,
+        "completed": 30,
+        "plans": 0,
+        "verifiedPairs": 30,
+        "distinctStreams": 30
+      },
+      "exitCode": 1,
+      "afterProcessExit": "Running",
+      "passed": false
+    },
+    {
+      "pair": 5,
+      "result": {
+        "label": "rc4",
+        "success": false,
+        "contentVerified": true,
+        "atReturn": "Completed",
+        "afterChecks": "Running",
+        "coreSha256": "F839CADBBBC28FA30B2791BEAC6C3875A8D1AA7AE1AEF12E361AE783F23B28D9",
+        "elapsedMs": 582.418,
+        "cpuMs": 671.875,
+        "allocatedBytes": 7556672,
+        "collections": [
+          1,
+          1,
+          1
+        ],
+        "readBytes": 503316480,
+        "writeBytes": 253755320,
+        "completed": 30,
+        "plans": 0,
+        "verifiedPairs": 30,
+        "distinctStreams": 30
+      },
+      "exitCode": 1,
+      "afterProcessExit": "Running",
+      "passed": false
+    },
+    {
+      "pair": 5,
+      "result": {
+        "label": "rc5",
+        "success": true,
+        "contentVerified": true,
+        "atReturn": "Completed",
+        "afterChecks": "Completed",
+        "coreSha256": "A97C64880F663F008E0BB33FAF3EAF13FA7D405E398FD2231C419C2E437DCFAC",
+        "elapsedMs": 1412.0798,
+        "cpuMs": 1406.25,
+        "allocatedBytes": 19517592,
+        "collections": [
+          1,
+          1,
+          1
+        ],
+        "readBytes": 1258291200,
+        "writeBytes": 253850080,
+        "completed": 30,
+        "plans": 1,
+        "verifiedPairs": 30,
+        "distinctStreams": 30
+      },
+      "exitCode": 0,
+      "afterProcessExit": "Completed",
+      "passed": true
+    },
+    {
+      "pair": 6,
+      "result": {
+        "label": "rc5",
+        "success": true,
+        "contentVerified": true,
+        "atReturn": "Completed",
+        "afterChecks": "Completed",
+        "coreSha256": "A97C64880F663F008E0BB33FAF3EAF13FA7D405E398FD2231C419C2E437DCFAC",
+        "elapsedMs": 1325.5406,
+        "cpuMs": 1390.625,
+        "allocatedBytes": 19236744,
+        "collections": [
+          1,
+          1,
+          1
+        ],
+        "readBytes": 1258291200,
+        "writeBytes": 253850080,
+        "completed": 30,
+        "plans": 1,
+        "verifiedPairs": 30,
+        "distinctStreams": 30
+      },
+      "exitCode": 0,
+      "afterProcessExit": "Completed",
+      "passed": true
+    },
+    {
+      "pair": 6,
+      "result": {
+        "label": "rc4",
+        "success": false,
+        "contentVerified": true,
+        "atReturn": "Completed",
+        "afterChecks": "Running",
+        "coreSha256": "F839CADBBBC28FA30B2791BEAC6C3875A8D1AA7AE1AEF12E361AE783F23B28D9",
+        "elapsedMs": 726.8285,
+        "cpuMs": 500,
+        "allocatedBytes": 6967120,
+        "collections": [
+          1,
+          1,
+          1
+        ],
+        "readBytes": 503316480,
+        "writeBytes": 253747080,
+        "completed": 30,
+        "plans": 0,
+        "verifiedPairs": 30,
+        "distinctStreams": 30
+      },
+      "exitCode": 1,
+      "afterProcessExit": "Running",
+      "passed": false
+    },
+    {
+      "pair": 7,
+      "result": {
+        "label": "rc4",
+        "success": true,
+        "contentVerified": true,
+        "atReturn": "Completed",
+        "afterChecks": "Completed",
+        "coreSha256": "F839CADBBBC28FA30B2791BEAC6C3875A8D1AA7AE1AEF12E361AE783F23B28D9",
+        "elapsedMs": 767.9623,
+        "cpuMs": 546.875,
+        "allocatedBytes": 7229840,
+        "collections": [
+          1,
+          1,
+          1
+        ],
+        "readBytes": 503316480,
+        "writeBytes": 253759440,
+        "completed": 30,
+        "plans": 0,
+        "verifiedPairs": 30,
+        "distinctStreams": 30
+      },
+      "exitCode": 0,
+      "afterProcessExit": "Completed",
+      "passed": true
+    },
+    {
+      "pair": 7,
+      "result": {
+        "label": "rc5",
+        "success": true,
+        "contentVerified": true,
+        "atReturn": "Completed",
+        "afterChecks": "Completed",
+        "coreSha256": "A97C64880F663F008E0BB33FAF3EAF13FA7D405E398FD2231C419C2E437DCFAC",
+        "elapsedMs": 1397.1493,
+        "cpuMs": 1500,
+        "allocatedBytes": 19515416,
+        "collections": [
+          1,
+          1,
+          1
+        ],
+        "readBytes": 1258291200,
+        "writeBytes": 253850080,
+        "completed": 30,
+        "plans": 1,
+        "verifiedPairs": 30,
+        "distinctStreams": 30
+      },
+      "exitCode": 0,
+      "afterProcessExit": "Completed",
+      "passed": true
+    }
+  ],
+  "failed": 4
+}
