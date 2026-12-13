@@ -1,0 +1,133 @@
+{
+  "status": "PASS",
+  "scope": "Native normal UI on non-input private desktop, authorized distinct real RAW copies; read-only artifact verification.",
+  "checks": {
+    "all12Stages": true,
+    "distinctSourceImages": true,
+    "databaseIntegrity": true,
+    "twoDistinctPersistedShots": true,
+    "currentStoredA": true,
+    "twoFrozenCorrect": true,
+    "sourceCopiesUnchanged": true,
+    "historicalRelationsRetained": true,
+    "overviewCountTwoVerified": true,
+    "twoBookingAssetLinks": true,
+    "bridgeAndLibrarySourceHashes": true,
+    "twoReadyBridgeAndBookingPairs": true,
+    "normalStartBThenPreviousA": true,
+    "normalExit": true
+  },
+  "stages": [
+    {
+      "stage": "middle-01-workbench",
+      "status": "PASS"
+    },
+    {
+      "stage": "middle-03-calendar",
+      "status": "PASS"
+    },
+    {
+      "stage": "middle-04-planning-two-shots",
+      "status": "PASS"
+    },
+    {
+      "stage": "middle-05-booking-link",
+      "status": "PASS"
+    },
+    {
+      "stage": "middle-06-library",
+      "status": "PASS"
+    },
+    {
+      "stage": "middle-07-start-from-planning-B",
+      "status": "PASS"
+    },
+    {
+      "stage": "middle-08-watch-receive-B",
+      "status": "PASS"
+    },
+    {
+      "stage": "middle-09-previous-shot-A",
+      "status": "PASS"
+    },
+    {
+      "stage": "middle-10-watch-receive-A",
+      "status": "PASS"
+    },
+    {
+      "stage": "middle-11-planning-count",
+      "status": "PASS"
+    },
+    {
+      "stage": "middle-12-close",
+      "status": "PASS"
+    }
+  ],
+  "productVersion": "2.3.0+4e9e00e68cc78478eb0e0d90bd838b382a7236f1",
+  "exeSha256": "e9322633a11d7753cba2b4578ddf0e8353cbd8c1cca71e2eeeb0824df4438f97",
+  "receivedCount": 2,
+  "capturedRelationsCount": 4,
+  "relationshipKinds": {
+    "Tether": 2,
+    "Library": 2
+  },
+  "frozenContexts": [
+    {
+      "label": "B",
+      "present": true,
+      "correctShot": true,
+      "projectMatches": true,
+      "frozenShotId": "bcb6450a-260b-4ccd-b6be-56ee43bc0ace",
+      "expectedShotId": "bcb6450a-260b-4ccd-b6be-56ee43bc0ace",
+      "tetherAssetId": "783e91a0-6f77-4a30-89fb-3dbbd7980225",
+      "sourceSha256": "5f1f9b5b7899d983042ca038e7718b4ef6bb9d0f54ce05c15b66bf86316c02dd"
+    },
+    {
+      "label": "A",
+      "present": true,
+      "correctShot": true,
+      "projectMatches": true,
+      "frozenShotId": "40591770-afc2-4623-9ac9-8038c44d3007",
+      "expectedShotId": "40591770-afc2-4623-9ac9-8038c44d3007",
+      "tetherAssetId": "b3f7f200-5634-4b78-bd4c-442bba746e68",
+      "sourceSha256": "e5737fc8debb5ddea8d557de050565f3516635e093d246450ea2b3d1a27947a3"
+    }
+  ],
+  "planningSummaryRelationCount": 4,
+  "overviewCountStatus": "PASS",
+  "bookingAssetLinkCount": 2,
+  "assetPairs": [
+    {
+      "file": "SHOT_B.ARW",
+      "readyBridgeAndBookingIdentity": true,
+      "tetherAssetId": "783e91a0-6f77-4a30-89fb-3dbbd7980225",
+      "assetId": "0c14f02b-aaf2-40b7-b843-e7eb070551b6",
+      "libraryId": "376b0f07-2977-44f0-9910-37fa0c261cc2",
+      "sourceHashMatches": true,
+      "bookingId": "0e4aca15-95d3-4036-86ab-db9ae93aa790"
+    },
+    {
+      "file": "SHOT_A.ARW",
+      "readyBridgeAndBookingIdentity": true,
+      "tetherAssetId": "b3f7f200-5634-4b78-bd4c-442bba746e68",
+      "assetId": "96b5cc4a-1e2b-45c4-a629-bfc5caba683c",
+      "libraryId": "376b0f07-2977-44f0-9910-37fa0c261cc2",
+      "sourceHashMatches": true,
+      "bookingId": "0e4aca15-95d3-4036-86ab-db9ae93aa790"
+    }
+  ],
+  "shotIdentities": [
+    {
+      "label": "A",
+      "shotId": "40591770-afc2-4623-9ac9-8038c44d3007",
+      "order": 0,
+      "createdUtc": "2026-12-13T16:00:07.7960007+00:00"
+    },
+    {
+      "label": "B",
+      "shotId": "bcb6450a-260b-4ccd-b6be-56ee43bc0ace",
+      "order": 1,
+      "createdUtc": "2026-12-13T16:00:08.4758264+00:00"
+    }
+  ]
+}

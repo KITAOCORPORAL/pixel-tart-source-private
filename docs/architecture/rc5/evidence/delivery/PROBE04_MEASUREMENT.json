@@ -1,0 +1,88 @@
+{
+  "case": "probe04",
+  "started": "2026-12-13T15:57:26.527135Z",
+  "projectId": "9425e00c-aad3-474e-a2a8-881e9cc8bc7f",
+  "albumId": "e9485633-e6bb-4636-bd63-7d40da4ff52a",
+  "renderOrder": [
+    "B",
+    "A"
+  ],
+  "firstHttpImage": "B",
+  "mapped": {
+    "pid": 33848,
+    "version": "2.3.0+4e9e00e68cc78478eb0e0d90bd838b382a7236f1",
+    "images": {
+      "KitaoPhotoSelector.exe": "e9322633a11d7753cba2b4578ddf0e8353cbd8c1cca71e2eeeb0824df4438f97",
+      "KitaoPhotoSelector.dll": "2c2ca3bec3113beea20ea4ac27f9d960ac7a1cec9a5712e5ea7d618093aa343c",
+      "RAWSelectionAssistant.Core.dll": "af31ae796683ce57c4be6c069ea96daff258e8ae4fb3625ec9bdca4b8ee48658",
+      "raw_r.dll": "f500c0732feb21b188d5b52cea05fd824d5b3c8016eb2ca68d8312acc9f914b9"
+    }
+  },
+  "guard": {
+    "Id": 33848,
+    "ExitCode": 0,
+    "stop": false,
+    "samples": 2979,
+    "peakPrivateBytes": 1028972544,
+    "osPeakWorkingSetBytes": 1078046720
+  },
+  "qpcFrequency": 10000000,
+  "ticks": {
+    "click": 4498331537694,
+    "disabled": 4498331543656,
+    "feedback": 4498331691906,
+    "render1": 4498344193791,
+    "render2": 4498348984748,
+    "albumCreated": 4498358882240,
+    "add1": 4498361415609,
+    "firstProxy": 4498362784344,
+    "add2": 4498363774026,
+    "previewsReady": 4498365021248,
+    "importReady": 4498365081849,
+    "uploadEnabled": 4498365624907,
+    "render3": 4498365810852,
+    "uploadClick": 4498393659259,
+    "cloudReady": 4498396300574,
+    "publishEnabled": 4498396301606,
+    "publishClick": 4498417870565,
+    "linkReady": 4498418104111
+  },
+  "clientQpcNs": {
+    "requestStarted": 449841972521100,
+    "firstJpegCompleted": 449842035513600,
+    "firstJpegDecoded": 449842048095800
+  },
+  "metricsMs": {
+    "feedback": 15.4212,
+    "firstFullRender": 1265.6097,
+    "allFullRenders": 1744.7054,
+    "previewsReady": 3348.3554,
+    "uploadEnabled": 3408.7213,
+    "uploading": 264.2347,
+    "publishing": 23.354600000000573,
+    "requestToFirstJpeg": 62.99249999999847,
+    "requestToFirstDecode": 75.57469999999921,
+    "wallToFirstDecode": 8894.3264,
+    "beforeUpload": 2803.4352,
+    "beforePublish": 2156.8958999999995,
+    "beforeCustomerRequest": 162.11000000000058,
+    "totalActionGaps": 5122.4411,
+    "netToFirstDecode": 3771.8853
+  },
+  "content": {
+    "B": {
+      "rawSHA256": "5f1f9b5b7899d983042ca038e7718b4ef6bb9d0f54ce05c15b66bf86316c02dd",
+      "preparedSHA256": "bbebbea13a1657634d1faf7c85f4be32e7b2d0c8cf487e4c7b64962b2147f41d",
+      "proxySHA256": "20d94ff87650e6cd845899fa22c3a6768d4ebce890b896d9efbe01e2ab0d8c46",
+      "jpegSHA256": "bc04beaa1bf37865335c318cfabc7d48680fe22a7127129c601a3c26d223b06a",
+      "decodedRGB": "713fbe5e9a601dbdc8faed92511ad73c540ab2e69421edf430ad1fa151c24a3d"
+    },
+    "A": {
+      "rawSHA256": "e5737fc8debb5ddea8d557de050565f3516635e093d246450ea2b3d1a27947a3",
+      "preparedSHA256": "0cb04ac3d83a16e984daa39ac8d91d3080fd49068e56fba84da3e37e6ed82c43",
+      "proxySHA256": "871dd3f9e77b336d742d3d4ca08a8fd7844eb476938ff5e34b3a979bb0751395",
+      "jpegSHA256": "4ede331da3484b3022cd84add6d9acba3dcc98de0dcac63fc562a019a03facc7",
+      "decodedRGB": "bcc4501890a038b37f8fb355fc33013d2ebb49365a511f328c73568c87df53c7"
+    }
+  }
+}
