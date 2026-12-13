@@ -67,7 +67,10 @@ public sealed class NativeHarnessContractTests
         var root = Root();
         foreach (var file in Directory.EnumerateFiles(Path.Combine(root, "src"), "*.csproj", SearchOption.AllDirectories))
             Assert.IsFalse(File.ReadAllText(file).Contains("PixelTart.NativeAcceptance", StringComparison.OrdinalIgnoreCase), file);
-        var output = Path.Combine(root, "src/RAWSelectionAssistant/bin/x64/Release/net10.0-windows10.0.19041.0/win-x64");
+        var configuredOutput = Environment.GetEnvironmentVariable("KITAO_TEST_PRODUCT_OUTPUT");
+        if (configuredOutput is not null)
+            Assert.IsTrue(Path.IsPathFullyQualified(configuredOutput), "Explicit product output must be absolute.");
+        var output = configuredOutput ?? Path.Combine(root, "src/RAWSelectionAssistant/bin/x64/Release/net10.0-windows10.0.19041.0/win-x64");
         Assert.IsTrue(Directory.Exists(output), "Production output must exist for package isolation check.");
         Assert.IsFalse(Directory.EnumerateFiles(output, "*NativeAcceptance*", SearchOption.AllDirectories).Any());
         var deps = File.ReadAllText(Path.Combine(output, "KitaoPhotoSelector.deps.json"));
@@ -86,10 +89,5 @@ public sealed class NativeHarnessContractTests
         }
         finally { File.Delete(path); }
     }
-    private static string Root()
-    {
-        for (var root = new DirectoryInfo(AppContext.BaseDirectory); root is not null; root = root.Parent)
-            if (File.Exists(Path.Combine(root.FullName, "RAWSelectionAssistant.sln"))) return root.FullName;
-        throw new DirectoryNotFoundException();
-    }
+    private static string Root() => TestResources.Root;
 }

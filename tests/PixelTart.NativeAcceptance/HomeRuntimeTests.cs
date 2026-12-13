@@ -417,10 +417,5 @@ public sealed class HomeRuntimeTests
         File.WriteAllText(path, JsonSerializer.Serialize(items, new JsonSerializerOptions { WriteIndented = true }));
     }
 
-    private static string FindRepository()
-    {
-        for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir is not null; dir = dir.Parent)
-            if (File.Exists(Path.Combine(dir.FullName, "RAWSelectionAssistant.sln"))) return dir.FullName;
-        throw new DirectoryNotFoundException();
-    }
+    private static string FindRepository() => TestResources.Root;
 }

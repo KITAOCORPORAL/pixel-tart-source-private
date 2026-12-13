@@ -1,0 +1,11 @@
+{
+  "status": "PARTIAL",
+  "artifact": "native-resources01/run.trx",
+  "passed": 19,
+  "failed": 0,
+  "skipped": 1,
+  "configuration": "Release; explicit source root; actual ordinary WPF Release output from isolated build",
+  "change": "Native test source lookup reuses existing TestResources.Root. Package isolation accepts an absolute KITAO_TEST_PRODUCT_OUTPUT; default historical path retained.",
+  "preserved": ["all product csproj files inspected", "actual product output must exist", "no NativeAcceptance files anywhere in product output", "actual KitaoPhotoSelector.deps.json excludes acceptance harness", "normal app launch opt-in gate unchanged"],
+  "limitations": ["One real EXE launch remains gated; contract passes do not establish native UI acceptance."]
+}
