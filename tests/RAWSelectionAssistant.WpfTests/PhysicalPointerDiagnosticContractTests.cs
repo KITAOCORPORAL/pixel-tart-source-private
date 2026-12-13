@@ -29,8 +29,8 @@ public sealed class PhysicalPointerDiagnosticContractTests
             "MissingAutomationId",
             "DuplicateCloseAuthorityBanner",
             "PhysicalPointerDiagnosticCopyButton",
-            "Title = \"像素蛋挞 [Physical Pointer Diagnostic]\"",
-            "Title = \"像素蛋挞 [Modular Harness Dev]\"",
+            "Title = \"光镜 [Physical Pointer Diagnostic]\"",
+            "Title = \"光镜 [Modular Harness Dev]\"",
             "#if MODULAR_HARNESS_DEV_PREVIEW");
         ContainsAll(Read("src/RAWSelectionAssistant/MainWindow.xaml.cs"),
             "CopyPhysicalPointerDiagnosticId_Click",

@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "artifact": "brand-contract01/run.trx",
+  "source": "RC5 shared working tree before final freeze",
+  "configuration": "Release",
+  "passed": 16,
+  "failed": 0,
+  "skipped": 0,
+  "change": "Only three exact title literals in two tests updated from historical product brand to 光镜. Diagnostic suffixes, executable identity, build guards and all other assertions retained.",
+  "basis": ["Branding.ProductName = Kitao Studio 光镜", "MainWindow title uses 光镜 [Modular Harness Dev]", "ConfigurePhysicalPointerDiagnostics uses 光镜 [Physical Pointer Diagnostic]"],
+  "limitations": ["Historical evidence-contract.json remains a historical artifact; no existing screenshots or captures relabeled.", "Source contract tests do not establish native candidate UI acceptance."]
+}

@@ -100,7 +100,7 @@ public sealed class ModularHarnessEmbeddedEvidenceContractTests
             "MODULAR_HARNESS_DEV_PREVIEW");
         ContainsAll(window,
             "#if MODULAR_HARNESS_DEV_PREVIEW",
-            "Title = \"像素蛋挞 [Modular Harness Dev]\"");
+            "Title = \"光镜 [Modular Harness Dev]\"");
         ContainsAll(paths,
             "PixelTart_ModularHarness_V1_DevPreview",
             "PIXEL_TART_ACCEPTANCE_ROOT",
