@@ -11,7 +11,17 @@ public sealed class BookingCalendarSafetyContractTests
         StringAssert.Contains(source, "private bool TryCloseBookingEditorVisual()");
         StringAssert.Contains(source, "!_activeBookingEditor.WasSaved && !_activeBookingEditor.ConfirmDiscardChanges()");
         StringAssert.Contains(source, "if (!TryCloseBookingEditorVisual()) return;");
-        StringAssert.Contains(source, "if (!TryCloseBookingEditorVisual())\n        {\n            e.Cancel = true;");
+        StringAssert.Contains(source, "protected override void OnClosing(CancelEventArgs e)");
+        StringAssert.Contains(source, "e.Cancel = true;");
+        StringAssert.Contains(source, "await CoordinateCloseAsync(requestedPage,requestedCanvas,requestedViewModel)");
+        var coordinatorStart = source.IndexOf("private async Task CoordinateCloseAsync", StringComparison.Ordinal);
+        Assert.IsGreaterThanOrEqualTo(0, coordinatorStart);
+        var coordinator = source[coordinatorStart..];
+        var discardGate = coordinator.IndexOf("if (!TryCloseBookingEditorVisual()) return;", StringComparison.Ordinal);
+        var disable = coordinator.IndexOf("IsEnabled = false;", StringComparison.Ordinal);
+        Assert.IsGreaterThanOrEqualTo(0, discardGate);
+        Assert.IsGreaterThanOrEqualTo(0, disable);
+        Assert.IsTrue(discardGate < disable, "Reject discarding booking changes before disabling the editor.");
         StringAssert.Contains(source, "private void ActiveBookingEditor_CloseRequested(object? sender, EventArgs e)\n    {\n        TryCloseBookingEditorVisual();");
     }
 

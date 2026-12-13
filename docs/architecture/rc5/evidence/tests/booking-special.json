@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "source": "RC5 shared working tree before final source freeze; not a final candidate claim",
+  "configuration": "Release; normal product constants; isolated runtime; explicit source root",
+  "wpf": {"passed": 3, "failed": 0, "skipped": 0, "artifact": "booking-special03/run.trx"},
+  "core": {"passed": 3, "failed": 0, "skipped": 0, "artifact": "booking-core01/run.trx"},
+  "preserved_assertions": ["cancel keeps editor", "replacement denied", "actual window close denied", "three discard confirmations", "editor remains enabled and editable", "document bytes and mtime unchanged", "zero workflow mutations", "cleanup closes synthetic owner normally"],
+  "cause": "Legacy tests bypassed construction and invoked empty Window_Closing. Current product entry is OnClosing and asynchronous CoordinateCloseAsync.",
+  "product_changes": false,
+  "limitations": ["Synthetic test window is not the final candidate normal-user acceptance.", "Final six-project Release run must be tied to the committed candidate source."]
+}

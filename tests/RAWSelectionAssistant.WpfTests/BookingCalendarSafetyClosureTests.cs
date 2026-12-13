@@ -1,13 +1,12 @@
-using System.ComponentModel;
 using System.IO;
 using System.Reflection;
-using System.Runtime.CompilerServices;
 using System.Windows.Input;
 using RAWSelectionAssistant.Core.Models;
 using RAWSelectionAssistant.Core.Services.Bookings;
 using RAWSelectionAssistant.Core.Services.Database;
 using RAWSelectionAssistant.Services;
 using RAWSelectionAssistant.ViewModels;
+using static RAWSelectionAssistant.WpfTests.RuntimeCorrectionWpfTests;
 
 namespace RAWSelectionAssistant.WpfTests;
 
@@ -15,19 +14,19 @@ namespace RAWSelectionAssistant.WpfTests;
 public sealed class BookingCalendarSafetyClosureTests
 {
     [TestMethod]
-    public async Task UnsavedEditor_CancelReplacementAndWindowCloseKeepCurrentInput()
+    public Task UnsavedEditor_CancelReplacementAndWindowCloseKeepCurrentInput() => RunSta(async () =>
     {
+        EnsureTestApplication();
         var dialogs = new DialogStub { ConfirmResult = false };
         var current = await CreateEditorAsync(dialogs);
         current.Title = "必须保留的未保存排期";
         var replacement = await CreateEditorAsync(dialogs);
-        var window = (MainWindow)RuntimeHelpers.GetUninitializedObject(typeof(MainWindow));
+        var window = new MainWindow { ShowInTaskbar = false, ShowActivated = false, Left = -32000 };
+        window.Show();
         var activeField = typeof(MainWindow).GetField("_activeBookingEditor", BindingFlags.Instance | BindingFlags.NonPublic)!;
-        activeField.SetValue(window, current);
-        var closeHandler = (EventHandler)typeof(MainWindow)
-            .GetMethod("ActiveBookingEditor_CloseRequested", BindingFlags.Instance | BindingFlags.NonPublic)!
-            .CreateDelegate(typeof(EventHandler), window);
-        current.CloseRequested += closeHandler;
+        RequestEditor(window, current, BookingEditorPresentation.FullPlanning);
+        var closed = false;
+        window.Closed += (_, _) => closed = true;
         try
         {
             current.CancelCommand.Execute(null);
@@ -38,21 +37,29 @@ public sealed class BookingCalendarSafetyClosureTests
             Assert.AreSame(current, activeField.GetValue(window));
             Assert.AreEqual("必须保留的未保存排期", current.Title);
 
-            var closing = new CancelEventArgs();
-            Invoke(window, "Window_Closing", null, closing);
-            Assert.IsTrue(closing.Cancel);
+            window.Close();
+            Assert.IsNotNull(window.PendingClose, "Actual OnClosing must queue the asynchronous close coordinator.");
+            await window.PendingClose.WaitAsync(TimeSpan.FromSeconds(10));
+            Assert.IsFalse(closed);
+            Assert.IsTrue(window.IsVisible && window.IsEnabled);
             Assert.AreSame(current, activeField.GetValue(window));
             Assert.AreEqual(3, dialogs.ConfirmCount);
+            current.Title += "（仍可编辑）";
+            Assert.IsTrue(current.Title.EndsWith("（仍可编辑）", StringComparison.Ordinal));
         }
         finally
         {
-            current.CloseRequested -= closeHandler;
+            dialogs.ConfirmResult = true;
+            window.Close();
+            if (window.PendingClose is { } cleanup) await cleanup.WaitAsync(TimeSpan.FromSeconds(10));
+            Assert.IsTrue(closed, "The synthetic editor must close normally after its owner permits discard.");
         }
-    }
+    });
 
     [TestMethod]
-    public async Task DraftDocumentOnly_CancelReplacementAndWindowCloseKeepSourceFileSafe()
+    public Task DraftDocumentOnly_CancelReplacementAndWindowCloseKeepSourceFileSafe() => RunSta(async () =>
     {
+        EnsureTestApplication();
         using var temporary = new TemporaryDirectory();
         var sourcePath = Path.Combine(temporary.Path, "shoot-plan.txt");
         await File.WriteAllTextAsync(sourcePath, "isolated booking document draft");
@@ -69,13 +76,12 @@ public sealed class BookingCalendarSafetyClosureTests
         Assert.IsTrue(documents.HasDraftOperations);
         Assert.IsTrue(current.HasUnsavedChanges);
 
-        var window = (MainWindow)RuntimeHelpers.GetUninitializedObject(typeof(MainWindow));
+        var window = new MainWindow { ShowInTaskbar = false, ShowActivated = false, Left = -32000 };
+        window.Show();
         var activeField = typeof(MainWindow).GetField("_activeBookingEditor", BindingFlags.Instance | BindingFlags.NonPublic)!;
-        activeField.SetValue(window, current);
-        var closeHandler = (EventHandler)typeof(MainWindow)
-            .GetMethod("ActiveBookingEditor_CloseRequested", BindingFlags.Instance | BindingFlags.NonPublic)!
-            .CreateDelegate(typeof(EventHandler), window);
-        current.CloseRequested += closeHandler;
+        RequestEditor(window, current, BookingEditorPresentation.QuickEdit);
+        var closed = false;
+        window.Closed += (_, _) => closed = true;
         try
         {
             current.CancelCommand.Execute(null);
@@ -86,20 +92,28 @@ public sealed class BookingCalendarSafetyClosureTests
             Assert.AreSame(current, activeField.GetValue(window));
             await AssertSourceUnchangedAsync(sourcePath, originalBytes, originalWriteTime);
 
-            var closing = new CancelEventArgs();
-            Invoke(window, "Window_Closing", null, closing);
-            Assert.IsTrue(closing.Cancel);
+            window.Close();
+            Assert.IsNotNull(window.PendingClose, "Actual OnClosing must queue the asynchronous close coordinator.");
+            await window.PendingClose.WaitAsync(TimeSpan.FromSeconds(10));
+            Assert.IsFalse(closed);
+            Assert.IsTrue(window.IsVisible && window.IsEnabled);
             Assert.AreSame(current, activeField.GetValue(window));
             await AssertSourceUnchangedAsync(sourcePath, originalBytes, originalWriteTime);
 
             Assert.AreEqual(3, dialogs.ConfirmCount);
             Assert.AreEqual(0, workflow.MutationCalls);
+            current.Title = "文档草稿拒绝关闭后仍可编辑";
+            Assert.AreEqual("文档草稿拒绝关闭后仍可编辑", current.Title);
         }
         finally
         {
-            current.CloseRequested -= closeHandler;
+            dialogs.ConfirmResult = true;
+            window.Close();
+            if (window.PendingClose is { } cleanup) await cleanup.WaitAsync(TimeSpan.FromSeconds(10));
+            Assert.IsTrue(closed);
+            await AssertSourceUnchangedAsync(sourcePath, originalBytes, originalWriteTime);
         }
-    }
+    });
 
     [TestMethod]
     public async Task NewBookingCommand_RaisesForSelectedDateAndClosedDayChanges()
