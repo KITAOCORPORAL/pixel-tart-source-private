@@ -30,6 +30,9 @@ public sealed class OnlineSelectionRawWorkflowTests
             var final=new SelectionFinalResult(project.Id,default,[new(project.Id,asset.Id,"FRAME.tif",true,false,null,false)]){IsLocked=true,Revision=3};
             var store=new JsonSelectionWorkspaceStore(Path.Combine(root.FullName,"workspace.json"));
             var page=Page(store);await page.OpenProjectAsync(project,assets:[asset],finalResult:final);
+            var selectedMatch=new SelectionRawMatch(final.Items.Single(),SelectionRawMatchStatus.Matched,raw,[raw],"");
+            Assert.IsTrue(page.LocateRawSourceCommand.CanExecute(selectedMatch));
+            Assert.IsFalse(page.LocateRawSourceCommand.CanExecute(selectedMatch with{Selection=selectedMatch.Selection with{Selected=false}}));
             await page.LocateRawSourceAsync(asset.Id,raw);
             var snapshot=await new JsonSelectionWorkspaceStore(store.FilePath).LoadAsync();
             var reopened=Page(store);await reopened.OpenProjectAsync(snapshot.Projects.Single(),snapshot.Rules.Single(),snapshot.Assets,snapshot.FinalResults.Single());

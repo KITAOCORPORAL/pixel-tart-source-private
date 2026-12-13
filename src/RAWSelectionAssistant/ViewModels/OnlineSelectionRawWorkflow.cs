@@ -24,7 +24,7 @@ public sealed partial class OnlineSelectionProjectViewModel
             if (parameter is not SelectionRawMatch match || _dialogs is null) return;
             var files = _dialogs.ChooseFiles("选择此照片的原始 RAW（必须通过内容核验）", "RAW|*.arw;*.cr2;*.cr3;*.dng;*.nef;*.nrw;*.orf;*.pef;*.raf;*.rw2;*.srw|所有文件|*.*", false);
             if (files.Count == 1) await LocateRawSourceAsync(match.Selection.ImageId, files[0]);
-        }), _ => !IsBusy && FinalResult?.IsLocked == true);
+        }), parameter => !IsBusy && FinalResult?.IsLocked == true && parameter is SelectionRawMatch { Selection.Selected: true });
         CopySelectedRawCommand = new AsyncRelayCommand(_ => RunRawActionAsync(async () =>
         {
             var directory = _dialogs?.ChooseFolder("选择隔离的客户已选 RAW 交付目录");
