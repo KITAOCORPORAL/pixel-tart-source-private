@@ -147,3 +147,34 @@ case04默认Start控件的UIA可见匹配也BLOCKED，保留其阶段原文而�
 `CopyClose.cs` 将重试搜索限定为普通工作台的“当前任务列表”，要求唯一“复制已匹配文件”文本、唯一启用的“重试失败项”、只读首次任务快照中唯一可恢复复制任务。WPF 卡片 Border 没有 ControlView 祖先，不能依赖该祖先名称定位；任一目标不唯一时停止。按钮除 `IsOffscreen=false` 外，完整边界还必须处于 ScrollViewer 可见区域内，必要时通过普通 ScrollItem/ScrollPattern 滚动，再截图并 Invoke。没有调用产品恢复方法或修改数据库状态。
 
 保留原始默认关窗条件，追加可选 `run-copy-close.ps1 -RetryAfterRestart -MinCompletedBeforeClose 1`：只读观察器必须同时看到至少一项 Completed 对应的隔离正式文件已达到完整大小、另一复制项 Running 且临时文件实际增长，才请求正常关闭。最终以 `verify_copy_close.py --retry --min-initial-completed 1 --package <本次实际包清单>` 核对非空已完成文件的 hash、创建及修改时间保持不变，并验证原清单、同任务30项、原片身份与数据库完整性。新驱动验收还检查 `copy-retry-selection.json` 的唯一目标及完整可见区记录；历史回执不覆盖，不以临时源码副本充当正式包。
+
+
+### 第五正式包：最终安全复验
+
+源码 `70b59411ce74b2f0da855d9b1bb18d552c5c412f`，EXE `a7978bde27a23ea1c932331e1719e4b0e5a10e6e64b240471517f2a59c6d86eb`，Core `a97c64880f663f008e0bb33faf3eaf13fa7d405e398fd2231c419c2e437dcfac`。包清单 SHA256 `77997fcf8f617f8fa246aa2a10d7588f5811ead751184ef9655ac95b1ea35b26` 已复制到新的只读核对根 `root/release05-identity01/package.snapshot.json`，853 个实际解包文件的大小与 SHA 全匹配。均使用正式解包 EXE/DLL，没有自定义源码版本或沿用临时预演标签。
+
+[安全汇总](RELEASE05-SAFETY-SUMMARY.json)：7 场景全部 PASS，33 UI 阶段、97 条只读数据检查。5场景 suite（repair / normal / watch / immediate / locked）73 条，加索引关闭10条、运行中切库14条。延迟写入后显式重新核对同一receipt并单次入库；未分配照片可补分镜且原始拍摄上下文保持；看守运行中正常关闭3942.3052ms，重启没有隐式入库；20,001 合成同内容JPEG路径扫描实际 Running 后关闭491.8111ms，数据库无活跃任务；A库接收后切B库，A=1、B=0、bridge保留A身份，重开A无重复。策划输入后1.8718ms排队关窗，早于450ms自动保存等待，重开正文相同；锁定文件时保存失败拒绝关窗、内容可继续编辑且旧文件字节不变，解除占用后保存/重试成功并正常重开。所有最终自有进程正常退出0，未强杀。
+
+普通复制恢复两组均5 UI阶段 / 22检查 PASS：
+
+| 回执 | 观察到的复制中增长 | 正常关闭 | 首次完整输出 | 重启结果 |
+|---|---:|---:|---:|---|
+| [默认](RELEASE05-COPY-RETRY01.json) | 6,029,312 / 8,388,608 字节临时文件 | 336.4603ms | 0 | 原任务30项Completed、30唯一完整SHA |
+| [非空保留](RELEASE05-COPY-RETRY02.json) | 1,572,864 / 8,388,608 字节，另1张已完整 | 611.7456ms | 1 | 原已完成文件creation/lastWrite/hash均不变，原任务补齐30张 |
+
+两组均在工作台首屏目视确认正确复制任务和启用的重试按钮，实际边界完整位于任务列表可见区内；原清单不变、30源/目标身份唯一、源大小/时间/hash保留、输出完整SHA一致，0重复、0临时残留。样本为30张独立有效640×480 JPEG头加8MiB尾padding；不是30真实摄影原片或RAW。
+
+[64MiB service试验01](RELEASE05-COPY-SERVICE01.json) / [02](RELEASE05-COPY-SERVICE02.json) 均PASS。每组2个计划输入，真实文件增长后取消，0已发布输出；恢复**实际尝试且持久记录的1项**后完整SHA匹配、无重复，未访问第2项不算已恢复。这是正式Core服务试验，包含隔离DB设置Interrupted以调用恢复，不冒充崩溃或普通界面验收。
+
+本次实际截图保留于artifacts，以下相对 `artifacts/gj-rc5/`（不将原始数据库、私有绝对路径和截图提交Git）：
+
+- `root/release05-copy-retry01/copy-retry-task-before.png` / `copy-retry-task-completed.png`：首屏重试与完成100%。
+- `root/release05-copy-retry02/copy-retry-task-before.png` / `copy-retry-task-completed.png`：部分完成1张与补齐30张。
+- `root/release05-intake-suite01/normal/04-manual-assigned.png`：已入库并手动归属分镜，未分配0。
+- `root/release05-intake-suite01/repair/repair-one-filed.png`：重新核对后单次入库。
+- `root/release05-intake-suite01/watch/watch-reopened-pending.png`：看守关闭重启后保留待入库。
+- `root/release05-intake-suite01/immediate/reopened-planning-content.png`：立即关闭后的重开正文。
+- `root/release05-intake-suite01/locked/locked-close-retained.png` / `reopened-planning-content.png`：保存受阻保留编辑与重开正文。
+- `root/release05-library-switch01/switch-B-no-second-import.png` / `switch-back-A.png`：B库空、原收片不重复导入及回A。
+
+旧第三包半正式文件FAIL、第四包隐藏复制任务BLOCKED、临时副本预演和工具定位受阻原记录全部保留。第五包PASS只覆盖上述真实执行的合成JPEG/策划数据安全范围；不扩大到RAW、物理鼠标、真实相机、磁盘满、强制崩溃、网络断线或生产性能基准。关窗耗时为本机当次观察，部分场景同时运行，不当作优化前后性能对比。本代理未改产品和测试，未触碰真实用户数据。

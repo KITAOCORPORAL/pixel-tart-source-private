@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "sourceCommit": "70b59411ce74b2f0da855d9b1bb18d552c5c412f",
+  "manifestSha256": "77997fcf8f617f8fa246aa2a10d7588f5811ead751184ef9655ac95b1ea35b26",
+  "sevenSafetyScenarios": [
+    {
+      "scenario": "repair",
+      "checks": 21,
+      "uiStages": 8
+    },
+    {
+      "scenario": "normal",
+      "checks": 15,
+      "uiStages": 5
+    },
+    {
+      "scenario": "watch",
+      "checks": 13,
+      "uiStages": 5
+    },
+    {
+      "scenario": "immediate",
+      "checks": 12,
+      "uiStages": 4
+    },
+    {
+      "scenario": "locked",
+      "checks": 12,
+      "uiStages": 4
+    },
+    {
+      "scenario": "INDEX-CLOSE01",
+      "checks": 10,
+      "uiStages": 2
+    },
+    {
+      "scenario": "LIBRARY-SWITCH01",
+      "checks": 14,
+      "uiStages": 5
+    }
+  ],
+  "safetyCheckCount": 97,
+  "safetyUiStages": 33,
+  "copyRetryScenarios": [
+    {
+      "scenario": "COPY-RETRY01",
+      "checks": 22,
+      "uiStages": 5,
+      "closeMs": 336.4603,
+      "initialCompletedFiles": 0
+    },
+    {
+      "scenario": "COPY-RETRY02",
+      "checks": 22,
+      "uiStages": 5,
+      "closeMs": 611.7456,
+      "initialCompletedFiles": 1
+    }
+  ],
+  "copyCheckCount": 44,
+  "copyUiStages": 10,
+  "serviceTrials": 2,
+  "serviceScope": "Two 64MiB padded JPEG inputs per trial; real mid-file cancellation; only attempted persisted item recovery, not crash/ordinary UI.",
+  "visualReview": "Copy retry button visible in first-screen list before invocation in both final-package cases; completed/partial state accurate. B library empty with original A receipt retained.",
+  "limits": "Synthetic JPEG scenarios, UIA on non-input private Windows desktops; no RAW, physical pointer, disk-full, forced crash, network/tether hardware, or production performance claims. Temporary preflights and original failures retained separately."
+}

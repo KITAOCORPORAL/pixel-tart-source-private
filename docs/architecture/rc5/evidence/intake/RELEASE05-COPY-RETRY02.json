@@ -1,0 +1,247 @@
+{
+  "status": "PASS",
+  "scope": "Ordinary Windows Release copy UI, 30 independent valid JPEG headers with 8MiB trailing padding each. Real scan/match, Running task/item and growing owned output observed before normal root WM_CLOSE; not RAW or physical mouse.",
+  "checks": {
+    "actualUiStages": true,
+    "packageIdentity": true,
+    "actualCopyAndGrowingFile": true,
+    "normalCloseNoForce": true,
+    "ownedProcessExited": true,
+    "all30SourcesUnchanged": true,
+    "databaseIntegrity": true,
+    "taskTerminalPersisted": true,
+    "noActiveFileItems": true,
+    "noPartialPublishedJpeg": true,
+    "noOwnedTemporaryRemains": true,
+    "publishedOutputsMatchCompletedItems": true,
+    "sameBinaryNormalRestart": true,
+    "noPartialAfterInitialClose": true,
+    "visibleUniqueCopyRetryTarget": true,
+    "minimumInitialCompletedRetained": true,
+    "completedFileMetadataAndHashUnchanged": true,
+    "allThirtyNoDuplicateAfterUiRetry": true,
+    "sameTaskCompletedThirty": true,
+    "durableThirtyItemManifest": true,
+    "manifestFullIdentityAndHashes": true,
+    "everySourceSizeTimeHashRetained": true
+  },
+  "stages": [
+    {
+      "stage": "copy-01-create-scan-jpeg-project",
+      "status": "PASS"
+    },
+    {
+      "stage": "copy-02-parse-match",
+      "status": "PASS"
+    },
+    {
+      "stage": "copy-03-close-during-real-copy",
+      "status": "PASS"
+    },
+    {
+      "stage": "copy-04-reopen-and-retry-task",
+      "status": "PASS"
+    },
+    {
+      "stage": "copy-05-close-after-retry",
+      "status": "PASS"
+    }
+  ],
+  "sourceCommit": "70b59411ce74b2f0da855d9b1bb18d552c5c412f",
+  "exeSha256": "a7978bde27a23ea1c932331e1719e4b0e5a10e6e64b240471517f2a59c6d86eb",
+  "observedGrowingTemporary": true,
+  "observedBytes": 1572864,
+  "normalCloseMs": 611.7456,
+  "copyTaskStates": [
+    {
+      "state": "Completed",
+      "errorCode": null
+    }
+  ],
+  "operationStates": [
+    {
+      "state": "Completed",
+      "errorCode": null,
+      "actualSize": 8388608
+    },
+    {
+      "state": "Completed",
+      "errorCode": null,
+      "actualSize": 8388608
+    },
+    {
+      "state": "Completed",
+      "errorCode": null,
+      "actualSize": 8388608
+    },
+    {
+      "state": "Completed",
+      "errorCode": null,
+      "actualSize": 8388608
+    },
+    {
+      "state": "Completed",
+      "errorCode": null,
+      "actualSize": 8388608
+    },
+    {
+      "state": "Completed",
+      "errorCode": null,
+      "actualSize": 8388608
+    },
+    {
+      "state": "Completed",
+      "errorCode": null,
+      "actualSize": 8388608
+    },
+    {
+      "state": "Completed",
+      "errorCode": null,
+      "actualSize": 8388608
+    },
+    {
+      "state": "Completed",
+      "errorCode": null,
+      "actualSize": 8388608
+    },
+    {
+      "state": "Completed",
+      "errorCode": null,
+      "actualSize": 8388608
+    },
+    {
+      "state": "Completed",
+      "errorCode": null,
+      "actualSize": 8388608
+    },
+    {
+      "state": "Completed",
+      "errorCode": null,
+      "actualSize": 8388608
+    },
+    {
+      "state": "Completed",
+      "errorCode": null,
+      "actualSize": 8388608
+    },
+    {
+      "state": "Completed",
+      "errorCode": null,
+      "actualSize": 8388608
+    },
+    {
+      "state": "Completed",
+      "errorCode": null,
+      "actualSize": 8388608
+    },
+    {
+      "state": "Completed",
+      "errorCode": null,
+      "actualSize": 8388608
+    },
+    {
+      "state": "Completed",
+      "errorCode": null,
+      "actualSize": 8388608
+    },
+    {
+      "state": "Completed",
+      "errorCode": null,
+      "actualSize": 8388608
+    },
+    {
+      "state": "Completed",
+      "errorCode": null,
+      "actualSize": 8388608
+    },
+    {
+      "state": "Completed",
+      "errorCode": null,
+      "actualSize": 8388608
+    },
+    {
+      "state": "Completed",
+      "errorCode": null,
+      "actualSize": 8388608
+    },
+    {
+      "state": "Completed",
+      "errorCode": null,
+      "actualSize": 8388608
+    },
+    {
+      "state": "Completed",
+      "errorCode": null,
+      "actualSize": 8388608
+    },
+    {
+      "state": "Completed",
+      "errorCode": null,
+      "actualSize": 8388608
+    },
+    {
+      "state": "Completed",
+      "errorCode": null,
+      "actualSize": 8388608
+    },
+    {
+      "state": "Completed",
+      "errorCode": null,
+      "actualSize": 8388608
+    },
+    {
+      "state": "Completed",
+      "errorCode": null,
+      "actualSize": 8388608
+    },
+    {
+      "state": "Completed",
+      "errorCode": null,
+      "actualSize": 8388608
+    },
+    {
+      "state": "Completed",
+      "errorCode": null,
+      "actualSize": 8388608
+    },
+    {
+      "state": "Completed",
+      "errorCode": null,
+      "actualSize": 8388608
+    }
+  ],
+  "outputSizes": [
+    8388608,
+    8388608,
+    8388608,
+    8388608,
+    8388608,
+    8388608,
+    8388608,
+    8388608,
+    8388608,
+    8388608,
+    8388608,
+    8388608,
+    8388608,
+    8388608,
+    8388608,
+    8388608,
+    8388608,
+    8388608,
+    8388608,
+    8388608,
+    8388608,
+    8388608,
+    8388608,
+    8388608,
+    8388608,
+    8388608,
+    8388608,
+    8388608,
+    8388608,
+    8388608
+  ],
+  "remainingTemporaryCount": 0,
+  "initialCompletedFileCount": 1
+}
