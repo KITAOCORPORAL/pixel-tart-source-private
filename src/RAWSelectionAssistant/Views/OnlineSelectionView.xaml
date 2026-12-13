@@ -162,8 +162,23 @@
                             <Border Style="{StaticResource EmptyStateContainer}" HorizontalAlignment="Center" VerticalAlignment="Center">
                                 <StackPanel MaxWidth="520">
                                     <TextBlock Text="交付结果" Style="{StaticResource Av2EmptyStateTitle}" />
-                                    <TextBlock Text="客户确认后可同步文件名、选择、收藏和备注；RAW 匹配只依赖稳定文件名或 ImageId。" Style="{StaticResource EmptyStateDescription}" Margin="{DynamicResource SpacingVertical8}" />
+                                    <TextBlock Text="客户确认后按项目、冻结版本和原片内容核验。移动、改名或离线原片可手动定位；同名文件不会直接关联。" Style="{StaticResource EmptyStateDescription}" Margin="{DynamicResource SpacingVertical8}" />
                                     <Button AutomationProperties.AutomationId="OnlineSyncWorkflow" Content="同步归片工作区" Style="{StaticResource Av2PrimaryButton}" Command="{Binding SyncResultsCommand}" HorizontalAlignment="Center" />
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,8,0,8">
+                                        <Button AutomationProperties.AutomationId="OnlineVerifyRaw" Content="核验原始 RAW" Command="{Binding VerifyRawSourcesCommand}" Style="{StaticResource Av2SecondaryButton}" />
+                                        <Button AutomationProperties.AutomationId="OnlineCopySelectedRaw" Content="复制客户已选 RAW" Command="{Binding CopySelectedRawCommand}" Style="{StaticResource Av2SecondaryButton}" Margin="8,0,0,0" />
+                                    </StackPanel>
+                                    <ScrollViewer MaxHeight="320" VerticalScrollBarVisibility="Auto">
+                                        <ItemsControl ItemsSource="{Binding RawMatches}"><ItemsControl.ItemTemplate><DataTemplate>
+                                            <StackPanel Margin="0,4,0,8">
+                                                <TextBlock Text="{Binding Selection.OriginalFileName}" Style="{StaticResource BodyText}" />
+                                                <TextBlock Text="{Binding Message}" TextWrapping="Wrap" Style="{StaticResource SecondaryBodyText}" />
+                                                <TextBlock Text="{Binding RawPath}" TextWrapping="Wrap" Style="{StaticResource MinimumCaptionText}" />
+                                                <ItemsControl ItemsSource="{Binding Candidates}" />
+                                                <Button Content="定位此张原始 RAW" AutomationProperties.AutomationId="OnlineLocateRaw" HorizontalAlignment="Left" Command="{Binding DataContext.LocateRawSourceCommand, RelativeSource={RelativeSource AncestorType=ItemsControl, AncestorLevel=1}}" CommandParameter="{Binding}" />
+                                            </StackPanel>
+                                        </DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+                                    </ScrollViewer>
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="{DynamicResource SpacingVertical8}"><Button Content="导出 TXT（准备中）" Style="{StaticResource Av2SecondaryButton}" IsEnabled="False" ToolTip="当前版本请使用“同步归片工作区”；独立结果文件导出尚未开放。" ToolTipService.ShowOnDisabled="True" /><Button Content="导出 CSV（准备中）" Style="{StaticResource Av2SecondaryButton}" IsEnabled="False" ToolTip="当前版本请使用“同步归片工作区”；独立结果文件导出尚未开放。" ToolTipService.ShowOnDisabled="True" Margin="{DynamicResource SpacingHorizontal8}" /></StackPanel>
                                 </StackPanel>
                             </Border>

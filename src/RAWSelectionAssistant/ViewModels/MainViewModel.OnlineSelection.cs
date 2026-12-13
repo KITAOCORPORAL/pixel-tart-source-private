@@ -7,6 +7,20 @@ using RAWSelectionAssistant.Core.Models;
 namespace RAWSelectionAssistant.ViewModels;
 public sealed partial class MainViewModel
 {
+ private async Task ReconnectSelectionRawAsync(SelectionProject album,SelectionAsset asset,string path)
+ {
+  if(asset.RawSource is not {} identity || ReferenceColorPage.WorkflowProjectId!=album.WorkflowProjectId)return;
+  if(ReferenceColorPage.IsLoading || ReferenceColorPage.IsExporting)throw new InvalidOperationException("RAW定位已保存；暗室正在处理，请处理结束后再次定位以更新工作文件。");
+  var targets=ReferenceColorPage.Targets.Where(t=>t.Id==identity.StudioTargetId).ToArray();
+  if(targets.Length!=1)return;
+  var target=targets[0];
+  if(target.LibraryId!=identity.LibraryId || target.AssetId!=identity.AssetId || !string.Equals(target.SourceHash,identity.SourceHash,StringComparison.OrdinalIgnoreCase))
+   throw new InvalidDataException("RAW定位已保存；当前暗室照片身份不一致，未改变工作文件。");
+  var prior=target.Path;var session=ReferenceColorPage.SessionPath;
+  target.Path=Path.GetFullPath(path);
+  try { if(session is not null)await ReferenceColorPage.SaveSessionAsync(session); }
+  catch { if(ReferenceColorPage.Targets.Contains(target))target.Path=prior;throw; }
+ }
  public async Task ResumeWorkflowProjectAsync(Guid projectId,string? studioFile=null)
  {
   var project=(await _projectHistoryService.LoadVisibleAsync()).SingleOrDefault(p=>p.Id==projectId)??throw new InvalidOperationException("指定项目不存在，未建立替代项目。");
@@ -241,7 +255,7 @@ public sealed partial class MainViewModel
     using var input=File.OpenRead(source);
     if(!string.Equals(Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(input)),receipt!.OutputHash,StringComparison.OrdinalIgnoreCase))throw new InvalidOperationException("送选画面与冻结回执不一致，未修改暗室选择。");
     var targetId=binding.StudioTargetId;
-    candidates=candidates.Where(t=>t.Id==targetId);
+    candidates=targets.Where(t=>t.Id==targetId);
    }
    else candidates=candidates.Where(t=>string.Equals(Path.GetFullPath(t.Path),source,StringComparison.OrdinalIgnoreCase));
    var matches=candidates.ToArray();
@@ -257,9 +271,8 @@ public sealed partial class MainViewModel
  {
   foreach(var target in targets)
   {
-   var selectedTarget=confirmed.TryGetValue(target.Id,out var binding);
+   confirmed.TryGetValue(target.Id,out var binding);
    target.ConfirmedCustomerVersion=binding;
-   target.IsSelected=selectedTarget;
   }
  }
 }

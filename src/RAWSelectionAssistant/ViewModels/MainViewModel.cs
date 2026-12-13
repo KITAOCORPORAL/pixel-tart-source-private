@@ -193,6 +193,10 @@ public sealed partial class MainViewModel : ObservableObject, IShellEscapeServic
         PublishingPage = publishingPage;
         ReferenceColorPage = new ReferenceColorWorkspaceViewModel(dialogService, matchV4Executor: matchV4Executor,
             assetRepositoryFactory: assetRepositoryFactory, versionRepository:new Core.Services.Projects.StudioVersionRepository(Path.Combine(AppDataPaths.DataDirectory,"StudioVersions")),filmTaskBridge:taskOperationBridge);
+        OnlineSelectionPage.ProjectPage.RawSourceCandidates = workflowId => _mediaIndex.Files.Select(f => f.FullPath)
+            .Concat(ReferenceColorPage.WorkflowProjectId == workflowId ? ReferenceColorPage.Targets.Select(t => t.Path) : [])
+            .Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
+        OnlineSelectionPage.ProjectPage.RawSourceLocated = ReconnectSelectionRawAsync;
         if (PublishingPage is not null) ReferenceColorPage.OpenPublishing = paths => { PublishingPage.AddFiles(paths); Navigate("Publishing"); };
         EditIndexedProjectCommand=new AsyncRelayCommand(_=>EditIndexedProjectAsync(),_=>!IsBusy&&Sources.Count>0);
         ReferenceColorPage.OpenOnlineSelection=PrepareCurrentProjectSelectionAsync;

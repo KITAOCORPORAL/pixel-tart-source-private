@@ -26,6 +26,7 @@ public sealed record StudioExportReceipt(Guid ExportId,Guid? LibraryId,Guid? Ass
     public StudioEditVersion? SelectionVersion { get; init; }
     [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
     public Guid? SelectionWorkflowProjectId { get; init; }
+    public string? SelectionOriginalSourcePath { get; init; }
 }
 public static class StudioExportReceiptStore
 {

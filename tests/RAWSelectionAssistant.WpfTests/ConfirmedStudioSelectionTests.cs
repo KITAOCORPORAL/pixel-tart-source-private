@@ -48,7 +48,10 @@ public sealed class ConfirmedStudioSelectionTests
         var chosen=new SelectionAsset(Guid.NewGuid(),Guid.NewGuid(),"FRAME.png",published[1],null,default,1,false,default,default);
         MainViewModel.ApplyStudioSelection([first,second],[chosen],root,project);
         Assert.IsNull(first.ConfirmedCustomerVersion);Assert.AreEqual(sent[second.Id].Id,second.ConfirmedCustomerVersion?.Version.Id);
-        Assert.IsTrue(second.IsSelected);Assert.IsFalse(first.IsSelected);Assert.AreEqual(second.SourceHash,File.ReadAllText(published[1]));
+        second.Path=temp.Combine("moved","RENAMED.jpg");
+        MainViewModel.ApplyStudioSelection([second,first],[chosen],root,project);
+        Assert.AreEqual(sent[second.Id].Id,second.ConfirmedCustomerVersion?.Version.Id,"移动改名和倒序不改变冻结目标");
+        Assert.IsTrue(second.IsSelected);Assert.IsTrue(first.IsSelected,"客户同步保留摄影师勾选");Assert.AreEqual(second.SourceHash,File.ReadAllText(published[1]));
         var rejected=Path.Combine(root,"rejected");
         await Assert.ThrowsExactlyAsync<InvalidDataException>(()=>MainViewModel.CopyPreparedStudioTargetsAsync([source[0],source[0]],rejected,project));
         Assert.IsFalse(Directory.Exists(rejected));
@@ -74,7 +77,7 @@ public sealed class ConfirmedStudioSelectionTests
         await StudioExportReceiptStore.WriteAsync(path,raw);Assert.ThrowsExactly<InvalidOperationException>(Apply);OldSelection();
         await ReceiptAsync(path,Guid.NewGuid(),second,sent);Assert.ThrowsExactly<InvalidOperationException>(Apply);OldSelection();
         await ReceiptAsync(path,workflow,second,sent);await File.WriteAllTextAsync(path,"different");Assert.ThrowsExactly<InvalidOperationException>(Apply);OldSelection();
-        await ReceiptAsync(path,workflow,second,sent);Apply();Assert.IsFalse(first.IsSelected);Assert.IsNull(first.ConfirmedCustomerVersion);Assert.AreEqual(sent.Id,second.ConfirmedCustomerVersion!.Version.Id);
+        await ReceiptAsync(path,workflow,second,sent);Apply();Assert.IsTrue(first.IsSelected,"客户同步保留摄影师勾选");Assert.IsNull(first.ConfirmedCustomerVersion);Assert.AreEqual(sent.Id,second.ConfirmedCustomerVersion!.Version.Id);
     }
 
     [TestMethod]
@@ -123,9 +126,9 @@ public sealed class ConfirmedStudioSelectionTests
         var direct = asset with { OriginalFileName = "B.jpg", LocalSourcePath = duplicate.Path };
         MainViewModel.ApplyStudioSelection([first, second, duplicate], [direct], root);
         Assert.IsFalse(second.IsSelected);
-        Assert.IsTrue(duplicate.IsSelected);
+        Assert.IsFalse(duplicate.IsSelected,"客户同步不添加摄影师勾选");
         var missing = direct with { OriginalFileName = "out-of-batch.jpg", LocalSourcePath = temp.Combine("missing", "out-of-batch.jpg") };
         Assert.ThrowsExactly<InvalidOperationException>(() => MainViewModel.ApplyStudioSelection([first, second, duplicate], [direct, missing], root));
-        Assert.IsTrue(duplicate.IsSelected);
+        Assert.IsFalse(duplicate.IsSelected,"客户同步不添加摄影师勾选");
     }
 }

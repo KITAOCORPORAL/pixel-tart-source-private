@@ -157,6 +157,7 @@ public sealed partial class OnlineSelectionProjectViewModel : ObservableObject
         SyncResultsCommand = new AsyncRelayCommand(_ => ChooseAndSyncResultsAsync(), _ => !IsBusy && IsProjectOpen && FinalResult is not null);
         DeleteCloudAssetCommand = new AsyncRelayCommand(parameter => DeleteCloudAssetAsync(parameter as OnlineSelectionAssetViewModel), _ => !IsBusy && IsProjectOpen);
         InitializeHttpCommands();
+        InitializeRawCommands();
     }
 
     public ObservableCollection<OnlineSelectionAssetViewModel> Assets { get; }
@@ -210,6 +211,7 @@ public sealed partial class OnlineSelectionProjectViewModel : ObservableObject
         Rule = rule ?? SelectionRule.Default(project.Id, project.TargetCount, project.DeadlineUtc);
         if(rule is null && _provider is IHttpOnlineSelectionWorkflow)Rule=Rule with{AllowComments=false,AllowExtraSelections=false};
         Assets.Clear();
+        RawMatches.Clear();
         var recoveredInterruptedProxy = false;
         foreach (var asset in assets ?? [])
         {
@@ -263,6 +265,7 @@ public sealed partial class OnlineSelectionProjectViewModel : ObservableObject
                 var now = DateTimeOffset.UtcNow;
                 var model = new SelectionAsset(Guid.NewGuid(), Project.Id, Path.GetFileName(path), path, null,
                     SelectionAssetStatus.Queued, order++, false, now, now);
+                model = model with { RawSource = await SelectionRawIdentityResolver.ReadIdentityAsync(Project, model, cancellationToken).ConfigureAwait(true) };
                 var item = new OnlineSelectionAssetViewModel(model);
                 Assets.Add(item);
                 await SaveAsync(cancellationToken).ConfigureAwait(true);
@@ -298,6 +301,7 @@ public sealed partial class OnlineSelectionProjectViewModel : ObservableObject
             if (!File.Exists(path) || !existing.Add(path)) continue;
             var now = DateTimeOffset.UtcNow;
             var asset = new SelectionAsset(Guid.NewGuid(), Project.Id, Path.GetFileName(path), path, null, SelectionAssetStatus.LocalOnly, order++, false, now, now);
+            asset = asset with { RawSource = await SelectionRawIdentityResolver.ReadIdentityAsync(Project, asset, cancellationToken).ConfigureAwait(true) };
             Assets.Add(new OnlineSelectionAssetViewModel(asset));
         }
         StatusText = Assets.Count == 0 ? "尚未导入照片。" : $"已导入 {Assets.Count} 张本地照片；RAW 需先生成代理 JPG。";
@@ -408,9 +412,11 @@ public sealed partial class OnlineSelectionProjectViewModel : ObservableObject
         IsBusy = true;
         try
         {
-            var result = await _syncService.SynchronizeAsync(receipt, assets.Select(a => a.LocalSourcePath),
-                archiveDirectory, cancellationToken).ConfigureAwait(true);
+            var result = receipt.IsLocked
+                ? await _syncService.SynchronizeAsync(album, receipt, assets, RawSourceCandidates?.Invoke(album.WorkflowProjectId) ?? [], archiveDirectory, cancellationToken).ConfigureAwait(true)
+                : await _syncService.SynchronizeAsync(receipt, assets.Select(a => a.LocalSourcePath), archiveDirectory, cancellationToken).ConfigureAwait(true);
             if (!IsCurrent()) return;
+            RawMatches.Clear(); foreach (var match in result.Matches) RawMatches.Add(match);
             cancellationToken.ThrowIfCancellationRequested();
             var updated = result.State == SelectionSyncState.Completed
                 ? album with { Status = SelectionProjectStatus.ClientConfirmed, UpdatedAtUtc = DateTimeOffset.UtcNow }
@@ -586,6 +592,7 @@ public sealed partial class OnlineSelectionProjectViewModel : ObservableObject
         (SyncResultsCommand as AsyncRelayCommand)?.RaiseCanExecuteChanged();
         (DeleteCloudAssetCommand as AsyncRelayCommand)?.RaiseCanExecuteChanged();
         RefreshHttpCommandStates();
+        RefreshRawCommandStates();
     }
 }
 

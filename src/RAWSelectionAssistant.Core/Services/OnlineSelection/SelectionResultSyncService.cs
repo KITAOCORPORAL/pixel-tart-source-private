@@ -7,6 +7,18 @@ namespace RAWSelectionAssistant.Core.Services.OnlineSelection;
 
 public sealed class SelectionResultSyncService(FileNameNormalizer normalizer)
 {
+    public async Task<SelectionSyncResult> SynchronizeAsync(SelectionProject project, SelectionFinalResult finalResult,
+        IReadOnlyList<SelectionAsset> assets, IEnumerable<string> indexedPaths, string archiveDirectory,
+        CancellationToken cancellationToken = default)
+    {
+        var matches = await SelectionRawIdentityResolver.ResolveAsync(project, finalResult, assets, indexedPaths, cancellationToken).ConfigureAwait(false);
+        var state = matches.Any(m => m.Status is SelectionRawMatchStatus.NotFound or SelectionRawMatchStatus.Conflict)
+            ? SelectionSyncState.NeedsAttention : SelectionSyncState.Completed;
+        var archive = await WriteArchiveAsync(finalResult, matches, archiveDirectory, cancellationToken).ConfigureAwait(false);
+        return new(state, project.Id, matches, archive, state == SelectionSyncState.Completed
+            ? "客户结果已归档，原片身份已核验；未执行复制。" : "客户结果已归档；请定位未确认的原片，尚未复制。");
+    }
+
     public async Task<SelectionSyncResult> SynchronizeAsync(
         SelectionFinalResult finalResult,
         IEnumerable<string> rawFiles,

@@ -85,7 +85,15 @@ public sealed record SelectionAsset(
     DateTimeOffset UpdatedAtUtc,
     long? ProxyBytes = null,
     string? CloudAssetId = null,
-    string? LastErrorCode = null);
+    string? LastErrorCode = null)
+{
+    // Local workspace provenance. HTTP providers project explicit client DTOs; never upload this record.
+    public SelectionRawSourceIdentity? RawSource { get; init; }
+}
+
+public sealed record SelectionRawSourceIdentity(Guid WorkflowProjectId, Guid StudioTargetId,
+    Guid? LibraryId, Guid? AssetId, string SourceHash, Guid EditVersionId, int ProcessingVersion,
+    string PreparedHash, string? OriginalPath, string? ConfirmedPath = null);
 
 public sealed record SelectionRule(
     Guid ProjectId,
