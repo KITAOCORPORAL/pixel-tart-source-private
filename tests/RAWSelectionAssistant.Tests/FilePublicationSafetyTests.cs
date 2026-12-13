@@ -70,6 +70,81 @@ public sealed class FilePublicationSafetyTests
         }
     }
 
+    [TestMethod]
+    public async Task CancelDuringVerificationNeverExposesTheFinalNameAndLeavesNoTemporaryFile()
+    {
+        var plan = await Plan(FileOperationType.Copy);
+        var item = plan.Items[0];
+        using var cancel = new CancellationTokenSource();
+        bool visible = false;
+        var probe = new OnVerify(_verification, () => { visible = File.Exists(item.DestinationPath); cancel.Cancel(); });
+        var executor = new FileOperationExecutor(new FileOperationValidator(), probe, _journal, _db);
+        await Assert.ThrowsAsync<OperationCanceledException>(() => executor.ExecuteAsync(plan, cancellationToken: cancel.Token));
+        Assert.IsTrue(cancel.IsCancellationRequested);
+        Assert.IsFalse(visible);
+        Assert.IsEmpty(Directory.GetFiles(plan.DestinationRoot));
+        CollectionAssert.AreEqual(Content, File.ReadAllBytes(item.SourcePath));
+        Assert.IsEmpty(await _journal.ListAsync(plan.TaskId));
+        Assert.AreEqual(2, (await VerifiedExecutor().ExecuteAsync(plan)).Summary.Succeeded);
+    }
+
+    [TestMethod]
+    public async Task CompetingDestinationCreatedDuringVerificationIsNotRemovedOrOverwritten()
+    {
+        var plan = await Plan(FileOperationType.Move);
+        var item = plan.Items[0];
+        bool injected = false;
+        byte[] other = [82, 85, 79];
+        var probe = new OnVerify(_verification, () =>
+        {
+            if (injected || File.Exists(item.DestinationPath)) return;
+            using var competitor = new FileStream(item.DestinationPath, FileMode.CreateNew, FileAccess.Write);
+            competitor.Write(other);
+            injected = true;
+        });
+        var executor = new FileOperationExecutor(new FileOperationValidator(), probe, _journal, _db);
+        var result = await executor.ExecuteAsync(plan with { Items = [item] });
+        Assert.IsTrue(injected);
+        Assert.AreEqual(1, result.Summary.Failed);
+        CollectionAssert.AreEqual(other, File.ReadAllBytes(item.DestinationPath));
+        CollectionAssert.AreEqual(Content, File.ReadAllBytes(item.SourcePath));
+        Assert.HasCount(1, Directory.GetFiles(plan.DestinationRoot));
+        Assert.IsEmpty(await _journal.ListAsync(plan.TaskId));
+    }
+
+    [TestMethod]
+    public async Task CancelRestoringMoveCanRetryWithoutAConflictOrPartialOriginal()
+    {
+        var plan = await Plan(FileOperationType.Move);
+        var item = plan.Items[0];
+        var execution = await VerifiedExecutor().ExecuteAsync(plan with { Items = [item] });
+        Assert.AreEqual(1, execution.Summary.Succeeded);
+        using var cancel = new CancellationTokenSource();
+        var probe = new OnVerify(_verification, cancel.Cancel);
+        await Assert.ThrowsAsync<OperationCanceledException>(() => new UndoJournalService(_journal, probe).UndoAsync(plan.TaskId, cancel.Token));
+        Assert.IsTrue(cancel.IsCancellationRequested);
+        Assert.IsFalse(File.Exists(item.SourcePath));
+        Assert.HasCount(1, Directory.GetFiles(plan.SourceRoot));
+        CollectionAssert.AreEqual(Content, File.ReadAllBytes(item.DestinationPath));
+        var retry = await new UndoJournalService(_journal, _verification).UndoAsync(plan.TaskId);
+        Assert.AreEqual(1, retry.Succeeded);
+        CollectionAssert.AreEqual(Content, File.ReadAllBytes(item.SourcePath));
+    }
+
+    private FileOperationExecutor VerifiedExecutor() => new(new FileOperationValidator(), _verification, _journal, _db);
+
+    private sealed class OnVerify(IFileVerificationService inner, Action onVerify) : IFileVerificationService
+    {
+        public Task<string?> ComputeSha256Async(string path, CancellationToken cancellationToken = default) =>
+            inner.ComputeSha256Async(path, cancellationToken);
+        public Task<bool> VerifyAsync(string sourcePath, string destinationPath, bool verifyHash, CancellationToken cancellationToken = default)
+        {
+            onVerify();
+            cancellationToken.ThrowIfCancellationRequested();
+            return inner.VerifyAsync(sourcePath, destinationPath, verifyHash, cancellationToken);
+        }
+    }
+
     private sealed class OnAppendJournal(IUndoJournalRepository inner, Action onAppend) : IUndoJournalRepository
     {
         public Task AppendAsync(UndoJournalEntry entry, CancellationToken cancellationToken = default)

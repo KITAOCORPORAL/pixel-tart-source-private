@@ -45,7 +45,6 @@ public sealed class FileOperationExecutor(
     private async Task<FileOperationItemResult> ExecuteItemAsync(Guid taskId, FileOperationItem item, CancellationToken cancellationToken)
     {
         var destination = item.DestinationPath;
-        var created = false;
         var committed = false;
         try
         {
@@ -58,26 +57,12 @@ public sealed class FileOperationExecutor(
             var verifyHash = item.OperationType == FileOperationType.Move || !string.IsNullOrWhiteSpace(sourceHash);
             if (verifyHash && string.IsNullOrWhiteSpace(sourceHash)) sourceHash = await verification.ComputeSha256Async(item.SourcePath, cancellationToken).ConfigureAwait(false);
             Directory.CreateDirectory(Path.GetDirectoryName(destination)!);
-            await CopyCreateNewAsync(item.SourcePath, destination, cancellationToken).ConfigureAwait(false);
-            created = true;
-            if (!await verification.VerifyAsync(item.SourcePath, destination, verifyHash, cancellationToken).ConfigureAwait(false))
-                throw new InvalidDataException(ErrorCodeCatalog.HashMismatch);
-            var destinationHash = await verification.ComputeSha256Async(destination, cancellationToken).ConfigureAwait(false);
-
-            if (item.OperationType == FileOperationType.Move)
-            {
-                sourceInfo.Refresh();
-                if (!sourceInfo.Exists || sourceInfo.Length != originalSize || Math.Abs((sourceInfo.LastWriteTimeUtc - originalModified).TotalSeconds) > 1)
-                    throw new IOException(ErrorCodeCatalog.SourceChanged);
-                if (!string.Equals(sourceHash, await verification.ComputeSha256Async(item.SourcePath, cancellationToken).ConfigureAwait(false), StringComparison.OrdinalIgnoreCase))
-                    throw new IOException(ErrorCodeCatalog.SourceChanged);
-            }
-
+            var move = item.OperationType == FileOperationType.Move;
+            var destinationHash = await VerifiedFilePublication.CopyAsync(item.SourcePath, destination,
+                verification, verifyHash, sourceHash, originalSize, originalModified, cancellationToken).ConfigureAwait(false);
             // Commit one verified output at a time. A late cancellation must never
             // delete the last copy, or interrupt its undo and completion records.
-            cancellationToken.ThrowIfCancellationRequested();
             committed = true;
-            var move = item.OperationType == FileOperationType.Move;
             var entry = new UndoJournalEntry(Guid.NewGuid(), taskId, item.Sequence,
                 move ? FileOperationType.Move : FileOperationType.DeleteCreatedOutput,
                 move ? destination : item.SourcePath, move ? item.SourcePath : destination,
@@ -85,33 +70,24 @@ public sealed class FileOperationExecutor(
                 move ? "destination unchanged; original path absent" : "output created by task and unchanged",
                 UndoJournalState.Pending, DateTimeOffset.UtcNow);
             await undoRepository.AppendAsync(entry, CancellationToken.None).ConfigureAwait(false);
-            if (move) File.Delete(item.SourcePath);
+            if (move)
+                await VerifiedFilePublication.RemoveSourceAsync(item.SourcePath, destination, destinationHash, verification).ConfigureAwait(false);
             await SaveItemStateAsync(taskId, item, FileOperationItemState.Completed, destinationHash, null, CancellationToken.None).ConfigureAwait(false);
             return new(item.Id, FileOperationItemState.Completed, destination, originalSize, destinationHash, null, null);
         }
         catch (OperationCanceledException)
         {
-            if (created && !committed) TryDeleteTaskOutput(destination);
-            await SaveItemStateAsync(taskId, item, FileOperationItemState.Cancelled, null, ErrorCodeCatalog.CancelledByUser, CancellationToken.None).ConfigureAwait(false);
+            var state = committed ? FileOperationItemState.NeedsAttention : FileOperationItemState.Cancelled;
+            await SaveItemStateAsync(taskId, item, state, null, ErrorCodeCatalog.CancelledByUser, CancellationToken.None).ConfigureAwait(false);
             throw;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException)
         {
-            if (created && !committed && File.Exists(item.SourcePath)) TryDeleteTaskOutput(destination);
             var code = Map(ex);
             var state = committed ? FileOperationItemState.NeedsAttention : FileOperationItemState.Failed;
             await SaveItemStateAsync(taskId, item, state, null, code, CancellationToken.None).ConfigureAwait(false);
-            return new(item.Id, state, created && File.Exists(destination) ? destination : null, 0, null, code, ex.Message);
+            return new(item.Id, state, committed ? destination : null, 0, null, code, ex.Message);
         }
-    }
-
-    private static async Task CopyCreateNewAsync(string sourcePath, string destinationPath, CancellationToken cancellationToken)
-    {
-        await using var source = new FileStream(sourcePath, FileMode.Open, FileAccess.Read, FileShare.Read, 262144, FileOptions.Asynchronous | FileOptions.SequentialScan);
-        await using var destination = new FileStream(destinationPath, FileMode.CreateNew, FileAccess.Write, FileShare.None, 262144, FileOptions.Asynchronous | FileOptions.SequentialScan | FileOptions.WriteThrough);
-        await source.CopyToAsync(destination, 262144, cancellationToken).ConfigureAwait(false);
-        await destination.FlushAsync(cancellationToken).ConfigureAwait(false);
-        destination.Flush(true);
     }
 
     private async Task SaveItemStateAsync(Guid taskId, FileOperationItem item, FileOperationItemState state, string? outputHash, string? errorCode, CancellationToken cancellationToken)
@@ -160,7 +136,6 @@ public sealed class FileOperationExecutor(
 
     private static TaskResultSummary BuildSummary(int total, IReadOnlyList<FileOperationItemResult> results, long processed, long written) => new(total,
         results.Count(x => x.State == FileOperationItemState.Completed), results.Count(x => x.State == FileOperationItemState.Failed), results.Count(x => x.State == FileOperationItemState.Skipped), results.Count(x => x.State == FileOperationItemState.Cancelled), results.Count(x => x.State == FileOperationItemState.NeedsAttention), processed, written);
-    private static void TryDeleteTaskOutput(string path) { try { if (File.Exists(path)) File.Delete(path); } catch { } }
     private static string Map(Exception ex) => ex switch
     {
         UnauthorizedAccessException => ErrorCodeCatalog.PermissionDenied,
@@ -209,20 +184,14 @@ public sealed class UndoJournalService(IUndoJournalRepository repository, IFileV
                         continue;
                     }
                     Directory.CreateDirectory(Path.GetDirectoryName(entry.DestinationPath)!);
-                    await CopyCreateNewAsync(entry.SourcePath, entry.DestinationPath, cancellationToken).ConfigureAwait(false);
-                    if (!await verification.VerifyAsync(entry.SourcePath, entry.DestinationPath, verifyHash: true, cancellationToken).ConfigureAwait(false))
-                    {
-                        try { File.Delete(entry.DestinationPath); } catch { }
-                        attention++;
-                        await repository.UpdateStateAsync(entry.Id, UndoJournalState.Rejected, null, cancellationToken).ConfigureAwait(false);
-                        continue;
-                    }
-                    File.Delete(entry.SourcePath);
+                    var restoredHash = await VerifiedFilePublication.CopyAsync(entry.SourcePath, entry.DestinationPath,
+                        verification, true, entry.ExpectedCurrentHash, entry.ExpectedCurrentSize, null, cancellationToken).ConfigureAwait(false);
+                    await VerifiedFilePublication.RemoveSourceAsync(entry.SourcePath, entry.DestinationPath, restoredHash, verification).ConfigureAwait(false);
                 }
                 succeeded++;
-                await repository.UpdateStateAsync(entry.Id, UndoJournalState.Applied, DateTimeOffset.UtcNow, cancellationToken).ConfigureAwait(false);
+                await repository.UpdateStateAsync(entry.Id, UndoJournalState.Applied, DateTimeOffset.UtcNow, CancellationToken.None).ConfigureAwait(false);
             }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException)
             {
                 failed++;
                 await repository.UpdateStateAsync(entry.Id, UndoJournalState.Failed, null, cancellationToken).ConfigureAwait(false);
@@ -248,7 +217,7 @@ public sealed class UndoJournalService(IUndoJournalRepository repository, IFileV
             }
             var bytes = new FileInfo(fullDestination).Length;
             File.Delete(fullDestination);
-            await repository.UpdateStateAsync(entry.Id, UndoJournalState.Applied, DateTimeOffset.UtcNow, cancellationToken).ConfigureAwait(false);
+            await repository.UpdateStateAsync(entry.Id, UndoJournalState.Applied, DateTimeOffset.UtcNow, CancellationToken.None).ConfigureAwait(false);
             return new(1, 1, 0, 0, 0, 0, bytes, 0);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
@@ -268,13 +237,61 @@ public sealed class UndoJournalService(IUndoJournalRepository repository, IFileV
         await repository.UpdateStateAsync(entry.Id, UndoJournalState.Rejected, DateTimeOffset.UtcNow, cancellationToken).ConfigureAwait(false);
         return true;
     }
+}
 
-    private static async Task CopyCreateNewAsync(string sourcePath, string destinationPath, CancellationToken cancellationToken)
+// A reader of the destination must never see a partially written photograph.
+// Share the same no-overwrite publication boundary with reverse moves.
+internal static class VerifiedFilePublication
+{
+    public static async Task<string> CopyAsync(string sourcePath, string destinationPath,
+        IFileVerificationService verification, bool verifyHash, string? expectedHash,
+        long? expectedSize, DateTime? expectedModifiedUtc, CancellationToken token)
     {
-        await using var source = new FileStream(sourcePath, FileMode.Open, FileAccess.Read, FileShare.Read, 131072, FileOptions.Asynchronous | FileOptions.SequentialScan);
-        await using var destination = new FileStream(destinationPath, FileMode.CreateNew, FileAccess.Write, FileShare.None, 131072, FileOptions.Asynchronous | FileOptions.WriteThrough);
-        await source.CopyToAsync(destination, 131072, cancellationToken).ConfigureAwait(false);
-        await destination.FlushAsync(cancellationToken).ConfigureAwait(false);
-        destination.Flush(true);
+        var directory = Path.GetDirectoryName(Path.GetFullPath(destinationPath))!;
+        var temporary = Path.Combine(directory, $".gj-{Guid.NewGuid():N}.tmp");
+        var owned = false;
+        const int buffer = 262144;
+        await using var source = new FileStream(sourcePath, FileMode.Open, FileAccess.Read, FileShare.Read,
+            buffer, FileOptions.Asynchronous | FileOptions.SequentialScan);
+        if ((expectedSize is long size && source.Length != size) ||
+            (expectedModifiedUtc is DateTime modified && Math.Abs((File.GetLastWriteTimeUtc(source.SafeFileHandle) - modified).TotalSeconds) > 1))
+            throw new IOException(ErrorCodeCatalog.SourceChanged);
+        try
+        {
+            await using (var output = new FileStream(temporary, FileMode.CreateNew, FileAccess.Write, FileShare.None,
+                buffer, FileOptions.Asynchronous | FileOptions.SequentialScan | FileOptions.WriteThrough))
+            {
+                owned = true;
+                await source.CopyToAsync(output, buffer, token).ConfigureAwait(false);
+                await output.FlushAsync(token).ConfigureAwait(false);
+                output.Flush(true);
+            }
+            if (!await verification.VerifyAsync(sourcePath, temporary, verifyHash, token).ConfigureAwait(false))
+                throw new InvalidDataException(ErrorCodeCatalog.HashMismatch);
+            var hash = await verification.ComputeSha256Async(temporary, token).ConfigureAwait(false);
+            if (string.IsNullOrEmpty(hash)) throw new InvalidDataException(ErrorCodeCatalog.HashMismatch);
+            if (!string.IsNullOrEmpty(expectedHash) && !string.Equals(hash, expectedHash, StringComparison.OrdinalIgnoreCase))
+                throw new IOException(ErrorCodeCatalog.SourceChanged);
+            token.ThrowIfCancellationRequested();
+            File.Move(temporary, destinationPath, overwrite: false);
+            owned = false;
+            return hash;
+        }
+        finally
+        {
+            if (owned) File.Delete(temporary);
+        }
+    }
+
+    public static async Task RemoveSourceAsync(string source, string destination, string committedHash,
+        IFileVerificationService verification)
+    {
+        // The journal write can yield to another process. Keep a read lease on the
+        // published copy and revalidate both paths before removing a move source.
+        using var target = File.OpenHandle(destination, FileMode.Open, FileAccess.Read, FileShare.Read);
+        if (!string.Equals(committedHash, await verification.ComputeSha256Async(destination).ConfigureAwait(false), StringComparison.OrdinalIgnoreCase) ||
+            !string.Equals(committedHash, await verification.ComputeSha256Async(source).ConfigureAwait(false), StringComparison.OrdinalIgnoreCase))
+            throw new IOException(ErrorCodeCatalog.SourceChanged);
+        File.Delete(source);
     }
 }
