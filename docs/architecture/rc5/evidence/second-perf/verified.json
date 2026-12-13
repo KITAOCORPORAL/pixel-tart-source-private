@@ -1,0 +1,347 @@
+{
+  "scope": "Recorded evidence consistency only; no UI/performance threshold acceptance.",
+  "checks": [
+    {
+      "check": "parse export-base02.json",
+      "pass": true
+    },
+    {
+      "check": "parse export-candidate01.json",
+      "pass": true
+    },
+    {
+      "check": "parse library-base01.json",
+      "pass": true
+    },
+    {
+      "check": "parse library-candidate01.json",
+      "pass": true
+    },
+    {
+      "check": "parse proxy-base01.json",
+      "pass": true
+    },
+    {
+      "check": "parse proxy-candidate01.json",
+      "pass": true
+    },
+    {
+      "check": "parse sustained01.json",
+      "pass": true
+    },
+    {
+      "check": "parse thumbnails-final01.json",
+      "pass": true
+    },
+    {
+      "check": "parse thumbnails01.json",
+      "pass": true
+    },
+    {
+      "check": "baseline true distinct RAW count",
+      "pass": true
+    },
+    {
+      "check": "baseline native decoder",
+      "pass": true
+    },
+    {
+      "check": "baseline decode count",
+      "pass": true
+    },
+    {
+      "check": "baseline export under 2GiB",
+      "pass": true
+    },
+    {
+      "check": "baseline TIFF cancel and cleanup",
+      "pass": true
+    },
+    {
+      "check": "baseline TIFF retry equals repeated/batch bytes",
+      "pass": true
+    },
+    {
+      "check": "baseline TIFF frozen master reused",
+      "pass": true
+    },
+    {
+      "check": "candidate true distinct RAW count",
+      "pass": true
+    },
+    {
+      "check": "candidate native decoder",
+      "pass": true
+    },
+    {
+      "check": "candidate decode count",
+      "pass": true
+    },
+    {
+      "check": "candidate export under 2GiB",
+      "pass": true
+    },
+    {
+      "check": "candidate TIFF cancel and cleanup",
+      "pass": true
+    },
+    {
+      "check": "candidate TIFF retry equals repeated/batch bytes",
+      "pass": true
+    },
+    {
+      "check": "candidate TIFF frozen master reused",
+      "pass": true
+    },
+    {
+      "check": "JPEG six outputs",
+      "pass": true
+    },
+    {
+      "check": "JPEG A1 byte/pixel equality",
+      "pass": true
+    },
+    {
+      "check": "JPEG A1 native dimensions/bit depth preserved",
+      "pass": true
+    },
+    {
+      "check": "JPEG A2 byte/pixel equality",
+      "pass": true
+    },
+    {
+      "check": "JPEG A2 native dimensions/bit depth preserved",
+      "pass": true
+    },
+    {
+      "check": "JPEG A3 byte/pixel equality",
+      "pass": true
+    },
+    {
+      "check": "JPEG A3 native dimensions/bit depth preserved",
+      "pass": true
+    },
+    {
+      "check": "JPEG B1 byte/pixel equality",
+      "pass": true
+    },
+    {
+      "check": "JPEG B1 native dimensions/bit depth preserved",
+      "pass": true
+    },
+    {
+      "check": "JPEG B2 byte/pixel equality",
+      "pass": true
+    },
+    {
+      "check": "JPEG B2 native dimensions/bit depth preserved",
+      "pass": true
+    },
+    {
+      "check": "JPEG B3 byte/pixel equality",
+      "pass": true
+    },
+    {
+      "check": "JPEG B3 native dimensions/bit depth preserved",
+      "pass": true
+    },
+    {
+      "check": "TIFF16 six outputs",
+      "pass": true
+    },
+    {
+      "check": "TIFF16 A1 byte/pixel equality",
+      "pass": true
+    },
+    {
+      "check": "TIFF16 A1 native dimensions/bit depth preserved",
+      "pass": true
+    },
+    {
+      "check": "TIFF16 A2 byte/pixel equality",
+      "pass": true
+    },
+    {
+      "check": "TIFF16 A2 native dimensions/bit depth preserved",
+      "pass": true
+    },
+    {
+      "check": "TIFF16 A3 byte/pixel equality",
+      "pass": true
+    },
+    {
+      "check": "TIFF16 A3 native dimensions/bit depth preserved",
+      "pass": true
+    },
+    {
+      "check": "TIFF16 B1 byte/pixel equality",
+      "pass": true
+    },
+    {
+      "check": "TIFF16 B1 native dimensions/bit depth preserved",
+      "pass": true
+    },
+    {
+      "check": "TIFF16 B2 byte/pixel equality",
+      "pass": true
+    },
+    {
+      "check": "TIFF16 B2 native dimensions/bit depth preserved",
+      "pass": true
+    },
+    {
+      "check": "TIFF16 B3 byte/pixel equality",
+      "pass": true
+    },
+    {
+      "check": "TIFF16 B3 native dimensions/bit depth preserved",
+      "pass": true
+    },
+    {
+      "check": "baseline proxy input count",
+      "pass": true
+    },
+    {
+      "check": "baseline TIFF no RAW decode",
+      "pass": true
+    },
+    {
+      "check": "baseline RAW decoded once",
+      "pass": true
+    },
+    {
+      "check": "baseline proxy dimensions",
+      "pass": true
+    },
+    {
+      "check": "baseline proxy cancelled and cleaned",
+      "pass": true
+    },
+    {
+      "check": "baseline proxy retry equals original B TIFF proxy",
+      "pass": true
+    },
+    {
+      "check": "candidate proxy input count",
+      "pass": true
+    },
+    {
+      "check": "candidate TIFF no RAW decode",
+      "pass": true
+    },
+    {
+      "check": "candidate RAW decoded once",
+      "pass": true
+    },
+    {
+      "check": "candidate proxy dimensions",
+      "pass": true
+    },
+    {
+      "check": "candidate proxy cancelled and cleaned",
+      "pass": true
+    },
+    {
+      "check": "candidate proxy retry equals original B TIFF proxy",
+      "pass": true
+    },
+    {
+      "check": "proxy A_1.tif byte/pixel equality",
+      "pass": true
+    },
+    {
+      "check": "proxy A_2.tif byte/pixel equality",
+      "pass": true
+    },
+    {
+      "check": "proxy A_3.tif byte/pixel equality",
+      "pass": true
+    },
+    {
+      "check": "proxy B_1.tif byte/pixel equality",
+      "pass": true
+    },
+    {
+      "check": "proxy B_2.tif byte/pixel equality",
+      "pass": true
+    },
+    {
+      "check": "proxy B_3.tif byte/pixel equality",
+      "pass": true
+    },
+    {
+      "check": "proxy JPEG-A_1.ARW byte/pixel equality",
+      "pass": true
+    },
+    {
+      "check": "proxy JPEG-B_1.ARW byte/pixel equality",
+      "pass": true
+    },
+    {
+      "check": "sustained complete ten cycles",
+      "pass": true
+    },
+    {
+      "check": "sustained last100 cache hits",
+      "pass": true
+    },
+    {
+      "check": "sustained cache within budget",
+      "pass": true
+    },
+    {
+      "check": "sustained under 2GiB",
+      "pass": true
+    },
+    {
+      "check": "base Core matches packaged version",
+      "pass": true
+    },
+    {
+      "check": "base desktop matches packaged version",
+      "pass": true
+    },
+    {
+      "check": "base scales and cancellation",
+      "pass": true
+    },
+    {
+      "check": "base thumbnails integrity",
+      "pass": true
+    },
+    {
+      "check": "base library and thumbnail memory",
+      "pass": true
+    },
+    {
+      "check": "candidate Core matches packaged version",
+      "pass": true
+    },
+    {
+      "check": "candidate desktop matches packaged version",
+      "pass": true
+    },
+    {
+      "check": "candidate scales and cancellation",
+      "pass": true
+    },
+    {
+      "check": "candidate thumbnails integrity",
+      "pass": true
+    },
+    {
+      "check": "candidate library and thumbnail memory",
+      "pass": true
+    },
+    {
+      "check": "sustained thumbnail assembly matches",
+      "pass": true
+    },
+    {
+      "check": "same synthetic input",
+      "pass": true
+    }
+  ],
+  "passed": 85,
+  "failed": 0
+}

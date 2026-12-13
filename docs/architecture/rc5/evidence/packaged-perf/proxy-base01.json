@@ -1,0 +1,164 @@
+{
+  "label": "baseline",
+  "coreSha256": "f839cadbbbc28fa30b2791beac6c3875a8d1aa7ae1aef12e361ae783f23b28d9",
+  "desktopRendererSha256": "7f7f1018bb7d3708505b88835957c90c744ff4bfa1c2d9c889a8c5fe31082210",
+  "scope": "Real SelectionProxyJpegService and WPF renderer; six full TIFF16 files from two authorized RAW originals plus two RAW files; no ordinary UI or server publication.",
+  "distinctOriginalPhotos": 2,
+  "tiffCopies": 6,
+  "rawFiles": 2,
+  "options": {
+    "LongEdge": 2560,
+    "Quality": 85,
+    "ConvertToSrgb": true
+  },
+  "rows": [
+    {
+      "kind": ".tif",
+      "input": "A_1.tif",
+      "sourceSha256": "7ec4c247cec23bffb56906761c0e650bc1f7a36c407ee0badad224f39d2f6b70",
+      "elapsedMs": 140.7439,
+      "rawDecodeCalls": 0,
+      "output": {
+        "width": 2560,
+        "height": 1721,
+        "bits": 24,
+        "bytes": 540074,
+        "fileSha256": "f2bc86a6bb04d1f87151ff385747b492f817fde1eaec50a610339d96ab874b3e",
+        "pixelSha256": "f6b81bbb7538b8e7de2706c1f4cbcaa0739cd561411b637e8ce52372da03a5bc"
+      }
+    },
+    {
+      "kind": ".tif",
+      "input": "A_2.tif",
+      "sourceSha256": "7ec4c247cec23bffb56906761c0e650bc1f7a36c407ee0badad224f39d2f6b70",
+      "elapsedMs": 75.3594,
+      "rawDecodeCalls": 0,
+      "output": {
+        "width": 2560,
+        "height": 1721,
+        "bits": 24,
+        "bytes": 540074,
+        "fileSha256": "f2bc86a6bb04d1f87151ff385747b492f817fde1eaec50a610339d96ab874b3e",
+        "pixelSha256": "f6b81bbb7538b8e7de2706c1f4cbcaa0739cd561411b637e8ce52372da03a5bc"
+      }
+    },
+    {
+      "kind": ".tif",
+      "input": "A_3.tif",
+      "sourceSha256": "7ec4c247cec23bffb56906761c0e650bc1f7a36c407ee0badad224f39d2f6b70",
+      "elapsedMs": 77.3016,
+      "rawDecodeCalls": 0,
+      "output": {
+        "width": 2560,
+        "height": 1721,
+        "bits": 24,
+        "bytes": 540074,
+        "fileSha256": "f2bc86a6bb04d1f87151ff385747b492f817fde1eaec50a610339d96ab874b3e",
+        "pixelSha256": "f6b81bbb7538b8e7de2706c1f4cbcaa0739cd561411b637e8ce52372da03a5bc"
+      }
+    },
+    {
+      "kind": ".tif",
+      "input": "B_1.tif",
+      "sourceSha256": "0813563588dc7d4c793d4c4932a2b7ee258bd50ef01a53122c4db02670a29f1b",
+      "elapsedMs": 89.3882,
+      "rawDecodeCalls": 0,
+      "output": {
+        "width": 2560,
+        "height": 1707,
+        "bits": 24,
+        "bytes": 1266338,
+        "fileSha256": "20d94ff87650e6cd845899fa22c3a6768d4ebce890b896d9efbe01e2ab0d8c46",
+        "pixelSha256": "c83f20c7228cda7dbb30d0d0e8bf3010a297f225d0bbb152e358d9a424d42dbd"
+      }
+    },
+    {
+      "kind": ".tif",
+      "input": "B_2.tif",
+      "sourceSha256": "0813563588dc7d4c793d4c4932a2b7ee258bd50ef01a53122c4db02670a29f1b",
+      "elapsedMs": 135.7998,
+      "rawDecodeCalls": 0,
+      "output": {
+        "width": 2560,
+        "height": 1707,
+        "bits": 24,
+        "bytes": 1266338,
+        "fileSha256": "20d94ff87650e6cd845899fa22c3a6768d4ebce890b896d9efbe01e2ab0d8c46",
+        "pixelSha256": "c83f20c7228cda7dbb30d0d0e8bf3010a297f225d0bbb152e358d9a424d42dbd"
+      }
+    },
+    {
+      "kind": ".tif",
+      "input": "B_3.tif",
+      "sourceSha256": "0813563588dc7d4c793d4c4932a2b7ee258bd50ef01a53122c4db02670a29f1b",
+      "elapsedMs": 91.342,
+      "rawDecodeCalls": 0,
+      "output": {
+        "width": 2560,
+        "height": 1707,
+        "bits": 24,
+        "bytes": 1266338,
+        "fileSha256": "20d94ff87650e6cd845899fa22c3a6768d4ebce890b896d9efbe01e2ab0d8c46",
+        "pixelSha256": "c83f20c7228cda7dbb30d0d0e8bf3010a297f225d0bbb152e358d9a424d42dbd"
+      }
+    },
+    {
+      "kind": ".arw",
+      "input": "JPEG-A_1.ARW",
+      "sourceSha256": "e5737fc8debb5ddea8d557de050565f3516635e093d246450ea2b3d1a27947a3",
+      "elapsedMs": 466.5474,
+      "rawDecodeCalls": 1,
+      "output": {
+        "width": 2560,
+        "height": 1721,
+        "bits": 24,
+        "bytes": 488749,
+        "fileSha256": "c73b10953a6ed2e9b36c43577e72238d2e904dd14e1abf3579977c03f5ae7160",
+        "pixelSha256": "d2506f336be8d147460819792161ab558b4e8c299ff2297efd026c1d4a2af51d"
+      }
+    },
+    {
+      "kind": ".arw",
+      "input": "JPEG-B_1.ARW",
+      "sourceSha256": "5f1f9b5b7899d983042ca038e7718b4ef6bb9d0f54ce05c15b66bf86316c02dd",
+      "elapsedMs": 500.7761,
+      "rawDecodeCalls": 1,
+      "output": {
+        "width": 2560,
+        "height": 1707,
+        "bits": 24,
+        "bytes": 994027,
+        "fileSha256": "9b4630729820764514ef7a9bd0b91f52482aeaa0ae5eac413e43d415d33afa58",
+        "pixelSha256": "387da88640ae481cd2db9d3b4d9097d5b748a3e99b748ea4937f14262c036b2d"
+      }
+    }
+  ],
+  "batchMs": 3602.4808,
+  "batchCpuMs": 10921.875,
+  "batchAllocatedBytes": 202395008,
+  "gcCollections": [
+    30,
+    29,
+    29
+  ],
+  "rawDecodeCalls": 2,
+  "privatePeakBytes": 299327488,
+  "workingSetPeakBytes": 285356032,
+  "cancellation": {
+    "requestedDelayMs": 10,
+    "cancelled": true,
+    "cancelOperationMs": 133.7247,
+    "cancelLatencyMs": 112.3486,
+    "committedOutputAfterCancel": 0,
+    "remainingTmpFiles": 0,
+    "retryMs": 90.5924,
+    "retryOutput": {
+      "width": 2560,
+      "height": 1707,
+      "bits": 24,
+      "bytes": 1266338,
+      "fileSha256": "20d94ff87650e6cd845899fa22c3a6768d4ebce890b896d9efbe01e2ab0d8c46",
+      "pixelSha256": "c83f20c7228cda7dbb30d0d0e8bf3010a297f225d0bbb152e358d9a424d42dbd"
+    }
+  }
+}
