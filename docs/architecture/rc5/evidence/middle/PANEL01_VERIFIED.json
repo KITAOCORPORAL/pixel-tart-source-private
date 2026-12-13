@@ -1,0 +1,140 @@
+{
+  "status": "PASS",
+  "scope": "Native normal UI on non-input private desktop, authorized distinct real RAW copies; read-only artifact verification.",
+  "checks": {
+    "all12Stages": true,
+    "distinctSourceImages": true,
+    "databaseIntegrity": true,
+    "receivedRatingAndColorPersisted": true,
+    "twoDistinctPersistedShots": true,
+    "singleFreshProjectRetained": true,
+    "currentStoredA": true,
+    "manualCorrectionTwiceWithoutHistoryRewrite": true,
+    "twoFrozenCorrect": true,
+    "sourceCopiesUnchanged": true,
+    "historicalRelationsRetained": true,
+    "overviewCountTwoVerified": true,
+    "twoBookingAssetLinks": true,
+    "bridgeAndLibrarySourceHashes": true,
+    "twoReadyBridgeAndBookingPairs": true,
+    "normalStartBThenPreviousA": true,
+    "normalExit": true
+  },
+  "stages": [
+    {
+      "stage": "middle-01-workbench",
+      "status": "PASS"
+    },
+    {
+      "stage": "middle-03-calendar",
+      "status": "PASS"
+    },
+    {
+      "stage": "middle-04-planning-two-shots",
+      "status": "PASS"
+    },
+    {
+      "stage": "middle-05-booking-link",
+      "status": "PASS"
+    },
+    {
+      "stage": "middle-06-library",
+      "status": "PASS"
+    },
+    {
+      "stage": "middle-07-start-from-planning-B",
+      "status": "PASS"
+    },
+    {
+      "stage": "middle-08-watch-receive-B",
+      "status": "PASS"
+    },
+    {
+      "stage": "middle-09-previous-shot-A",
+      "status": "PASS"
+    },
+    {
+      "stage": "middle-10-watch-receive-A",
+      "status": "PASS"
+    },
+    {
+      "stage": "middle-11-planning-count",
+      "status": "PASS"
+    },
+    {
+      "stage": "middle-11b-review-panel",
+      "status": "PASS"
+    },
+    {
+      "stage": "middle-12-close",
+      "status": "PASS"
+    }
+  ],
+  "productVersion": "2.3.0",
+  "exeSha256": "3f27627a4ec2bc474b3794c5c55e8cdbb5bf153685e87cd74bf1b53f9255ed04",
+  "receivedCount": 2,
+  "capturedRelationsCount": 4,
+  "relationshipKinds": {
+    "Tether": 2,
+    "Library": 2
+  },
+  "frozenContexts": [
+    {
+      "label": "B",
+      "present": true,
+      "correctShot": true,
+      "projectMatches": true,
+      "frozenShotId": "bc28d1d1-ce19-403a-a701-af7f81360462",
+      "expectedShotId": "bc28d1d1-ce19-403a-a701-af7f81360462",
+      "tetherAssetId": "99974e59-20e3-4a47-882f-fc85a2c1fe50",
+      "sourceSha256": "5f1f9b5b7899d983042ca038e7718b4ef6bb9d0f54ce05c15b66bf86316c02dd"
+    },
+    {
+      "label": "A",
+      "present": true,
+      "correctShot": true,
+      "projectMatches": true,
+      "frozenShotId": "55f0586b-c9b8-407f-8839-9de7827faf60",
+      "expectedShotId": "55f0586b-c9b8-407f-8839-9de7827faf60",
+      "tetherAssetId": "8b618c37-7543-400d-b4d3-0369563e6f79",
+      "sourceSha256": "e5737fc8debb5ddea8d557de050565f3516635e093d246450ea2b3d1a27947a3"
+    }
+  ],
+  "planningSummaryRelationCount": 4,
+  "overviewCountStatus": "PASS",
+  "bookingAssetLinkCount": 2,
+  "assetPairs": [
+    {
+      "file": "SHOT_B.ARW",
+      "readyBridgeAndBookingIdentity": true,
+      "tetherAssetId": "99974e59-20e3-4a47-882f-fc85a2c1fe50",
+      "assetId": "23bfb5f9-b5d5-4442-8e36-4cd4017e10a0",
+      "libraryId": "522c3d93-b5be-4ae3-b49d-e3c889994832",
+      "sourceHashMatches": true,
+      "bookingId": "7b49e34a-2384-4a6d-a207-8d619cd989d5"
+    },
+    {
+      "file": "SHOT_A.ARW",
+      "readyBridgeAndBookingIdentity": true,
+      "tetherAssetId": "8b618c37-7543-400d-b4d3-0369563e6f79",
+      "assetId": "3934f2fd-944c-419e-8a2b-b84a722f93d3",
+      "libraryId": "522c3d93-b5be-4ae3-b49d-e3c889994832",
+      "sourceHashMatches": true,
+      "bookingId": "7b49e34a-2384-4a6d-a207-8d619cd989d5"
+    }
+  ],
+  "shotIdentities": [
+    {
+      "label": "A",
+      "shotId": "55f0586b-c9b8-407f-8839-9de7827faf60",
+      "order": 0,
+      "createdUtc": "2026-12-13T16:27:51.0084594+00:00"
+    },
+    {
+      "label": "B",
+      "shotId": "bc28d1d1-ce19-403a-a701-af7f81360462",
+      "order": 1,
+      "createdUtc": "2026-12-13T16:27:51.3279223+00:00"
+    }
+  ]
+}
