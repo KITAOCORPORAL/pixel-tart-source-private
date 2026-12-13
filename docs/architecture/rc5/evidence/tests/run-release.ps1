@@ -40,6 +40,7 @@ function Set-Outputs([string]$directory){
  $env:KITAO_R53_INTERACTION=Join-Path $directory 'r53';New-Item -ItemType Directory -Path $env:KITAO_R53_INTERACTION -Force | Out-Null
 }
 function Run-Test([string]$project,[string]$directory,[string]$filter=''){
+ if(git status --porcelain -- src tests){throw 'Product/test source changed during validation; do not mix binaries and source.'}
  if(Test-Path -LiteralPath (Join-Path $directory 'run.trx')){throw 'Do not overwrite existing TRX evidence.'}
  New-Item -ItemType Directory -Path $directory -Force | Out-Null
  $projectFile=Join-Path $repo "tests/$project/$project.csproj"
@@ -71,11 +72,13 @@ try{
    dotnet test (Join-Path $repo "tests/$project/$project.csproj") -c Release --artifacts-path $build --no-build --list-tests --nologo *> (Join-Path $Root "$project.discovery.log")
    if($LASTEXITCODE){throw "Discovery failed: $project"}
   }
-  [ordered]@{sourceCommit=$SourceCommit;configuration='Release';customBuildConstants=$false;createdUtc=[DateTime]::UtcNow.ToString('O');projects=$projects} | ConvertTo-Json | Set-Content -Encoding UTF8 (Join-Path $Root 'candidate.json')
+  $images=@(Get-ChildItem (Join-Path $build 'bin') -Filter '*.dll' -Recurse | Where-Object {$_.Name -in @('RAWSelectionAssistant.Tests.dll','RAWSelectionAssistant.WpfTests.dll','RAWSelectionAssistant.DpiTests.dll','PixelTart.NativeAcceptance.dll','PixelTart.ModularHarness.Tests.dll','PixelTart.DocumentPrototype.Tests.dll','RAWSelectionAssistant.Core.dll','PixelTart.Modules.AssetLibrary.dll','KitaoPhotoSelector.dll')} | ForEach-Object {[ordered]@{path=[IO.Path]::GetRelativePath($Root,$_.FullName);sha256=(Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant()}})
+  [ordered]@{sourceCommit=$SourceCommit;configuration='Release';customBuildConstants=$false;createdUtc=[DateTime]::UtcNow.ToString('O');projects=$projects;binaryImages=$images} | ConvertTo-Json -Depth 5 | Set-Content -Encoding UTF8 (Join-Path $Root 'candidate.json')
  }
  if($Stage -in @('Run','Supplements','All')){
   $receipt=Get-Content (Join-Path $Root 'candidate.json') -Raw | ConvertFrom-Json
   if($receipt.sourceCommit -ne $SourceCommit){throw 'Build receipt source mismatch.'}
+  foreach($image in $receipt.binaryImages){if((Get-FileHash -LiteralPath (Join-Path $Root $image.path) -Algorithm SHA256).Hash.ToLowerInvariant() -ne $image.sha256){throw 'Compiled image differs from build receipt.'}}
   if($Stage -ne 'Supplements'){
    if(Test-Path -LiteralPath (Join-Path $Root 'full')){throw 'Do not overwrite existing test evidence.'}
    foreach($project in $projects){
@@ -85,6 +88,9 @@ try{
    if($SkipSupplements){return}
   }
   if(Test-Path -LiteralPath (Join-Path $Root 'isolated')){throw 'Use a fresh supplemental evidence directory.'}
+  $dir=Join-Path $Root 'core-independent/R53InteractionTests'
+  Set-Isolation $dir;Set-Outputs (Join-Path $dir 'outputs')
+  Run-Test 'RAWSelectionAssistant.Tests' $dir 'FullyQualifiedName~R53InteractionTests.SustainedInputPublishesIntermediateAndLatestWithBoundedConcurrency|FullyQualifiedName~R53InteractionTests.ContinuousComplexMaskWorkerPublishesBeforePenStops'
   # A second complete WPF score: every special class is excluded only here,
   # then executed in full below. The parser must prove its multiset equals full.
   $dir=Join-Path $Root 'governed/RAWSelectionAssistant.WpfTests/main'

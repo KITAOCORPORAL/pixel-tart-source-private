@@ -49,6 +49,9 @@ def main():
     governedPath=root/'governed/RAWSelectionAssistant.WpfTests/main/run.trx'
     if governedPath.exists():
         governed=read(governedPath,'governed/main','RAWSelectionAssistant.WpfTests')+supplements
+    coreRepeat=root/'core-independent/R53InteractionTests/run.trx'
+    if coreRepeat.exists():
+        supplements+=read(coreRepeat,'core-independent/R53InteractionTests','RAWSelectionAssistant.Tests')
     # RC4 TSV names are already redacted. Normalize candidate names by the same
     # function before matching; keep every occurrence when redaction collides.
     normalized=set()
@@ -70,7 +73,7 @@ def main():
               'independent':' | '.join(x['run']+':'+x['outcome'] for x in extra[identity])})
     missing=[row for row in comparison if row['rc5']=='Absent']
     summary={'sourceCommit':receipt['sourceCommit'],'configuration':'ordinary Windows x64 Release','rc4_source':'03f2d0506722301cf874a66e9f8d8b9a79ddfc8b',
-      'rc4':legacy.counts(rc4),'rc5':legacy.counts(candidate),'transition':legacy.transition_report(rc4,candidate),
+      'rc4':legacy.counts(rc4),'rc5':legacy.counts(candidate),'transition':legacy.transition_report(rc4,candidate),'binary_images':receipt.get('binaryImages',[]),
       'projects':{project:legacy.counts([r for r in candidate if r['project']==project]) for project in legacy.PROJECTS},
       'missing_rc4_rows':len(missing),'supplements':legacy.extra_report(supplements,candidate),'evidence':evidence,
       'limitations':['Full FAIL remains FAIL even when independent PASS exists.','Missing hardware/authorized photos/DPI screenshots are not supplied by synthetic replacements.','Build receipt explicitly identifies source; TRX alone does not establish a Git SHA.','NotExecuted counts come from result nodes; counters total/executed arithmetic is checked.'],
