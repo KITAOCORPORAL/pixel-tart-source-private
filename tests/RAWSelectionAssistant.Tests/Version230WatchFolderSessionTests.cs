@@ -262,6 +262,48 @@ public sealed class Version230WatchFolderSessionTests
         await session.DisposeAsync();
     }
 
+    private sealed class DelayedProbe : IFileStabilityProbe
+    {
+        public TaskCompletionSource Entered { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        public TaskCompletionSource Release { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        public async Task<FileStabilityResult> WaitForStableAsync(string path, CancellationToken token = default)
+        {
+            Entered.TrySetResult();
+            // Some I/O providers only observe cancellation when an OS call returns.
+            await Release.Task.WaitAsync(TimeSpan.FromSeconds(15));
+            token.ThrowIfCancellationRequested();
+            return await new StableProbe().WaitForStableAsync(path, token);
+        }
+    }
+
+    [TestMethod]
+    public async Task ConcurrentStopAndDisposeWaitForManualScanEvenIfFirstWaiterCancels()
+    {
+        using var setup = await SetupAsync();
+        var probe = new DelayedProbe();
+        var (adapter, _) = setup.Adapter(probe);
+        var session = await adapter.StartAsync(new(setup.WatchDirectory));
+        var path = setup.Temp.CreateFile("watch/inflight.jpg", [1, 2, 3]);
+        var scan = session.ReconcileAsync();
+        await probe.Entered.Task.WaitAsync(TimeSpan.FromSeconds(5));
+        using var caller = new CancellationTokenSource();
+        var first = session.StopAsync(caller.Token);
+        caller.Cancel();
+        var second = session.StopAsync();
+        var dispose = session.DisposeAsync().AsTask();
+        var premature = second.IsCompleted || dispose.IsCompleted;
+        probe.Release.TrySetResult();
+        try { await scan; } catch (OperationCanceledException) { }
+        try { await first; } catch (OperationCanceledException) { }
+        await Task.WhenAll(second, dispose).WaitAsync(TimeSpan.FromSeconds(5));
+        Assert.IsFalse(premature);
+        Assert.AreEqual(TetherSessionState.Stopped, (await setup.Sessions.GetAsync(session.Session.Id))!.State);
+        Assert.IsFalse(adapter.IsConnected);
+        CollectionAssert.AreEqual(new byte[] { 1, 2, 3 }, File.ReadAllBytes(path));
+        await Assert.ThrowsAsync<ObjectDisposedException>(() => session.ReconcileAsync());
+        await session.DisposeAsync();
+    }
+
     [TestMethod]
     public async Task Stop_PersistsTerminalStateAndNeverDeletesDiscoveredFile()
     {

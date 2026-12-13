@@ -134,7 +134,11 @@ internal sealed class WatchFolderCameraSession : ICameraSession
     private Task[] _workers = [];
     private int _queueDepth;
     private int _reconciliationPending;
-    private int _stopping;
+    private readonly object _lifecycle = new();
+    private Task? _stop;
+    private Task? _dispose;
+    private int _manualScans;
+    private TaskCompletionSource? _drained;
     private DateTimeOffset _lastSnapshotAt = DateTimeOffset.MinValue;
     private Task _scheduledSnapshot = Task.CompletedTask;
 
@@ -184,36 +188,76 @@ internal sealed class WatchFolderCameraSession : ICameraSession
         return WriteAuditAsync(recovering ? "SessionRecovered" : "SessionStarted", "Succeeded", null, cancellationToken);
     }
 
-    public async Task StopAsync(CancellationToken cancellationToken = default)
+    public Task StopAsync(CancellationToken cancellationToken = default)
     {
-        if (Interlocked.Exchange(ref _stopping, 1) != 0) return;
-        _eventSource.Stop();
+        // A caller may cancel its own wait, never the session's terminal write or drain.
+        lock (_lifecycle)
+        {
+            _stop ??= Task.Run(StopCoreAsync);
+            return _stop.WaitAsync(cancellationToken);
+        }
+    }
+
+    private async Task StopCoreAsync()
+    {
         _eventSource.EventReceived -= OnEventReceived;
         _queue.Writer.TryComplete();
-        _lifetime.Cancel();
-        try { await Task.WhenAll(_workers).WaitAsync(cancellationToken).ConfigureAwait(false); }
-        catch (OperationCanceledException) when (_lifetime.IsCancellationRequested && !cancellationToken.IsCancellationRequested) { }
-        try { await _scheduledSnapshot.ConfigureAwait(false); }
-        catch (OperationCanceledException) when (_lifetime.IsCancellationRequested) { }
+        try { _eventSource.Stop(); }
+        finally
+        {
+            _lifetime.Cancel();
+            Task drained;
+            lock (_lifecycle) drained = _drained?.Task ?? Task.CompletedTask;
+            try { await Task.WhenAll(_workers.Append(drained)).ConfigureAwait(false); }
+            catch (OperationCanceledException) when (_lifetime.IsCancellationRequested) { }
+            try { await _scheduledSnapshot.ConfigureAwait(false); }
+            catch (OperationCanceledException) when (_lifetime.IsCancellationRequested) { }
+        }
         var now = DateTimeOffset.UtcNow;
-        Session = Session with { State = TetherSessionState.Stopped, StoppedAtUtc = now, UpdatedAtUtc = now, LastErrorCode = null };
-        await _sessionRepository.UpdateAsync(Session, cancellationToken).ConfigureAwait(false);
-        await WriteAuditAsync("SessionStopped", "Succeeded", null, cancellationToken).ConfigureAwait(false);
-        await PublishSnapshotAsync(force: true, cancellationToken).ConfigureAwait(false);
+        var stopped = Session with { State = TetherSessionState.Stopped, StoppedAtUtc = now, UpdatedAtUtc = now, LastErrorCode = null };
+        await _sessionRepository.UpdateAsync(stopped, CancellationToken.None).ConfigureAwait(false);
+        Session = stopped;
+        await WriteAuditAsync("SessionStopped", "Succeeded", null, CancellationToken.None).ConfigureAwait(false);
+        await PublishSnapshotAsync(force: true, CancellationToken.None).ConfigureAwait(false);
         _stopped(this);
     }
 
-    public Task ReconcileAsync(CancellationToken cancellationToken = default) => ReconcileCoreAsync(cancellationToken);
-
-    public async ValueTask DisposeAsync()
+    public async Task ReconcileAsync(CancellationToken cancellationToken = default)
     {
-        try { await StopAsync(CancellationToken.None).ConfigureAwait(false); }
-        catch { _stopped(this); }
-        await _eventSource.DisposeAsync().ConfigureAwait(false);
-        _lifetime.Dispose();
-        _reconcileGate.Dispose();
-        _snapshotGate.Dispose();
-        foreach (var gate in _pathGates.Values) gate.Dispose();
+        lock (_lifecycle)
+        {
+            ObjectDisposedException.ThrowIf(_stop is not null, this);
+            if (_manualScans++ == 0) _drained = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        }
+        try
+        {
+            using var linked = CancellationTokenSource.CreateLinkedTokenSource(_lifetime.Token, cancellationToken);
+            await ReconcileCoreAsync(linked.Token).ConfigureAwait(false);
+            await PublishSnapshotAsync(force: true, linked.Token).ConfigureAwait(false);
+        }
+        finally
+        {
+            lock (_lifecycle) if (--_manualScans == 0) _drained!.TrySetResult();
+        }
+    }
+
+    public ValueTask DisposeAsync()
+    {
+        lock (_lifecycle) return new(_dispose ??= DisposeCoreAsync());
+    }
+
+    private async Task DisposeCoreAsync()
+    {
+        try { await StopAsync().ConfigureAwait(false); }
+        finally
+        {
+            _stopped(this);
+            await _eventSource.DisposeAsync().ConfigureAwait(false);
+            _lifetime.Dispose();
+            _reconcileGate.Dispose();
+            _snapshotGate.Dispose();
+            foreach (var gate in _pathGates.Values) gate.Dispose();
+        }
     }
 
     private void OnEventReceived(object? sender, WatchFolderEvent value)
