@@ -29,17 +29,29 @@ internal static partial class Driver
     }
     static void ReviewPanel()
     {
-        Click("CaptureReviewOpen",ControlType.Button);Wait("CaptureReviewPanel");Click("CaptureReviewRefresh",ControlType.Button);
+        Click("CaptureReviewOpen");Wait("CaptureReviewPanel");Click("CaptureReviewRefresh");
         Wait("收到 2 张　已入库 2　处理中 0　待入库 0　失败 0　未分配 0",ControlType.Text);
         Wait("CaptureReviewPhotoList",ControlType.List);
         var shots=Wait("CaptureReviewShot",ControlType.ComboBox);((ExpandCollapsePattern)shots.GetCurrentPattern(ExpandCollapsePattern.Pattern)).Expand();
         var options=shots.FindAll(TreeScope.Descendants,new PropertyCondition(AutomationElement.ControlTypeProperty,ControlType.ListItem)).Cast<AutomationElement>().ToArray();
         if(options.Length<2)throw new IOException("Review panel lacks the two persisted shot choices");
-        // Most recent arrival is A. Reaffirm its original A assignment; do not rewrite B's historical context.
-        ((SelectionItemPattern)options.First().GetCurrentPattern(SelectionItemPattern.Pattern)).Select();
+        ((SelectionItemPattern)options.Last().GetCurrentPattern(SelectionItemPattern.Pattern)).Select();
         ((ExpandCollapsePattern)shots.GetCurrentPattern(ExpandCollapsePattern.Pattern)).Collapse();
-        Click("CaptureReviewAssign",ControlType.Button);Thread.Sleep(600);
-        Capture("middle-review-assigned");Click("CaptureReviewClose",ControlType.Button);
+        Click("CaptureReviewAssign");Thread.Sleep(600);
+        var planPath=Directory.GetFiles(P("runtime/Data/ProjectPlanning"),"*.planning.json").Single();
+        Until(()=>{using var doc=System.Text.Json.JsonDocument.Parse(File.ReadAllBytes(planPath));return doc.RootElement.TryGetProperty("CaptureCorrections",out var rows)&&rows.GetArrayLength()==1;},"A corrected to B");
+        File.Copy(planPath,P("middle-correction-to-B.json"),false);Capture("middle-review-assigned-B");
+        ((ExpandCollapsePattern)shots.GetCurrentPattern(ExpandCollapsePattern.Pattern)).Expand();
+        var currentOptions=shots.FindAll(TreeScope.Descendants,new PropertyCondition(AutomationElement.ControlTypeProperty,ControlType.ListItem)).Cast<AutomationElement>().ToArray();
+        ((SelectionItemPattern)currentOptions.First().GetCurrentPattern(SelectionItemPattern.Pattern)).Select();
+        ((ExpandCollapsePattern)shots.GetCurrentPattern(ExpandCollapsePattern.Pattern)).Collapse();
+        Click("CaptureReviewAssign");Thread.Sleep(600);
+        Until(()=>{using var doc=System.Text.Json.JsonDocument.Parse(File.ReadAllBytes(planPath));return doc.RootElement.TryGetProperty("CaptureCorrections",out var rows)&&rows.GetArrayLength()==2;},"A corrected back to A");
+        File.Copy(planPath,P("middle-correction-back-A.json"),false);Capture("middle-review-assigned-A");
+        var same=Find("CaptureReviewAssign",enabled:false);
+        if(same is not null && same.Current.IsEnabled){Click("CaptureReviewAssign");Thread.Sleep(600);}
+        File.Copy(planPath,P("middle-correction-same-A.json"),false);
+        Click("CaptureReviewClose");
     }
     static void ShotIdentityCheck(int index,string tag)
     {

@@ -8,6 +8,6 @@
 
 probe01演练使用普通 `4e9e00e6` 中间包，11个正常UI阶段全PASS，实际收到两张RAW，四条历史关联保留（2 Tether+2 Library），两个冻结镜头正确，两个档期素材绑定与源摘要正确，概览显示“已拍素材 2 张”，正常退出0。`PROBE01_VERIFIED.json`为脱敏核验。
 
-演练后补充 `AnnotateCurrent`（RangeValue评分4+颜色绿）以及可选 `GJ_RC5_REVIEW_PANEL=1` 新面板步骤；这两项尚待新包普通实测，不能计入probe01通过。面板将刷新实际counts、检查两照片与镜头选择、明确分配并正常关闭。新面板不能用旧包测试。
+演练后补充 `AnnotateCurrent`（RangeValue评分4+颜色绿）以及可选 `GJ_RC5_REVIEW_PANEL=1` 新面板步骤；这两项尚待新包普通实测，不能计入probe01通过。面板将刷新实际counts、把最近A从镜头A明确改B再改回A、逐次保存修订快照/截图，检查两个CaptureCorrections修订递增且原CapturedAssets不变；再次分配当前镜头应禁用或提示，不增加重复修订。新面板不能用旧包测试。
 
 旧演练日志/内存回执最初沿用旧文件名；后续脚本已改middle前缀，完整旧case保留，未移走或改写历史。核验器仅对这一已知历史演练允许读旧文件名。

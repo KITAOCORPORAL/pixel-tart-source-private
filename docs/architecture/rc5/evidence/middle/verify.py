@@ -32,6 +32,17 @@ try:
   fresh=load(root/'rc5-fresh-ready.json')
   checks['singleFreshProjectRetained']=plan.get('ProjectId')==fresh['workflowProjectId'] and all(row['ProjectId']==fresh['workflowProjectId'] for row in rows)
   checks['currentStoredA']='A' in shots and plan.get('CurrentShotId')==shots['A']
+  if any(s['stage']=='middle-11b-review-panel' for s in stages):
+   to_b=load(root/'middle-correction-to-B.json');back_a=load(root/'middle-correction-back-A.json');same_a=load(root/'middle-correction-same-A.json')
+   corrections=back_a.get('CaptureCorrections') or []
+   latest_a=next(row['Id'] for row in rows if row['FileName']=='SHOT_A.ARW')
+   checks['manualCorrectionTwiceWithoutHistoryRewrite']=(len(to_b.get('CaptureCorrections') or [])==1 and len(corrections)==2 and
+     corrections[0]['TetherAssetId']==corrections[1]['TetherAssetId']==latest_a and
+     corrections[0]['PreviousShotId']==shots['A'] and corrections[0]['ShotId']==shots['B'] and
+     corrections[1]['PreviousShotId']==shots['B'] and corrections[1]['ShotId']==shots['A'] and
+     corrections[1]['Revision']>corrections[0]['Revision'] and
+     to_b.get('CapturedAssets')==back_a.get('CapturedAssets')==same_a.get('CapturedAssets') and
+     same_a.get('CaptureCorrections')==corrections)
   contexts=[]
   for row in rows:
    path=root/'runtime/Data/TetherCaptureContexts'/(row['Id'].replace('-','')+'.json')
