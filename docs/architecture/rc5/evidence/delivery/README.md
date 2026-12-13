@@ -4,9 +4,9 @@
 
 ## 运行
 
-`run.ps1 -Case <全新隔离绝对根> -ProductDir <普通完整包目录> -ServiceDir <本地测试服务目录>`。
+`run.ps1 -Case <全新隔离绝对根> -ProductDir <普通完整包目录> -ServiceDir <本地测试服务目录> -Python <python> -PhotoA <原片A> -PhotoB <原片B>`。服务和原片也可通过 `GJ_QA_SERVICE`、`GJ_QA_PHOTO_A`、`GJ_QA_PHOTO_B` 提供；中间脚本继承 `GJ_QA_PYTHON`。仓库脚本不包含个人目录或硬编码原片路径。
 
-默认顺序为 fresh（建归片项目/导入/打星/保存）→ grade（独立亮版/送选/HTTP确认/同步/定位RAW/复制/暗主版本/客户版导出）→ reopen（恢复摄影师手选A/RAW定位重验重试复制/再次导出客户亮B、手选A与暗主B）。本机工具默认路径明确写在脚本参数，跨机器须提供对应服务、Python和原片参数适配，不能声称无需环境的成品入口。
+默认顺序为 fresh（建归片项目/导入/打星/保存）→ grade（独立亮版/送选/HTTP确认/同步/定位RAW/复制/暗主版本/客户版导出）→ reopen（恢复摄影师手选A/RAW定位重验重试复制/再次导出客户亮B、手选A与暗主B）。跨机器须提供对应服务、Python和获准原片，不能声称无需环境的成品入口。
 
 fresh后写 `rc5-fresh-ready.json`，含唯一 workflowProjectId、项目名、工作文件及A/B来源；主库位于 case/runtime/Data/pixel-tart.db，来源 case/sources/A/FRAME.ARW 与 B/FRAME.ARW，工作文件 case/project.ptstudio.json。
 
