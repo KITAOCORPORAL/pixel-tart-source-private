@@ -84,6 +84,26 @@ public sealed partial class IdentityBridgeRepository
         return await command.ExecuteNonQueryAsync(cancellationToken) == 1;
     }
 
+    // A folder reconciliation only owns the current session in the currently
+    // mounted library. Never revive another project's attempts or running claims.
+    internal async Task<int> QueueFailedCapturesAsync(Guid session, Guid library, CancellationToken token)
+    {
+        ValidateIdentity(session, nameof(session));
+        ValidateIdentity(library, nameof(library));
+        await using var connection = await database.OpenConnectionAsync(write: true, token).ConfigureAwait(false);
+        await using var command = connection.CreateCommand();
+        command.CommandText = """
+            UPDATE CrossModuleOperations SET State='Pending',AttemptCount=AttemptCount+1,UpdatedAtUtc=$now
+            WHERE State='Failed' AND OperationType='TetherToLibrary' AND SourceKind='TetherAsset' AND LibraryId=$library
+              AND SourceId IN (SELECT a.Id FROM TetherAssets a LEFT JOIN Projects p ON p.Id=a.ProjectId
+                               WHERE a.SessionId=$session AND (a.ProjectId IS NULL OR p.IsArchived=0));
+            """;
+        command.Parameters.AddWithValue("$now", DateTimeOffset.UtcNow.ToString("O"));
+        command.Parameters.AddWithValue("$session", session.ToString("D"));
+        command.Parameters.AddWithValue("$library", library.ToString("D"));
+        return await command.ExecuteNonQueryAsync(token).ConfigureAwait(false);
+    }
+
     // Explicit recovery requires the generation the operator observed. Never recover Conflict.
     // Caller must stop the old worker before recovering Running; fencing rejects its late completion.
     public async Task<bool> RetryOperationAsync(Guid operationId, int expectedAttempt, CancellationToken cancellationToken = default)

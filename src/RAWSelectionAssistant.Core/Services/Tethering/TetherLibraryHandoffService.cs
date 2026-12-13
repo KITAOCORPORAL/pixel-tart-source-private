@@ -18,13 +18,10 @@ public sealed class TetherLibraryHandoffService(IdentityBridgeRepository bridge,
             operations.Select(x => $"{x.OperationId:D} | {x.State} | {x.LastErrorCode ?? "等待执行"}")) +
             "\n失败：使用顶层核对重试。内容/身份冲突：保留原记录，请核对素材库源文件；不会自动改连。";
     }
-    public async Task<int> RetryFailedAsync(CancellationToken token = default)
+    public async Task<int> RetryFailedAsync(Guid sessionId, CancellationToken token = default)
     {
-        var count = 0;
-        foreach (var operation in await bridge.ListIncompleteOperationsAsync(token))
-            if (operation.OperationType == "TetherToLibrary" && operation.State == CrossModuleOperationState.Failed &&
-                await bridge.RetryOperationAsync(operation.OperationId, operation.AttemptCount, token)) count++;
-        return count;
+        var library = await currentLibrary(token).ConfigureAwait(false);
+        return library is null ? 0 : await bridge.QueueFailedCapturesAsync(sessionId, library.LibraryId, token).ConfigureAwait(false);
     }
     public async Task<TetherAssetLibraryLink?> ResolveLinkAsync(Guid tetherId, CancellationToken token = default)
     {

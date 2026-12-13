@@ -300,7 +300,7 @@ public sealed class TetherCaptureViewModel : ObservableObject, IAsyncDisposable
     public AsyncRelayCommand RelocateLibraryAssetCommand { get; private set; } = null!;
     public Func<Task<string>>? DescribeLibraryHandoffs { get; set; }
     public AsyncRelayCommand ShowLibraryHandoffsCommand { get; private set; } = null!;
-    public Func<Task<int>>? RetryLibraryHandoffs { get; set; }
+    public Func<Guid, CancellationToken, Task<int>>? RetryLibraryHandoffs { get; set; }
     public Func<Guid, Task<RAWSelectionAssistant.Core.Services.Database.TetherAssetLibraryLink?>>? ResolveLibraryLink { get; set; }
     public Func<Guid, RAWSelectionAssistant.Core.Services.Tethering.AnnotationConflictChoice, Task<string?>>? ResolveAnnotationConflict { get; set; }
     public AsyncRelayCommand ResolveAnnotationConflictCommand { get; private set; } = null!;
@@ -1380,9 +1380,16 @@ public sealed class TetherCaptureViewModel : ObservableObject, IAsyncDisposable
 
     private async Task ReconcileAsync()
     {
-        if (_activeSession is null) return;
+        var session = _activeSession;
+        if (session is null) return;
         IsBusy = true;
-        try { if (RetryLibraryHandoffs is not null) await RetryLibraryHandoffs(); await _activeSession.ReconcileAsync(); StatusText = "顶层核对已启动，失败关联已排队重试；冲突需人工处理。"; }
+        try
+        {
+            var queued = RetryLibraryHandoffs is null ? 0 : await RetryLibraryHandoffs(session.Session.Id, _lifetime.Token);
+            if (!ReferenceEquals(session, _activeSession) || _lifetime.IsCancellationRequested) return;
+            await session.ReconcileAsync();
+            StatusText = $"已核对当前目录，本次拍摄有 {queued} 项入库失败已排队重试。冲突请在收片核验中处理。";
+        }
         catch (Exception) { StatusText = "目录核对未完成，源文件保持不变。"; }
         finally { IsBusy = false; }
     }

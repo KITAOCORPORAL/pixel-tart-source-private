@@ -317,7 +317,7 @@ public partial class App : Application
                 return context with { DiscoveryLibraryId = library?.LibraryId, DiscoveredWithoutLibrary = library is null };
             };
             tetherPage.DescribeLibraryHandoffs = libraryHandoff.DescribePendingAsync;
-            tetherPage.RetryLibraryHandoffs = () => libraryHandoff.RetryFailedAsync();
+            tetherPage.RetryLibraryHandoffs = libraryHandoff.RetryFailedAsync;
             tetherPage.ResolveLibraryLink = id => libraryHandoff.ResolveLinkAsync(id);
             tetherPage.ResolveAnnotationConflict = (id, choice) => libraryHandoff.ResolveAnnotationAsync(id, choice);
             var financePage = new FinanceViewModel(

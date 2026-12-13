@@ -59,6 +59,38 @@ public sealed class CaptureReviewTests
     }
 
     [TestMethod]
+    public async Task ReconciliationRetriesOnlyThisSessionAndMountedLibraryOnce()
+    {
+        using var s = new Scene(); await s.Initialize();
+        var mounted = await new AssetLibraryContainerService().CreateAsync(s.Files.Combine("live.ptlibrary"), "Live");
+        var first = await s.Add("first.jpg");
+        var other = await s.Add("second.jpg");
+        var anotherSession = Guid.NewGuid();
+        var now = DateTimeOffset.UtcNow;
+        await new SqliteTetherSessionRepository(s.Db).AddAsync(new(anotherSession, s.Project.Id, CameraProviderType.WatchFolder,
+            s.Files.Path, s.Files.Path, TetherSessionState.Stopped, now, now, true, false, null, false, null, now));
+        var older = await s.Assets.UpsertDiscoveredAsync(first with { Id = Guid.NewGuid(), SessionId = anotherSession });
+        async Task<Guid> Fail(Guid source, Guid library)
+        {
+            var operation = await s.Bridge.BeginOperationAsync($"tether:{source:D}:{library:D}", "TetherToLibrary", "TetherAsset", source, library);
+            var claim = await s.Bridge.TryClaimOperationAsync(operation.OperationId);
+            Assert.IsNotNull(claim);
+            Assert.IsTrue(await s.Bridge.FailClaimAsync(claim, "HANDOFF_IO_FAILED"));
+            return operation.OperationId;
+        }
+        var current = await Fail(first.Id, mounted.LibraryId);
+        var wrongLibrary = await Fail(other.Id, Guid.NewGuid());
+        var otherSession = await Fail(older.Id, mounted.LibraryId);
+        Assert.AreEqual(0, await s.Handoff.RetryFailedAsync(s.Session));
+        s.Library = mounted;
+        Assert.AreEqual(1, await s.Handoff.RetryFailedAsync(s.Session));
+        Assert.AreEqual(0, await s.Handoff.RetryFailedAsync(s.Session));
+        Assert.AreEqual(CrossModuleOperationState.Pending, (await s.Bridge.GetOperationAsync(current))!.State);
+        foreach (var id in new[] { wrongLibrary, otherSession })
+            Assert.AreEqual(CrossModuleOperationState.Failed, (await s.Bridge.GetOperationAsync(id))!.State);
+    }
+
+    [TestMethod]
     public async Task OfflineBeforeStartRequiresAnExplicitTargetAndRetrySurvivesReopening()
     {
         using var s = new Scene(); await s.Initialize();
