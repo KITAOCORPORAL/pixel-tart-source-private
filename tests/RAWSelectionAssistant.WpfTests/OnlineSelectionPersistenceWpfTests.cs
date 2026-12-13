@@ -11,6 +11,27 @@ namespace RAWSelectionAssistant.WpfTests;
 public sealed class OnlineSelectionPersistenceWpfTests
 {
     [TestMethod]
+    public async Task ReopenLegacyChoices_FirstDuplicateWinsAndMissingItemsAreCleared()
+    {
+        var album = Project("历史相册", 2);
+        var a = Asset(album.Id, "FRAME.JPG");
+        var b = Asset(album.Id, "FRAME.JPG");
+        var page = Page(new InMemorySelectionWorkspaceStore());
+        await page.OpenProjectAsync(album, assets: [a,b], finalResult: Result(album,b,true,true,"先前"));
+        var result = Result(album,a,true,false,"第一条");
+        var item = result.Items.Single();
+        page.ApplyFinalResult(result with { Items = [item, item with { Selected = false, CustomerNote = "重复" }] });
+        Assert.AreEqual("第一条", page.Assets[0].CustomerNote);
+        Assert.IsTrue(page.Assets[0].IsSelected);
+        Assert.IsFalse(page.Assets[1].IsFavorite);
+        Assert.AreEqual(string.Empty, page.Assets[1].CustomerNote);
+        Assert.AreEqual(1, page.SelectedCount);
+        await page.OpenProjectAsync(album, assets: [a,b]);
+        Assert.AreEqual(0, page.SelectedCount);
+        Assert.IsNull(page.FinalResult);
+    }
+
+    [TestMethod]
     public async Task SwitchDuringHandoff_DoesNotAttachFirstWorkflowToNewAlbum()
     {
         using var temp = new TestDirectory();

@@ -455,10 +455,17 @@ public sealed partial class OnlineSelectionProjectViewModel : ObservableObject
 
     private void ApplyFinalResultCore(SelectionFinalResult? result)
     {
+        Dictionary<Guid, SelectionFinalItem>? byImage = null;
+        if (result is { Items.Count: > 0 })
+        {
+            byImage = new Dictionary<Guid, SelectionFinalItem>(result.Items.Count);
+            // Legacy snapshots used FirstOrDefault. Keep the first occurrence when reopening them.
+            foreach (var choice in result.Items) byImage.TryAdd(choice.ImageId, choice);
+        }
         FinalResult = result;
         foreach (var asset in Assets)
         {
-            var item = result?.Items.FirstOrDefault(candidate => candidate.ImageId == asset.Id);
+            var item = byImage?.GetValueOrDefault(asset.Id);
             asset.IsSelected = item?.Selected == true;
             asset.IsFavorite = item?.Favorite == true;
             asset.CustomerNote = item?.CustomerNote ?? string.Empty;
