@@ -19,7 +19,7 @@ try:
    rows=[dict(x) for x in con.execute('select * from TetherAssets')]
    bridges=[dict(x) for x in con.execute('select * from TetherAssetLibraryLinks')]
   report['receivedCount']=len(rows)
-  if any(s['stage']=='middle-11b-review-panel' for s in stages):
+  if (root/'middle-annotation-action.json').is_file():
    with sqlite3.connect(db.as_uri()+'?mode=ro',uri=True) as con:
     annotations=con.execute('select Rating,ColorLabel from TetherAnnotations').fetchall()
    checks['receivedRatingAndColorPersisted']=any(rating==4 and color=='绿' for rating,color in annotations)

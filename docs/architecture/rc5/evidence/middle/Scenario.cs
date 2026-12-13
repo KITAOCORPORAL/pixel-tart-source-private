@@ -24,8 +24,9 @@ internal static partial class Driver
     static void AnnotateCurrent()
     {
         var group=Wait("标记与备注工具组");if(group.TryGetCurrentPattern(ExpandCollapsePattern.Pattern,out var exp))((ExpandCollapsePattern)exp).Expand();
-        var rating=Wait("联机照片评分");((RangeValuePattern)rating.GetCurrentPattern(RangeValuePattern.Pattern)).SetValue(4);
+        var rating=Find("联机照片评分")??Wait("照片评分");((RangeValuePattern)rating.GetCurrentPattern(RangeValuePattern.Pattern)).SetValue(4);
         Select("颜色标签","绿");Click("保存颜色标签",ControlType.Button);Thread.Sleep(800);
+        Write("middle-annotation-action.json",new{rating=4,color="绿",source="normal-window"});
     }
     static void ReviewPanel()
     {
@@ -80,7 +81,25 @@ internal static partial class Driver
     }
     [STAThread] static int Main(string[] args)
     {
-        if(args.Length!=2)return 2;root=Path.GetFullPath(args[0]);exe=Path.GetFullPath(args[1]);
+        if(args.Length is not(2 or 3))return 2;root=Path.GetFullPath(args[0]);exe=Path.GetFullPath(args[1]);
+        if(args.Length==3 && args[2]=="owned-cleanup")
+        {
+            using var launch=System.Text.Json.JsonDocument.Parse(File.ReadAllBytes(P("middle-launch.private.json")));var receipt=launch.RootElement;
+            app=Process.GetProcessById(receipt.GetProperty("Id").GetInt32());
+            if(app.StartTime.ToUniversalTime()!=receipt.GetProperty("createdUtc").GetDateTime()||Path.GetFullPath(app.MainModule!.FileName)!=exe||Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(exe)))!=receipt.GetProperty("sha256").GetString())return 6;
+            desktop=GetThreadDesktop(GetCurrentThreadId());
+            var actual=new StringBuilder(256);GetUserObjectInformation(desktop,2,actual,512,out _);
+            if(!actual.ToString().StartsWith("KitaoQA_")||!DesktopFlag(desktop,6,out var active,4,out _)||active!=0)return 4;
+            try
+            {
+                if(Find("停止看守文件夹会话") is not null){Click("停止看守文件夹会话");Thread.Sleep(800);}
+                if(!app.HasExited)Click("关闭窗口");
+            }
+            catch(Exception error) when(error is ElementNotAvailableException or System.Runtime.InteropServices.COMException)
+            {if(!app.HasExited)throw;}
+            var closed=app.WaitForExit(20000);
+            Write("middle-cleanup.json",new{owned=true,normalClose=closed,exitCode=closed?(int?)app.ExitCode:null,forcedKill=false});return closed?0:7;
+        }
         if(!File.Exists(P("rc5-fresh-ready.json")) || File.Exists(P("middle-launch.private.json")))return 5;
         Directory.CreateDirectory(P("watch"));
         desktop=GetThreadDesktop(GetCurrentThreadId());var b=new StringBuilder(256);GetUserObjectInformation(desktop,2,b,512,out _);
