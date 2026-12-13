@@ -1,6 +1,37 @@
 # 正式候选同项目完整验收
 
-## 当前正式第三版：workflow06
+## 当前正式第四版：workflow07
+
+**PASS — 普通完整工作流、历史交付和11项Core边界。** 产品冻结源码 `0b66dbb410fa6f7751cd007fea1a64e236a963a2`，版本 `2.3.0+0b66dbb410fa6f7751cd007fea1a64e236a963a2`，EXE SHA `98ea4d4efec370d0f3887f7cb945d448e991c3c55e3e35ab833036dec86e4587`。开跑前package.json文件SHA `4adfec26b75e8b6abd883a70f4313b93d991cc04ecfd8fd604bbefc1546f57ce`、各产品/服务映像均核对；最终verify_formal再次核实际grade加载映像与冻结包一致。
+
+指定全新`final/workflow07`，首次启动`2026-12-13T19:36:40.3622441Z`；唯一项目`d11b9707-2418-47a6-92fe-d0f5d7ee5a7f`，相册`dac4eb39-f478-467d-a7e1-89b20332656e`。无本轮失败重跑，fresh/middle/grade/reopen/history-delivery五个普通进程均正常退出0，无强制终止或2GiB停止。
+
+- 真实普通入口创建来源索引、暗室打星/保存；同项目档期、策划两镜头和独立图库，联机B→切A、评分4/绿色、概览2及面板A→B→A两次修订；17项收片检查全部PASS，原历史不变。
+- 真实公开HTTP客户B确认，未打开浏览器；原archive B=Matched/A=NotSelected。RAW实际定位、隔离复制及重启重试摘要一致。
+- 同项目原片→收片→桥接→图库→暗室→送选摘要/身份关系PASS。RawCopies恰1条且精确匹配锁定v1/r5/时间/ImageId，重启重试未重复，不含路径。
+- 客户亮B +1.25 EV、摄影师后续暗主B -1.5 EV、手选A独立保存；重启后保持。六个独立导出任务、全尺寸原生RGB16 TIFF逐像素/方向/ICC/回执核验PASS。
+- 实际历史表按列头和列号严格核：选片1、本地匹配/复制—、客户交付“已选1 · RAW已复制1”，第五窗口截图目视通过。
+- 独立副本第四包Core SHA `a8e8f5830f3459572deb04c6d0f149e1f549c2d3befa5bdb216e1593d12fb3c3` 重跑原8项及旧快照/收据核算3项共11项全部PASS；原workflow07四文件SHA不变。仍不是这些边界的真实UI删除/离线操作或删后像素再导出。
+
+| 第四版阶段 | 峰私有内存 MiB | 工作集 MiB | 退出 |
+|---|---:|---:|---:|
+| fresh | 816.17 | OS峰862.19 | 0 |
+| middle | 519.81 | 采样峰461.72 | 0 |
+| grade | 1009.67 | OS峰1065.36 | 0 |
+| reopen | 809.61 | OS峰841.60 | 0 |
+| history-delivery | 834.81 | OS峰790.50 | 0 |
+
+客户首JPEG请求到RGB解码67.20ms；送选墙钟11627.57ms、自动化间隔7107.84ms、扣除后4519.73ms。其他资源观察/独立测试并行，单次数据不作优化幅度结论。外部资源观察以本机workflow07五个launch创建身份与主任务独立资源报告为准，本报告只提供上述进程采样，不虚构GPU数据。
+
+RELEASE04_WORKFLOW07*.json、middle/RELEASE04_WORKFLOW07_CAPTURE.json、RELEASE04_HISTORY*.json及RELEASE04_BOUNDARY_CORE.json为脱敏回执；RELEASE04_SCREENSHOTS.json只存相对文件名/SHA。实际原始截图仅本机workflow07目录：history-delivery、reopen-after、raw-copy-first/reopen、middle-review-assigned-A等。历史和重启画面已实际目视，无异常弹窗覆盖。RAW/成片/邀请/完整运行日志/工作文件/DPAPI不入仓；未读私人联网资料或其他原片。
+
+**复制取消P0边界：** 本次正常工作流和11项Core边界不包含中途复制取消。第四包是否修复该P0，必须以主任务的独立取消/清理回归证据判定，不能由本段正常复制PASS推断。第三包busy原始PARTIAL/BLOCKED补验原样保留，不挪作第四包验证；本轮没有重复busy。真实Chrome/手机、边界窗口级交互及删普通变体后再导出仍未验。
+
+准备时封存的workflow06/Busy关键JSON在本轮核对SHA均不变；前版本完整记录保留在后文。产品/tests全程只读，本轮提交仅delivery/middle验收资料。
+
+---
+
+## 正式第三版：workflow06（历史证据）
 
 **PASS — 完整工作流及项目历史交付列。** 当前版本 `2.3.0+ef460de5740f22be916b6eda9e546b7580823d39`，EXE SHA-256 `f192386df6c65784937e23dd0b46c4ac768cd2560aa43a97c24a5e73c4e91fb2`，以本机release03/package.json逐项核包、服务及实际加载映像一致；第二版/首版记录保留在后文，不混用。
 

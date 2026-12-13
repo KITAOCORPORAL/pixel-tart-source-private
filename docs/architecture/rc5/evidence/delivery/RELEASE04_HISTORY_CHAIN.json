@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "workflowProjectId": "d11b9707-2418-47a6-92fe-d0f5d7ee5a7f",
+  "albumId": "dac4eb39-f478-467d-a7e1-89b20332656e",
+  "projectHistory": {
+    "projectCount": 1,
+    "active": true,
+    "projectName": "索尼 RAW 普通入口实拍交付",
+    "createdAt": "2026-12-13T19:36:44.3765859+00:00",
+    "updatedAt": "2026-12-13T19:42:53.2229915+00:00",
+    "sourceDirectories": 1,
+    "customerSelectionInputs": 1,
+    "sourceRootPreserved": true,
+    "bookingCount": 1,
+    "originalProjectAndAlbumRelation": true,
+    "databaseIntegrity": true
+  },
+  "historyUi": {
+    "projectVisible": true,
+    "status": "PASS",
+    "actualTableColumns": true,
+    "selectedCount": 1,
+    "rawCopiedCount": 1,
+    "localCountersSeparated": true,
+    "customerDeliveryText": "已选 1 · RAW 已复制 1",
+    "normalExit": true
+  },
+  "rawCopyReceipt": {
+    "count": 1,
+    "retryDidNotDuplicate": true,
+    "matchesLockedRevision": true,
+    "imageIds": [
+      "161aad41-5fa3-46dc-9b64-4bde673af9c5"
+    ],
+    "containsPaths": false
+  },
+  "rawContentJoins": [
+    {
+      "role": "A",
+      "sourceSha256": "e5737fc8debb5ddea8d557de050565f3516635e093d246450ea2b3d1a27947a3",
+      "tetherAssetId": "d59efe5f-ef93-4148-b840-3ba0fc19b007",
+      "libraryAssetId": "fa1d06ff-f7ba-433a-93e7-357bdeb4f856",
+      "studioTargetId": "38ba65fa-d2c1-42da-8430-687333d7ffaa",
+      "projectId": "d11b9707-2418-47a6-92fe-d0f5d7ee5a7f",
+      "sourceAndWatchAndLibraryAndStudioAgree": true
+    },
+    {
+      "role": "B",
+      "sourceSha256": "5f1f9b5b7899d983042ca038e7718b4ef6bb9d0f54ce05c15b66bf86316c02dd",
+      "tetherAssetId": "c7f33bad-2d88-4f25-b0d6-b1a0d85b0901",
+      "libraryAssetId": "77f83d67-1e16-4377-8f12-0735ae501e11",
+      "studioTargetId": "fbb66198-05c0-4d61-b68f-5f5a673595cd",
+      "projectId": "d11b9707-2418-47a6-92fe-d0f5d7ee5a7f",
+      "sourceAndWatchAndLibraryAndStudioAgree": true
+    }
+  ],
+  "libraryCaptureAndStudioIdentityNotConflated": true
+}
