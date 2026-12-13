@@ -41,12 +41,14 @@ public sealed class RecoveryCoordinator(IPixelTartDatabase database, ITaskReposi
     private async Task<bool> RecoverFileItemsAsync(Guid taskId, bool includeFailed, bool userConfirmedHighRisk, CancellationToken cancellationToken)
     {
         var runtime = await tasks.GetAsync(taskId, cancellationToken).ConfigureAwait(false) ?? throw new KeyNotFoundException("Task not found.");
-        if (runtime.State == TaskLifecycleState.Interrupted && handlerRecovery is not null &&
-            IsHandlerManaged(runtime.Definition.Type))
+        var matchedCopy = MatchedCopyRecovery.IsMarked(runtime.Definition);
+        if (matchedCopy && handlerRecovery is null) return false;
+        if (handlerRecovery is not null && (matchedCopy ||
+            (runtime.State == TaskLifecycleState.Interrupted && IsHandlerManaged(runtime.Definition.Type))))
         {
             await handlerRecovery.RetryAsync(taskId, cancellationToken).ConfigureAwait(false);
             await handlerRecovery.WaitForCompletionAsync(taskId, cancellationToken).ConfigureAwait(false);
-            return true;
+            return !matchedCopy || (await tasks.GetAsync(taskId, cancellationToken).ConfigureAwait(false))?.State == TaskLifecycleState.Completed;
         }
         var items = await LoadItemsAsync(taskId, includeFailed, cancellationToken).ConfigureAwait(false);
         if (items.Count == 0)

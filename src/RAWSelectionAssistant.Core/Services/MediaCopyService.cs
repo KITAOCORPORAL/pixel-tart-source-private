@@ -95,15 +95,22 @@ public sealed class MediaCopyService
         var commonRoot = copyEntries.Select(x => Path.GetFullPath(x.File.SourceRoot)).OrderBy(x => x.Length).FirstOrDefault() ?? Path.GetDirectoryName(copyEntries[0].File.FullPath)!;
         var plan = new FileOperationPlan(1, Guid.NewGuid(), taskId, null, FileOperationType.Copy, commonRoot, Path.GetFullPath(outputDirectory), FileConflictPolicy.AutoNumber, items, copyEntries.Sum(x => x.File.Size), FileOperationRiskLevel.Low, DateTimeOffset.UtcNow);
         var ambientContext = TaskExecutionAmbient.CurrentContext.Value;
-        var bridgeProgress = new Progress<(double Progress, string CurrentFile, TaskResultSummary Summary)>(value =>
+        if (ambientContext is not null && MatchedCopyRecovery.IsMarked(ambientContext.Definition))
+            plan = await MatchedCopyRecovery.FreezeAsync(plan, ambientContext, progress, cancellationToken).ConfigureAwait(false);
+        var bridgeProgress = new AwaitableProgress<(double Progress, string CurrentFile, TaskResultSummary Summary)>(value =>
         {
             progress?.Report(new OperationProgress("复制已匹配文件", value.CurrentFile, value.Summary.Succeeded + value.Summary.Failed, value.Summary.Total, value.Progress));
-            if (ambientContext is not null) _ = ambientContext.ReportProgressAsync(value.Progress, "复制已匹配文件", value.CurrentFile, value.Summary, cancellationToken);
+            return ambientContext?.ReportProgressAsync(value.Progress, "复制已匹配文件", value.CurrentFile, value.Summary, cancellationToken) ?? Task.CompletedTask;
         });
-        var execution = await _fileOperationExecutor!.ExecuteAsync(plan,
-            safeBoundary: ambientContext is null ? null : ambientContext.SafeBoundaryAsync,
-            progress: bridgeProgress,
-            cancellationToken: cancellationToken).ConfigureAwait(false);
+        FileOperationExecutionResult execution;
+        try
+        {
+            execution = await _fileOperationExecutor!.ExecuteAsync(plan,
+                safeBoundary: ambientContext is null ? null : ambientContext.SafeBoundaryAsync,
+                progress: bridgeProgress,
+                cancellationToken: cancellationToken).ConfigureAwait(false);
+        }
+        finally { await bridgeProgress.DrainAsync().ConfigureAwait(false); }
         var byId = execution.Items.ToDictionary(x => x.ItemId);
         var summary = new MediaCopySummary();
         for (var index = 0; index < copyEntries.Count; index++)

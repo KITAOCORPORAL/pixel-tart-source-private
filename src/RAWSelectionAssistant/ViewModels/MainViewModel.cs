@@ -1471,6 +1471,7 @@ public sealed partial class MainViewModel : ObservableObject, IShellEscapeServic
             _dialogService.ShowError("请先选择输出目录。");
             return;
         }
+        TaskResultSummary copyResult = TaskResultSummary.Empty;
         await RunOperationAsync("复制已匹配文件", async (token, operationSession) =>
         {
             var summary = await _copyService.CopyAsync(Selections.ToList(), OutputDirectory, OutputMode, CreateProgress(operationSession), token);
@@ -1486,6 +1487,7 @@ public sealed partial class MainViewModel : ObservableObject, IShellEscapeServic
                 item.RefreshOverallStatus();
                 item.Note = BuildItemNote(item);
             }
+            copyResult = new TaskResultSummary(summary.Outcomes.Count, summary.CopiedCount, summary.FailedCount, summary.SkippedCount, 0, 0, 0, 0);
             var reportExported = IsOnboardingActive || ExportReportsForCurrentProject;
             if (reportExported)
             {
@@ -1496,14 +1498,15 @@ public sealed partial class MainViewModel : ObservableObject, IShellEscapeServic
             StatusMessage = $"复制完成：成功 {summary.CopiedCount:N0}，失败 {summary.FailedCount:N0}{(reportExported ? "；报告已导出" : "；未自动导出报告")}";
             if (operationSession is null)
             {
-                _currentProject.Status = PhotoProjectStatus.Completed;
-                _currentProject.CompletedAt = DateTimeOffset.UtcNow;
+                var completed = summary.CopiedCount > 0 && summary.CopiedCount == summary.Outcomes.Count;
+                _currentProject.Status = completed ? PhotoProjectStatus.Completed : PhotoProjectStatus.Failed;
+                _currentProject.CompletedAt = completed ? DateTimeOffset.UtcNow : null;
                 await SaveCurrentProjectAsync();
                 await _matchDecisionRepository.SaveAsync(_currentProject.Id, Selections.ToList(), token);
             }
             OnPropertyChanged(nameof(OutputDirectory));
             RefreshCommands();
-        }, tutorialSession);
+        }, tutorialSession, matchedCopyResult: () => copyResult);
         if (!IsTutorialSessionCurrent(tutorialSession)) return;
         if (IsOnboardingActive)
         {
@@ -2855,7 +2858,8 @@ public sealed partial class MainViewModel : ObservableObject, IShellEscapeServic
     private async Task RunOperationAsync(
         string stage,
         Func<CancellationToken, long?, Task> operation,
-        long? tutorialSession = null)
+        long? tutorialSession = null,
+        Func<TaskResultSummary>? matchedCopyResult = null)
     {
         if (IsBusy) return;
         tutorialSession ??= CaptureTutorialSession();
@@ -2871,14 +2875,21 @@ public sealed partial class MainViewModel : ObservableObject, IShellEscapeServic
             var writeRoot = stage.Contains("复制", StringComparison.Ordinal) || stage.Contains("导出", StringComparison.Ordinal)
                 ? $"write-root:{OutputDirectory}"
                 : string.Empty;
+            if (matchedCopyResult is not null && tutorialSession is null)
+                writeRoot = MatchedCopyRecovery.Snapshot(OutputDirectory);
             await _taskOperationBridge.RunAsync(stage, async (context, taskToken) =>
             {
                 using var linked = CancellationTokenSource.CreateLinkedTokenSource(taskToken, operationCancellation.Token);
                 await context.SafeBoundaryAsync("开始", 0, cancellationToken: linked.Token);
                 await operation(linked.Token, tutorialSession);
                 var succeeded = ProcessedCount > 0 ? (int)Math.Min(int.MaxValue, ProcessedCount) : 1;
-                var summary = new TaskResultSummary(succeeded, succeeded, 0, 0, 0, 0, 0, 0);
-                await context.ReportProgressAsync(100, "完成", CurrentItem, summary, linked.Token);
+                var summary = matchedCopyResult?.Invoke() ?? new TaskResultSummary(succeeded, succeeded, 0, 0, 0, 0, 0, 0);
+                if (matchedCopyResult is not null) summary = summary with
+                {
+                    BytesProcessed = context.RuntimeState.ResultSummary.BytesProcessed,
+                    BytesWritten = context.RuntimeState.ResultSummary.BytesWritten
+                };
+                await context.ReportProgressAsync(100, summary.Failed > 0 ? "有文件未复制" : "完成", CurrentItem, summary, linked.Token);
                 return summary;
             }, tutorialSession is null ? CurrentPersistedTaskProjectId() : null, writeRoot, operationCancellation.Token);
         }

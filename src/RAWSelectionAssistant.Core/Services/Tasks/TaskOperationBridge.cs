@@ -8,6 +8,10 @@ public sealed class TaskOperationBridge : ITaskHandler
     private readonly ConcurrentDictionary<Guid, PendingOperation> _operations = new();
     private readonly ConcurrentQueue<Guid> _operationOrder = new();
     private ITaskEngine? _engine;
+    private readonly MatchedCopyRecovery? _matchedCopy;
+
+    public TaskOperationBridge() { }
+    public TaskOperationBridge(MatchedCopyRecovery matchedCopy) => _matchedCopy = matchedCopy;
 
     public string TaskType => "ExistingOperation";
     public void Attach(ITaskEngine engine) => _engine = engine;
@@ -43,14 +47,24 @@ public sealed class TaskOperationBridge : ITaskHandler
         finally
         {
             // Retain completed delegates for retry without evicting queued ones.
-            _operationOrder.Enqueue(id);
-            while (_operationOrder.Count > 200 && _operationOrder.TryDequeue(out var expired)) _operations.TryRemove(expired, out _);
+            if (MatchedCopyRecovery.IsMarked(definition)) _operations.TryRemove(id, out _);
+            else
+            {
+                _operationOrder.Enqueue(id);
+                while (_operationOrder.Count > 200 && _operationOrder.TryDequeue(out var expired)) _operations.TryRemove(expired, out _);
+            }
         }
         return id;
     }
 
     public async Task<TaskExecutionResult> ExecuteAsync(TaskExecutionContext context, CancellationToken cancellationToken)
     {
+        if (context.RuntimeState.RetryCount > 0 && MatchedCopyRecovery.IsMarked(context.Definition))
+        {
+            if (_matchedCopy is null)
+                return new(TaskLifecycleState.Failed, TaskResultSummary.Empty, ErrorCodeCatalog.CheckpointInvalid, "无法读取归片清单，请重新核对文件。");
+            return await _matchedCopy.RetryAsync(context, cancellationToken).ConfigureAwait(false);
+        }
         if (!_operations.TryGetValue(context.Definition.Id, out var pending))
             return new(TaskLifecycleState.Failed, TaskResultSummary.Empty, ErrorCodeCatalog.CheckpointInvalid, "任务执行委托不存在。请从任务中心重试原操作。");
         try

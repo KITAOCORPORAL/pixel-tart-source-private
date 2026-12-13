@@ -136,7 +136,7 @@ public sealed class ApplicationCompositionRoot
         var planner = new FileOperationPlanner(new FileConflictResolver());
         var executor = new FileOperationExecutor(new FileOperationValidator(), verification, undoRepository, database);
         var undo = new UndoJournalService(undoRepository, verification);
-        var bridge = new TaskOperationBridge();
+        var bridge = new TaskOperationBridge(new MatchedCopyRecovery(database, executor, verification));
         var rawRequests = new RawToJpegRequestStore();
         var rawDecoder = new LibRawDecoder();
         var selectionProxyJpegService = new SelectionProxyJpegService(
