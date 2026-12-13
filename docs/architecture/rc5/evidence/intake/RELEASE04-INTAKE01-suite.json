@@ -1,0 +1,64 @@
+{
+  "scope": "Five sequential ordinary Windows scenarios, separate fresh roots/private non-input desktops; no automatic kill or retries.",
+  "sourceCommit": "0b66dbb410fa6f7751cd007fea1a64e236a963a2",
+  "exeSha256": "98ea4d4efec370d0f3887f7cb945d448e991c3c55e3e35ab833036dec86e4587",
+  "packageSha256": "4adfec26b75e8b6abd883a70f4313b93d991cc04ecfd8fd604bbefc1546f57ce",
+  "status": "PASS",
+  "scenarios": [
+    {
+      "scenario": "repair",
+      "runnerStatus": "PASS",
+      "runnerErrorType": null,
+      "verificationStatus": "PASS",
+      "verificationExitCode": 0,
+      "passedChecks": 21,
+      "totalChecks": 21,
+      "seconds": 104.9748755,
+      "report": "RELEASE04-INTAKE01-repair.json"
+    },
+    {
+      "scenario": "normal",
+      "runnerStatus": "PASS",
+      "runnerErrorType": null,
+      "verificationStatus": "PASS",
+      "verificationExitCode": 0,
+      "passedChecks": 15,
+      "totalChecks": 15,
+      "seconds": 147.4549085,
+      "report": "RELEASE04-INTAKE01-normal.json"
+    },
+    {
+      "scenario": "watch",
+      "runnerStatus": "PASS",
+      "runnerErrorType": null,
+      "verificationStatus": "PASS",
+      "verificationExitCode": 0,
+      "passedChecks": 13,
+      "totalChecks": 13,
+      "seconds": 82.1990857,
+      "report": "RELEASE04-INTAKE01-watch.json"
+    },
+    {
+      "scenario": "immediate",
+      "runnerStatus": "PASS",
+      "runnerErrorType": null,
+      "verificationStatus": "PASS",
+      "verificationExitCode": 0,
+      "passedChecks": 12,
+      "totalChecks": 12,
+      "seconds": 59.6856558,
+      "report": "RELEASE04-INTAKE01-immediate.json"
+    },
+    {
+      "scenario": "locked",
+      "runnerStatus": "PASS",
+      "runnerErrorType": null,
+      "verificationStatus": "PASS",
+      "verificationExitCode": 0,
+      "passedChecks": 12,
+      "totalChecks": 12,
+      "seconds": 64.3283834,
+      "report": "RELEASE04-INTAKE01-locked.json"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-param([Parameter(Mandatory)][string]$Case,[Parameter(Mandatory)][string]$Product)
+param([Parameter(Mandatory)][string]$Case,[Parameter(Mandatory)][string]$Product,[switch]$RetryAfterRestart)
 $ErrorActionPreference='Stop';$Case=[IO.Path]::GetFullPath($Case);$tools=$Case+'-tools';if((Test-Path $Case)-or(Test-Path $tools)){throw 'New isolated root required'}
 $exe=(Resolve-Path -LiteralPath $Product).Path;New-Item -ItemType Directory $tools,"$tools/temp"|Out-Null;$env:TEMP=$env:TMP="$tools/temp";$env:DOTNET_CLI_HOME="$tools/dotnet-home"
 $workbench=(Resolve-Path "$PSScriptRoot/../../../20261213/evidence/workbench").Path;$base=Get-Content "$workbench/Program.cs" -Raw;$index=$base.IndexOf('[STAThread] static int Main');if($index -lt 0){throw 'Reuse boundary missing'};[IO.File]::WriteAllText("$tools/Base.cs",$base.Substring(0,$index)+"`n}")
@@ -10,5 +10,7 @@ dotnet build "$tools/CopyWorkbench.csproj" -c Release --artifacts-path "$tools/b
 dotnet build "$workbench/observer/WindowCapture.csproj" -c Release --artifacts-path "$tools/observer" -o "$tools/bin" -v quiet *> "$tools/observer.log";if($LASTEXITCODE){throw 'Observer build failed'}
 $observer=(Resolve-Path "$PSScriptRoot/observe_copy.py").Path
 $helper=Start-Process -FilePath (Get-Command python).Source -ArgumentList @('-B',('"'+$observer+'"'),'--case',('"'+$Case+'"')) -WindowStyle Hidden -PassThru
-python -B "$workbench/desktop.py" -- "$tools/bin/CopyWorkbench.exe" $Case $exe
+$priorRetry=$env:GJ_COPY_RETRY_AFTER_RESTART
+try{if($RetryAfterRestart){$env:GJ_COPY_RETRY_AFTER_RESTART='1'}else{Remove-Item Env:GJ_COPY_RETRY_AFTER_RESTART -ErrorAction SilentlyContinue};python -B "$workbench/desktop.py" -- "$tools/bin/CopyWorkbench.exe" $Case $exe}
+finally{$env:GJ_COPY_RETRY_AFTER_RESTART=$priorRetry}
 if($LASTEXITCODE){throw 'Copy close scenario blocked; preserve evidence'}

@@ -1,0 +1,60 @@
+{
+  "status": "FAIL",
+  "scope": "Ordinary Windows Release copy UI, 30 independent valid JPEG headers with 8MiB trailing padding each. Real scan/match, Running task/item and growing owned output observed before normal root WM_CLOSE; not RAW or physical mouse.",
+  "checks": {
+    "threeActualUiStages": true,
+    "packageIdentity": true,
+    "actualCopyAndGrowingFile": true,
+    "normalCloseNoForce": true,
+    "ownedProcessExited": true,
+    "all30SourcesUnchanged": true,
+    "databaseIntegrity": true,
+    "taskTerminalPersisted": true,
+    "noActiveFileItems": true,
+    "noPartialPublishedJpeg": false,
+    "noOwnedTemporaryRemains": true,
+    "publishedOutputsMatchCompletedItems": false
+  },
+  "stages": [
+    {
+      "stage": "copy-01-create-scan-jpeg-project",
+      "status": "PASS"
+    },
+    {
+      "stage": "copy-02-parse-match",
+      "status": "PASS"
+    },
+    {
+      "stage": "copy-03-close-during-real-copy",
+      "status": "PASS"
+    }
+  ],
+  "sourceCommit": "ef460de5740f22be916b6eda9e546b7580823d39",
+  "exeSha256": "f192386df6c65784937e23dd0b46c4ac768cd2560aa43a97c24a5e73c4e91fb2",
+  "observedGrowingTemporary": false,
+  "observedBytes": 2621440,
+  "normalCloseMs": 323.43,
+  "copyTaskStates": [
+    {
+      "state": "PartiallyCompleted",
+      "errorCode": "CancelledByUser"
+    }
+  ],
+  "operationStates": [
+    {
+      "state": "Completed",
+      "errorCode": null,
+      "actualSize": 8388608
+    },
+    {
+      "state": "Cancelled",
+      "errorCode": "CancelledByUser",
+      "actualSize": null
+    }
+  ],
+  "outputSizes": [
+    8388608,
+    3932160
+  ],
+  "remainingTemporaryCount": 0
+}

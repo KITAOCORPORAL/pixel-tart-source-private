@@ -112,3 +112,31 @@ case04默认Start控件的UIA可见匹配也BLOCKED，保留其阶段原文而�
 实际根因位置：`Core/Services/FileOperations/FileOperationExecutor.cs::ExecuteItemAsync` 在 `await CopyCreateNewAsync`之后才置`created=true`，CopyToAsync内部取消时catch的`if(created)`为false，未删自身已创建的partial。不能把简单“目标存在就删”当正确修复，CreateNew失败时既有用户文件不属此任务。此轮probe直接引用正式程序集，真实复制和真实取消，不是假executor；监测1ms目标长度，检测到增长才Cancel。重试前仅在隔离数据库把记录标记Interrupted以调用现有恢复入口，**不是进程崩溃重启**。计划两输入但只首项被尝试/落item，未访问第二项不在这次recovery通过要求内；不伪称整个批次已恢复。
 
 复跑：`run-copy-service.ps1 -Root <全新隔离case> -ProductDir <实际发布平铺依赖目录> -SyntheticJpeg <独立合成JPEG>`。脚本新建`-tools`、独立TEMP/构建，失败保留RESULT；要求目录原有e_sqlite3.dll，不复制/修改正式包。原始首次临时build额外复制不存在runtimes路径报错，但正式包本已平铺native DLL，实际probe原生SQLite正常，不能误记产品缺库。`CopyServiceProbe.csproj`现独立可复跑，0警告0错误。新包修复须新根对照，旧FAIL不得覆盖。
+
+### 第三版普通复制中关窗：已实际复现同一缺陷
+
+此前普通UI未验证边界已由新case `root/release03-copy-close03`补齐，见 [RELEASE03_COPY_CLOSE03_FAILURE.json](RELEASE03_COPY_CLOSE03_FAILURE.json)。脚本先定位同已核主窗内ParseButton（允许disabled），再取其上方最近可见多行Edit，避免错误写入右侧筛选框；实际截图已目视为左侧客户编号输入，30条成功解析。真实JPG索引/匹配完成后缓存主窗HWND及线程desktop归属，在ThreadPool Invoke复制按钮，不经过Click的250ms休眠。
+
+独立只读observer实证copy task=Running、OperationItem=Running、正式目标已增长2621440/8388608B才允许正常WM_CLOSE。323.43ms正常exit0，copy任务PartiallyCompleted/CancelledByUser；1已完成item与1Cancelled item。原30个源完整，中央SQLite完整性正常；输出保留1个完整8MiB，以及**1个正式JPG名半文件3932160B**，因此普通关闭数据安全为FAIL，不能因3UI动作执行完和进程exit0记作功能通过。该实测与64MiB服务连续两次取消故障互证。
+
+输入每份含有效合成JPEG头与8MiB尾部padding，使用30项保持免费版现有限额，没有扩大产品许可或降低画质；它是放慢真实文件复制的隔离夹具，不是30张真实相机大图。原片、客户资料和已确认交付均未触碰。第三版旧半文件/DB/日志全部保留，不手动删半文件制造重试成功。
+
+第四版观察器已准备同时识别同一隔离输出目录下“唯一正在增长的本次`.gj-*.tmp`”或第三版旧正式名；Task/Item Running和`0<size<expected`条件不变，不能用temp存在代替真实增长，也不跨目录枚举用户文件。第四包到达后须同driver新根复跑普通关闭及原64MiB服务probe，此节暂不代表修复通过。
+
+第四版重启补齐工具另加`run-copy-close.ps1 -RetryAfterRestart`（尚未运行）：初次正常关闭后记录完整已发布JPG的相对路径/SHA/大小/LastWriteUtc/CreationUtc；只读observer保存原task、TaskSteps及item快照到本地private文件。新PID普通启动→工作台任务中心**只选“复制已匹配文件”卡片的“重试失败项”**→等待30个唯一正式JPG且全SHA正确/无tmp→正常关闭。禁用或不可见按钮为BLOCKED并保留UI/日志，不私写库/改状态完成恢复。
+
+验证器`verify_copy_close.py --retry`在原关闭安全条件外，强核同task ID达到Completed且30条Completed item；TaskSteps.Name=`归片复制清单`、Sequence=`2147483647`、未改写原Checkpoint；PascalCase FileOperationPlan SchemaVersion1/TaskId/30 source/dest唯一、源大小/修改时间/大写hexSHA内容一致；前次已完成文件creation/lastwrite/hash均不变；所有30源完整。缺清单/少文件/重复文件不默认为通过。原始清单含本机路径仅保留artifacts，Git回执只计数与结果。准备编译0warn/0err、Python/PowerShell语法通过，不启动产品，不表示新包已验收。
+
+## 第四版：半文件修复通过，普通重试入口仍阻断
+
+第四版源码 `0b66dbb410fa6f7751cd007fea1a64e236a963a2`、EXE `98ea4d4efec370d0f3887f7cb945d448e991c3c55e3e35ab833036dec86e4587`，清单SHA `4adfec26b75e8b6abd883a70f4313b93d991cc04ecfd8fd604bbefc1546f57ce`。与第三版旧半文件缺陷独立新根，不覆盖对照。
+
+`root/release04-copy-retry01`普通UI扫描30/匹配30，真实Task+Item Running且唯一同目录tmp已增长1310720/8388608B时关窗，320.991ms正常exit0；**0正式JPG/0残留tmp**，30源不变、DB完整性通过；Task=Cancelled/CancelledByUser，清单`归片复制清单`30项存在（序号2147483647）。原半文件安全问题不再复现。见 [RELEASE04_COPY_RETRY01_BLOCKED.json](RELEASE04_COPY_RETRY01_BLOCKED.json)。
+
+但同隔离根新PID正常重启后工作台只显示扫描/匹配两项已完成任务，取消的复制任务未显示，**无法从该界面点击“重试失败项”，补齐30张未验收**。源码只读确认`TaskCenter.VisibleTasks`将全部终态限制Take(2)，加上历史加载插入顺序导致复制被隐藏；CanRetry状态本身允许取消，原错误纯取消信息未设置Retryable=false，不是因为输入损坏或授权限制。截图已目视。该产品入口缺口已报告主代理，不能私改DB调用recovery或清空任务使按钮出现。保留BLOCKED和原失败UI，后续仅核launch PID/启动时间/EXE/desktop身份普通关闭，cleanup normalClose=true、无kill；退出观察回执原false不覆盖。
+
+服务独立`root/release04-copy-service01`按原64MiB两输入probe执行，实际文件增长时Cancel后0输出，再重试首个已落item→1完整输出SHA同源、final Completed、无重复，源不变，**PASS**，见 [RELEASE04_COPY_SERVICE01.json](RELEASE04_COPY_SERVICE01.json)。只证明首个曾执行item恢复；未访问第二输入不计整批恢复。Core SHA `a8e8f583…2fb3c3`与包一致；不是普通root/UI重试验收替代。
+
+第四版既有五组套件已完整重新执行，独立`root/release04-intake-suite01`，[RELEASE04-INTAKE01-suite.json](RELEASE04-INTAKE01-suite.json)为**5/5场景、26/26UI阶段、73/73核对PASS**：repair21、normal15、watch13、immediate12、locked12。半写关窗2900.813ms；watch关窗3162.762ms；原生即时输入/关窗入队0.1404ms（非退出耗时）。另`release04-index-close01`真实扫描关窗458.8991ms，2UI/10PASS；`release04-library-switch01` A收片→watch运行中B→A，A1/B0，5UI/14PASS。七个安全场景合计33UI/97核对通过，但**不能覆盖上述普通复制重启重试BLOCKED**。每项摘要均匹配第四包，不混用第三包PASS。
+
+已查看第四版`copy-retry01`失败工作台截图，确认复制任务未展示；`release04-library-switch01/switch-B-no-second-import.png`确认B0、原receipt已入库1且retry禁用，截图仅本地。所有成功流程正常exit0，受阻copy进程已核身份仅普通关闭并退出。未修改产品/tests、不提交任何本机绝对路径或原图。
