@@ -27,6 +27,7 @@ public partial class App : Application
     private SingleInstanceManager? _singleInstance;
     private FileLogService? _logService;
     private MainViewModel? _mainViewModel;
+    private volatile AssetLibraryContainerDescriptor? _captureLibrary;
     private IAppearanceService? _appearanceService;
     private ApplicationCompositionRoot? _compositionRoot;
     private HttpClient? _weatherHttpClient;
@@ -263,10 +264,15 @@ public partial class App : Application
             var tetherPairing = new TetherPairingService(_compositionRoot.TetherAssetRepository);
             async Task<AssetLibraryContainerDescriptor?> ResolveTetherLibrary(CancellationToken token)
             {
-                var portable = _mainViewModel?.Settings.AssetLibraryPortable ?? startupSettings.AssetLibraryPortable;
-                if (!AssetLibraryContainerService.TryResolveStartupDatabasePath(portable, out var dbPath)) return null;
-                var root = Directory.GetParent(Path.GetDirectoryName(dbPath)!)?.FullName;
-                return root is null ? null : await new AssetLibraryContainerService().OpenAsync(root, token);
+                var expected = _captureLibrary;
+                if (expected is null) return null;
+                try
+                {
+                    var current = await new AssetLibraryContainerService().OpenAsync(expected.ContainerPath, token).ConfigureAwait(false);
+                    return ReferenceEquals(_captureLibrary, expected) && current.LibraryId == expected.LibraryId ? current : null;
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException
+                    or System.Text.Json.JsonException or Microsoft.Data.Sqlite.SqliteException) { return null; }
             }
             var captureContexts = new RAWSelectionAssistant.Core.Services.Projects.TetherCaptureContextStore(Path.Combine(AppDataPaths.DataDirectory, "TetherCaptureContexts"));
             var capturePlans = new RAWSelectionAssistant.Core.Services.Projects.PlanningProjectStore(Path.Combine(AppDataPaths.DataDirectory, "ProjectPlanning"));
@@ -289,7 +295,7 @@ public partial class App : Application
                 tetherProxyCache,
                 _compositionRoot.TetherTransferService,
                 _compositionRoot.AuditLog,
-                _compositionRoot.NotificationCenter, libraryHandoff: libraryHandoff);
+                _compositionRoot.NotificationCenter, libraryHandoff: libraryHandoff) { CaptureStore = captureContexts };
             var tetherPage = new TetherCaptureViewModel(
                 watchFolderAdapter,
                 _compositionRoot.TetherSessionRepository,
@@ -301,7 +307,15 @@ public partial class App : Application
                     _compositionRoot.AuditLog,
                     _compositionRoot.NotificationCenter), libraryHandoff, ResolveTetherLibrary),
                 projectRepository: _compositionRoot.ProjectRepository);
-            watchFolderAdapter.CaptureDiscovered = (asset, token) => tetherPage.CaptureContext is { } context && context.ProjectId == asset.ProjectId ? captureContexts.FreezeAsync(asset.Id, context, token) : Task.CompletedTask;
+            watchFolderAdapter.DiscoverySnapshot = project =>
+            {
+                if (project is not Guid projectId) return null;
+                var context = tetherPage.ShotExecution.DiscoveryContext;
+                if (context?.ProjectId != projectId)
+                    context = new(projectId, null, null, [], [], null, null, null, [], null, 0);
+                var library = _captureLibrary;
+                return context with { DiscoveryLibraryId = library?.LibraryId, DiscoveredWithoutLibrary = library is null };
+            };
             tetherPage.DescribeLibraryHandoffs = libraryHandoff.DescribePendingAsync;
             tetherPage.RetryLibraryHandoffs = () => libraryHandoff.RetryFailedAsync();
             tetherPage.ResolveLibraryLink = id => libraryHandoff.ResolveLinkAsync(id);
@@ -756,7 +770,10 @@ public partial class App : Application
                         _mainViewModel.NavigateCommand.Execute("ReferenceColor");
                     }),
                 portableSettings,
-                _mainViewModel is null ? null : () => _mainViewModel.SaveSettingsAsync());
+                _mainViewModel is null ? null : () => _mainViewModel.SaveSettingsAsync())
+            {
+                ActiveLibraryChanged = library => _captureLibrary = library
+            };
 #endif
         }));
         registry.Register(new RawToolModule());

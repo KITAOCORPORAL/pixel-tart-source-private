@@ -1,3 +1,4 @@
+using RAWSelectionAssistant.Core.Services.Projects;
 using System.Collections.Concurrent;
 using System.Threading.Channels;
 using RAWSelectionAssistant.Core.Models;
@@ -22,6 +23,8 @@ public sealed class WatchFolderCameraAdapter(
     private WatchFolderCameraSession? _activeSession;
 
     public Func<Guid?, CancellationToken, Task>? PrepareCaptureContext { get; set; }
+    public Func<Guid?, ShootExecutionContext?>? DiscoverySnapshot { get; set; }
+    public TetherCaptureContextStore? CaptureStore { get; init; }
     public Func<TetherAssetRecord, CancellationToken, Task>? CaptureDiscovered { get; set; }
     public CameraProviderType ProviderType => CameraProviderType.WatchFolder;
     public string DisplayName => "看守文件夹";
@@ -69,7 +72,7 @@ public sealed class WatchFolderCameraAdapter(
         if (PrepareCaptureContext is { } prepare) await prepare(session.ProjectId, cancellationToken).ConfigureAwait(false);
         if (recovering) await sessionRepository.UpdateAsync(session, cancellationToken).ConfigureAwait(false);
         var runtime = new WatchFolderCameraSession(session, verifySha256, sessionRepository, assetRepository, stabilityProbe, pairingService,
-            proxyCache, transferService, auditLog, notifications, _eventSourceFactory(session.WatchDirectory), ClearActive, libraryHandoff, CaptureDiscovered);
+            proxyCache, transferService, auditLog, notifications, _eventSourceFactory(session.WatchDirectory), ClearActive, libraryHandoff, CaptureDiscovered, DiscoverySnapshot, CaptureStore);
         lock (_sync) _activeSession = runtime;
         try
         {
@@ -108,6 +111,10 @@ internal sealed class WatchFolderCameraSession : ICameraSession
     private readonly bool _verifySha256;
     private readonly TetherLibraryHandoffService? _libraryHandoff;
     private readonly Func<TetherAssetRecord, CancellationToken, Task>? _captureDiscovered;
+    private readonly Func<Guid?, ShootExecutionContext?>? _discoverySnapshot;
+    private readonly TetherCaptureContextStore? _captureStore;
+    private sealed record Observation(ShootExecutionContext? Context, DateTimeOffset Seen);
+    private readonly ConcurrentDictionary<string, Observation> _observations = new(StringComparer.OrdinalIgnoreCase);
     private readonly ITetherSessionRepository _sessionRepository;
     private readonly ITetherAssetRepository _assetRepository;
     private readonly IFileStabilityProbe _stabilityProbe;
@@ -145,7 +152,8 @@ internal sealed class WatchFolderCameraSession : ICameraSession
     public WatchFolderCameraSession(TetherSessionRecord session, bool verifySha256, ITetherSessionRepository sessionRepository,
         ITetherAssetRepository assetRepository, IFileStabilityProbe stabilityProbe, TetherPairingService pairingService,
         ITetherProxyCache proxyCache, ICameraTransferService transferService, IAuditLogService auditLog, INotificationCenter notifications,
-        IWatchFolderEventSource eventSource, Action<WatchFolderCameraSession> stopped, TetherLibraryHandoffService? libraryHandoff = null, Func<TetherAssetRecord, CancellationToken, Task>? captureDiscovered = null)
+        IWatchFolderEventSource eventSource, Action<WatchFolderCameraSession> stopped, TetherLibraryHandoffService? libraryHandoff = null, Func<TetherAssetRecord, CancellationToken, Task>? captureDiscovered = null,
+        Func<Guid?, ShootExecutionContext?>? discoverySnapshot = null, TetherCaptureContextStore? captureStore = null)
     {
         Session = session;
         _verifySha256 = verifySha256;
@@ -161,6 +169,8 @@ internal sealed class WatchFolderCameraSession : ICameraSession
         _stopped = stopped;
         _libraryHandoff = libraryHandoff;
         _captureDiscovered = captureDiscovered;
+        _discoverySnapshot = discoverySnapshot;
+        _captureStore = captureStore;
     }
 
     public TetherSessionRecord Session { get; private set; }
@@ -269,6 +279,10 @@ internal sealed class WatchFolderCameraSession : ICameraSession
         }
         if (value.Path is null || !WatchFolderPathPolicy.IsCandidate(Session.WatchDirectory, value.Path)) return;
         var normalized = WatchFolderPathPolicy.NormalizePath(value.Path);
+        // Stamp the first observation before queueing. A later Changed event, backlog or
+        // overflow reconciliation must not borrow a newer shot from the UI.
+        if (_captureStore is not null && !_startupBaseline.Contains(normalized))
+            _observations.GetOrAdd(normalized, _ => new(_discoverySnapshot?.Invoke(Session.ProjectId), value.ObservedAtUtc));
         var now = Environment.TickCount64;
         if (_lastQueued.TryGetValue(normalized, out var previous) && previous.Kind == value.Kind && now - previous.Ticks < 200) return;
         _lastQueued[normalized] = (now, value.Kind);
@@ -341,6 +355,8 @@ internal sealed class WatchFolderCameraSession : ICameraSession
     {
         var normalized = WatchFolderPathPolicy.NormalizePath(path);
         if (_startupBaseline.Contains(normalized)) return;
+        var observation = _captureStore is null ? null : _observations.GetOrAdd(normalized,
+            _ => new(_discoverySnapshot?.Invoke(Session.ProjectId), DateTimeOffset.UtcNow));
         var gate = _pathGates.GetOrAdd(normalized, _ => new SemaphoreSlim(1, 1));
         await gate.WaitAsync(cancellationToken).ConfigureAwait(false);
         try
@@ -351,10 +367,13 @@ internal sealed class WatchFolderCameraSession : ICameraSession
 
             var now = DateTimeOffset.UtcNow;
             var asset = existing ?? new TetherAssetRecord(Guid.NewGuid(), Session.Id, Session.ProjectId, Path.GetFullPath(path), normalized, Path.GetFileName(path),
-                Path.GetExtension(path).ToLowerInvariant(), WatchFolderPathPolicy.MediaKind(path), null, null, now, TetherStabilityState.Pending,
+                Path.GetExtension(path).ToLowerInvariant(), WatchFolderPathPolicy.MediaKind(path), null, null, observation?.Seen ?? now, TetherStabilityState.Pending,
                 TetherProcessingState.Pending, TetherPreviewState.None, now);
+            if (existing is null && observation?.Context is { } frozen && frozen.ProjectId == asset.ProjectId)
+                await _captureStore!.FreezeAsync(asset.Id, frozen, cancellationToken).ConfigureAwait(false);
             if (existing is null && _captureDiscovered is not null) await _captureDiscovered(asset, cancellationToken).ConfigureAwait(false);
-            asset = await _assetRepository.UpsertDiscoveredAsync(asset, cancellationToken).ConfigureAwait(false);
+            if (existing is null) asset = await _assetRepository.UpsertDiscoveredAsync(asset, cancellationToken).ConfigureAwait(false);
+            _observations.TryRemove(normalized, out _);
 
             if (asset.StabilityState == TetherStabilityState.Stable && IsUnchanged(asset))
             {
@@ -364,6 +383,7 @@ internal sealed class WatchFolderCameraSession : ICameraSession
 
             asset = asset with { StabilityState = TetherStabilityState.Probing, ProcessingState = TetherProcessingState.Pending, LastErrorCode = null, UpdatedAtUtc = now };
             await _assetRepository.UpdateAsync(asset, cancellationToken).ConfigureAwait(false);
+            if (_captureStore is not null) await PublishSnapshotAsync(force: false, cancellationToken).ConfigureAwait(false);
             var stability = await _stabilityProbe.WaitForStableAsync(path, cancellationToken).ConfigureAwait(false);
             if (stability.State != TetherStabilityState.Stable)
             {
@@ -429,7 +449,7 @@ internal sealed class WatchFolderCameraSession : ICameraSession
             var latest = await _assetRepository.GetAsync(asset.Id, cancellationToken).ConfigureAwait(false) ?? asset;
             string? error;
             try { error = await _libraryHandoff.HandoffAsync(latest, cancellationToken).ConfigureAwait(false); }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException) { error = "HANDOFF_IO_FAILED"; }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException or InvalidDataException or System.Text.Json.JsonException or Microsoft.Data.Sqlite.SqliteException) { error = "HANDOFF_IO_FAILED"; }
             if (error is null && latest.LastErrorCode is { } previousError && (previousError.StartsWith("HANDOFF_", StringComparison.Ordinal) || previousError.StartsWith("LIBRARY_", StringComparison.Ordinal) || previousError == "ANNOTATION_CONFLICT"))
                 await _assetRepository.UpdateAsync(latest with { LastErrorCode = null, ProcessingState = latest.ProjectCopyPath is not null ? TetherProcessingState.Copied : TetherProcessingState.Ready, UpdatedAtUtc = DateTimeOffset.UtcNow }, cancellationToken).ConfigureAwait(false);
             if (error is not null)

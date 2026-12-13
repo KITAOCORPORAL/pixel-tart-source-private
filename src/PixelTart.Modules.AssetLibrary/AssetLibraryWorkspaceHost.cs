@@ -136,6 +136,7 @@ public sealed class AssetLibraryWorkspaceHost : UserControl, IAsyncDisposable
 
     public AssetLibraryPage? CurrentPage => _page;
     public AssetLibraryContainerDescriptor? CurrentDescriptor => _descriptor;
+    public Action<AssetLibraryContainerDescriptor?>? ActiveLibraryChanged { get; init; }
     public bool IsOffline => _descriptor is null && !string.IsNullOrWhiteSpace(_settings.CurrentContainerPath);
     public ContextMenu ProductHarnessMenu => _menu;
 
@@ -342,6 +343,7 @@ public sealed class AssetLibraryWorkspaceHost : UserControl, IAsyncDisposable
             _pendingRefresh = null;
             _page = nextPage;
             _descriptor = descriptor;
+            ActiveLibraryChanged?.Invoke(descriptor);
             _content.Content = nextPage;
             _lease = nextLease;
             nextLease = null;
@@ -569,6 +571,7 @@ public sealed class AssetLibraryWorkspaceHost : UserControl, IAsyncDisposable
             _page = null;
             _lease = null;
             _descriptor = null;
+            ActiveLibraryChanged?.Invoke(null);
             _content.Content = null;
             Volatile.Write(ref _disposed, 1);
         }

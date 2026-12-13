@@ -638,7 +638,11 @@ public sealed class TetherCaptureViewModel : ObservableObject, IAsyncDisposable
     private async Task DisposeCoreAsync()
     {
         _lifetime.Cancel();
-        if (_adapter is not null) _adapter.PrepareCaptureContext = null;
+        if (_adapter is not null)
+        {
+            _adapter.PrepareCaptureContext = null;
+            _adapter.DiscoverySnapshot = null;
+        }
         _requestCoordinator.CancelCurrent();
         _blinkTimer.Stop();
         foreach (var item in Assets) item.ReleaseThumbnail();
@@ -800,8 +804,14 @@ public sealed class TetherCaptureViewModel : ObservableObject, IAsyncDisposable
     private void Session_SnapshotChanged(object? sender, TetherSessionSnapshot snapshot)
     {
         var dispatcher = Application.Current?.Dispatcher;
-        if (dispatcher is not null && !dispatcher.CheckAccess()) dispatcher.BeginInvoke(() => ApplySnapshot(snapshot));
-        else ApplySnapshot(snapshot);
+        if (dispatcher is not null && !dispatcher.CheckAccess()) dispatcher.BeginInvoke(() => ApplyCurrentSnapshot(sender, snapshot));
+        else ApplyCurrentSnapshot(sender, snapshot);
+    }
+
+    private void ApplyCurrentSnapshot(object? sender, TetherSessionSnapshot snapshot)
+    {
+        if (_disposeTask is not null || !ReferenceEquals(_activeSession, sender)) return;
+        ApplySnapshot(snapshot);
     }
 
     private void ApplySnapshot(TetherSessionSnapshot snapshot)
@@ -1447,7 +1457,8 @@ public sealed class TetherCaptureViewModel : ObservableObject, IAsyncDisposable
         _ = task.ContinueWith(completed => { lock (_backgroundSync) _backgroundTasks.Remove(completed); }, CancellationToken.None, TaskContinuationOptions.ExecuteSynchronously, TaskScheduler.Default);
     }
 
-    private static bool IsReady(TetherAssetRecord asset) => asset.ProcessingState is TetherProcessingState.Ready or TetherProcessingState.Copied;
+    private static bool IsReady(TetherAssetRecord asset) => asset.StabilityState == TetherStabilityState.Stable &&
+        asset.ProcessingState is TetherProcessingState.Ready or TetherProcessingState.Copied or TetherProcessingState.PartiallyCompleted;
 
     private static Brush CreateCheckerboardBrush()
     {

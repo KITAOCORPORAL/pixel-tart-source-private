@@ -93,6 +93,8 @@ public sealed class TetherShotContextTests
             await vm.LoadAsync(s.Project);
             Assert.AreEqual(s.A, vm.Current?.ShotId);
             Assert.IsNull(vm.CaptureContext);
+            Assert.AreEqual(s.Booking, vm.DiscoveryContext?.BookingId);
+            Assert.IsNull(vm.DiscoveryContext?.CurrentShotId);
             await vm.SelectAsync(archived.ShotId);
             Assert.IsNull(vm.CaptureContext);
             Assert.AreEqual(id, (await s.Plan.LoadAsync(s.Project)).CurrentShotId);

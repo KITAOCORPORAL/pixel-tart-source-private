@@ -15,7 +15,8 @@ public sealed class TetherShotExecutionViewModel : ObservableObject
     private readonly PlanningExecutionContextService _contexts;
     private readonly SemaphoreSlim _transition = new(1, 1);
     private volatile ShootExecutionContext? _captureContext;
-    internal ShootExecutionContext? CaptureContext => _captureContext;
+    internal ShootExecutionContext? DiscoveryContext => _captureContext;
+    internal ShootExecutionContext? CaptureContext => _captureContext is { CurrentShotId: not null } active ? active : null;
     private Guid? _projectId;
     private ProjectShot? _current;
     private ShotReferenceKind _selectedKind = ShotReferenceKind.Lighting;
@@ -79,7 +80,7 @@ public sealed class TetherShotExecutionViewModel : ObservableObject
                 Publish(null, [], null);
                 return;
             }
-            var (active, context) = await _contexts.LoadForCaptureAsync(project, token);
+            var (active, context) = await _contexts.LoadDiscoveryAsync(project, token);
             token.ThrowIfCancellationRequested();
             Publish(project, active, context);
             await NotifyLookAsync();
@@ -107,7 +108,7 @@ public sealed class TetherShotExecutionViewModel : ObservableObject
         Current = _execution.Current;
         StatusText = project is null ? "当前文件夹监看没有关联项目，拍摄参考不可用。"
             : Current is null ? "当前项目还没有可执行的拍摄参考。"
-            : context is null ? "仅预览参考，未指定当前分镜。新照片暂不关联分镜。"
+            : context?.CurrentShotId is null ? "仅预览参考，未指定当前分镜。新照片暂不关联分镜。"
             : "拍摄参考只读取引用，不复制或修改原图。";
     }
 
@@ -142,7 +143,7 @@ public sealed class TetherShotExecutionViewModel : ObservableObject
             if (shot is null) return;
             await _store.SaveAsync(shot);
             if (selectShot) await _planning.SetCurrentShotAsync(shot.ProjectId, shot.ShotId);
-            var (active, context) = await _contexts.LoadForCaptureAsync(shot.ProjectId);
+            var (active, context) = await _contexts.LoadDiscoveryAsync(shot.ProjectId);
             Publish(shot.ProjectId, active, context);
             if (changeLook) await NotifyLookAsync();
         }

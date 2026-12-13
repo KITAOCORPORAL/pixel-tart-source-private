@@ -221,11 +221,19 @@ public sealed class PlanningExecutionContextService(ProjectShotStore shots, Plan
     public async Task<(ProjectShot[] Active, ShootExecutionContext? Context)> LoadForCaptureAsync(
         Guid projectId, CancellationToken token = default)
     {
+        var (active, receipt) = await LoadDiscoveryAsync(projectId, token).ConfigureAwait(false);
+        return (active, receipt.CurrentShotId.HasValue ? receipt : null);
+    }
+
+    public async Task<(ProjectShot[] Active, ShootExecutionContext Context)> LoadDiscoveryAsync(
+        Guid projectId, CancellationToken token = default)
+    {
         var active = await ActiveShotsAsync(projectId, token).ConfigureAwait(false);
-        if (active.Length == 0) return (active, null);
         var state = await planning.ReadForCaptureAsync(projectId, token).ConfigureAwait(false);
         var current = active.FirstOrDefault(shot => shot.ShotId == state.CurrentShotId);
-        return (active, current is null ? null : await CreateAsync(state, active, current, null, token).ConfigureAwait(false));
+        return (active, current is null
+            ? new(projectId, state.BookingId, null, active.Select(s => s.ShotId).ToArray(), [], null, null, null, [], null, state.Revision)
+            : await CreateAsync(state, active, current, null, token).ConfigureAwait(false));
     }
 
     private async Task<ProjectShot[]> ActiveShotsAsync(Guid projectId, CancellationToken token)

@@ -1,3 +1,4 @@
+using RAWSelectionAssistant.Core.Services.Projects;
 using RAWSelectionAssistant.Core.Models;
 using RAWSelectionAssistant.Core.Services;
 using RAWSelectionAssistant.Core.Services.Database;
@@ -260,6 +261,47 @@ public sealed class Version230WatchFolderSessionTests
         Assert.IsTrue(File.Exists(first));
         Assert.IsTrue(File.Exists(second));
         await session.DisposeAsync();
+    }
+
+    [TestMethod]
+    public async Task DiscoveryFreezesBackloggedShotLibraryAndUnassignedBeforeAnyProbeCompletes()
+    {
+        using var setup = await SetupAsync();
+        var probe = new DelayedProbe();
+        var contexts = new TetherCaptureContextStore(setup.Temp.Combine("contexts"));
+        var project = new PhotoProjectRecord { Name = "Capture" };
+        await new SqliteProjectRepository(setup.Database).UpsertAsync(project);
+        var source = new FakeEventSource(setup.WatchDirectory);
+        var adapter = new WatchFolderCameraAdapter(setup.Sessions, setup.Assets, probe, new TetherPairingService(setup.Assets),
+            new FakeProxyCache(), new RecordingTransfer(), new NullAudit(), new NullNotifications(), _ => source) { CaptureStore = contexts };
+        var shotA = Guid.NewGuid(); var shotB = Guid.NewGuid(); var booking = Guid.NewGuid(); var library = Guid.NewGuid();
+        var cursor = new ShootExecutionContext(project.Id, booking, shotA, [shotA, shotB], [], null, null, null, [], null, 1)
+            { DiscoveryLibraryId = library };
+        adapter.DiscoverySnapshot = _ => cursor;
+        await using var session = await adapter.StartAsync(new(setup.WatchDirectory, project.Id));
+        var paths = Enumerable.Range(0, 7).Select(i => setup.Temp.CreateFile($"watch/capture{i}.jpg", [(byte)i])).ToArray();
+        for (var i = 0; i < paths.Length; ++i)
+        {
+            cursor = cursor with { CurrentShotId = i == 6 ? null : i % 2 == 0 ? shotA : shotB, Revision = i + 1 };
+            source.Publish(WatchFolderEventKind.Created, paths[i]);
+        }
+        await probe.Entered.Task.WaitAsync(TimeSpan.FromSeconds(5));
+        cursor = cursor with { CurrentShotId = shotB, DiscoveryLibraryId = Guid.NewGuid() };
+        foreach (var path in paths) source.Publish(WatchFolderEventKind.Changed, path);
+        probe.Release.TrySetResult();
+        await session.ReconcileAsync();
+        var photos = await setup.Assets.ListBySessionAsync(session.Session.Id);
+        Assert.HasCount(7, photos);
+        for (var i = 0; i < paths.Length; ++i)
+        {
+            var photo = photos.Single(p => p.SourcePath == Path.GetFullPath(paths[i]));
+            var receipt = await contexts.LoadAsync(photo.Id);
+            Assert.IsNotNull(receipt);
+            Assert.AreEqual(i == 6 ? (Guid?)null : i % 2 == 0 ? shotA : shotB, receipt.CurrentShotId);
+            Assert.AreEqual(booking, receipt.BookingId);
+            Assert.AreEqual(library, receipt.DiscoveryLibraryId);
+            Assert.AreEqual(i + 1, receipt.Revision);
+        }
     }
 
     private sealed class DelayedProbe : IFileStabilityProbe
