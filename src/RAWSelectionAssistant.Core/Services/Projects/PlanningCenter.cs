@@ -128,7 +128,7 @@ public sealed partial class PlanningProjectStore(string directory)
     public Task<PlanningProjectState> LoadAsync(Guid projectId, CancellationToken token = default) =>
         LoadCoreAsync(projectId, recoverCopies: true, token);
 
-    internal Task<PlanningProjectState> ReadForCaptureAsync(Guid projectId, CancellationToken token) =>
+    public Task<PlanningProjectState> ReadForCaptureAsync(Guid projectId, CancellationToken token) =>
         LoadCoreAsync(projectId, recoverCopies: false, token);
 
     private async Task<PlanningProjectState> LoadCoreAsync(Guid projectId, bool recoverCopies, CancellationToken token)

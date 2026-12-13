@@ -27,6 +27,8 @@ public sealed partial class PlanningCenterViewModel : ObservableObject
     private PhotoProjectRecord? _project;
     private ShootBooking? _booking;
     private PlanningProjectState? _state;
+    private readonly IdentityBridgeRepository? _captureBridge;
+    private string? _captureSummary;
     private ProjectShot? _selectedShot;
     private ProjectShotReference? _selectedReference;
     private string _searchText="";
@@ -45,8 +47,10 @@ public sealed partial class PlanningCenterViewModel : ObservableObject
 
     public PlanningCenterViewModel(IProjectRepository projects, IShootBookingService bookings, IDialogService dialogs,
         ProjectShotStore? shots=null, PlanningProjectStore? planning=null, ProjectVisualReferenceStore? visuals=null,
-        ReferenceLookStore? looks=null, CanvasDocumentStore? canvases=null, IInspirationTrayService? inspiration=null)
+        ReferenceLookStore? looks=null, CanvasDocumentStore? canvases=null, IInspirationTrayService? inspiration=null,
+        IdentityBridgeRepository? captureBridge=null)
     {
+        _captureBridge = captureBridge;
         _projects=projects;_bookings=bookings;_dialogs=dialogs;
         _shots=shots??new(Path.Combine(AppDataPaths.DataDirectory,"ProjectShots"));
         _planning=planning??new(Path.Combine(AppDataPaths.DataDirectory,"ProjectPlanning"));
@@ -88,7 +92,7 @@ public sealed partial class PlanningCenterViewModel : ObservableObject
     public AsyncRelayCommand EnterTetherCommand{get;private set;}=null!;
     public Guid? ProjectId=>_project?.Id;public string ProjectName=>_project?.Name??"未选择项目";public string BookingDate=>_booking?.StartAtUtc.ToLocalTime().ToString("MM月dd日")??"未安排日期";public string Location=>_booking?.Location??"未填写地点";
     public string ProgressText=>$"{Shots.Count(shot=>shot.Status==ProjectShotStatus.Completed)} / {Shots.Count} 已拍";public string EstimatedTimeText=>$"预计 {Shots.Sum(shot=>shot.EstimatedMinutes)} 分钟";
-    public string CapturedAssetText=>$"已拍素材 {_state?.CapturedAssets?.Count??0} 张";
+    public string CapturedAssetText => _captureSummary ?? (_state?.CapturedAssets is { Count: > 0 } ? "已拍素材待核对" : "已拍素材 0 张");
     public string SaveStatus{get=>_saveStatus;private set=>SetProperty(ref _saveStatus,value);}public bool HasProject=>ProjectId is not null;public bool HasShots=>Shots.Count>0;
     public ProjectShot? SelectedShot{get=>_selectedShot;set{var current=value is null?null:_pendingShots.GetValueOrDefault(value.ShotId,value);if(SetProperty(ref _selectedShot,current)){LoadShotEditor(current);RefreshReferences();OnPropertyChanged(nameof(ShotHeading));OnPropertyChanged(nameof(InspectorHeading));ProjectContextChanged?.Invoke(this,EventArgs.Empty);}}}
     public ProjectShotReference? SelectedReference{get=>_selectedReference;set{if(SetProperty(ref _selectedReference,value)){_referenceNote=value?.Note??"";OnPropertyChanged(nameof(ReferenceNote));OnPropertyChanged(nameof(InspectorHeading));}}}
@@ -124,6 +128,7 @@ public sealed partial class PlanningCenterViewModel : ObservableObject
         InvalidateReferenceRefresh();
         if (!await FlushAsync()) throw new IOException("请先保存当前策划。");
         EditorGeneration++;ResetPlanningExpenses();
+        _captureSummary = null;
         _project=(await _projects.ListAsync(token)).FirstOrDefault(item=>item.Id==projectId);if(_project is null)throw new InvalidOperationException("项目不存在或已归档。");
         _state=await _planning.LoadAsync(projectId,token);_booking=null;if((bookingId??_state.BookingId) is Guid id){_booking=await _bookings.GetAsync(id,false,token);if(_state.BookingId!=id){_state=_state with{BookingId=id};await _planning.SaveAsync(_state,token);_state=await _planning.LoadAsync(projectId,token);}}
         var catalog=await _shots.LoadAsync(projectId,token);Shots.Clear();foreach(var shot in catalog.Shots.Where(item=>!item.IsArchived).OrderBy(item=>item.Order))Shots.Add(shot);SelectedShot=Shots.FirstOrDefault(item=>item.ShotId==_state.CurrentShotId)??Shots.FirstOrDefault();

@@ -24,7 +24,54 @@ public sealed partial class PlanningCenterViewModel
     {
         page = page == "自定义" ? "文档内容" : page;
         if (!ContentPages.Contains(page) || !await FlushAsync()) return false;
+        if (page == "项目概览" && ProjectId is Guid project)
+        {
+            var generation = EditorGeneration;
+            if (!await RefreshCaptureSummaryAsync(project, generation)) return false;
+            if (ContentPage == page) PresentationChanged();
+        }
         ContentPage = page; return true;
+    }
+
+    private async Task<bool> RefreshCaptureSummaryAsync(Guid project, long generation)
+    {
+        string summary;
+        try
+        {
+            var state = await _planning.ReadForCaptureAsync(project, CancellationToken.None);
+            var captures = state.CapturedAssets ?? [];
+            var tether = captures.Where(c => c.SourceKind == "Tether" && c.LibraryId is null)
+                .Select(c => c.AssetId).ToHashSet();
+            var library = captures.Where(c => c.SourceKind == "Library" && c.LibraryId.HasValue)
+                .Select(c => (c.LibraryId!.Value, c.AssetId)).ToHashSet();
+            var uncertain = captures.Any(c => c.SourceKind switch
+            {
+                "Tether" => c.LibraryId.HasValue,
+                "Library" => !c.LibraryId.HasValue,
+                _ => true
+            });
+            if (tether.Count > 0 && library.Count > 0)
+            {
+                if (_captureBridge is null || ImportedPackageRoot is not null || IsPackageImported) uncertain = true;
+                else
+                {
+                    // Keep both historical relationships. Only a committed bridge can identify
+                    // a library copy of a capture, never the file name, time or shot order.
+                    foreach (var link in await _captureBridge.ListReadyCaptureLinksAsync(project))
+                        if (tether.Contains(link.TetherId)) library.Remove((link.LibraryId, link.AssetId));
+                    if (library.Count > 0) uncertain = true;
+                }
+            }
+            summary = uncertain ? $"素材关联 {captures.Count} 条，张数待核对" : $"已拍素材 {tether.Count + library.Count} 张";
+        }
+        catch (Exception ex) when (IsRecoverableProjectError(ex) || ex is FormatException)
+        {
+            summary = "已拍素材暂时无法核对，请重新打开概览";
+        }
+        if (generation != EditorGeneration || ProjectId != project) return false;
+        _captureSummary = summary;
+        OnPropertyChanged(nameof(CapturedAssetText));
+        return true;
     }
     public async Task<bool> AddShotColumnAsync(string name)
     {

@@ -270,7 +270,8 @@ public partial class App : Application
             }
             var captureContexts = new RAWSelectionAssistant.Core.Services.Projects.TetherCaptureContextStore(Path.Combine(AppDataPaths.DataDirectory, "TetherCaptureContexts"));
             var capturePlans = new RAWSelectionAssistant.Core.Services.Projects.PlanningProjectStore(Path.Combine(AppDataPaths.DataDirectory, "ProjectPlanning"));
-            var libraryHandoff = new TetherLibraryHandoffService(new IdentityBridgeRepository(_compositionRoot.Database), ResolveTetherLibrary, _compositionRoot.TetherAnnotationRepository, captureContexts, capturePlans)
+            var captureBridge = new IdentityBridgeRepository(_compositionRoot.Database);
+            var libraryHandoff = new TetherLibraryHandoffService(captureBridge, ResolveTetherLibrary, _compositionRoot.TetherAnnotationRepository, captureContexts, capturePlans)
             {
                 // Progress posts back to the startup dispatcher. Do not retain a window or a library page.
                 LibraryChanges = new Progress<Guid>(libraryId =>
@@ -357,7 +358,8 @@ public partial class App : Application
                 _compositionRoot.ProjectRepository,
                 _compositionRoot.ShootBookingService,
                 dialogService,
-                inspiration: new SqliteInspirationTrayService(Path.Combine(AppDataPaths.Root,"InspirationTray","tray.sqlite")));
+                inspiration: new SqliteInspirationTrayService(Path.Combine(AppDataPaths.Root,"InspirationTray","tray.sqlite")),
+                captureBridge: captureBridge);
             _mainViewModel.AttachPlanningPage(planningPage);
 
             calendarViewModel.FinanceRequested += async (_, request) =>

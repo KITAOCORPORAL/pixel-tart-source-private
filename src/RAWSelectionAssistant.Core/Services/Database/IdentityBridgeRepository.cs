@@ -91,6 +91,25 @@ public sealed partial class IdentityBridgeRepository(PixelTartDatabase database)
         return await ReadLinkAsync(connection, null, tetherAssetId, libraryId, cancellationToken).ConfigureAwait(false);
     }
 
+    public async Task<IReadOnlyList<(Guid TetherId, Guid LibraryId, Guid AssetId)>> ListReadyCaptureLinksAsync(
+        Guid projectId, CancellationToken token = default)
+    {
+        ValidateIdentity(projectId, nameof(projectId));
+        var links = new List<(Guid, Guid, Guid)>();
+        await using var connection = await database.OpenConnectionAsync(cancellationToken: token).ConfigureAwait(false);
+        await using var command = connection.CreateCommand();
+        command.CommandText = """
+            SELECT a.Id, l.LibraryId, l.AssetId
+            FROM TetherAssets a JOIN TetherAssetLibraryLinks l ON l.TetherAssetId = a.Id
+            WHERE a.ProjectId = $project AND l.State = 'Ready';
+            """;
+        command.Parameters.AddWithValue("$project", projectId.ToString("D"));
+        await using var reader = await command.ExecuteReaderAsync(token).ConfigureAwait(false);
+        while (await reader.ReadAsync(token).ConfigureAwait(false))
+            links.Add((reader.GetGuid(0), reader.GetGuid(1), reader.GetGuid(2)));
+        return links;
+    }
+
     public async Task<CrossModuleOperation> BeginOperationAsync(
         string idempotencyKey,
         string operationType,
