@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "scope": "Ordinary final executable, private non-input desktop, newly created synthetic planning project. UI commands and owned-window native queue only; no product/test writes or real user data.",
+  "checks": {
+    "fourNormalUiStages": true,
+    "sameActualFinalBinary": true,
+    "queuedCloseBeforeAutosaveDelay": true,
+    "normalReopenUiAndSavedValue": true,
+    "onePlanningDocument": true,
+    "exactBodyPersisted": true,
+    "draftClearedAfterSuccessfulRetry": true,
+    "singleSyntheticProject": true,
+    "databaseIntegrity": true,
+    "sourceSyntheticJpegUnchanged": true,
+    "normalFinalExit": true
+  },
+  "stages": [
+    {
+      "stage": "close-01-new-project",
+      "status": "PASS"
+    },
+    {
+      "stage": "close-02-edit-and-immediate-close",
+      "status": "PASS"
+    },
+    {
+      "stage": "close-03-normal-reopen-content",
+      "status": "PASS"
+    },
+    {
+      "stage": "close-04-second-normal-close",
+      "status": "PASS"
+    }
+  ],
+  "exeSha256": "9887decc432e3e39febbc958e14be420a04cb8be3986ae71cc73a29ed2dc6611",
+  "productVersion": "2.3.0+1dd545efeae61ab9dc510e135d193922a65b6c48",
+  "mode": "immediate",
+  "immediateTiming": {
+    "inputQueuedMs": 0.0873,
+    "closeQueuedMs": 0.0892,
+    "withinAutosaveDelay": true,
+    "method": "Owned root WM_CHAR then WM_CLOSE in the same native message queue; ordinary product binding and OnClosing",
+    "expected": "IMMEDIATE_CLOSE_DRAFT_450MS"
+  }
+}

@@ -55,3 +55,20 @@ case04默认Start控件的UIA可见匹配也BLOCKED，保留其阶段原文而�
 `intake-repair-release02-01` 首次使用旧工具紧接retry发送Refresh，触发UI命令竞争，后续附着工具读ExitCode也出错；虽然补操作后真实库已1asset且日志已退出，阶段和退出回执不完整，保留 [RELEASE02_REPAIR01_BLOCKED.json](RELEASE02_REPAIR01_BLOCKED.json) 为BLOCKED/恢复UNVERIFIED，不列入完整通过。新case02只等counts、不紧接刷新，整段正常取得exit0后才计PASS。工具在Refresh禁用期间的一次ElementNotEnabled日志不等于业务异常，最终实际UI和数据库合同均通过；正式8阶段原回执保留。
 
 已查看新版`intake-repair-release02-02/repair-one-filed.png`与`intake-normal-release02-01/04-manual-assigned.png`：恢复1张素材和手调历史正确，未出现缺图或控件遮挡；截图仅本地，不进Git。其它可查看`slow-processing-before-close.png`、`repair-rechecked-waiting.png`、`intake-watch-release02-01/watch-reopened-pending.png`。边界仍为1张合成JPEG、非RAW/真实大文件/磁盘满/强制中断/取消关闭继续编辑；不推广为所有相机与所有容量已通过。
+
+## 第二版追加：策划未保存与写入失败时的普通关闭
+
+正式相同EXE另外新建两套摄影项目/策划，在独立非输入desktop实跑；不复用以上项目，也不改产品/正式测试。独立`CloseWork.cs`与`run-close.ps1`只复用已有窗口driver和只读截图observer。
+
+| 隔离case | 实际过程 | 结果 |
+| --- | --- | --- |
+| `close-immediate-release02-02` | 聚焦真实“文档内容”编辑框，owned root同线程消息队列WM_CHAR输入正文后紧跟WM_CLOSE，0.0892ms内入队；经过普通OnClosing保存，exit0；新PID普通重开策划、UI正文和JSON正文一致，再正常关闭 | 4/4阶段、11/11核对PASS，见 [RELEASE02_CLOSE_IMMEDIATE02.json](RELEASE02_CLOSE_IMMEDIATE02.json) |
+| `close-locked-release02-01` | driver仅打开新隔离planning.json读句柄、FileShare.Read，允许读但禁止原子替换；改正文后点普通关闭，看到保存失败且窗仍开；原文件字节不变、durable draft存在，继续输入；解除锁→产品“保存/重试”→普通关闭exit0；新PID普通重开UI正文和JSON一致，再正常关闭 | 4/4阶段、11/11核对PASS，见 [RELEASE02_CLOSE_LOCKED01.json](RELEASE02_CLOSE_LOCKED01.json) |
+
+即时关闭0.0892ms为发消息入队耗时，**不是应用退出耗时**；字符与close处于同一个owned窗口队列，焦点实际编辑框接收字符，正文绑定经过产品逻辑。它是原生消息驱动的普通窗口，不是鼠标物理点击或仅service测试；未侵入VM、未直接写JSON。450ms是产品自动保存debounce配置，不能声称测了每次dispatcher调度延迟。重开UI与文件确实保留最后正文，说明该路径没有因为尚未等debounce而丢草稿。
+
+`close-immediate-release02-01` 首次使用UIA SetValue/Invoke分别返回约2秒，总4.04秒，未满足<450ms前提，虽普通退出exit0也保留为[BLOCKED](RELEASE02_CLOSE_IMMEDIATE01_BLOCKED.json)，不算该场景通过。改用原生队列后新根重跑，旧文件不覆盖。锁文件场景是**关闭因保存失败自动留在Open**，没有额外“取消关闭”按钮；继续编辑已经实际验证，不能改称点击了不存在的取消按钮。锁仅新建隔离文件，不作用用户资料、原照片或已确认交付。
+
+所有源合成JPEG SHA不变；两套中央数据库integrity/foreign key检查通过，独立项目/策划均1个，成功后草稿清除。已目视本机`close-locked-release02-01/locked-close-retained.png`与`close-immediate-release02-02/reopened-planning-content.png`，内容完整、可继续输入，无遮挡；截图只留artifacts。此轮未再扩为图片/富文本/分镜表格/多页策划/断电或磁盘满测试。
+
+复跑：`run-close.ps1 -Case <新根> -Product <普通EXE> -Mode immediate|locked`；`verify_close.py --case <case> --output <脱敏JSON> --mode immediate|locked`。所有退出都通过正常关闭、均未强杀；实际工作目录、PID等只留原始本机回执，不进Git。

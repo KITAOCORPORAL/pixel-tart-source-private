@@ -1,0 +1,18 @@
+{
+  "status": "BLOCKED",
+  "scope": "Ordinary final executable, private non-input desktop, newly created synthetic planning project. UI commands and owned-window native queue only; no product/test writes or real user data.",
+  "checks": {
+    "fourNormalUiStages": false
+  },
+  "stages": [
+    {
+      "stage": "close-01-new-project",
+      "status": "PASS"
+    },
+    {
+      "stage": "close-02-edit-and-immediate-close",
+      "status": "BLOCKED"
+    }
+  ],
+  "errorType": "FileNotFoundError"
+}
