@@ -1,7 +1,7 @@
 """Read-only ordinary window copy-close integrity; normal process exit is not data safety."""
 import argparse,hashlib,json,sqlite3,datetime
 from pathlib import Path
-p=argparse.ArgumentParser();p.add_argument('--case',required=True,type=Path);p.add_argument('--output',required=True,type=Path);p.add_argument('--package',required=True,type=Path);p.add_argument('--retry',action='store_true');a=p.parse_args();root=a.case.resolve()
+p=argparse.ArgumentParser();p.add_argument('--case',required=True,type=Path);p.add_argument('--output',required=True,type=Path);p.add_argument('--package',required=True,type=Path);p.add_argument('--retry',action='store_true');p.add_argument('--min-initial-completed',type=int,default=0);a=p.parse_args();root=a.case.resolve()
 if a.output.exists():raise FileExistsError('Retain previous evidence')
 def load(name):return json.loads((root/name).read_text(encoding='utf-8-sig'))
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -19,6 +19,8 @@ try:
  completed=[r for r in items if r['State']=='Completed'];checks['publishedOutputsMatchCompletedItems']=len(outputs)==len(completed)and all(Path(r['DestinationPath']).is_file()and sha(Path(r['DestinationPath']))==reference for r in completed)
  if a.retry:
   before=load('copy-before-retry.private.json');after=load('copy-after-retry.private.json');initialTask=load('copy-before-task.private.json');first=load('first-launch.private.json');checks['sameBinaryNormalRestart']=first['sha256']==launch['sha256']and first['Id']!=launch['Id'];checks['noPartialAfterInitialClose']=before['noOwnedTemp']and all(r['bytes']==8*1024*1024 and r['sha256']==reference for r in before['outputs'])
+  selection=load('copy-retry-selection.json');checks['visibleUniqueCopyRetryTarget']=selection['scope']=='当前任务列表'and selection['copyTitleCount']==selection['enabledRetryCount']==selection['persistedCopyTaskCount']==1 and selection['visible']and selection['fullyInsideScrollViewport']
+  checks['minimumInitialCompletedRetained']=len(before['outputs'])>=a.min_initial_completed
   prior={r['relativePath']:r for r in before['outputs']};later={r['relativePath']:r for r in after['outputs']};checks['completedFileMetadataAndHashUnchanged']=all(path in later and later[path]==record for path,record in prior.items());report['initialCompletedFileCount']=len(prior)
   checks['allThirtyNoDuplicateAfterUiRetry']=len(outputs)==30 and len(later)==30 and len({f.name for f in outputs})==30 and after['explicitTaskCenterRetryInvoked'];checks['sameTaskCompletedThirty']=len(tasks)==len(initialTask['tasks'])==1 and tasks[0]['Id']==initialTask['tasks'][0]['Id']and tasks[0]['State']=='Completed'and len(completed)==30
   checks['durableThirtyItemManifest']=len(steps)==len(initialTask['steps'])==1 and steps[0]['Sequence']==2147483647 and steps[0]['Checkpoint']==initialTask['steps'][0]['Checkpoint'];checks['manifestFullIdentityAndHashes']=False

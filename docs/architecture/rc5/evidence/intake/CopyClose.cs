@@ -11,9 +11,32 @@ internal static partial class Driver
  static string Sha(string path){using var stream=File.OpenRead(path);return Convert.ToHexString(SHA256.HashData(stream)).ToLowerInvariant();}
  static object[] PublishedSnapshot()=>Directory.GetFiles(P("output"),"*.jpg",SearchOption.AllDirectories).Order().Select(path=>new{relativePath=Path.GetRelativePath(P("output"),path),bytes=new FileInfo(path).Length,sha256=Sha(path),lastWriteUtc=File.GetLastWriteTimeUtc(path),creationUtc=File.GetCreationTimeUtc(path)}).Cast<object>().ToArray();
  static bool AllThirtyPublished(string reference){var files=Directory.GetFiles(P("output"),"*.jpg",SearchOption.AllDirectories);return files.Length==30&&files.Select(Path.GetFileName).Distinct(StringComparer.OrdinalIgnoreCase).Count()==30&&files.All(path=>new FileInfo(path).Length==8*1024*1024&&Sha(path)==reference)&&Directory.GetFiles(P("output"),".gj-*.tmp",SearchOption.AllDirectories).Length==0;}
+ static AutomationElement? FindCopyRetry()
+ {
+  var list=Find("当前任务列表",enabled:false);
+  if(list==null)return null;
+  var titles=list.FindAll(TreeScope.Descendants,new AndCondition(new PropertyCondition(AutomationElement.NameProperty,"复制已匹配文件"),new PropertyCondition(AutomationElement.ControlTypeProperty,ControlType.Text))).Cast<AutomationElement>().ToArray();
+  var candidates=list.FindAll(TreeScope.Descendants,new AndCondition(new PropertyCondition(AutomationElement.NameProperty,"重试失败项"),new PropertyCondition(AutomationElement.ControlTypeProperty,ControlType.Button))).Cast<AutomationElement>().Where(e=>e.Current.IsEnabled).ToArray();
+  // The card Border has no ControlView peer. Reject ambiguity rather than invoke another task.
+  if(titles.Length!=1||candidates.Length!=1)return null;
+  using(var receipt=JsonDocument.Parse(File.ReadAllBytes(P("copy-before-task.private.json")))){
+   var tasks=receipt.RootElement.GetProperty("tasks");
+   if(tasks.GetArrayLength()!=1||tasks[0].GetProperty("State").GetString() is not("Cancelled" or "PartiallyCompleted" or "Failed"))throw new IOException("Persisted copy retry identity is ambiguous");
+  }
+  var retry=candidates[0];
+  var viewport=list.Current.BoundingRectangle;var bounds=retry.Current.BoundingRectangle;
+  var fullyVisible=!retry.Current.IsOffscreen&&!bounds.IsEmpty&&bounds.Width>0&&bounds.Height>0&&viewport.Contains(bounds);
+  if(!fullyVisible){
+   if(retry.TryGetCurrentPattern(ScrollItemPattern.Pattern,out var item))((ScrollItemPattern)item).ScrollIntoView();
+   else if(list.TryGetCurrentPattern(ScrollPattern.Pattern,out var scroll)&&((ScrollPattern)scroll).Current.VerticallyScrollable)((ScrollPattern)scroll).Scroll(ScrollAmount.NoAmount,ScrollAmount.SmallIncrement);
+   return null;
+  }
+  Write("copy-retry-selection.json",new{scope="当前任务列表",copyTitleCount=titles.Length,enabledRetryCount=candidates.Length,visible=true,fullyInsideScrollViewport=true,viewport=new{viewport.X,viewport.Y,viewport.Width,viewport.Height},button=new{bounds.X,bounds.Y,bounds.Width,bounds.Height},persistedCopyTaskCount=1,selection="unique enabled retry scoped to runtime task list with unique persisted copy task"});
+  return retry;
+ }
  static void RetryCopyThroughTaskCenter(string reference)
  {
-  Required("copy-04-reopen-and-retry-task",()=>{Start();Nav("Workbench");if(Find("当前任务列表",enabled:false)==null&&Find("任务中心",ControlType.Button)!=null)Click("任务中心",ControlType.Button);AutomationElement? retry=null;Until(()=>{foreach(var h in Windows()){var host=AutomationElement.FromHandle(h);foreach(AutomationElement button in host.FindAll(TreeScope.Descendants,new AndCondition(new PropertyCondition(AutomationElement.NameProperty,"重试失败项"),new PropertyCondition(AutomationElement.ControlTypeProperty,ControlType.Button)))){if(button.Current.IsOffscreen||!button.Current.IsEnabled)continue;for(var at=TreeWalker.ControlViewWalker.GetParent(button);at!=null;at=TreeWalker.ControlViewWalker.GetParent(at)){if(at.Current.Name=="复制已匹配文件"){retry=button;return true;}if(at.Equals(host))break;}}}return false;},"Exact copy task retry button unavailable",30);Capture("copy-retry-task-before");((InvokePattern)retry!.GetCurrentPattern(InvokePattern.Pattern)).Invoke();Until(()=>AllThirtyPublished(reference),"Retry did not publish thirty verified files",90);Thread.Sleep(800);Capture("copy-retry-task-completed");Write("copy-after-retry.private.json",new{outputs=PublishedSnapshot(),explicitTaskCenterRetryInvoked=true});});
+  Required("copy-04-reopen-and-retry-task",()=>{Start();Nav("Workbench");if(Find("当前任务列表",enabled:false)==null&&Find("任务中心",ControlType.Button)!=null)Click("任务中心",ControlType.Button);AutomationElement? retry=null;Until(()=>(retry=FindCopyRetry())!=null,"Exact copy task retry button unavailable",30);Capture("copy-retry-task-before");((InvokePattern)retry!.GetCurrentPattern(InvokePattern.Pattern)).Invoke();Until(()=>AllThirtyPublished(reference),"Retry did not publish thirty verified files",90);Thread.Sleep(800);Capture("copy-retry-task-completed");Write("copy-after-retry.private.json",new{outputs=PublishedSnapshot(),explicitTaskCenterRetryInvoked=true});});
   Required("copy-05-close-after-retry",()=>{Click("关闭窗口");if(!app.WaitForExit(30000)||app.ExitCode!=0)throw new IOException("Normal close after retry incomplete");Write("copy-retry-close.json",new{exitCode=app.ExitCode,forcedKill=false});});
  }
  [STAThread]static int Main(string[]args){if(args.Length!=2)return 2;root=Path.GetFullPath(args[0]);exe=Path.GetFullPath(args[1]);if(Directory.Exists(root))return 5;Directory.CreateDirectory(root);desktop=GetThreadDesktop(GetCurrentThreadId());var name=new StringBuilder(256);GetUserObjectInformation(desktop,2,name,512,out _);if(name.ToString()!=Environment.GetEnvironmentVariable("KITAO_QA_CREATED_DESKTOP")||!name.ToString().StartsWith("KitaoQA_")||!DesktopFlag(desktop,6,out var input,4,out _)||input!=0)return 4;

@@ -140,3 +140,10 @@ case04默认Start控件的UIA可见匹配也BLOCKED，保留其阶段原文而�
 第四版既有五组套件已完整重新执行，独立`root/release04-intake-suite01`，[RELEASE04-INTAKE01-suite.json](RELEASE04-INTAKE01-suite.json)为**5/5场景、26/26UI阶段、73/73核对PASS**：repair21、normal15、watch13、immediate12、locked12。半写关窗2900.813ms；watch关窗3162.762ms；原生即时输入/关窗入队0.1404ms（非退出耗时）。另`release04-index-close01`真实扫描关窗458.8991ms，2UI/10PASS；`release04-library-switch01` A收片→watch运行中B→A，A1/B0，5UI/14PASS。七个安全场景合计33UI/97核对通过，但**不能覆盖上述普通复制重启重试BLOCKED**。每项摘要均匹配第四包，不混用第三包PASS。
 
 已查看第四版`copy-retry01`失败工作台截图，确认复制任务未展示；`release04-library-switch01/switch-B-no-second-import.png`确认B0、原receipt已入库1且retry禁用，截图仅本地。所有成功流程正常exit0，受阻copy进程已核身份仅普通关闭并退出。未修改产品/tests、不提交任何本机绝对路径或原图。
+
+
+### 复制恢复驱动的目标与可见性核对
+
+`CopyClose.cs` 将重试搜索限定为普通工作台的“当前任务列表”，要求唯一“复制已匹配文件”文本、唯一启用的“重试失败项”、只读首次任务快照中唯一可恢复复制任务。WPF 卡片 Border 没有 ControlView 祖先，不能依赖该祖先名称定位；任一目标不唯一时停止。按钮除 `IsOffscreen=false` 外，完整边界还必须处于 ScrollViewer 可见区域内，必要时通过普通 ScrollItem/ScrollPattern 滚动，再截图并 Invoke。没有调用产品恢复方法或修改数据库状态。
+
+保留原始默认关窗条件，追加可选 `run-copy-close.ps1 -RetryAfterRestart -MinCompletedBeforeClose 1`：只读观察器必须同时看到至少一项 Completed 对应的隔离正式文件已达到完整大小、另一复制项 Running 且临时文件实际增长，才请求正常关闭。最终以 `verify_copy_close.py --retry --min-initial-completed 1 --package <本次实际包清单>` 核对非空已完成文件的 hash、创建及修改时间保持不变，并验证原清单、同任务30项、原片身份与数据库完整性。新驱动验收还检查 `copy-retry-selection.json` 的唯一目标及完整可见区记录；历史回执不覆盖，不以临时源码副本充当正式包。
