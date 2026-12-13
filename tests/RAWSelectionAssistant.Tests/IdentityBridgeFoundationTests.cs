@@ -131,6 +131,33 @@ public sealed class IdentityBridgeFoundationTests
     }
 
     [TestMethod]
+    public async Task ARepeatedNotificationAfterSwitchingLibrariesDoesNotCreateAnotherAsset()
+    {
+        using var temp = new TempDirectory();
+        var db = new PixelTartDatabase(temp.Combine("product.db"));
+        Assert.IsTrue((await new DatabaseMigrator(db, new DatabaseBackupService(db, temp.Combine("backups"))).MigrateAsync()).Success);
+        var id = await SeedTetherAssetAsync(db, temp);
+        var asset = (await new SqliteTetherAssetRepository(db).GetAsync(id))!;
+        var containers = new AssetLibraryContainerService();
+        var original = await containers.CreateAsync(temp.Combine("one.ptlibrary"), "first");
+        var other = await containers.CreateAsync(temp.Combine("two.ptlibrary"), "second");
+        var current = original;
+        var bridge = new IdentityBridgeRepository(db);
+        var service = new RAWSelectionAssistant.Core.Services.Tethering.TetherLibraryHandoffService(bridge,
+            _ => Task.FromResult<AssetLibraryContainerDescriptor?>(current));
+        Assert.IsNull(await service.HandoffAsync(asset));
+        var first = await bridge.GetLinkAsync(asset.Id, original.LibraryId);
+        current = other;
+        Assert.AreEqual("LIBRARY_CHANGED", await service.HandoffAsync(asset));
+        Assert.IsNull(await bridge.GetLinkAsync(id, other.LibraryId));
+        await using var connection = await new AssetLibraryDatabase(other.DatabasePath).OpenConnectionAsync();
+        Assert.AreEqual(0L, Convert.ToInt64(await ScalarAsync(connection, "SELECT COUNT(*) FROM AssetItems;")));
+        current = original;
+        Assert.IsNull(await service.HandoffAsync(asset));
+        Assert.AreEqual(first, await bridge.GetLinkAsync(id, original.LibraryId));
+    }
+
+    [TestMethod]
     public async Task StableTetherHandoffReplaysWithoutCopyAndRejectsChangedContent()
     {
         using var temp = new TempDirectory(); var db = new PixelTartDatabase(temp.Combine("product.db"));

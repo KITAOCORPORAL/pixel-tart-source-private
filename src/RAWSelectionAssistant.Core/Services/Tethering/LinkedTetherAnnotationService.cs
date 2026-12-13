@@ -16,7 +16,7 @@ public sealed class LinkedTetherAnnotationService(ITetherAnnotationService fallb
         var original = await fallback.GetAsync(id, token);
         var link = await handoff.ResolveLinkAsync(id, token);
         var library = await currentLibrary(token);
-        if (link?.State != IdentityBridgeState.Ready || library is null) return original;
+        if (link?.State != IdentityBridgeState.Ready || library is null || library.LibraryId != link.LibraryId) return original;
         await using var repository = new SqliteAssetLibraryRepository(library.DatabasePath);
         var asset = await repository.GetAssetAsync(link.AssetId, token);
         if (asset is null) return original;
@@ -41,7 +41,7 @@ public sealed class LinkedTetherAnnotationService(ITetherAnnotationService fallb
         var link = await handoff.ResolveLinkAsync(annotation.AssetId, cancellationToken);
         if (link is null) return result;
         var library = await currentLibrary(cancellationToken);
-        if (library is null) return new(false, result.Annotation, "LIBRARY_OFFLINE", "摄影师标注待关联，客户备注已独立保存。");
+        if (link.State != IdentityBridgeState.Ready || library is null || link.LibraryId != library.LibraryId) return new(false, result.Annotation, "LIBRARY_OFFLINE", "摄影师标注待关联，客户备注已独立保存。");
         await using var repository = new SqliteAssetLibraryRepository(library.DatabasePath);
         var item = await repository.GetAssetAsync(link.AssetId, cancellationToken);
         if (item is null) return new(false, result.Annotation, "ASSET_MISSING", "素材记录缺失，标注保留待处理。");

@@ -190,6 +190,10 @@ public sealed record ShootExecutionContext(Guid ProjectId, Guid? BookingId, Guid
     Guid? EffectiveReferenceLookId, ProjectPaletteReference? ProjectPalette, ProjectToneTarget? ToneTarget,
     IReadOnlyList<Guid> PinnedReferenceIds, string? ShootNotes, long Revision)
 {
+    // Optional on RC4 receipts. An explicitly empty destination requires an operator retry.
+    public Guid? DiscoveryLibraryId { get; init; }
+    public bool DiscoveredWithoutLibrary { get; init; }
+
     public ShotCaptureRelation BindCapture(Guid libraryId, Guid assetId, DateTimeOffset capturedAt)
     {
         if (CurrentShotId is not Guid shotId) throw new InvalidOperationException("No current shot was frozen for this capture.");

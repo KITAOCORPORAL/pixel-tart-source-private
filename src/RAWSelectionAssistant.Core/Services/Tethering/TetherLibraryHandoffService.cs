@@ -52,11 +52,27 @@ public sealed class TetherLibraryHandoffService(IdentityBridgeRepository bridge,
             PhotographerNote = proposal.PhotographerNote, ExpectedLibraryRevision=written.Current.Revision, UpdatedAtUtc = DateTimeOffset.UtcNow }, token);
         return null;
     }
-    public async Task<string?> HandoffAsync(TetherAssetRecord asset, CancellationToken token = default)
+    public Task<string?> HandoffAsync(TetherAssetRecord asset, CancellationToken token = default) =>
+        TransferAsync(asset, null, token);
+
+    public Task<string?> RetryCaptureAsync(TetherAssetRecord asset, Guid expectedLibrary, CancellationToken token = default) =>
+        TransferAsync(asset, expectedLibrary, token);
+
+    private async Task<string?> TransferAsync(TetherAssetRecord asset, Guid? retryLibrary, CancellationToken token)
     {
         if (asset.StabilityState != TetherStabilityState.Stable) return "SOURCE_NOT_STABLE";
         var library = await currentLibrary(token);
         if (library is null) return "LIBRARY_OFFLINE";
+        if (retryLibrary.HasValue && library.LibraryId != retryLibrary) return "LIBRARY_CHANGED";
+        var frozen = contexts is null ? null : await contexts.LoadAsync(asset.Id, token);
+        if (frozen is not null && frozen.ProjectId != asset.ProjectId) return "CAPTURE_CONTEXT_CONFLICT";
+        if (frozen?.DiscoveryLibraryId is Guid expectedLibrary && expectedLibrary != library.LibraryId) return "LIBRARY_CHANGED";
+        if (frozen?.DiscoveredWithoutLibrary == true && retryLibrary is null &&
+            await bridge.GetLinkAsync(asset.Id, library.LibraryId, token) is null) return "LIBRARY_OFFLINE";
+        // Serialize by receipt as well as by operation key: the latter alone permits A and B in parallel.
+        using var receiptLock = bridge.TryAcquireExecutionLock($"capture:{asset.Id:D}");
+        if (receiptLock is null) return "HANDOFF_RUNNING";
+        if (await bridge.IsBoundElsewhereAsync(asset.Id, library.LibraryId, token)) return "LIBRARY_CHANGED";
         // Only the copy service's committed path is eligible; never infer a destination.
         var path = asset.ProjectCopyPath ?? asset.SourcePath;
         if (!File.Exists(path)) return "SOURCE_MISSING";
@@ -77,8 +93,8 @@ public sealed class TetherLibraryHandoffService(IdentityBridgeRepository bridge,
             var resolution = await new AssetLibraryIdentityResolver(library, check).ResolveAsync(new(library.LibraryId, persisted.AssetId, hash), token);
             return resolution.Status == AssetResolutionStatus.Available ? null : "SOURCE_" + resolution.Status.ToString().ToUpperInvariant();
         }
-        if (operation.State == CrossModuleOperationState.Failed) return operation.LastErrorCode ?? "HANDOFF_FAILED_RETRY_REQUIRED";
-        if (operation.State == CrossModuleOperationState.Running)
+        if (operation.State == CrossModuleOperationState.Failed && retryLibrary is null) return operation.LastErrorCode ?? "HANDOFF_FAILED_RETRY_REQUIRED";
+        if (operation.State is CrossModuleOperationState.Running or CrossModuleOperationState.Failed)
         {
             // Exclusive OS file handle proves no live handoff holds this operation. Recover crash residue.
             if (!await bridge.RetryOperationAsync(operation.OperationId, operation.AttemptCount, token)) return "HANDOFF_STALE";
@@ -87,6 +103,7 @@ public sealed class TetherLibraryHandoffService(IdentityBridgeRepository bridge,
         if (claim is null) return "HANDOFF_RUNNING";
         try
         {
+            if ((await currentLibrary(token))?.LibraryId != library.LibraryId) throw new InvalidOperationException("LIBRARY_CHANGED");
             await using var lease = await AssetLibraryWriteLease.AcquireForHandoffAsync(library, token);
             await using var repository = new SqliteAssetLibraryRepository(library.DatabasePath);
             await repository.InitializeAsync(token);
@@ -105,10 +122,10 @@ public sealed class TetherLibraryHandoffService(IdentityBridgeRepository bridge,
             if (resolved.Status != AssetResolutionStatus.Available) throw new InvalidOperationException("SOURCE_" + resolved.Status.ToString().ToUpperInvariant());
             if (asset.ProjectId is Guid projectId)
                 await repository.SaveProjectAssetLinkAsync(new(projectId, result.AssetId, "TetherCapture", asset.ReadyAtUtc ?? asset.FirstSeenAtUtc), token);
-            if (contexts is not null && planning is not null && await contexts.LoadAsync(asset.Id, token) is { CurrentShotId: not null } frozen)
+            if (frozen is not null)
             {
-                if (frozen.ProjectId != asset.ProjectId) throw new InvalidOperationException("CAPTURE_CONTEXT_CONFLICT");
-                await planning.AddCaptureRelationAsync(frozen.BindCapture(library.LibraryId, result.AssetId, asset.ReadyAtUtc ?? asset.FirstSeenAtUtc), token);
+                if (planning is not null && frozen.CurrentShotId.HasValue)
+                    await planning.AddCaptureRelationAsync(frozen.BindCapture(library.LibraryId, result.AssetId, asset.ReadyAtUtc ?? asset.FirstSeenAtUtc), token);
                 if (frozen.BookingId is Guid booking) await repository.SaveBookingAssetLinkAsync(new(booking, result.AssetId, asset.ReadyAtUtc ?? asset.FirstSeenAtUtc), token);
             }
             var link = await bridge.SaveLinkAsync(asset.Id, library.LibraryId, result.AssetId, hash, IdentityBridgeState.Ready, cancellationToken: token);
@@ -125,7 +142,7 @@ public sealed class TetherLibraryHandoffService(IdentityBridgeRepository bridge,
         }
         catch (OperationCanceledException)
         { await bridge.FailClaimAsync(claim, "HANDOFF_CANCELLED", CancellationToken.None); throw; }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException or Microsoft.Data.Sqlite.SqliteException)
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException or InvalidDataException or System.Text.Json.JsonException or Microsoft.Data.Sqlite.SqliteException)
         {
             // Import may already have committed. Retrying finds the same AssetId and repairs the product link.
             var code = ex is InvalidOperationException ? ex.Message : "HANDOFF_IO_FAILED";

@@ -5,6 +5,21 @@ public sealed record BridgeOperationClaim(Guid OperationId, int Attempt);
 
 public sealed partial class IdentityBridgeRepository
 {
+    // A retry is tied to a capture, not to whichever library happens to be visible now.
+    internal async Task<bool> IsBoundElsewhereAsync(Guid tetherId, Guid libraryId, CancellationToken token)
+    {
+        await using var connection = await database.OpenConnectionAsync(cancellationToken: token).ConfigureAwait(false);
+        await using var command = connection.CreateCommand();
+        command.CommandText = """
+            SELECT EXISTS(SELECT 1 FROM TetherAssetLibraryLinks WHERE TetherAssetId=$id AND LibraryId<>$library)
+                OR EXISTS(SELECT 1 FROM CrossModuleOperations WHERE SourceKind='TetherAsset' AND SourceId=$id
+                          AND OperationType='TetherToLibrary' AND LibraryId<>$library);
+            """;
+        command.Parameters.AddWithValue("$id", tetherId.ToString("D"));
+        command.Parameters.AddWithValue("$library", libraryId.ToString("D"));
+        return Convert.ToInt64(await command.ExecuteScalarAsync(token).ConfigureAwait(false)) != 0;
+    }
+
     public FileStream? TryAcquireExecutionLock(string key)
     {
         var root = database.DatabasePath + ".bridge-locks";
