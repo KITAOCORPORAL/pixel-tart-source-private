@@ -1,6 +1,30 @@
 # RC5 测试失败治理
 
-当前状态：**PARTIAL**。冻结源码 `3e16dd8c5065de0ae24c9664cbb08f8d80af23b5` 已完成六工程常规全量、完整隔离 WPF、原52项与R53补验；仍有失败，不能作为全仓通过报告。首轮环境清除错误另记为FAIL，后续修复后必须重新完整运行，不能覆盖本轮记录。
+当前状态：**PARTIAL**。首轮 `3e16dd8c5065de0ae24c9664cbb08f8d80af23b5`、第二轮 `1dd545efeae61ab9dc510e135d193922a65b6c48` 均已完整执行六工程常规全量、完整隔离 WPF、原52项与R53补验。仍有失败，不能作为全仓通过报告。首轮环境清除错误另记FAIL；第二轮修正后完整重跑，原成绩保留。
+
+## 第二轮结果（final02，当前已完成的最后一轮）
+
+构建回执 `2026-12-13T17:33:53.3235724Z`。全程冻结产品/测试，普通 Release，无研究常量。所有原用例0缺失，29新增测试全PASS。详细回执与逐项表见 [final02/summary.json](evidence/tests/final02/summary.json)、[vs-final01.tsv](evidence/tests/final02/vs-final01.tsv)。
+
+|工程|PASS|FAIL|NotExecuted|
+|---|---:|---:|---:|
+|DocumentPrototype|1|0|0|
+|ModularHarness|14|0|0|
+|NativeAcceptance|19|0|1|
+|DPI|74|17|0|
+|Core|1852|16|24|
+|WPF 常规完整|1886|86|66|
+|六工程合计|3846|119|91|
+
+第二套隔离完整WPF **1906 PASS /66 FAIL /66 NotExecuted =2038**。与普通全量用例多重集合完全相等，0漏/0多；20普通FAIL→隔离PASS、0普通PASS→隔离FAIL。原52项再次52/52 PASS，company完整App5/5 PASS；收藏/已用标记第三导出阶段及HTTP链仍未通过。常规WPF678.65秒，治理main639.32秒；不以其计时宣称产品性能变化。
+
+与首轮相比：4条新增Core回归全PASS；新面板字体token及Escape切片两项FAIL→PASS；5项CMS因真实移除输出根由PASS变显式缺root FAIL（其合成部分在治理完整组给根复验，私人输入两项保持FAIL）；Photographer清理文件锁FAIL。其他原结果保持。与RC4相比49旧FAIL→PASS、117旧FAIL仍FAIL、2旧PASS→FAIL（splitter和Photographer），29新增全PASS。
+
+splitter与Photographer在末轮完整环境中仍失败，独立新testhost原条件2/2 PASS，详见 [supplements.tsv](evidence/tests/final02/supplements.tsv)。这支持存在共享宿主/资源时序影响，不能据此认定已解决产品文件锁或拖动问题；全量原FAIL不改。
+
+环境修正已生效：[environment.json](evidence/tests/final02/environment.json) 40份子进程回执中，普通/main/两私人输入组CMS变量均absent；其余合成CMS组有专用根。所有人工验收开关false、无选片endpoint；两个硬编码私人输入方法在get_Output缺root处FAIL，0Skip，构建输出无natural衍生目录。不声称做了OS文件访问追踪。执行器child在启动dotnet前拒绝空CMS根。
+
+R53原标准独立2/2 PASS：调度首帧194.1618ms、复杂20k点蒙版187.3933ms，最大并发均1，最终99，见 [r53-original-standard.json](evidence/tests/final02/r53-original-standard.json)。首/末数值均只作受控采样器观测，不外推物理操作体验。
 
 ## 正式首轮结果（final01）
 

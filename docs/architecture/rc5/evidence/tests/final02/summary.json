@@ -1,0 +1,1644 @@
+{
+  "sourceCommit": "1dd545efeae61ab9dc510e135d193922a65b6c48",
+  "configuration": "ordinary Windows x64 Release",
+  "rc4_source": "03f2d0506722301cf874a66e9f8d8b9a79ddfc8b",
+  "rc4": {
+    "total": 4027,
+    "Passed": 3770,
+    "Failed": 166,
+    "NotExecuted": 91
+  },
+  "rc5": {
+    "total": 4056,
+    "Passed": 3846,
+    "Failed": 119,
+    "NotExecuted": 91
+  },
+  "transition": {
+    "transitions": {
+      "Absent->Passed": 29,
+      "Failed->Failed": 117,
+      "Failed->Passed": 49,
+      "NotExecuted->NotExecuted": 91,
+      "Passed->Failed": 2,
+      "Passed->Passed": 3768
+    },
+    "changes": [
+      {
+        "project": "RAWSelectionAssistant.Tests",
+        "class": "RAWSelectionAssistant.Tests.BookingCalendarSafetyContractTests",
+        "method": "EditorLifecycle_UsesOneDiscardGateForCancelReplacementAndWindowClose",
+        "row_name": "EditorLifecycle_UsesOneDiscardGateForCancelReplacementAndWindowClose",
+        "before": "Failed",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.Tests",
+        "class": "RAWSelectionAssistant.Tests.BookingReminderShutdownTests",
+        "method": "CancelledStopWaitDoesNotDisposeGateBeforeWorkerFinishes",
+        "row_name": "CancelledStopWaitDoesNotDisposeGateBeforeWorkerFinishes",
+        "before": "Absent",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.Tests",
+        "class": "RAWSelectionAssistant.Tests.BookingReminderShutdownTests",
+        "method": "StopAndConcurrentDisposeWaitForInFlightQueryBeforeReleasingGate",
+        "row_name": "StopAndConcurrentDisposeWaitForInFlightQueryBeforeReleasingGate",
+        "before": "Absent",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.Tests",
+        "class": "RAWSelectionAssistant.Tests.BookingReminderShutdownTests",
+        "method": "StopDuringStartupCannotInstallLateTimerAndAllowsExplicitRestart",
+        "row_name": "StopDuringStartupCannotInstallLateTimerAndAllowsExplicitRestart",
+        "before": "Absent",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.Tests",
+        "class": "RAWSelectionAssistant.Tests.CaptureReviewTests",
+        "method": "OfflineBeforeStartRequiresAnExplicitTargetAndRetrySurvivesReopening",
+        "row_name": "OfflineBeforeStartRequiresAnExplicitTargetAndRetrySurvivesReopening",
+        "before": "Absent",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.Tests",
+        "class": "RAWSelectionAssistant.Tests.CaptureReviewTests",
+        "method": "ReassignmentAndFirstAssignmentPreserveOriginalShotAndRejectStaleOrForeignEdits",
+        "row_name": "ReassignmentAndFirstAssignmentPreserveOriginalShotAndRejectStaleOrForeignEdits",
+        "before": "Absent",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.Tests",
+        "class": "RAWSelectionAssistant.Tests.CaptureReviewTests",
+        "method": "ReconciliationRetriesOnlyThisSessionAndMountedLibraryOnce",
+        "row_name": "ReconciliationRetriesOnlyThisSessionAndMountedLibraryOnce",
+        "before": "Absent",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.Tests",
+        "class": "RAWSelectionAssistant.Tests.CaptureReviewTests",
+        "method": "WrongLibraryDuringProbeAndAnInterruptedClaimCannotRedirectTheReceipt",
+        "row_name": "WrongLibraryDuringProbeAndAnInterruptedClaimCannotRedirectTheReceipt",
+        "before": "Absent",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.Tests",
+        "class": "RAWSelectionAssistant.Tests.IdentityBridgeFoundationTests",
+        "method": "ARepeatedNotificationAfterSwitchingLibrariesDoesNotCreateAnotherAsset",
+        "row_name": "ARepeatedNotificationAfterSwitchingLibrariesDoesNotCreateAnotherAsset",
+        "before": "Absent",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.Tests",
+        "class": "RAWSelectionAssistant.Tests.MediaIndexWriteTests",
+        "method": "CancellationAfterDeleteAndFirstInsertRollsBackOriginalIndex",
+        "row_name": "CancellationAfterDeleteAndFirstInsertRollsBackOriginalIndex",
+        "before": "Absent",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.Tests",
+        "class": "RAWSelectionAssistant.Tests.MediaIndexWriteTests",
+        "method": "PreparedInsertPreservesPerFileFieldsAndReplacesOnlyGlobalIndex",
+        "row_name": "PreparedInsertPreservesPerFileFieldsAndReplacesOnlyGlobalIndex",
+        "before": "Absent",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.Tests",
+        "class": "RAWSelectionAssistant.Tests.ProjectHistoryReadTests",
+        "method": "EmptyHistoryAndPreCancelledReadDoNotChangeDatabase",
+        "row_name": "EmptyHistoryAndPreCancelledReadDoNotChangeDatabase",
+        "before": "Absent",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.Tests",
+        "class": "RAWSelectionAssistant.Tests.ProjectHistoryReadTests",
+        "method": "SetHydrationPreservesProjectIdentityOrderingDuplicatesAndArchivedIsolation",
+        "row_name": "SetHydrationPreservesProjectIdentityOrderingDuplicatesAndArchivedIsolation",
+        "before": "Absent",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.Tests",
+        "class": "RAWSelectionAssistant.Tests.R53InteractionTests",
+        "method": "ContinuousComplexMaskWorkerPublishesBeforePenStops",
+        "row_name": "ContinuousComplexMaskWorkerPublishesBeforePenStops",
+        "before": "Failed",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.Tests",
+        "class": "RAWSelectionAssistant.Tests.SelectionRawIdentityTests",
+        "method": "CancellationAndNotSelected_PublishNoRaw",
+        "row_name": "CancellationAndNotSelected_PublishNoRaw",
+        "before": "Absent",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.Tests",
+        "class": "RAWSelectionAssistant.Tests.SelectionRawIdentityTests",
+        "method": "ChangedReceiptAndRasterOrWrongProject_AreRejected",
+        "row_name": "ChangedReceiptAndRasterOrWrongProject_AreRejected",
+        "before": "Absent",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.Tests",
+        "class": "RAWSelectionAssistant.Tests.SelectionRawIdentityTests",
+        "method": "DuplicateContent_ExplicitChoicePersistsAcrossJsonRestart_CopyIsIdempotentAndNoOverwrite",
+        "row_name": "DuplicateContent_ExplicitChoicePersistsAcrossJsonRestart_CopyIsIdempotentAndNoOverwrite",
+        "before": "Absent",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.Tests",
+        "class": "RAWSelectionAssistant.Tests.SelectionRawIdentityTests",
+        "method": "MovedRenamed_ReplacedOfflineAndReconnected_RequireSameHash",
+        "row_name": "MovedRenamed_ReplacedOfflineAndReconnected_RequireSameHash",
+        "before": "Absent",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.Tests",
+        "class": "RAWSelectionAssistant.Tests.SelectionRawIdentityTests",
+        "method": "OrdinaryExportReceipt_AllowsImportWithoutInventingRawIdentity",
+        "row_name": "OrdinaryExportReceipt_AllowsImportWithoutInventingRawIdentity",
+        "before": "Absent",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.Tests",
+        "class": "RAWSelectionAssistant.Tests.SelectionRawIdentityTests",
+        "method": "SameNameReverseOrder_UsesFrozenContent_ArchiveContainsNoPaths",
+        "row_name": "SameNameReverseOrder_UsesFrozenContent_ArchiveContainsNoPaths",
+        "before": "Absent",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.Tests",
+        "class": "RAWSelectionAssistant.Tests.Version210TaskEngineTests",
+        "method": "QueuedBridgeCancellationSettlesWithoutRunningTheDelegate",
+        "row_name": "QueuedBridgeCancellationSettlesWithoutRunningTheDelegate",
+        "before": "Absent",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.Tests",
+        "class": "RAWSelectionAssistant.Tests.Version210TaskEngineTests",
+        "method": "StopDrainsEvenWhenHandlerAcknowledgesCancellationBeforeReturning",
+        "row_name": "StopDrainsEvenWhenHandlerAcknowledgesCancellationBeforeReturning",
+        "before": "Absent",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.Tests",
+        "class": "RAWSelectionAssistant.Tests.Version210TaskEngineTests",
+        "method": "StopDuringPendingPublicationDrainsAdmissionAndUserDecision",
+        "row_name": "StopDuringPendingPublicationDrainsAdmissionAndUserDecision",
+        "before": "Absent",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.Tests",
+        "class": "RAWSelectionAssistant.Tests.Version230WatchFolderSessionTests",
+        "method": "ConcurrentStopAndDisposeWaitForManualScanEvenIfFirstWaiterCancels",
+        "row_name": "ConcurrentStopAndDisposeWaitForManualScanEvenIfFirstWaiterCancels",
+        "before": "Absent",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.Tests",
+        "class": "RAWSelectionAssistant.Tests.Version230WatchFolderSessionTests",
+        "method": "DiscoveryFreezesBackloggedShotLibraryAndUnassignedBeforeAnyProbeCompletes",
+        "row_name": "DiscoveryFreezesBackloggedShotLibraryAndUnassignedBeforeAnyProbeCompletes",
+        "before": "Absent",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.Tests",
+        "class": "RAWSelectionAssistant.Tests.Version230WatchFolderSessionTests",
+        "method": "RecheckInterruptedWriteUsesFrozenSourceAndOriginalReceipt",
+        "row_name": "RecheckInterruptedWriteUsesFrozenSourceAndOriginalReceipt (\"archive\")",
+        "before": "Absent",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.Tests",
+        "class": "RAWSelectionAssistant.Tests.Version230WatchFolderSessionTests",
+        "method": "RecheckInterruptedWriteUsesFrozenSourceAndOriginalReceipt",
+        "row_name": "RecheckInterruptedWriteUsesFrozenSourceAndOriginalReceipt (\"cancel\")",
+        "before": "Absent",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.Tests",
+        "class": "RAWSelectionAssistant.Tests.Version230WatchFolderSessionTests",
+        "method": "RecheckInterruptedWriteUsesFrozenSourceAndOriginalReceipt",
+        "row_name": "RecheckInterruptedWriteUsesFrozenSourceAndOriginalReceipt (\"finish\")",
+        "before": "Absent",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.Tests",
+        "class": "RAWSelectionAssistant.Tests.Version230WatchFolderSessionTests",
+        "method": "RecheckInterruptedWriteUsesFrozenSourceAndOriginalReceipt",
+        "row_name": "RecheckInterruptedWriteUsesFrozenSourceAndOriginalReceipt (\"replace\")",
+        "before": "Absent",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.WpfTests",
+        "class": "RAWSelectionAssistant.WpfTests.BookingCalendarSafetyClosureTests",
+        "method": "DraftDocumentOnly_CancelReplacementAndWindowCloseKeepSourceFileSafe",
+        "row_name": "DraftDocumentOnly_CancelReplacementAndWindowCloseKeepSourceFileSafe",
+        "before": "Failed",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.WpfTests",
+        "class": "RAWSelectionAssistant.WpfTests.BookingCalendarSafetyClosureTests",
+        "method": "UnsavedEditor_CancelReplacementAndWindowCloseKeepCurrentInput",
+        "row_name": "UnsavedEditor_CancelReplacementAndWindowCloseKeepCurrentInput",
+        "before": "Failed",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.WpfTests",
+        "class": "RAWSelectionAssistant.WpfTests.CanvasPhotoPreviewTests",
+        "method": "LayerNamesAndOpacityHaveAccessibleLabelsAndValues",
+        "row_name": "LayerNamesAndOpacityHaveAccessibleLabelsAndValues",
+        "before": "Failed",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.WpfTests",
+        "class": "RAWSelectionAssistant.WpfTests.CanvasPhotoPreviewTests",
+        "method": "SyntheticLargeJpegNativeGridAndVersionedFailureBoundaries",
+        "row_name": "SyntheticLargeJpegNativeGridAndVersionedFailureBoundaries",
+        "before": "Failed",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.WpfTests",
+        "class": "RAWSelectionAssistant.WpfTests.CanvasPhotoPreviewTests",
+        "method": "V3SmallImagesExactlyPreserveV2AndLegacySavedPngs",
+        "row_name": "V3SmallImagesExactlyPreserveV2AndLegacySavedPngs",
+        "before": "Failed",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.WpfTests",
+        "class": "RAWSelectionAssistant.WpfTests.EmbeddedAssetLibraryWpfTests",
+        "method": "RealSplitterDragKeepsSideWidthBindingsAndCollapseRestoresTheDraggedWidths",
+        "row_name": "RealSplitterDragKeepsSideWidthBindingsAndCollapseRestoresTheDraggedWidths",
+        "before": "Passed",
+        "after": "Failed"
+      },
+      {
+        "project": "RAWSelectionAssistant.WpfTests",
+        "class": "RAWSelectionAssistant.WpfTests.LightTableWorkflowTests",
+        "method": "ExistingTaskCenterTracksFilmBackendCompletion",
+        "row_name": "ExistingTaskCenterTracksFilmBackendCompletion",
+        "before": "Failed",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.WpfTests",
+        "class": "RAWSelectionAssistant.WpfTests.LightTableWorkflowTests",
+        "method": "MissingAndChangedSourcesNeverCommitOrReuseStalePixels",
+        "row_name": "MissingAndChangedSourcesNeverCommitOrReuseStalePixels",
+        "before": "Failed",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.WpfTests",
+        "class": "RAWSelectionAssistant.WpfTests.LightTableWorkflowTests",
+        "method": "PinArrangeFilmCancelAndSaveActualProject",
+        "row_name": "PinArrangeFilmCancelAndSaveActualProject",
+        "before": "Failed",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.WpfTests",
+        "class": "RAWSelectionAssistant.WpfTests.LightTableWorkflowTests",
+        "method": "ReplacementAndCanceledViewingKeepPinnedIdentity",
+        "row_name": "ReplacementAndCanceledViewingKeepPinnedIdentity",
+        "before": "Failed",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.WpfTests",
+        "class": "RAWSelectionAssistant.WpfTests.LighttableReclaimTests",
+        "method": "ContextToolbarUsesTransformedPhotoAndLabelBoundsWithinViewport",
+        "row_name": "ContextToolbarUsesTransformedPhotoAndLabelBoundsWithinViewport",
+        "before": "Failed",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.WpfTests",
+        "class": "RAWSelectionAssistant.WpfTests.LighttableReclaimTests",
+        "method": "SameProjectSaveRetainsSelectionButReloadWithSameIdsNeverLeaksSelection",
+        "row_name": "SameProjectSaveRetainsSelectionButReloadWithSameIdsNeverLeaksSelection",
+        "before": "Failed",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.WpfTests",
+        "class": "RAWSelectionAssistant.WpfTests.ModularHarnessEmbeddedEvidenceContractTests",
+        "method": "DevPreviewHasExactExecutableTitleAndExplicitAcceptanceRootContract",
+        "row_name": "DevPreviewHasExactExecutableTitleAndExplicitAcceptanceRootContract",
+        "before": "Failed",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.WpfTests",
+        "class": "RAWSelectionAssistant.WpfTests.OnlineSelectionRawWorkflowTests",
+        "method": "PublicLocateSaveReopenCopy_RehashesAfterPathReplacement",
+        "row_name": "PublicLocateSaveReopenCopy_RehashesAfterPathReplacement",
+        "before": "Absent",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.WpfTests",
+        "class": "RAWSelectionAssistant.WpfTests.PhotographerTrialPageTests",
+        "method": "NamesModesPreviewsAndHistoryUseActualProductState",
+        "row_name": "NamesModesPreviewsAndHistoryUseActualProductState",
+        "before": "Passed",
+        "after": "Failed"
+      },
+      {
+        "project": "RAWSelectionAssistant.WpfTests",
+        "class": "RAWSelectionAssistant.WpfTests.PhysicalPointerDiagnosticContractTests",
+        "method": "MainWindow_CapturesNativeAndHandledWpfPointerLayers",
+        "row_name": "MainWindow_CapturesNativeAndHandledWpfPointerLayers",
+        "before": "Failed",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.WpfTests",
+        "class": "RAWSelectionAssistant.WpfTests.PlanningCanvasConsistencyTests",
+        "method": "CancelLateGenerationAndProjectSwitchCannotPublish",
+        "row_name": "CancelLateGenerationAndProjectSwitchCannotPublish",
+        "before": "Failed",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.WpfTests",
+        "class": "RAWSelectionAssistant.WpfTests.PlanningCanvasConsistencyTests",
+        "method": "CaptureSavesBeforePublishAndManualUpdateKeepsOldVersion",
+        "row_name": "CaptureSavesBeforePublishAndManualUpdateKeepsOldVersion",
+        "before": "Failed",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.WpfTests",
+        "class": "RAWSelectionAssistant.WpfTests.PlanningCanvasConsistencyTests",
+        "method": "CreateIndependentReopenFixture",
+        "row_name": "CreateIndependentReopenFixture",
+        "before": "Failed",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.WpfTests",
+        "class": "RAWSelectionAssistant.WpfTests.PlanningCanvasConsistencyTests",
+        "method": "DocumentIdentityMismatchAndUnhashedExternalReplacementRejectAppend",
+        "row_name": "DocumentIdentityMismatchAndUnhashedExternalReplacementRejectAppend",
+        "before": "Failed",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.WpfTests",
+        "class": "RAWSelectionAssistant.WpfTests.PlanningCanvasConsistencyTests",
+        "method": "EightDirectionsAndMonochromeUseSameExportContract",
+        "row_name": "EightDirectionsAndMonochromeUseSameExportContract",
+        "before": "Failed",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.WpfTests",
+        "class": "RAWSelectionAssistant.WpfTests.PlanningCanvasConsistencyTests",
+        "method": "EmbeddedProfileParityAndUnsupportedSixteenBitStayExplicit",
+        "row_name": "EmbeddedProfileParityAndUnsupportedSixteenBitStayExplicit",
+        "before": "Failed",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.WpfTests",
+        "class": "RAWSelectionAssistant.WpfTests.PlanningCanvasConsistencyTests",
+        "method": "EmitExistingCompositorReferenceSamples",
+        "row_name": "EmitExistingCompositorReferenceSamples",
+        "before": "Failed",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.WpfTests",
+        "class": "RAWSelectionAssistant.WpfTests.PlanningCanvasConsistencyTests",
+        "method": "EmitMixedCompositorSamplingOracleAndHistoricalExport",
+        "row_name": "EmitMixedCompositorSamplingOracleAndHistoricalExport",
+        "before": "Failed",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.WpfTests",
+        "class": "RAWSelectionAssistant.WpfTests.PlanningCanvasConsistencyTests",
+        "method": "HistoricalExportFixtureUsesOnlyExistingApis",
+        "row_name": "HistoricalExportFixtureUsesOnlyExistingApis",
+        "before": "Failed",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.WpfTests",
+        "class": "RAWSelectionAssistant.WpfTests.PlanningCanvasConsistencyTests",
+        "method": "MissingTamperedAndSaveFailureKeepPriorVersionAndFile",
+        "row_name": "MissingTamperedAndSaveFailureKeepPriorVersionAndFile",
+        "before": "Failed",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.WpfTests",
+        "class": "RAWSelectionAssistant.WpfTests.PlanningCanvasConsistencyTests",
+        "method": "PreviewBudgetArtboardRatioAndLegacyExportAreExplicit",
+        "row_name": "PreviewBudgetArtboardRatioAndLegacyExportAreExplicit",
+        "before": "Failed",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.WpfTests",
+        "class": "RAWSelectionAssistant.WpfTests.PlanningCanvasConsistencyTests",
+        "method": "SameDocumentSnapshotMatchesExistingExportIncludingHiddenOfflineAndBrush",
+        "row_name": "SameDocumentSnapshotMatchesExistingExportIncludingHiddenOfflineAndBrush",
+        "before": "Failed",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.WpfTests",
+        "class": "RAWSelectionAssistant.WpfTests.PlanningCanvasConsistencyTests",
+        "method": "SnapshotCancellationAndLargeArtboardWorkingSetAreBounded",
+        "row_name": "SnapshotCancellationAndLargeArtboardWorkingSetAreBounded",
+        "before": "Failed",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.WpfTests",
+        "class": "RAWSelectionAssistant.WpfTests.PlanningCanvasConsistencyTests",
+        "method": "SnapshotRevisionDoesNotExpandPtplanV1WorkspaceContents",
+        "row_name": "SnapshotRevisionDoesNotExpandPtplanV1WorkspaceContents",
+        "before": "Failed",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.WpfTests",
+        "class": "RAWSelectionAssistant.WpfTests.PlanningCanvasConsistencyTests",
+        "method": "SourceReplacementAfterRenderAndNewerRequestCannotPublishOldResult",
+        "row_name": "SourceReplacementAfterRenderAndNewerRequestCannotPublishOldResult",
+        "before": "Failed",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.WpfTests",
+        "class": "RAWSelectionAssistant.WpfTests.PlanningCanvasConsistencyTests",
+        "method": "ViewportNonImageContentRetainsFullObjectCoordinateBounds",
+        "row_name": "ViewportNonImageContentRetainsFullObjectCoordinateBounds",
+        "before": "Failed",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.WpfTests",
+        "class": "RAWSelectionAssistant.WpfTests.PlanningSummaryCanvasSnapshotTests",
+        "method": "DeferredSnapshotWarningsMatchPlaceholdersReturnedWarningsAndDocxSummary",
+        "row_name": "DeferredSnapshotWarningsMatchPlaceholdersReturnedWarningsAndDocxSummary",
+        "before": "Failed",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.WpfTests",
+        "class": "RAWSelectionAssistant.WpfTests.PlanningSummaryCanvasSnapshotTests",
+        "method": "ExplicitRichBlockAndLightPlacementUseFrozenRevisionInsteadOfEmbeddedStaleImage",
+        "row_name": "ExplicitRichBlockAndLightPlacementUseFrozenRevisionInsteadOfEmbeddedStaleImage",
+        "before": "Failed",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.WpfTests",
+        "class": "RAWSelectionAssistant.WpfTests.PlanningSummaryCanvasSnapshotTests",
+        "method": "MissingRichAndLightRevisionLinksWarnInPlaceWithoutExportingStaleRtfImages",
+        "row_name": "MissingRichAndLightRevisionLinksWarnInPlaceWithoutExportingStaleRtfImages",
+        "before": "Failed",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.WpfTests",
+        "class": "RAWSelectionAssistant.WpfTests.PlanningSummaryCanvasSnapshotTests",
+        "method": "ProjectSwitchOrRevisionChangeWhileReadingNeverPublishesMixedSummary",
+        "row_name": "ProjectSwitchOrRevisionChangeWhileReadingNeverPublishesMixedSummary",
+        "before": "Failed",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.WpfTests",
+        "class": "RAWSelectionAssistant.WpfTests.PlanningSummaryCanvasSnapshotTests",
+        "method": "RenderExportedDocxPagesForVisualInspection",
+        "row_name": "RenderExportedDocxPagesForVisualInspection",
+        "before": "Failed",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.WpfTests",
+        "class": "RAWSelectionAssistant.WpfTests.PlanningSummaryCanvasSnapshotTests",
+        "method": "SavedTwoRevisionSummaryEmbedsFrozenPngsInDocumentOrderWithoutReadingSources",
+        "row_name": "SavedTwoRevisionSummaryEmbedsFrozenPngsInDocumentOrderWithoutReadingSources",
+        "before": "Failed",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.WpfTests",
+        "class": "RAWSelectionAssistant.WpfTests.PlanningSummaryCanvasSnapshotTests",
+        "method": "SnapshotDecodesAreDeferredAndPageBoundsRespectActualContentArea",
+        "row_name": "SnapshotDecodesAreDeferredAndPageBoundsRespectActualContentArea",
+        "before": "Failed",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.WpfTests",
+        "class": "RAWSelectionAssistant.WpfTests.PlanningSummaryCanvasSnapshotTests",
+        "method": "SnapshotSummaryFailureNeverOverwritesExistingOutputOrLeavesStages",
+        "row_name": "SnapshotSummaryFailureNeverOverwritesExistingOutputOrLeavesStages",
+        "before": "Failed",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.WpfTests",
+        "class": "RAWSelectionAssistant.WpfTests.R54DevelopedStageTests",
+        "method": "FrozenStageIdentitySurvivesSelectionWindowAndReshoot",
+        "row_name": "FrozenStageIdentitySurvivesSelectionWindowAndReshoot",
+        "before": "Failed",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.WpfTests",
+        "class": "RAWSelectionAssistant.WpfTests.R54StageLayoutTests",
+        "method": "WheelsAndScopesUseSelectedNodeAndRememberPresentation",
+        "row_name": "WheelsAndScopesUseSelectedNodeAndRememberPresentation",
+        "before": "Failed",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.WpfTests",
+        "class": "RAWSelectionAssistant.WpfTests.RuntimeCorrectionWpfTests",
+        "method": "ClosingOwnerWithSavedCanvasDefersCloseAndCoalescesRequests",
+        "row_name": "ClosingOwnerWithSavedCanvasDefersCloseAndCoalescesRequests",
+        "before": "Failed",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.WpfTests",
+        "class": "RAWSelectionAssistant.WpfTests.SelectionRejectionVisibilityTests",
+        "method": "CloseDuringPreflightPreservesPendingSendEvenBeforeExportTokenExists",
+        "row_name": "CloseDuringPreflightPreservesPendingSendEvenBeforeExportTokenExists",
+        "before": "Absent",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.WpfTests",
+        "class": "RAWSelectionAssistant.WpfTests.WorkspaceSaveRecoveryTests",
+        "method": "CandidateCleanupFailureStillReleasesCandidateLeaseAndSwitchGate",
+        "row_name": "CandidateCleanupFailureStillReleasesCandidateLeaseAndSwitchGate",
+        "before": "Failed",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.WpfTests",
+        "class": "RAWSelectionAssistant.WpfTests.WorkspaceSaveRecoveryTests",
+        "method": "ConcurrentPageAndHostDisposalShareOneExecutionAndWaitForBackgroundDrain",
+        "row_name": "ConcurrentPageAndHostDisposalShareOneExecutionAndWaitForBackgroundDrain",
+        "before": "Failed",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.WpfTests",
+        "class": "RAWSelectionAssistant.WpfTests.WorkspaceSaveRecoveryTests",
+        "method": "ConcurrentSaveFailureSharesAttemptAndPreservesLiveLeaseUntilRetry",
+        "row_name": "ConcurrentSaveFailureSharesAttemptAndPreservesLiveLeaseUntilRetry",
+        "before": "Failed",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.WpfTests",
+        "class": "RAWSelectionAssistant.WpfTests.WorkspaceSaveRecoveryTests",
+        "method": "ExistingSaveConfirmationRejectsCloseUntilWriteRecovery",
+        "row_name": "ExistingSaveConfirmationRejectsCloseUntilWriteRecovery",
+        "before": "Failed",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.WpfTests",
+        "class": "RAWSelectionAssistant.WpfTests.WorkspaceSaveRecoveryTests",
+        "method": "FailedHostCloseNeverReturnsFalseSuccessAndCanRetryAfterSave",
+        "row_name": "FailedHostCloseNeverReturnsFalseSuccessAndCanRetryAfterSave",
+        "before": "Failed",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.WpfTests",
+        "class": "RAWSelectionAssistant.WpfTests.WorkspaceSaveRecoveryTests",
+        "method": "FailedSwitchRepairsSavesThenSwitchesBackWithoutPoisonedDispose",
+        "row_name": "FailedSwitchRepairsSavesThenSwitchesBackWithoutPoisonedDispose",
+        "before": "Failed",
+        "after": "Passed"
+      },
+      {
+        "project": "RAWSelectionAssistant.WpfTests",
+        "class": "RAWSelectionAssistant.WpfTests.WorkspaceSaveRecoveryTests",
+        "method": "IrreversibleCleanupFailureKeepsOriginalFaultAndDoesNotRestartCleanup",
+        "row_name": "IrreversibleCleanupFailureKeepsOriginalFaultAndDoesNotRestartCleanup",
+        "before": "Failed",
+        "after": "Passed"
+      }
+    ]
+  },
+  "binary_images": [
+    {
+      "path": "build\\bin\\PixelTart.DocumentPrototype.Tests\\release\\PixelTart.DocumentPrototype.Tests.dll",
+      "sha256": "f46f6ce1355acdf0612ec3cc6634de1e243542ff0166dcd40caa6e63fc2df5ab"
+    },
+    {
+      "path": "build\\bin\\PixelTart.MatchV4.Dx12\\release\\RAWSelectionAssistant.Core.dll",
+      "sha256": "3e701d2b617a94a0d780e4820f959b3446491fcaf56d6420f9ec121de5ebeb7d"
+    },
+    {
+      "path": "build\\bin\\PixelTart.ModularHarness.Tests\\release\\PixelTart.ModularHarness.Tests.dll",
+      "sha256": "ac6b1c3ce613ee891dc0759c158a9c91f9645f5c09cdfaf5b9fe5477a6850404"
+    },
+    {
+      "path": "build\\bin\\PixelTart.ModularHarness.Tests\\release\\PixelTart.Modules.AssetLibrary.dll",
+      "sha256": "0599933e346e832aa0be282112ba2ac3b2acaf76cd67b5e1a4fd07a9e205b66f"
+    },
+    {
+      "path": "build\\bin\\PixelTart.ModularHarness.Tests\\release\\RAWSelectionAssistant.Core.dll",
+      "sha256": "3e701d2b617a94a0d780e4820f959b3446491fcaf56d6420f9ec121de5ebeb7d"
+    },
+    {
+      "path": "build\\bin\\PixelTart.Modules.AssetLibrary\\release\\PixelTart.Modules.AssetLibrary.dll",
+      "sha256": "0599933e346e832aa0be282112ba2ac3b2acaf76cd67b5e1a4fd07a9e205b66f"
+    },
+    {
+      "path": "build\\bin\\PixelTart.Modules.AssetLibrary\\release\\RAWSelectionAssistant.Core.dll",
+      "sha256": "3e701d2b617a94a0d780e4820f959b3446491fcaf56d6420f9ec121de5ebeb7d"
+    },
+    {
+      "path": "build\\bin\\PixelTart.Modules.RawTool\\release\\RAWSelectionAssistant.Core.dll",
+      "sha256": "3e701d2b617a94a0d780e4820f959b3446491fcaf56d6420f9ec121de5ebeb7d"
+    },
+    {
+      "path": "build\\bin\\PixelTart.NativeAcceptance\\release\\PixelTart.NativeAcceptance.dll",
+      "sha256": "2479c63ab1df322dda3d3d9ffc03e603d89f24776e441a7f51d0e21ac606a9f9"
+    },
+    {
+      "path": "build\\bin\\PixelTart.NativeAcceptance\\release\\RAWSelectionAssistant.Core.dll",
+      "sha256": "3e701d2b617a94a0d780e4820f959b3446491fcaf56d6420f9ec121de5ebeb7d"
+    },
+    {
+      "path": "build\\bin\\RAWSelectionAssistant\\release_win-x64\\KitaoPhotoSelector.dll",
+      "sha256": "ae86c7b6b13680d2de13585719b455287805018679811655ed52214dd55d3fd9"
+    },
+    {
+      "path": "build\\bin\\RAWSelectionAssistant\\release_win-x64\\PixelTart.Modules.AssetLibrary.dll",
+      "sha256": "0599933e346e832aa0be282112ba2ac3b2acaf76cd67b5e1a4fd07a9e205b66f"
+    },
+    {
+      "path": "build\\bin\\RAWSelectionAssistant\\release_win-x64\\RAWSelectionAssistant.Core.dll",
+      "sha256": "3e701d2b617a94a0d780e4820f959b3446491fcaf56d6420f9ec121de5ebeb7d"
+    },
+    {
+      "path": "build\\bin\\RAWSelectionAssistant.Core\\release\\RAWSelectionAssistant.Core.dll",
+      "sha256": "3e701d2b617a94a0d780e4820f959b3446491fcaf56d6420f9ec121de5ebeb7d"
+    },
+    {
+      "path": "build\\bin\\RAWSelectionAssistant.DpiTests\\release\\RAWSelectionAssistant.DpiTests.dll",
+      "sha256": "58edd0da6b243bd295ef6ea161854be799bfeb863f5da82666e938a1b5956940"
+    },
+    {
+      "path": "build\\bin\\RAWSelectionAssistant.Tests\\release\\RAWSelectionAssistant.Core.dll",
+      "sha256": "3e701d2b617a94a0d780e4820f959b3446491fcaf56d6420f9ec121de5ebeb7d"
+    },
+    {
+      "path": "build\\bin\\RAWSelectionAssistant.Tests\\release\\RAWSelectionAssistant.Tests.dll",
+      "sha256": "2e11a1bd45f8ddce604d2c1b916427e1158bf8ca53e1e004e0868f5231686eba"
+    },
+    {
+      "path": "build\\bin\\RAWSelectionAssistant.WpfTests\\release\\KitaoPhotoSelector.dll",
+      "sha256": "ae86c7b6b13680d2de13585719b455287805018679811655ed52214dd55d3fd9"
+    },
+    {
+      "path": "build\\bin\\RAWSelectionAssistant.WpfTests\\release\\PixelTart.Modules.AssetLibrary.dll",
+      "sha256": "0599933e346e832aa0be282112ba2ac3b2acaf76cd67b5e1a4fd07a9e205b66f"
+    },
+    {
+      "path": "build\\bin\\RAWSelectionAssistant.WpfTests\\release\\RAWSelectionAssistant.Core.dll",
+      "sha256": "3e701d2b617a94a0d780e4820f959b3446491fcaf56d6420f9ec121de5ebeb7d"
+    },
+    {
+      "path": "build\\bin\\RAWSelectionAssistant.WpfTests\\release\\RAWSelectionAssistant.WpfTests.dll",
+      "sha256": "a9d3078a3109ee2c7909d3e935b325c7a7d3ecc20f1b239b3fa9ab0381e830d2"
+    }
+  ],
+  "projects": {
+    "PixelTart.DocumentPrototype.Tests": {
+      "total": 1,
+      "Passed": 1,
+      "Failed": 0,
+      "NotExecuted": 0
+    },
+    "PixelTart.ModularHarness.Tests": {
+      "total": 14,
+      "Passed": 14,
+      "Failed": 0,
+      "NotExecuted": 0
+    },
+    "PixelTart.NativeAcceptance": {
+      "total": 20,
+      "Passed": 19,
+      "Failed": 0,
+      "NotExecuted": 1
+    },
+    "RAWSelectionAssistant.DpiTests": {
+      "total": 91,
+      "Passed": 74,
+      "Failed": 17,
+      "NotExecuted": 0
+    },
+    "RAWSelectionAssistant.Tests": {
+      "total": 1892,
+      "Passed": 1852,
+      "Failed": 16,
+      "NotExecuted": 24
+    },
+    "RAWSelectionAssistant.WpfTests": {
+      "total": 2038,
+      "Passed": 1886,
+      "Failed": 86,
+      "NotExecuted": 66
+    }
+  },
+  "missing_rc4_rows": 0,
+  "supplements": {
+    "total": {
+      "total": 101,
+      "Passed": 66,
+      "Failed": 32,
+      "NotExecuted": 3
+    },
+    "per_class": {
+      "CanvasFavoriteAppAcceptanceTests": {
+        "total": 12,
+        "Passed": 4,
+        "Failed": 8,
+        "NotExecuted": 0
+      },
+      "CanvasPhotoPreviewTests": {
+        "total": 14,
+        "Passed": 3,
+        "Failed": 11,
+        "NotExecuted": 0
+      },
+      "ColorToolsFilmWorkflowTests": {
+        "total": 2,
+        "Passed": 0,
+        "Failed": 1,
+        "NotExecuted": 1
+      },
+      "CompanyCanvasWorkflowTests": {
+        "total": 5,
+        "Passed": 5,
+        "Failed": 0,
+        "NotExecuted": 0
+      },
+      "EmbeddedAssetLibraryWpfTests": {
+        "total": 1,
+        "Passed": 1,
+        "Failed": 0,
+        "NotExecuted": 0
+      },
+      "LightTableWorkflowTests": {
+        "total": 6,
+        "Passed": 5,
+        "Failed": 0,
+        "NotExecuted": 1
+      },
+      "LighttableReclaimTests": {
+        "total": 2,
+        "Passed": 2,
+        "Failed": 0,
+        "NotExecuted": 0
+      },
+      "PhotographerTrialPageTests": {
+        "total": 1,
+        "Passed": 1,
+        "Failed": 0,
+        "NotExecuted": 0
+      },
+      "PlanningCanvasConsistencyTests": {
+        "total": 17,
+        "Passed": 17,
+        "Failed": 0,
+        "NotExecuted": 0
+      },
+      "PlanningSummaryCanvasSnapshotTests": {
+        "total": 9,
+        "Passed": 8,
+        "Failed": 1,
+        "NotExecuted": 0
+      },
+      "R53CmsClosureTests": {
+        "total": 15,
+        "Passed": 6,
+        "Failed": 8,
+        "NotExecuted": 1
+      },
+      "R53InteractionTests": {
+        "total": 2,
+        "Passed": 2,
+        "Failed": 0,
+        "NotExecuted": 0
+      },
+      "R54DevelopedStageTests": {
+        "total": 3,
+        "Passed": 2,
+        "Failed": 1,
+        "NotExecuted": 0
+      },
+      "R54HomeDesignFixTests": {
+        "total": 2,
+        "Passed": 0,
+        "Failed": 2,
+        "NotExecuted": 0
+      },
+      "R54StageLayoutTests": {
+        "total": 2,
+        "Passed": 2,
+        "Failed": 0,
+        "NotExecuted": 0
+      },
+      "WorkspaceSaveRecoveryTests": {
+        "total": 8,
+        "Passed": 8,
+        "Failed": 0,
+        "NotExecuted": 0
+      }
+    },
+    "failure_categories": {
+      "missing-authorized-input-manifest": 10,
+      "missing-explicit-isolated-root": 3,
+      "assertion-failure": 10,
+      "other-test-failure": 2,
+      "missing-file-or-prior-phase": 4,
+      "null-reference-exception": 3
+    },
+    "full_failed_but_extra_passed": {
+      "distinct_keys": 21,
+      "tests": [
+        {
+          "project": "RAWSelectionAssistant.WpfTests",
+          "class": "RAWSelectionAssistant.WpfTests.CanvasFavoriteAppAcceptanceTests",
+          "method": "Phase1FavoriteViaVisibleMaterialShelf",
+          "row_name": "Phase1FavoriteViaVisibleMaterialShelf"
+        },
+        {
+          "project": "RAWSelectionAssistant.WpfTests",
+          "class": "RAWSelectionAssistant.WpfTests.CanvasFavoriteAppAcceptanceTests",
+          "method": "Phase2RestartFilterFavoriteAddAndSave",
+          "row_name": "Phase2RestartFilterFavoriteAddAndSave"
+        },
+        {
+          "project": "RAWSelectionAssistant.WpfTests",
+          "class": "RAWSelectionAssistant.WpfTests.CanvasFavoriteAppAcceptanceTests",
+          "method": "UsedPhase1AddRemoveMultiplicityUndoRedoAndSave",
+          "row_name": "UsedPhase1AddRemoveMultiplicityUndoRedoAndSave"
+        },
+        {
+          "project": "RAWSelectionAssistant.WpfTests",
+          "class": "RAWSelectionAssistant.WpfTests.CanvasFavoriteAppAcceptanceTests",
+          "method": "UsedPhase2RestartSwitchCanvasAndUnfavoriteKeepsUsage",
+          "row_name": "UsedPhase2RestartSwitchCanvasAndUnfavoriteKeepsUsage"
+        },
+        {
+          "project": "RAWSelectionAssistant.WpfTests",
+          "class": "RAWSelectionAssistant.WpfTests.CompanyCanvasWorkflowTests",
+          "method": "BusyLibraryReportsInlineAndPreservesCurrentCanvas",
+          "row_name": "BusyLibraryReportsInlineAndPreservesCurrentCanvas"
+        },
+        {
+          "project": "RAWSelectionAssistant.WpfTests",
+          "class": "RAWSelectionAssistant.WpfTests.CompanyCanvasWorkflowTests",
+          "method": "CompleteAppCreateMixedCanvasSaveAndInsertFixedSnapshot",
+          "row_name": "CompleteAppCreateMixedCanvasSaveAndInsertFixedSnapshot"
+        },
+        {
+          "project": "RAWSelectionAssistant.WpfTests",
+          "class": "RAWSelectionAssistant.WpfTests.CompanyCanvasWorkflowTests",
+          "method": "IndependentCompleteAppReopenEditAndManuallyUpdateSnapshot",
+          "row_name": "IndependentCompleteAppReopenEditAndManuallyUpdateSnapshot"
+        },
+        {
+          "project": "RAWSelectionAssistant.WpfTests",
+          "class": "RAWSelectionAssistant.WpfTests.CompanyCanvasWorkflowTests",
+          "method": "LinkedBookingContinuePlanningClosesSavedOverlayAndKeepsProjectIdentity",
+          "row_name": "LinkedBookingContinuePlanningClosesSavedOverlayAndKeepsProjectIdentity"
+        },
+        {
+          "project": "RAWSelectionAssistant.WpfTests",
+          "class": "RAWSelectionAssistant.WpfTests.CompanyCanvasWorkflowTests",
+          "method": "ThirdCompleteAppReopenKeepsBothSnapshotIdentitiesAndLayerStates",
+          "row_name": "ThirdCompleteAppReopenKeepsBothSnapshotIdentitiesAndLayerStates"
+        },
+        {
+          "project": "RAWSelectionAssistant.WpfTests",
+          "class": "RAWSelectionAssistant.WpfTests.EmbeddedAssetLibraryWpfTests",
+          "method": "RealSplitterDragKeepsSideWidthBindingsAndCollapseRestoresTheDraggedWidths",
+          "row_name": "RealSplitterDragKeepsSideWidthBindingsAndCollapseRestoresTheDraggedWidths"
+        },
+        {
+          "project": "RAWSelectionAssistant.WpfTests",
+          "class": "RAWSelectionAssistant.WpfTests.LightTableWorkflowTests",
+          "method": "IndependentViewingTableAndFilmReopen",
+          "row_name": "IndependentViewingTableAndFilmReopen"
+        },
+        {
+          "project": "RAWSelectionAssistant.WpfTests",
+          "class": "RAWSelectionAssistant.WpfTests.PhotographerTrialPageTests",
+          "method": "NamesModesPreviewsAndHistoryUseActualProductState",
+          "row_name": "NamesModesPreviewsAndHistoryUseActualProductState"
+        },
+        {
+          "project": "RAWSelectionAssistant.WpfTests",
+          "class": "RAWSelectionAssistant.WpfTests.PlanningCanvasConsistencyTests",
+          "method": "IndependentReopenPreservesPngWithoutReadingOfflineCanvasSources",
+          "row_name": "IndependentReopenPreservesPngWithoutReadingOfflineCanvasSources"
+        },
+        {
+          "project": "RAWSelectionAssistant.WpfTests",
+          "class": "RAWSelectionAssistant.WpfTests.R53CmsClosureTests",
+          "method": "ExportUsesFrozenManagedVariantAcrossSwitchAndDisposal",
+          "row_name": "ExportUsesFrozenManagedVariantAcrossSwitchAndDisposal"
+        },
+        {
+          "project": "RAWSelectionAssistant.WpfTests",
+          "class": "RAWSelectionAssistant.WpfTests.R53CmsClosureTests",
+          "method": "JpegCodecRootCauseProbe",
+          "row_name": "JpegCodecRootCauseProbe"
+        },
+        {
+          "project": "RAWSelectionAssistant.WpfTests",
+          "class": "RAWSelectionAssistant.WpfTests.R53CmsClosureTests",
+          "method": "ManagedJpegLosslessAlphaWorkingV2AndFailureRecovery",
+          "row_name": "ManagedJpegLosslessAlphaWorkingV2AndFailureRecovery"
+        },
+        {
+          "project": "RAWSelectionAssistant.WpfTests",
+          "class": "RAWSelectionAssistant.WpfTests.R53CmsClosureTests",
+          "method": "MidExportCancellationEncoderAndDiskFullFaultsKeepOriginalAndNoSuccess",
+          "row_name": "MidExportCancellationEncoderAndDiskFullFaultsKeepOriginalAndNoSuccess"
+        },
+        {
+          "project": "RAWSelectionAssistant.WpfTests",
+          "class": "RAWSelectionAssistant.WpfTests.R53CmsClosureTests",
+          "method": "NewBlendsPreserveTransparentEdgesAndDoNotMultiplySourceAlphaTwice",
+          "row_name": "NewBlendsPreserveTransparentEdgesAndDoNotMultiplySourceAlphaTwice"
+        },
+        {
+          "project": "RAWSelectionAssistant.WpfTests",
+          "class": "RAWSelectionAssistant.WpfTests.R53CmsClosureTests",
+          "method": "PublishingManagedResampleAndTransparentWatermarkHaveNumericalColorContract",
+          "row_name": "PublishingManagedResampleAndTransparentWatermarkHaveNumericalColorContract"
+        },
+        {
+          "project": "RAWSelectionAssistant.WpfTests",
+          "class": "RAWSelectionAssistant.WpfTests.R54DevelopedStageTests",
+          "method": "IndependentStageReopen",
+          "row_name": "IndependentStageReopen"
+        },
+        {
+          "project": "RAWSelectionAssistant.WpfTests",
+          "class": "RAWSelectionAssistant.WpfTests.WorkspaceSaveRecoveryTests",
+          "method": "IndependentProcessReopensRecoveredCanvasAndBothLibraryLeases",
+          "row_name": "IndependentProcessReopensRecoveredCanvasAndBothLibraryLeases"
+        }
+      ]
+    }
+  },
+  "evidence": [
+    {
+      "source": "full/PixelTart.DocumentPrototype.Tests/run.trx",
+      "sha256": "49397ce563df7e605f0192934291bdd062279d7c6a9ef6495e7616b5675eee6e",
+      "group": "candidate",
+      "total": 1,
+      "Passed": 1,
+      "Failed": 0,
+      "NotExecuted": 0
+    },
+    {
+      "source": "full/PixelTart.ModularHarness.Tests/run.trx",
+      "sha256": "8f7705bb3c96c61fc8924f769dc47b231473bdd64849ba0fe4c9b423e05a5cbe",
+      "group": "candidate",
+      "total": 14,
+      "Passed": 14,
+      "Failed": 0,
+      "NotExecuted": 0
+    },
+    {
+      "source": "full/PixelTart.NativeAcceptance/run.trx",
+      "sha256": "9cb65b1a3c36d1456af52eb95d801f90829505daec9fc81a2dd6e9ebaa3d9d5e",
+      "group": "candidate",
+      "total": 20,
+      "Passed": 19,
+      "Failed": 0,
+      "NotExecuted": 1
+    },
+    {
+      "source": "full/RAWSelectionAssistant.DpiTests/run.trx",
+      "sha256": "585261f9df2eadf17bbfeac4063b3f9b379560eaaee40411b2df116a39916e25",
+      "group": "candidate",
+      "total": 91,
+      "Passed": 74,
+      "Failed": 17,
+      "NotExecuted": 0
+    },
+    {
+      "source": "full/RAWSelectionAssistant.Tests/run.trx",
+      "sha256": "3af68b0e9b67e457c36e83bca6e2bef094b8026771f3f9740bf7734d9367668c",
+      "group": "candidate",
+      "total": 1892,
+      "Passed": 1852,
+      "Failed": 16,
+      "NotExecuted": 24
+    },
+    {
+      "source": "full/RAWSelectionAssistant.WpfTests/run.trx",
+      "sha256": "d9105804156eb0c47a7c2f20e5a9219cffbfef795cb97e451a01563019a145d9",
+      "group": "candidate",
+      "total": 2038,
+      "Passed": 1886,
+      "Failed": 86,
+      "NotExecuted": 66
+    },
+    {
+      "source": "isolated/CanvasPhotoPreviewTests/pass0/run.trx",
+      "sha256": "9c08e8cbfec0b2bf836b001d1d544fe07a859240ffb8322b94fdc307b3f10326",
+      "group": "isolated/CanvasPhotoPreviewTests/pass0",
+      "total": 13,
+      "Passed": 3,
+      "Failed": 10,
+      "NotExecuted": 0
+    },
+    {
+      "source": "isolated/CanvasPhotoPreviewTests/pass1/run.trx",
+      "sha256": "6b68e976c84048af51010f8339fb4ac83818b105a8d76b075ba9f6728a984012",
+      "group": "isolated/CanvasPhotoPreviewTests/pass1",
+      "total": 1,
+      "Passed": 0,
+      "Failed": 1,
+      "NotExecuted": 0
+    },
+    {
+      "source": "isolated/ColorToolsFilmWorkflowTests/pass0/run.trx",
+      "sha256": "6c4f3934debc23eec21a08e6900b7478ce64de61db85bd2804bc7ca619368b73",
+      "group": "isolated/ColorToolsFilmWorkflowTests/pass0",
+      "total": 1,
+      "Passed": 0,
+      "Failed": 1,
+      "NotExecuted": 0
+    },
+    {
+      "source": "isolated/ColorToolsFilmWorkflowTests/pass1/run.trx",
+      "sha256": "f1f6967f852605219a047c8f4a90ffa06f33700c99e9a8a8f1c14660375de045",
+      "group": "isolated/ColorToolsFilmWorkflowTests/pass1",
+      "total": 1,
+      "Passed": 0,
+      "Failed": 0,
+      "NotExecuted": 1
+    },
+    {
+      "source": "isolated/company/BusyLibraryReportsInlineAndPreservesCurrentCanvas/run.trx",
+      "sha256": "14da67e2f445e1389dce1d62db09031887352bb1b911ee3ea09dc68b3d058fee",
+      "group": "isolated/company/BusyLibraryReportsInlineAndPreservesCurrentCanvas",
+      "total": 1,
+      "Passed": 1,
+      "Failed": 0,
+      "NotExecuted": 0
+    },
+    {
+      "source": "isolated/company/CompleteAppCreateMixedCanvasSaveAndInsertFixedSnapshot/run.trx",
+      "sha256": "e9469f99320f88c198fa95077a5c1807d2d598b97073892bb1969b6768699583",
+      "group": "isolated/company/CompleteAppCreateMixedCanvasSaveAndInsertFixedSnapshot",
+      "total": 1,
+      "Passed": 1,
+      "Failed": 0,
+      "NotExecuted": 0
+    },
+    {
+      "source": "isolated/company/IndependentCompleteAppReopenEditAndManuallyUpdateSnapshot/run.trx",
+      "sha256": "d524745f6b94886b31e01c900b49a0830404751426d464038a3a5808ba9de928",
+      "group": "isolated/company/IndependentCompleteAppReopenEditAndManuallyUpdateSnapshot",
+      "total": 1,
+      "Passed": 1,
+      "Failed": 0,
+      "NotExecuted": 0
+    },
+    {
+      "source": "isolated/company/LinkedBookingContinuePlanningClosesSavedOverlayAndKeepsProjectIdentity/run.trx",
+      "sha256": "cd39302b55a9433e0b436f89172917962693fc3f69769af9342deef419fe3a29",
+      "group": "isolated/company/LinkedBookingContinuePlanningClosesSavedOverlayAndKeepsProjectIdentity",
+      "total": 1,
+      "Passed": 1,
+      "Failed": 0,
+      "NotExecuted": 0
+    },
+    {
+      "source": "isolated/company/ThirdCompleteAppReopenKeepsBothSnapshotIdentitiesAndLayerStates/run.trx",
+      "sha256": "ce1098c198e26d33d0b7c9712947024117b15b2399558ea095aee14699201850",
+      "group": "isolated/company/ThirdCompleteAppReopenKeepsBothSnapshotIdentitiesAndLayerStates",
+      "total": 1,
+      "Passed": 1,
+      "Failed": 0,
+      "NotExecuted": 0
+    },
+    {
+      "source": "isolated/favorite/Phase1FavoriteViaVisibleMaterialShelf/run.trx",
+      "sha256": "73f0d8f198b4a612d2fa57f299b2a86be48beebe898dac8ac1783830fc5b181d",
+      "group": "isolated/favorite/Phase1FavoriteViaVisibleMaterialShelf",
+      "total": 1,
+      "Passed": 1,
+      "Failed": 0,
+      "NotExecuted": 0
+    },
+    {
+      "source": "isolated/favorite/Phase2RestartFilterFavoriteAddAndSave/run.trx",
+      "sha256": "28d5fd579389c6a64ce868b981dbc89414c5a04248afd51a73cecddc8d78d7f2",
+      "group": "isolated/favorite/Phase2RestartFilterFavoriteAddAndSave",
+      "total": 1,
+      "Passed": 1,
+      "Failed": 0,
+      "NotExecuted": 0
+    },
+    {
+      "source": "isolated/favorite/Phase3ReopenProjectExportAlphaAndUnfavorite/run.trx",
+      "sha256": "30d54d692e70e8f6af7146a56ad9a105d18faedb1e6cdafc7383e1cce3e03a25",
+      "group": "isolated/favorite/Phase3ReopenProjectExportAlphaAndUnfavorite",
+      "total": 1,
+      "Passed": 0,
+      "Failed": 1,
+      "NotExecuted": 0
+    },
+    {
+      "source": "isolated/http/HttpConvergedRejectsWrongProjectReceiptOverHttp/run.trx",
+      "sha256": "a624317ffa9711c59dac848e3820d7d5f191988e6da29c7683e4b9874df0f7ad",
+      "group": "isolated/http/HttpConvergedRejectsWrongProjectReceiptOverHttp",
+      "total": 1,
+      "Passed": 0,
+      "Failed": 1,
+      "NotExecuted": 0
+    },
+    {
+      "source": "isolated/http/HttpConvergedReopenReturnsToSameWorkflow/run.trx",
+      "sha256": "54361d821b08abe2ab16b6bd89e57c244d67fce88a4dd086d33ef6e0f4f2db4d",
+      "group": "isolated/http/HttpConvergedReopenReturnsToSameWorkflow",
+      "total": 1,
+      "Passed": 0,
+      "Failed": 1,
+      "NotExecuted": 0
+    },
+    {
+      "source": "isolated/http/HttpPhase1OfflineDraftAndProxyPersist/run.trx",
+      "sha256": "0d14072251671ff15ff70f9ff7923884f9bbdf7e999afe3caf5c421fdaef58b3",
+      "group": "isolated/http/HttpPhase1OfflineDraftAndProxyPersist",
+      "total": 1,
+      "Passed": 0,
+      "Failed": 1,
+      "NotExecuted": 0
+    },
+    {
+      "source": "isolated/http/HttpPhase2RestartUploadPublishAndCopyLink/run.trx",
+      "sha256": "45dde29e0e4d93e9cff3646afd5906f57ec05af62603ff6829ba4854b7a05257",
+      "group": "isolated/http/HttpPhase2RestartUploadPublishAndCopyLink",
+      "total": 1,
+      "Passed": 0,
+      "Failed": 1,
+      "NotExecuted": 0
+    },
+    {
+      "source": "isolated/http/HttpPhase3RefreshConfirmedResultAndSyncWorkflow/run.trx",
+      "sha256": "e45bf4513ca3289688fb29347d836cc4e2ab09b83403e92010891e660d2fe569",
+      "group": "isolated/http/HttpPhase3RefreshConfirmedResultAndSyncWorkflow",
+      "total": 1,
+      "Passed": 0,
+      "Failed": 1,
+      "NotExecuted": 0
+    },
+    {
+      "source": "isolated/http/HttpPhase4ReopenPersistsConfirmedResultAndRevoke/run.trx",
+      "sha256": "e77c97158186f87a40e444b66d9b1fc34493e3a726d4fd714a9a57984db2263c",
+      "group": "isolated/http/HttpPhase4ReopenPersistsConfirmedResultAndRevoke",
+      "total": 1,
+      "Passed": 0,
+      "Failed": 1,
+      "NotExecuted": 0
+    },
+    {
+      "source": "isolated/LighttableReclaimTests/pass0/run.trx",
+      "sha256": "6697d4ad77cb8c9a79213657e7ab98f739b09f7daf0b0d326500a9d0fa719d3a",
+      "group": "isolated/LighttableReclaimTests/pass0",
+      "total": 2,
+      "Passed": 2,
+      "Failed": 0,
+      "NotExecuted": 0
+    },
+    {
+      "source": "isolated/LightTableWorkflowTests/pass0/run.trx",
+      "sha256": "ffd94e27a546e67c0ef56a679c6e32dec196619bec79de5a271d539077f46f10",
+      "group": "isolated/LightTableWorkflowTests/pass0",
+      "total": 5,
+      "Passed": 4,
+      "Failed": 0,
+      "NotExecuted": 1
+    },
+    {
+      "source": "isolated/LightTableWorkflowTests/pass1/run.trx",
+      "sha256": "4fc6608de6068d9641db1ffa4f6ab2e6da8f4ce38481c446b948cdd6901d524e",
+      "group": "isolated/LightTableWorkflowTests/pass1",
+      "total": 1,
+      "Passed": 1,
+      "Failed": 0,
+      "NotExecuted": 0
+    },
+    {
+      "source": "isolated/PlanningCanvasConsistencyTests/pass0/run.trx",
+      "sha256": "21004a10616de0737b6cd11ad3df3c8a2c06fd33c2524bb9bf5903d804aae68c",
+      "group": "isolated/PlanningCanvasConsistencyTests/pass0",
+      "total": 16,
+      "Passed": 16,
+      "Failed": 0,
+      "NotExecuted": 0
+    },
+    {
+      "source": "isolated/PlanningCanvasConsistencyTests/pass1/run.trx",
+      "sha256": "43b65af5ecf528d6971c9a45f8149346c6c1e04e7ecbe78114277dc9856b1dd8",
+      "group": "isolated/PlanningCanvasConsistencyTests/pass1",
+      "total": 1,
+      "Passed": 1,
+      "Failed": 0,
+      "NotExecuted": 0
+    },
+    {
+      "source": "isolated/PlanningSummaryCanvasSnapshotTests/pass0/run.trx",
+      "sha256": "4676b511b2856f8fc682a9b8c88a75a99aa9e94130d0e9960e3ec8479b050b09",
+      "group": "isolated/PlanningSummaryCanvasSnapshotTests/pass0",
+      "total": 9,
+      "Passed": 8,
+      "Failed": 1,
+      "NotExecuted": 0
+    },
+    {
+      "source": "isolated/R53CmsClosureTests/pass0/run.trx",
+      "sha256": "cc2a24f98c81f0c5a77636b223ec054f75c5c4fc3457c8d42f9ea1a58742556b",
+      "group": "isolated/R53CmsClosureTests/pass0",
+      "total": 12,
+      "Passed": 6,
+      "Failed": 6,
+      "NotExecuted": 0
+    },
+    {
+      "source": "isolated/R53CmsClosureTests/pass1/run.trx",
+      "sha256": "393e9f92fcc2fc521bfcd178df0695ecd10ba82d33806ef749e8dd8b5a304841",
+      "group": "isolated/R53CmsClosureTests/pass1",
+      "total": 1,
+      "Passed": 0,
+      "Failed": 0,
+      "NotExecuted": 1
+    },
+    {
+      "source": "isolated/R53CmsClosureTests/private-input-blocked/run.trx",
+      "sha256": "c2b265903363116a42fcebdde56a49b6310512aafe066e358d2d0594eed70f20",
+      "group": "isolated/R53CmsClosureTests/private-input-blocked",
+      "total": 2,
+      "Passed": 0,
+      "Failed": 2,
+      "NotExecuted": 0
+    },
+    {
+      "source": "isolated/R54DevelopedStageTests/pass0/run.trx",
+      "sha256": "ee1aca8a0147ae2e1a368b2b35e1293aaddd39a076546b2886d05e020df1331d",
+      "group": "isolated/R54DevelopedStageTests/pass0",
+      "total": 2,
+      "Passed": 1,
+      "Failed": 1,
+      "NotExecuted": 0
+    },
+    {
+      "source": "isolated/R54DevelopedStageTests/pass1/run.trx",
+      "sha256": "284981b62b4b6d3ef640f4f2320a827d0a9eb0461f1c2d5737225e1ef22501cb",
+      "group": "isolated/R54DevelopedStageTests/pass1",
+      "total": 1,
+      "Passed": 1,
+      "Failed": 0,
+      "NotExecuted": 0
+    },
+    {
+      "source": "isolated/R54HomeDesignFixTests/pass0/run.trx",
+      "sha256": "ca93d4ac6923031611ced454848d7ab54c4e9cb6035604cfc94a8fb7adb76b22",
+      "group": "isolated/R54HomeDesignFixTests/pass0",
+      "total": 1,
+      "Passed": 0,
+      "Failed": 1,
+      "NotExecuted": 0
+    },
+    {
+      "source": "isolated/R54HomeDesignFixTests/pass1/run.trx",
+      "sha256": "9a62931e69e233064f66c9ee9b7187a32640fb9d8236b17590ffec4e90e79627",
+      "group": "isolated/R54HomeDesignFixTests/pass1",
+      "total": 1,
+      "Passed": 0,
+      "Failed": 1,
+      "NotExecuted": 0
+    },
+    {
+      "source": "isolated/R54StageLayoutTests/pass0/run.trx",
+      "sha256": "e6dc5d4000957ea4c8112541d316f9823f7612e1e218bc760798b671b24b689c",
+      "group": "isolated/R54StageLayoutTests/pass0",
+      "total": 2,
+      "Passed": 2,
+      "Failed": 0,
+      "NotExecuted": 0
+    },
+    {
+      "source": "isolated/usage/UsedPhase1AddRemoveMultiplicityUndoRedoAndSave/run.trx",
+      "sha256": "d85b802277501be1bfc5f3c625f01c99e3c013feb5584a772f5afd93a94a69af",
+      "group": "isolated/usage/UsedPhase1AddRemoveMultiplicityUndoRedoAndSave",
+      "total": 1,
+      "Passed": 1,
+      "Failed": 0,
+      "NotExecuted": 0
+    },
+    {
+      "source": "isolated/usage/UsedPhase2RestartSwitchCanvasAndUnfavoriteKeepsUsage/run.trx",
+      "sha256": "f899a43b112aec6f5c1966a48dc5f60ada3dba542ee9b97766e4da3102648eee",
+      "group": "isolated/usage/UsedPhase2RestartSwitchCanvasAndUnfavoriteKeepsUsage",
+      "total": 1,
+      "Passed": 1,
+      "Failed": 0,
+      "NotExecuted": 0
+    },
+    {
+      "source": "isolated/usage/UsedPhase3SwitchLibraryRestoreOriginalAndExport/run.trx",
+      "sha256": "213982da95e22ca6579ed6e5b704ec8e446bbfff5200d57374a6fd5a750fad60",
+      "group": "isolated/usage/UsedPhase3SwitchLibraryRestoreOriginalAndExport",
+      "total": 1,
+      "Passed": 0,
+      "Failed": 1,
+      "NotExecuted": 0
+    },
+    {
+      "source": "isolated/WorkspaceSaveRecoveryTests/pass0/run.trx",
+      "sha256": "1c13b16f4dc07cdcd52f9fd7d7914528f7413d6c51e1a5d51d3e58e22901a518",
+      "group": "isolated/WorkspaceSaveRecoveryTests/pass0",
+      "total": 7,
+      "Passed": 7,
+      "Failed": 0,
+      "NotExecuted": 0
+    },
+    {
+      "source": "isolated/WorkspaceSaveRecoveryTests/pass1/run.trx",
+      "sha256": "aab8049e7dc3a32df407d62c656663aeb7362a6da38e21ac7ff865fff05023d9",
+      "group": "isolated/WorkspaceSaveRecoveryTests/pass1",
+      "total": 1,
+      "Passed": 1,
+      "Failed": 0,
+      "NotExecuted": 0
+    },
+    {
+      "source": "governed/RAWSelectionAssistant.WpfTests/main/run.trx",
+      "sha256": "886482b837281787f8f5752dc49c561e505afb1564ddbefe4d6ad0bc2c25db6e",
+      "group": "governed/main",
+      "total": 1941,
+      "Passed": 1844,
+      "Failed": 34,
+      "NotExecuted": 63
+    },
+    {
+      "source": "core-independent/R53InteractionTests/run.trx",
+      "sha256": "19f2d9ae51d92a7f5f20c72a2500375ce4e70582c71bc7ab7c90fc6acf406ca6",
+      "group": "core-independent/R53InteractionTests",
+      "total": 2,
+      "Passed": 2,
+      "Failed": 0,
+      "NotExecuted": 0
+    },
+    {
+      "source": "diagnostic-independent/run.trx",
+      "sha256": "139a0f918adb28debc996d38c101d553cf204303c573944baeb03db32a437af9",
+      "group": "diagnostic-independent",
+      "total": 2,
+      "Passed": 2,
+      "Failed": 0,
+      "NotExecuted": 0
+    }
+  ],
+  "limitations": [
+    "Full FAIL remains FAIL even when independent PASS exists.",
+    "Missing hardware/authorized photos/DPI screenshots are not supplied by synthetic replacements.",
+    "Build receipt explicitly identifies source; TRX alone does not establish a Git SHA.",
+    "NotExecuted counts come from result nodes; counters total/executed arithmetic is checked."
+  ],
+  "status": "PARTIAL",
+  "governed_wpf": {
+    "counts": {
+      "total": 2038,
+      "Passed": 1906,
+      "Failed": 66,
+      "NotExecuted": 66
+    },
+    "same_test_multiset_as_full": true,
+    "missing_occurrences": 0,
+    "extra_occurrences": 0,
+    "transition": {
+      "transitions": {
+        "Failed->Failed": 66,
+        "Failed->Passed": 20,
+        "NotExecuted->NotExecuted": 66,
+        "Passed->Passed": 1886
+      },
+      "changes": [
+        {
+          "project": "RAWSelectionAssistant.WpfTests",
+          "class": "RAWSelectionAssistant.WpfTests.CanvasFavoriteAppAcceptanceTests",
+          "method": "Phase1FavoriteViaVisibleMaterialShelf",
+          "row_name": "Phase1FavoriteViaVisibleMaterialShelf",
+          "before": "Failed",
+          "after": "Passed"
+        },
+        {
+          "project": "RAWSelectionAssistant.WpfTests",
+          "class": "RAWSelectionAssistant.WpfTests.CanvasFavoriteAppAcceptanceTests",
+          "method": "Phase2RestartFilterFavoriteAddAndSave",
+          "row_name": "Phase2RestartFilterFavoriteAddAndSave",
+          "before": "Failed",
+          "after": "Passed"
+        },
+        {
+          "project": "RAWSelectionAssistant.WpfTests",
+          "class": "RAWSelectionAssistant.WpfTests.CanvasFavoriteAppAcceptanceTests",
+          "method": "UsedPhase1AddRemoveMultiplicityUndoRedoAndSave",
+          "row_name": "UsedPhase1AddRemoveMultiplicityUndoRedoAndSave",
+          "before": "Failed",
+          "after": "Passed"
+        },
+        {
+          "project": "RAWSelectionAssistant.WpfTests",
+          "class": "RAWSelectionAssistant.WpfTests.CanvasFavoriteAppAcceptanceTests",
+          "method": "UsedPhase2RestartSwitchCanvasAndUnfavoriteKeepsUsage",
+          "row_name": "UsedPhase2RestartSwitchCanvasAndUnfavoriteKeepsUsage",
+          "before": "Failed",
+          "after": "Passed"
+        },
+        {
+          "project": "RAWSelectionAssistant.WpfTests",
+          "class": "RAWSelectionAssistant.WpfTests.CompanyCanvasWorkflowTests",
+          "method": "BusyLibraryReportsInlineAndPreservesCurrentCanvas",
+          "row_name": "BusyLibraryReportsInlineAndPreservesCurrentCanvas",
+          "before": "Failed",
+          "after": "Passed"
+        },
+        {
+          "project": "RAWSelectionAssistant.WpfTests",
+          "class": "RAWSelectionAssistant.WpfTests.CompanyCanvasWorkflowTests",
+          "method": "CompleteAppCreateMixedCanvasSaveAndInsertFixedSnapshot",
+          "row_name": "CompleteAppCreateMixedCanvasSaveAndInsertFixedSnapshot",
+          "before": "Failed",
+          "after": "Passed"
+        },
+        {
+          "project": "RAWSelectionAssistant.WpfTests",
+          "class": "RAWSelectionAssistant.WpfTests.CompanyCanvasWorkflowTests",
+          "method": "IndependentCompleteAppReopenEditAndManuallyUpdateSnapshot",
+          "row_name": "IndependentCompleteAppReopenEditAndManuallyUpdateSnapshot",
+          "before": "Failed",
+          "after": "Passed"
+        },
+        {
+          "project": "RAWSelectionAssistant.WpfTests",
+          "class": "RAWSelectionAssistant.WpfTests.CompanyCanvasWorkflowTests",
+          "method": "LinkedBookingContinuePlanningClosesSavedOverlayAndKeepsProjectIdentity",
+          "row_name": "LinkedBookingContinuePlanningClosesSavedOverlayAndKeepsProjectIdentity",
+          "before": "Failed",
+          "after": "Passed"
+        },
+        {
+          "project": "RAWSelectionAssistant.WpfTests",
+          "class": "RAWSelectionAssistant.WpfTests.CompanyCanvasWorkflowTests",
+          "method": "ThirdCompleteAppReopenKeepsBothSnapshotIdentitiesAndLayerStates",
+          "row_name": "ThirdCompleteAppReopenKeepsBothSnapshotIdentitiesAndLayerStates",
+          "before": "Failed",
+          "after": "Passed"
+        },
+        {
+          "project": "RAWSelectionAssistant.WpfTests",
+          "class": "RAWSelectionAssistant.WpfTests.LightTableWorkflowTests",
+          "method": "IndependentViewingTableAndFilmReopen",
+          "row_name": "IndependentViewingTableAndFilmReopen",
+          "before": "Failed",
+          "after": "Passed"
+        },
+        {
+          "project": "RAWSelectionAssistant.WpfTests",
+          "class": "RAWSelectionAssistant.WpfTests.PhotographerTrialPageTests",
+          "method": "NamesModesPreviewsAndHistoryUseActualProductState",
+          "row_name": "NamesModesPreviewsAndHistoryUseActualProductState",
+          "before": "Failed",
+          "after": "Passed"
+        },
+        {
+          "project": "RAWSelectionAssistant.WpfTests",
+          "class": "RAWSelectionAssistant.WpfTests.PlanningCanvasConsistencyTests",
+          "method": "IndependentReopenPreservesPngWithoutReadingOfflineCanvasSources",
+          "row_name": "IndependentReopenPreservesPngWithoutReadingOfflineCanvasSources",
+          "before": "Failed",
+          "after": "Passed"
+        },
+        {
+          "project": "RAWSelectionAssistant.WpfTests",
+          "class": "RAWSelectionAssistant.WpfTests.R53CmsClosureTests",
+          "method": "ExportUsesFrozenManagedVariantAcrossSwitchAndDisposal",
+          "row_name": "ExportUsesFrozenManagedVariantAcrossSwitchAndDisposal",
+          "before": "Failed",
+          "after": "Passed"
+        },
+        {
+          "project": "RAWSelectionAssistant.WpfTests",
+          "class": "RAWSelectionAssistant.WpfTests.R53CmsClosureTests",
+          "method": "JpegCodecRootCauseProbe",
+          "row_name": "JpegCodecRootCauseProbe",
+          "before": "Failed",
+          "after": "Passed"
+        },
+        {
+          "project": "RAWSelectionAssistant.WpfTests",
+          "class": "RAWSelectionAssistant.WpfTests.R53CmsClosureTests",
+          "method": "ManagedJpegLosslessAlphaWorkingV2AndFailureRecovery",
+          "row_name": "ManagedJpegLosslessAlphaWorkingV2AndFailureRecovery",
+          "before": "Failed",
+          "after": "Passed"
+        },
+        {
+          "project": "RAWSelectionAssistant.WpfTests",
+          "class": "RAWSelectionAssistant.WpfTests.R53CmsClosureTests",
+          "method": "MidExportCancellationEncoderAndDiskFullFaultsKeepOriginalAndNoSuccess",
+          "row_name": "MidExportCancellationEncoderAndDiskFullFaultsKeepOriginalAndNoSuccess",
+          "before": "Failed",
+          "after": "Passed"
+        },
+        {
+          "project": "RAWSelectionAssistant.WpfTests",
+          "class": "RAWSelectionAssistant.WpfTests.R53CmsClosureTests",
+          "method": "NewBlendsPreserveTransparentEdgesAndDoNotMultiplySourceAlphaTwice",
+          "row_name": "NewBlendsPreserveTransparentEdgesAndDoNotMultiplySourceAlphaTwice",
+          "before": "Failed",
+          "after": "Passed"
+        },
+        {
+          "project": "RAWSelectionAssistant.WpfTests",
+          "class": "RAWSelectionAssistant.WpfTests.R53CmsClosureTests",
+          "method": "PublishingManagedResampleAndTransparentWatermarkHaveNumericalColorContract",
+          "row_name": "PublishingManagedResampleAndTransparentWatermarkHaveNumericalColorContract",
+          "before": "Failed",
+          "after": "Passed"
+        },
+        {
+          "project": "RAWSelectionAssistant.WpfTests",
+          "class": "RAWSelectionAssistant.WpfTests.R54DevelopedStageTests",
+          "method": "IndependentStageReopen",
+          "row_name": "IndependentStageReopen",
+          "before": "Failed",
+          "after": "Passed"
+        },
+        {
+          "project": "RAWSelectionAssistant.WpfTests",
+          "class": "RAWSelectionAssistant.WpfTests.WorkspaceSaveRecoveryTests",
+          "method": "IndependentProcessReopensRecoveredCanvasAndBothLibraryLeases",
+          "row_name": "IndependentProcessReopensRecoveredCanvasAndBothLibraryLeases",
+          "before": "Failed",
+          "after": "Passed"
+        }
+      ]
+    },
+    "scope": "main host plus every isolated complete class; separate score, never replaces ordinary full"
+  }
+}
