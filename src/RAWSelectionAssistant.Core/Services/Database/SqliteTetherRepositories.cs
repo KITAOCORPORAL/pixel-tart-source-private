@@ -201,7 +201,7 @@ public sealed class SqliteTetherAssetRepository(IPixelTartDatabase database) : I
         return true;
     }
 
-    private const string SelectColumns = "SELECT Id,SessionId,ProjectId,SourcePath,NormalizedSourcePath,FileName,Extension,MediaKind,FileSize,ModifiedAtUtc,FirstSeenAtUtc,StabilityState,ProcessingState,PreviewState,UpdatedAtUtc,ReadyAtUtc,ProxyCacheKey,PairingKey,PairedAssetId,ProjectCopyTaskId,ProjectCopyPath,BackupCopyTaskId,BackupCopyPath,LastErrorCode FROM TetherAssets";
+    internal const string SelectColumns = "SELECT Id,SessionId,ProjectId,SourcePath,NormalizedSourcePath,FileName,Extension,MediaKind,FileSize,ModifiedAtUtc,FirstSeenAtUtc,StabilityState,ProcessingState,PreviewState,UpdatedAtUtc,ReadyAtUtc,ProxyCacheKey,PairingKey,PairedAssetId,ProjectCopyTaskId,ProjectCopyPath,BackupCopyTaskId,BackupCopyPath,LastErrorCode FROM TetherAssets";
 
     private static void Bind(SqliteCommand command, TetherAssetRecord value)
     {
@@ -219,7 +219,7 @@ public sealed class SqliteTetherAssetRepository(IPixelTartDatabase database) : I
         command.Parameters.AddWithValue("$error", Db(value.LastErrorCode)); command.Parameters.AddWithValue("$updated", value.UpdatedAtUtc.ToString("O"));
     }
 
-    private static TetherAssetRecord Read(SqliteDataReader reader) => new(
+    internal static TetherAssetRecord Read(SqliteDataReader reader) => new(
         Guid.Parse(reader.GetString(0)), Guid.Parse(reader.GetString(1)), reader.IsDBNull(2) ? null : Guid.Parse(reader.GetString(2)), reader.GetString(3), reader.GetString(4),
         reader.GetString(5), reader.GetString(6), Parse(reader.GetString(7), TetherMediaKind.Unsupported), reader.IsDBNull(8) ? null : reader.GetInt64(8),
         reader.IsDBNull(9) ? null : DateTimeOffset.Parse(reader.GetString(9)), DateTimeOffset.Parse(reader.GetString(10)), Parse(reader.GetString(11), TetherStabilityState.Pending),

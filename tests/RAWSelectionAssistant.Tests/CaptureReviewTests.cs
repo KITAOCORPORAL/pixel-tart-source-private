@@ -1,0 +1,146 @@
+using RAWSelectionAssistant.Core.Models;
+using RAWSelectionAssistant.Core.Services.AssetLibrary;
+using RAWSelectionAssistant.Core.Services.Database;
+using RAWSelectionAssistant.Core.Services.Projects;
+using RAWSelectionAssistant.Core.Services.Tethering;
+
+namespace RAWSelectionAssistant.Tests;
+
+[TestClass]
+public sealed class CaptureReviewTests
+{
+    private sealed class Scene : IDisposable
+    {
+        public TempDirectory Files { get; } = new();
+        public PhotoProjectRecord Project { get; } = new() { Name = "Receipt scene" };
+        public Guid A { get; } = Guid.NewGuid();
+        public Guid B { get; } = Guid.NewGuid();
+        public Guid Hidden { get; } = Guid.NewGuid();
+        public Guid Session { get; } = Guid.NewGuid();
+        public PixelTartDatabase Db => new(Files.Combine("main.db"));
+        public SqliteTetherAssetRepository Assets => new(Db);
+        public TetherCaptureContextStore Contexts => new(Files.Combine("contexts"));
+        public PlanningProjectStore Plans => new(Files.Combine("planning"));
+        public ProjectShotStore Shots => new(Files.Combine("shots"));
+        public AssetLibraryContainerDescriptor? Library;
+        public IdentityBridgeRepository Bridge => new(Db);
+        public Task<AssetLibraryContainerDescriptor?> Resolve(CancellationToken _) => Task.FromResult(Library);
+        public TetherLibraryHandoffService Handoff => new(Bridge, Resolve, contexts: Contexts, planning: Plans);
+        public CaptureReviewService Review => new(Bridge, Assets, Handoff, Contexts, Plans, Shots, Resolve);
+        public Task<CaptureReview> Read() => Review.ReadAsync(Project.Id);
+        public async Task Initialize()
+        {
+            var db = Db;
+            Assert.IsTrue((await new DatabaseMigrator(db, new DatabaseBackupService(db, Files.Combine("backups"))).MigrateAsync()).Success);
+            await new SqliteProjectRepository(db).UpsertAsync(Project);
+            var now = DateTimeOffset.UtcNow;
+            await new SqliteTetherSessionRepository(db).AddAsync(new(Session, Project.Id, CameraProviderType.WatchFolder,
+                Files.Path, Files.Path, TetherSessionState.Stopped, now, now, true, false, null, false, null, now));
+            await Shots.SaveCatalogAsync(new(Project.Id, [new(A, Project.Id, 0, "A", ProjectShotStatus.NotStarted, null, null, [], now, now),
+                new(B, Project.Id, 1, "B", ProjectShotStatus.NotStarted, null, null, [], now, now),
+                new(Hidden, Project.Id, 2, "Archived", ProjectShotStatus.NotStarted, null, null, [], now, now, IsArchived: true)]));
+            await Plans.SetCurrentShotAsync(Project.Id, A);
+        }
+        public async Task<TetherAssetRecord> Add(string path, Guid? original = null)
+        {
+            var file = Path.GetFullPath(Files.CreateFile(path, [1, 2, 3]));
+            var now = DateTimeOffset.UtcNow;
+            var asset = await Assets.UpsertDiscoveredAsync(new(Guid.NewGuid(), Session, Project.Id, file, file.ToUpperInvariant(),
+                Path.GetFileName(file), ".jpg", TetherMediaKind.PreviewImage, 3, File.GetLastWriteTimeUtc(file), now,
+                TetherStabilityState.Stable, TetherProcessingState.PartiallyCompleted, TetherPreviewState.Ready, now, now,
+                LastErrorCode: Library is null ? "LIBRARY_OFFLINE" : null));
+            var context = new ShootExecutionContext(Project.Id, null, original, [A,B], [], null, null, null, [], null, 1)
+                { DiscoveryLibraryId = Library?.LibraryId, DiscoveredWithoutLibrary = Library is null };
+            await Contexts.FreezeAsync(asset.Id, context);
+            if (original.HasValue) await Plans.AddCaptureRelationAsync(context.BindTetherCapture(asset.Id, now));
+            return asset;
+        }
+        public void Dispose() { SqliteTestIsolation.ClearPool(Db); Files.Dispose(); }
+    }
+
+    [TestMethod]
+    public async Task OfflineBeforeStartRequiresAnExplicitTargetAndRetrySurvivesReopening()
+    {
+        using var s = new Scene(); await s.Initialize();
+        var asset = await s.Add("offline.jpg");
+        var before = await s.Read();
+        Assert.AreEqual(1, before.Waiting); Assert.AreEqual(1, before.Unassigned); Assert.IsNull(before.LibraryId);
+        s.Library = await new AssetLibraryContainerService().CreateAsync(s.Files.Combine("live.ptlibrary"), "Live");
+        Assert.AreEqual("LIBRARY_OFFLINE", await s.Handoff.HandoffAsync(asset));
+        Assert.IsNull(await s.Bridge.GetLinkAsync(asset.Id, s.Library.LibraryId));
+        Assert.IsNull(await s.Review.RetryAsync(s.Project.Id, asset.Id, s.Library.LibraryId));
+        var after = await s.Read();
+        Assert.AreEqual(1, after.Filed); Assert.AreEqual(0, after.Waiting);
+        Assert.IsNull((await s.Assets.GetAsync(asset.Id))!.LastErrorCode);
+        var id = after.Photos.Single().AssetId;
+        Assert.IsNotNull(id);
+        Assert.IsNull(await s.Review.RetryAsync(s.Project.Id, asset.Id, s.Library.LibraryId));
+        Assert.AreEqual(id, (await s.Read()).Photos.Single().AssetId);
+        s.Library = null;
+        Assert.AreEqual(1, (await s.Read()).Filed);
+        Assert.AreEqual("LIBRARY_OFFLINE", await s.Review.RetryAsync(s.Project.Id, asset.Id, after.LibraryId!.Value));
+        Assert.IsTrue(File.Exists(asset.SourcePath));
+    }
+
+    [TestMethod]
+    public async Task ReassignmentAndFirstAssignmentPreserveOriginalShotAndRejectStaleOrForeignEdits()
+    {
+        using var s = new Scene(); await s.Initialize();
+        var a = await s.Add("one/FRAME.jpg", s.A);
+        var b = await s.Add("two/FRAME.jpg");
+        var initial = await s.Read();
+        Assert.AreEqual(2, initial.Photos.Count); Assert.AreEqual(1, initial.Unassigned);
+        var original = initial.Photos.Single(x => x.Receipt.Id == a.Id);
+        var unassigned = initial.Photos.Single(x => x.Receipt.Id == b.Id);
+        await s.Review.AssignAsync(s.Project.Id, original, s.B);
+        await s.Review.AssignAsync(s.Project.Id, unassigned, s.A);
+        var reopened = await s.Read();
+        Assert.AreEqual(0, reopened.Unassigned); Assert.AreEqual(s.A, reopened.CurrentShot);
+        var changed = reopened.Photos.Single(x => x.Receipt.Id == a.Id);
+        Assert.AreEqual(s.A, changed.OriginalShot); Assert.AreEqual(s.B, changed.EffectiveShot);
+        await Assert.ThrowsAsync<InvalidDataException>(() => s.Review.AssignAsync(s.Project.Id, original, s.B));
+        await Assert.ThrowsAsync<InvalidDataException>(() => s.Review.AssignAsync(s.Project.Id, changed, s.Hidden));
+        await Assert.ThrowsAsync<InvalidDataException>(() => s.Review.AssignAsync(Guid.NewGuid(), changed, s.A));
+        await s.Review.AssignAsync(s.Project.Id, changed, s.B);
+        await s.Review.AssignAsync(s.Project.Id, changed, s.A);
+        var plan = await s.Plans.LoadAsync(s.Project.Id);
+        Assert.HasCount(3, plan.CaptureCorrections);
+        Assert.HasCount(1, plan.CapturedAssets!);
+        Assert.AreEqual(s.A, (await s.Contexts.LoadAsync(a.Id))!.CurrentShotId);
+        Assert.IsNull((await s.Contexts.LoadAsync(b.Id))!.CurrentShotId);
+        Assert.AreEqual(s.A, (await s.Read()).Photos.Single(x => x.Receipt.Id == a.Id).EffectiveShot);
+        await using var connection = await s.Db.OpenConnectionAsync(write: true);
+        await using var cmd = connection.CreateCommand(); cmd.CommandText = "UPDATE Projects SET IsArchived=1;"; await cmd.ExecuteNonQueryAsync();
+        Assert.IsTrue((await s.Review.ProjectsAsync(default)).Single().Archived);
+        Assert.IsTrue((await s.Read()).Archived);
+        await Assert.ThrowsAsync<InvalidDataException>(() => s.Review.AssignAsync(s.Project.Id, changed, s.B));
+    }
+
+    [TestMethod]
+    public async Task WrongLibraryDuringProbeAndAnInterruptedClaimCannotRedirectTheReceipt()
+    {
+        using var s = new Scene(); await s.Initialize();
+        var containers = new AssetLibraryContainerService();
+        var first = s.Library = await containers.CreateAsync(s.Files.Combine("one.ptlibrary"), "First");
+        var a = await s.Add("one.jpg", s.B);
+        s.Library = await containers.CreateAsync(s.Files.Combine("two.ptlibrary"), "Second");
+        Assert.AreEqual("LIBRARY_CHANGED", await s.Handoff.HandoffAsync(a));
+        Assert.AreEqual("LIBRARY_CHANGED", await s.Review.RetryAsync(s.Project.Id, a.Id, s.Library.LibraryId));
+        Assert.IsNull(await s.Bridge.GetLinkAsync(a.Id, s.Library.LibraryId));
+        s.Library = first;
+        var hash = Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(a.SourcePath)));
+        var op = await s.Bridge.BeginOperationAsync($"tether:{a.Id:D}:{first.LibraryId:D}", "TetherToLibrary", "TetherAsset", a.Id, first.LibraryId, hash);
+        var claim = await s.Bridge.TryClaimOperationAsync(op.OperationId);
+        Assert.IsNotNull(claim);
+        Assert.AreEqual(1, (await s.Read()).Waiting);
+        Assert.IsNull(await s.Review.RetryAsync(s.Project.Id, a.Id, first.LibraryId));
+        Assert.IsFalse(await s.Bridge.CompleteClaimAsync(claim, Guid.NewGuid()));
+        var ready = await s.Read();
+        Assert.AreEqual(1, ready.Filed); Assert.AreEqual(first.LibraryId, ready.Photos.Single().LibraryId);
+        Assert.HasCount(2, (await s.Plans.LoadAsync(s.Project.Id)).CapturedAssets!);
+        File.WriteAllBytes(a.SourcePath, [9, 8, 7]);
+        Assert.AreEqual("IDENTITY_CONFLICT", await s.Review.RetryAsync(s.Project.Id, a.Id, first.LibraryId));
+        Assert.AreEqual(1, (await s.Read()).Failed);
+        Assert.AreEqual(ready.Photos.Single().AssetId, (await s.Read()).Photos.Single().AssetId);
+    }
+}

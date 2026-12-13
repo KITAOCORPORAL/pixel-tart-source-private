@@ -61,12 +61,16 @@ public sealed record PlanningProjectState(Guid ProjectId, Guid? BookingId = null
     [System.Text.Json.Serialization.JsonExtensionData]
     public Dictionary<string, JsonElement>? Extensions { get; init; }
     public PlanningDocument? Document { get; init; }
+    public IReadOnlyList<CaptureCorrection> CaptureCorrections { get; init; } = [];
     public IReadOnlyList<PlanningReferenceOutcome> ReferenceOutcomes { get; init; } = [];
     public PlanningProjectState Normalize()
     {
         if (ProjectId == Guid.Empty || Revision < 0 || Version != 1) throw new ArgumentException("Planning state identity, revision or version is invalid.");
         if (Document?.Package is { } package) { package.Validate(); if (package.ProjectId != ProjectId) throw new InvalidDataException("文档包项目身份不匹配。"); }
         var links = (VisualLinks ?? []).Select(link => link.Normalize()).GroupBy(link => link.LinkId).Select(group => group.First()).ToArray();
+        if (CaptureCorrections is null || CaptureCorrections.Any(row => row.ProjectId != ProjectId || row.TetherAssetId == Guid.Empty ||
+            row.ShotId == Guid.Empty || row.PreviousShotId == Guid.Empty || row.Revision <= 0))
+            throw new InvalidDataException("分镜归属调整记录不完整。");
         var captures = (CapturedAssets ?? []).Select(item => item.Validate()).ToArray();
         if (captures.Any(item => item.ProjectId != ProjectId)) throw new ArgumentException("Captured assets must belong to the planning project.");
         return this with { Document = Document?.EnsureIdentity(ProjectId), Summary = (Summary ?? new()).Normalize(), VisualLinks = links, CapturedAssets = captures.GroupBy(item => item.StableKey, StringComparer.Ordinal).Select(group => group.First()).ToArray(), UpdatedAt = UpdatedAt ?? DateTimeOffset.UtcNow };
@@ -151,7 +155,8 @@ public sealed partial class PlanningProjectStore(string directory)
     public Task RemoveVisualLinkAsync(Guid projectId, Guid linkId, CancellationToken token = default) => UpdateAsync(projectId, state => state with { VisualLinks = state.VisualLinks!.Where(item => item.LinkId != linkId).ToArray() }, token);
     public Task LinkReferenceOutcomeAsync(Guid projectId, PlanningReferenceOutcome relation, CancellationToken token = default) =>
         UpdateAsync(projectId, state => state with { ReferenceOutcomes = state.ReferenceOutcomes.Where(x => x.ReferenceId != relation.ReferenceId || x.LibraryId != relation.LibraryId || x.AssetId != relation.AssetId).Append(relation.Validate()).ToArray() }, token);
-    public Task AddCaptureRelationAsync(ShotCaptureRelation relation, CancellationToken token = default) => UpdateAsync(relation.ProjectId, state => state with { CapturedAssets = state.CapturedAssets!.Append(relation).ToArray() }, token);
+    public Task AddCaptureRelationAsync(ShotCaptureRelation relation, CancellationToken token = default) => UpdateAsync(relation.ProjectId, state =>
+        state.CapturedAssets!.Any(r => r.StableKey == relation.StableKey) ? state : state with { CapturedAssets = state.CapturedAssets!.Append(relation).ToArray() }, token);
 
     private async Task<PlanningProjectState> ReadAsync(Guid projectId, string path, CancellationToken token)
     {
@@ -173,7 +178,9 @@ public sealed partial class PlanningProjectStore(string directory)
         try
         {
             var current = await ReadAsync(projectId, path, token).ConfigureAwait(false);
-            var next = (await update(current).ConfigureAwait(false)) with { Revision = current.Revision + 1, UpdatedAt = DateTimeOffset.UtcNow };
+            var edited = await update(current).ConfigureAwait(false);
+            if (ReferenceEquals(edited, current)) return;
+            var next = edited with { Revision = current.Revision + 1, UpdatedAt = DateTimeOffset.UtcNow };
             next = next.Normalize();if(next.Document is {} doc)next=next with{Document=PlanningProjectCopyStorage.Bind(PlanningImageStorage.BindDocument(doc,StorageRoot,saving:true),StorageRoot)}; Directory.CreateDirectory(Path.GetDirectoryName(path)!);
             await using (var stream = new FileStream(temporary, FileMode.CreateNew, FileAccess.Write, FileShare.None))
             { await JsonSerializer.SerializeAsync(stream, next, cancellationToken: token).ConfigureAwait(false); await stream.FlushAsync(token).ConfigureAwait(false); stream.Flush(true); }
