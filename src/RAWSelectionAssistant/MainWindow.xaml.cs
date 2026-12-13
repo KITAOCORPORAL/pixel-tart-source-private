@@ -621,14 +621,23 @@ public partial class MainWindow : Window
 
     }
 
+    private bool RouteCaptureReviewKey(KeyEventArgs e)
+    {
+        if (_viewModel?.CaptureReview is not { Visible: true } review) return false;
+        if (e.Key == Key.Escape)
+        {
+            // Escape closes the expanded input before it dismisses the review.
+            if (!TryCloseActiveInputPopup()) review.Dismiss();
+            e.Handled = true;
+        }
+        else if ((Keyboard.Modifiers & ModifierKeys.Control) != 0 && e.Key != Key.C) e.Handled = true;
+        // Never forward panel input to the planning, tether or darkroom shortcuts below it.
+        return true;
+    }
+
     private async void Window_PreviewKeyDown(object sender, KeyEventArgs e)
     {
-        if (_viewModel?.CaptureReview is { Visible: true } review)
-        {
-            if (e.Key == Key.Escape) { review.Dismiss(); e.Handled = true; }
-            else if ((Keyboard.Modifiers & ModifierKeys.Control) != 0 && e.Key != Key.C) e.Handled = true;
-            return;
-        }
+        if (RouteCaptureReviewKey(e)) return;
         if (_viewModel?.IsPlanningPage == true && (e.Key == Key.Escape || Keyboard.Modifiers == ModifierKeys.Control && e.Key is Key.S or Key.P or Key.F))
         {
             var planningView = FindVisualChild<RAWSelectionAssistant.Views.PlanningCenterView>(RootGrid);
