@@ -1,8 +1,32 @@
 # RC5 测试失败治理
 
-当前状态：**PARTIAL**。首轮 `3e16dd8c5065de0ae24c9664cbb08f8d80af23b5`、第二轮 `1dd545efeae61ab9dc510e135d193922a65b6c48` 均已完整执行六工程常规全量、完整隔离 WPF、原52项与R53补验。仍有失败，不能作为全仓通过报告。首轮环境清除错误另记FAIL；第二轮修正后完整重跑，原成绩保留。
+当前状态：**PARTIAL**。三轮均完整执行六工程常规全量、完整隔离WPF、原52项与R53补验。最后一轮冻结产品和测试 `ef460de5740f22be916b6eda9e546b7580823d39`。仍有失败，不能作为全仓通过报告。首轮环境清除错误另记FAIL；后两轮修正后完整重跑，所有原成绩保留。
 
-## 第二轮结果（final02，当前已完成的最后一轮）
+## 第三轮最终结果（final03）
+
+构建回执 `2026-12-13T18:11:42.3550105Z`。普通Windows x64 Release，无诊断功能常量；产品/测试在全部完整运行及独立诊断结束前保持clean。详细证据见 [final03/summary.json](evidence/tests/final03/summary.json)、[vs-final02.tsv](evidence/tests/final03/vs-final02.tsv)。
+
+|工程|PASS|FAIL|NotExecuted|
+|---|---:|---:|---:|
+|DocumentPrototype|1|0|0|
+|ModularHarness|14|0|0|
+|NativeAcceptance|19|0|1|
+|DPI|74|17|0|
+|Core|1853|16|24|
+|WPF 常规完整|1888|85|66|
+|六工程合计|3849|118|91|
+
+4058条：与RC4相比31新增全部PASS、49旧FAIL→PASS、117旧FAIL仍FAIL、1旧PASS→FAIL（splitter），91未运行保持，原用例0缺失。与第二轮相比2新增（Core历史读取及WPF面板Escape回归）全部PASS，Photographer普通FAIL→PASS，其他原结果相同。
+
+隔离完整WPF **1906 PASS /67 FAIL /66 NotExecuted =2039**，与常规WPF测试多重集合精确一致，0漏/0多；19普通FAIL→隔离PASS、1普通PASS→隔离FAIL（Photographer清理a.png占用）。后者在前两轮也有共享宿主波动；splitter两套全量仍FAIL。二者末轮新testhost原条件独立2/2 PASS，不改全量原结果、不放宽1秒拖动标准。不能宣称对应资源/交互风险已根治。
+
+原52项 **52/52 PASS**、R53原标准 **2/2 PASS**、company完整App **5/5 PASS**。收藏前两阶段和已用标记前两阶段通过，第三重开导出失败；HTTP六阶段缺服务/前置确认未通过，均保留。完整失败清单：[candidate-failures.tsv](evidence/tests/final03/candidate-failures.tsv)、[governed-wpf.tsv](evidence/tests/final03/governed-wpf.tsv)、[supplements.tsv](evidence/tests/final03/supplements.tsv)。没有合并两套成绩宣称全仓通过。
+
+40份 [environment.json](evidence/tests/final03/environment.json) 证明child配置：普通/main/私人输入组CMS absent，其余合成CMS配置专用根；人工门禁false、无选片endpoint，两私人输入项缺root处FAIL、0Skip，构建输出无natural衍生目录。未做OS文件访问追踪，不把配置回执冒称系统级审计。
+
+常规WPF703.66秒、治理main644.4秒；受测试顺序/宿主状态和系统负载影响，不当作产品速度。R53调度首帧185.5887ms、20k点复杂蒙版198.7512ms，均maxConcurrency1、最终99；[r53-original-standard.json](evidence/tests/final03/r53-original-standard.json)。原像素精度、输入规模、1000ms首帧阈值及画质条件均保留。
+
+## 第二轮结果（final02，保留历史）
 
 构建回执 `2026-12-13T17:33:53.3235724Z`。全程冻结产品/测试，普通 Release，无研究常量。所有原用例0缺失，29新增测试全PASS。详细回执与逐项表见 [final02/summary.json](evidence/tests/final02/summary.json)、[vs-final01.tsv](evidence/tests/final02/vs-final01.tsv)。
 
@@ -129,4 +153,4 @@ R53 原标准保持：20笔/20000点、512×342实际蒙版采样、20ms连续10
 
 ## 尚未关闭
 
-末版修复后的六工程及完整隔离重跑、剩余旧UI合同判定、HTTP服务与原生文件对话框完整链路、真实照片/DPI产物/硬件不足项。首轮及52项复验已完成但不代表这些缺口关闭；任何缺项均保持 FAIL/PARTIAL/UNVERIFIED，不宣称全仓通过。
+三轮完整回归已完成；剩余旧UI合同判定、共享宿主分隔栏/文件锁时序、HTTP服务与原生文件对话框完整链路、真实照片/DPI产物/硬件不足项仍未关闭。52项复验通过不代表所有缺口关闭；任何缺项均保持 FAIL/PARTIAL/UNVERIFIED，不宣称全仓通过。
