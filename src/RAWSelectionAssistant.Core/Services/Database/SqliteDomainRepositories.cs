@@ -95,6 +95,27 @@ public sealed partial class SqliteProjectRepository(IPixelTartDatabase database)
             while (await inputReader.ReadAsync(cancellationToken).ConfigureAwait(false))
                 if (byId.TryGetValue(Guid.Parse(inputReader.GetString(0)), out var project)) project.SelectionInputs.Add(inputReader.GetString(1));
         }
+        // A locked album can contain distinct images named FRAME.tif. Only the local
+        // collection workflow de-duplicates normalized names and numeric identifiers.
+        var normalizer = new FileNameNormalizer();
+        var keys = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var project in projects)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            if (project.SourceOnlineSelectionProjectId.HasValue || project.SelectionInputs.Count == 0)
+            {
+                project.SelectionCount = project.SelectionInputs.Count;
+                continue;
+            }
+            keys.Clear();
+            foreach (var input in project.SelectionInputs)
+            {
+                var name = normalizer.Normalize(input);
+                if (name.NumericId.Length != 0) keys.Add("I:" + name.NumericId);
+                else if (name.ComparisonName.Length != 0) keys.Add("N:" + name.ComparisonName);
+            }
+            project.SelectionCount = keys.Count;
+        }
         return projects;
     }
 

@@ -8,6 +8,23 @@ namespace RAWSelectionAssistant.Tests;
 public sealed class ProjectHistoryReadTests
 {
     [TestMethod]
+    public async Task ReopenCountsDistinctLocalNumbersButRetainsTwoSameNameOnlineImages()
+    {
+        using var temp = new TempDirectory();
+        var db = new PixelTartDatabase(temp.Combine("counts.db"));
+        Assert.IsTrue((await new DatabaseMigrator(db, new DatabaseBackupService(db, temp.Combine("backups"))).MigrateAsync()).Success);
+        var repo = new SqliteProjectRepository(db);
+        var online = new PhotoProjectRecord { Name = "Same", SourceOnlineSelectionProjectId = Guid.NewGuid(), SelectionInputs = ["FRAME.tif", "FRAME.tif"] };
+        var local = new PhotoProjectRecord { Name = "Same", SelectionInputs = ["DSC0001.jpg", "1.ARW", "Other.jpg", "other.tif"] };
+        await repo.UpsertAsync(online);
+        await repo.UpsertAsync(local);
+        var rows = await new SqliteProjectRepository(new PixelTartDatabase(db.DatabasePath)).ListAsync();
+        Assert.AreEqual(2, rows.Single(p => p.Id == online.Id).SelectionCount);
+        Assert.AreEqual(2, rows.Single(p => p.Id == local.Id).SelectionCount);
+        Assert.AreEqual(4, rows.Single(p => p.Id == local.Id).SelectionInputs.Count);
+    }
+
+    [TestMethod]
     public async Task SetHydrationPreservesProjectIdentityOrderingDuplicatesAndArchivedIsolation()
     {
         using var temp = new TempDirectory();
