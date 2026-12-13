@@ -46,6 +46,7 @@ public sealed class FileOperationExecutor(
     {
         var destination = item.DestinationPath;
         var created = false;
+        var committed = false;
         try
         {
             await SaveItemStateAsync(taskId, item, FileOperationItemState.Running, null, null, cancellationToken).ConfigureAwait(false);
@@ -70,29 +71,37 @@ public sealed class FileOperationExecutor(
                     throw new IOException(ErrorCodeCatalog.SourceChanged);
                 if (!string.Equals(sourceHash, await verification.ComputeSha256Async(item.SourcePath, cancellationToken).ConfigureAwait(false), StringComparison.OrdinalIgnoreCase))
                     throw new IOException(ErrorCodeCatalog.SourceChanged);
-                await SaveItemStateAsync(taskId, item, FileOperationItemState.Completed, destinationHash, null, cancellationToken).ConfigureAwait(false);
-                File.Delete(item.SourcePath);
-                await undoRepository.AppendAsync(new UndoJournalEntry(Guid.NewGuid(), taskId, item.Sequence, FileOperationType.Move, destination, item.SourcePath, originalSize, destinationHash, "destination unchanged; original path absent", UndoJournalState.Pending, DateTimeOffset.UtcNow), cancellationToken).ConfigureAwait(false);
             }
-            else
-            {
-                await SaveItemStateAsync(taskId, item, FileOperationItemState.Completed, destinationHash, null, cancellationToken).ConfigureAwait(false);
-                await undoRepository.AppendAsync(new UndoJournalEntry(Guid.NewGuid(), taskId, item.Sequence, FileOperationType.DeleteCreatedOutput, item.SourcePath, destination, originalSize, destinationHash, "output created by task and unchanged", UndoJournalState.Pending, DateTimeOffset.UtcNow), cancellationToken).ConfigureAwait(false);
-            }
+
+            // Commit one verified output at a time. A late cancellation must never
+            // delete the last copy, or interrupt its undo and completion records.
+            cancellationToken.ThrowIfCancellationRequested();
+            committed = true;
+            var move = item.OperationType == FileOperationType.Move;
+            var entry = new UndoJournalEntry(Guid.NewGuid(), taskId, item.Sequence,
+                move ? FileOperationType.Move : FileOperationType.DeleteCreatedOutput,
+                move ? destination : item.SourcePath, move ? item.SourcePath : destination,
+                originalSize, destinationHash,
+                move ? "destination unchanged; original path absent" : "output created by task and unchanged",
+                UndoJournalState.Pending, DateTimeOffset.UtcNow);
+            await undoRepository.AppendAsync(entry, CancellationToken.None).ConfigureAwait(false);
+            if (move) File.Delete(item.SourcePath);
+            await SaveItemStateAsync(taskId, item, FileOperationItemState.Completed, destinationHash, null, CancellationToken.None).ConfigureAwait(false);
             return new(item.Id, FileOperationItemState.Completed, destination, originalSize, destinationHash, null, null);
         }
         catch (OperationCanceledException)
         {
-            if (created) TryDeleteTaskOutput(destination);
+            if (created && !committed) TryDeleteTaskOutput(destination);
             await SaveItemStateAsync(taskId, item, FileOperationItemState.Cancelled, null, ErrorCodeCatalog.CancelledByUser, CancellationToken.None).ConfigureAwait(false);
             throw;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException)
         {
-            if (created && File.Exists(item.SourcePath)) TryDeleteTaskOutput(destination);
+            if (created && !committed && File.Exists(item.SourcePath)) TryDeleteTaskOutput(destination);
             var code = Map(ex);
-            await SaveItemStateAsync(taskId, item, FileOperationItemState.Failed, null, code, CancellationToken.None).ConfigureAwait(false);
-            return new(item.Id, FileOperationItemState.Failed, created && File.Exists(destination) ? destination : null, 0, null, code, ex.Message);
+            var state = committed ? FileOperationItemState.NeedsAttention : FileOperationItemState.Failed;
+            await SaveItemStateAsync(taskId, item, state, null, code, CancellationToken.None).ConfigureAwait(false);
+            return new(item.Id, state, created && File.Exists(destination) ? destination : null, 0, null, code, ex.Message);
         }
     }
 
