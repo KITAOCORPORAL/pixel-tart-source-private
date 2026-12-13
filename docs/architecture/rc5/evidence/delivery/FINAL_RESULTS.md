@@ -42,6 +42,8 @@ RELEASE03_WORKFLOW06*.json、middle/RELEASE03_WORKFLOW06_CAPTURE.json、RELEASE0
 
 额外busy-close已另在独立临时副本实跑：送选生成期间两次观察到实际OutputBusy提示且窗口保留，后台两输出摘要正确，后续模态框UIA衔接受阻，计PARTIAL；TIFF组未可靠捕获点击时仍在途，计UNVERIFIED。全部实验实例安全正常消息退出、无强杀，未改workflow06。详见BUSY_CLOSE_RESULTS.md/json；不把这些边界提升为完整PASS。真实Chrome/手机及边界场景窗口级别仍保留未验。
 
+一次原生方法改进补验已另见BUSY_NATIVE_SUPPLEMENT.md/json：TIFF在未完成stage文件写入199,959字节时QPC记录并向预核主窗WM_CLOSE，实际OutputBusy提示/窗口存活，新增TIFF保护PARTIAL；送选同样PARTIAL。两组IDOK=1无法消除提示，完整继续仍BLOCKED；安全正常消息退出无强杀。原实验记录不改写，本次不再重试。
+
 ---
 
 ## 正式第二版：workflow04（历史证据）

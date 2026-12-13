@@ -1,0 +1,101 @@
+{
+  "sourceCommit": "ef460de5740f22be916b6eda9e546b7580823d39",
+  "exeSha256": "f192386df6c65784937e23dd0b46c4ac768cd2560aa43a97c24a5e73c4e91fb2",
+  "methodRevision": "native observer once, no UIA inventory during MessageBox, IDOK=1",
+  "cases": [
+    {
+      "case": "busy-selection-native01",
+      "attempt": {
+        "status": "BLOCKED",
+        "outputBusyMessageObserved": true,
+        "outputCompletedAfterDismiss": false,
+        "error": "TimeoutException: owned busy message dismissed",
+        "forcedKill": false
+      },
+      "busyMessage": {
+        "ownedPid": 40940,
+        "title": "光镜未关闭",
+        "texts": [
+          "确定",
+          "正在读取照片、送选或导出，请待任务结束后再关闭。"
+        ],
+        "windowStillAlive": true
+      },
+      "unfinishedOutputTrigger": null,
+      "newCompletedHashedOutputs": [
+        {
+          "outputHash": "0CB04AC3D83A16E984DAA39AC8D91D3080FD49068E56FBA84DA3E37E6ED82C43",
+          "receiptCompletedAt": "2026-12-13T18:51:27.1889735+00:00",
+          "hashValid": true
+        },
+        {
+          "outputHash": "F0EF1AED62F3722526DB0242E11B05EA50D43DF8223604397EA20F3A9CCAA6EF",
+          "receiptCompletedAt": "2026-12-13T18:51:26.4217513+00:00",
+          "hashValid": true
+        }
+      ],
+      "cleanup": {
+        "owned": true,
+        "desktopNonInput": true,
+        "dialogTitles": [
+          "光镜未关闭"
+        ],
+        "normalCloseMessagesOnly": true,
+        "processExited": true,
+        "exitCode": null,
+        "forcedKill": false
+      },
+      "exitLogObserved": true,
+      "protectionObservation": "PARTIAL",
+      "fullContinueFlow": "BLOCKED"
+    },
+    {
+      "case": "busy-tiff-native01",
+      "attempt": {
+        "status": "BLOCKED",
+        "outputBusyMessageObserved": true,
+        "outputCompletedAfterDismiss": false,
+        "error": "TimeoutException: owned busy message dismissed",
+        "forcedKill": false
+      },
+      "busyMessage": {
+        "ownedPid": 43036,
+        "title": "光镜未关闭",
+        "texts": [
+          "确定",
+          "正在读取照片、送选或导出，请待任务结束后再关闭。"
+        ],
+        "windowStillAlive": true
+      },
+      "unfinishedOutputTrigger": {
+        "ownedPid": 43036,
+        "relativeFile": "..kitao-stage-a3cdb7a5005c464b9ba91f2cd074008c.tmp.51f820a17bf5433d9e55deaa7b435139.tmp",
+        "bytes": 199959,
+        "qpcTicks": 4602660123661,
+        "qpcFrequency": 10000000,
+        "completedReceiptAbsent": true
+      },
+      "newCompletedHashedOutputs": [
+        {
+          "outputHash": "F0EF1AED62F3722526DB0242E11B05EA50D43DF8223604397EA20F3A9CCAA6EF",
+          "receiptCompletedAt": "2026-12-13T18:52:10.954773+00:00",
+          "hashValid": true
+        }
+      ],
+      "cleanup": {
+        "owned": true,
+        "desktopNonInput": true,
+        "dialogTitles": [
+          "光镜未关闭"
+        ],
+        "normalCloseMessagesOnly": true,
+        "processExited": true,
+        "exitCode": null,
+        "forcedKill": false
+      },
+      "exitLogObserved": true,
+      "protectionObservation": "PARTIAL",
+      "fullContinueFlow": "BLOCKED"
+    }
+  ]
+}
