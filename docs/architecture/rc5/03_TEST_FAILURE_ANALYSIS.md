@@ -1,6 +1,32 @@
 # RC5 测试失败治理
 
-当前状态：**PARTIAL**。前四轮均完整执行六工程常规全量、完整隔离WPF、原52项与R53补验。最近已完成冻结版本 `0b66dbb410fa6f7751cd007fea1a64e236a963a2`；第五轮 `70b59411ce74b2f0da855d9b1bb18d552c5c412f` 已启动，未完成前不把它当最终通过。仍有失败。首轮环境错误另记FAIL，所有原成绩保留。
+当前状态：**PARTIAL**。五轮均完整执行六工程常规全量、完整隔离WPF、原52项与R53补验。最终已验产品和测试 `70b59411ce74b2f0da855d9b1bb18d552c5c412f`；仍有真实失败与未运行项，不能宣称全仓通过。首轮环境错误另记FAIL，所有原成绩保留。
+
+## 第五轮最终结果（final05）
+
+构建回执 `2026-12-13T20:07:06.1490623Z`。普通Windows x64 Release，无诊断功能常量，新大磁盘目录。首次启动在任何测试执行前发现另一个构建短暂生成的WPF临时csproj，dirty门禁正常拒绝；未放宽检查，原空根保留为pre-run-guard。待主树构建全部结束、src/tests clean后，复核本轮程序集SHA并用Run继续。此后完整/专项结束前受测产品与测试保持冻结。
+
+|工程|PASS|FAIL|NotExecuted|
+|---|---:|---:|---:|
+|DocumentPrototype|1|0|0|
+|ModularHarness|14|0|0|
+|NativeAcceptance|19|0|1|
+|DPI|74|17|0|
+|Core|1869|16|24|
+|WPF 常规完整|1895|85|66|
+|六工程合计|3872|118|91|
+
+4081条，对第四轮只新增7项TaskCenter回归且全部PASS，3865原PASS/118原FAIL/91原未运行全部保持，无新增退步。对RC4是54新增全PASS、49旧FAIL→PASS、117旧FAIL保持、1旧PASS→FAIL（splitter），原用例0缺失。[summary.json](evidence/tests/final05/summary.json)、[vs-final04.tsv](evidence/tests/final05/vs-final04.tsv)、[vs-rc4.tsv](evidence/tests/final05/vs-rc4.tsv)。
+
+隔离完整WPF **1913 PASS /67 FAIL /66 NotExecuted =2046**，与常规WPF多重集合精确一致0漏0多。19普通FAIL→隔离PASS、1普通PASS→隔离FAIL仍为Photographer的a.png清理占用；splitter两套全量仍FAIL。二者新testhost独立原条件2/2 PASS，全量原FAIL不改。67个隔离FAIL与第四版完全同身份/结果，未因新增重试入口修复而增加。
+
+`TaskCenterRecoveryOrderTests` **7/7** 在普通全量、治理main及独立新testhost均PASS，验证终态历史排序、最新取消项重试入口、运行任务排序与操作可达性等原断言。[task-center-independent.tsv](evidence/tests/final05/task-center-independent.tsv)。P0 `FilePublicationSafetyTests`6项、`MatchedCopyRecoveryTests`10项在Core全量和独立专项都PASS；[p0-independent.tsv](evidence/tests/final05/p0-independent.tsv)。独立WPF专项共9PASS（TaskCenter7+splitter+Photographer），不把重复运行加入全仓去重总数。
+
+原52项52/52 PASS、R53原标准2/2 PASS、company完整App5/5 PASS。收藏/已用标记前两阶段通过、第三重开导出失败，HTTP六阶段缺服务/前置确认未通过，DPI17真实产物缺失仍FAIL，91门禁未运行仍非通过。全部逐条清单：[candidate-failures.tsv](evidence/tests/final05/candidate-failures.tsv)、[governed-wpf.tsv](evidence/tests/final05/governed-wpf.tsv)、[supplements.tsv](evidence/tests/final05/supplements.tsv)。
+
+40份 [environment.json](evidence/tests/final05/environment.json) 继续证明普通/main/私人输入组CMS absent，合成CMS配置专用根，人工门禁false、无endpoint、无natural衍生输出目录。没有OS文件追踪，不把配置回执当文件系统审计。所有输入和画质条件、时间阈值及资源门禁未放宽。
+
+普通WPF658.7秒，治理main616.0秒；仅测试套件耗时，不作产品加速结论。R53调度首帧188.1259ms、复杂20k点蒙版349.3328ms，均maxConcurrency1、最终99，仍用原1000ms预算；[r53-original-standard.json](evidence/tests/final05/r53-original-standard.json)。
 
 ## 第四轮结果（final04）
 
@@ -175,4 +201,4 @@ R53 原标准保持：20笔/20000点、512×342实际蒙版采样、20ms连续10
 
 ## 尚未关闭
 
-三轮完整回归已完成；剩余旧UI合同判定、共享宿主分隔栏/文件锁时序、HTTP服务与原生文件对话框完整链路、真实照片/DPI产物/硬件不足项仍未关闭。52项复验通过不代表所有缺口关闭；任何缺项均保持 FAIL/PARTIAL/UNVERIFIED，不宣称全仓通过。
+五轮完整回归已完成；剩余旧UI合同判定、共享宿主分隔栏/文件锁时序、HTTP服务与原生文件对话框完整链路、真实照片/DPI产物/硬件不足项仍未关闭。52项复验通过不代表所有缺口关闭；任何缺项均保持 FAIL/PARTIAL/UNVERIFIED，不宣称全仓通过。
