@@ -206,14 +206,9 @@ public sealed class RuntimeCorrectionWpfTests
         var projectId=Guid.NewGuid();var projects=new RAWSelectionAssistant.Core.Services.Database.SqliteProjectRepository(product);
         await projects.UpsertAsync(new RAWSelectionAssistant.Core.Models.PhotoProjectRecord{Id=projectId,Name="独立画布关闭项目"});
         var choices=await page.ViewModel.CanvasProjectsAsync();Assert.IsTrue(choices.Any(p=>p.Id==projectId),"Canvas uses the migrated fixture database, not AppDataPaths/default database.");
-        var owner = new Window { Width = 1180, Height = 720, ShowInTaskbar = false, ShowActivated = false, Left = -32000 };
-        // Exercise the actual closing handler and saved canvas against a real HWND.
-        // Keep the page disconnected: the suite's process-wide Application belongs to
-        // another STA, and page Unloaded has a separate shell/Application dependency.
-        var handler = (System.ComponentModel.CancelEventHandler)Delegate.CreateDelegate(
-            typeof(System.ComponentModel.CancelEventHandler), page,
-            typeof(AssetLibraryPage).GetMethod("CanvasOwnerClosing", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!);
-        owner.Closing += handler;
+        var owner = new MainWindow { Width = 1180, Height = 720, ShowInTaskbar = false, ShowActivated = false, Left = -32000 };
+        var host = (ContentControl)owner.FindName("AssetLibraryWorkspace");
+        host.Content = page;
         var closed = false;
         Exception? unhandled = null;
         System.Windows.Threading.DispatcherUnhandledExceptionEventHandler capture = (_, e) => { unhandled = e.Exception; e.Handled = true; };
@@ -225,12 +220,25 @@ public sealed class RuntimeCorrectionWpfTests
             await page.ShowCanvasAsync(new RAWSelectionAssistant.Core.Services.FreeCanvas.CanvasDocument());
             Assert.IsTrue(await page.ActiveCanvas!.FlushAsync());
             owner.Close(); owner.Close();
+            var closing = owner.PendingClose;
+            Assert.IsNotNull(closing, "Root OnClosing must queue the asynchronous coordinator.");
+            Assert.AreSame(closing, owner.PendingClose, "Repeated closes coalesce into the same attempt.");
             Assert.IsFalse(closed, "Closing must leave the initial WPF Closing stack before retrying.");
-            for (var i = 0; !closed && unhandled is null && i < 100; i++) await Task.Delay(20);
+            await closing.WaitAsync(TimeSpan.FromSeconds(10));
             Assert.IsNull(unhandled, unhandled?.ToString());
             Assert.IsTrue(closed, "A saved canvas must allow the owner to close without prompting or crashing.");
+            Assert.AreEqual("Closed", owner.ClosePhase);
         }
-        finally { owner.Dispatcher.UnhandledException -= capture; owner.Closing -= handler; }
+        finally
+        {
+            owner.Dispatcher.UnhandledException -= capture;
+            if (!closed)
+            {
+                host.Content = null;
+                owner.Close();
+                if (owner.PendingClose is { } cleanup) await cleanup.WaitAsync(TimeSpan.FromSeconds(10));
+            }
+        }
     });
 
     // permanently ends the process-wide WPF lifecycle and poisons later tests.

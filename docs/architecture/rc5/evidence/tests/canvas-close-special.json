@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "source": "RC5 shared working tree before final candidate freeze",
+  "configuration": "Release; no diagnostic feature constants; isolated synthetic fixture",
+  "passed": 1,
+  "failed": 0,
+  "skipped": 0,
+  "artifact": "canvas-close01/run.trx",
+  "cause": "Legacy reflection expected removed AssetLibraryPage.CanvasOwnerClosing; root MainWindow.OnClosing now owns lifecycle.",
+  "preserved_assertions": ["actual HWND", "saved canvas", "close leaves original Closing stack", "two requests share pending task", "no dispatcher exception", "owner actually closes", "final ClosePhase Closed"],
+  "product_changes": false,
+  "limitations": ["Controlled test host is not normal candidate EXE manual acceptance."]
+}
