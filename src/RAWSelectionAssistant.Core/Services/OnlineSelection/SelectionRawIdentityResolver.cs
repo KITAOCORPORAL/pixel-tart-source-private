@@ -21,6 +21,10 @@ public static class SelectionRawIdentityResolver
         await using var metadata = new FileStream(sidecar, FileMode.Open, FileAccess.Read, FileShare.Read);
         var receipt = await JsonSerializer.DeserializeAsync<StudioExportReceipt>(metadata, cancellationToken: token)
             .ConfigureAwait(false) ?? throw new InvalidDataException("送选回执无效。");
+        // Ordinary exported photographs may also have an export receipt. They are valid imports,
+        // but cannot establish a frozen selection RAW relationship on their own.
+        if (asset.RawSource is null && receipt.SelectionVersion is null &&
+            receipt.SelectionWorkflowProjectId is null && receipt.StudioTargetId is null) return null;
         if (project.WorkflowProjectId is not Guid workflow || workflow == Guid.Empty ||
             receipt.SelectionWorkflowProjectId != workflow || receipt.StudioTargetId is not Guid target ||
             receipt.SelectionVersion is not {} version || receipt.CompletionState != "Completed" ||

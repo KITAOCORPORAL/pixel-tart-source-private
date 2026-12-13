@@ -11,6 +11,18 @@ namespace RAWSelectionAssistant.Tests;
 public sealed class SelectionRawIdentityTests
 {
     [TestMethod]
+    public async Task OrdinaryExportReceipt_AllowsImportWithoutInventingRawIdentity()
+    {
+        using var f=new Fixture();var path=await f.FileAsync("ordinary.tif",[8]);
+        var receipt=new StudioExportReceipt(Guid.NewGuid(),null,null,new string('a',64),Guid.NewGuid(),1,"ordinary",path,new string('b',64),default);
+        await File.WriteAllTextAsync(path+".kitao-export.json",JsonSerializer.Serialize(receipt));
+        var asset=new SelectionAsset(Guid.NewGuid(),f.Project.Id,"ordinary.tif",path,null,default,0,false,default,default);
+        Assert.IsNull(await SelectionRawIdentityResolver.ReadIdentityAsync(f.Project,asset));
+        var matches=await SelectionRawIdentityResolver.ResolveAsync(f.Project,f.Result(asset),[asset],[]);
+        Assert.AreEqual(SelectionRawMatchStatus.NotFound,matches.Single().Status);
+    }
+
+    [TestMethod]
     public async Task SameNameReverseOrder_UsesFrozenContent_ArchiveContainsNoPaths()
     {
         using var f = new Fixture();
