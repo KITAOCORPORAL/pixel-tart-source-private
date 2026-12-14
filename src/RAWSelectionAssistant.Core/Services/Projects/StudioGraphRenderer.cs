@@ -14,7 +14,7 @@ public static class StudioGraphRenderer
     public static HighBitDepthImageBuffer Render(HighBitDepthImageBuffer source,ColorAdjustmentStack stack,
         Func<HighBitDepthImageBuffer,ColorAdjustmentStackNode,HighBitDepthImageBuffer> effect,CancellationToken token=default,
         FilmTileCoordinates? tile=null,Func<int,int,(double X,double Y)>? sourceCoordinate=null,
-        IReadOnlyDictionary<Guid,Func<double,double,double>>? masks=null,Action<Guid,HighBitDepthImageBuffer,HighBitDepthImageBuffer>? diagnostics=null,GraphInteractiveCache? interactiveCache=null,string? interactiveContext=null)
+        IReadOnlyDictionary<Guid,Func<double,double,double>>? masks=null,Action<Guid,HighBitDepthImageBuffer,HighBitDepthImageBuffer>? diagnostics=null,GraphInteractiveCache? interactiveCache=null,string? interactiveContext=null,string? interactiveDependencies=null)
     {
         using var allocation=GraphPixelAllocation.EnterIfNeeded();
         stack=stack.Normalize();var graph=stack.Graph??throw new ArgumentException("Graph missing");
@@ -27,8 +27,8 @@ public static class StudioGraphRenderer
         var incoming=route.ToDictionary(id=>id,id=>graph.Edges.Where(e=>e.To==id).OrderBy(e=>e.Input=="base"?0:1).ToArray());
         var remaining=graph.Edges.Where(e=>active.Contains(e.To)||e.To==StudioNodeGraph.Output).GroupBy(e=>e.From).ToDictionary(g=>g.Key,g=>g.Count());
         var cache=new Dictionary<Guid,HighBitDepthImageBuffer>{{StudioNodeGraph.Source,source}};
-        var useInteractiveCache=interactiveCache is not null&&interactiveContext is not null&&Math.Max(source.Width,source.Height)<=800&&diagnostics is null;
-        var cacheContext=useInteractiveCache?System.Text.Json.JsonSerializer.Serialize(new{interactiveContext,source.Width,source.Height,source.Orientation,source.WorkingColorSpace,tile}):"";
+        var useInteractiveCache=interactiveCache is not null&&interactiveContext is not null&&Math.Max(source.Width,source.Height)<=800&&diagnostics is null&&((sourceCoordinate is null&&(masks is null||masks.Count==0))||interactiveDependencies is not null);
+        var cacheContext=useInteractiveCache?System.Text.Json.JsonSerializer.Serialize(new{interactiveContext,interactiveDependencies,stack.ProcessingVersion,stack.WorkingSpace,source.SourceBitDepth,source.Width,source.Height,source.Orientation,source.WorkingColorSpace,tile}):"";
         var signatures=new Dictionary<Guid,string>{{StudioNodeGraph.Source,cacheContext}};var cacheGeneration=useInteractiveCache?interactiveCache!.Generation:0;
         try
         {
