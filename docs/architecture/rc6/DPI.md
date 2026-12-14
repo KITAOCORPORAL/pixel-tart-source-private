@@ -20,8 +20,10 @@
 
 生产器正常目录为该 RC6 工作树 `artifacts/current-run-visual`；独立补充及应用位于外层 `artifacts/gj-rc6/dpi-frozen-c74f684e`。后续新包须保留本轮目录及摘要，在全新目录重跑。当前报告只描述第一包，不代表修复后第二包已验证。
 
-## 第二包准备记录
+## 第二包：da9c74eb
 
 第二候选源码 `da9c74eb6ed371115d75d21ec159b025efc4a034`。第一轮全仓 DPI 的 `run.json` 确认退出0之后，将旧目录移至 `artifacts/current-run-visual-release01`。移动前按原绝对路径读取并核验，移动后复核5446个文件的相对位置、长度及 SHA-256，0差异，见[备份记录](evidence/dpi-release01-backup.json)。第一清单原字节保留，内含旧绝对路径应按该映射到备份目录查看。
 
-第二独立 UiReview 构建0错误、6警告；[175%补充](evidence/dpi-release02-175-summary.json) 8/8通过，物理屏幕仍未手测。第二主106图正在全新 `artifacts/current-run-visual` 生成，完成后再独立运行91项DPI测试；不以第一包图像填补第二包结果。
+第二独立 UiReview 构建0错误、6警告；[175%补充](evidence/dpi-release02-175-summary.json) 8/8通过，物理屏幕仍未手测。[第二主106图](evidence/dpi-release02-summary.json)在全新 `artifacts/current-run-visual` 全部生成，逐图重新读取 SHA-256、元数据及退出回执通过，合成原片摘要保持一致。随后整个 DPI 测试工程独立重跑，[91/91通过、0失败/未运行](evidence/dpi-release02-tests.json)。32张 DPI 各四档8张完整，6种图库分辨率完整；没有以第一包图像填补第二包结果。
+
+第二包同样保留17张启发式重叠提示，日历各档及175%仍各9项。原合同检查的溢出、零尺寸、文字裁剪和意外白面为0。已查看第二包四档工作台联系图及175%八状态联系图，无明显画面比例或布局退步。完整截图留本机第二 UiReview 构建目录的 `formal-main-contact.png`、`formal-175-contact.png` 及工作树 current-run-visual 原图，未上传私有内容。第二正式候选包核心的独立异常进程恢复也8/8通过，见[恢复报告](01_RECOVERY.md)。
