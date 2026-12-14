@@ -1,0 +1,142 @@
+{
+  "preparation": {
+    "productSource": "d682de87f7ec42b19043eabb75cc80a892d57f9e",
+    "productBinarySource": "tests03/build/bin/RAWSelectionAssistant.WpfTests/release",
+    "originalSymbolsPresent": [],
+    "changes": "Copied tests only; statement line breaks, console markers, same STA helper and direct invocation; no original assertion or product modification",
+    "originalTestSourceSha256": {
+      "R53HomeSceneWorkspaceTests": "efb9e496094501148216423f4f40e2b7ae65d585d9f83e8087190ea60b3fa4c4",
+      "R54DevelopedStageTests": "8b5d9f1875cf367892fa47fcd7af9bf3c1d5a6ab76a8d75d16fce76d28540393"
+    }
+  },
+  "binarySha256": {
+    "KitaoPhotoSelector.dll": "a151c007573ea7b1e7bbdf39aee43692eacddc726bd921ade143e36e5c33363c",
+    "RAWSelectionAssistant.Core.dll": "2b24989f6d1f0d30f8d931b598d7d628a05717ffeecf00220e51aa2090fb1449",
+    "PixelTart.Modules.AssetLibrary.dll": "79157828174cee9342474b415581f5cff7fa59317bbc2ea69e95d3d6ad4645e3"
+  },
+  "method": "Same original test bodies copied, statement newlines, Console/FirstChance markers only, same STA and resource helper. Existing tests03 product DLLs referenced unchanged. Assertions retained; direct invocation not MSTest runner. Portable PDB only on copied test assembly; no solution/product rebuild.",
+  "runs": [
+    {
+      "relativeRun": "scene",
+      "case": "scene",
+      "exitCode": 1,
+      "seconds": 0.7837136,
+      "sourceCommit": "d682de87f7ec42b19043eabb75cc80a892d57f9e",
+      "isolatedRuntime": true,
+      "privateNonInputDesktop": true,
+      "productUnchanged": true,
+      "originalFullFailPreserved": true,
+      "limitation": "Initial launcher exited 1 but did not capture child stdout; not used for attribution.",
+      "rawSha256": "5dc8d93772ab28888e83700c215a8804c59c9c9522300a499c7bc3258a439738"
+    },
+    {
+      "relativeRun": "scene-0621e0",
+      "case": "scene",
+      "exitCode": 1,
+      "seconds": 0.8240248,
+      "sourceCommit": "d682de87f7ec42b19043eabb75cc80a892d57f9e",
+      "isolatedRuntime": true,
+      "privateNonInputDesktop": true,
+      "productUnchanged": true,
+      "originalFullFailPreserved": true,
+      "rawSha256": "2a911393bda3bb4626d35bc1d353f6dd82a0f62fb746b3c6cd814bdfd367babd",
+      "nreLine": "41",
+      "markers": [
+        {
+          "active": true,
+          "definition": true,
+          "scene": false,
+          "CanEditSceneExposure": false,
+          "RawLocalEditing": true,
+          "StatusText": "原尺寸管线预览完成；即时胶片为创作近似，非相纸标定"
+        }
+      ]
+    },
+    {
+      "relativeRun": "stage-c3f28d",
+      "case": "stage",
+      "exitCode": 1,
+      "seconds": 2.6465971,
+      "sourceCommit": "d682de87f7ec42b19043eabb75cc80a892d57f9e",
+      "isolatedRuntime": true,
+      "privateNonInputDesktop": true,
+      "productUnchanged": true,
+      "originalFullFailPreserved": true,
+      "rawSha256": "7d46e109536f49ba8ce3b58a7e7de74f007ac81e9ffeadacba7fc4a2b2c7d305",
+      "nreLine": "167",
+      "markers": [
+        {
+          "stage": true,
+          "IsLightPrintLocked": true,
+          "IsLoading": false,
+          "active": true,
+          "LightPrintStatus": "显影完成 · 已锁定；可在调整页编辑画面窗口。"
+        },
+        {
+          "light": true
+        },
+        {
+          "before": false,
+          "visible": false,
+          "IsLightPrintLocked": true
+        },
+        {
+          "before": false,
+          "visible": false,
+          "IsLightPrintLocked": false,
+          "IsLoading": false,
+          "IsInstantGenerating": false
+        },
+        {
+          "stage": false,
+          "IsLightPrintLocked": false,
+          "IsLoading": false,
+          "active": true,
+          "LightPrintStatus": "从原图重新拍摄 · 旧变体保留；显影后生成新变体。"
+        }
+      ]
+    },
+    {
+      "relativeRun": "stage-eca2d2",
+      "case": "stage",
+      "exitCode": 1,
+      "seconds": 2.7868391,
+      "sourceCommit": "d682de87f7ec42b19043eabb75cc80a892d57f9e",
+      "isolatedRuntime": true,
+      "privateNonInputDesktop": true,
+      "productUnchanged": true,
+      "originalFullFailPreserved": true,
+      "rawSha256": "b9e838e45425a4d2170d4bbf82b7d8afe84161a78b05472671a730cab8d1a63c",
+      "nreLine": "164",
+      "markers": [
+        {
+          "stage": true,
+          "IsLightPrintLocked": true,
+          "IsLoading": false,
+          "active": true,
+          "LightPrintStatus": "显影完成 · 已锁定；可在调整页编辑画面窗口。"
+        },
+        {
+          "light": true
+        },
+        {
+          "stage": false,
+          "IsLightPrintLocked": false,
+          "IsLoading": false,
+          "active": true,
+          "LightPrintStatus": "从原图重新拍摄 · 旧变体保留；显影后生成新变体。"
+        }
+      ]
+    }
+  ],
+  "globalFullResultsUnchanged": "4114 total /3926 Passed /97 Failed /91 NotExecuted",
+  "initialBuildFailure": "Missing System.Xml.Linq in copied helper fixed before run; first build log preserved locally.",
+  "assertionsRelaxed": false,
+  "originalFilesChanged": false,
+  "lineScope": "Probe copy line numbers map to same statements in original compressed Scene line17 /Stage line22. Stage second run adds 3 marker lines; failure164 becomes167.",
+  "normalizedSourceProof": {
+    "R53HomeSceneWorkspaceTests": true,
+    "R54DevelopedStageTests": true
+  },
+  "normalizedSourceProofMethod": "Remove instrumentation Console MARK statements, then compare complete original and copied test sources ignoring whitespace; both equal. All original assertions preserved."
+}

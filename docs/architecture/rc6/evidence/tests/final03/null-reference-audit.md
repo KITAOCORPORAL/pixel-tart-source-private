@@ -1,5 +1,7 @@
 # 第三包两个空引用的只读诊断
 
+> 本文为运行前只读分析，后续带portable PDB的测试副本已独立运行，实际确认Scene首个Mask解引用及Stage取消重拍后的Stage解引用。完整更新见[主报告](../../../07_TEST_RESULTS.md)与[脱敏运行回执](nre-repro/results.json)。原TRX无行号的限制仍真实，不能用后续副本行号改写原TRX。
+
 日期2026-12-14；源d682de87f7ec42b19043eabb75cc80a892d57f9e。来源`tests03/full/RAWSelectionAssistant.WpfTests/run.trx`，SHA256 `d26bdaaf136bf768314e0c33467bc64fb5424e3cb475d53fa7990df86e218400`。对应run.json过滤为空、1277.575秒、退出1；只读原TRX及源码，未启动UI或新测试，未改变测试成绩。以下栈去掉机器绝对路径。
 
 ## 原始栈实际能定位什么

@@ -48,6 +48,13 @@
 
 两项空引用原TRX均只给异步测试 `MoveNext()`，**没有测试源码行号或产品调用帧**，不能写成产品某行已确认崩溃。Scene测试的源码在普通Release关闭 `WHOLE_APP_DIAGNOSTIC` 场景曝光setter后直接解引用 `SceneExposure!.Mask`，有强证据属于测试配置与门禁不匹配；其后蒙版/保存断言仍需在正确条件下保留并验证。Stage测试的私有 `developedSummary` 字段当前仍存在，不能草率称反射字段已退役；可疑点为切换/重拍取消后无前置断言的 `graph.Stage!.VariantId`，尚未确定具体语句。二者RC5→RC6均Failed→Failed，相关测试、场景门禁和摘要产品文件在这两个源码提交间无差异，仅能证明历史已有，**不等于已证明测试整体失效或可删除**。[栈、源码位置与修复建议](evidence/tests/final03/null-reference-audit.md)。本次没有启动UI、改产品或重跑测试，FAIL计数不变。
 
+**后续独立带行号取证已执行，更新上述未定位结论，原FAIL保留。** 第三包普通Release刻意不生成PDB；新专用目录只复制测试与STA helper，加换行/Console状态，不更改任何原断言，直接引用tests03现有产品组件，测试副本单独生成portable PDB。每方法单进程、独立非输入桌面、专用运行根及合成输入；没有用户库、浏览器或桌面输入，也未重编产品/完整solution。此为诊断副本直接调用，不冒充MSTest全量复跑。[脱敏原始日志与绑定](evidence/tests/final03/nre-repro/results.json)。
+
+- **Scene实际NRE**位于副本41行（原压缩17行）的`SceneExposure!.Mask`。当时ActiveTarget/RawDefinition均存在、RawLocalEditing=true、CanEditSceneExposure=false、SceneExposure不存在，证实Release诊断门禁与测试期望不匹配。前置RAW创建已成功，不是缺样本。保留完整诊断功能断言，同时另测普通Release禁止修改的契约；不得为提高分数直接开放研究功能。
+- **Stage实际NRE**位于取消重拍后读取`graph.Stage!.VariantId`（首副本164行，追加状态标记后167行；原压缩22行）。切回显影版本后Stage存在且Locked=true，摘要/反射及非法版本断言此前均已通过。两次独立运行都在取消后Stage=null、Locked=false、Loading=false；第二次进一步确认重拍前及取消前previewVisible=false、beforeDraft不存在。源码隐藏页直接跳过预览，`CancelLightPrintTask(true)`又只在有beforeDraft时清reshoot，导致无快照的隐藏页取消没有恢复锁定。这是可复现的隐藏命令状态机边界；**尚非真实菜单/用户鼠标复现**，不能认作全部可见页都失败。建议取消重拍的标志恢复与像素快照恢复分开，在正确目标身份下恢复锁定；可见页和隐藏命令分别保留覆盖。
+
+Scene原调用复现1次、Stage原调用2次均FAIL。首次启动器未捕获子进程输出，退出1记录保留且不作归因，后续使用同隔离桌面的显式stdout文件捕获；没有省略为成功。产品3组件哈希保持、src/tests工作区无变更。诊断不改变最终 **3926/97/91**，建议尚未实施。
+
 蒙版/节点/恢复新增回归和原失败转通过需要按实际逐行列表核验，不能从功能名推定全产品完成。首包明确转通过的既有用例包括局部蒙版强度/锁/变体重开导出、RAW局部TIFF16、节点缩略图与工具匹配，以及原17个DPI证据失败。第三包新增33项均通过，包括元数据缓存对同长度来源替换的失效与显式SHA核验，不把新增通过抵消历史失败。
 
 ## DPI不是物理显示验收
