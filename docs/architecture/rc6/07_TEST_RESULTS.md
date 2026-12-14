@@ -1,15 +1,19 @@
 # RC6 全仓测试与逐行对照
 
-本报告以普通 Windows x64 Release 的六个工程全量TRX为口径；不以独立补验替换全量失败，不删除断言、缩减强度或合并多轮最好成绩。RC5依据 `70b59411ce74b2f0da855d9b1bb18d552c5c412f` 的4081行；首包由 `candidate.json` 绑定 `c74f684ea7e12d37907f2731048045b07917e66d`，第二包绑定 `da9c74eb6ed371115d75d21ec159b025efc4a034`，第三包绑定 `d682de87f7ec42b19043eabb75cc80a892d57f9e`，最终第四包绑定 `117c79ce34c0bf00c3658062fb7b71abf80da38b`。最终六工程全量：**4115项，3929通过、95失败、91未运行**。失败少于RC5，但全仓仍未通过。前三包全部记录保留，独立复验与专项结果只作并列说明。
+本报告以普通Windows x64 Release的六个工程全量TRX为口径；不以独立补验替换全量失败，不删除断言、缩减强度或合并多轮最好成绩。RC5依据 `70b59411ce74b2f0da855d9b1bb18d552c5c412f` 的4081行；首包绑定 `c74f684e`、第二包 `da9c74eb`、第三包 `d682de87`、第四包 `117c79ce`，最终第五包为 `ab0c8983d8c87851010f5ab9c61cf5d01846a5da`，完整SHA见各轮回执。最终六工程全量：**4126项，3938通过、97失败、91未运行**。比第四包多2项失败，少于RC5，但全仓仍未通过；前四包全部记录保留，专项只作并列说明。
 
-## 最终第四包及保留的前三轮
+## 最终第五包及保留的前四轮
 
 | 版本/工程 | 总计 | 通过 | 失败 | 未运行 |
 |---|---:|---:|---:|---:|
 | RC5最终六工程 |4081|3872|118|91|
 | RC6首包六工程 |4106|3912|103|91|
 | RC6第二包六工程 |4113|3920|102|91|
-| **RC6第四包六工程** |**4115**|**3929**|**95**|**91**|
+| **RC6第五包六工程** |**4126**|**3938**|**97**|**91**|
+| 第五包Core |1941|1900|17|24|
+| 第五包WPF |2059|1913|80|66|
+| 第五包DPI |91|91|0|0|
+| RC6第四包六工程 |4115|3929|95|91|
 | 第四包Core |1934|1894|16|24|
 | 第四包WPF |2055|1910|79|66|
 | 第四包DPI |91|91|0|0|
@@ -27,7 +31,11 @@
 | 首包ModularHarness |14|14|0|0|
 | 首包NativeAcceptance |20|19|0|1|
 
-最终第四包：RC5全部4081行均匹配，**缺项0**；新增34行全部通过。旧118失败中23转通过、95仍失败；旧3872通过全部保持，**无原通过转失败**；91未运行保持。相对第三包：新增长标题1项通过，Stage取消恢复与复杂蒙版预算2项失败转通过，无新失败。相对第二包：新增2项通过、7项失败恢复；相对首包：新增9项通过、8项失败恢复；每轮原有条目均缺项0。
+最终第五包：RC5全部4081行均匹配，**缺项0**；新增45行全部通过。旧118失败中23转通过、95仍失败；旧3872通过中3870保持、**2项转失败**（复杂蒙版预算、临时文件清理占用）；91未运行保持。相对第四包新增11行全通过、2项旧通过转失败，无原有条目缺失；前四包全部对照仍逐出现次数保存，不能宣称没有回退。
+
+第五包 [汇总](evidence/tests/final05/summary.json)、[4126全部行](evidence/tests/final05/candidate.tsv)、[RC5逐行](evidence/tests/final05/vs-rc5.tsv)、[第四包逐行](evidence/tests/final05/vs-fourth.tsv)、[第三包](evidence/tests/final05/vs-third.tsv)、[第二包](evidence/tests/final05/vs-second.tsv)、[首包](evidence/tests/final05/vs-first.tsv)、[新失败](evidence/tests/final05/new-failures.tsv) 及 [来源/旧证据保护复核](evidence/tests/final05/verification.json) 独立保存。21个candidate二进制实hash、WPF隔离回执、各run空filter/同源、TRX完整计数和前四包candidate.tsv指纹均核对。
+
+第四包历史：RC5全部4081行均匹配，缺项0；新增34行全部通过。旧118失败中23转通过、95仍失败；旧3872通过全部保持，无原通过转失败；91未运行保持。相对第三包：新增长标题1项通过，Stage取消恢复与复杂蒙版预算2项失败转通过，无新失败。相对第二包：新增2项通过、7项失败恢复；相对首包：新增9项通过、8项失败恢复；每轮原有条目均缺项0。
 
 第四包 [汇总](evidence/tests/final04/summary.json)、[4115全部行](evidence/tests/final04/candidate.tsv)、[RC5逐行](evidence/tests/final04/vs-rc5.tsv)、[第三包逐行](evidence/tests/final04/vs-third.tsv)、[第二包逐行](evidence/tests/final04/vs-second.tsv)、[首包逐行](evidence/tests/final04/vs-first.tsv)、[失败及跳过](evidence/tests/final04/candidate-failures.tsv) 与 [来源/旧证据保护复核](evidence/tests/final04/verification.json) 独立保存。21个candidate二进制哈希全量复核一致，前三包candidate.tsv指纹未变。
 
@@ -47,6 +55,8 @@
 这些失败保留，未未经复验即归因环境。第二包当时失败的6个旧通过项目以 [第二包新增失败清单](evidence/tests/final02/new-failures.tsv) 为准。Canvas工具两项为期望Select、实际ColorSample/Hand；隐藏参考与收起上下文栏未给照片增宽；节点列表替换栈后 `row.IsSelected=false`。这是实际UI状态/布局断言，未自动归因环境。
 
 ## 失败分类与实际边界
+
+**最终第五包97项**：Core17为12源码/安装文案合同、4重解析点权限、1复杂蒙版预算断言；WPF80为23行为/像素/UI断言、18同AppDomain重复Application、17缺专用隔离输出根、17缺授权输入/家用清单、2源码合同、1产品文案、1 Scene空引用、1文件占用。合计39断言类、56前提/宿主、1空引用、1文件占用。类别是证据分组，未把运行前提不足当产品通过，也未把文件占用自动归因外部软件。
 
 **最终第四包95项**：Core16为12源码/安装文案合同、4重解析点创建权限；WPF79为23行为/像素/UI断言、18同AppDomain重复Application、17缺专用隔离输出根、17缺授权输入/家用清单、2源码合同、1产品文案、1空引用。合计38项断言类、56项前提/宿主、1空引用，未把缺前提当作产品PASS。Scene原断言未改，本轮仍失败；第三包97项分类及下文取证保持历史，不替换为第四包95。
 
@@ -83,7 +93,23 @@ Scene原调用复现1次、Stage原调用2次均FAIL。首次启动器未捕获�
 python -B docs/architecture/rc6/evidence/tests/summarize.py --root $tests03 --previous $tests02 --first $tests01 --output $freshReport
 ```
 
-## 第四包修复、全量恢复与剩余事项
+## 第五包新增覆盖与两项回退
+
+第五包发布安全新增7条数据行全PASS，覆盖最终hash后文件变更、不完整归属标记、ADS不可用时仅实时句柄发布及旧撤销记录解析；第五包代理生命周期新增4方法全PASS，保留原有旧代次拒绝用例。新11项不抵消历史失败。Stage隐藏重拍取消和长节点标题在本轮仍PASS，Scene原断言不改、仍FAIL，未开放研究门禁。
+
+`ContinuousComplexMaskWorkerPublishesBeforePenStops`固定1秒首帧预算从第四包PASS转回FAIL；没有改算法或阈值。此前轮次FAIL/PASS、第五包全量FAIL均保留；独占3次补验由08发行报告单独说明，不替换此表。
+
+`PhotographerTrialPageTests.NamesModesPreviewsAndHistoryUseActualProductState`从第四包PASS转FAIL。真实TRX为`IOException`：清理合成`a.png`时文件仍被占用，栈是`FileSystem.RemoveDirectoryRecursive → Directory.Delete → 测试异步方法`；源码21行`finally Directory.Delete(root,true)`，前有using vm、切到b及解除DataContext，但未显式等待所有图像工作退栈。不能确定持有进程/handle、不能断言所有此前像素断言已通过（finally异常也可能掩盖原异常），需独立句柄/生命周期取证，禁止加延时或吞异常冒称修复。本轮未改该测试/产品以消除此失败。[新失败原条目](evidence/tests/final05/new-failures.tsv)。
+
+第五包DPI独立91/91 PASS，本轮106图manifest明确源`ab0c8983`、100/125/150/200各8张SHA核对；175%独立补充由DPI/发行报告单列，不是实体DPI交互。前四包产物指纹保持，未用旧图/旧TRX补第五包。GPU与混合集第五包另独立验收，不加到4126总数。
+
+[第五轮统计包装器](evidence/tests/summarize-fifth.py)只读调用既有parse/compare，多集规则不变，增加对前四包的正确标签；未改旧输出：
+
+```powershell
+python -B docs/architecture/rc6/evidence/tests/summarize-fifth.py --repo $repo --root $tests05 --first $tests01 --second $tests02 --third $tests03 --fourth $tests04 --expected-source ab0c8983d8c87851010f5ab9c61cf5d01846a5da --output $freshReport
+```
+
+## 第四包修复、全量恢复与剩余事项（历史保留）
 
 第四包只修改 `ReferenceColorWorkspaceViewModel.LightPrint.cs` 与 `StudioNodeGraphView.cs` 两个产品文件及对应两份WPF测试。取消重拍时将reshoot状态恢复与是否有预览快照分开；旧Stage用例保留原始切换/摘要退休/非法版本断言，并增强隐藏页、像素/配方不变与重复取消验证。第四包**正式全量同轮**该项恢复PASS，前三包FAIL和独立带行号取证均保留。新增`LongNodeNamesKeepBlendAndStrengthOnTheirOwnRows`同轮PASS，循环100/125/150/175/200五档文本布局约束；未以此替代全部页面实体DPI验收。
 
