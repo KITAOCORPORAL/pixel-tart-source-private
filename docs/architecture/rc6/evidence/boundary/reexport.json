@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "scope": "Packaged Core API on real-source isolated copies; no ordinary Windows UI for boundary scenarios",
+  "workflowProjectId": "9e3282ff-4ca8-441d-89df-678d95f301e8",
+  "coreSha256": "230952D0F65280A894EFAEEBD9DCEE27CE54A34828CC45CB1411BD9E60159CA4",
+  "checks": {
+    "samePathReplacementRejected": true,
+    "renameResolvedByContent": true,
+    "offlineNotFound": true,
+    "onlineRestoredMatched": true,
+    "frozenOrdinaryVariantRemovedFromIndependentSession": true,
+    "confirmedSnapshotSurvivesReopen": true,
+    "photographerActiveAndManualPreserved": true,
+    "originalWorkflowFilesUnchanged": true,
+    "legacyMissingRawCopiesDefaultsEmpty": true,
+    "legacyHistoryDoesNotInventCopy": true,
+    "currentHistoryUsesMatchingReceipt": true,
+    "confirmedPixelsAfterOrdinaryVariantDeletionExact": true,
+    "photographerMainPixelsRemainDifferent": true,
+    "offlineExportRejected": true,
+    "replacedSourceExportRejected": true,
+    "confirmedPixelsAfterRestoreExact": true
+  },
+  "realWindowForTheseScenarios": false,
+  "customerPixelReexportAfterVariantDeletion": true,
+  "actualTiff": {
+    "Width": 4608,
+    "Height": 3072,
+    "BitsPerSample": 16,
+    "Orientation": 1,
+    "iccBytes": 3144,
+    "PixelSha256": "455EC26720E65122DE51128F587887B0908D86B0DD497C8DCE96F043C331FB89"
+  },
+  "controlTiffSha256": "BBEBBEA13A1657634D1FAF7C85F4BE32E7B2D0C8CF487E4C7B64962B2147F41D",
+  "confirmedTiffSha256": "BBEBBEA13A1657634D1FAF7C85F4BE32E7B2D0C8CF487E4C7B64962B2147F41D"
+}
