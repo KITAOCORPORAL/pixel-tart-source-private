@@ -1,0 +1,28 @@
+{
+  "sourceCommit": "da9c74eb6ed371115d75d21ec159b025efc4a034",
+  "baseline": "a5148284605e6cc89f36040c45a4250d330fa568",
+  "command": "dotnet build RAWSelectionAssistant.sln -c Release --artifacts-path <new-dir> -p:NuGetAudit=false --nologo",
+  "exitCode": 0,
+  "warnings": 530,
+  "errors": 0,
+  "byCode": {
+    "CS0067": 2,
+    "CS0649": 11,
+    "CS8602": 35,
+    "CS9113": 2,
+    "CS9191": 1,
+    "MSTEST0017": 5,
+    "MSTEST0025": 2,
+    "MSTEST0032": 2,
+    "MSTEST0037": 443,
+    "MSTEST0040": 18,
+    "MSTEST0044": 9
+  },
+  "rawWarningLinesIncludingRecap": 1060,
+  "logSha256": "0c90d80852d5fcea63d93c4bcd5708b5bdde6b9fd1115e4719d1aaaa78b580e6",
+  "wallSeconds": 41.562945,
+  "changes": {
+    "src": 34,
+    "tests": 11
+  }
+}

@@ -30,7 +30,7 @@ RC5 原标准是 32 次方向键、约 125ms 间隔，以 WPF 保留绘图而非
 
 **上述延迟仅包括已经观察到的画面，缺失输入未计入，不能宣称所有照片100ms内变化。** 11组前段冷切片缺4次，末28帧顺序为AB重复14次、无旧帧晚回写，原尺寸1600代理及原片SHA核对沿用。整组CPU累计35.83秒，包含启动、菜单、筛选、保存和空闲，不是仅切片CPU成本；整卡峰11%、显存4399MiB不能归给本进程。GPU并未因这项缓存改为处理引擎。
 
-这些为 `RC6Preview` 开发配置、产品版本 `2.3.0` 的独立解压目录结果，不是最终 Release 的源码绑定验收。真实窗口在独立非输入桌面运行，没有使用 Browser、WebView、CDP，没有干扰用户桌面。原始日志、TRX、图像及含机器路径trace只保留本机 `artifacts/gj-rc6/preview`；脱敏数字及draw摘要见 [development-results.json](evidence/preview/development-results.json)。最终正式包应再次运行并独立记录，不拼接开发成绩。
+这些为 `RC6Preview` 开发配置、产品版本 `2.3.0` 的独立解压目录结果，不是最终 Release 的源码绑定验收。真实窗口在独立非输入桌面运行，没有使用 Browser、WebView、CDP，没有干扰用户桌面。原始日志、TRX、图像及含机器路径trace只保留本机 `artifacts/gj-rc6/preview`；脱敏数字及draw摘要见 [development-results.json](evidence/preview/development-results.json)。最终包的独立结果见下文和[逐键计时](STAGES.md)。
 
 ## 复测
 
