@@ -11,5 +11,3 @@ for name in ['temperature','highlights','shadows']:
  out.append(dict(tool=name,gestures=g,firstChangeP50Ms=statistics.median(vals),firstChangeP95Ms=max(vals),releaseFinalP50Ms=statistics.median(fine),releaseFinalP95Ms=max(fine),savedValue=saved['finalValue'],persistedValue=saved['exposure'],guard=json.loads((q/'exposure-exit.json').read_bytes()),resources=json.loads(root.with_suffix('.resources.json').read_bytes()),reopen=r,version=json.loads((q/'launch.json').read_bytes())['version'],sourceLogs={x:hashlib.sha256((q/x).read_bytes()).hexdigest() for x in ['drawing.jsonl','input.jsonl','project.ptstudio.json']}))
 with a.output.open('x',encoding='utf-8') as stream:json.dump(out,stream,ensure_ascii=False,indent=2)
 for v in out:print(v['tool'],v['firstChangeP50Ms'],v['firstChangeP95Ms'],v['releaseFinalP50Ms'],v['releaseFinalP95Ms'],v['reopen'])
-
-

@@ -1,0 +1,100 @@
+# RC6 图像资源、预算与释放现状
+
+本文件按正式第三包源码 `d682de87f7ec42b19043eabb75cc80a892d57f9e` 和本轮实际测量整理。**已有共享准入账本、缓存上限和借用保护，尚未统一所有图像/原生/GPU资源。** `StudioGlobalResources.AccountedBytes` 不是进程私有内存、工作集、已用物理内存或显存。没有通过强制GC掩盖生命周期问题；本次文档补充不改产品预算。
+
+## 像素成本与副本
+
+未压缩像素净成本为 `stride × height`，WPF按 `ceil(width × BitsPerPixel / 8) × height` 估算；WIC/native、行对齐、decoder scratch、对象、ICC、数组及GPU驱动另计。
+
+| 像素表示 | 每像素字节 | 40,000,000像素净成本 MiB |
+|---|---:|---:|
+| RGB24 / 灰度mask8 | 3 / 1 | 114.44 / 38.15 |
+| BGRA32 / PBGRA32 | 4 | 152.59 |
+| RGB48，16位每通道 | 6 | 228.88 |
+| RGBA64，含16位alpha | 8 | 305.18 |
+| RGB float32，高精度母片 | 12 | 457.76 |
+| RGBA float32，或RGB float+独立float alpha | 16 | 610.35 |
+
+40MP RGB48、RGB float、WPF BGRA若同时各保留一份，净像素已约839.23MiB，尚未算输入解码、输出、蒙版和历史。两幅float源/结果加一份RGB24净成本约1030MiB。不能把“只保留一个冻结源”理解为没有整幅中间副本。
+
+`HighBitDepthImageBuffer` 统一持有RGB float32，`Rgb32.Length × 4` 才是自身像素字节；从RGB48构造会产生float内容。`Dispose`清自身引用并归还拥有的graph backing/预算租约，不使其它持有者立即释放；普通托管数组仍由正常GC回收。WPF `Freeze`提供跨线程不可变性，不能证明没有decoder/native缓存或渲染层副本。原图、调整结果与不同尺寸代理具有不同用途；相同对象被多处引用不能重复当作独立像素，却也不能仅凭cache字典清空推断所有引用都消失。
+
+## 共享账本的真实语义
+
+核心入口：[StudioGlobalResources.cs](../../../src/RAWSelectionAssistant.Core/Services/Projects/StudioGlobalResources.cs)。
+
+| 项目 | 当前产品行为 |
+|---|---|
+| 全局准入 | `TotalLimit=2GiB`，统计现行Entries及仍被借用的Retired条目；不是整个进程硬限 |
+| 分类上限 | `MasterLimit=1GiB`、`DetailLimit=192MiB`；其它kind含`Work`按总上限。专业单幅母片另有512MiB限制 |
+| 硬件保留目标 | `clamp(可用给GC的总内存/8, 512MiB, 2GiB)`；本机64GiB正常目标仍2GiB，8GiB为1GiB，不自动把64GiB大量用于缓存 |
+| 内存压力 | 读取`GC.GetGCMemoryInfo()`；load达到high threshold的85%时保留目标减半，95%时减到四分之一。检查发生于`Store`，没有后台压力监控线程 |
+| 软目标与准入 | 尽力回收未借用的冷条目以满足目标，但目标不撤销在用租约。最终准入仍以分类和2GiB硬预算判断；无法回收到软目标时不等于请求必被拒绝 |
+| 最近使用 | `Store`和成功`Pin`/注册buffer借用更新stamp，选最老的可回收条目；分类超额只回收该类，不能无效驱逐其它Master补Detail缺额 |
+| 在用保护 | `Pin`计读者；替换/释放owner后旧entry转Retired，仍计费，直到最后借用结束。`Work`不会被驱逐 |
+| buffer去重 | `BindRetainedBuffer`弱表关联已注册owner；`RetainBuffer`优先借原entry。未注册buffer按对象身份共享一份`Work`reservation及引用计数，避免同一借用重复扣预算 |
+| 计数 | `Statistics()`给Hits、Misses、Evictions、Rejections、PinnedBytes；Hits/Misses是借用账本命中，不是全部图片缓存命中率。`Snapshot()`给Master/Detail及entry数，未单列全部Work |
+| 失败 | `ReserveWork`不获准抛`StudioBudgetException`，不偷偷缩位深。驱逐回调在锁外执行；部分回调需投递UI同步上下文，计费移除和实际引用清空之间可能存在延迟 |
+
+压力逻辑是按硬件与GC压力调整保留目标的第一步，没有OS commit/page fault主动控制、显存压力联动或可配置的大型工作站分档。不能声称已满足所有家用64GiB/RTX16GiB和公司GTX1650的最佳预算。
+
+## 各资源接入与缺口
+
+| 资源/正式入口 | 上限、保护和实际接入情况 |
+|---|---|
+| 专业RAW/受管文档float母片 | `ReferenceTargetItem.LinearRawMaster`以实际float长度注册Master并绑定buffer；预览/导出借用防驱逐。`ProfessionalRawDecoder`先申请1GiB工作，单幅float大于512MiB拒绝。切片清其他专业母片；没有跨照片无限专业母片缓存 |
+| legacy RAW冻结母片 | `ReferenceTargetItem.RawMaster`仍是普通持有属性，供激活、导出复用，未以Master entry完整注册。session Dispose清所有target引用，但大批次保留多母片的总量没有统一上限。LibRaw部分大图请求有约28B/源像素工作估算，不能代表所有路径均已接入 |
+| 原生解码与RGB48 | 原生及RGB48到float转换可能重叠；`HeavyWork`对专业大解码/编码串行，部分入口`ReserveWork`作保守估算。不能逐分配追踪所有LibRaw/WIC/native scratch。`RawDecodeCache`类有默认512MiB RGB48/RGB24 LRU，但源码检索未见正式`new RawDecodeCache`装配，不能据此称全产品已有该级缓存 |
+| 快速导航1600代理 | `NavigationCache`最多3项、64MiB；GC压力85%时24MiB；计float+真实WPF格式，generation键不持有全母片，取消等待不丢有用缓存任务，最多2个不同生成任务。此局部LRU未注册全局账本；小源直接复用母片的情形仍可能由entry间接保留源对象，不应宣称绝无任何母片引用 |
+| 800交互代理 | `InteractiveSources`最多3项、24MiB，以源Bitmap及RAW代理对象身份复用，后台构造；局部成本统计，不进共享Master/Detail。entry还持有输入Source/RawSource引用，24MiB只计输出代理，不能视为完整持有图的硬上限 |
+| 普通源WPF缓存 | `_sourceCache`最多3项、通常128MiB且命中移动队首，按真实BitsPerPixel计；保留单幅超限条目规则，故128MiB不是绝对单图限制。源、Editor、历史或UI还可能共享引用，未完整接入全局 |
+| Editor调色预览结果 | `_previewCache`最多4项，普通128MiB/RAW256MiB，只估结果像素；还持有Source引用。完整配方/源对象/参考修改状态键，旧代次禁止回写；没有全局资源注册 |
+| 专业高质量代理 | `HqPreview`最多4份、96MiB float缓存，汇总注册Detail；返回克隆拥有Work租约；母片Pin，计算用`HeavyWork`。缓存不等于完全零复制，返回图本身是额外内容 |
+| 专业局部原像素 | `RawPreview`按512×512 tile，before/after RGB24约6B/像素，64MiB局部预算，注册Detail及母片Pin。当前tile集合与缓存条目可能重复引用，计费可能保守重复；不等于精确native会计 |
+| 图DAG与快速基底 | `GraphInteractiveCache`只收≤800边RGBf32、容量8，输出净像素上界约58.6MiB；`LeasedPreviewBufferCache`实长Work租约，LRU退役不释放在读buffer。`GraphPixelAllocation`scope内精确长度数组复用，空闲backing也计费，scope关闭释放空闲，逃逸输出Dispose归还。普通非scope数组不因此自动受控 |
+| 胶片条、层节点缩略与相框 | 目标缩略最多2个后台slot、250ms安静期；节点图通过最新队列和master借用；144/100边相框仅可见配方时生成。持久target thumbnails及部分WPF引用没有统一总字节上限，不能凭小图推断5000项常驻无成本 |
+| 版本/剧照对比 | `r53CompareCache`最多4张/约32MiB、1200边，取消及代次，单生成gate；局部WPF缓存未注册全局。剧照及工作文件像素不自动归为同一缓存 |
+| 灯箱观片 | 最多100固定条目、动态128–640边代理，约64MiB本地缓存；每缓存项保留`Work`reservation，序列gate一次一个渲染，关闭`ReleaseViewing`清frame/cache/reservations。当前Work缓存不受global冷条目驱逐，需自身释放 |
+| 素材库缩略 | `AssetThumbnailProvider`独立64MiB内存LRU、512MiB磁盘；超预算单图不入cache，调用者仍可持有显示图。统计在自身provider，不接global账本；磁盘缓存不是额外RAM像素 |
+| 联机预览/LUT代理 | `PreviewMemoryManager`独立3张/384MiB，保护当前asset导致一张大图可超额；`TetherProxyCacheService`磁盘512MiB，LUT PNG磁盘默认512MiB，未统一到global。关闭由各自生命周期负责 |
+| 策划画布照片 | `CanvasPhotoPreviewSession`每次32MiB/最多8项，render工作预算最高256MiB，预检像素与格式，Dispose清局部cache。不是共享暗室母片缓存，未注册global |
+| 在线选片代理 | `WpfSelectionProxyRenderer`按产品LongEdge/Quality限制，TIFF路径可不OnLoad完整缓存，代理临时文件安全发布；没有该模块统一RAM缓存预算/租约，普通JPEG/WIC和RAW工作仍可能产生额外缓冲。不是GPU图像缓存 |
+| 显示ICC转换 | 显式开启时`ColorStudioImageViewport.DisplayColor`最多4项/96MiB并持有Work reservation；detach停止timer、使队列失效并释放。这个接入只涵盖显式显示转换路径，不能推广到所有WPF位图 |
+| GPU纹理/计算缓冲 | WPF渲染资源归WPF/驱动，不登记global。V4 DX12按tile创建source/output/classification buffer并using释放，CPU完整float输入/输出和上传/读回仍另占内存；没有统一显存ledger |
+
+这些局部上限不能直接相加当进程峰值：有共享对象、有同源多尺度副本、有临时计算重叠，也有未计费原生分配。原片或编辑历史所需持有者不因cache驱逐被擅自Dispose；当前lease机制覆盖已接入路径，不能证明所有共享资源生命周期已统一。
+
+## GPU预算和跨硬件
+
+`GpuMemoryBudget.FromBytes`按专用显存十进制GB分层：<8GB LOW tile384/代表样本256；<12GB STANDARD512/512；<16GB HIGH768/1024；≥16GB ULTRA1024/2048。`ParallelTiles`字段1/2/3/4不代表当前backend真的并行这些tile；实际V4像素执行逐tile循环。OOM可减半tile至32，取消在host边界；CPU回退和具体scope见 [GPU报告](04_GPU_BACKEND.md)。
+
+512² tile的RGB float输入12B、RGB float输出12B、int分类4B，共7MiB净GPU buffer；还需CPU tile、整幅CPU结果、驱动/着色器等。RTX5060Ti检测到16311MiB、已有实际专项，GTX1650本轮没有实机验证。上述分层不测OS当前显存压力，不能保证驱动重置或其它软件占满VRAM时性能稳定。
+
+## 项目关闭、隐藏与在途工作
+
+`ReferenceColorWorkspaceViewModel.Dispose`取消处理、清灯箱和图cache/Work租约、专业Detail、专业及legacy母片、source/navigation缓存，并清target缩略图；Editor Dispose清自身图/源/交互cache。引用释放不等于进程立即返还同量工作集，在途任务正常退栈后才释放其租约。不能把发Cancel或dictionary.Clear当作已等待所有native任务退出。
+
+相邻预取只复用已有母片的一张预测，不额外解码新RAW；同资源请求合并，前景切片用独立代次，过期请求不得覆盖当前照片。局部cache压力回收在插入时发生，不是持续后台监控。
+
+隐藏页保留必要状态、暂停昂贵像素请求：第三包已撤回错误的整段`EditorOnPropertyChanged`可见性早退，工具/节点/布局仍同步；`RequestImageDetail`仅在可见、loaded且有效尺寸时请求高清。PhotoGrade Attach/Detach和显示ICC detach各有取消及失效；model级分析/节点缩略可能被其他可见页面共享，尚没有覆盖全部模块的一套“隐藏就停所有计算”协议。
+
+## 2GiB门槛、真实观察与验证边界
+
+2GiB有两种独立含义：共享账本的产品准入计费上限，以及本轮外部测试守卫对进程私有/OS工作集峰的停止条件。两者不等价，产品账本未登记所有内存，守卫也不含整卡VRAM。普通桌面快捷入口没有测试停止器，不能说产品到2GiB会被自动结束。
+
+| 保留的真实测量 | 观察与判定 |
+|---|---|
+| 第三包独占32键 | 32/32严格PASS；私有971.38MiB、工作集997.18MiB，未触守卫 |
+| 第三包独占曝光完整链 | PASS；私有1553.11MiB、工作集1433.63MiB，进程CPU37.81秒 |
+| 同包独占温度/高光/阴影 | 私有1497.27/1438.15/1386.38MiB，3×3drag及保存重开正确，未触守卫 |
+| 第三包较早曝光 | 私有1895.24MiB，守卫未触；原精确相等验证因保存浮点差1.657e-14 FAIL，不用后测冲抵 |
+| V4专项full03 | 验收器同时持双输出/全图误差/双TIFF读回，私有2.356GiB、工作集2.233GiB，资源FAIL保留 |
+| V4专项stream04 | 同完整像素/数值门槛，验收器分带比较及时释放，无产品算法改动；私有1.082GiB、工作集1.067GiB，保护PASS。只能证明该验收器减少副本 |
+
+[独占原值](evidence/interaction/release03-exclusive/arrows.json) · [曝光原值](evidence/interaction/release03-exclusive/exposure.json) · [工具原值](evidence/interaction/release03-exclusive/color-drags.json) · [GPU资源失败及复验](04_GPU_BACKEND.md)。这些实测只涵盖指定样片和流程，不证明5000份不同真实高像素RAW长时稳定、项目关闭后所有native/GPU内存都完全归零或全产品无泄漏。整卡瞬时峰和显存不能归给本程序；V4按进程GPU counter实测及漏采局限另见GPU报告。
+
+`StudioResourceBudgetTests`两项在最终全仓 [candidate.tsv](evidence/tests/final03/candidate.tsv) 均Passed，覆盖硬件/压力软目标不改硬上限、按类LRU/在用保护/命中统计；它们不做真实低内存或GTX1650硬件压力。当前结论为 **PARTIAL**：已改善接入资源的预算与租约，仍须把legacy RAW母片、普通源/显示缓存、全部缩略/在线选片及GPU实际资源逐步统一，并验证多模块同时打开和长时间商业拍摄。
+
+## 文档脚本格式核对
+
+本次`git diff --check a5148284..HEAD`查到六处脚本EOF多空行（interaction Driver/Observer、release02 summarize、release03-exclusive run-tools/summarize、preview run）。先计算原文件SHA-256并在仓库可读文本中检索，未发现匹配这些整文件摘要的引用；现有JSON引用的是运行日志、TRX、输入/输出、包和二进制，均保留。仅删EOF多空行，逐文件断言`TrimEnd(CR,LF)`前后完全相同，不改任何执行语句或运行证据；历史提交仍可取得原格式文件。没有重开UI、重跑像素或更新已存在的结果JSON。

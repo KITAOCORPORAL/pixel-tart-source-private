@@ -59,9 +59,3 @@ try {
  }
 }
 if($watch.ExitCode -ne 0){throw 'Resource collection incomplete. Inspect the case log.'}
-
-
-
-
-
-

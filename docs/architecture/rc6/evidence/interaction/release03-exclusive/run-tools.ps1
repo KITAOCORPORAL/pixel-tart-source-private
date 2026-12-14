@@ -39,4 +39,3 @@ foreach($case in @(@('temperature','CompactStudioSlider-WhiteBalance-temperature
  [Environment]::SetEnvironmentVariable('GUANGJING_INTERACTION_VERIFY',$null)
  Write-Output "$($case[0]) drag and reopen complete"
 }
-
