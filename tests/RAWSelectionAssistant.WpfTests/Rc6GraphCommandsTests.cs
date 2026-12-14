@@ -18,7 +18,7 @@ public sealed class Rc6GraphCommandsTests
             var strength=StudioNodeGraphView.CardLabel(1d.ToString("P0"),45,dpi);
             var name=StudioNodeGraphView.CardLabel("基础与 HDR 影调 · 很长的自定义名称及局部蒙版",116-blend.Width,dpi);
             Assert.IsTrue(name.Height<=19 && blend.Height<=19 && strength.Height<=19);
-            Assert.IsTrue(name.Width+blend.Width<=116.01);
+            Assert.IsLessThanOrEqualTo(116.01,name.Width+blend.Width);
             Assert.IsTrue(strength.Width<=45 && strength.Width>0);
             Assert.AreEqual(1,name.MaxLineCount);
             Assert.AreEqual(System.Windows.TextTrimming.CharacterEllipsis,name.Trimming);
