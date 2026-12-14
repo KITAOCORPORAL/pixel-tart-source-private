@@ -1,0 +1,284 @@
+[
+  {
+    "tool": "temperature",
+    "gestures": [
+      {
+        "gesture": 0,
+        "changedBeforeRelease": 12,
+        "firstChangeMs": 121.6636,
+        "releaseToFinalMs": 156.0256,
+        "finalValue": 43.29812045548086,
+        "releaseValue": 43.29812045548086,
+        "fullSize": [
+          1600,
+          1067
+        ],
+        "correctFinal": true,
+        "staleTargetFrames": 0,
+        "observedChangedWhileHeldFps": 16.88555030289863
+      },
+      {
+        "gesture": 1,
+        "changedBeforeRelease": 10,
+        "firstChangeMs": 70.2447,
+        "releaseToFinalMs": 162.3644,
+        "finalValue": -9.493757717107732,
+        "releaseValue": -9.493757717107732,
+        "fullSize": [
+          1600,
+          1067
+        ],
+        "correctFinal": true,
+        "staleTargetFrames": 0,
+        "observedChangedWhileHeldFps": 14.101671358292728
+      },
+      {
+        "gesture": 2,
+        "changedBeforeRelease": 14,
+        "firstChangeMs": 45.1636,
+        "releaseToFinalMs": 165.3808,
+        "finalValue": 43.29812045548122,
+        "releaseValue": 43.29812045548122,
+        "fullSize": [
+          1600,
+          1067
+        ],
+        "correctFinal": true,
+        "staleTargetFrames": 0,
+        "observedChangedWhileHeldFps": 19.859691281099035
+      }
+    ],
+    "firstChangeP50Ms": 70.2447,
+    "firstChangeP95Ms": 121.6636,
+    "releaseFinalP50Ms": 162.3644,
+    "releaseFinalP95Ms": 165.3808,
+    "savedValue": 43.29812045548122,
+    "persistedValue": 43.29812045548122,
+    "guard": {
+      "Id": 36412,
+      "ExitCode": 0,
+      "stop": false,
+      "samples": 369,
+      "peakPrivateBytes": 1570004992,
+      "osPeakWorkingSetBytes": 1447075840
+    },
+    "resources": {
+      "exposure": {
+        "samples": 155,
+        "lastSec": 23.216,
+        "privateMiBMedian": 882.67,
+        "privateMiBPeak": 1502.47,
+        "workingMiBPeak": 1374.5,
+        "cpuSeconds": 28.6406,
+        "readMiB": 174.16,
+        "writeMiB": 1.27
+      },
+      "systemGpu": {
+        "samples": 24,
+        "percentMedian": 1.0,
+        "percentMax": 6,
+        "vramMiBMax": 3291
+      }
+    },
+    "reopen": {
+      "expected": 43.29812045548122,
+      "actual": 43.29812045548122,
+      "slider": "CompactStudioSlider-WhiteBalance-temperature",
+      "passed": true
+    },
+    "version": "2.3.0+d682de87f7ec42b19043eabb75cc80a892d57f9e",
+    "sourceLogs": {
+      "drawing.jsonl": "0f44aa73312cb6693eb22964b2895b60b51eff2f8be172c9505b9bac9b798b7b",
+      "input.jsonl": "7e6802b08e479c6cdaa30499bfe7833bfadc60e5135953deb4cb62169783a593",
+      "project.ptstudio.json": "c2d2ff18ff2f31eceeb1dea33c369b51c5794a0bb1549b225710249f7c3eac77"
+    }
+  },
+  {
+    "tool": "highlights",
+    "gestures": [
+      {
+        "gesture": 0,
+        "changedBeforeRelease": 3,
+        "firstChangeMs": 336.2394,
+        "releaseToFinalMs": 530.8834,
+        "finalValue": 41.92773496146841,
+        "releaseValue": 41.92773496146841,
+        "fullSize": [
+          1600,
+          1067
+        ],
+        "correctFinal": true,
+        "staleTargetFrames": 0,
+        "observedChangedWhileHeldFps": 4.24449778677737
+      },
+      {
+        "gesture": 1,
+        "changedBeforeRelease": 4,
+        "firstChangeMs": 179.3527,
+        "releaseToFinalMs": 542.5627,
+        "finalValue": -8.5577019317369,
+        "releaseValue": -8.5577019317369,
+        "fullSize": [
+          1600,
+          1067
+        ],
+        "correctFinal": true,
+        "staleTargetFrames": 0,
+        "observedChangedWhileHeldFps": 5.678212839290961
+      },
+      {
+        "gesture": 2,
+        "changedBeforeRelease": 3,
+        "firstChangeMs": 337.1487,
+        "releaseToFinalMs": 547.6378,
+        "finalValue": 41.92773496146974,
+        "releaseValue": 41.92773496146974,
+        "fullSize": [
+          1600,
+          1067
+        ],
+        "correctFinal": true,
+        "staleTargetFrames": 0,
+        "observedChangedWhileHeldFps": 4.268532831277987
+      }
+    ],
+    "firstChangeP50Ms": 336.2394,
+    "firstChangeP95Ms": 337.1487,
+    "releaseFinalP50Ms": 542.5627,
+    "releaseFinalP95Ms": 547.6378,
+    "savedValue": 41.92773496146974,
+    "persistedValue": 41.92773496146974,
+    "guard": {
+      "Id": 17012,
+      "ExitCode": 0,
+      "stop": false,
+      "samples": 387,
+      "peakPrivateBytes": 1508012032,
+      "osPeakWorkingSetBytes": 1367216128
+    },
+    "resources": {
+      "exposure": {
+        "samples": 162,
+        "lastSec": 24.267,
+        "privateMiBMedian": 886.02,
+        "privateMiBPeak": 1438.15,
+        "workingMiBPeak": 1303.6,
+        "cpuSeconds": 30.9375,
+        "readMiB": 174.05,
+        "writeMiB": 1.14
+      },
+      "systemGpu": {
+        "samples": 25,
+        "percentMedian": 1,
+        "percentMax": 23,
+        "vramMiBMax": 3055
+      }
+    },
+    "reopen": {
+      "expected": 41.92773496146974,
+      "actual": 41.92773496146974,
+      "slider": "CompactStudioSlider-BasicTone-highlights",
+      "passed": true
+    },
+    "version": "2.3.0+d682de87f7ec42b19043eabb75cc80a892d57f9e",
+    "sourceLogs": {
+      "drawing.jsonl": "c3b5708b5b6c6ee25979c340155e5ce48389803e132ad0790e63c22e67af4b03",
+      "input.jsonl": "2f11ecc6cae1d07446d15c18c761fb10d0dfc1dc2eb5b1becd684e84ab8fe8d2",
+      "project.ptstudio.json": "9bba0b3982e1cfc076de28bf35c25ee536f4ca2e2c358f8f3cc3d973c25526e0"
+    }
+  },
+  {
+    "tool": "shadows",
+    "gestures": [
+      {
+        "gesture": 0,
+        "changedBeforeRelease": 1,
+        "firstChangeMs": 528.9337,
+        "releaseToFinalMs": 641.1952,
+        "finalValue": 41.927734961468076,
+        "releaseValue": 41.927734961468076,
+        "fullSize": [
+          1600,
+          1067
+        ],
+        "correctFinal": true,
+        "staleTargetFrames": 0,
+        "observedChangedWhileHeldFps": 1.4208370008688418
+      },
+      {
+        "gesture": 1,
+        "changedBeforeRelease": 3,
+        "firstChangeMs": 201.5478,
+        "releaseToFinalMs": 544.2224,
+        "finalValue": -12.441197077368413,
+        "releaseValue": -12.441197077368413,
+        "fullSize": [
+          1600,
+          1067
+        ],
+        "correctFinal": true,
+        "staleTargetFrames": 0,
+        "observedChangedWhileHeldFps": 4.271921471830736
+      },
+      {
+        "gesture": 2,
+        "changedBeforeRelease": 4,
+        "firstChangeMs": 185.2454,
+        "releaseToFinalMs": 544.8762,
+        "finalValue": 41.9277349614651,
+        "releaseValue": 41.9277349614651,
+        "fullSize": [
+          1600,
+          1067
+        ],
+        "correctFinal": true,
+        "staleTargetFrames": 0,
+        "observedChangedWhileHeldFps": 5.696297620158059
+      }
+    ],
+    "firstChangeP50Ms": 201.5478,
+    "firstChangeP95Ms": 528.9337,
+    "releaseFinalP50Ms": 544.8762,
+    "releaseFinalP95Ms": 641.1952,
+    "savedValue": 41.9277349614651,
+    "persistedValue": 41.9277349614651,
+    "guard": {
+      "Id": 38664,
+      "ExitCode": 0,
+      "stop": false,
+      "samples": 389,
+      "peakPrivateBytes": 1453727744,
+      "osPeakWorkingSetBytes": 1319063552
+    },
+    "resources": {
+      "exposure": {
+        "samples": 163,
+        "lastSec": 24.422,
+        "privateMiBMedian": 874.73,
+        "privateMiBPeak": 1383.84,
+        "workingMiBPeak": 1257.96,
+        "cpuSeconds": 31.2344,
+        "readMiB": 174.12,
+        "writeMiB": 1.24
+      },
+      "systemGpu": {
+        "samples": 25,
+        "percentMedian": 1,
+        "percentMax": 15,
+        "vramMiBMax": 3064
+      }
+    },
+    "reopen": {
+      "expected": 41.9277349614651,
+      "actual": 41.9277349614651,
+      "slider": "CompactStudioSlider-BasicTone-shadows",
+      "passed": true
+    },
+    "version": "2.3.0+d682de87f7ec42b19043eabb75cc80a892d57f9e",
+    "sourceLogs": {
+      "drawing.jsonl": "e091d4ed37684c71eb0bc865f1271189371936d21de7ca3ca50f6bbe2bb70916",
+      "input.jsonl": "83eaeac9aaf1de42bdfdcbc1b878f0f461573f042801b4cbdded40d671080b7c",
+      "project.ptstudio.json": "38e90736c98f4ef8bcff45720f74667b76a2a015823080b6235ecccfff4e70c1"
+    }
+  }
+]

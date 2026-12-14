@@ -65,3 +65,7 @@ Python 需要 psutil；可在独立目录安装后以 PYTHONPATH 指向它。run
 | Microsoft WPF C# | 1300aebcf85c0f34399fab6e69a3483cddd00643 | BitmapImage.cs，DecodePixelWidth/Height、OnLoad缓存及decoder生命周期 | MIT；Freeze仅线程可共享，不证明完全脱离decoder或原生资源费用 |
 
 对预测采取保守选择：仅复用已有母片，保留RAW新增解码0及旧色彩处理结果；没有启用相机内嵌JPEG，因为相机风格与编辑结果色彩差异未做可复现校验。
+
+## 最终第三包独占复测
+
+全仓及其它自有UI/GPU测试结束后，同一 `d682de87` 正式包串行复测原32键和曝光完整链。32/32逐键严格PASS，实际输入中位125.816ms，输入至绘图P50/P95 58.316/70.735ms、最大96.745ms；末帧及原片正确。原曝光完整链也严格PASS。此前第三包另两轮32/32和30/32、第二包1/32两轮及全部开发失败仍保留，不能据一次独占通过宣称各种系统负载下都稳定。详见 [03最后一节](03_DARKROOM_PERFORMANCE.md)及 [独占32原回执](evidence/interaction/release03-exclusive/arrows.json)。色温连续drag已明显改善，高光/阴影仍较慢，未修改像素算法、位深或资源停止器。
