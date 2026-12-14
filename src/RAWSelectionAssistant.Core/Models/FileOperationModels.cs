@@ -29,7 +29,8 @@ public sealed record FileOperationItem(
     FileConflictPolicy ConflictPolicy,
     long? ExpectedSourceSize = null,
     DateTimeOffset? ExpectedSourceModifiedAt = null,
-    string? OptionalSourceHash = null);
+    string? OptionalSourceHash = null,
+    string? OptionalSourceIdentity = null);
 
 public sealed record FileOperationValidationIssue(string ErrorCode, string Message, Guid? ItemId = null, bool RequiresAttention = false);
 public sealed record FileOperationValidationResult(bool IsValid, IReadOnlyList<FileOperationValidationIssue> Issues, long EstimatedBytes, FileOperationRiskLevel RiskLevel);

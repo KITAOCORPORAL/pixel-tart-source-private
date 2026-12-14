@@ -17,6 +17,7 @@ public sealed class MatchedCopyRecoveryTests
     private SqliteUndoJournalRepository _journal = null!;
     private FileOperationExecutor _executor = null!;
     private TaskEngine _originalEngine = null!;
+    private IUndoJournalRepository? _faultJournal;
     private string Output => _temp.Combine("delivery");
 
     [TestInitialize]
@@ -59,12 +60,15 @@ public sealed class MatchedCopyRecoveryTests
         }
         var (bridge, original) = OpenEngine();
         _originalEngine = original;
-        var copy = new MediaCopyService(new TestLogService(), new StopAfter(_executor, count), new FileConflictResolver());
-        await Assert.ThrowsAsync<OperationCanceledException>(() => bridge.RunAsync("test", async (_, token) =>
+        var executor = _faultJournal is null ? _executor : new FileOperationExecutor(new FileOperationValidator(), _verification, _faultJournal, _db);
+        var copy = new MediaCopyService(new TestLogService(), new StopAfter(executor, count), new FileConflictResolver());
+        try { await bridge.RunAsync("test", async (_, token) =>
         {
             await copy.CopyAsync(items, Output, OutputMode.Flat, null, token);
             return TaskResultSummary.Empty;
-        }, inputSnapshot: MatchedCopyRecovery.Snapshot(Output)));
+        }, inputSnapshot: MatchedCopyRecovery.Snapshot(Output)); Assert.Fail("Expected interruption"); }
+        catch (OperationCanceledException) { }
+        catch (InvalidOperationException) when (_faultJournal is not null) { }
         Assert.HasCount(count, Directory.GetFiles(Output));
         return (await _tasks.ListAsync()).Single().Definition.Id;
     }
@@ -165,6 +169,104 @@ public sealed class MatchedCopyRecoveryTests
         Assert.AreEqual(3, result.ResultSummary.Succeeded);
         Assert.HasCount(3, Directory.GetFiles(Output));
         Assert.HasCount(3, await _journal.ListAsync(id));
+    }
+
+    [TestMethod]
+    [DataRow(false)]
+    [DataRow(true)]
+    public async Task PublishedBeforeCompletion_RepairsJournalAndContinuesIdempotently(bool journalAlreadyWritten)
+    {
+        _faultJournal = new InterruptJournal(_journal, journalAlreadyWritten);
+        var id = await StopAfterAsync(1);
+        var output = Path.Combine(Output, "IMG_0001.JPG");
+        var created = File.GetCreationTimeUtc(output);
+        var modified = File.GetLastWriteTimeUtc(output);
+        // The published file can be recovered with the original source offline.
+        File.Delete(_temp.Combine("camera/IMG_0001.JPG"));
+        var (_, engine) = OpenEngine();
+        await engine.RetryAsync(id);
+        await engine.WaitForCompletionAsync(id);
+        Assert.AreEqual(TaskLifecycleState.Completed, (await _tasks.GetAsync(id))!.State, (await _tasks.GetAsync(id))!.LastErrorMessage);
+        Assert.HasCount(3, await _journal.ListAsync(id));
+        Assert.AreEqual(created, File.GetCreationTimeUtc(output));
+        Assert.AreEqual(modified, File.GetLastWriteTimeUtc(output));
+        // A second interrupted reopen rechecks already completed rows and is idempotent.
+        var state = (await _tasks.GetAsync(id))!;
+        state.State = TaskLifecycleState.Interrupted;
+        await _tasks.SaveAsync(state);
+        await engine.RetryAsync(id);
+        await engine.WaitForCompletionAsync(id);
+        Assert.HasCount(3, await _journal.ListAsync(id));
+        var undone = await new UndoJournalService(_journal, _verification).UndoAsync(id);
+        Assert.AreEqual(3, undone.Succeeded, System.Text.Json.JsonSerializer.Serialize(undone));
+        Assert.HasCount(0, Directory.GetFiles(Output));
+    }
+
+    [TestMethod]
+    [DataRow(false)]
+    [DataRow(true)]
+    public async Task IdenticalForeignFile_NeverAdoptedOrDeleted(bool beforeCompletion)
+    {
+        if (beforeCompletion) _faultJournal = new InterruptJournal(_journal, false);
+        var id = await StopAfterAsync(1);
+        var path = Path.Combine(Output, "IMG_0001.JPG");
+        File.Move(path, path + ".original"); // Keep original ID occupied; replace with identical content.
+        File.WriteAllBytes(path, [1, 42]);
+        if (beforeCompletion)
+        {
+            var (_, engine) = OpenEngine();
+            await engine.RetryAsync(id);
+            await engine.WaitForCompletionAsync(id);
+            Assert.AreEqual(ErrorCodeCatalog.CheckpointInvalid, (await _tasks.GetAsync(id))!.LastErrorCode);
+            Assert.HasCount(0, await _journal.ListAsync(id));
+            Assert.IsFalse(File.Exists(Path.Combine(Output, "IMG_0002.JPG")));
+        }
+        else
+        {
+            var result = await new UndoJournalService(_journal, _verification).UndoAsync(id);
+            Assert.AreEqual(0, result.Succeeded);
+            Assert.AreEqual(1, result.WaitingForAttention);
+        }
+        CollectionAssert.AreEqual(new byte[] { 1, 42 }, File.ReadAllBytes(path));
+        CollectionAssert.AreEqual(new byte[] { 1, 42 }, File.ReadAllBytes(path + ".original"));
+    }
+
+    [TestMethod]
+    [DataRow("stamp")]
+    [DataRow("completed-replaced")]
+    [DataRow("source-replaced")]
+    public async Task MissingOwnershipOrReplacedIdentity_RequiresManualReview(string change)
+    {
+        if (change == "stamp") _faultJournal = new InterruptJournal(_journal, false);
+        var id = await StopAfterAsync(1);
+        var output = Path.Combine(Output, "IMG_0001.JPG");
+        if (change == "stamp") File.Delete(output + ":guangjing-publication-v1");
+        else
+        {
+            var path = change == "completed-replaced" ? output : _temp.Combine("camera/IMG_0002.JPG");
+            var bytes = File.ReadAllBytes(path);
+            var when = File.GetLastWriteTimeUtc(path);
+            File.Move(path, path + ".original");
+            File.WriteAllBytes(path, bytes);
+            File.SetLastWriteTimeUtc(path, when);
+        }
+        var (_, engine) = OpenEngine();
+        await engine.RetryAsync(id);
+        await engine.WaitForCompletionAsync(id);
+        Assert.AreEqual(ErrorCodeCatalog.CheckpointInvalid, (await _tasks.GetAsync(id))!.LastErrorCode);
+        Assert.IsFalse(File.Exists(Path.Combine(Output, "IMG_0002.JPG")));
+        CollectionAssert.AreEqual(new byte[] { 1, 42 }, File.ReadAllBytes(output));
+    }
+
+    private sealed class InterruptJournal(IUndoJournalRepository inner, bool appendFirst) : IUndoJournalRepository
+    {
+        public async Task AppendAsync(UndoJournalEntry entry, CancellationToken token = default)
+        {
+            if (appendFirst) await inner.AppendAsync(entry, token);
+            throw new InvalidOperationException("Isolated abrupt interruption before completion");
+        }
+        public Task<IReadOnlyList<UndoJournalEntry>> ListAsync(Guid id, CancellationToken token = default) => inner.ListAsync(id, token);
+        public Task UpdateStateAsync(Guid id, UndoJournalState state, DateTimeOffset? applied, CancellationToken token = default) => inner.UpdateStateAsync(id, state, applied, token);
     }
 
     private sealed class StopAfter(IFileOperationExecutor inner, int count) : IFileOperationExecutor

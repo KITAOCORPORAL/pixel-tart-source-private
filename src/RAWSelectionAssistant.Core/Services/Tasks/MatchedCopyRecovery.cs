@@ -25,8 +25,9 @@ public sealed class MatchedCopyRecovery(IPixelTartDatabase database, IFileOperat
         {
             token.ThrowIfCancellationRequested();
             progress?.Report(new OperationProgress("核对归片原件", Path.GetFileName(item.SourcePath), items.Count, plan.Items.Count, 0));
+            using var source = File.OpenHandle(item.SourcePath, FileMode.Open, FileAccess.Read, FileShare.Read);
             var digest = await hash.ComputeSha256Async(item.SourcePath, token).ConfigureAwait(false);
-            items.Add(item with { OptionalSourceHash = digest });
+            items.Add(item with { OptionalSourceHash = digest, OptionalSourceIdentity = FilePublicationEvidence.Identity(source) });
         }
         plan = plan with { Items = items, ProjectId = context.Definition.ProjectId };
         ValidatePlan(plan, context.Definition);
@@ -84,6 +85,7 @@ public sealed class MatchedCopyRecovery(IPixelTartDatabase database, IFileOperat
     {
         FileOperationPlan plan;
         var completed = new HashSet<int>();
+        var observed = new HashSet<int>();
         await using (var connection = await database.OpenConnectionAsync(cancellationToken: token).ConfigureAwait(false))
         {
             await using var command = connection.CreateCommand();
@@ -103,7 +105,7 @@ public sealed class MatchedCopyRecovery(IPixelTartDatabase database, IFileOperat
             while (await reader.ReadAsync(token).ConfigureAwait(false))
             {
                 var n = reader.GetInt32(0);
-                if ((uint)n >= (uint)plan.Items.Count) throw InvalidPlan();
+                if ((uint)n >= (uint)plan.Items.Count || !observed.Add(n)) throw InvalidPlan();
                 var item = plan.Items[n];
                 if (reader.GetString(1) != item.Id.ToString("D") || reader.GetString(2) != item.SourcePath ||
                     reader.GetString(3) != item.DestinationPath || reader.GetString(4) != nameof(FileOperationType.Copy) ||
@@ -116,19 +118,97 @@ public sealed class MatchedCopyRecovery(IPixelTartDatabase database, IFileOperat
 
         // Finish preflight for the entire manifest before publishing any more files.
         var remaining = new List<FileOperationItem>();
+        var adopt = new List<(FileOperationItem Item, FilePublicationEvidence Evidence)>();
+        var discard = new List<(FileOperationItem Item, FilePublicationEvidence Evidence)>();
         foreach (var item in plan.Items)
         {
             token.ThrowIfCancellationRequested();
             var done = completed.Contains(item.Sequence);
+            var evidence = await FilePublicationEvidence.LoadAsync(database, task.Id, item.Sequence, token).ConfigureAwait(false);
+            if (evidence is not null && (evidence.TaskId != task.Id || evidence.PlanId != plan.PlanId || evidence.ItemId != item.Id ||
+                evidence.Sequence != item.Sequence || evidence.Source != item.SourcePath || evidence.Destination != item.DestinationPath ||
+                (item.OptionalSourceIdentity is not null && evidence.SourceId != item.OptionalSourceIdentity) ||
+                evidence.Size != item.ExpectedSourceSize || Path.GetDirectoryName(evidence.Temporary) != Path.GetDirectoryName(item.DestinationPath) ||
+                !Path.GetFileName(evidence.Temporary).StartsWith(".gj-", StringComparison.Ordinal) || !evidence.Temporary.EndsWith(".tmp", StringComparison.Ordinal))) throw InvalidPlan();
+            if (done && evidence is { HasOwnership: true })
+            {
+                using var lease = File.OpenHandle(item.DestinationPath, FileMode.Open, FileAccess.Read, FileShare.Read);
+                if (!evidence.Owns(item.DestinationPath, lease)) throw new InvalidDataException($"{Path.GetFileName(item.DestinationPath)} 已复制文件身份有变化，请人工核对。");
+            }
+            if (!done && Path.Exists(item.DestinationPath) && evidence is not null && evidence.Hash == item.OptionalSourceHash)
+            {
+                if (!observed.Contains(item.Sequence)) throw InvalidPlan();
+                using var lease = File.OpenHandle(item.DestinationPath, FileMode.Open, FileAccess.Read, FileShare.Read);
+                if (!evidence.Owns(item.DestinationPath, lease)) throw new InvalidDataException($"{Path.GetFileName(item.DestinationPath)} 的任务归属无法证明，请人工核对。");
+                adopt.Add((item, evidence));
+                done = true;
+            }
             var file = new FileInfo(done ? item.DestinationPath : item.SourcePath);
+            if (!done && item.OptionalSourceIdentity is not null)
+            {
+                using var source = File.OpenHandle(item.SourcePath, FileMode.Open, FileAccess.Read, FileShare.Read);
+                if (FilePublicationEvidence.Identity(source) != item.OptionalSourceIdentity) throw new InvalidDataException($"{file.Name} 原片身份已变化，请人工核对。");
+            }
             if (!done && Path.Exists(item.DestinationPath))
                 throw new InvalidDataException($"{Path.GetFileName(item.DestinationPath)} 已被占用，请先核对现有文件。不会覆盖或另外编号。");
             if (!file.Exists || file.Length != item.ExpectedSourceSize || (!done && file.LastWriteTimeUtc != item.ExpectedSourceModifiedAt!.Value.UtcDateTime) ||
                 await verification.ComputeSha256Async(file.FullName, token).ConfigureAwait(false) != item.OptionalSourceHash)
                 throw new InvalidDataException($"{file.Name} {(done ? "已复制文件" : "原片")}缺失或有变化，请核对后重试。");
             if (!done) remaining.Add(item);
+            if (!done && evidence is not null && Path.Exists(evidence.Temporary))
+            {
+                using var lease = File.OpenHandle(evidence.Temporary, FileMode.Open, FileAccess.Read, FileShare.Read);
+                if (evidence.Owns(evidence.Temporary, lease)) discard.Add((item, evidence));
+                // Foreign or unproven temporary files are deliberately left in place.
+            }
+        }
+        // Only after every item passed preflight, repair the missing records.
+        foreach (var (item, evidence) in adopt)
+        {
+            using var lease = File.OpenHandle(item.DestinationPath, FileMode.Open, FileAccess.Read, FileShare.Read);
+            if (!evidence.Owns(item.DestinationPath, lease) || await verification.ComputeSha256Async(item.DestinationPath, token).ConfigureAwait(false) != item.OptionalSourceHash)
+                throw InvalidPlan();
+            await RepairRecordsAsync(task.Id, item, evidence, token).ConfigureAwait(false);
+        }
+        foreach (var (item, evidence) in discard)
+        {
+            // Same handle ownership check as undo. Partial bytes are disposable only
+            // when the original random ownership stream and file ID both survived.
+            FilePublicationEvidence.DeleteTemporary(evidence);
         }
         return (plan, remaining);
+    }
+
+    private async Task RepairRecordsAsync(Guid taskId, FileOperationItem item, FilePublicationEvidence evidence, CancellationToken token)
+    {
+        await using var connection = await database.OpenConnectionAsync(write: true, token).ConfigureAwait(false);
+        await using var transaction = await connection.BeginTransactionAsync(token).ConfigureAwait(false);
+        await using var command = connection.CreateCommand();
+        command.Transaction = (Microsoft.Data.Sqlite.SqliteTransaction)transaction;
+        command.CommandText = """
+            SELECT COUNT(*) FROM UndoJournals WHERE TaskId=$task AND Sequence=$sequence
+            AND (Id IS NOT $id OR ReverseOperation IS NOT 'DeleteCreatedOutput' OR SourcePath IS NOT $source OR DestinationPath IS NOT $destination
+            OR ExpectedCurrentSize IS NOT $size OR ExpectedCurrentHash IS NOT $hash OR Preconditions IS NOT $precondition OR State IS NOT 'Pending');
+            """;
+        command.Parameters.AddWithValue("$task", taskId.ToString("D"));
+        command.Parameters.AddWithValue("$sequence", item.Sequence);
+        command.Parameters.AddWithValue("$id", item.Id.ToString("D"));
+        command.Parameters.AddWithValue("$source", item.SourcePath);
+        command.Parameters.AddWithValue("$destination", item.DestinationPath);
+        command.Parameters.AddWithValue("$size", evidence.Size);
+        command.Parameters.AddWithValue("$hash", evidence.Hash!);
+        command.Parameters.AddWithValue("$precondition", evidence.UndoPrecondition);
+        command.Parameters.AddWithValue("$at", DateTimeOffset.UtcNow.ToString("O"));
+        if (Convert.ToInt32(await command.ExecuteScalarAsync(token).ConfigureAwait(false)) != 0) throw InvalidPlan();
+        command.CommandText = """
+            INSERT OR IGNORE INTO UndoJournals(Id,TaskId,Sequence,ReverseOperation,SourcePath,DestinationPath,ExpectedCurrentSize,ExpectedCurrentHash,Preconditions,State,CreatedAt)
+            VALUES($id,$task,$sequence,'DeleteCreatedOutput',$source,$destination,$size,$hash,$precondition,'Pending',$at);
+            UPDATE OperationItems SET ActualOutputSize=$size,OptionalOutputHash=$hash,State='Completed',ErrorCode=NULL,CompletedAt=$at
+            WHERE TaskId=$task AND Sequence=$sequence AND Id=$id;
+            """;
+        await command.ExecuteNonQueryAsync(token).ConfigureAwait(false);
+        await transaction.CommitAsync(token).ConfigureAwait(false);
+        await evidence.SaveAsync(database, "Recorded", token).ConfigureAwait(false);
     }
 
     private static void ValidatePlan(FileOperationPlan plan, TaskDefinition task)

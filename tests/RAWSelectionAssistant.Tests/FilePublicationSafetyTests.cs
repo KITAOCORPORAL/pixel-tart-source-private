@@ -113,6 +113,22 @@ public sealed class FilePublicationSafetyTests
     }
 
     [TestMethod]
+    public async Task DiskFullDuringVerifiedCopy_KeepsSourcesAndDoesNotPublish()
+    {
+        var plan = await Plan(FileOperationType.Copy);
+        var original = plan.Items[0];
+        var item = original with { OptionalSourceHash = await _verification.ComputeSha256Async(original.SourcePath) };
+        var probe = new OnVerify(_verification, () => throw new IOException("Isolated simulated disk full", unchecked((int)0x80070070)));
+        var execution = await new FileOperationExecutor(new FileOperationValidator(), probe, _journal, _db).ExecuteAsync(plan with { Items = [item] });
+        Assert.AreEqual(0, execution.Summary.Succeeded);
+        Assert.AreEqual(1, execution.Summary.Failed);
+        CollectionAssert.AreEqual(Content, File.ReadAllBytes(item.SourcePath));
+        Assert.IsEmpty(Directory.GetFiles(plan.DestinationRoot));
+        Assert.IsEmpty(await _journal.ListAsync(plan.TaskId));
+        Assert.AreEqual(1, (await VerifiedExecutor().ExecuteAsync(plan with { Items = [item] })).Summary.Succeeded);
+    }
+
+    [TestMethod]
     public async Task CancelRestoringMoveCanRetryWithoutAConflictOrPartialOriginal()
     {
         var plan = await Plan(FileOperationType.Move);
