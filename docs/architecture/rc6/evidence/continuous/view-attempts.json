@@ -1,0 +1,107 @@
+[
+  {
+    "case": "view01",
+    "version": "2.3.0+117c79ce34c0bf00c3658062fb7b71abf80da38b",
+    "exit": {
+      "ExitCode": -1,
+      "stop": false,
+      "samples": 497,
+      "peakPrivateBytes": 1346822144,
+      "osPeakWorkingSetBytes": 1348571136
+    },
+    "checkpoints": [
+      "before"
+    ],
+    "details": "No original hold observed before isolated window positioning.",
+    "checkpointsSha256": "c8702f13ad284936edbbdd394c9e93e86668d0a4c22312baca20bc932f76c5fc"
+  },
+  {
+    "case": "view02",
+    "version": "2.3.0+117c79ce34c0bf00c3658062fb7b71abf80da38b",
+    "exit": {
+      "ExitCode": -1,
+      "stop": true,
+      "samples": 281,
+      "peakPrivateBytes": 2154926080,
+      "osPeakWorkingSetBytes": 1946476544
+    },
+    "checkpoints": [
+      "before",
+      "original",
+      "released"
+    ],
+    "details": "Guard stopped the instrumented run during zoom with repeated full-frame probe allocations. No causal separation of application and observer.",
+    "checkpointsSha256": "6d4f0b1eaee785906c7a97256bd6d1e200c866551568624c359fddfaabbd22bd"
+  },
+  {
+    "case": "view03",
+    "version": "2.3.0+117c79ce34c0bf00c3658062fb7b71abf80da38b",
+    "exit": {
+      "ExitCode": -1,
+      "stop": false,
+      "samples": 724,
+      "peakPrivateBytes": 1899081728,
+      "osPeakWorkingSetBytes": 1704468480
+    },
+    "checkpoints": [
+      "before",
+      "original",
+      "released",
+      "changed",
+      "undo",
+      "redo",
+      "restored"
+    ],
+    "details": "Chunked observer. First matching 100% button did not change active viewport.",
+    "checkpointsSha256": "17a4ba4a04e02d6c84aeb3b30bad5fcadf11eddd5a27e9c048cf3c8a634d975f"
+  },
+  {
+    "case": "view04",
+    "version": "2.3.0+117c79ce34c0bf00c3658062fb7b71abf80da38b",
+    "exit": {
+      "ExitCode": -1,
+      "stop": false,
+      "samples": 530,
+      "peakPrivateBytes": 1813590016,
+      "osPeakWorkingSetBytes": 1619537920
+    },
+    "checkpoints": [
+      "before",
+      "original",
+      "released",
+      "changed",
+      "undo",
+      "redo",
+      "restored",
+      "actual",
+      "panned"
+    ],
+    "details": "Zoom and pan passed. Fit button missed by edge test.",
+    "checkpointsSha256": "c87c382a61b7b6cf914ba8e99cd8941159242482367d76c77220babf2c3fcfe4"
+  },
+  {
+    "case": "view05",
+    "version": "2.3.0+117c79ce34c0bf00c3658062fb7b71abf80da38b",
+    "exit": {
+      "ExitCode": 0,
+      "stop": false,
+      "samples": 522,
+      "peakPrivateBytes": 1893412864,
+      "osPeakWorkingSetBytes": 1706561536
+    },
+    "checkpoints": [
+      "before",
+      "original",
+      "released",
+      "changed",
+      "undo",
+      "redo",
+      "restored",
+      "actual",
+      "panned",
+      "fit"
+    ],
+    "details": "Unique button at viewport, all ten checkpoints verified separately.",
+    "checkpointsSha256": "a1ff802256df7f04e20e09af7842de60ba2f7e4bd94c965217a20cb9664d1fd8"
+  }
+]

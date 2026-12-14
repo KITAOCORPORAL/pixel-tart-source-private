@@ -1,0 +1,9 @@
+        Click("CaptureReviewStudio",ControlType.Button);
+        Until(()=>Find("PhotoExport",ControlType.Button)!=null,"verified capture in darkroom",60);
+        Thread.Sleep(2100);
+        Capture("rc6-intake-darkroom");
+        var captureWork=P("rc6-intake.ptstudio.json");
+        Click("PhotoExport",ControlType.Button);Click("保存项目 / 重试保存",ControlType.MenuItem);
+        FileDialog(captureWork,false,true);
+        Until(()=>File.Exists(captureWork)&&new FileInfo(captureWork).Length>0,"saved capture project",40);
+        Thread.Sleep(600);

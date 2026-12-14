@@ -1,0 +1,34 @@
+        void RateWatched(string label,int rating)
+        {
+            var strip=Wait("PhotoStrip",ControlType.List);
+            var cards=strip.FindAll(TreeScope.Children,new PropertyCondition(AutomationElement.ControlTypeProperty,ControlType.ListItem)).Cast<AutomationElement>().ToArray();
+            if(cards.Length!=(label=="A"?1:2))throw new IOException("Filmstrip lost a watched identity");
+            var stars=cards.Last().FindAll(TreeScope.Descendants,new AndCondition(new PropertyCondition(AutomationElement.ControlTypeProperty,ControlType.Button),new PropertyCondition(AutomationElement.NameProperty,"★"))).Cast<AutomationElement>().Where(x=>!x.Current.IsOffscreen).ToArray();
+            if(stars.Length!=5)throw new IOException("Expected five visible stars");
+            ((InvokePattern)stars[rating-1].GetCurrentPattern(InvokePattern.Pattern)).Invoke();Thread.Sleep(1200);
+        }
+        Click("CaptureReviewStudio",ControlType.Button);
+        Until(()=>Find("PhotoExport",ControlType.Button)!=null,"verified capture A in darkroom",60);
+        Thread.Sleep(2100);
+        RateWatched("A",4);Capture("rc6-intake-darkroom");
+        Nav("Planning");
+        Click("CaptureReviewOpen");Wait("CaptureReviewPanel");Click("CaptureReviewRefresh");
+        Wait("收到 2 张　已入库 2　处理中 0　待入库 0　失败 0　未分配 0",ControlType.Text);
+        var photos=Wait("CaptureReviewPhotoList",ControlType.List);
+        var rows=photos.FindAll(TreeScope.Children,new PropertyCondition(AutomationElement.ControlTypeProperty,ControlType.ListItem)).Cast<AutomationElement>().ToArray();
+        if(rows.Length!=2)throw new IOException("Expected exactly two original receipts");
+        var other=rows.Single(x=>!((SelectionItemPattern)x.GetCurrentPattern(SelectionItemPattern.Pattern)).Current.IsSelected);
+        ((SelectionItemPattern)other.GetCurrentPattern(SelectionItemPattern.Pattern)).Select();
+        Thread.Sleep(500);Capture("rc6-review-B");
+        Click("CaptureReviewStudio",ControlType.Button);
+        Until(()=>Find("PhotoExport",ControlType.Button)!=null,"verified capture B in darkroom",60);
+        Thread.Sleep(2500);RateWatched("B",5);Capture("rc6-both-darkroom");
+        var captureWork=P("project.ptstudio.json");
+        Click("PhotoExport",ControlType.Button);Click("保存项目 / 重试保存",ControlType.MenuItem);
+        FileDialog(captureWork,false,true);
+        Until(()=>File.Exists(captureWork)&&new FileInfo(captureWork).Length>0,"saved capture project",40);
+        Thread.Sleep(700);
+        using var saved=System.Text.Json.JsonDocument.Parse(File.ReadAllBytes(captureWork));
+        var savedTargets=saved.RootElement.GetProperty("targets").EnumerateArray().ToArray();
+        if(savedTargets.Length!=2||!savedTargets.Select(t=>Path.GetFullPath(t.GetProperty("path").GetString()!)).ToHashSet(StringComparer.OrdinalIgnoreCase).SetEquals(new[]{Path.GetFullPath(P("watch/SHOT_A.ARW")),Path.GetFullPath(P("watch/SHOT_B.ARW"))}))throw new IOException("Must save only the two watched RAW paths");
+        File.Copy(captureWork,P("rc6-intake.ptstudio.json"),false);

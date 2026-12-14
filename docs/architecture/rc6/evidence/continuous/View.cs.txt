@@ -1,0 +1,97 @@
+using System.Diagnostics;
+using System.IO;
+using System.Runtime.InteropServices;
+using System.Text.Json;
+using System.Windows.Automation;
+
+internal static partial class Driver
+{
+    [StructLayout(LayoutKind.Sequential)] struct ViewPoint { public int X, Y; }
+    [DllImport("user32")] static extern bool ClientToScreen(nint window,ref ViewPoint pt);
+    [DllImport("user32")] static extern bool SetWindowPos(nint h,nint after,int x,int y,int width,int height,uint flags);
+    [DllImport("user32")] static extern nint SetActiveWindow(nint window);
+    static void CheckInteractiveView()
+    {
+        DeliveryWaitDarkroom();
+        Press("R53SimpleMode");
+        var slider = VisibleName("CompactStudioSlider-BasicTone-exposure",ControlType.Slider);
+        var range = (RangeValuePattern)slider.GetCurrentPattern(RangeValuePattern.Pattern);
+        var watch = Stopwatch.StartNew();
+        var frames=new List<object>();
+        JsonElement Frame(string tag,Func<JsonElement,bool> expected)
+        {
+            JsonElement record=default;
+            Until(()=>{record=ObservePhoto("view-"+tag,"B");return expected(record);},"Wait for "+tag,15);
+            var ms=watch.Elapsed.TotalMilliseconds;
+            Write("view-"+tag+".private.json",record);
+            frames.Add(new {tag,wallUntilSampleMs=ms,exposure=range.Current.Value,
+                mode=record.GetProperty("mode"),fit=record.GetProperty("fit"),zoom=record.GetProperty("zoom"),
+                x=record.GetProperty("panX"),y=record.GetProperty("panY"),matchedHash=record.GetProperty("matchedHash"),
+                originalHash=record.GetProperty("originalHash"),matchedSize=record.GetProperty("matchedSize"),
+                strip=record.GetProperty("strip")});
+            Log(tag+" observed");Write("view-checkpoints.json",frames);
+            return record;
+        }
+        string? Edited(JsonElement v)=>v.GetProperty("matchedHash").GetString();
+        bool IsFull(JsonElement v)=>v.GetProperty("matchedSize")[0].GetInt32()==1600;
+        bool Fit(JsonElement v)=>v.GetProperty("fit").GetBoolean();
+        var initial=Frame("before",v=>Fit(v)&&IsFull(v)&&v.GetProperty("strip").GetBoolean());
+        if(range.Current.Value!=-1.5)throw new IOException("Expected delivered edit");
+        var rect=initial.GetProperty("screen");
+        var window=Windows().Single(h=>AutomationElement.FromHandle(h).FindFirst(TreeScope.Descendants,new PropertyCondition(AutomationElement.AutomationIdProperty,"PhotoExport"))!=null);
+        var thread=GetWindowThreadProcessId(window,out var pid);
+        if(pid!=app.Id||GetThreadDesktop(thread)!=desktop)throw new IOException("Wrong isolated window");
+        if(!SetWindowPos(window,0,-12,-12,0,0,0x1|0x4|0x10))throw new IOException("Isolated window placement");
+        Thread.Sleep(500);
+        rect=ObservePhoto("positioned","B").GetProperty("screen");
+        var origin=new ViewPoint();if(!ClientToScreen(window,ref origin))throw new IOException("Window origin");
+        void Pointer(bool hold,int x,int y)
+        {
+            void Send(uint msg,int buttons,int dx,int dy)
+            {
+                if(GetWindowThreadProcessId(window,out var id)!=thread||id!=app.Id||GetThreadDesktop(thread)!=desktop)throw new IOException("Changed window");
+                if(!PostMessage(window,msg,buttons,unchecked((nint)((ushort)(x-origin.X+dx)|((uint)(ushort)(y-origin.Y+dy)<<16)))))throw new IOException("Private pointer");
+            }
+            if(!AttachThreadInput(GetCurrentThreadId(),thread,true))throw new IOException("No private pointer queue");
+            Log($"Directed {(hold ? "compare" : "pan")} origin {origin.X},{origin.Y} position {x},{y}");
+            var saved=new byte[256];
+            try
+            {
+                SetForegroundWindow(window);SetActiveWindow(window);SetFocus(window);
+                if(!GetKeyboardState(saved))throw new IOException("No pointer state");
+                Send(0x200,0,0,0);Thread.Sleep(60);
+                var held=(byte[])saved.Clone();held[1]=0x80;
+                if(!SetKeyboardState(held))throw new IOException("No private hold");
+                watch.Restart();Send(0x201,1,0,0);Thread.Sleep(80);
+                try
+                {
+                    if(hold)Frame("original",v=>v.GetProperty("mode").GetString()=="原片");
+                    else for(int i=1;i<=8;i++){Send(0x200,1,10*i,5*i);Thread.Sleep(45);}
+                }
+                finally{watch.Restart();Send(0x202,0,hold?0:80,hold?0:40);Thread.Sleep(100);}
+            }
+            finally{SetKeyboardState(saved);AttachThreadInput(GetCurrentThreadId(),thread,false);}
+        }
+        var button=VisibleName("R53HoldCompare").Current.BoundingRectangle;
+        Pointer(true,(int)(button.Left+button.Width/2),(int)(button.Top+button.Height/2));
+        Frame("released",v=>v.GetProperty("mode").GetString()==initial.GetProperty("mode").GetString()&&Edited(v)==Edited(initial));
+        watch.Restart();range.SetValue(-.75);
+        var edited=Frame("changed",v=>IsFull(v)&&Edited(v)!=Edited(initial)&&range.Current.Value==-.75);
+        watch.Restart();Press("PhotoUndo");Frame("undo",v=>IsFull(v)&&Edited(v)==Edited(initial)&&range.Current.Value==-1.5);
+        watch.Restart();Press("PhotoRedo");Frame("redo",v=>IsFull(v)&&Edited(v)==Edited(edited)&&range.Current.Value==-.75);
+        watch.Restart();Press("PhotoUndo");Frame("restored",v=>IsFull(v)&&Edited(v)==Edited(initial)&&range.Current.Value==-1.5);
+        void ViewButton(string caption)
+        {
+            var left=rect[0].GetDouble();var bottom=rect[1].GetDouble()+rect[3].GetDouble();
+            var found=Elements().Where(e=>Name(e,caption)&&e.Current.ProcessId==app.Id&&e.Current.ControlType==ControlType.Button&&e.Current.IsEnabled&&!e.Current.IsOffscreen).ToList();
+            foreach(var candidate in found) Log(caption+" bounds "+candidate.Current.BoundingRectangle+" screen "+left+","+bottom);
+            var match=found.Single(e=>e.Current.BoundingRectangle.Left+e.Current.BoundingRectangle.Width/2>=left&&e.Current.BoundingRectangle.Right<left+245&&Math.Abs(e.Current.BoundingRectangle.Bottom-bottom)<75);
+            ((InvokePattern)match.GetCurrentPattern(InvokePattern.Pattern)).Invoke();
+        }
+        watch.Restart();ViewButton("100%");Frame("actual",v=>!Fit(v)&&v.GetProperty("zoom").GetDouble()==1);
+        Pointer(false,(int)(rect[0].GetDouble()+rect[2].GetDouble()/2),(int)(rect[1].GetDouble()+rect[3].GetDouble()/2));
+        Frame("panned",v=>!Fit(v)&&Math.Abs(v.GetProperty("panX").GetDouble())>1&&Math.Abs(v.GetProperty("panY").GetDouble())>1);
+        watch.Restart();ViewButton("适应");Frame("fit",v=>Fit(v)&&v.GetProperty("panX").GetDouble()==0&&v.GetProperty("panY").GetDouble()==0);
+        Write("view-result.json",new {status="PASS",count=frames.Count});
+    }
+}
