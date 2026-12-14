@@ -7,7 +7,7 @@ tests = json.loads((root / "test-results.json").read_text(encoding="utf-8-sig"))
 assert len(tests["tests"]) == tests["counters"]["total"] == 45
 assert sum(row["outcome"] == "Passed" for row in tests["tests"]) == 45
 required = {"before", "copying", "staged", "verified", "published", "journaled", "recorded", "recovery-crash"}
-for name in ("hard-exit-results.json", "release-hard-exit-results.json", "packaged-hard-exit-results.json"):
+for name in ("hard-exit-results.json", "release-hard-exit-results.json", "packaged-hard-exit-results.json", "packaged02-hard-exit-results.json"):
     data = json.loads((root / name).read_text(encoding="utf-8-sig"))
     assert len(data["cases"]) == 8 and {row["stage"] for row in data["cases"]} == required
     hashes = set()
@@ -21,4 +21,4 @@ for name in ("hard-exit-results.json", "release-hard-exit-results.json", "packag
     assert len(hashes) == 1
     if "coreSHA256" in data:
         assert hashes == {data["coreSHA256"]}
-print("PASS: 45 regression rows, 3 independent eight-case runs, consistent ownership recovery evidence")
+print("PASS: 45 regression rows, 4 independent eight-case runs, consistent ownership recovery evidence")

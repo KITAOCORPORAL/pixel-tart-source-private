@@ -19,3 +19,9 @@
 截图与完整含本机路径的元数据仅留本机。仓库摘要不含用户照片、图库或邀请。本次只使用12张隔离合成JPEG。第一次静态预检73通过、1失败（缺最终DPI目录），完整产物生成后整个91项重新运行通过；旧失败回执保留，不与通过记录拼接。
 
 生产器正常目录为该 RC6 工作树 `artifacts/current-run-visual`；独立补充及应用位于外层 `artifacts/gj-rc6/dpi-frozen-c74f684e`。后续新包须保留本轮目录及摘要，在全新目录重跑。当前报告只描述第一包，不代表修复后第二包已验证。
+
+## 第二包准备记录
+
+第二候选源码 `da9c74eb6ed371115d75d21ec159b025efc4a034`。第一轮全仓 DPI 的 `run.json` 确认退出0之后，将旧目录移至 `artifacts/current-run-visual-release01`。移动前按原绝对路径读取并核验，移动后复核5446个文件的相对位置、长度及 SHA-256，0差异，见[备份记录](evidence/dpi-release01-backup.json)。第一清单原字节保留，内含旧绝对路径应按该映射到备份目录查看。
+
+第二独立 UiReview 构建0错误、6警告；[175%补充](evidence/dpi-release02-175-summary.json) 8/8通过，物理屏幕仍未手测。第二主106图正在全新 `artifacts/current-run-visual` 生成，完成后再独立运行91项DPI测试；不以第一包图像填补第二包结果。

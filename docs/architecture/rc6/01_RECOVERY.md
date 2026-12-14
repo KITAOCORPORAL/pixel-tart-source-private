@@ -41,6 +41,8 @@ RC5 旧中断现场没有预发布凭据，继续保留冲突，不事后仅凭�
 
 随后针对正式候选 ZIP 解压目录的 Core 再以新目录复跑，[打包组件结果](evidence/recovery/packaged-hard-exit-results.json) 8/8 通过，证据绑定该 DLL SHA-256。仍为独立辅助进程故障注入，不是普通窗口退出或实际断电。
 
+第二候选源码 `da9c74eb6ed371115d75d21ec159b025efc4a034`，对其正式解压包独立重跑，[第二包结果](evidence/recovery/packaged02-hard-exit-results.json) 8/8 通过。保留第一包及调试各组证据，没有用不同包结果拼接一次通过。
+
 复跑入口为 `evidence/recovery/Interruption.csproj`，传入含 Core/BCL/SQLite 引用的 `ProductDir`，按 `prepare <stage> <new-directory>`、`recover <stage> <same-directory>` 运行；恢复再次中断用 `recover-crash published`。生产器不会查找或终止任何外部 PID。原始 TRX 和数据库仅留本机，提交的摘要不含用户照片或机器路径。
 
 ## 研究与自主决策

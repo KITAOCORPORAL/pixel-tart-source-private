@@ -1,0 +1,238 @@
+{
+  "coreSHA256": "230952D0F65280A894EFAEEBD9DCEE27CE54A34828CC45CB1411BD9E60159CA4",
+  "cases": [
+    {
+      "result": {
+        "stage": "before",
+        "coreSha256": "230952D0F65280A894EFAEEBD9DCEE27CE54A34828CC45CB1411BD9E60159CA4",
+        "checks": {
+          "runningToInterrupted": true,
+          "originalTask": true,
+          "allSourcesIntact": true,
+          "allVisibleOutputsVerified": true,
+          "existingFilesUntouched": true,
+          "database": true,
+          "temporaryOwnershipRespected": true,
+          "expectedBoundary": true
+        },
+        "startingState": "Running",
+        "recoveryStatus": "Completed",
+        "success": true,
+        "LastErrorCode": null,
+        "visibleBefore": 1,
+        "visibleAfter": 3,
+        "completedLedgerEntries": 3,
+        "staleTemporaryFiles": 1,
+        "temporaryBytes": 0,
+        "retryCount": 1,
+        "safety": "PASS"
+      },
+      "stage": "before",
+      "prepareExit": 71
+    },
+    {
+      "result": {
+        "stage": "copying",
+        "coreSha256": "230952D0F65280A894EFAEEBD9DCEE27CE54A34828CC45CB1411BD9E60159CA4",
+        "checks": {
+          "runningToInterrupted": true,
+          "originalTask": true,
+          "allSourcesIntact": true,
+          "allVisibleOutputsVerified": true,
+          "existingFilesUntouched": true,
+          "database": true,
+          "temporaryOwnershipRespected": true,
+          "expectedBoundary": true
+        },
+        "startingState": "Running",
+        "recoveryStatus": "Completed",
+        "success": true,
+        "LastErrorCode": null,
+        "visibleBefore": 1,
+        "visibleAfter": 3,
+        "completedLedgerEntries": 3,
+        "staleTemporaryFiles": 0,
+        "temporaryBytes": 0,
+        "retryCount": 1,
+        "safety": "PASS"
+      },
+      "stage": "copying",
+      "prepareExit": 72
+    },
+    {
+      "result": {
+        "stage": "staged",
+        "coreSha256": "230952D0F65280A894EFAEEBD9DCEE27CE54A34828CC45CB1411BD9E60159CA4",
+        "checks": {
+          "runningToInterrupted": true,
+          "originalTask": true,
+          "allSourcesIntact": true,
+          "allVisibleOutputsVerified": true,
+          "existingFilesUntouched": true,
+          "database": true,
+          "temporaryOwnershipRespected": true,
+          "expectedBoundary": true
+        },
+        "startingState": "Running",
+        "recoveryStatus": "Completed",
+        "success": true,
+        "LastErrorCode": null,
+        "visibleBefore": 1,
+        "visibleAfter": 3,
+        "completedLedgerEntries": 3,
+        "staleTemporaryFiles": 0,
+        "temporaryBytes": 0,
+        "retryCount": 1,
+        "safety": "PASS"
+      },
+      "stage": "staged",
+      "prepareExit": 73
+    },
+    {
+      "result": {
+        "stage": "verified",
+        "coreSha256": "230952D0F65280A894EFAEEBD9DCEE27CE54A34828CC45CB1411BD9E60159CA4",
+        "checks": {
+          "runningToInterrupted": true,
+          "originalTask": true,
+          "allSourcesIntact": true,
+          "allVisibleOutputsVerified": true,
+          "existingFilesUntouched": true,
+          "database": true,
+          "temporaryOwnershipRespected": true,
+          "expectedBoundary": true
+        },
+        "startingState": "Running",
+        "recoveryStatus": "Completed",
+        "success": true,
+        "LastErrorCode": null,
+        "visibleBefore": 1,
+        "visibleAfter": 3,
+        "completedLedgerEntries": 3,
+        "staleTemporaryFiles": 0,
+        "temporaryBytes": 0,
+        "retryCount": 1,
+        "safety": "PASS"
+      },
+      "stage": "verified",
+      "prepareExit": 76
+    },
+    {
+      "result": {
+        "stage": "published",
+        "coreSha256": "230952D0F65280A894EFAEEBD9DCEE27CE54A34828CC45CB1411BD9E60159CA4",
+        "checks": {
+          "runningToInterrupted": true,
+          "originalTask": true,
+          "allSourcesIntact": true,
+          "allVisibleOutputsVerified": true,
+          "existingFilesUntouched": true,
+          "database": true,
+          "temporaryOwnershipRespected": true,
+          "expectedBoundary": true
+        },
+        "startingState": "Running",
+        "recoveryStatus": "Completed",
+        "success": true,
+        "LastErrorCode": null,
+        "visibleBefore": 2,
+        "visibleAfter": 3,
+        "completedLedgerEntries": 3,
+        "staleTemporaryFiles": 0,
+        "temporaryBytes": 0,
+        "retryCount": 1,
+        "safety": "PASS"
+      },
+      "stage": "published",
+      "prepareExit": 74
+    },
+    {
+      "result": {
+        "stage": "journaled",
+        "coreSha256": "230952D0F65280A894EFAEEBD9DCEE27CE54A34828CC45CB1411BD9E60159CA4",
+        "checks": {
+          "runningToInterrupted": true,
+          "originalTask": true,
+          "allSourcesIntact": true,
+          "allVisibleOutputsVerified": true,
+          "existingFilesUntouched": true,
+          "database": true,
+          "temporaryOwnershipRespected": true,
+          "expectedBoundary": true
+        },
+        "startingState": "Running",
+        "recoveryStatus": "Completed",
+        "success": true,
+        "LastErrorCode": null,
+        "visibleBefore": 2,
+        "visibleAfter": 3,
+        "completedLedgerEntries": 3,
+        "staleTemporaryFiles": 0,
+        "temporaryBytes": 0,
+        "retryCount": 1,
+        "safety": "PASS"
+      },
+      "stage": "journaled",
+      "prepareExit": 75
+    },
+    {
+      "result": {
+        "stage": "recorded",
+        "coreSha256": "230952D0F65280A894EFAEEBD9DCEE27CE54A34828CC45CB1411BD9E60159CA4",
+        "checks": {
+          "runningToInterrupted": true,
+          "originalTask": true,
+          "allSourcesIntact": true,
+          "allVisibleOutputsVerified": true,
+          "existingFilesUntouched": true,
+          "database": true,
+          "temporaryOwnershipRespected": true,
+          "expectedBoundary": true
+        },
+        "startingState": "Running",
+        "recoveryStatus": "Completed",
+        "success": true,
+        "LastErrorCode": null,
+        "visibleBefore": 2,
+        "visibleAfter": 3,
+        "completedLedgerEntries": 3,
+        "staleTemporaryFiles": 0,
+        "temporaryBytes": 0,
+        "retryCount": 1,
+        "safety": "PASS"
+      },
+      "stage": "recorded",
+      "prepareExit": 77
+    },
+    {
+      "result": {
+        "stage": "published",
+        "coreSha256": "230952D0F65280A894EFAEEBD9DCEE27CE54A34828CC45CB1411BD9E60159CA4",
+        "checks": {
+          "runningToInterrupted": true,
+          "originalTask": true,
+          "allSourcesIntact": true,
+          "allVisibleOutputsVerified": true,
+          "existingFilesUntouched": true,
+          "database": true,
+          "temporaryOwnershipRespected": true,
+          "expectedBoundary": true
+        },
+        "startingState": "Running",
+        "recoveryStatus": "Completed",
+        "success": true,
+        "LastErrorCode": null,
+        "visibleBefore": 2,
+        "visibleAfter": 3,
+        "completedLedgerEntries": 3,
+        "staleTemporaryFiles": 0,
+        "temporaryBytes": 0,
+        "retryCount": 2,
+        "safety": "PASS"
+      },
+      "stage": "recovery-crash"
+    }
+  ],
+  "sourceCommit": "da9c74eb6ed371115d75d21ec159b025efc4a034",
+  "scope": "Second formal candidate unpacked Core, eight independent process exit cases; generated bytes only, not ordinary desktop or power loss"
+}
