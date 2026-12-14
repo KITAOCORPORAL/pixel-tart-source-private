@@ -1,0 +1,116 @@
+{
+  "status": "PASS",
+  "sourceCommit": "6d133e2822490decfa6683c59e8288187ea2ae15",
+  "project": "0b44610b-65d0-4eef-a6df-5c91cd7d756d",
+  "target": "fd3959c6-1057-4631-a033-9bd28fedd850",
+  "originalProjectNonLayoutEqual": true,
+  "changedLayoutKeys": [
+    "darkroom",
+    "r54GraphCollapsed"
+  ],
+  "frames": [
+    {
+      "tag": "simple",
+      "screenshot": "4cfbeb08b4aab0668f73c4cbddc27167980628af575d3eaf0a1e05f0bd06a996",
+      "pro": false,
+      "expanded": false,
+      "strip": true,
+      "originalSize": [
+        1600,
+        1067
+      ],
+      "matchedSize": [
+        1600,
+        1067
+      ],
+      "originalHash": "EDDA3CD41C843AA49B486D833DDDD9DA7284807D913A5FC93DCA36FC5189C4B0",
+      "matchedHash": "C6E8671F47CFCF785C096DD7E40D770D597543D8239F1628E415755A266551F1",
+      "width": 964,
+      "height": 698
+    },
+    {
+      "tag": "professional",
+      "screenshot": "763c5a6d4388091769ab97387ac69c5e158ff552237f7472db891ba9899abee2",
+      "pro": true,
+      "expanded": true,
+      "strip": true,
+      "originalSize": [
+        1600,
+        1067
+      ],
+      "matchedSize": [
+        1600,
+        1067
+      ],
+      "originalHash": "EDDA3CD41C843AA49B486D833DDDD9DA7284807D913A5FC93DCA36FC5189C4B0",
+      "matchedHash": "C6E8671F47CFCF785C096DD7E40D770D597543D8239F1628E415755A266551F1",
+      "width": 942,
+      "height": 482
+    },
+    {
+      "tag": "toggle",
+      "screenshot": "07cc16573f0bd1b553db28affee8802c12214ec154bc92b924eb1471bba3b4e2",
+      "pro": true,
+      "expanded": false,
+      "strip": true,
+      "originalSize": [
+        1600,
+        1067
+      ],
+      "matchedSize": [
+        1600,
+        1067
+      ],
+      "originalHash": "EDDA3CD41C843AA49B486D833DDDD9DA7284807D913A5FC93DCA36FC5189C4B0",
+      "matchedHash": "C6E8671F47CFCF785C096DD7E40D770D597543D8239F1628E415755A266551F1",
+      "width": 942,
+      "height": 676
+    },
+    {
+      "tag": "restore",
+      "screenshot": "763c5a6d4388091769ab97387ac69c5e158ff552237f7472db891ba9899abee2",
+      "pro": true,
+      "expanded": true,
+      "strip": true,
+      "originalSize": [
+        1600,
+        1067
+      ],
+      "matchedSize": [
+        1600,
+        1067
+      ],
+      "originalHash": "EDDA3CD41C843AA49B486D833DDDD9DA7284807D913A5FC93DCA36FC5189C4B0",
+      "matchedHash": "C6E8671F47CFCF785C096DD7E40D770D597543D8239F1628E415755A266551F1",
+      "width": 942,
+      "height": 482
+    },
+    {
+      "tag": "return",
+      "screenshot": "f904f77e8bea6da8c74e0be189a11bb52a745273f97b4fa3c2521e67cc145f2a",
+      "pro": false,
+      "expanded": false,
+      "strip": true,
+      "originalSize": [
+        1600,
+        1067
+      ],
+      "matchedSize": [
+        1600,
+        1067
+      ],
+      "originalHash": "EDDA3CD41C843AA49B486D833DDDD9DA7284807D913A5FC93DCA36FC5189C4B0",
+      "matchedHash": "C6E8671F47CFCF785C096DD7E40D770D597543D8239F1628E415755A266551F1",
+      "width": 964,
+      "height": 698
+    }
+  ],
+  "exit": {
+    "ExitCode": 0,
+    "stop": false,
+    "samples": 482,
+    "peakPrivateBytes": 914378752,
+    "osPeakWorkingSetBytes": 898191360
+  },
+  "scope": "Isolated ordinary EXE, resumed delivered linear recipe. QA reads full source/edited WPF bitmaps after actual layout. No latency measurement or monitor scanout."
+}

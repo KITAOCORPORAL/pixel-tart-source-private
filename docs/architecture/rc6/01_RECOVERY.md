@@ -1,5 +1,11 @@
 # RC6 逐文件异常恢复
 
+## 交付包复验
+
+**PASS**。以第七包 `6d133e28` 解压后的正式 Core 重新执行[八个隔离退出场景](evidence/recovery/packaged07-hard-exit-results.json)。8/8 恢复回原任务，逐次检查三个成品、原件完整、已有目标保全、数据库和完成记录。该组摘要没有单独列出撤销凭据，撤销权限另有下文的专项测试。发布后再次在恢复中退出的场景，第二次恢复仍只产生三条完成记录。第六包 `a26b2d37` [同组 8/8](evidence/recovery/packaged06-hard-exit-results.json)。分别核对[第六包](evidence/package06.json)和[第七包](evidence/package.json)清单的 Core 摘要。运行 `python -B docs/architecture/rc6/evidence/verify-recovery.py` 可复核历次九组回执及两轮专项，不能代替重新制造异常。原 52 项锁定句柄专项属于第五包开发期。
+
+适用范围是本轮新建且有足够归属凭据的任务。保留 RC5 旧中断现场的人工核对要求。第七包的八个场景验证独立进程中途退出。模拟磁盘已满见前期专项，未拔掉电源或写满物理磁盘。
+
 ## 实际改动
 
 RC5 在第二张正式文件发布后、撤销及完成记录写入前退出，重开会遇到 `CheckpointInvalid`。RC6 为带摘要的安全复制增加逐文件发布凭据，复用 `TaskSteps` 的负序号，不新增数据库或迁移。原整批归片清单及既有 `OperationItems`、`UndoJournals` 保留。

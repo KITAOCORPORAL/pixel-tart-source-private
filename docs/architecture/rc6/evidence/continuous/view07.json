@@ -1,0 +1,181 @@
+{
+  "status": "PASS",
+  "sourceCommit": "a26b2d376c5bd61482bfd805673dd6f3064c2798",
+  "project": "48cefd2a-00ed-41cc-9e8b-2861bf439c0a",
+  "target": "536e50d3-e953-4746-8ba8-0b61c11d009d",
+  "projectEqualExceptTab": true,
+  "tabBeforeAfter": [
+    4,
+    0
+  ],
+  "frames": {
+    "before": {
+      "exposure": -1.5,
+      "mode": "仿色结果",
+      "fit": true,
+      "zoom": 0.2092013888888889,
+      "x": 0,
+      "y": 0,
+      "matchedHash": "C6E8671F47CFCF785C096DD7E40D770D597543D8239F1628E415755A266551F1",
+      "originalHash": "EDDA3CD41C843AA49B486D833DDDD9DA7284807D913A5FC93DCA36FC5189C4B0",
+      "matchedSize": [
+        1600,
+        1067
+      ],
+      "strip": true,
+      "sixPointsSha256": "c80e615cbe1670010a96745301d05ba46ed365dc862a24e4d85a587204f3cc9c"
+    },
+    "original": {
+      "exposure": -1.5,
+      "mode": "原片",
+      "fit": true,
+      "zoom": 0.2092013888888889,
+      "x": 0,
+      "y": 0,
+      "matchedHash": "C6E8671F47CFCF785C096DD7E40D770D597543D8239F1628E415755A266551F1",
+      "originalHash": "EDDA3CD41C843AA49B486D833DDDD9DA7284807D913A5FC93DCA36FC5189C4B0",
+      "matchedSize": [
+        1600,
+        1067
+      ],
+      "strip": true,
+      "sixPointsSha256": "74f3336edab46b6120638fadb5390ca32c93522c81cb6606535661127d40386a"
+    },
+    "released": {
+      "exposure": -1.5,
+      "mode": "仿色结果",
+      "fit": true,
+      "zoom": 0.2092013888888889,
+      "x": 0,
+      "y": 0,
+      "matchedHash": "C6E8671F47CFCF785C096DD7E40D770D597543D8239F1628E415755A266551F1",
+      "originalHash": "EDDA3CD41C843AA49B486D833DDDD9DA7284807D913A5FC93DCA36FC5189C4B0",
+      "matchedSize": [
+        1600,
+        1067
+      ],
+      "strip": true,
+      "sixPointsSha256": "c80e615cbe1670010a96745301d05ba46ed365dc862a24e4d85a587204f3cc9c"
+    },
+    "changed": {
+      "exposure": -0.75,
+      "mode": "仿色结果",
+      "fit": true,
+      "zoom": 0.2092013888888889,
+      "x": 0,
+      "y": 0,
+      "matchedHash": "2DA3CC8A51C76473200BE109F49A55BF4EA81D7FF71AEC898DE07F8715F80899",
+      "originalHash": "EDDA3CD41C843AA49B486D833DDDD9DA7284807D913A5FC93DCA36FC5189C4B0",
+      "matchedSize": [
+        1600,
+        1067
+      ],
+      "strip": true,
+      "sixPointsSha256": "19e0402f9285c3c0a3f5923f2c76b7a6954dded163167e5defe66dc0abdd9c95"
+    },
+    "undo": {
+      "exposure": -1.5,
+      "mode": "仿色结果",
+      "fit": true,
+      "zoom": 0.2092013888888889,
+      "x": 0,
+      "y": 0,
+      "matchedHash": "C6E8671F47CFCF785C096DD7E40D770D597543D8239F1628E415755A266551F1",
+      "originalHash": "EDDA3CD41C843AA49B486D833DDDD9DA7284807D913A5FC93DCA36FC5189C4B0",
+      "matchedSize": [
+        1600,
+        1067
+      ],
+      "strip": true,
+      "sixPointsSha256": "c80e615cbe1670010a96745301d05ba46ed365dc862a24e4d85a587204f3cc9c"
+    },
+    "redo": {
+      "exposure": -0.75,
+      "mode": "仿色结果",
+      "fit": true,
+      "zoom": 0.2092013888888889,
+      "x": 0,
+      "y": 0,
+      "matchedHash": "2DA3CC8A51C76473200BE109F49A55BF4EA81D7FF71AEC898DE07F8715F80899",
+      "originalHash": "EDDA3CD41C843AA49B486D833DDDD9DA7284807D913A5FC93DCA36FC5189C4B0",
+      "matchedSize": [
+        1600,
+        1067
+      ],
+      "strip": true,
+      "sixPointsSha256": "19e0402f9285c3c0a3f5923f2c76b7a6954dded163167e5defe66dc0abdd9c95"
+    },
+    "restored": {
+      "exposure": -1.5,
+      "mode": "仿色结果",
+      "fit": true,
+      "zoom": 0.2092013888888889,
+      "x": 0,
+      "y": 0,
+      "matchedHash": "C6E8671F47CFCF785C096DD7E40D770D597543D8239F1628E415755A266551F1",
+      "originalHash": "EDDA3CD41C843AA49B486D833DDDD9DA7284807D913A5FC93DCA36FC5189C4B0",
+      "matchedSize": [
+        1600,
+        1067
+      ],
+      "strip": true,
+      "sixPointsSha256": "c80e615cbe1670010a96745301d05ba46ed365dc862a24e4d85a587204f3cc9c"
+    },
+    "actual": {
+      "exposure": -1.5,
+      "mode": "仿色结果",
+      "fit": false,
+      "zoom": 1,
+      "x": 0,
+      "y": 0,
+      "matchedHash": "C6E8671F47CFCF785C096DD7E40D770D597543D8239F1628E415755A266551F1",
+      "originalHash": "EDDA3CD41C843AA49B486D833DDDD9DA7284807D913A5FC93DCA36FC5189C4B0",
+      "matchedSize": [
+        1600,
+        1067
+      ],
+      "strip": true,
+      "sixPointsSha256": "1a610a3e0d3adc701eeb52a0f147e10f77a98fe5af95be92c61d1647defa1baf"
+    },
+    "panned": {
+      "exposure": -1.5,
+      "mode": "仿色结果",
+      "fit": false,
+      "zoom": 1,
+      "x": 53.33333333333326,
+      "y": 26.666666666666686,
+      "matchedHash": "C6E8671F47CFCF785C096DD7E40D770D597543D8239F1628E415755A266551F1",
+      "originalHash": "033DC1FC83640F7267AB9B7E97A17B27A82E5A40991E8F0AA2EBE63A5F21FB4E",
+      "matchedSize": [
+        1600,
+        1067
+      ],
+      "strip": true,
+      "sixPointsSha256": "cba4b494c19a437641cbc3bc1b32ff6bad50297aeb1d4b79a102f815ef54082f"
+    },
+    "fit": {
+      "exposure": -1.5,
+      "mode": "仿色结果",
+      "fit": true,
+      "zoom": 0.2092013888888889,
+      "x": 0,
+      "y": 0,
+      "matchedHash": "0C9A6ED8DD3D9C4C2B818A7B2E78173DA81F332BB1BCD06F6BBA583F0A1ADEDE",
+      "originalHash": "033DC1FC83640F7267AB9B7E97A17B27A82E5A40991E8F0AA2EBE63A5F21FB4E",
+      "matchedSize": [
+        4608,
+        3072
+      ],
+      "strip": true,
+      "sixPointsSha256": "f4a033f2e4563e6bdb2b6b09cfab05536784405e0be332b348e3d23a5f245851"
+    }
+  },
+  "exit": {
+    "ExitCode": 0,
+    "stop": false,
+    "samples": 557,
+    "peakPrivateBytes": 1727238144,
+    "osPeakWorkingSetBytes": 1539846144
+  },
+  "scope": "Isolated ordinary EXE with instrumented observation. Polling, UI enumeration and hashes excluded from timing claims. Fit means geometry reset, not convergence to a specific pixel resolution."
+}

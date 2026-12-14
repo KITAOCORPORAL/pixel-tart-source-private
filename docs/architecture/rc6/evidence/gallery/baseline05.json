@@ -1,0 +1,158 @@
+{
+  "source": "ab0c8983d8c87851010f5ab9c61cf5d01846a5da",
+  "size": 100,
+  "guardBytes": 2147483648,
+  "firstExit": 90,
+  "secondExit": 90,
+  "secondSamples": [
+    {
+      "elapsedMs": 136,
+      "stage": "starting",
+      "privateBytes": 15839232,
+      "workingBytes": 57634816,
+      "managedBytes": 3043104,
+      "poolThreads": 2,
+      "queued": 0
+    },
+    {
+      "elapsedMs": 281,
+      "stage": "opening",
+      "privateBytes": 37789696,
+      "workingBytes": 79237120,
+      "managedBytes": 3909344,
+      "poolThreads": 2,
+      "queued": 0
+    },
+    {
+      "elapsedMs": 428,
+      "stage": "opening",
+      "privateBytes": 47480832,
+      "workingBytes": 104841216,
+      "managedBytes": 11164568,
+      "poolThreads": 2,
+      "queued": 0
+    },
+    {
+      "elapsedMs": 577,
+      "stage": "opening",
+      "privateBytes": 74244096,
+      "workingBytes": 132448256,
+      "managedBytes": 30099056,
+      "poolThreads": 2,
+      "queued": 0
+    },
+    {
+      "elapsedMs": 717,
+      "stage": "opening",
+      "privateBytes": 111525888,
+      "workingBytes": 170147840,
+      "managedBytes": 36169760,
+      "poolThreads": 2,
+      "queued": 0
+    },
+    {
+      "elapsedMs": 858,
+      "stage": "opening",
+      "privateBytes": 113319936,
+      "workingBytes": 177344512,
+      "managedBytes": 38970064,
+      "poolThreads": 3,
+      "queued": 0
+    },
+    {
+      "elapsedMs": 999,
+      "stage": "show",
+      "privateBytes": 127238144,
+      "workingBytes": 203935744,
+      "managedBytes": 41264568,
+      "poolThreads": 23,
+      "queued": 0
+    },
+    {
+      "elapsedMs": 1374,
+      "stage": "show",
+      "privateBytes": 858402816,
+      "workingBytes": 749236224,
+      "managedBytes": 13274960,
+      "poolThreads": 28,
+      "queued": 173
+    },
+    {
+      "elapsedMs": 1503,
+      "stage": "settle-start",
+      "privateBytes": 2176450560,
+      "workingBytes": 1832722432,
+      "managedBytes": 13251776,
+      "poolThreads": 28,
+      "queued": 151
+    }
+  ],
+  "diagnosticOnly": {
+    "processPoolLimit": 2,
+    "firstStop": {
+      "label": "start",
+      "settledMs": 100873.81,
+      "thumbnails": 20,
+      "ready": 0,
+      "failed": 0,
+      "failedByExtension": {},
+      "other": 20,
+      "pending": 30,
+      "cachedBytes": 3183360
+    },
+    "guardSampleGapMs": 96160,
+    "reason": "All-worker cap starved even the sampling timer. Never used in the product or in release06 measurements."
+  },
+  "targeted": {
+    "beforeCommitOf": "a26b2d376c5bd61482bfd805673dd6f3064c2798",
+    "filter": "FullyQualifiedName~AssetThumbnailProviderTests|FullyQualifiedName~AssetViewerWindowTests",
+    "release": true,
+    "trxSHA256": "34e27783747405d1c2655fa03c19a6f3d0332a897118f0078ef3ee7711c18393",
+    "tests": [
+      {
+        "name": "ScopedProviderKeepsConcurrentLibraryRequestsIsolated",
+        "outcome": "Passed"
+      },
+      {
+        "name": "SharedProviderReturnsFrozenCachedThumbnailForSameFileVersion",
+        "outcome": "Passed"
+      },
+      {
+        "name": "ViewerImplementsSourceSafeNavigationZoomAndPanContract",
+        "outcome": "Passed"
+      },
+      {
+        "name": "SharedProviderReturnsDistinctMissingAndOfflinePlaceholderStates",
+        "outcome": "Passed"
+      },
+      {
+        "name": "DiskPreviewCacheSurvivesProviderRestartAndServesOfflineSource",
+        "outcome": "Passed"
+      },
+      {
+        "name": "GalleryMissesLimitNativeDecodesAndCancelDuplicateAndQueuedWaiters",
+        "outcome": "Passed"
+      },
+      {
+        "name": "DuplicateMissDoesNotOccupyAnIndependentDecodeSlot",
+        "outcome": "Passed"
+      },
+      {
+        "name": "ReleasingPreviousLibraryDoesNotResetTheActiveThumbnailProvider",
+        "outcome": "Passed"
+      },
+      {
+        "name": "UnifiedPreviewCacheUsesBytesAndKeepsPurposeQualityDistinct",
+        "outcome": "Passed"
+      },
+      {
+        "name": "SharedProviderInvalidatesWhenTheSourceFingerprintChanges",
+        "outcome": "Passed"
+      },
+      {
+        "name": "CancelAndDrainPreventsOldLibraryWritebackWhileNewLibraryThumbnailCompletes",
+        "outcome": "Passed"
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="GalleryStudy.cs" />
+    <Reference Include="KitaoPhotoSelector" HintPath="$(ProductDir)/KitaoPhotoSelector.dll" />
+    <Reference Include="PixelTart.Modules.AssetLibrary" HintPath="$(ProductDir)/PixelTart.Modules.AssetLibrary.dll" />
+    <Reference Include="PixelTart.Kernel" HintPath="$(ProductDir)/PixelTart.Kernel.dll" />
+    <Reference Include="RAWSelectionAssistant.Core" HintPath="$(ProductDir)/RAWSelectionAssistant.Core.dll" />
+    <Reference Include="Microsoft.Data.Sqlite" HintPath="$(ProductDir)/Microsoft.Data.Sqlite.dll" />
+    <Reference Include="SQLitePCLRaw.core" HintPath="$(ProductDir)/SQLitePCLRaw.core.dll" />
+    <Reference Include="SQLitePCLRaw.batteries_v2" HintPath="$(ProductDir)/SQLitePCLRaw.batteries_v2.dll" />
+    <Reference Include="SQLitePCLRaw.provider.e_sqlite3" HintPath="$(ProductDir)/SQLitePCLRaw.provider.e_sqlite3.dll" />
+    <Reference Include="MetadataExtractor" HintPath="$(ProductDir)/MetadataExtractor.dll" />
+    <None Include="$(ProductDir)/e_sqlite3.dll" Link="e_sqlite3.dll" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="$(ProductDir)/XmpCore.dll" Link="XmpCore.dll" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

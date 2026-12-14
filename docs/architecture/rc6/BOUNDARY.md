@@ -1,5 +1,9 @@
 # RC6 客户确认版独立边界复验
 
+## 第七包交付边界
+
+第七包 [16/16 通过](evidence/boundary/reexport07.json)，项目 `0b44610b` 与第七包客户确认工作流一致，Core 哈希与发行清单一致。删除普通变体、模拟改名、离线再恢复及同路径替换均使用独立工作文件与 RAW 副本。确认版在移除普通变体后可重导出，4608×3072、16 位、方向 1、ICC 3144 字节，完整 TIFF 与原交付逐字节相同。原件缺失或同名内容被替换时拒绝导出。第六包[独立 16 项](evidence/boundary/reexport06.json)也通过。没有改变客户确认记录。这组结果仅覆盖正式组件调用，后文的菜单和物理外设限制仍适用。
+
 ## 第五包与连续入库项目
 
 **PASS 16/16**。[第五包回执](evidence/boundary/reexport05.json) 使用 `ab0c8983` 的 Core 与本轮同一个[完整项目](evidence/continuous/verified07.json)。本次探针按暗室目标与收片存档选择 `SHOT_B_仿色.tif`，保留早期独立用例 `FRAME_仿色.tif`。两种路径都必须与唯一确认项、版本、输入及输出内容核对。所有替换、离线和删除普通变体操作仅发生在重新复制的测试目录与独立工作文件内。
@@ -32,7 +36,7 @@
 
 ## 复跑与回退
 
-[BoundaryProbe.cs](evidence/boundary/BoundaryProbe.cs) 在RC5原探针基础上增加真实再导出、逐行完整TIFF比较及冻结源变化拒绝。[项目](evidence/boundary/BoundaryProbe.csproj) 用 `ProductDir` 指向第二包解压目录；`$workflow`为已完成且不再写入的隔离工作流，`$out`必须不存在。
+[BoundaryProbe.cs](evidence/boundary/BoundaryProbe.cs) 在RC5原探针基础上增加真实再导出、逐行完整TIFF比较及冻结源变化拒绝。[项目](evidence/boundary/BoundaryProbe.csproj) 用 `ProductDir` 指向待验包解压后的 `GuangJing-x64` 目录，交付复验用第七包。`$workflow` 为同版本已完成且不再写入的隔离工作流，`$out`必须不存在。
 
 ```powershell
 dotnet build docs/architecture/rc6/evidence/boundary/BoundaryProbe.csproj -c RC6Boundary "-p:ProductDir=$product" -o $driver

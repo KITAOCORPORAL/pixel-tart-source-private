@@ -1,0 +1,102 @@
+{
+  "core": "9F91D4E866C17A91E30344A2C599E49C1E761E6BE62F60A1083A18123A35F35C",
+  "rows": [
+    {
+      "n": 100,
+      "pass": 1,
+      "beforeReturnMs": 274.3162,
+      "synchronous": true,
+      "totalMs": 274.325,
+      "Scanned": 50,
+      "Updated": 0,
+      "Skipped": 0,
+      "Failed": 50,
+      "Cancelled": false
+    },
+    {
+      "n": 100,
+      "pass": 2,
+      "beforeReturnMs": 16.3729,
+      "synchronous": true,
+      "totalMs": 16.3735,
+      "Scanned": 50,
+      "Updated": 0,
+      "Skipped": 0,
+      "Failed": 50,
+      "Cancelled": false
+    },
+    {
+      "n": 500,
+      "pass": 1,
+      "beforeReturnMs": 1118.7637,
+      "synchronous": true,
+      "totalMs": 1118.7646,
+      "Scanned": 250,
+      "Updated": 0,
+      "Skipped": 0,
+      "Failed": 250,
+      "Cancelled": false
+    },
+    {
+      "n": 500,
+      "pass": 2,
+      "beforeReturnMs": 60.895,
+      "synchronous": true,
+      "totalMs": 60.8963,
+      "Scanned": 250,
+      "Updated": 0,
+      "Skipped": 0,
+      "Failed": 250,
+      "Cancelled": false
+    },
+    {
+      "n": 1000,
+      "pass": 1,
+      "beforeReturnMs": 2434.9049,
+      "synchronous": true,
+      "totalMs": 2434.907,
+      "Scanned": 500,
+      "Updated": 0,
+      "Skipped": 0,
+      "Failed": 500,
+      "Cancelled": false
+    },
+    {
+      "n": 1000,
+      "pass": 2,
+      "beforeReturnMs": 115.4662,
+      "synchronous": true,
+      "totalMs": 115.4678,
+      "Scanned": 500,
+      "Updated": 0,
+      "Skipped": 0,
+      "Failed": 500,
+      "Cancelled": false
+    },
+    {
+      "n": 5000,
+      "pass": 1,
+      "beforeReturnMs": 11189.1002,
+      "synchronous": true,
+      "totalMs": 11189.1022,
+      "Scanned": 2500,
+      "Updated": 0,
+      "Skipped": 0,
+      "Failed": 2500,
+      "Cancelled": false
+    },
+    {
+      "n": 5000,
+      "pass": 2,
+      "beforeReturnMs": 645.1148,
+      "synchronous": true,
+      "totalMs": 645.1166,
+      "Scanned": 2500,
+      "Updated": 0,
+      "Skipped": 0,
+      "Failed": 2500,
+      "Cancelled": false
+    }
+  ],
+  "peak": 104509440
+}

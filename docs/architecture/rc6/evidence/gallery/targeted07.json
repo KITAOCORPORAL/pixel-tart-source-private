@@ -1,0 +1,103 @@
+{
+  "precommitOf": "6d133e2822490decfa6683c59e8288187ea2ae15",
+  "scope": "Release WPF library scope, thumbnail and shutdown tests with an isolated dispatcher",
+  "trxSHA256": "a649eff1dacb1f501735e7170320fea3b1cd692dd6b5c08ecda80495fcabcdb7",
+  "tests": [
+    {
+      "name": "SharedProviderReturnsFrozenCachedThumbnailForSameFileVersion",
+      "outcome": "Passed"
+    },
+    {
+      "name": "NormalScopeBindingPublishesOnceAndCancelsPendingTextDebounce",
+      "outcome": "Passed"
+    },
+    {
+      "name": "ReleasingPreviousLibraryDoesNotResetTheActiveThumbnailProvider",
+      "outcome": "Passed"
+    },
+    {
+      "name": "ImportDimensionsReachRepositoryQueryInspectorAndBackfill",
+      "outcome": "Passed"
+    },
+    {
+      "name": "DuplicateMissDoesNotOccupyAnIndependentDecodeSlot",
+      "outcome": "Passed"
+    },
+    {
+      "name": "RapidScopeChangesCancelOldQueriesBeforePublishingTheLatestResult",
+      "outcome": "Passed"
+    },
+    {
+      "name": "OffPageSelectionIsRetainedOnlyWhenItMatchesTheWholeQuery",
+      "outcome": "Passed"
+    },
+    {
+      "name": "CompletedDimensionScanRefreshesAnUnchangedFirstPageOnce",
+      "outcome": "Passed"
+    },
+    {
+      "name": "UnifiedPreviewCacheUsesBytesAndKeepsPurposeQualityDistinct",
+      "outcome": "Passed"
+    },
+    {
+      "name": "BackfillReportsEachMissingSourceOnceAndDoesNotInventDimensions",
+      "outcome": "Passed"
+    },
+    {
+      "name": "ReopenRestoresValidScopeAndNormalizesInvalidScope (999)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "CloseWaitsForBackfillAndRejectsLateRefresh",
+      "outcome": "Passed"
+    },
+    {
+      "name": "DiskPreviewCacheSurvivesProviderRestartAndServesOfflineSource",
+      "outcome": "Passed"
+    },
+    {
+      "name": "BackfillRunsOffDispatcherAndCannotResetNewPagesOrSelection",
+      "outcome": "Passed"
+    },
+    {
+      "name": "ReopenRestoresValidScopeAndNormalizesInvalidScope (0)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "DisposeClosesP3GateDrainsTrackedWorkAndOnlyThenDisposesRepository",
+      "outcome": "Passed"
+    },
+    {
+      "name": "ScopeNavigationPrunesGhostSelectionAndRefreshesSelectedMetadata",
+      "outcome": "Passed"
+    },
+    {
+      "name": "ReopenRestoresValidScopeAndNormalizesInvalidScope (1)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "GalleryMissesLimitNativeDecodesAndCancelDuplicateAndQueuedWaiters",
+      "outcome": "Passed"
+    },
+    {
+      "name": "SharedProviderInvalidatesWhenTheSourceFingerprintChanges",
+      "outcome": "Passed"
+    },
+    {
+      "name": "CancelAndDrainPreventsOldLibraryWritebackWhileNewLibraryThumbnailCompletes",
+      "outcome": "Passed"
+    },
+    {
+      "name": "ScopedProviderKeepsConcurrentLibraryRequestsIsolated",
+      "outcome": "Passed"
+    },
+    {
+      "name": "SharedProviderReturnsDistinctMissingAndOfflinePlaceholderStates",
+      "outcome": "Passed"
+    },
+    {
+      "name": "ObsoleteDimensionScanCannotReplaceANewFilter",
+      "outcome": "Passed"
+    }
+  ]
+}
