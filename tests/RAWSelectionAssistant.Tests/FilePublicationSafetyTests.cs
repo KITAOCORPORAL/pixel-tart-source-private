@@ -49,7 +49,7 @@ public sealed class FilePublicationSafetyTests
         Assert.IsTrue(File.Exists(plan.Items[1].SourcePath));
         Assert.IsFalse(File.Exists(plan.Items[1].DestinationPath));
         var entry = (await _journal.ListAsync(plan.TaskId)).Single();
-        Assert.AreEqual(await _verification.ComputeSha256Async(item.DestinationPath), entry.ExpectedCurrentHash);
+        Assert.AreEqual(entry.ExpectedCurrentHash, await _verification.ComputeSha256Async(item.DestinationPath));
         var undo = await new UndoJournalService(_journal, _verification).UndoAsync(plan.TaskId);
         Assert.AreEqual(1, undo.Succeeded);
         CollectionAssert.AreEqual(Content, File.ReadAllBytes(item.SourcePath));

@@ -150,7 +150,7 @@ public sealed class CaptureReviewTests
         var a = await s.Add("one/FRAME.jpg", s.A);
         var b = await s.Add("two/FRAME.jpg");
         var initial = await s.Read();
-        Assert.AreEqual(2, initial.Photos.Count); Assert.AreEqual(1, initial.Unassigned);
+        Assert.HasCount(2, initial.Photos); Assert.AreEqual(1, initial.Unassigned);
         var original = initial.Photos.Single(x => x.Receipt.Id == a.Id);
         var unassigned = initial.Photos.Single(x => x.Receipt.Id == b.Id);
         await s.Review.AssignAsync(s.Project.Id, original, s.B);

@@ -46,7 +46,7 @@ public sealed class ProjectHistoryReadTests
         var rows = await new SqliteProjectRepository(new PixelTartDatabase(db.DatabasePath)).ListAsync();
         Assert.AreEqual(2, rows.Single(p => p.Id == online.Id).SelectionCount);
         Assert.AreEqual(2, rows.Single(p => p.Id == local.Id).SelectionCount);
-        Assert.AreEqual(4, rows.Single(p => p.Id == local.Id).SelectionInputs.Count);
+        Assert.HasCount(4, rows.Single(p => p.Id == local.Id).SelectionInputs);
     }
 
     [TestMethod]

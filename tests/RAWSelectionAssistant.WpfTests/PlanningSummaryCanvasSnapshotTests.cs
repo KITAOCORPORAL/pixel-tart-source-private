@@ -61,8 +61,8 @@ public sealed class PlanningSummaryCanvasSnapshotTests
             var extent=xml.Descendants().First(element=>element.Name.LocalName=="extent");var width=long.Parse(extent.Attribute("cx")!.Value)/9525d;var height=long.Parse(extent.Attribute("cy")!.Value)/9525d;
             Assert.IsTrue(width<=520&&height<=360);Assert.AreEqual(index==0?640d/360:240d/600,width/height,.001);
         }
-        var text=main.Document.Body!.InnerText;Assert.IsTrue(text.IndexOf(first.RevisionId.ToString(),StringComparison.Ordinal)<text.IndexOf(second.RevisionId.ToString(),StringComparison.Ordinal));
-        Assert.AreEqual(15,main.Document.Body.Elements<W.Paragraph>().Count(paragraph=>paragraph.ParagraphProperties?.ParagraphStyleId?.Val?.Value=="Heading1"));
+        var text=package.RequiredBody().InnerText;Assert.IsTrue(text.IndexOf(first.RevisionId.ToString(),StringComparison.Ordinal)<text.IndexOf(second.RevisionId.ToString(),StringComparison.Ordinal));
+        Assert.AreEqual(15,package.RequiredBody().Elements<W.Paragraph>().Count(paragraph=>paragraph.ParagraphProperties?.ParagraphStyleId?.Val?.Value=="Heading1"));
         Assert.AreEqual(2,fixture.Vm.DocumentCanvasRevisions.Count);Assert.AreEqual(first.PreviewPngBase64,fixture.Vm.DocumentCanvasRevisions[0].PreviewPngBase64);
     });
     [TestMethod]

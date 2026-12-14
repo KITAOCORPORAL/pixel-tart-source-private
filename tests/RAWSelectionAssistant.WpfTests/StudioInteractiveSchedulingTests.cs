@@ -21,7 +21,7 @@ public sealed class StudioInteractiveSchedulingTests
         catch (OperationCanceledException) { }
         Assert.IsNull(editor.SourceImage);
     });
-    [DataTestMethod]
+    [TestMethod]
     [DataRow("WhiteBalance", "temperature")]
     [DataRow("BasicTone", "highlights")]
     [DataRow("BasicTone", "shadows")]
@@ -45,7 +45,7 @@ public sealed class StudioInteractiveSchedulingTests
         slider.RaiseEvent(new System.Windows.Controls.Primitives.DragStartedEventArgs(0, 0) { RoutedEvent = System.Windows.Controls.Primitives.Thumb.DragStartedEvent });
         for (int i = 1; i <= 25; i++) { slider.Value = i; await Task.Delay(20); }
         Assert.IsGreaterThan(1, frames.Count, "The actual tool slider must publish during a continuous drag.");
-        Assert.IsTrue(frames.Contains(800));
+        Assert.Contains(800, frames);
         slider.RaiseEvent(new System.Windows.Controls.Primitives.DragCompletedEventArgs(0, 0, false) { RoutedEvent = System.Windows.Controls.Primitives.Thumb.DragCompletedEvent });
         for (int i = 0; i < 100 && !editor.IsSettled; i++) await Task.Delay(20);
         Assert.IsTrue(editor.IsSettled); Assert.AreEqual(1200, editor.MatchedImage!.PixelWidth);
@@ -68,7 +68,7 @@ public sealed class StudioInteractiveSchedulingTests
             await Task.Delay(20);
         }
         Assert.IsGreaterThan(1, frames.Count, "Dragging must not starve preview until all mouse movement stops.");
-        Assert.IsTrue(frames.Contains(800), "Interactive work must use the existing lightweight proxy.");
+        Assert.Contains(800, frames, "Interactive work must use the existing lightweight proxy.");
         editor.CommitEditTransaction();
         for (var i = 0; i < 100 && !editor.IsSettled; i++) await Task.Delay(20);
         Assert.IsTrue(editor.IsSettled); Assert.AreEqual(1200, editor.MatchedImage!.PixelWidth);

@@ -166,7 +166,7 @@ public sealed class BatchExportProcessedPixelsTests
         var expected = new RawMatchTiff16ProductPipeline(new RAWSelectionAssistant.Core.Services.RawToJpeg.LibRawDecoder()).PreviewMaster(master.Image);
         CollectionAssert.AreEqual(expected.Rgb32.ToArray(), result.Pixels.Rgb32.ToArray(), "Cache keeps the existing exact proxy pixels.");
         Assert.IsTrue(result.Image.IsFrozen);
-        Assert.IsTrue(workspace.NavigationPreviewBytes <= 64L * 1024 * 1024);
+        Assert.IsLessThanOrEqualTo(64L * 1024 * 1024, workspace.NavigationPreviewBytes);
         var replacement = new FrozenRawMaster("synthetic.arw", new string('b', 64), Guid.NewGuid(), pixels);
         var changed = await (Task<(RAWSelectionAssistant.Core.Services.Color.HighBitDepthImageBuffer Pixels, BitmapSource Image)>)method.Invoke(workspace, [replacement, CancellationToken.None])!;
         Assert.AreNotSame(result.Image, changed.Image, "New decode generation must not borrow a previous source bitmap.");
