@@ -1,5 +1,10 @@
 {
-  "counters": [],
+  "counters": {
+    "failed": 0,
+    "notExecuted": 0,
+    "total": 45,
+    "passed": 45
+  },
   "tests": [
     {
       "duration": "00:00:02.2291601",
