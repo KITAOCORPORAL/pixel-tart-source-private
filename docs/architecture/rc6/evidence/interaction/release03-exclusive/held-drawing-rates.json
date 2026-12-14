@@ -1,0 +1,625 @@
+{
+  "sourceCommit": "d682de87f7ec42b19043eabb75cc80a892d57f9e",
+  "source": "read existing raw QPC input/drawing logs only; no rerun",
+  "clock": "posted native mouse move to retained WPF drawing sampled by 12ms ContextIdle observer; not DWM or display scanout",
+  "changeDefinition": "three-channel samples at five fixed probe points differ from immediately preceding observed drawing; equal samples do not prove equal whole images",
+  "legacyCountDefinition": "same held window; sampled RGB differs from pre-drag baseline, retained separately to avoid silently changing historical definition",
+  "rateDefinition": "consecutive sample change count / (first posted left-button move to observed mouse-up seconds); includes first-response waiting; not render FPS",
+  "intervalDefinition": "between adjacent qualifying observed sample changes in the same gesture only; fewer than 2 gives null statistics",
+  "freshnessLimit": "no render generation or recipe hash per drawing, so stale/dropped frame counts remain null; lagging slider value during interaction is not proof of stale publication; wrong-photo and post-final sampled reversions are narrower observable checks",
+  "results": [
+    {
+      "tool": "exposure",
+      "gestures": [
+        {
+          "gesture": 1,
+          "heldWindow": "first posted left-button move to observed mouse-up",
+          "heldMs": 704.9662,
+          "dragStartToMouseUpMs": 748.6692,
+          "observedDrawObjectsWhileHeld": 4,
+          "legacyBaselineDifferentCount": 4,
+          "consecutiveSampleChangeCount": 4,
+          "observableChangesPerHeldSecond": 5.674031,
+          "changeOffsetsFromFirstMoveMs": [
+            172.8058,
+            321.9583,
+            484.2087,
+            637.4913
+          ],
+          "consecutiveChangeIntervalsMs": [
+            149.1525,
+            162.2504,
+            153.2826
+          ],
+          "intervalStatisticsMs": {
+            "n": 3,
+            "p50": 153.2826,
+            "p95": 162.2504,
+            "maximum": 162.2504
+          },
+          "wrongTargetDraws": 0,
+          "finalMatchesReleaseValue": true,
+          "finalSize": [
+            1600,
+            1067
+          ],
+          "observedRevertsAfterFirstMatchingFinal": 0,
+          "firstMatchingFinalObserved": true,
+          "staleGenerationFrameCount": null,
+          "droppedOrUnobservedFrameCount": null
+        },
+        {
+          "gesture": 2,
+          "heldWindow": "first posted left-button move to observed mouse-up",
+          "heldMs": 710.908,
+          "dragStartToMouseUpMs": 757.138,
+          "observedDrawObjectsWhileHeld": 3,
+          "legacyBaselineDifferentCount": 3,
+          "consecutiveSampleChangeCount": 3,
+          "observableChangesPerHeldSecond": 4.219955,
+          "changeOffsetsFromFirstMoveMs": [
+            280.107,
+            342.8064,
+            590.1418
+          ],
+          "consecutiveChangeIntervalsMs": [
+            62.6994,
+            247.3354
+          ],
+          "intervalStatisticsMs": {
+            "n": 2,
+            "p50": 155.0174,
+            "p95": 247.3354,
+            "maximum": 247.3354
+          },
+          "wrongTargetDraws": 0,
+          "finalMatchesReleaseValue": true,
+          "finalSize": [
+            1600,
+            1067
+          ],
+          "observedRevertsAfterFirstMatchingFinal": 0,
+          "firstMatchingFinalObserved": true,
+          "staleGenerationFrameCount": null,
+          "droppedOrUnobservedFrameCount": null
+        },
+        {
+          "gesture": 3,
+          "heldWindow": "first posted left-button move to observed mouse-up",
+          "heldMs": 708.8568,
+          "dragStartToMouseUpMs": 756.0373,
+          "observedDrawObjectsWhileHeld": 3,
+          "legacyBaselineDifferentCount": 3,
+          "consecutiveSampleChangeCount": 3,
+          "observableChangesPerHeldSecond": 4.232166,
+          "changeOffsetsFromFirstMoveMs": [
+            306.3181,
+            498.0581,
+            652.6706
+          ],
+          "consecutiveChangeIntervalsMs": [
+            191.74,
+            154.6125
+          ],
+          "intervalStatisticsMs": {
+            "n": 2,
+            "p50": 173.17625,
+            "p95": 191.74,
+            "maximum": 191.74
+          },
+          "wrongTargetDraws": 0,
+          "finalMatchesReleaseValue": true,
+          "finalSize": [
+            1600,
+            1067
+          ],
+          "observedRevertsAfterFirstMatchingFinal": 0,
+          "firstMatchingFinalObserved": true,
+          "staleGenerationFrameCount": null,
+          "droppedOrUnobservedFrameCount": null
+        },
+        {
+          "gesture": 4,
+          "heldWindow": "first posted left-button move to observed mouse-up",
+          "heldMs": 709.2047,
+          "dragStartToMouseUpMs": 754.6344,
+          "observedDrawObjectsWhileHeld": 5,
+          "legacyBaselineDifferentCount": 5,
+          "consecutiveSampleChangeCount": 5,
+          "observableChangesPerHeldSecond": 7.050151,
+          "changeOffsetsFromFirstMoveMs": [
+            113.8336,
+            234.4385,
+            347.4692,
+            404.5815,
+            639.1678
+          ],
+          "consecutiveChangeIntervalsMs": [
+            120.6049,
+            113.0307,
+            57.1123,
+            234.5863
+          ],
+          "intervalStatisticsMs": {
+            "n": 4,
+            "p50": 116.8178,
+            "p95": 234.5863,
+            "maximum": 234.5863
+          },
+          "wrongTargetDraws": 0,
+          "finalMatchesReleaseValue": true,
+          "finalSize": [
+            1600,
+            1067
+          ],
+          "observedRevertsAfterFirstMatchingFinal": 0,
+          "firstMatchingFinalObserved": true,
+          "staleGenerationFrameCount": null,
+          "droppedOrUnobservedFrameCount": null
+        },
+        {
+          "gesture": 5,
+          "heldWindow": "first posted left-button move to observed mouse-up",
+          "heldMs": 706.0967,
+          "dragStartToMouseUpMs": 752.9134,
+          "observedDrawObjectsWhileHeld": 9,
+          "legacyBaselineDifferentCount": 9,
+          "consecutiveSampleChangeCount": 9,
+          "observableChangesPerHeldSecond": 12.74613,
+          "changeOffsetsFromFirstMoveMs": [
+            82.9125,
+            161.8645,
+            221.2371,
+            282.8459,
+            357.3429,
+            423.1403,
+            514.4432,
+            588.753,
+            660.8396
+          ],
+          "consecutiveChangeIntervalsMs": [
+            78.952,
+            59.3726,
+            61.6088,
+            74.497,
+            65.7974,
+            91.3029,
+            74.3098,
+            72.0866
+          ],
+          "intervalStatisticsMs": {
+            "n": 8,
+            "p50": 73.1982,
+            "p95": 91.3029,
+            "maximum": 91.3029
+          },
+          "wrongTargetDraws": 0,
+          "finalMatchesReleaseValue": true,
+          "finalSize": [
+            1600,
+            1067
+          ],
+          "observedRevertsAfterFirstMatchingFinal": 0,
+          "firstMatchingFinalObserved": true,
+          "staleGenerationFrameCount": null,
+          "droppedOrUnobservedFrameCount": null
+        },
+        {
+          "gesture": 6,
+          "heldWindow": "first posted left-button move to observed mouse-up",
+          "heldMs": 707.578,
+          "dragStartToMouseUpMs": 754.5385,
+          "observedDrawObjectsWhileHeld": 7,
+          "legacyBaselineDifferentCount": 7,
+          "consecutiveSampleChangeCount": 7,
+          "observableChangesPerHeldSecond": 9.892902,
+          "changeOffsetsFromFirstMoveMs": [
+            73.3959,
+            185.1913,
+            253.5799,
+            346.6854,
+            402.4069,
+            636.7194,
+            700.7898
+          ],
+          "consecutiveChangeIntervalsMs": [
+            111.7954,
+            68.3886,
+            93.1055,
+            55.7215,
+            234.3125,
+            64.0704
+          ],
+          "intervalStatisticsMs": {
+            "n": 6,
+            "p50": 80.74705,
+            "p95": 234.3125,
+            "maximum": 234.3125
+          },
+          "wrongTargetDraws": 0,
+          "finalMatchesReleaseValue": true,
+          "finalSize": [
+            1600,
+            1067
+          ],
+          "observedRevertsAfterFirstMatchingFinal": 0,
+          "firstMatchingFinalObserved": true,
+          "staleGenerationFrameCount": null,
+          "droppedOrUnobservedFrameCount": null
+        }
+      ],
+      "sourceLogsSha256": {
+        "drawing.jsonl": "77a74feea13a73c4be394a372a4c6bffbc4712b9f9faf9849365338ec7bb5699",
+        "input.jsonl": "a932ad66fc9f97ce6da61dbae8bd8d5937255dbf8adfb73f1529896d21ea829c"
+      },
+      "observedProcessId": 31040,
+      "qpcFrequency": 10000000,
+      "run": "final-third-package-exclusive; separate run per tool; no pooling"
+    },
+    {
+      "tool": "temperature",
+      "gestures": [
+        {
+          "gesture": 1,
+          "heldWindow": "first posted left-button move to observed mouse-up",
+          "heldMs": 710.6668,
+          "dragStartToMouseUpMs": 750.8302,
+          "observedDrawObjectsWhileHeld": 12,
+          "legacyBaselineDifferentCount": 12,
+          "consecutiveSampleChangeCount": 11,
+          "observableChangesPerHeldSecond": 15.478421,
+          "changeOffsetsFromFirstMoveMs": [
+            121.6636,
+            212.9757,
+            260.7852,
+            310.3012,
+            403.7041,
+            452.8731,
+            498.2917,
+            546.7212,
+            591.44,
+            640.8299,
+            671.7798
+          ],
+          "consecutiveChangeIntervalsMs": [
+            91.3121,
+            47.8095,
+            49.516,
+            93.4029,
+            49.169,
+            45.4186,
+            48.4295,
+            44.7188,
+            49.3899,
+            30.9499
+          ],
+          "intervalStatisticsMs": {
+            "n": 10,
+            "p50": 48.79925,
+            "p95": 93.4029,
+            "maximum": 93.4029
+          },
+          "wrongTargetDraws": 0,
+          "finalMatchesReleaseValue": true,
+          "finalSize": [
+            1600,
+            1067
+          ],
+          "observedRevertsAfterFirstMatchingFinal": 0,
+          "firstMatchingFinalObserved": true,
+          "staleGenerationFrameCount": null,
+          "droppedOrUnobservedFrameCount": null
+        },
+        {
+          "gesture": 2,
+          "heldWindow": "first posted left-button move to observed mouse-up",
+          "heldMs": 709.1358,
+          "dragStartToMouseUpMs": 755.3113,
+          "observedDrawObjectsWhileHeld": 10,
+          "legacyBaselineDifferentCount": 10,
+          "consecutiveSampleChangeCount": 10,
+          "observableChangesPerHeldSecond": 14.101671,
+          "changeOffsetsFromFirstMoveMs": [
+            70.2447,
+            175.8069,
+            228.7375,
+            271.798,
+            458.8794,
+            492.2282,
+            548.1438,
+            588.0173,
+            612.6781,
+            676.2855
+          ],
+          "consecutiveChangeIntervalsMs": [
+            105.5622,
+            52.9306,
+            43.0605,
+            187.0814,
+            33.3488,
+            55.9156,
+            39.8735,
+            24.6608,
+            63.6074
+          ],
+          "intervalStatisticsMs": {
+            "n": 9,
+            "p50": 52.9306,
+            "p95": 187.0814,
+            "maximum": 187.0814
+          },
+          "wrongTargetDraws": 0,
+          "finalMatchesReleaseValue": true,
+          "finalSize": [
+            1600,
+            1067
+          ],
+          "observedRevertsAfterFirstMatchingFinal": 0,
+          "firstMatchingFinalObserved": true,
+          "staleGenerationFrameCount": null,
+          "droppedOrUnobservedFrameCount": null
+        },
+        {
+          "gesture": 3,
+          "heldWindow": "first posted left-button move to observed mouse-up",
+          "heldMs": 704.9455,
+          "dragStartToMouseUpMs": 750.8629,
+          "observedDrawObjectsWhileHeld": 14,
+          "legacyBaselineDifferentCount": 14,
+          "consecutiveSampleChangeCount": 14,
+          "observableChangesPerHeldSecond": 19.859691,
+          "changeOffsetsFromFirstMoveMs": [
+            45.1636,
+            91.1741,
+            167.4638,
+            213.8602,
+            254.5251,
+            322.3342,
+            363.8574,
+            397.0692,
+            461.0293,
+            488.3215,
+            534.2693,
+            592.2243,
+            636.8672,
+            665.0429
+          ],
+          "consecutiveChangeIntervalsMs": [
+            46.0105,
+            76.2897,
+            46.3964,
+            40.6649,
+            67.8091,
+            41.5232,
+            33.2118,
+            63.9601,
+            27.2922,
+            45.9478,
+            57.955,
+            44.6429,
+            28.1757
+          ],
+          "intervalStatisticsMs": {
+            "n": 13,
+            "p50": 45.9478,
+            "p95": 76.2897,
+            "maximum": 76.2897
+          },
+          "wrongTargetDraws": 0,
+          "finalMatchesReleaseValue": true,
+          "finalSize": [
+            1600,
+            1067
+          ],
+          "observedRevertsAfterFirstMatchingFinal": 0,
+          "firstMatchingFinalObserved": true,
+          "staleGenerationFrameCount": null,
+          "droppedOrUnobservedFrameCount": null
+        }
+      ],
+      "sourceLogsSha256": {
+        "drawing.jsonl": "0f44aa73312cb6693eb22964b2895b60b51eff2f8be172c9505b9bac9b798b7b",
+        "input.jsonl": "7e6802b08e479c6cdaa30499bfe7833bfadc60e5135953deb4cb62169783a593"
+      },
+      "observedProcessId": 36412,
+      "qpcFrequency": 10000000,
+      "run": "final-third-package-exclusive; separate run per tool; no pooling"
+    },
+    {
+      "tool": "highlights",
+      "gestures": [
+        {
+          "gesture": 1,
+          "heldWindow": "first posted left-button move to observed mouse-up",
+          "heldMs": 706.7974,
+          "dragStartToMouseUpMs": 745.835,
+          "observedDrawObjectsWhileHeld": 3,
+          "legacyBaselineDifferentCount": 3,
+          "consecutiveSampleChangeCount": 1,
+          "observableChangesPerHeldSecond": 1.414833,
+          "changeOffsetsFromFirstMoveMs": [
+            336.2394
+          ],
+          "consecutiveChangeIntervalsMs": [],
+          "intervalStatisticsMs": null,
+          "wrongTargetDraws": 0,
+          "finalMatchesReleaseValue": true,
+          "finalSize": [
+            1600,
+            1067
+          ],
+          "observedRevertsAfterFirstMatchingFinal": 0,
+          "firstMatchingFinalObserved": true,
+          "staleGenerationFrameCount": null,
+          "droppedOrUnobservedFrameCount": null
+        },
+        {
+          "gesture": 2,
+          "heldWindow": "first posted left-button move to observed mouse-up",
+          "heldMs": 704.447,
+          "dragStartToMouseUpMs": 749.1521,
+          "observedDrawObjectsWhileHeld": 4,
+          "legacyBaselineDifferentCount": 4,
+          "consecutiveSampleChangeCount": 1,
+          "observableChangesPerHeldSecond": 1.419553,
+          "changeOffsetsFromFirstMoveMs": [
+            179.3527
+          ],
+          "consecutiveChangeIntervalsMs": [],
+          "intervalStatisticsMs": null,
+          "wrongTargetDraws": 0,
+          "finalMatchesReleaseValue": true,
+          "finalSize": [
+            1600,
+            1067
+          ],
+          "observedRevertsAfterFirstMatchingFinal": 0,
+          "firstMatchingFinalObserved": true,
+          "staleGenerationFrameCount": null,
+          "droppedOrUnobservedFrameCount": null
+        },
+        {
+          "gesture": 3,
+          "heldWindow": "first posted left-button move to observed mouse-up",
+          "heldMs": 702.8176,
+          "dragStartToMouseUpMs": 749.0464,
+          "observedDrawObjectsWhileHeld": 3,
+          "legacyBaselineDifferentCount": 3,
+          "consecutiveSampleChangeCount": 1,
+          "observableChangesPerHeldSecond": 1.422844,
+          "changeOffsetsFromFirstMoveMs": [
+            337.1487
+          ],
+          "consecutiveChangeIntervalsMs": [],
+          "intervalStatisticsMs": null,
+          "wrongTargetDraws": 0,
+          "finalMatchesReleaseValue": true,
+          "finalSize": [
+            1600,
+            1067
+          ],
+          "observedRevertsAfterFirstMatchingFinal": 0,
+          "firstMatchingFinalObserved": true,
+          "staleGenerationFrameCount": null,
+          "droppedOrUnobservedFrameCount": null
+        }
+      ],
+      "sourceLogsSha256": {
+        "drawing.jsonl": "c3b5708b5b6c6ee25979c340155e5ce48389803e132ad0790e63c22e67af4b03",
+        "input.jsonl": "2f11ecc6cae1d07446d15c18c761fb10d0dfc1dc2eb5b1becd684e84ab8fe8d2"
+      },
+      "observedProcessId": 17012,
+      "qpcFrequency": 10000000,
+      "run": "final-third-package-exclusive; separate run per tool; no pooling"
+    },
+    {
+      "tool": "shadows",
+      "gestures": [
+        {
+          "gesture": 1,
+          "heldWindow": "first posted left-button move to observed mouse-up",
+          "heldMs": 703.8105,
+          "dragStartToMouseUpMs": 744.843,
+          "observedDrawObjectsWhileHeld": 1,
+          "legacyBaselineDifferentCount": 1,
+          "consecutiveSampleChangeCount": 1,
+          "observableChangesPerHeldSecond": 1.420837,
+          "changeOffsetsFromFirstMoveMs": [
+            528.9337
+          ],
+          "consecutiveChangeIntervalsMs": [],
+          "intervalStatisticsMs": null,
+          "wrongTargetDraws": 0,
+          "finalMatchesReleaseValue": true,
+          "finalSize": [
+            1600,
+            1067
+          ],
+          "observedRevertsAfterFirstMatchingFinal": 0,
+          "firstMatchingFinalObserved": true,
+          "staleGenerationFrameCount": null,
+          "droppedOrUnobservedFrameCount": null
+        },
+        {
+          "gesture": 2,
+          "heldWindow": "first posted left-button move to observed mouse-up",
+          "heldMs": 702.2601,
+          "dragStartToMouseUpMs": 747.9484,
+          "observedDrawObjectsWhileHeld": 3,
+          "legacyBaselineDifferentCount": 3,
+          "consecutiveSampleChangeCount": 3,
+          "observableChangesPerHeldSecond": 4.271921,
+          "changeOffsetsFromFirstMoveMs": [
+            201.5478,
+            373.7572,
+            657.8767
+          ],
+          "consecutiveChangeIntervalsMs": [
+            172.2094,
+            284.1195
+          ],
+          "intervalStatisticsMs": {
+            "n": 2,
+            "p50": 228.16445,
+            "p95": 284.1195,
+            "maximum": 284.1195
+          },
+          "wrongTargetDraws": 0,
+          "finalMatchesReleaseValue": true,
+          "finalSize": [
+            1600,
+            1067
+          ],
+          "observedRevertsAfterFirstMatchingFinal": 0,
+          "firstMatchingFinalObserved": true,
+          "staleGenerationFrameCount": null,
+          "droppedOrUnobservedFrameCount": null
+        },
+        {
+          "gesture": 3,
+          "heldWindow": "first posted left-button move to observed mouse-up",
+          "heldMs": 702.2105,
+          "dragStartToMouseUpMs": 748.4036,
+          "observedDrawObjectsWhileHeld": 4,
+          "legacyBaselineDifferentCount": 4,
+          "consecutiveSampleChangeCount": 4,
+          "observableChangesPerHeldSecond": 5.696298,
+          "changeOffsetsFromFirstMoveMs": [
+            185.2454,
+            354.2237,
+            542.8462,
+            698.5792
+          ],
+          "consecutiveChangeIntervalsMs": [
+            168.9783,
+            188.6225,
+            155.733
+          ],
+          "intervalStatisticsMs": {
+            "n": 3,
+            "p50": 168.9783,
+            "p95": 188.6225,
+            "maximum": 188.6225
+          },
+          "wrongTargetDraws": 0,
+          "finalMatchesReleaseValue": true,
+          "finalSize": [
+            1600,
+            1067
+          ],
+          "observedRevertsAfterFirstMatchingFinal": 0,
+          "firstMatchingFinalObserved": true,
+          "staleGenerationFrameCount": null,
+          "droppedOrUnobservedFrameCount": null
+        }
+      ],
+      "sourceLogsSha256": {
+        "drawing.jsonl": "e091d4ed37684c71eb0bc865f1271189371936d21de7ca3ca50f6bbe2bb70916",
+        "input.jsonl": "83eaeac9aaf1de42bdfdcbc1b878f0f461573f042801b4cbdded40d671080b7c"
+      },
+      "observedProcessId": 38664,
+      "qpcFrequency": 10000000,
+      "run": "final-third-package-exclusive; separate run per tool; no pooling"
+    }
+  ]
+}
