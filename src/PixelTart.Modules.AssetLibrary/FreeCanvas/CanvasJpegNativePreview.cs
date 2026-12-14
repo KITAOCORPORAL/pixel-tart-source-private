@@ -16,7 +16,7 @@ internal static class CanvasJpegNativePreview
   try{
    token.ThrowIfCancellationRequested();Marshal.ThrowExceptionForHR(CoCreateInstance(new("cacaf262-9370-4615-a13b-9f5539da4c0a"),IntPtr.Zero,1,new("ec5ec8a9-c395-4314-9c77-54d7a935ff70"),out factory));
    stream.Position=0;Marshal.ThrowExceptionForHR(Method<FromHandle>(factory,5)(factory,stream.SafeFileHandle.DangerousGetHandle(),IntPtr.Zero,0,out decoder));Marshal.ThrowExceptionForHR(Method<GetFrame>(decoder,13)(decoder,0,out frame));
-   var iid=new Guid("3b16811b-6a43-4ec9-b713-3d5a0c13b940");Marshal.ThrowExceptionForHR(Marshal.QueryInterface(frame,ref iid,out transform));
+   var iid=new Guid("3b16811b-6a43-4ec9-b713-3d5a0c13b940");Marshal.ThrowExceptionForHR(Marshal.QueryInterface(frame,in iid,out transform));
    double scale=Math.Min(1,1024d/Math.Max(sourceWidth,sourceHeight));uint w=(uint)Math.Max(1,Math.Round(sourceWidth*scale)),h=(uint)Math.Max(1,Math.Round(sourceHeight*scale));Marshal.ThrowExceptionForHR(Method<ClosestSize>(transform,4)(transform,ref w,ref h));
    if(w==0||h==0||w>3072||h>3072||(long)w*h>4194304||checked((long)w*h*32)>availableBytes)throw new InvalidDataException("照片的原生缩小尺寸超过本次预览预算；请缩小照片副本后重试。旧版本保留。");
    var format=new Guid("6fddc324-4e03-4bfe-b185-3d77768dc90c");Marshal.ThrowExceptionForHR(Method<ClosestFormat>(transform,5)(transform,ref format));if(format!=new Guid("6fddc324-4e03-4bfe-b185-3d77768dc90c"))throw new NotSupportedException("此JPEG不支持有界24位原生预览，未回退整图解码。");
