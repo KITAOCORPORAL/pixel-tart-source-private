@@ -44,6 +44,10 @@
 
 前两包WPF均85项，最终第三包80项：23行为/像素/UI断言、18同AppDomain重复创建Application、17缺专用隔离输出根、17缺授权输入/家用清单、2空引用、2源码合同、1产品文案。分类只描述实际错误证据，不能把其中所有断言都称为测试环境问题。两处空引用为 `R54DevelopedStageTests.StageSelectionAndRecipeWindowRetireOnVariantSwitch`、`R53HomeSceneWorkspaceTests.SceneMaskSnapshotLockUndoVariantReopenAndThumbnails`，本轮全量仍失败。
 
+对最终97项再次只读核对：**39项断言类**（24行为/状态/像素/UI、14源码合同、1产品文案）；**56项明确运行前提/宿主错误**（17缺授权输入清单、17缺显式隔离输出根、18同AppDomain创建多个Application、4创建重解析点权限不足）；另 **2项NullReference**。合计97，未把91项未运行混入。没有独立列出的文件丢失/对象释放类别，但不能由分类为0推断产品绝无此类问题。34项输入/输出前提缺失并不证明产品通过；18项宿主错误也需改隔离后重测，不能简单扣除后宣称绿色。
+
+两项空引用原TRX均只给异步测试 `MoveNext()`，**没有测试源码行号或产品调用帧**，不能写成产品某行已确认崩溃。Scene测试的源码在普通Release关闭 `WHOLE_APP_DIAGNOSTIC` 场景曝光setter后直接解引用 `SceneExposure!.Mask`，有强证据属于测试配置与门禁不匹配；其后蒙版/保存断言仍需在正确条件下保留并验证。Stage测试的私有 `developedSummary` 字段当前仍存在，不能草率称反射字段已退役；可疑点为切换/重拍取消后无前置断言的 `graph.Stage!.VariantId`，尚未确定具体语句。二者RC5→RC6均Failed→Failed，相关测试、场景门禁和摘要产品文件在这两个源码提交间无差异，仅能证明历史已有，**不等于已证明测试整体失效或可删除**。[栈、源码位置与修复建议](evidence/tests/final03/null-reference-audit.md)。本次没有启动UI、改产品或重跑测试，FAIL计数不变。
+
 蒙版/节点/恢复新增回归和原失败转通过需要按实际逐行列表核验，不能从功能名推定全产品完成。首包明确转通过的既有用例包括局部蒙版强度/锁/变体重开导出、RAW局部TIFF16、节点缩略图与工具匹配，以及原17个DPI证据失败。第三包新增33项均通过，包括元数据缓存对同长度来源替换的失效与显式SHA核验，不把新增通过抵消历史失败。
 
 ## DPI不是物理显示验收
