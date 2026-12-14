@@ -144,9 +144,10 @@ public sealed class StudioToolPanel : StackPanel
                     slider.Tag = parameter.Key; Text(slider, System.Windows.Automation.AutomationProperties.NameProperty, parameter.Label);
                     const string clippingTip = "按住 Alt 查看 sRGB 输出裁切（通道达到输出端点时着色）";
                     var exposureDragEnabled = CompactRows && type == ColorStudioNodeType.BasicTone && parameter.Key == "exposure";
-                    if (exposureDragEnabled)
+                    // Every continuous tool drag uses one history transaction and the
+                    // existing serial interactive pump; discrete edits keep their debounce.
                     {
-                        slider.ToolTip = clippingTip;
+                        if (exposureDragEnabled) slider.ToolTip = clippingTip;
                         TetherReferenceModeViewModel? dragEditor = null;
                         slider.AddHandler(Thumb.DragStartedEvent, new DragStartedEventHandler((_, _) =>
                         {
