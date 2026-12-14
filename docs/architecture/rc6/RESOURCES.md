@@ -1,6 +1,6 @@
 # RC6 图像资源、预算与释放现状
 
-本文件按正式第三包源码 `d682de87f7ec42b19043eabb75cc80a892d57f9e` 和本轮实际测量整理。**已有共享准入账本、缓存上限和借用保护，尚未统一所有图像/原生/GPU资源。** `StudioGlobalResources.AccountedBytes` 不是进程私有内存、工作集、已用物理内存或显存。没有通过强制GC掩盖生命周期问题；本次文档补充不改产品预算。
+本文件按最终第四包源码 `117c79ce34c0bf00c3658062fb7b71abf80da38b` 核对接入边界，保留第三包 `d682de87` 与早期测量各自身份。第四包两产品修复只涉及隐藏重拍取消状态与节点文字排版，没有修改像素算法、共享预算或各缓存上限。**已有共享准入账本、缓存上限和借用保护，尚未统一所有图像/原生/GPU资源。** `StudioGlobalResources.AccountedBytes` 不是进程私有内存、工作集、已用物理内存或显存。没有通过强制GC掩盖生命周期问题；本次仅文档核对，不重新运行产品。
 
 ## 像素成本与副本
 
@@ -68,7 +68,7 @@
 
 `GpuMemoryBudget.FromBytes`按专用显存十进制GB分层：<8GB LOW tile384/代表样本256；<12GB STANDARD512/512；<16GB HIGH768/1024；≥16GB ULTRA1024/2048。`ParallelTiles`字段1/2/3/4不代表当前backend真的并行这些tile；实际V4像素执行逐tile循环。OOM可减半tile至32，取消在host边界；CPU回退和具体scope见 [GPU报告](04_GPU_BACKEND.md)。
 
-512² tile的RGB float输入12B、RGB float输出12B、int分类4B，共7MiB净GPU buffer；还需CPU tile、整幅CPU结果、驱动/着色器等。RTX5060Ti检测到16311MiB、已有实际专项，GTX1650本轮没有实机验证。上述分层不测OS当前显存压力，不能保证驱动重置或其它软件占满VRAM时性能稳定。
+512² tile的RGB float输入12B、RGB float输出12B、int分类4B，共7MiB净GPU buffer；还需CPU tile、整幅CPU结果、驱动/着色器等。第四包RTX5060Ti后端报告专用容量16829644800字节（16050MiB），与早期外部工具报告16311MiB口径分别保留；两者都不是进程显存峰值。GTX1650本轮没有实机验证。上述分层不测OS当前显存压力，不能保证驱动重置或其它软件占满VRAM时性能稳定。
 
 ## 项目关闭、隐藏与在途工作
 
@@ -78,12 +78,20 @@
 
 隐藏页保留必要状态、暂停昂贵像素请求：第三包已撤回错误的整段`EditorOnPropertyChanged`可见性早退，工具/节点/布局仍同步；`RequestImageDetail`仅在可见、loaded且有效尺寸时请求高清。PhotoGrade Attach/Detach和显示ICC detach各有取消及失效；model级分析/节点缩略可能被其他可见页面共享，尚没有覆盖全部模块的一套“隐藏就停所有计算”协议。
 
+第四包进一步修复隐藏胶片页重拍取消：隐藏页仍不触发新像素预览，但重拍身份和取消恢复不再依赖预览快照存在；恢复已提交配方/锁定状态，不能用“暂停计算”省略必要状态同步。节点长名修复只是按DPI创建单行文字并保留混合/强度宽度，不改变节点图分配、缓存或GPU预算。[节点报告](NODES.md)列明正式测试与五态线性B的覆盖范围。
+
 ## 2GiB门槛、真实观察与验证边界
 
 2GiB有两种独立含义：共享账本的产品准入计费上限，以及本轮外部测试守卫对进程私有/OS工作集峰的停止条件。两者不等价，产品账本未登记所有内存，守卫也不含整卡VRAM。普通桌面快捷入口没有测试停止器，不能说产品到2GiB会被自动结束。
 
 | 保留的真实测量 | 观察与判定 |
 |---|---|
+| 第四包modes03五态线性B | 正常退出、模式/整幅位图/项目非布局一致PASS；私有1022.07MiB、工作集1072.41MiB，守卫未触发 |
+| 第四包modes04五态线性B | 同范围PASS；私有863.79MiB、工作集852.68MiB，守卫未触发；不是关闭项目后全部资源归零证明 |
+| 第四包早期view02 | 私有2055.10MiB、工作集1856.30MiB；约17.604秒时2GiB守卫触发，退出-1，资源FAIL保留 |
+| 第四包早期view01/03/04 | 均退出-1，stop=false；私有1284.43/1811.11/1729.57MiB、工作集1286.10/1625.51/1544.51MiB。未触守卫不等于流程PASS |
+| 第四包GPU预览/全幅验收器 | 私有1317.25MiB/1.104GiB，工作集1282.21MiB/1.087GiB，2GiB保护PASS；全幅CPU累计21.31秒，不是CPU占用率 |
+| 第四包混合库100–5000路径 | 私有118.50MiB，保护PASS；只100种内容的元数据服务，不是5000个独立RAW大像素测量 |
 | 第三包独占32键 | 32/32严格PASS；私有971.38MiB、工作集997.18MiB，未触守卫 |
 | 第三包独占曝光完整链 | PASS；私有1553.11MiB、工作集1433.63MiB，进程CPU37.81秒 |
 | 同包独占温度/高光/阴影 | 私有1497.27/1438.15/1386.38MiB，3×3drag及保存重开正确，未触守卫 |
@@ -93,7 +101,9 @@
 
 [独占原值](evidence/interaction/release03-exclusive/arrows.json) · [曝光原值](evidence/interaction/release03-exclusive/exposure.json) · [工具原值](evidence/interaction/release03-exclusive/color-drags.json) · [GPU资源失败及复验](04_GPU_BACKEND.md)。这些实测只涵盖指定样片和流程，不证明5000份不同真实高像素RAW长时稳定、项目关闭后所有native/GPU内存都完全归零或全产品无泄漏。整卡瞬时峰和显存不能归给本程序；V4按进程GPU counter实测及漏采局限另见GPU报告。
 
-`StudioResourceBudgetTests`两项在最终全仓 [candidate.tsv](evidence/tests/final03/candidate.tsv) 均Passed，覆盖硬件/压力软目标不改硬上限、按类LRU/在用保护/命中统计；它们不做真实低内存或GTX1650硬件压力。当前结论为 **PARTIAL**：已改善接入资源的预算与租约，仍须把legacy RAW母片、普通源/显示缓存、全部缩略/在线选片及GPU实际资源逐步统一，并验证多模块同时打开和长时间商业拍摄。
+[第四包modes03](evidence/continuous/modes03.json) · [modes04](evidence/continuous/modes04.json) · [第四包GPU原值](evidence/gpu-release/release04/full.json) · [第四包混合库](evidence/mixed/summary-release04.json)。早期view01–04本地退出/守卫回执原样保留；上述view02是实际停止事件，不能因后来模式核验通过而抹去。它提示该取证流程在2GiB回归预算下未通过，尚不足单凭一次峰值认定产品泄漏，也不能把失败自动归为验收器无关问题。view05具体交互/资源结果另由工作流报告解释，本文件不抢先赋予PASS。第三包箭头/滑杆和早期GPU数据仍只是原轮次，不改称第四包。
+
+`StudioResourceBudgetTests`两项在最终第四包全仓 [candidate.tsv](evidence/tests/final04/candidate.tsv) 均Passed，第三包原结果保留；覆盖硬件/压力软目标不改硬上限、按类LRU/在用保护/命中统计，不做真实低内存或GTX1650硬件压力。第四包全仓仍95失败、91未运行，局部预算回归PASS不能替代整体验收。当前结论为 **PARTIAL**：已改善接入资源的预算与租约，仍须把legacy RAW母片、普通源/显示缓存、全部缩略/在线选片及GPU实际资源逐步统一，并验证多模块同时打开和长时间商业拍摄。
 
 ## 文档脚本格式核对
 
