@@ -2,6 +2,22 @@
 
 日期：2026-12-14。基线 RC5 `a5148284605e6cc89f36040c45a4250d330fa568`（产品 `70b59411`）。延续 WPF、Stack schema 2/3、Graph1/2、既有色彩处理版本，未复制外部实现或引入运行库。这里的 PASS 限于列明的自动回归；真实鼠标、五档实体 DPI 和摄影样片颜色质量另验。
 
+最终第三包源为 `d682de87f7ec42b19043eabb75cc80a892d57f9e`、普通 Release win-x64。下文节点专项保持原轮次；最终全仓独立统计为 **4114 项：3926 PASS、97 FAIL、91 未运行**，不能由专项 PASS 替代。5 项第二包工具/布局/选择回退在第三包全量恢复，2 处旧空引用及复杂蒙版混合负载首帧预算仍 FAIL，见 [逐行测试报告](07_TEST_RESULTS.md)。
+
+## 最终工作域与 GPU 边界
+
+只读复审 `LinearRgbColorScience`、`ProfessionalRawPipeline`、`DocumentWorkingRendererV2`、`MatchV4ProductSession` 及正式 `LocalCompositeEditingAvailable` 门禁，未修改像素算法、处理版本或扩大准入。
+
+| 工作域 | 正式能力与明确限制 |
+|---|---|
+| encoded sRGB / 历史 SDR | 现有 Graph1/2 与五模式混合走 CPU；本轮开放下文限定节点的强度/蒙版，未变为 GPU 节点图 |
+| Linear sRGB D65 | 有公开标准矩阵/Bradford CPU 数学；不是任意工具、Graph2 或 Match V4 的正式全管线 |
+| Linear ProPhoto RGB D50 | `ColorState.Version=2` 的 `LinearProPhotoD50V2` 文档 CPU 路径限已准入曝光/相对白平衡/对比度/高光/阴影；明确拒绝 Graph2，不把旧 SDR 工具硬套宽域 |
+| ACEScg AP1/D60 | 有 CPU 矩阵数学与研究定义，未形成通用专业图或 GPU 全管线 |
+| PV4 RAW Linear ProPhoto D65 | 既有 LibRaw 输入契约，与上行 D50 文档域不同；保留原处理及显示定义 |
+
+最终第三包发布组件的 RTX5060Ti 数值/全幅/TIFF16/回退复验见 [GPU 报告](04_GPU_BACKEND.md)。真正 DX12 加速仍限 Match V4 Beta 受支持冻结 sRGB 会话；Stable、色轮、曲线、肤色、蒙版和 DAG 仍 CPU。测试前拒绝线性/ACES 等错误标签不代表实现了对应 GPU 工作域。PV4/PV5/PV6 历史定义保持，PV7 与合成 ICC 研究关闭；不据一组参考仿色成绩宣称相机色彩科学或全部节点已完善。
+
 ## 本批实际变更
 
 1. `StudioGraphRenderer` 的交互依赖包含处理版本、工作空间、来源位深和显式外部依赖。传入任意坐标或编译蒙版委托，却未提供可验证的依赖身份时，跳过跨请求节点缓存。`ProfessionalRawLocalRenderer.Fast` 的正式调用用冻结几何、原始宽高及现有蒙版契约声明依赖；节点自身蒙版仍在内容签名中。
