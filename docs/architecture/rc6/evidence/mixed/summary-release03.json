@@ -1,0 +1,66 @@
+{
+  "source": "d682de87f7ec42b19043eabb75cc80a892d57f9e",
+  "coreSha256": "b32fd7c32e9df93a1771ad084f18cb5352fbaf77d485cc6f6d1c428f6172e9b3",
+  "privatePeakMiB": 111.42578125,
+  "twoGiB": true,
+  "allInputsRetained": true,
+  "rows": [
+    {
+      "size": 100,
+      "firstImportMs": 698.3575,
+      "repeatImportP50Ms": 53.6641,
+      "secondPackageRepeatP50Ms": 587.2565,
+      "repeatSpeedRatio": 10.943191071871139,
+      "scanP50Ms": 30.0175,
+      "openP50Ms": 1.2179,
+      "ratingP50Ms": 0.7825,
+      "colorP50Ms": 1.0685,
+      "searchP50Ms": 1.9556,
+      "allPagesMs": 2.3273,
+      "excluded": 0
+    },
+    {
+      "size": 500,
+      "firstImportMs": 3252.7912,
+      "repeatImportP50Ms": 214.2212,
+      "secondPackageRepeatP50Ms": 2976.8802,
+      "repeatSpeedRatio": 13.896291310103761,
+      "scanP50Ms": 141.9154,
+      "openP50Ms": 3.2245,
+      "ratingP50Ms": 1.0335,
+      "colorP50Ms": 1.3639,
+      "searchP50Ms": 1.2933,
+      "allPagesMs": 5.6637,
+      "excluded": 0
+    },
+    {
+      "size": 1000,
+      "firstImportMs": 6269.6849,
+      "repeatImportP50Ms": 491.7638,
+      "secondPackageRepeatP50Ms": 6861.8061,
+      "repeatSpeedRatio": 13.953459160678358,
+      "scanP50Ms": 252.14,
+      "openP50Ms": 3.9151,
+      "ratingP50Ms": 0.9371,
+      "colorP50Ms": 1.5711,
+      "searchP50Ms": 1.4139,
+      "allPagesMs": 10.7333,
+      "excluded": 0
+    },
+    {
+      "size": 5000,
+      "firstImportMs": 31609.7498,
+      "repeatImportP50Ms": 2250.656,
+      "secondPackageRepeatP50Ms": 31913.8671,
+      "repeatSpeedRatio": 14.179806731903943,
+      "scanP50Ms": 1263.3171,
+      "openP50Ms": 27.2262,
+      "ratingP50Ms": 1.491,
+      "colorP50Ms": 5.0446,
+      "searchP50Ms": 15.5681,
+      "allPagesMs": 109.6971,
+      "excluded": 0
+    }
+  ],
+  "scope": "Same isolated seed files and per-case new databases; first import once/repeat twice; warm metadata reuse, no UI"
+}
