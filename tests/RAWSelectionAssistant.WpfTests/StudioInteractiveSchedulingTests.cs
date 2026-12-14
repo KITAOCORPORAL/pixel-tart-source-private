@@ -10,6 +10,18 @@ namespace RAWSelectionAssistant.WpfTests;
 public sealed class StudioInteractiveSchedulingTests
 {
     [TestMethod]
+    public Task NewSourceCommitRejectsAnOlderAsynchronousPreparationWithoutCallerCancellation() => RunSta(async () =>
+    {
+        using var editor = new TetherReferenceModeViewModel(allowReferenceManagement: true);
+        var image = BitmapSource.Create(1200, 100, 96, 96, PixelFormats.Rgb24, null, new byte[1200 * 100 * 3], 3600); image.Freeze();
+        var retired = editor.SetSourceAsync(Guid.NewGuid(), image, render: false);
+        // A null source commits synchronously while the older worker is preparing its proxy.
+        await editor.SetSourceAsync(Guid.NewGuid(), null, render: false);
+        try { await retired; Assert.Fail("Superseded source preparation must not overwrite the new source"); }
+        catch (OperationCanceledException) { }
+        Assert.IsNull(editor.SourceImage);
+    });
+    [TestMethod]
     public Task ContinuousCurveGesturePublishesProxyFramesBeforeReleaseAndSettlesAtLatestFullFrame() => RunSta(async () =>
     {
         using var editor = new TetherReferenceModeViewModel(allowReferenceManagement: true);

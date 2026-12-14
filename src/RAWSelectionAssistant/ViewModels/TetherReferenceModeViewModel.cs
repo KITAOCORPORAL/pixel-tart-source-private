@@ -23,6 +23,7 @@ public sealed partial class TetherReferenceModeViewModel : ObservableObject, IDi
     private readonly CancellationTokenSource _lifetime = new();
     private CancellationTokenSource? _render;
     private BitmapSource? _source;
+    private long _sourcePreparationRevision;
     private BitmapSource? _rawProxySource;
     private HighBitDepthImageBuffer? _rawPreviewMaster;
     private HighBitDepthImageBuffer? _interactiveRawMaster;
@@ -822,6 +823,7 @@ public sealed partial class TetherReferenceModeViewModel : ObservableObject, IDi
     public async Task SetSourceAsync(Guid? assetId, BitmapSource? source, CancellationToken token = default, HighBitDepthImageBuffer? rawPreviewMaster = null, FrozenRawMaster? frozenRawMaster = null, bool render = true)
     {
         token.ThrowIfCancellationRequested();
+        var preparationRevision = Interlocked.Increment(ref _sourcePreparationRevision);
         var reuseRawPreview = frozenRawMaster is not null && rawPreviewMaster is not null && source is not null
             && ReferenceEquals(_frozenRawMaster, frozenRawMaster) && ReferenceEquals(_rawPreviewMaster, rawPreviewMaster)
             && ReferenceEquals(_rawProxySource, source);
@@ -829,6 +831,8 @@ public sealed partial class TetherReferenceModeViewModel : ObservableObject, IDi
             ? (_interactiveRawMaster, _interactiveSource)
             : await PrepareInteractiveSourceAsync(source, rawPreviewMaster, token);
         token.ThrowIfCancellationRequested();
+        _lifetime.Token.ThrowIfCancellationRequested();
+        if (preparationRevision != Volatile.Read(ref _sourcePreparationRevision)) throw new OperationCanceledException("Source preparation superseded", token);
         ComparisonUnavailable=IndependentRawMode&&source is null;
         _rawPreviewMaster = rawPreviewMaster;
         _rawProxySource = rawPreviewMaster is null ? null : source;
@@ -852,6 +856,7 @@ public sealed partial class TetherReferenceModeViewModel : ObservableObject, IDi
     internal void RestorePreparedSource(PreparedSourceState prepared,Guid? assetId,CancellationToken token=default)
     {
         token.ThrowIfCancellationRequested();
+        Interlocked.Increment(ref _sourcePreparationRevision);
         ResetDetailPreview();_presetPreviewNode=null;NotifyPresetPreview();
         _render?.Cancel();Interlocked.Increment(ref _revision);RetireBrushRefinedFrame();
         _assetId=assetId;_source=prepared.Source;_interactiveSource=prepared.InteractiveSource;_rawProxySource=prepared.RawProxySource;
