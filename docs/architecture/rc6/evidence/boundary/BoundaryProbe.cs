@@ -67,7 +67,10 @@ var liveRow=new PhotoProjectRecord{Id=oldRow.Id,Name=oldRow.Name,SourceOnlineSel
 SelectionRawCopyReceipt.DescribeHistory([liveRow],oldWorkspace);
 Require(liveRow.CustomerDelivery=="已选 1 · RAW 已复制 1","Recorded copy missing from current history calculation");
 // Re-export the retained confirmed snapshot after deleting the ordinary variant, from the isolated renamed RAW.
-var control=Path.Combine(sourceCase,"approved-control","FRAME_仿色.tif");var controlHash=Hash(control);
+// A continuous intake keeps the original watch filename through customer delivery.
+var control=Path.Combine(sourceCase,"approved-control",File.Exists(Path.Combine(sourceCase,"rc6-intake.ptstudio.json")) &&
+    Path.GetFileName(target.Path).Equals("SHOT_B.ARW",StringComparison.OrdinalIgnoreCase) ? "SHOT_B_仿色.tif" : "FRAME_仿色.tif");
+var controlHash=Hash(control);
 var version=after.ConfirmedCustomerVersion!.Version;after.ConfirmedCustomerVersion.ValidateFor(reopened.WorkflowProjectId,after.Id,after.LibraryId,after.AssetId,after.SourceHash);
 Require(version.RawDefinition is null&&version.Engine==ColorStudioMatchEngine.Stable,"Boundary probe only claims existing stable legacy RAW snapshot");
 using var controlStream=File.OpenRead(control);var controlInfo=TiffStreamValidator.Validate(controlStream);
