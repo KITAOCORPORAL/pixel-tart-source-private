@@ -1,0 +1,21 @@
+{
+  "outcome": "Completed",
+  "scope": "Selected WPF tests in isolated runtime; no ordinary final executable UI replay",
+  "configuration": "RC6Interactive",
+  "sourceFiles": {
+    "src/RAWSelectionAssistant/ViewModels/TetherReferenceModeViewModel.InteractiveSources.cs": "8ba0db4f487abcc794be82a0aae7885648e4fc7d90277835eab9c48fe7c77695",
+    "tests/RAWSelectionAssistant.WpfTests/StudioInteractiveSchedulingTests.cs": "99d3c813879f398932042ee012f91f5933d0b52256dbabbf44bc26fb0783c9a5"
+  },
+  "failed": 0,
+  "passed": 11,
+  "trxSha256": "0e1453b91a620cdbe34037ec17241ac9e40bc57c72193bff6a81175bdc7a5348",
+  "total": 11,
+  "sourceFixCommit": "038a194e549c0b6865d1ac377aa98efd49c4f9f1",
+  "candidateSource": "ab0c8983d8c87851010f5ab9c61cf5d01846a5da",
+  "limitations": [
+    "Isolated WPF targeted tests; not candidate ordinary EXE interaction.",
+    "WeakReference.SetTarget(null) retires identity deterministically; no forced GC or whole-process leak conclusion.",
+    "Same transformed bitmap pixels and RAW floats compared exactly.",
+    "Candidate ordinary EXE UI results are separate in measurements.json; this receipt remains a targeted component result."
+  ]
+}

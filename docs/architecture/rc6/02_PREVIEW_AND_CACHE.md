@@ -85,3 +85,15 @@ Python 需要 psutil；可在独立目录安装后以 PYTHONPATH 指向它。run
 第四包 `117c79ce34c0bf00c3658062fb7b71abf80da38b` 在同源DPI全量结束且其它自有UI/testhost/GPU专项停止后，串行复验原32键和曝光完整链及3工具。原32 **32/32严格PASS**，输入间隔中位125.407ms，输入至保留绘图P50/P95 **64.447/80.509ms**、最大94.966ms；原件、末帧及逐键归属正确。原曝光完整链PASS，首变97.927/246.879ms、松手265.747/624.784ms，保存和两次重开一致。三工具各3drag最终帧、保存重开正确，全部保留2GiB守卫。
 
 第四包资料见 [03第四包附录](03_DARKROOM_PERFORMANCE.md)和 [第四包原32回执](evidence/interaction/release04/arrows-final01.json)。前三包历史（含第三包独占58.316/70.735ms）与全部失败不改，不能将其标为第四包。高光去重探针每次仅变化一次，阴影也有等待，不据32键PASS宣称所有调色工具流畅。
+
+## 第五包弱身份键专项
+
+源码修复 `038a194e549c0b6865d1ac377aa98efd49c4f9f1` 已进入第五候选源 `ab0c8983d8c87851010f5ab9c61cf5d01846a5da`。交互源24MiB/最多3项LRU的完整位图和RAW身份键改为弱引用；缩小后的WPF位图按既有变换结果逐像素脱离 `TransformedBitmap.Source`，避免由代理反向保留完整源图。小图本身就是输出时以弱alias保存，同时仍保守计费；退役项清理、锁内复查和clear epoch防止并发重复条目与已清缓存回插。此项不改采样、格式、alpha、DPI、RAW float、处理版本或色彩算法。
+
+[弱身份键专项回执](evidence/interaction/release05/weak-input-targeted.json)：选定WPF测试 **11/11 PASS、0失败、0跳过**。包括精确像素/float一致性、弱身份退役与小图alias、8个并发请求共用最终条目、24MiB预算和原交互调度回归。测试用 `WeakReference.SetTarget(null)` 确定性模拟身份退役，没有强制GC；因此不能据此宣称真实进程资源全部释放或消除所有泄漏。该回执仅是组件专项，不是第五正式EXE的方向键或鼠标拖动成绩。第五包随后已在同源DPI及重任务结束后按既有脚本完成独占复验，结果见下节，前四包历史保持原样。
+
+## 第五包独占复验（ab0c8983，独立新成绩）
+
+第五包 `ab0c8983d8c87851010f5ab9c61cf5d01846a5da`，manifest SHA256 `803f7fee1215cad2221b79a86ac000ffaf2f05cc6f440628d927bbcfca93b94b`。同源DPI回执exit0后，确认无其它自有产品窗口、testhost或重计算，复用第四包通用suite串行测试。原32首次 **32/32严格PASS**，未触发预设第二组；实际输入间隔中位124.970ms，输入至保留绘图P50/P95 **61.948/78.482ms**、最大93.412ms，32次均正确AB交替，无错目标、末帧及原片正确。原曝光完整链严格PASS，保存及两次重开一致。
+
+原标准RC5为16/32；第五包达到32/32。第五包缓存弱身份修复后这组峰值没有显著下降，不能仅凭11项专项或本组测量宣称所有模块资源归零。曝光、色温较及时；高光每手势只观察到一次相邻探针变化，阴影约2.8–4.2次/秒，仍未达到实时流畅。详细新成绩及口径见 [03第五包附录](03_DARKROOM_PERFORMANCE.md)，原回执见 [第五包32键](evidence/interaction/release05/arrows-final01.json)、[第五包曝光](evidence/interaction/release05/exposure-final01.json) 和 [15手势汇总](evidence/interaction/release05/measurements.json)。保持800/1600代理及2GiB停止器，没有改原断言、强制GC、降精度或覆盖前四包失败。
