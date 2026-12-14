@@ -10,7 +10,7 @@ public sealed class MediaIndexService
     private readonly FileNameNormalizer _normalizer;
     private readonly ILogService _logService;
     private readonly IRawFileSystem _fileSystem;
-    private readonly IJpegMetadataService _jpegMetadataService;
+    private readonly MediaIndexMetadataCache _jpegMetadata;
     private readonly IFeatureGateService? _featureGateService;
     private readonly string _cacheFilePath;
     private readonly JsonSerializerOptions _jsonOptions = new() { WriteIndented = true };
@@ -28,7 +28,7 @@ public sealed class MediaIndexService
         _normalizer = normalizer;
         _logService = logService;
         _fileSystem = fileSystem ?? new SystemRawFileSystem();
-        _jpegMetadataService = jpegMetadataService ?? new JpegMetadataService(logService);
+        _jpegMetadata = new(jpegMetadataService ?? new JpegMetadataService(logService));
         _featureGateService = featureGateService;
         _repository = repository;
         _cacheFilePath = cacheFilePath ?? Path.Combine(AppDataPaths.IndexDirectory, "media-index.json");
@@ -79,6 +79,7 @@ public sealed class MediaIndexService
         {
             throw new InvalidOperationException("自定义文件格式是专业版功能；免费版仍可扫描 JPG 和 RAW。 ");
         }
+        var assessment = new JpegQualityAssessmentService();
         var snapshotFiles = new List<MediaFileRecord>();
         var indexedPaths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         long scanned = 0;
@@ -121,8 +122,8 @@ public sealed class MediaIndexService
                         record.SourcePriority = source.Priority;
                         if (record.Category == FileCategory.Jpeg)
                         {
-                            record.JpegQuality = _jpegMetadataService.Read(filePath);
-                            new JpegQualityAssessmentService().Assess(record.JpegQuality, record.FileName);
+                            record.JpegQuality = _jpegMetadata.Read(filePath);
+                            assessment.Assess(record.JpegQuality, record.FileName);
                         }
                         snapshotFiles.Add(record);
                     }

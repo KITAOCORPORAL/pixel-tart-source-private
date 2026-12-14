@@ -43,6 +43,13 @@ public sealed class JpegQualityInfo
     public List<string> QualityWarnings { get; set; } = [];
     public string MetadataReadError { get; set; } = string.Empty;
 
+    internal JpegQualityInfo CopyForScan()
+    {
+        var copy = (JpegQualityInfo)MemberwiseClone();
+        copy.QualityWarnings = [.. QualityWarnings];
+        return copy;
+    }
+
     public string PixelDimensions => PixelWidth is > 0 && PixelHeight is > 0 ? $"{PixelWidth} × {PixelHeight}" : "未知";
     public string ExifStatusText => HasExif switch { true => "包含 EXIF", false => "无 EXIF", _ => "未知" };
     public string IccStatusText => HasIccProfile switch { true => "包含 ICC", false => "无 ICC", _ => "未知" };
