@@ -1,0 +1,100 @@
+{
+  "sourceCommit": "ab0c8983d8c87851010f5ab9c61cf5d01846a5da",
+  "binaryHashesChecked": 21,
+  "scope": "Separate per-process diagnostic runs of the two failed tests, same Release binaries and assertions. Does not replace the ordinary full results.",
+  "results": [
+    {
+      "test": "RAWSelectionAssistant.Tests.R53InteractionTests.ContinuousComplexMaskWorkerPublishesBeforePenStops",
+      "attempt": 1,
+      "fullSuite": "Failed",
+      "outcome": "Passed",
+      "exit": 0,
+      "duration": "00:00:03.2076113",
+      "trxSha256": "38ef451b63b7cc82a5bbbe103401f8c4171853255ec01eacb2f2edc8891c04d4",
+      "probe": {
+        "sourceWidth": 6000,
+        "sourceHeight": 4000,
+        "strokes": 20,
+        "points": 20000,
+        "firstFrameMs": 232.9236,
+        "duringFrames": 71,
+        "total": 73,
+        "last": 99,
+        "maxConcurrency": 1,
+        "scope": "Actual compiled mask sampler under continuous inputs; not physical pointer"
+      }
+    },
+    {
+      "test": "RAWSelectionAssistant.Tests.R53InteractionTests.ContinuousComplexMaskWorkerPublishesBeforePenStops",
+      "attempt": 2,
+      "fullSuite": "Failed",
+      "outcome": "Passed",
+      "exit": 0,
+      "duration": "00:00:03.1664280",
+      "trxSha256": "f93ade0aa179fbb38e665681c7b12397fb6f37a60a377632fbade16eaa610f5b",
+      "probe": {
+        "sourceWidth": 6000,
+        "sourceHeight": 4000,
+        "strokes": 20,
+        "points": 20000,
+        "firstFrameMs": 189.0675,
+        "duringFrames": 73,
+        "total": 74,
+        "last": 99,
+        "maxConcurrency": 1,
+        "scope": "Actual compiled mask sampler under continuous inputs; not physical pointer"
+      }
+    },
+    {
+      "test": "RAWSelectionAssistant.Tests.R53InteractionTests.ContinuousComplexMaskWorkerPublishesBeforePenStops",
+      "attempt": 3,
+      "fullSuite": "Failed",
+      "outcome": "Passed",
+      "exit": 0,
+      "duration": "00:00:03.1742025",
+      "trxSha256": "98491ff7fc67468273ec2dfa29389be35d08224e1f702218a1e5cc4d1ea2905d",
+      "probe": {
+        "sourceWidth": 6000,
+        "sourceHeight": 4000,
+        "strokes": 20,
+        "points": 20000,
+        "firstFrameMs": 351.8774,
+        "duringFrames": 68,
+        "total": 69,
+        "last": 99,
+        "maxConcurrency": 1,
+        "scope": "Actual compiled mask sampler under continuous inputs; not physical pointer"
+      }
+    },
+    {
+      "test": "RAWSelectionAssistant.WpfTests.PhotographerTrialPageTests.NamesModesPreviewsAndHistoryUseActualProductState",
+      "attempt": 1,
+      "fullSuite": "Failed",
+      "outcome": "Passed",
+      "exit": 0,
+      "duration": "00:00:02.8823476",
+      "trxSha256": "eb6acefaab086c41d1f534deec8b1fb96634872d806985c63f0afb1079c5ec53",
+      "probe": null
+    },
+    {
+      "test": "RAWSelectionAssistant.WpfTests.PhotographerTrialPageTests.NamesModesPreviewsAndHistoryUseActualProductState",
+      "attempt": 2,
+      "fullSuite": "Failed",
+      "outcome": "Passed",
+      "exit": 0,
+      "duration": "00:00:02.8325488",
+      "trxSha256": "a3052b829c5ec60f7fe9eef51bdf02754b05709737893e20ec7d1da2146a5660",
+      "probe": null
+    },
+    {
+      "test": "RAWSelectionAssistant.WpfTests.PhotographerTrialPageTests.NamesModesPreviewsAndHistoryUseActualProductState",
+      "attempt": 3,
+      "fullSuite": "Failed",
+      "outcome": "Passed",
+      "exit": 0,
+      "duration": "00:00:02.7774154",
+      "trxSha256": "b23c32e121552277dfa0544b235cf8e1dc383b91fcac8f12d56c67ff571f7479",
+      "probe": null
+    }
+  ]
+}
