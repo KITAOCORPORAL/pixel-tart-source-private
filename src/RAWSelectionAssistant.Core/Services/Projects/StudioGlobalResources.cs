@@ -12,29 +12,77 @@ public static class StudioGlobalResources
     private static readonly object Gate=new();
     private static readonly Dictionary<(Guid,string),Entry> Entries=[];
     private static readonly HashSet<Entry> Retired=[];
-    private static long stamp;
+    private static long stamp, hits, misses, evictions, rejections;
     private static long Total()=>Entries.Values.Sum(x=>x.Bytes)+Retired.Sum(x=>x.Bytes);
+    private static long Used(string kind) => Entries.Values.Where(x => x.Kind == kind).Sum(x => x.Bytes) +
+        Retired.Where(x => x.Kind == kind).Sum(x => x.Bytes);
+
+    public static (long Hits, long Misses, long Evictions, long Rejections, long PinnedBytes) Statistics()
+    {
+        lock (Gate) return (hits, misses, evictions, rejections,
+            Entries.Values.Where(x => x.Pins != 0).Sum(x => x.Bytes) + Retired.Sum(x => x.Bytes));
+    }
+
+    // Soft retention target. A large foreground export can still reserve work up to the
+    // original hard limit, and no active lease is revoked in response to memory pressure.
+    public static long RetentionTarget(long availableBytes, long loadBytes, long highThresholdBytes)
+    {
+        var normal = availableBytes <= 0 ? TotalLimit : Math.Clamp(availableBytes / 8, 512L << 20, TotalLimit);
+        if (highThresholdBytes <= 0 || loadBytes < highThresholdBytes * .85) return normal;
+        return loadBytes >= highThresholdBytes * .95 ? normal / 4 : normal / 2;
+    }
+
     public static bool Store(Guid owner,string kind,long bytes,Action evict)
     {
-        if(bytes<0)throw new ArgumentOutOfRangeException(nameof(bytes));
-        var limit=kind=="Master"?MasterLimit:kind=="Detail"?DetailLimit:TotalLimit;
-        var callbacks=new List<Action>();bool admitted;
-        lock(Gate)
+        if (bytes < 0) throw new ArgumentOutOfRangeException(nameof(bytes));
+        var limit = kind == "Master" ? MasterLimit : kind == "Detail" ? DetailLimit : TotalLimit;
+        var memory = GC.GetGCMemoryInfo();
+        var target = RetentionTarget(memory.TotalAvailableMemoryBytes, memory.MemoryLoadBytes, memory.HighMemoryLoadThresholdBytes);
+        var callbacks = new List<Action>();
+        bool admitted;
+        lock (Gate)
         {
-            if(Entries.Remove((owner,kind),out var previous)){previous.Retired=true;if(previous.Pins>0)Retired.Add(previous);}
-            while(bytes<=limit&&(Entries.Values.Where(x=>x.Kind==kind).Sum(x=>x.Bytes)+Retired.Where(x=>x.Kind==kind).Sum(x=>x.Bytes)+bytes>limit||Total()+bytes>TotalLimit))
+            if (Entries.Remove((owner,kind), out var previous))
             {
-                var oldest=Entries.Values.Where(x=>x.Kind!="Work"&&x.Pins==0).MinBy(x=>x.Stamp);if(oldest is null)break;
-                Entries.Remove((oldest.Owner,oldest.Kind));oldest.Retired=true;callbacks.Add(oldest.Evict);
+                previous.Retired = true;
+                if (previous.Pins > 0) Retired.Add(previous);
             }
-            admitted=bytes<=limit&&Total()+bytes<=TotalLimit&&Entries.Values.Where(x=>x.Kind==kind).Sum(x=>x.Bytes)+Retired.Where(x=>x.Kind==kind).Sum(x=>x.Bytes)+bytes<=limit;
-            if(admitted)Entries[(owner,kind)]=new(owner,kind,bytes,evict,++stamp);else callbacks.Add(evict);
+            while (bytes <= limit)
+            {
+                var overClass = Used(kind) > limit - bytes;
+                if (!overClass && Total() <= target - bytes) break;
+                // Freeing a master cannot solve a detail-only overrun. Leased entries and
+                // work reservations remain charged even when their owner has been replaced.
+                var oldest = Entries.Values.Where(x => x.Kind != "Work" && x.Pins == 0 &&
+                    (!overClass || x.Kind == kind)).MinBy(x => x.Stamp);
+                if (oldest is null) break;
+                Entries.Remove((oldest.Owner, oldest.Kind));
+                oldest.Retired = true;
+                callbacks.Add(oldest.Evict);
+                evictions++;
+            }
+            admitted = bytes <= limit && Total() <= TotalLimit - bytes && Used(kind) <= limit - bytes;
+            if (admitted) Entries[(owner,kind)] = new(owner, kind, bytes, evict, ++stamp);
+            else { callbacks.Add(evict); rejections++; }
         }
-        foreach(var action in callbacks)action();return admitted;
+        foreach (var action in callbacks) action();
+        return admitted;
     }
-    public static IDisposable Pin(Guid owner,string kind)
+    private static Lease BorrowEntry(Entry entry)
     {
-        lock(Gate){if(!Entries.TryGetValue((owner,kind),out var entry))return new Lease(null);entry.Pins++;return new Lease(entry);}
+        entry.Stamp = ++stamp;
+        entry.Pins++;
+        hits++;
+        return new Lease(entry);
+    }
+    public static IDisposable Pin(Guid owner, string kind)
+    {
+        lock (Gate)
+        {
+            if (Entries.TryGetValue((owner,kind), out var entry)) return BorrowEntry(entry);
+            misses++;
+            return new Lease(null);
+        }
     }
     private sealed class Lease(Entry? entry):IDisposable
     {
@@ -52,7 +100,7 @@ public static class StudioGlobalResources
         lock(Gate)
         {
             if(RegisteredBuffers.TryGetValue(buffer,out var binding)&&!binding.Entry.Retired)
-            {binding.Entry.Pins++;return new Lease(binding.Entry);}
+            return BorrowEntry(binding.Entry);
             if(!BufferReservations.TryGetValue(buffer,out var entry))BufferReservations[buffer]=entry=new(ReserveWork(bytes));
             entry.Count++;return new BufferBorrow(buffer);
         }
