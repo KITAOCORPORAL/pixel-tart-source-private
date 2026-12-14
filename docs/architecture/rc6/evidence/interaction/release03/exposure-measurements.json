@@ -1,0 +1,190 @@
+{
+  "status": "PARTIAL",
+  "strictOriginalVerifier": "FAIL: Final saved exposure changed",
+  "gestures": [
+    {
+      "gesture": 1,
+      "changedBeforeRelease": 3,
+      "firstChangeMs": 210.0416,
+      "releaseToFinalMs": 343.0995,
+      "finalValue": 2.649271844660349,
+      "releaseValue": 2.649271844660349,
+      "fullSize": [
+        1600,
+        1067
+      ],
+      "correctFinal": true,
+      "wrongTargetFrames": 0
+    },
+    {
+      "gesture": 2,
+      "changedBeforeRelease": 8,
+      "firstChangeMs": 69.038,
+      "releaseToFinalMs": 240.4284,
+      "finalValue": 0.1250000000000665,
+      "releaseValue": 0.1250000000000665,
+      "fullSize": [
+        1600,
+        1067
+      ],
+      "correctFinal": true,
+      "wrongTargetFrames": 0
+    },
+    {
+      "gesture": 3,
+      "changedBeforeRelease": 9,
+      "firstChangeMs": 80.8059,
+      "releaseToFinalMs": 293.5521,
+      "finalValue": 2.6492718446604155,
+      "releaseValue": 2.6492718446604155,
+      "fullSize": [
+        1600,
+        1067
+      ],
+      "correctFinal": true,
+      "wrongTargetFrames": 0
+    },
+    {
+      "gesture": 4,
+      "changedBeforeRelease": 9,
+      "firstChangeMs": 80.9319,
+      "releaseToFinalMs": 273.9693,
+      "finalValue": 0.12500000000014977,
+      "releaseValue": 0.12500000000014977,
+      "fullSize": [
+        1600,
+        1067
+      ],
+      "correctFinal": true,
+      "wrongTargetFrames": 0
+    },
+    {
+      "gesture": 5,
+      "changedBeforeRelease": 9,
+      "firstChangeMs": 79.4724,
+      "releaseToFinalMs": 265.6099,
+      "finalValue": 2.6492718446604986,
+      "releaseValue": 2.6492718446604986,
+      "fullSize": [
+        1600,
+        1067
+      ],
+      "correctFinal": true,
+      "wrongTargetFrames": 0
+    },
+    {
+      "gesture": 6,
+      "changedBeforeRelease": 8,
+      "firstChangeMs": 92.4136,
+      "releaseToFinalMs": 284.0946,
+      "finalValue": 0.12500000000021624,
+      "releaseValue": 0.12500000000021624,
+      "fullSize": [
+        1600,
+        1067
+      ],
+      "correctFinal": true,
+      "wrongTargetFrames": 0
+    }
+  ],
+  "firstChangeP50Ms": 80.8689,
+  "firstChangeP95Ms": 210.0416,
+  "releaseFinalP50Ms": 279.03195,
+  "releaseFinalP95Ms": 343.0995,
+  "savedExposure": 0.1250000000002328,
+  "sliderFinalValue": 0.12500000000021624,
+  "absoluteSavedDifference": 1.657007864253046e-14,
+  "reopen1": {
+    "starsA": 4,
+    "starsB": 5,
+    "active": "B",
+    "EV_A": 0,
+    "EV_B": 0.12500000000021624,
+    "version": "1e0d64aa-34df-d4f8-3211-2b5cb8a08d94",
+    "size": [
+      4608,
+      3072
+    ]
+  },
+  "reopen2": {
+    "starsA": 4,
+    "starsB": 5,
+    "active": "B",
+    "EV_A": 0,
+    "EV_B": 0.12500000000021624,
+    "version": "1e0d64aa-34df-d4f8-3211-2b5cb8a08d94",
+    "size": [
+      4608,
+      3072
+    ]
+  },
+  "guard": {
+    "Id": 3412,
+    "ExitCode": 0,
+    "stop": false,
+    "samples": 474,
+    "peakPrivateBytes": 1987301376,
+    "osPeakWorkingSetBytes": 1815482368
+  },
+  "resources": {
+    "fresh": {
+      "samples": 335,
+      "lastSec": 50.432,
+      "privateMiBMedian": 330.81,
+      "privateMiBPeak": 784.38,
+      "workingMiBPeak": 820.57,
+      "cpuSeconds": 38.875,
+      "readMiB": 140.38,
+      "writeMiB": 3.28,
+      "firstUiInventoryMs": 4337.1
+    },
+    "switch": {
+      "samples": 611,
+      "lastSec": 92.043,
+      "privateMiBMedian": 864.79,
+      "privateMiBPeak": 995.55,
+      "workingMiBPeak": 1012.36,
+      "cpuSeconds": 28.9375,
+      "readMiB": 563.23,
+      "writeMiB": 1.2
+    },
+    "exposure": {
+      "samples": 201,
+      "lastSec": 30.258,
+      "privateMiBMedian": 903.46,
+      "privateMiBPeak": 1892.23,
+      "workingMiBPeak": 1727.52,
+      "cpuSeconds": 38.8594,
+      "readMiB": 173.38,
+      "writeMiB": 1.06
+    },
+    "verify1": {
+      "samples": 88,
+      "lastSec": 13.163,
+      "privateMiBMedian": 808.84,
+      "privateMiBPeak": 826.32,
+      "workingMiBPeak": 792.3,
+      "cpuSeconds": 18.7031,
+      "readMiB": 172.07,
+      "writeMiB": 0.59
+    },
+    "verify2": {
+      "samples": 88,
+      "lastSec": 13.21,
+      "privateMiBMedian": 822.7,
+      "privateMiBPeak": 844.0,
+      "workingMiBPeak": 802.09,
+      "cpuSeconds": 19.0,
+      "readMiB": 171.99,
+      "writeMiB": 0.59
+    },
+    "systemGpu": {
+      "samples": 199,
+      "percentMedian": 2,
+      "percentMax": 55,
+      "vramMiBMax": 6390
+    }
+  },
+  "drawingSha256": "d522ff7c735ba8e67208117246f0df23218a34007e11f0da84a112a3d74143d4",
+  "inputSha256": "1d3d6119c4c67b443c2dc6b74809d75720a48922955457a7820a23aa2faf380e"
+}
