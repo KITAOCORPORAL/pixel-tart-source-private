@@ -1200,7 +1200,8 @@ public sealed partial class TetherReferenceModeViewModel : ObservableObject, IDi
                 {
                     var session = await EnsureMatchV4SessionAsync(frozen, effectiveLook, renderToken);
                     var result = await Task.Run(() => session.PreviewAsync(input, effectiveLook.Parameters.MatchStrength / 100d, effectiveLook.Parameters.KeepOriginalTone, MatchV4ExecutionMode, renderToken), renderToken);
-                    image = RawDisplayBitmapAdapter.ToBitmap(result.Pixels.ToVisualRgb24());
+                    using var matchedPixels = result.Pixels;
+                    image = RawDisplayBitmapAdapter.ToBitmap(matchedPixels.ToVisualRgb24());
                 }
             }
             else if (_rawPreviewMaster is { } raw)
@@ -1282,7 +1283,8 @@ public sealed partial class TetherReferenceModeViewModel : ObservableObject, IDi
         if (_matchV4Executor is null) throw new NotSupportedException("V4 执行器不可用。");
         var session = await EnsureMatchV4SessionAsync(master, look, token, mode);
         var result = await Task.Run(() => session.PreviewAsync(input, look.Parameters.MatchStrength / 100d, look.Parameters.KeepOriginalTone, mode, token), token);
-        return RawDisplayBitmapAdapter.ToBitmap(result.Pixels.ToVisualRgb24());
+        using var matchedPixels = result.Pixels;
+        return RawDisplayBitmapAdapter.ToBitmap(matchedPixels.ToVisualRgb24());
     }
     private async Task<MatchV4ProductSession> EnsureMatchV4SessionAsync(FrozenRawMaster master, ReferenceLook? look, CancellationToken token, MatchV4ExecutionMode? frozenExecutionMode = null)
     {
