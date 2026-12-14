@@ -89,6 +89,9 @@ public sealed class WpfAssetThumbnailProvider : IAssetPreviewProvider, IAssetThu
     public const long DefaultMemoryBudgetBytes = 64L * 1024 * 1024;
     public const long DefaultDiskBudgetBytes = 512L * 1024 * 1024;
 
+    // WIC can materialize a full RAW frame even when DecodePixelWidth is small.
+    // Keep this shared across library windows, independently of the retained bitmap LRU.
+    private static readonly GalleryDecodeQueue GalleryDecodes = new();
     private readonly object _gate = new();
     private readonly ConcurrentDictionary<string, CacheEntry> _cache = new(StringComparer.Ordinal);
     private readonly LinkedList<string> _lru = new();
@@ -132,7 +135,20 @@ public sealed class WpfAssetThumbnailProvider : IAssetPreviewProvider, IAssetThu
         ArgumentNullException.ThrowIfNull(request);
         cancellationToken.ThrowIfCancellationRequested();
         var width = ResolveDecodeWidth(request);
-        return Task.Run(() => GetPreview(request, width, cancellationToken), cancellationToken);
+        if (request.Purpose != AssetPreviewPurpose.GalleryThumbnail)
+            return Task.Run(() => GetPreview(request, width, cancellationToken), cancellationToken);
+
+        return Task.Run(async () =>
+        {
+            var path = string.IsNullOrWhiteSpace(request.SourcePath) ? null : Path.GetFullPath(request.SourcePath);
+            var key = Fingerprint(request, path, width, cancellationToken);
+            if (TryGetMemory(key, out var cached))
+                return new AssetPreviewResult(AssetThumbnailState.Available, request.Purpose, request.Quality, cached);
+            // Recompute the file identity and check memory again after waiting. A matching
+            // request may have populated the cache, or the file may have changed in place.
+            return await GalleryDecodes.RunAsync(key, () => GetPreview(request, width, cancellationToken),
+                cancellationToken).ConfigureAwait(false);
+        }, cancellationToken);
     }
 
     private AssetPreviewResult GetPreview(AssetPreviewRequest request, int width, CancellationToken cancellationToken)
@@ -180,9 +196,10 @@ public sealed class WpfAssetThumbnailProvider : IAssetPreviewProvider, IAssetThu
 
     private bool TryGetMemory(string key, out BitmapSource bitmap)
     {
-        if (!_cache.TryGetValue(key, out var cached)) { bitmap = null!; return false; }
+        CacheEntry? cached;
         lock (_gate)
         {
+            if (!_cache.TryGetValue(key, out cached)) { bitmap = null!; return false; }
             _lru.Remove(key);
             _lru.AddLast(key);
         }
@@ -286,4 +303,31 @@ public sealed class WpfAssetThumbnailProvider : IAssetPreviewProvider, IAssetThu
     }
 
     private sealed record CacheEntry(BitmapSource Bitmap, long Bytes);
+}
+
+// A fixed number of lanes avoids retaining arbitrary path keys. Hash collisions only
+// serialize unrelated misses. Waiting for a duplicate never occupies a decoder slot.
+internal sealed class GalleryDecodeQueue
+{
+    private readonly SemaphoreSlim _slots = new(2, 2);
+    private readonly SemaphoreSlim[] _lanes = Enumerable.Range(0, 64).Select(_ => new SemaphoreSlim(1, 1)).ToArray();
+
+    internal static int Lane(string key) => StringComparer.Ordinal.GetHashCode(key) & 63;
+
+    internal async Task<T> RunAsync<T>(string key, Func<T> decode, CancellationToken token)
+    {
+        var lane = _lanes[Lane(key)];
+        await lane.WaitAsync(token).ConfigureAwait(false);
+        try
+        {
+            await _slots.WaitAsync(token).ConfigureAwait(false);
+            try
+            {
+                token.ThrowIfCancellationRequested();
+                return decode();
+            }
+            finally { _slots.Release(); }
+        }
+        finally { lane.Release(); }
+    }
 }

@@ -14,7 +14,10 @@ public static class AsyncThumbnail
     }
 
     private static readonly System.Collections.Concurrent.ConcurrentDictionary<Image, RequestState> Requests = new();
-    private static IAssetThumbnailProvider _provider = new WpfAssetThumbnailProvider();
+    private static readonly IAssetThumbnailProvider DefaultProvider = new WpfAssetThumbnailProvider();
+    private static IAssetThumbnailProvider _provider = DefaultProvider;
+    internal static void ReleaseProvider(IAssetThumbnailProvider provider) =>
+        Interlocked.CompareExchange(ref _provider, DefaultProvider, provider);
     private static int _failureCount;
 
     public static int PendingRequestCount => Requests.Count;

@@ -226,6 +226,7 @@ public partial class AssetLibraryPage : UserControl, IAsyncDisposable
         CancelMarqueeSelection();
         HideQuickLoupe();
         await AsyncThumbnail.CancelAndDrainAsync(this);
+        if (_previewProvider is IAssetThumbnailProvider thumbnails) AsyncThumbnail.ReleaseProvider(thumbnails);
         await _viewModel.DisposeAsync();
     }
 

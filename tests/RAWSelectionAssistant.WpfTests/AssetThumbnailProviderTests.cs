@@ -11,6 +11,84 @@ namespace RAWSelectionAssistant.WpfTests;
 public sealed class AssetThumbnailProviderTests
 {
     [TestMethod]
+    public async Task GalleryMissesLimitNativeDecodesAndCancelDuplicateAndQueuedWaiters()
+    {
+        var queue = new GalleryDecodeQueue();
+        var keys = Enumerable.Range(0, 1000).Select(n => n.ToString()).DistinctBy(GalleryDecodeQueue.Lane).Take(3).ToArray();
+        using var release = new ManualResetEventSlim();
+        using var cancelled = new CancellationTokenSource();
+        var entered = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        int started = 0;
+        Task<int> Hold(string key) => Task.Run(() => queue.RunAsync(key, () =>
+        {
+            if (Interlocked.Increment(ref started) == 2) entered.TrySetResult();
+            if (!release.Wait(TimeSpan.FromSeconds(15))) throw new TimeoutException();
+            return 1;
+        }, CancellationToken.None));
+        var holders = Task.WhenAll(Hold(keys[0]), Hold(keys[1]));
+        try
+        {
+            await entered.Task.WaitAsync(TimeSpan.FromSeconds(10));
+            var duplicate = queue.RunAsync(keys[0], () => Interlocked.Increment(ref started), cancelled.Token);
+            var third = queue.RunAsync(keys[2], () => Interlocked.Increment(ref started), cancelled.Token);
+            Assert.IsFalse(duplicate.IsCompleted);
+            Assert.IsFalse(third.IsCompleted);
+            cancelled.Cancel();
+            await Assert.ThrowsAsync<OperationCanceledException>(() => duplicate);
+            await Assert.ThrowsAsync<OperationCanceledException>(() => third);
+            Assert.AreEqual(2, started);
+        }
+        finally { release.Set(); await holders; }
+        await Assert.ThrowsAsync<InvalidDataException>(() => queue.RunAsync<int>(keys[2],
+            () => throw new InvalidDataException(), CancellationToken.None));
+        Assert.AreEqual(7, await queue.RunAsync(keys[2], () => 7, CancellationToken.None).WaitAsync(TimeSpan.FromSeconds(5)));
+    }
+
+    [TestMethod]
+    public async Task DuplicateMissDoesNotOccupyAnIndependentDecodeSlot()
+    {
+        var queue = new GalleryDecodeQueue();
+        const string key = "same";
+        var other = Enumerable.Range(0, 1000).Select(n => n.ToString()).First(k => GalleryDecodeQueue.Lane(k) != GalleryDecodeQueue.Lane(key));
+        using var release = new ManualResetEventSlim();
+        var entered = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var first = Task.Run(() => queue.RunAsync(key, () =>
+        {
+            entered.TrySetResult();
+            if (!release.Wait(TimeSpan.FromSeconds(15))) throw new TimeoutException();
+            return 1;
+        }, CancellationToken.None));
+        try
+        {
+            await entered.Task.WaitAsync(TimeSpan.FromSeconds(5));
+            var duplicate = queue.RunAsync(key, () => 2, CancellationToken.None);
+            Assert.IsFalse(duplicate.IsCompleted);
+            Assert.AreEqual(3, await queue.RunAsync(other, () => 3, CancellationToken.None).WaitAsync(TimeSpan.FromSeconds(5)));
+            release.Set();
+            Assert.AreEqual(2, await duplicate.WaitAsync(TimeSpan.FromSeconds(5)));
+        }
+        finally { release.Set(); await first; }
+    }
+
+    [TestMethod]
+    public void ReleasingPreviousLibraryDoesNotResetTheActiveThumbnailProvider()
+    {
+        var previous = AsyncThumbnail.Provider;
+        var first = new WpfAssetThumbnailProvider();
+        var second = new WpfAssetThumbnailProvider();
+        try
+        {
+            AsyncThumbnail.Provider = first;
+            AsyncThumbnail.Provider = second;
+            AsyncThumbnail.ReleaseProvider(first);
+            Assert.AreSame(second, AsyncThumbnail.Provider);
+            AsyncThumbnail.ReleaseProvider(second);
+            Assert.AreNotSame(second, AsyncThumbnail.Provider);
+        }
+        finally { AsyncThumbnail.Provider = previous; }
+    }
+
+    [TestMethod]
     public async Task SharedProviderReturnsFrozenCachedThumbnailForSameFileVersion()
     {
         var root = Path.Combine(Path.GetTempPath(), "PixelTart-thumbnail-provider", Guid.NewGuid().ToString("N"));
