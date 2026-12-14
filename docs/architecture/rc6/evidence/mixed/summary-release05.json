@@ -1,0 +1,64 @@
+{
+  "source": "ab0c8983d8c87851010f5ab9c61cf5d01846a5da",
+  "coreSha256": "49cb80605399277ae9243bc9869889996bb1d81f5423b35bba42697bb8858bb6",
+  "privatePeakMiB": 111.3515625,
+  "twoGiB": true,
+  "allInputsRetained": true,
+  "sameFixtureAsFourth": true,
+  "concurrentLoad": "tests05 full suite and other acceptance work may run concurrently; GPU and mixed probes sequential",
+  "rows": [
+    {
+      "size": 100,
+      "firstImportMs": 409.777,
+      "repeatImportP50Ms": 26.9858,
+      "fourthRepeatImportP50Ms": 38.3906,
+      "scanP50Ms": 17.1565,
+      "openP50Ms": 0.4256,
+      "ratingP50Ms": 0.364,
+      "colorP50Ms": 0.4671,
+      "searchP50Ms": 0.8082,
+      "allPagesMs": 1.2987,
+      "excluded": 0
+    },
+    {
+      "size": 500,
+      "firstImportMs": 1965.3328,
+      "repeatImportP50Ms": 178.4604,
+      "fourthRepeatImportP50Ms": 178.0296,
+      "scanP50Ms": 83.9441,
+      "openP50Ms": 2.1443,
+      "ratingP50Ms": 1.014,
+      "colorP50Ms": 0.8697,
+      "searchP50Ms": 0.6982,
+      "allPagesMs": 3.8757,
+      "excluded": 0
+    },
+    {
+      "size": 1000,
+      "firstImportMs": 3514.8487,
+      "repeatImportP50Ms": 273.6079,
+      "fourthRepeatImportP50Ms": 337.2583,
+      "scanP50Ms": 159.1304,
+      "openP50Ms": 2.0338,
+      "ratingP50Ms": 0.4987,
+      "colorP50Ms": 0.8708,
+      "searchP50Ms": 1.2339,
+      "allPagesMs": 8.9225,
+      "excluded": 0
+    },
+    {
+      "size": 5000,
+      "firstImportMs": 18315.8119,
+      "repeatImportP50Ms": 1535.9375,
+      "fourthRepeatImportP50Ms": 1598.8545,
+      "scanP50Ms": 830.1112,
+      "openP50Ms": 16.3139,
+      "ratingP50Ms": 0.6855,
+      "colorP50Ms": 2.3928,
+      "searchP50Ms": 10.9175,
+      "allPagesMs": 57.9462,
+      "excluded": 0
+    }
+  ],
+  "limitations": "100 byte-distinct contents,92 photographic/derived and8 synthetic;5000 paths include4900 same-volume hardlink duplicates;metadata APIs only,not UI RAW decode/scroll/grade/export."
+}

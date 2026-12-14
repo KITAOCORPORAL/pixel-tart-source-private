@@ -91,6 +91,23 @@
 
 [第四包回执](evidence/mixed/release04.json) · [逐档汇总](evidence/mixed/summary-release04.json) · [发布绑定](evidence/mixed/package-binding-release04.json) · [原片前后保护](evidence/mixed/source-preservation-release04.json) · [短XMP](evidence/mixed/parser-fixed-release04.json) · [证据指纹](evidence/mixed/manifest-release04.json)
 
+## 第五包同集合复跑（前四包保留）
+
+第五包源 `ab0c8983d8c87851010f5ab9c61cf5d01846a5da`、正式发布Core SHA `49cb80605399277ae9243bc9869889996bb1d81f5423b35bba42697bb8858bb6`，独立驱动加载hash与包一致。GPU结束后顺序开始本实验，全量tests05和其他验收仍可并发；未与自己的GPU探针重叠。同100种授权夹具、相同fixture SHA、四档路径，全部使用新建数据库，排除0/全档PASS。
+
+|路径数|首次导入ms|第五包重复P50 ms|第四包重复P50 ms|完整重扫P50 ms|项目+索引P50 ms|
+|---|---:|---:|---:|---:|---:|
+|100|409.78|26.99|38.39|17.16|.43|
+|500|1965.33|178.46|178.03|83.94|2.14|
+|1000|3514.85|273.61|337.26|159.13|2.03|
+|5000|18315.81|1535.94|1598.85|830.11|16.31|
+
+5000路径重复一遍约 **1.54秒**、首次 **18.32秒**，500条重复比第四包略慢，原值保留；不从跨包暖缓存/并发负载差异推出算法加速。5000条4星/蓝标/FRAME搜索P50 **.69/2.39/10.92ms**、完整分页 **57.95ms**；三次扫描、七次打开/查询、两次重复、首次及分页各一次，身份/条数/CAS、SQLite integrity、取消和100条显式内容SHA全部原门槛通过。原件100份前后完整hash保持、种子前后核验通过；6个短XMP合成均返回明确不完整、无异常，原DNG未排除。
+
+私有峰 **111.35MiB**，2GiB保护PASS，无强制GC；CPU累计/分配各阶段原样保存。这仍是100种字节内容的元数据服务，5000条含4900硬链接重复；不证明5000独立RAW滚动/调色/导出、工作站显存或UI首帧。第五包锁定句柄发布与代理引用修复不改变本实验含义，前四轮成绩不被替换。
+
+[第五包回执](evidence/mixed/release05.json) · [逐档汇总](evidence/mixed/summary-release05.json) · [发布绑定](evidence/mixed/package-binding-release05.json) · [前后保护](evidence/mixed/source-preservation-release05.json) · [短XMP](evidence/mixed/parser-fixed-release05.json) · [证据指纹](evidence/mixed/manifest-release05.json)
+
 ## 可重复执行
 
 [make-fixture.ps1](evidence/mixed/make-fixture.ps1) 只接受明确授权来源，并要求全新隔离root，先复制再硬链接；已有root拒绝覆盖。[MixedStudy](evidence/mixed/MixedStudy.csproj) 用 `ProductDir` 引用解压包组件，非重新构建Core。`$fixture`为上述隔离输入，`$out`必须不存在。
