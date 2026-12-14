@@ -1,0 +1,413 @@
+{
+  "sourceCommit": "da9c74eb6ed371115d75d21ec159b025efc4a034",
+  "rc5BaselineTsvSha256": "d581e1eeea3d259138a9d0bd8d73f120a1c6d0436cc2070088c1162a10cf0506",
+  "configuration": "ordinary Windows x64 Release",
+  "rc5Source": "70b59411ce74b2f0da855d9b1bb18d552c5c412f",
+  "rc5": {
+    "total": 4081,
+    "Passed": 3872,
+    "Failed": 118,
+    "NotExecuted": 91
+  },
+  "rc6": {
+    "total": 4113,
+    "Passed": 3920,
+    "Failed": 102,
+    "NotExecuted": 91
+  },
+  "complete": true,
+  "missingProjects": [],
+  "projects": {
+    "PixelTart.DocumentPrototype.Tests": {
+      "total": 1,
+      "Passed": 1,
+      "Failed": 0,
+      "NotExecuted": 0
+    },
+    "PixelTart.ModularHarness.Tests": {
+      "total": 14,
+      "Passed": 14,
+      "Failed": 0,
+      "NotExecuted": 0
+    },
+    "PixelTart.NativeAcceptance": {
+      "total": 20,
+      "Passed": 19,
+      "Failed": 0,
+      "NotExecuted": 1
+    },
+    "RAWSelectionAssistant.DpiTests": {
+      "total": 91,
+      "Passed": 91,
+      "Failed": 0,
+      "NotExecuted": 0
+    },
+    "RAWSelectionAssistant.Tests": {
+      "total": 1933,
+      "Passed": 1892,
+      "Failed": 17,
+      "NotExecuted": 24
+    },
+    "RAWSelectionAssistant.WpfTests": {
+      "total": 2054,
+      "Passed": 1903,
+      "Failed": 85,
+      "NotExecuted": 66
+    }
+  },
+  "transition": {
+    "Absent->Passed": 32,
+    "Failed->Failed": 96,
+    "Failed->Passed": 22,
+    "NotExecuted->NotExecuted": 91,
+    "Passed->Failed": 6,
+    "Passed->Passed": 3866
+  },
+  "missingRC5Occurrences": 0,
+  "addedOccurrences": 32,
+  "failureCategoriesByProject": {
+    "PixelTart.DocumentPrototype.Tests": {},
+    "PixelTart.ModularHarness.Tests": {},
+    "PixelTart.NativeAcceptance": {},
+    "RAWSelectionAssistant.DpiTests": {},
+    "RAWSelectionAssistant.Tests": {
+      "reparse-link-creation-privilege": 4,
+      "source-contract-assertion": 12,
+      "assertion-failure": 1
+    },
+    "RAWSelectionAssistant.WpfTests": {
+      "wpf-application-process-isolation": 18,
+      "missing-explicit-isolated-root": 17,
+      "source-contract-assertion": 2,
+      "missing-authorized-input-manifest": 17,
+      "assertion-failure": 28,
+      "null-reference-exception": 2,
+      "product-language-contract": 1
+    }
+  },
+  "failureCategories": {
+    "reparse-link-creation-privilege": 4,
+    "source-contract-assertion": 14,
+    "assertion-failure": 29,
+    "wpf-application-process-isolation": 18,
+    "missing-explicit-isolated-root": 17,
+    "missing-authorized-input-manifest": 17,
+    "null-reference-exception": 2,
+    "product-language-contract": 1
+  },
+  "skipCategories": {
+    "skipped-not-executed": 38,
+    "skipped-explicit-fixture-gate": 53
+  },
+  "evidence": [
+    {
+      "environment": null,
+      "source": "full/PixelTart.DocumentPrototype.Tests/run.trx",
+      "sha256": "c7d9e7fad3d3dfc1a1efb850180df4342369c6ba5aa3e2453d4ccc34e9db4eb8",
+      "sourceCommit": "da9c74eb6ed371115d75d21ec159b025efc4a034",
+      "project": "PixelTart.DocumentPrototype.Tests",
+      "exitCode": 0,
+      "seconds": 2.3812972,
+      "total": 1,
+      "Passed": 1,
+      "Failed": 0,
+      "NotExecuted": 0
+    },
+    {
+      "environment": null,
+      "source": "full/PixelTart.ModularHarness.Tests/run.trx",
+      "sha256": "d1850734b860bafd2fb2483c62c446f727668df9bbae1f60d931b27d8fad4b52",
+      "sourceCommit": "da9c74eb6ed371115d75d21ec159b025efc4a034",
+      "project": "PixelTart.ModularHarness.Tests",
+      "exitCode": 0,
+      "seconds": 3.6541088,
+      "total": 14,
+      "Passed": 14,
+      "Failed": 0,
+      "NotExecuted": 0
+    },
+    {
+      "environment": null,
+      "source": "full/PixelTart.NativeAcceptance/run.trx",
+      "sha256": "d21aaeccebb4d63ca282da3c7940b1f2bcc5f3fbf1f3b2bb1b1ad1fe9678c25c",
+      "sourceCommit": "da9c74eb6ed371115d75d21ec159b025efc4a034",
+      "project": "PixelTart.NativeAcceptance",
+      "exitCode": 0,
+      "seconds": 3.5547317,
+      "total": 20,
+      "Passed": 19,
+      "Failed": 0,
+      "NotExecuted": 1
+    },
+    {
+      "environment": null,
+      "source": "full/RAWSelectionAssistant.DpiTests/run.trx",
+      "sha256": "045b5026209b69a40790081ea65199699bfbf3eb6d4632b4c4f61f73bb7c8ef1",
+      "sourceCommit": "da9c74eb6ed371115d75d21ec159b025efc4a034",
+      "project": "RAWSelectionAssistant.DpiTests",
+      "exitCode": 0,
+      "seconds": 2.6978998,
+      "total": 91,
+      "Passed": 91,
+      "Failed": 0,
+      "NotExecuted": 0
+    },
+    {
+      "environment": null,
+      "source": "full/RAWSelectionAssistant.Tests/run.trx",
+      "sha256": "f506d128a15b97a403af12e0726284bf209b46a17deb2d1e09333a9d26265e03",
+      "sourceCommit": "da9c74eb6ed371115d75d21ec159b025efc4a034",
+      "project": "RAWSelectionAssistant.Tests",
+      "exitCode": 1,
+      "seconds": 126.1152216,
+      "total": 1933,
+      "Passed": 1892,
+      "Failed": 17,
+      "NotExecuted": 24
+    },
+    {
+      "environment": {
+        "cms_root": "absent",
+        "source_root_explicit": true,
+        "isolated_runtime": true,
+        "human_acceptance_enabled": false,
+        "selection_endpoint_configured": false
+      },
+      "source": "full/RAWSelectionAssistant.WpfTests/run.trx",
+      "sha256": "52139a3e7341629a41613984cd4fa0af03e27619374361577b415e74640f2af8",
+      "sourceCommit": "da9c74eb6ed371115d75d21ec159b025efc4a034",
+      "project": "RAWSelectionAssistant.WpfTests",
+      "exitCode": 1,
+      "seconds": 1333.9171825,
+      "total": 2054,
+      "Passed": 1903,
+      "Failed": 85,
+      "NotExecuted": 66
+    }
+  ],
+  "buildReceiptSha256": "9acd9640f47facee0ac97996e29e9ba8108432e42c8aa9fd0af48b9a1a7a86d7",
+  "binaryImages": [
+    {
+      "path": "build/bin/PixelTart.DocumentPrototype.Tests/release/PixelTart.DocumentPrototype.Tests.dll",
+      "sha256": "b828070eee3b4fa04c5880da869ddfc6a03a906eb68819d67620a65503b16e0f"
+    },
+    {
+      "path": "build/bin/PixelTart.MatchV4.Dx12/release/RAWSelectionAssistant.Core.dll",
+      "sha256": "c949db95686fc63d7226d15a7a53568d7f1629c404db86cb28f5e3b2233fa46a"
+    },
+    {
+      "path": "build/bin/PixelTart.ModularHarness.Tests/release/PixelTart.ModularHarness.Tests.dll",
+      "sha256": "6e160f97ce6d567135cb8d07f0be0ba91cba4d12b3ff364d666f2278302b7215"
+    },
+    {
+      "path": "build/bin/PixelTart.ModularHarness.Tests/release/PixelTart.Modules.AssetLibrary.dll",
+      "sha256": "a1a8aceb8f958c3fa21d7d064b271650ba5ce98b95f4c8f5a276bd14c46dc2d6"
+    },
+    {
+      "path": "build/bin/PixelTart.ModularHarness.Tests/release/RAWSelectionAssistant.Core.dll",
+      "sha256": "c949db95686fc63d7226d15a7a53568d7f1629c404db86cb28f5e3b2233fa46a"
+    },
+    {
+      "path": "build/bin/PixelTart.Modules.AssetLibrary/release/PixelTart.Modules.AssetLibrary.dll",
+      "sha256": "a1a8aceb8f958c3fa21d7d064b271650ba5ce98b95f4c8f5a276bd14c46dc2d6"
+    },
+    {
+      "path": "build/bin/PixelTart.Modules.AssetLibrary/release/RAWSelectionAssistant.Core.dll",
+      "sha256": "c949db95686fc63d7226d15a7a53568d7f1629c404db86cb28f5e3b2233fa46a"
+    },
+    {
+      "path": "build/bin/PixelTart.Modules.RawTool/release/RAWSelectionAssistant.Core.dll",
+      "sha256": "c949db95686fc63d7226d15a7a53568d7f1629c404db86cb28f5e3b2233fa46a"
+    },
+    {
+      "path": "build/bin/PixelTart.NativeAcceptance/release/PixelTart.NativeAcceptance.dll",
+      "sha256": "a1b847340a6e2e7c2d08a0981f171bc971eeb4f428281be628d38288f3d9a266"
+    },
+    {
+      "path": "build/bin/PixelTart.NativeAcceptance/release/RAWSelectionAssistant.Core.dll",
+      "sha256": "c949db95686fc63d7226d15a7a53568d7f1629c404db86cb28f5e3b2233fa46a"
+    },
+    {
+      "path": "build/bin/RAWSelectionAssistant/release_win-x64/KitaoPhotoSelector.dll",
+      "sha256": "b174a2de656b4e48aa2a2711bb597966e33273564156bfaae3ab998557706a30"
+    },
+    {
+      "path": "build/bin/RAWSelectionAssistant/release_win-x64/PixelTart.Modules.AssetLibrary.dll",
+      "sha256": "a1a8aceb8f958c3fa21d7d064b271650ba5ce98b95f4c8f5a276bd14c46dc2d6"
+    },
+    {
+      "path": "build/bin/RAWSelectionAssistant/release_win-x64/RAWSelectionAssistant.Core.dll",
+      "sha256": "c949db95686fc63d7226d15a7a53568d7f1629c404db86cb28f5e3b2233fa46a"
+    },
+    {
+      "path": "build/bin/RAWSelectionAssistant.Core/release/RAWSelectionAssistant.Core.dll",
+      "sha256": "c949db95686fc63d7226d15a7a53568d7f1629c404db86cb28f5e3b2233fa46a"
+    },
+    {
+      "path": "build/bin/RAWSelectionAssistant.DpiTests/release/RAWSelectionAssistant.DpiTests.dll",
+      "sha256": "10c0b6bba984caf2b8f2fa015eb7f2ec99227970b27db32281010a6dc37118eb"
+    },
+    {
+      "path": "build/bin/RAWSelectionAssistant.Tests/release/RAWSelectionAssistant.Core.dll",
+      "sha256": "c949db95686fc63d7226d15a7a53568d7f1629c404db86cb28f5e3b2233fa46a"
+    },
+    {
+      "path": "build/bin/RAWSelectionAssistant.Tests/release/RAWSelectionAssistant.Tests.dll",
+      "sha256": "aca79e5e62a1e5a32c1b44e8c52924c75ad30821f1cc48645970baf884029530"
+    },
+    {
+      "path": "build/bin/RAWSelectionAssistant.WpfTests/release/KitaoPhotoSelector.dll",
+      "sha256": "b174a2de656b4e48aa2a2711bb597966e33273564156bfaae3ab998557706a30"
+    },
+    {
+      "path": "build/bin/RAWSelectionAssistant.WpfTests/release/PixelTart.Modules.AssetLibrary.dll",
+      "sha256": "a1a8aceb8f958c3fa21d7d064b271650ba5ce98b95f4c8f5a276bd14c46dc2d6"
+    },
+    {
+      "path": "build/bin/RAWSelectionAssistant.WpfTests/release/RAWSelectionAssistant.Core.dll",
+      "sha256": "c949db95686fc63d7226d15a7a53568d7f1629c404db86cb28f5e3b2233fa46a"
+    },
+    {
+      "path": "build/bin/RAWSelectionAssistant.WpfTests/release/RAWSelectionAssistant.WpfTests.dll",
+      "sha256": "c324d2a3ae96f17a39b0a4900e26af90abeccb795f8eab0ab9610420b2c34c77"
+    }
+  ],
+  "status": "PARTIAL",
+  "limitations": [
+    "Supplemental PASS never replaces full FAIL.",
+    "Same display-name data rows are matched as multisets, pairing equal outcomes before changes.",
+    "Data-row names are normalized through same redaction used for RC5 before matching; every occurrence retained.",
+    "TRX does not itself prove source; checked candidate.json and per-project run.json bind provenance.",
+    "Failure categories are evidence labels, not claimed root-cause proof.",
+    "DPI assertions/logical render artifacts are separate from physical monitor DPI verification."
+  ],
+  "supplements": {
+    "counts": {
+      "total": 9,
+      "Passed": 2,
+      "Failed": 7,
+      "NotExecuted": 0
+    },
+    "evidence": [
+      {
+        "source": "check-core/run.trx",
+        "sha256": "3f9b7fd1c1c46e29a122e431b0c807f30387436c9bcb0171fb49812fa0a2cdd5",
+        "sourceCommit": "da9c74eb6ed371115d75d21ec159b025efc4a034",
+        "sourceBinding": "Parent execution declaration: --no-build same root build/bin/RAWSelectionAssistant.Tests/release; not independently proven by TRX alone",
+        "total": 2,
+        "Passed": 2,
+        "Failed": 0,
+        "NotExecuted": 0
+      },
+      {
+        "source": "check-wpf/CanvasToolbarTests.EscapeSourceChangeAndUnloadReleaseTransientState/run.trx",
+        "sha256": "7e73e1bd92bf9f60d9a858e76f74da1b962a627a7748b82a5977e70626ec2336",
+        "sourceCommit": "da9c74eb6ed371115d75d21ec159b025efc4a034",
+        "filter": "FullyQualifiedName~CanvasToolbarTests.EscapeSourceChangeAndUnloadReleaseTransientState",
+        "exitCode": 1,
+        "seconds": 4.0929861,
+        "total": 1,
+        "Passed": 0,
+        "Failed": 1,
+        "NotExecuted": 0
+      },
+      {
+        "source": "check-wpf/CanvasToolbarTests.SampleCancelHistorySessionReopenAndExportUseExistingPixelContract/run.trx",
+        "sha256": "0b91c509b685ce53bd547ecefa8b8c38a76b2c2ca61df1d169e36c64277ca565",
+        "sourceCommit": "da9c74eb6ed371115d75d21ec159b025efc4a034",
+        "filter": "FullyQualifiedName~CanvasToolbarTests.SampleCancelHistorySessionReopenAndExportUseExistingPixelContract",
+        "exitCode": 1,
+        "seconds": 4.0629516,
+        "total": 1,
+        "Passed": 0,
+        "Failed": 1,
+        "NotExecuted": 0
+      },
+      {
+        "source": "check-wpf/R53HomeSceneWorkspaceTests.SceneMaskSnapshotLockUndoVariantReopenAndThumbnails/run.trx",
+        "sha256": "5236df25aae1b2cadf0f479eb2d670b8b5c475e34fa7afb73dfa9a94fcc62d3d",
+        "sourceCommit": "da9c74eb6ed371115d75d21ec159b025efc4a034",
+        "filter": "FullyQualifiedName~R53HomeSceneWorkspaceTests.SceneMaskSnapshotLockUndoVariantReopenAndThumbnails",
+        "exitCode": 1,
+        "seconds": 3.5934112,
+        "total": 1,
+        "Passed": 0,
+        "Failed": 1,
+        "NotExecuted": 0
+      },
+      {
+        "source": "check-wpf/R54DevelopedStageTests.StageSelectionAndRecipeWindowRetireOnVariantSwitch/run.trx",
+        "sha256": "4c9a5f134bcb4713665f7b4c708749cf6a70eb67dc4bc2bd6c867d4337b61f2b",
+        "sourceCommit": "da9c74eb6ed371115d75d21ec159b025efc4a034",
+        "filter": "FullyQualifiedName~R54DevelopedStageTests.StageSelectionAndRecipeWindowRetireOnVariantSwitch",
+        "exitCode": 1,
+        "seconds": 7.1573879,
+        "total": 1,
+        "Passed": 0,
+        "Failed": 1,
+        "NotExecuted": 0
+      },
+      {
+        "source": "check-wpf/ReferenceWorkspaceWideRatioTests.ColorStudioProductionNodeControlsAndSchemeNavigationTests/run.trx",
+        "sha256": "3b7865ebba25d3e109eb363e2b7c799d47d9118e471e467fdb7e01b8c86ce37e",
+        "sourceCommit": "da9c74eb6ed371115d75d21ec159b025efc4a034",
+        "filter": "FullyQualifiedName~ReferenceWorkspaceWideRatioTests.ColorStudioProductionNodeControlsAndSchemeNavigationTests",
+        "exitCode": 1,
+        "seconds": 4.246618,
+        "total": 1,
+        "Passed": 0,
+        "Failed": 1,
+        "NotExecuted": 0
+      },
+      {
+        "source": "check-wpf/ReferenceWorkspaceWideRatioTests.RuntimeGeometry_UsesWideRatioAndResponsiveRails/run.trx",
+        "sha256": "ea3ea3367d27381baac496c76fda3b0831239f6f55a3c7e5ff6ee15511abefba",
+        "sourceCommit": "da9c74eb6ed371115d75d21ec159b025efc4a034",
+        "filter": "FullyQualifiedName~ReferenceWorkspaceWideRatioTests.RuntimeGeometry_UsesWideRatioAndResponsiveRails",
+        "exitCode": 1,
+        "seconds": 4.1586028,
+        "total": 1,
+        "Passed": 0,
+        "Failed": 1,
+        "NotExecuted": 0
+      },
+      {
+        "source": "check-wpf/RuntimeCorrectionWpfTests.CompactInspectionNeverCoversTargetAndCollapseReclaimsSpace/run.trx",
+        "sha256": "5d06c9b75e128eca0ac0cded1a26a76ca6df8225242aca2647e5a75a63cf9d61",
+        "sourceCommit": "da9c74eb6ed371115d75d21ec159b025efc4a034",
+        "filter": "FullyQualifiedName~RuntimeCorrectionWpfTests.CompactInspectionNeverCoversTargetAndCollapseReclaimsSpace",
+        "exitCode": 1,
+        "seconds": 4.0729345,
+        "total": 1,
+        "Passed": 0,
+        "Failed": 1,
+        "NotExecuted": 0
+      }
+    ],
+    "scope": "Separate results only; never replace full outcomes",
+    "fullFailedIndependentPassed": [
+      {
+        "project": "RAWSelectionAssistant.Tests",
+        "class": "RAWSelectionAssistant.Tests.R53InteractionTests",
+        "method": "ContinuousComplexMaskWorkerPublishesBeforePenStops",
+        "row_name": "ContinuousComplexMaskWorkerPublishesBeforePenStops"
+      }
+    ]
+  },
+  "previous": {
+    "sourceCommit": "c74f684ea7e12d37907f2731048045b07917e66d",
+    "counts": {
+      "total": 4106,
+      "Passed": 3912,
+      "Failed": 103,
+      "NotExecuted": 91
+    },
+    "transition": {
+      "Absent->Passed": 7,
+      "Failed->Failed": 102,
+      "Failed->Passed": 1,
+      "NotExecuted->NotExecuted": 91,
+      "Passed->Passed": 3912
+    }
+  }
+}
