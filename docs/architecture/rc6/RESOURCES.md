@@ -1,5 +1,21 @@
 # RC6 图像资源、预算与释放现状
 
+## 第七包实际进程采样
+
+[独占回放](evidence/interaction/release07/measurements.json)中，32 键所在进程的私有峰值 987.48 MiB，工作集峰值 1006.05 MiB，累计 CPU 28.55 秒。曝光进程的私有峰值由两套采样分别读到 1523.25 和 1526.11 MiB，工作集峰值 1410.00 MiB，累计 CPU 38.92 秒。完整回放还包括启动、准备和关窗。整卡观测最高使用率 67%，五组中最高整卡显存 2896 MiB，二者来自不同组，不能算作光镜进程独占值。详见[暗室报告](03_DARKROOM_PERFORMANCE.md)。
+
+5000 条混合图库第七包[独占进程](evidence/gallery/single07.json)最高私有 1198.89 MiB，关闭页面 1.5 秒后仍有 709.25 MiB。工作台单独做原图对比与放大平移时最高私有 [1733.59 MiB](evidence/continuous/view08.json)。各自保留 2 GiB 回归保护，不把这些不同进程的峰值相加。
+
+## 第六、七包素材库资源
+
+第五包的缩略图 64 MiB 缓存只计算已完成位图。[100 条混合库](evidence/gallery/baseline05.json)两次打开都触发测试器 2 GiB 停止保护。第二次 1503 ms 时私有字节 2,176,450,560，托管堆估算 13,251,776 字节，线程池 28 个工作线程。记录支持调查原生解码工作和同时在途任务，不能从中精确拆出各个 WIC 分配。
+
+[缩略图提供器](../../../src/PixelTart.Modules.AssetLibrary/AssetThumbnailProvider.cs)现在让已命中项直接返回。后台图库未命中最多同时进入两个解码任务，同键等待期间不占解码名额，获准后再查文件身份及缓存。64 个固定分组偶尔会串行化不同键，不会混用不同键的像素。放大镜、全尺寸查看和画布不经过这条队列，无法由此推出整进程同时只有两个解码。借鉴 [digiKam 调度研究](evidence/preview/digikam-official-research.json) 和 [.NET 可取消等待](https://learn.microsoft.com/en-us/dotnet/api/system.threading.semaphoreslim.waitasync?view=net-10.0)，没有将全局线程池限为两个线程。那种实验设置曾使其他工作和监测计时器长时间得不到调度，已保留为失败对照。
+
+关闭素材库先取消并等待本页缩略图，用原子比较释放仍指向本页的默认提供器。第七包再将尺寸回填登记到页面生命周期，关闭时取消并等待工作结束才释放仓储。[四档页面实测](evidence/gallery/results07.json)关窗及 1.5 秒后 pending 均为 0，默认提供器缓存计量均为 0，进程私有内存仍有留存。不能据此证明原生对象或 GPU 显存已全部归还。更多数据见[图库报告](05_LARGE_LIBRARY.md)。
+
+## 第五包已有的资源账本
+
 本文件按第五包源码 `ab0c8983d8c87851010f5ab9c61cf5d01846a5da` 核对接入边界，第四包 `117c79ce`、第三包 `d682de87` 与早期测量保留各自身份。第五包修复交互代理强引用保留全尺寸输入的问题，另修复复制发布的句柄归属；不改变像素算法、处理版本、共享预算或各缓存上限。**已有共享准入账本、缓存上限和借用保护，尚未统一所有图像/原生/GPU资源。** `StudioGlobalResources.AccountedBytes` 不是进程私有内存、工作集、已用物理内存或显存。没有通过强制GC掩盖生命周期问题；本文不以旧测量冒充新包实测。
 
 ## 像素成本与副本
@@ -109,7 +125,7 @@
 
 [第五包modes05](evidence/continuous/modes05.json) · [view06](evidence/continuous/view06.json) · [第五包GPU](evidence/gpu-release/release05/full.json) · [第五包混合库](evidence/mixed/summary-release05.json)；[第四包modes03](evidence/continuous/modes03.json)与[modes04](evidence/continuous/modes04.json)继续保留。早期view01–04的退出/守卫及后续第四包view05原结果见 [view尝试清单](evidence/continuous/view-attempts.json)；上述view02是实际停止事件，不能因后来模式/view核验通过而抹去。它提示该取证流程在2GiB回归预算下未通过，尚不足单凭一次峰值认定产品泄漏，也不能把失败自动归为验收器无关问题。新view06具体交互由工作流报告单列，不据单次峰值差异声称代理修复解决全部内存风险。第三包箭头/滑杆和早期GPU数据仍只是原轮次，不改称新包。
 
-`StudioResourceBudgetTests`两项在最终第五包全仓 [candidate.tsv](evidence/tests/final05/candidate.tsv) 均Passed，旧结果保留；覆盖硬件/压力软目标不改硬上限、按类LRU/在用保护/命中统计，不做真实低内存或GTX1650硬件压力。第五包新增4个代理生命周期方法均PASS，但全仓仍97失败、91未运行，含复杂蒙版预算与临时文件清理占用两项旧通过回退，不能因局部预算通过宣称资源已全面稳定。当前结论为 **PARTIAL**：已改善接入资源的预算与租约，仍须把legacy RAW母片、普通源/显示缓存、全部缩略/在线选片及GPU实际资源逐步统一，并验证多模块同时打开和长时间商业拍摄。
+`StudioResourceBudgetTests`两项在第五包全仓 [candidate.tsv](evidence/tests/final05/candidate.tsv) 均Passed，旧结果保留；覆盖硬件/压力软目标不改硬上限、按类LRU/在用保护/命中统计，不做真实低内存或GTX1650硬件压力。第五包新增4个代理生命周期方法均PASS，但全仓仍97失败、91未运行，含复杂蒙版预算与临时文件清理占用两项旧通过回退，不能因局部预算通过宣称资源已全面稳定。当前结论为 **PARTIAL**：已改善接入资源的预算与租约，仍须把legacy RAW母片、普通源/显示缓存、全部缩略/在线选片及GPU实际资源逐步统一，并验证多模块同时打开和长时间商业拍摄。
 
 ## 文档脚本格式核对
 

@@ -1,0 +1,1257 @@
+{
+  "sourceCommit": "6d133e2822490decfa6683c59e8288187ea2ae15",
+  "manifestSha256": "9d8a5f12b9ef2f0fbda28b5ae076a6fa25c15ca26bf4224455357d279dd112eb",
+  "clock": "posted native input to ContextIdle retained WPF Drawing; not DWM/display scanout",
+  "rateDefinition": "consecutive 15-channel probe changes / first posted held-button move to observed mouse-up seconds, including first-response waiting; not render FPS",
+  "legacyDefinition": "held drawing RGB differs from pre-drag baseline; does not imply adjacent images differ",
+  "freshnessLimit": "no drawing render generation/recipe hash, so stale/dropped totals stay null; wrong-target and sampled post-final reversion are narrower checks",
+  "arrows": [
+    {
+      "name": "report-arrows-final01.json",
+      "sha256": "3919b111531b4e2a81a7a073bbddbbbc8e4a888a2e5335cf4f898622ddccba26",
+      "report": {
+        "sourceCommit": "6d133e2822490decfa6683c59e8288187ea2ae15",
+        "manifestSha256": "9d8a5f12b9ef2f0fbda28b5ae076a6fa25c15ca26bf4224455357d279dd112eb",
+        "clock": "QPC to retained WPF drawing; not display scanout",
+        "status": "PASS",
+        "receipt": {
+          "case": "stress-arrows-final01",
+          "processes": {
+            "fresh": {
+              "exitCode": 0,
+              "guardStop": false,
+              "guardSamples": 740,
+              "privatePeakMiB": 787.33,
+              "osWorkingPeakMiB": 820.86,
+              "totalMs": 46629.8327,
+              "closeWithControlLookupMs": 2955.0247999999992,
+              "launchSHA256": "d134cbf79498878222b43f7b1262cb392919396b58242928557181f0856f91d8",
+              "resources": {
+                "samples": 310,
+                "lastSec": 46.612,
+                "privateMiBMedian": 293.66,
+                "privateMiBPeak": 787.33,
+                "workingMiBPeak": 820.86,
+                "cpuSeconds": 37.4375,
+                "readMiB": 141.18,
+                "writeMiB": 3.46,
+                "firstUiInventoryMs": 3661.8
+              }
+            },
+            "arrows": {
+              "exitCode": 0,
+              "guardStop": false,
+              "guardSamples": 502,
+              "privatePeakMiB": 987.48,
+              "osWorkingPeakMiB": 1006.05,
+              "totalMs": 31566.1054,
+              "closeWithControlLookupMs": 2797.070200000002,
+              "launchSHA256": "51d7125c123cff2fd71c113041a9be241480e68f2507e2bf0fc3fa17e4edbc61",
+              "resources": {
+                "samples": 210,
+                "lastSec": 31.514,
+                "privateMiBMedian": 746.98,
+                "privateMiBPeak": 987.48,
+                "workingMiBPeak": 1005.68,
+                "cpuSeconds": 28.5469,
+                "readMiB": 563.68,
+                "writeMiB": 1.33
+              }
+            }
+          },
+          "systemGpu": {
+            "samples": 78,
+            "percentMedian": 0.0,
+            "percentMax": 45,
+            "vramMiBMax": 2877
+          },
+          "ratingFilter": {
+            "visible": true,
+            "onlyFive": "B",
+            "count": 1,
+            "cleared": 2
+          },
+          "rawHashesUnchanged": true,
+          "drawingLogSHA256": "dcb5229fc14978b28582204c9fd2e46cf5f06c15f67dd72453adb24dea5c247d",
+          "switch": {
+            "stage": "arrows",
+            "actions": 32,
+            "postedMs": 4148.2067,
+            "sameLastFrame": true,
+            "controlActionMs": {
+              "n": 32,
+              "median": 47.248,
+              "p95": 48.176,
+              "maximum": 48.614
+            },
+            "observedTargets": "ABABABABABABABABABABABABABABABAB",
+            "status": "PASS",
+            "distinctProbes": true,
+            "displayCount": 32,
+            "inputToDrawingMs": [
+              81.2056,
+              70.2758,
+              54.649,
+              57.6871,
+              63.9748,
+              56.0816,
+              70.4455,
+              56.9214,
+              62.6812,
+              56.689,
+              61.6279,
+              58.2279,
+              55.6706,
+              69.7826,
+              50.8896,
+              63.0633,
+              53.6818,
+              62.3238,
+              53.3929,
+              62.0471,
+              50.7879,
+              72.3997,
+              53.9745,
+              53.4828,
+              57.42,
+              67.8024,
+              71.9048,
+              58.0158,
+              69.9909,
+              56.6079,
+              61.8773,
+              54.1261
+            ],
+            "latencyMs": {
+              "n": 32,
+              "median": 58.122,
+              "p95": 72.4,
+              "maximum": 81.206
+            },
+            "spacingMs": {
+              "n": 31,
+              "median": 125.765,
+              "p95": 127.574,
+              "maximum": 253.002
+            }
+          }
+        }
+      }
+    }
+  ],
+  "exposureOriginalVerifier": {
+    "sourceCommit": "6d133e2822490decfa6683c59e8288187ea2ae15",
+    "manifestSha256": "9d8a5f12b9ef2f0fbda28b5ae076a6fa25c15ca26bf4224455357d279dd112eb",
+    "clock": "QPC to retained WPF drawing; not display scanout",
+    "status": "PASS",
+    "receipt": {
+      "case": "stress-exposure-final01",
+      "processes": {
+        "fresh": {
+          "exitCode": 0,
+          "guardStop": false,
+          "guardSamples": 747,
+          "privatePeakMiB": 789.63,
+          "osWorkingPeakMiB": 824.52,
+          "totalMs": 46980.6987,
+          "closeWithControlLookupMs": 2837.570099999997,
+          "launchSHA256": "1d59d3301f4c9621280c197ae75794ae4c15454aac3776c56ec342333f86aa42",
+          "resources": {
+            "samples": 312,
+            "lastSec": 46.836,
+            "privateMiBMedian": 297.23,
+            "privateMiBPeak": 789.63,
+            "workingMiBPeak": 824.47,
+            "cpuSeconds": 37.7344,
+            "readMiB": 140.53,
+            "writeMiB": 2.96,
+            "firstUiInventoryMs": 3679.4
+          }
+        },
+        "switch": {
+          "exitCode": 0,
+          "guardStop": false,
+          "guardSamples": 1433,
+          "privatePeakMiB": 998.3,
+          "osWorkingPeakMiB": 1018.46,
+          "totalMs": 89858.0878,
+          "closeWithControlLookupMs": 2690.8076,
+          "launchSHA256": "01fec29ffd1db50f016fbe04b69947f1aae0911eb7e0af875600b2c2028c477d",
+          "resources": {
+            "samples": 597,
+            "lastSec": 89.788,
+            "privateMiBMedian": 870.08,
+            "privateMiBPeak": 997.87,
+            "workingMiBPeak": 1015.42,
+            "cpuSeconds": 28.9688,
+            "readMiB": 563.55,
+            "writeMiB": 1.28
+          }
+        },
+        "exposure": {
+          "exitCode": 0,
+          "guardStop": false,
+          "guardSamples": 463,
+          "privatePeakMiB": 1523.25,
+          "osWorkingPeakMiB": 1410.0,
+          "totalMs": 29130.5103,
+          "closeWithControlLookupMs": 2994.625400000001,
+          "launchSHA256": "bae03aa103ed19556c692b7303644ccb8b354815123e45dda28b5531c6b45aca",
+          "resources": {
+            "samples": 193,
+            "lastSec": 28.986,
+            "privateMiBMedian": 975.58,
+            "privateMiBPeak": 1526.11,
+            "workingMiBPeak": 1409.86,
+            "cpuSeconds": 38.9219,
+            "readMiB": 174.07,
+            "writeMiB": 1.18
+          }
+        },
+        "verify1": {
+          "exitCode": 0,
+          "guardStop": false,
+          "guardSamples": 190,
+          "privatePeakMiB": 826.38,
+          "osWorkingPeakMiB": 788.96,
+          "totalMs": 12006.769,
+          "closeWithControlLookupMs": 2687.4328000000005,
+          "launchSHA256": "810f4552833e6c6193ecff8d497a3859c6326f689eebd328ae97e6e022e0508e",
+          "resources": {
+            "samples": 80,
+            "lastSec": 11.982,
+            "privateMiBMedian": 809.4,
+            "privateMiBPeak": 826.38,
+            "workingMiBPeak": 788.6,
+            "cpuSeconds": 17.7812,
+            "readMiB": 172.4,
+            "writeMiB": 0.7
+          }
+        },
+        "verify2": {
+          "exitCode": 0,
+          "guardStop": false,
+          "guardSamples": 193,
+          "privatePeakMiB": 830.46,
+          "osWorkingPeakMiB": 793.29,
+          "totalMs": 12187.5567,
+          "closeWithControlLookupMs": 2820.5169000000005,
+          "launchSHA256": "639387701562f086456ed5a9bed4a7d72782e1cff691a7010363713e3dc7ef01",
+          "resources": {
+            "samples": 81,
+            "lastSec": 12.105,
+            "privateMiBMedian": 813.55,
+            "privateMiBPeak": 830.46,
+            "workingMiBPeak": 793.1,
+            "cpuSeconds": 17.5781,
+            "readMiB": 172.34,
+            "writeMiB": 0.66
+          }
+        }
+      },
+      "systemGpu": {
+        "samples": 190,
+        "percentMedian": 0.0,
+        "percentMax": 17,
+        "vramMiBMax": 2896
+      },
+      "ratingFilter": {
+        "visible": true,
+        "onlyFive": "B",
+        "count": 1,
+        "cleared": 2
+      },
+      "rawHashesUnchanged": true,
+      "drawingLogSHA256": "26c5f5ea1b0e59d9c1d3f1a1a2fb44462f0078155eadee283c50406f4334e380",
+      "switch": {
+        "stage": "switch",
+        "actions": 32,
+        "postedMs": 67201.6859,
+        "sameLastFrame": true,
+        "controlActionMs": {
+          "n": 32,
+          "median": 2021.774,
+          "p95": 2033.0,
+          "maximum": 2058.811
+        }
+      },
+      "gestures": [
+        {
+          "gesture": 1,
+          "valuesBeforeRelease": 14,
+          "changedBeforeRelease": 4,
+          "firstPostedMoveToChangedDrawMs": 178.7226,
+          "releaseToFullPreviewMs": 560.0787,
+          "finalEv": 2.649271844660349
+        },
+        {
+          "gesture": 2,
+          "valuesBeforeRelease": 14,
+          "changedBeforeRelease": 4,
+          "firstPostedMoveToChangedDrawMs": 202.6687,
+          "releaseToFullPreviewMs": 542.8238,
+          "finalEv": 0.12500000000008316
+        },
+        {
+          "gesture": 3,
+          "valuesBeforeRelease": 14,
+          "changedBeforeRelease": 4,
+          "firstPostedMoveToChangedDrawMs": 183.8336,
+          "releaseToFullPreviewMs": 396.0263,
+          "finalEv": 2.649271844660432
+        },
+        {
+          "gesture": 4,
+          "valuesBeforeRelease": 14,
+          "changedBeforeRelease": 7,
+          "firstPostedMoveToChangedDrawMs": 152.8566,
+          "releaseToFullPreviewMs": 269.5484,
+          "finalEv": 0.1250000000001662
+        },
+        {
+          "gesture": 5,
+          "valuesBeforeRelease": 14,
+          "changedBeforeRelease": 8,
+          "firstPostedMoveToChangedDrawMs": 110.5773,
+          "releaseToFullPreviewMs": 264.3916,
+          "finalEv": 3.2317961165051914
+        },
+        {
+          "gesture": 6,
+          "valuesBeforeRelease": 14,
+          "changedBeforeRelease": 7,
+          "firstPostedMoveToChangedDrawMs": 216.5254,
+          "releaseToFullPreviewMs": 279.3898,
+          "finalEv": 0.7075242718449422
+        }
+      ],
+      "inputLogSHA256": "499abbf53effd8b4a33dfa26f38de9f1a453f04ed67d8aebed8bfdfb7e47c538",
+      "releaseToFullPreviewMs": {
+        "n": 6,
+        "median": 337.708,
+        "p95": 560.079,
+        "maximum": 560.079
+      },
+      "firstPostedMoveToChangedDrawMs": {
+        "n": 6,
+        "median": 181.278,
+        "p95": 216.525,
+        "maximum": 216.525
+      },
+      "repeatedReopens": 2,
+      "checkedState": {
+        "starsA": 4,
+        "starsB": 5,
+        "active": "B",
+        "EV_A": 0,
+        "EV_B": 0.7075242718449422,
+        "version": "1e0d64aa-34df-d4f8-3211-2b5cb8a08d94",
+        "size": [
+          4608,
+          3072
+        ]
+      }
+    }
+  },
+  "results": [
+    {
+      "tool": "exposure",
+      "version": "2.3.0+6d133e2822490decfa6683c59e8288187ea2ae15",
+      "observedProcessId": 27604,
+      "qpcFrequency": 10000000,
+      "gestures": [
+        {
+          "gesture": 1,
+          "heldMs": 704.355,
+          "dragStartToMouseUpMs": 747.2841,
+          "firstChangeMs": 178.7226,
+          "releaseToFinalMs": 560.0787,
+          "observedDrawObjectsWhileHeld": 4,
+          "legacyBaselineDifferentCount": 4,
+          "consecutiveSampleChangeCount": 4,
+          "observableChangesPerHeldSecond": 5.678954504475726,
+          "changeOffsetsFromFirstMoveMs": [
+            178.7226,
+            345.9787,
+            503.5395,
+            674.9507
+          ],
+          "consecutiveChangeIntervalsMs": [
+            167.2561,
+            157.5608,
+            171.4112
+          ],
+          "intervalStatisticsMs": {
+            "n": 3,
+            "p50": 167.2561,
+            "p95": 171.4112,
+            "maximum": 171.4112
+          },
+          "wrongTargetDraws": 0,
+          "finalMatchesReleaseValue": true,
+          "finalSize": [
+            1600,
+            1067
+          ],
+          "firstMatchingFinalObserved": true,
+          "observedRevertsAfterFirstMatchingFinal": 0,
+          "staleGenerationFrameCount": null,
+          "droppedOrUnobservedFrameCount": null
+        },
+        {
+          "gesture": 2,
+          "heldMs": 709.0198,
+          "dragStartToMouseUpMs": 755.2414,
+          "firstChangeMs": 202.6687,
+          "releaseToFinalMs": 542.8238,
+          "observedDrawObjectsWhileHeld": 4,
+          "legacyBaselineDifferentCount": 4,
+          "consecutiveSampleChangeCount": 4,
+          "observableChangesPerHeldSecond": 5.641591391382864,
+          "changeOffsetsFromFirstMoveMs": [
+            202.6687,
+            394.6386,
+            580.6183,
+            708.463
+          ],
+          "consecutiveChangeIntervalsMs": [
+            191.9699,
+            185.9797,
+            127.8447
+          ],
+          "intervalStatisticsMs": {
+            "n": 3,
+            "p50": 185.9797,
+            "p95": 191.9699,
+            "maximum": 191.9699
+          },
+          "wrongTargetDraws": 0,
+          "finalMatchesReleaseValue": true,
+          "finalSize": [
+            1600,
+            1067
+          ],
+          "firstMatchingFinalObserved": true,
+          "observedRevertsAfterFirstMatchingFinal": 0,
+          "staleGenerationFrameCount": null,
+          "droppedOrUnobservedFrameCount": null
+        },
+        {
+          "gesture": 3,
+          "heldMs": 704.7615,
+          "dragStartToMouseUpMs": 751.4531,
+          "firstChangeMs": 183.8336,
+          "releaseToFinalMs": 396.0263,
+          "observedDrawObjectsWhileHeld": 4,
+          "legacyBaselineDifferentCount": 4,
+          "consecutiveSampleChangeCount": 4,
+          "observableChangesPerHeldSecond": 5.675678935356146,
+          "changeOffsetsFromFirstMoveMs": [
+            183.8336,
+            354.2219,
+            529.3582,
+            703.3245
+          ],
+          "consecutiveChangeIntervalsMs": [
+            170.3883,
+            175.1363,
+            173.9663
+          ],
+          "intervalStatisticsMs": {
+            "n": 3,
+            "p50": 173.9663,
+            "p95": 175.1363,
+            "maximum": 175.1363
+          },
+          "wrongTargetDraws": 0,
+          "finalMatchesReleaseValue": true,
+          "finalSize": [
+            1600,
+            1067
+          ],
+          "firstMatchingFinalObserved": true,
+          "observedRevertsAfterFirstMatchingFinal": 0,
+          "staleGenerationFrameCount": null,
+          "droppedOrUnobservedFrameCount": null
+        },
+        {
+          "gesture": 4,
+          "heldMs": 707.0906,
+          "dragStartToMouseUpMs": 752.6991,
+          "firstChangeMs": 152.8566,
+          "releaseToFinalMs": 269.5484,
+          "observedDrawObjectsWhileHeld": 7,
+          "legacyBaselineDifferentCount": 7,
+          "consecutiveSampleChangeCount": 7,
+          "observableChangesPerHeldSecond": 9.899721478407434,
+          "changeOffsetsFromFirstMoveMs": [
+            152.8566,
+            224.8133,
+            340.2045,
+            466.0562,
+            536.4597,
+            629.0757,
+            675.8978
+          ],
+          "consecutiveChangeIntervalsMs": [
+            71.9567,
+            115.3912,
+            125.8517,
+            70.4035,
+            92.616,
+            46.8221
+          ],
+          "intervalStatisticsMs": {
+            "n": 6,
+            "p50": 82.28635,
+            "p95": 125.8517,
+            "maximum": 125.8517
+          },
+          "wrongTargetDraws": 0,
+          "finalMatchesReleaseValue": true,
+          "finalSize": [
+            1600,
+            1067
+          ],
+          "firstMatchingFinalObserved": true,
+          "observedRevertsAfterFirstMatchingFinal": 0,
+          "staleGenerationFrameCount": null,
+          "droppedOrUnobservedFrameCount": null
+        },
+        {
+          "gesture": 5,
+          "heldMs": 708.7474,
+          "dragStartToMouseUpMs": 755.978,
+          "firstChangeMs": 110.5773,
+          "releaseToFinalMs": 264.3916,
+          "observedDrawObjectsWhileHeld": 8,
+          "legacyBaselineDifferentCount": 8,
+          "consecutiveSampleChangeCount": 8,
+          "observableChangesPerHeldSecond": 11.287519361623055,
+          "changeOffsetsFromFirstMoveMs": [
+            110.5773,
+            160.2199,
+            225.5809,
+            308.4731,
+            364.2836,
+            435.805,
+            517.1451,
+            675.361
+          ],
+          "consecutiveChangeIntervalsMs": [
+            49.6426,
+            65.361,
+            82.8922,
+            55.8105,
+            71.5214,
+            81.3401,
+            158.2159
+          ],
+          "intervalStatisticsMs": {
+            "n": 7,
+            "p50": 71.5214,
+            "p95": 158.2159,
+            "maximum": 158.2159
+          },
+          "wrongTargetDraws": 0,
+          "finalMatchesReleaseValue": true,
+          "finalSize": [
+            1600,
+            1067
+          ],
+          "firstMatchingFinalObserved": true,
+          "observedRevertsAfterFirstMatchingFinal": 0,
+          "staleGenerationFrameCount": null,
+          "droppedOrUnobservedFrameCount": null
+        },
+        {
+          "gesture": 6,
+          "heldMs": 703.6316,
+          "dragStartToMouseUpMs": 749.5239,
+          "firstChangeMs": 216.5254,
+          "releaseToFinalMs": 279.3898,
+          "observedDrawObjectsWhileHeld": 7,
+          "legacyBaselineDifferentCount": 7,
+          "consecutiveSampleChangeCount": 7,
+          "observableChangesPerHeldSecond": 9.94838776427892,
+          "changeOffsetsFromFirstMoveMs": [
+            216.5254,
+            280.3644,
+            347.5855,
+            419.9325,
+            498.4569,
+            560.7862,
+            640.2594
+          ],
+          "consecutiveChangeIntervalsMs": [
+            63.839,
+            67.2211,
+            72.347,
+            78.5244,
+            62.3293,
+            79.4732
+          ],
+          "intervalStatisticsMs": {
+            "n": 6,
+            "p50": 69.78405000000001,
+            "p95": 79.4732,
+            "maximum": 79.4732
+          },
+          "wrongTargetDraws": 0,
+          "finalMatchesReleaseValue": true,
+          "finalSize": [
+            1600,
+            1067
+          ],
+          "firstMatchingFinalObserved": true,
+          "observedRevertsAfterFirstMatchingFinal": 0,
+          "staleGenerationFrameCount": null,
+          "droppedOrUnobservedFrameCount": null
+        }
+      ],
+      "firstChangeMs": {
+        "n": 6,
+        "p50": 181.2781,
+        "p95": 216.5254,
+        "maximum": 216.5254
+      },
+      "releaseToFinalMs": {
+        "n": 6,
+        "p50": 337.70804999999996,
+        "p95": 560.0787,
+        "maximum": 560.0787
+      },
+      "savedExposure": 0.7075242718449422,
+      "sliderFinalValue": 0.7075242718449422,
+      "absoluteSavedDifference": 0.0,
+      "reopens": [
+        {
+          "starsA": 4,
+          "starsB": 5,
+          "active": "B",
+          "EV_A": 0,
+          "EV_B": 0.7075242718449422,
+          "version": "1e0d64aa-34df-d4f8-3211-2b5cb8a08d94",
+          "size": [
+            4608,
+            3072
+          ]
+        },
+        {
+          "starsA": 4,
+          "starsB": 5,
+          "active": "B",
+          "EV_A": 0,
+          "EV_B": 0.7075242718449422,
+          "version": "1e0d64aa-34df-d4f8-3211-2b5cb8a08d94",
+          "size": [
+            4608,
+            3072
+          ]
+        }
+      ],
+      "guard": {
+        "Id": 27604,
+        "ExitCode": 0,
+        "stop": false,
+        "samples": 463,
+        "peakPrivateBytes": 1597239296,
+        "osPeakWorkingSetBytes": 1478488064
+      },
+      "resources": {
+        "fresh": {
+          "samples": 312,
+          "lastSec": 46.836,
+          "privateMiBMedian": 297.23,
+          "privateMiBPeak": 789.63,
+          "workingMiBPeak": 824.47,
+          "cpuSeconds": 37.7344,
+          "readMiB": 140.53,
+          "writeMiB": 2.96,
+          "firstUiInventoryMs": 3679.4
+        },
+        "switch": {
+          "samples": 597,
+          "lastSec": 89.788,
+          "privateMiBMedian": 870.08,
+          "privateMiBPeak": 997.87,
+          "workingMiBPeak": 1015.42,
+          "cpuSeconds": 28.9688,
+          "readMiB": 563.55,
+          "writeMiB": 1.28
+        },
+        "exposure": {
+          "samples": 193,
+          "lastSec": 28.986,
+          "privateMiBMedian": 975.58,
+          "privateMiBPeak": 1526.11,
+          "workingMiBPeak": 1409.86,
+          "cpuSeconds": 38.9219,
+          "readMiB": 174.07,
+          "writeMiB": 1.18
+        },
+        "verify1": {
+          "samples": 80,
+          "lastSec": 11.982,
+          "privateMiBMedian": 809.4,
+          "privateMiBPeak": 826.38,
+          "workingMiBPeak": 788.6,
+          "cpuSeconds": 17.7812,
+          "readMiB": 172.4,
+          "writeMiB": 0.7
+        },
+        "verify2": {
+          "samples": 81,
+          "lastSec": 12.105,
+          "privateMiBMedian": 813.55,
+          "privateMiBPeak": 830.46,
+          "workingMiBPeak": 793.1,
+          "cpuSeconds": 17.5781,
+          "readMiB": 172.34,
+          "writeMiB": 0.66
+        },
+        "systemGpu": {
+          "samples": 190,
+          "percentMedian": 0.0,
+          "percentMax": 17,
+          "vramMiBMax": 2896
+        }
+      },
+      "sourceLogsSha256": {
+        "drawing.jsonl": "26c5f5ea1b0e59d9c1d3f1a1a2fb44462f0078155eadee283c50406f4334e380",
+        "input.jsonl": "499abbf53effd8b4a33dfa26f38de9f1a453f04ed67d8aebed8bfdfb7e47c538",
+        "saved.json": "3d8f53d8f4626fc7e62b49d26c05a6c665c29291746181bc869bf86cdba35cf5"
+      },
+      "observedSafetyChecks": true,
+      "twoGiBGuardRespected": true
+    },
+    {
+      "tool": "temperature",
+      "version": "2.3.0+6d133e2822490decfa6683c59e8288187ea2ae15",
+      "observedProcessId": 42812,
+      "qpcFrequency": 10000000,
+      "gestures": [
+        {
+          "gesture": 1,
+          "heldMs": 707.6713,
+          "dragStartToMouseUpMs": 750.8488,
+          "firstChangeMs": 115.8786,
+          "releaseToFinalMs": 162.4752,
+          "observedDrawObjectsWhileHeld": 9,
+          "legacyBaselineDifferentCount": 9,
+          "consecutiveSampleChangeCount": 9,
+          "observableChangesPerHeldSecond": 12.71776882855077,
+          "changeOffsetsFromFirstMoveMs": [
+            115.8786,
+            205.1213,
+            258.1219,
+            306.9799,
+            506.9338,
+            541.3837,
+            597.134,
+            640.3847,
+            681.3712
+          ],
+          "consecutiveChangeIntervalsMs": [
+            89.2427,
+            53.0006,
+            48.858,
+            199.9539,
+            34.4499,
+            55.7503,
+            43.2507,
+            40.9865
+          ],
+          "intervalStatisticsMs": {
+            "n": 8,
+            "p50": 50.9293,
+            "p95": 199.9539,
+            "maximum": 199.9539
+          },
+          "wrongTargetDraws": 0,
+          "finalMatchesReleaseValue": true,
+          "finalSize": [
+            1600,
+            1067
+          ],
+          "firstMatchingFinalObserved": true,
+          "observedRevertsAfterFirstMatchingFinal": 0,
+          "staleGenerationFrameCount": null,
+          "droppedOrUnobservedFrameCount": null
+        },
+        {
+          "gesture": 2,
+          "heldMs": 710.5831,
+          "dragStartToMouseUpMs": 757.2309,
+          "firstChangeMs": 69.4584,
+          "releaseToFinalMs": 167.9609,
+          "observedDrawObjectsWhileHeld": 11,
+          "legacyBaselineDifferentCount": 11,
+          "consecutiveSampleChangeCount": 11,
+          "observableChangesPerHeldSecond": 15.480244323288861,
+          "changeOffsetsFromFirstMoveMs": [
+            69.4584,
+            114.4318,
+            162.4935,
+            212.7682,
+            260.5457,
+            304.7288,
+            506.5755,
+            540.1547,
+            595.9675,
+            637.1771,
+            678.2878
+          ],
+          "consecutiveChangeIntervalsMs": [
+            44.9734,
+            48.0617,
+            50.2747,
+            47.7775,
+            44.1831,
+            201.8467,
+            33.5792,
+            55.8128,
+            41.2096,
+            41.1107
+          ],
+          "intervalStatisticsMs": {
+            "n": 10,
+            "p50": 46.37545,
+            "p95": 201.8467,
+            "maximum": 201.8467
+          },
+          "wrongTargetDraws": 0,
+          "finalMatchesReleaseValue": true,
+          "finalSize": [
+            1600,
+            1067
+          ],
+          "firstMatchingFinalObserved": true,
+          "observedRevertsAfterFirstMatchingFinal": 0,
+          "staleGenerationFrameCount": null,
+          "droppedOrUnobservedFrameCount": null
+        },
+        {
+          "gesture": 3,
+          "heldMs": 704.1237,
+          "dragStartToMouseUpMs": 749.7938,
+          "firstChangeMs": 64.9598,
+          "releaseToFinalMs": 154.3168,
+          "observedDrawObjectsWhileHeld": 11,
+          "legacyBaselineDifferentCount": 11,
+          "consecutiveSampleChangeCount": 11,
+          "observableChangesPerHeldSecond": 15.622255010021677,
+          "changeOffsetsFromFirstMoveMs": [
+            64.9598,
+            109.506,
+            138.836,
+            209.3628,
+            233.9698,
+            280.1418,
+            488.5215,
+            536.9365,
+            585.6523,
+            630.5675,
+            655.1127
+          ],
+          "consecutiveChangeIntervalsMs": [
+            44.5462,
+            29.33,
+            70.5268,
+            24.607,
+            46.172,
+            208.3797,
+            48.415,
+            48.7158,
+            44.9152,
+            24.5452
+          ],
+          "intervalStatisticsMs": {
+            "n": 10,
+            "p50": 45.5436,
+            "p95": 208.3797,
+            "maximum": 208.3797
+          },
+          "wrongTargetDraws": 0,
+          "finalMatchesReleaseValue": true,
+          "finalSize": [
+            1600,
+            1067
+          ],
+          "firstMatchingFinalObserved": true,
+          "observedRevertsAfterFirstMatchingFinal": 0,
+          "staleGenerationFrameCount": null,
+          "droppedOrUnobservedFrameCount": null
+        }
+      ],
+      "firstChangeMs": {
+        "n": 3,
+        "p50": 69.4584,
+        "p95": 115.8786,
+        "maximum": 115.8786
+      },
+      "releaseToFinalMs": {
+        "n": 3,
+        "p50": 162.4752,
+        "p95": 167.9609,
+        "maximum": 167.9609
+      },
+      "savedExposure": 42.837151872684856,
+      "sliderFinalValue": 42.837151872684856,
+      "absoluteSavedDifference": 0.0,
+      "reopens": [
+        {
+          "expected": 42.837151872684856,
+          "actual": 42.837151872684856,
+          "slider": "CompactStudioSlider-WhiteBalance-temperature",
+          "passed": true
+        }
+      ],
+      "guard": {
+        "Id": 42812,
+        "ExitCode": 0,
+        "stop": false,
+        "samples": 384,
+        "peakPrivateBytes": 1568010240,
+        "osPeakWorkingSetBytes": 1443373056
+      },
+      "resources": {
+        "exposure": {
+          "samples": 161,
+          "lastSec": 24.173,
+          "privateMiBMedian": 878.76,
+          "privateMiBPeak": 1495.21,
+          "workingMiBPeak": 1376.15,
+          "cpuSeconds": 29.0781,
+          "readMiB": 174.18,
+          "writeMiB": 1.27
+        },
+        "systemGpu": {
+          "samples": 25,
+          "percentMedian": 1,
+          "percentMax": 67,
+          "vramMiBMax": 2795
+        }
+      },
+      "sourceLogsSha256": {
+        "drawing.jsonl": "6b9d52edaccc870ffa62e47eed340b0905df4503025710f0f896200cbc9ae57f",
+        "input.jsonl": "9c1aa4e422e381cf87ac619144c42dba6b2c3ffc9aa870dc60d76f8ff61bede9",
+        "saved.json": "cdbd319eead0c0625a179ca397c604ae075c6da16b887a931a315816cf5c8341"
+      },
+      "observedSafetyChecks": true,
+      "twoGiBGuardRespected": true
+    },
+    {
+      "tool": "highlights",
+      "version": "2.3.0+6d133e2822490decfa6683c59e8288187ea2ae15",
+      "observedProcessId": 18208,
+      "qpcFrequency": 10000000,
+      "gestures": [
+        {
+          "gesture": 1,
+          "heldMs": 707.4527,
+          "dragStartToMouseUpMs": 746.7653,
+          "firstChangeMs": 393.0354,
+          "releaseToFinalMs": 558.1162,
+          "observedDrawObjectsWhileHeld": 2,
+          "legacyBaselineDifferentCount": 2,
+          "consecutiveSampleChangeCount": 1,
+          "observableChangesPerHeldSecond": 1.4135220630297969,
+          "changeOffsetsFromFirstMoveMs": [
+            393.0354
+          ],
+          "consecutiveChangeIntervalsMs": [],
+          "intervalStatisticsMs": null,
+          "wrongTargetDraws": 0,
+          "finalMatchesReleaseValue": true,
+          "finalSize": [
+            1600,
+            1067
+          ],
+          "firstMatchingFinalObserved": true,
+          "observedRevertsAfterFirstMatchingFinal": 0,
+          "staleGenerationFrameCount": null,
+          "droppedOrUnobservedFrameCount": null
+        },
+        {
+          "gesture": 2,
+          "heldMs": 704.4489,
+          "dragStartToMouseUpMs": 751.3161,
+          "firstChangeMs": 182.1148,
+          "releaseToFinalMs": 686.1812,
+          "observedDrawObjectsWhileHeld": 3,
+          "legacyBaselineDifferentCount": 3,
+          "consecutiveSampleChangeCount": 1,
+          "observableChangesPerHeldSecond": 1.4195493810835675,
+          "changeOffsetsFromFirstMoveMs": [
+            182.1148
+          ],
+          "consecutiveChangeIntervalsMs": [],
+          "intervalStatisticsMs": null,
+          "wrongTargetDraws": 0,
+          "finalMatchesReleaseValue": true,
+          "finalSize": [
+            1600,
+            1067
+          ],
+          "firstMatchingFinalObserved": true,
+          "observedRevertsAfterFirstMatchingFinal": 0,
+          "staleGenerationFrameCount": null,
+          "droppedOrUnobservedFrameCount": null
+        },
+        {
+          "gesture": 3,
+          "heldMs": 710.0559,
+          "dragStartToMouseUpMs": 756.3377,
+          "firstChangeMs": 176.4713,
+          "releaseToFinalMs": 591.053,
+          "observedDrawObjectsWhileHeld": 3,
+          "legacyBaselineDifferentCount": 3,
+          "consecutiveSampleChangeCount": 1,
+          "observableChangesPerHeldSecond": 1.4083398222590644,
+          "changeOffsetsFromFirstMoveMs": [
+            176.4713
+          ],
+          "consecutiveChangeIntervalsMs": [],
+          "intervalStatisticsMs": null,
+          "wrongTargetDraws": 0,
+          "finalMatchesReleaseValue": true,
+          "finalSize": [
+            1600,
+            1067
+          ],
+          "firstMatchingFinalObserved": true,
+          "observedRevertsAfterFirstMatchingFinal": 0,
+          "staleGenerationFrameCount": null,
+          "droppedOrUnobservedFrameCount": null
+        }
+      ],
+      "firstChangeMs": {
+        "n": 3,
+        "p50": 182.1148,
+        "p95": 393.0354,
+        "maximum": 393.0354
+      },
+      "releaseToFinalMs": {
+        "n": 3,
+        "p50": 591.053,
+        "p95": 686.1812,
+        "maximum": 686.1812
+      },
+      "savedExposure": 41.927734961470385,
+      "sliderFinalValue": 41.927734961470385,
+      "absoluteSavedDifference": 0.0,
+      "reopens": [
+        {
+          "expected": 41.927734961470385,
+          "actual": 41.927734961470385,
+          "slider": "CompactStudioSlider-BasicTone-highlights",
+          "passed": true
+        }
+      ],
+      "guard": {
+        "Id": 18208,
+        "ExitCode": 0,
+        "stop": false,
+        "samples": 400,
+        "peakPrivateBytes": 1457467392,
+        "osPeakWorkingSetBytes": 1342070784
+      },
+      "resources": {
+        "exposure": {
+          "samples": 168,
+          "lastSec": 25.175,
+          "privateMiBMedian": 881.56,
+          "privateMiBPeak": 1390.04,
+          "workingMiBPeak": 1279.81,
+          "cpuSeconds": 31.2656,
+          "readMiB": 174.15,
+          "writeMiB": 1.25
+        },
+        "systemGpu": {
+          "samples": 26,
+          "percentMedian": 0.5,
+          "percentMax": 22,
+          "vramMiBMax": 2803
+        }
+      },
+      "sourceLogsSha256": {
+        "drawing.jsonl": "32957570ea1e96ccef9866075590d9ad1b5f5abb8a12bcc7257fae63eab0d29e",
+        "input.jsonl": "0e81e9496924a98a861d686ce68c57ec4dfd370b3474208aff1cf601cbb86e5b",
+        "saved.json": "f289c65ecbede0875f6c7dafff7500afd7e0790d80c9e690469caaf9f88da96e"
+      },
+      "observedSafetyChecks": true,
+      "twoGiBGuardRespected": true
+    },
+    {
+      "tool": "shadows",
+      "version": "2.3.0+6d133e2822490decfa6683c59e8288187ea2ae15",
+      "observedProcessId": 14940,
+      "qpcFrequency": 10000000,
+      "gestures": [
+        {
+          "gesture": 1,
+          "heldMs": 704.936,
+          "dragStartToMouseUpMs": 744.1475,
+          "firstChangeMs": 395.4748,
+          "releaseToFinalMs": 612.7975,
+          "observedDrawObjectsWhileHeld": 2,
+          "legacyBaselineDifferentCount": 2,
+          "consecutiveSampleChangeCount": 2,
+          "observableChangesPerHeldSecond": 2.837136988322344,
+          "changeOffsetsFromFirstMoveMs": [
+            395.4748,
+            598.7945
+          ],
+          "consecutiveChangeIntervalsMs": [
+            203.3197
+          ],
+          "intervalStatisticsMs": {
+            "n": 1,
+            "p50": 203.3197,
+            "p95": 203.3197,
+            "maximum": 203.3197
+          },
+          "wrongTargetDraws": 0,
+          "finalMatchesReleaseValue": true,
+          "finalSize": [
+            1600,
+            1067
+          ],
+          "firstMatchingFinalObserved": true,
+          "observedRevertsAfterFirstMatchingFinal": 0,
+          "staleGenerationFrameCount": null,
+          "droppedOrUnobservedFrameCount": null
+        },
+        {
+          "gesture": 2,
+          "heldMs": 710.4642,
+          "dragStartToMouseUpMs": 756.8145,
+          "firstChangeMs": 173.1547,
+          "releaseToFinalMs": 568.6612,
+          "observedDrawObjectsWhileHeld": 3,
+          "legacyBaselineDifferentCount": 3,
+          "consecutiveSampleChangeCount": 3,
+          "observableChangesPerHeldSecond": 4.2225913705433715,
+          "changeOffsetsFromFirstMoveMs": [
+            173.1547,
+            387.2887,
+            551.3645
+          ],
+          "consecutiveChangeIntervalsMs": [
+            214.134,
+            164.0758
+          ],
+          "intervalStatisticsMs": {
+            "n": 2,
+            "p50": 189.1049,
+            "p95": 214.134,
+            "maximum": 214.134
+          },
+          "wrongTargetDraws": 0,
+          "finalMatchesReleaseValue": true,
+          "finalSize": [
+            1600,
+            1067
+          ],
+          "firstMatchingFinalObserved": true,
+          "observedRevertsAfterFirstMatchingFinal": 0,
+          "staleGenerationFrameCount": null,
+          "droppedOrUnobservedFrameCount": null
+        },
+        {
+          "gesture": 3,
+          "heldMs": 708.3983,
+          "dragStartToMouseUpMs": 754.1041,
+          "firstChangeMs": 203.9174,
+          "releaseToFinalMs": 617.0758,
+          "observedDrawObjectsWhileHeld": 3,
+          "legacyBaselineDifferentCount": 3,
+          "consecutiveSampleChangeCount": 3,
+          "observableChangesPerHeldSecond": 4.2349057020605505,
+          "changeOffsetsFromFirstMoveMs": [
+            203.9174,
+            374.6531,
+            547.5123
+          ],
+          "consecutiveChangeIntervalsMs": [
+            170.7357,
+            172.8592
+          ],
+          "intervalStatisticsMs": {
+            "n": 2,
+            "p50": 171.79745,
+            "p95": 172.8592,
+            "maximum": 172.8592
+          },
+          "wrongTargetDraws": 0,
+          "finalMatchesReleaseValue": true,
+          "finalSize": [
+            1600,
+            1067
+          ],
+          "firstMatchingFinalObserved": true,
+          "observedRevertsAfterFirstMatchingFinal": 0,
+          "staleGenerationFrameCount": null,
+          "droppedOrUnobservedFrameCount": null
+        }
+      ],
+      "firstChangeMs": {
+        "n": 3,
+        "p50": 203.9174,
+        "p95": 395.4748,
+        "maximum": 395.4748
+      },
+      "releaseToFinalMs": {
+        "n": 3,
+        "p50": 612.7975,
+        "p95": 617.0758,
+        "maximum": 617.0758
+      },
+      "savedExposure": 41.92773496147039,
+      "sliderFinalValue": 41.92773496147039,
+      "absoluteSavedDifference": 0.0,
+      "reopens": [
+        {
+          "expected": 41.92773496147039,
+          "actual": 41.92773496147039,
+          "slider": "CompactStudioSlider-BasicTone-shadows",
+          "passed": true
+        }
+      ],
+      "guard": {
+        "Id": 14940,
+        "ExitCode": 0,
+        "stop": false,
+        "samples": 394,
+        "peakPrivateBytes": 1435316224,
+        "osPeakWorkingSetBytes": 1302056960
+      },
+      "resources": {
+        "exposure": {
+          "samples": 165,
+          "lastSec": 24.727,
+          "privateMiBMedian": 882.75,
+          "privateMiBPeak": 1368.82,
+          "workingMiBPeak": 1241.59,
+          "cpuSeconds": 30.4375,
+          "readMiB": 174.06,
+          "writeMiB": 1.12
+        },
+        "systemGpu": {
+          "samples": 25,
+          "percentMedian": 1,
+          "percentMax": 58,
+          "vramMiBMax": 2813
+        }
+      },
+      "sourceLogsSha256": {
+        "drawing.jsonl": "21627cce655e9c94be064185cf9d8883678c34dfc551189fd08cf2875936d2a9",
+        "input.jsonl": "0715a489ad631af3430dab04c339930e12ebc501a9c40aaf8faf330d97de55e6",
+        "saved.json": "8ca659b890abcc350c4ca939b6e5867821469fc9c6a361ca35e2e4b980e03726"
+      },
+      "observedSafetyChecks": true,
+      "twoGiBGuardRespected": true
+    }
+  ]
+}
