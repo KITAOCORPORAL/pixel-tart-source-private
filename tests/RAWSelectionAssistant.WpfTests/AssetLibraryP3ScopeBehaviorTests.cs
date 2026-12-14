@@ -140,6 +140,128 @@ public sealed class AssetLibraryP3ScopeBehaviorTests
         Assert.IsFalse(vm.HasLoadError, vm.LoadErrorMessage);
     }
 
+    [TestMethod]
+    public async Task BackfillReportsEachMissingSourceOnceAndDoesNotInventDimensions()
+    {
+        var root = Path.Combine(Path.GetTempPath(), "PixelTart-Backfill", Guid.NewGuid().ToString("N"));
+        await using var library = new SqliteAssetLibraryRepository(Path.Combine(root, "library.db"));
+        await library.InitializeAsync();
+        await library.ImportAsync([new AssetImportRequest(Path.Combine(root, "offline.jpg"))]);
+        var progress = new ProgressRecorder();
+        var report = await library.BackfillMissingDimensionsAsync(progress: progress);
+        Assert.AreEqual(1, report.Scanned);
+        Assert.AreEqual(1, report.Skipped);
+        Assert.AreEqual(0, report.Updated);
+        CollectionAssert.AreEqual(new[] { 1 }, progress.Values);
+        var asset = (await library.QueryAsync(new())).Items.Single();
+        Assert.IsNull(asset.Width);
+        Assert.IsNull(asset.Height);
+    }
+
+    private sealed class ProgressRecorder : IProgress<int>
+    {
+        public List<int> Values { get; } = [];
+        public void Report(int value) => Values.Add(value);
+    }
+
+    [TestMethod]
+    public Task ObsoleteDimensionScanCannotReplaceANewFilter() => WithBlockedBackfill(async (vm, control) =>
+    {
+        vm.IsP3AllAssetsScope = true;
+        var generation = Generation(vm);
+        control.Release.Set();
+        await Settled(vm);
+        Assert.AreEqual(generation, Generation(vm));
+        Assert.AreEqual(AssetQueryScope.AllAssets, vm.P3QueryScope);
+    });
+
+    [TestMethod]
+    public Task CompletedDimensionScanRefreshesAnUnchangedFirstPageOnce() => WithBlockedBackfill(async (vm, control) =>
+    {
+        var generation = Generation(vm);
+        control.Release.Set();
+        await Settled(vm);
+        Assert.AreEqual(generation + 1, Generation(vm));
+        Assert.IsTrue(vm.IsReady);
+    });
+
+    [TestMethod]
+    public Task BackfillRunsOffDispatcherAndCannotResetNewPagesOrSelection() => WithBlockedBackfill(async (vm, control) =>
+    {
+        var generation = Generation(vm);
+        Assert.IsTrue(vm.CanLoadMore);
+        vm.LoadMoreCommand.Execute(null);
+        await vm.LoadMoreCommand.ExecutionTask;
+        Assert.HasCount(601, vm.AssetCards);
+        var selected = vm.AssetCards[^1].Asset;
+        vm.SyncSelection([selected]);
+        control.Release.Set();
+        await Settled(vm);
+        Assert.HasCount(601, vm.AssetCards);
+        Assert.AreEqual(generation, Generation(vm));
+        Assert.AreEqual(selected.AssetId, vm.SelectedAsset?.AssetId);
+    });
+
+    [TestMethod]
+    public Task CloseWaitsForBackfillAndRejectsLateRefresh() => WithBlockedBackfill(async (vm, control) =>
+    {
+        var generation = Generation(vm);
+        var closing = vm.DisposeAsync().AsTask();
+        Assert.IsTrue(control.Token.IsCancellationRequested);
+        Assert.IsFalse(closing.IsCompleted);
+        Assert.IsFalse(vm.P3RepositoryDisposeStarted);
+        control.Release.Set();
+        await closing.WaitAsync(TimeSpan.FromSeconds(10));
+        Assert.IsTrue(vm.P3RepositoryDisposeStarted);
+        Assert.AreEqual(generation, Generation(vm));
+        Assert.IsFalse(vm.IsReady);
+    });
+
+    private static Task WithBlockedBackfill(Func<AssetLibraryViewModel, BlockedBackfill, Task> test) =>
+        AssetLibraryP3PerformanceDiagnosticsTests.RunSta(async () =>
+        {
+            var path = Path.Combine(Path.GetTempPath(), "PixelTart-Backfill", Guid.NewGuid().ToString("N"), "library.db");
+            await using var vm = new AssetLibraryViewModel(path, new TaskOperationBridge());
+            var field = typeof(AssetLibraryViewModel).GetField("_repository", BindingFlags.NonPublic | BindingFlags.Instance)!;
+            var proxy = DispatchProxy.Create<IAssetLibraryRepository, BlockedBackfill>();
+            var control = (BlockedBackfill)(object)proxy;
+            control.Inner = (IAssetLibraryRepository)field.GetValue(vm)!;
+            await control.Inner.InitializeAsync();
+            await control.Inner.ImportAsync(Enumerable.Range(0, 601).Select(i =>
+                new AssetImportRequest(Path.Combine(Path.GetDirectoryName(path)!, $"photo-{i:D4}.jpg"))));
+            field.SetValue(vm, proxy);
+            int ui = Environment.CurrentManagedThreadId;
+            try
+            {
+                await vm.InitializeAsync().WaitAsync(TimeSpan.FromSeconds(10));
+                await control.Entered.Task.WaitAsync(TimeSpan.FromSeconds(5));
+                Assert.IsTrue(vm.IsReady);
+                Assert.AreNotEqual(ui, control.Worker);
+                Assert.IsGreaterThan(0, vm.P3PendingOperationCount);
+                await test(vm, control);
+            }
+            finally { control.Release.Set(); await vm.DisposeAsync(); control.Release.Dispose(); }
+        });
+
+    public class BlockedBackfill : DispatchProxy
+    {
+        public IAssetLibraryRepository Inner { get; set; } = null!;
+        public TaskCompletionSource Entered { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        public ManualResetEventSlim Release { get; } = new();
+        public CancellationToken Token { get; private set; }
+        public int Worker { get; private set; }
+        protected override object? Invoke(MethodInfo? method, object?[]? args)
+        {
+            if (method!.Name != nameof(IAssetLibraryRepository.BackfillMissingDimensionsAsync))
+                return method.Invoke(Inner, args);
+            Token = (CancellationToken)args![0]!;
+            Worker = Environment.CurrentManagedThreadId;
+            Entered.TrySetResult();
+            if (!Release.Wait(TimeSpan.FromSeconds(15))) throw new TimeoutException();
+            return Task.FromResult(new AssetDimensionBackfillResult(1, 1, 0, 0, false, []));
+        }
+    }
+
     public class DelayedQueryRepository : DispatchProxy
     {
         public IAssetLibraryRepository Inner { get; set; } = null!;

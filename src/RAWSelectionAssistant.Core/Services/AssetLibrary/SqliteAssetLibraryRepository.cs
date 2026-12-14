@@ -198,13 +198,13 @@ public sealed partial class SqliteAssetLibraryRepository : IAssetLibraryReposito
     {
         await InitializeAsync(cancellationToken).ConfigureAwait(false);
         var warnings = new List<string>();
-        var candidates = new List<(Guid Id, string Path)>();
+        var candidates = new List<(Guid Id, string Path, string Modified)>();
         await using (var connection = await _database.OpenConnectionAsync(cancellationToken: cancellationToken).ConfigureAwait(false))
         await using (var command = connection.CreateCommand())
         {
-            command.CommandText = "SELECT AssetId,SourcePath FROM AssetItems WHERE (Width IS NULL OR Width<=0 OR Height IS NULL OR Height<=0) AND IsArchived=0;";
+            command.CommandText = "SELECT AssetId,SourcePath,ModifiedAt FROM AssetItems WHERE (Width IS NULL OR Width<=0 OR Height IS NULL OR Height<=0) AND IsArchived=0;";
             await using var reader = await command.ExecuteReaderAsync(cancellationToken).ConfigureAwait(false);
-            while (await reader.ReadAsync(cancellationToken).ConfigureAwait(false)) candidates.Add((Guid.Parse(reader.GetString(0)), reader.GetString(1)));
+            while (await reader.ReadAsync(cancellationToken).ConfigureAwait(false)) candidates.Add((Guid.Parse(reader.GetString(0)), reader.GetString(1), reader.GetString(2)));
         }
 
         var updated = 0; var skipped = 0; var failed = 0;
@@ -213,17 +213,21 @@ public sealed partial class SqliteAssetLibraryRepository : IAssetLibraryReposito
             try
             {
                 cancellationToken.ThrowIfCancellationRequested();
-                var (id, sourcePath) = candidates[index];
-                if (!File.Exists(sourcePath)) { skipped++; warnings.Add($"Missing source: {Path.GetFileName(sourcePath)}"); progress?.Report(index + 1); continue; }
-                var metadata = new RAWSelectionAssistant.Core.Services.JpegMetadataService().Read(sourcePath);
-                if (metadata.PixelWidth is not > 0 || metadata.PixelHeight is not > 0) { failed++; warnings.Add($"Dimensions unavailable: {Path.GetFileName(sourcePath)}"); progress?.Report(index + 1); continue; }
+                var (id, sourcePath, modified) = candidates[index];
+                if (!File.Exists(sourcePath)) { skipped++; warnings.Add($"Missing source: {Path.GetFileName(sourcePath)}"); continue; }
+                var metadata = _captureMetadata.Read(sourcePath);
+                cancellationToken.ThrowIfCancellationRequested();
+                if (metadata.PixelWidth is not > 0 || metadata.PixelHeight is not > 0) { failed++; warnings.Add($"Dimensions unavailable: {Path.GetFileName(sourcePath)}"); continue; }
                 await using var connection = await _database.OpenConnectionAsync(write: true, cancellationToken).ConfigureAwait(false);
                 await using var update = connection.CreateCommand();
-                update.CommandText = "UPDATE AssetItems SET Width=$width,Height=$height,Orientation=COALESCE($orientation,Orientation),ModifiedAt=$modified WHERE AssetId=$id AND (Width IS NULL OR Width<=0 OR Height IS NULL OR Height<=0);";
+                update.CommandText = "UPDATE AssetItems SET Width=$width,Height=$height,Orientation=COALESCE($orientation,Orientation),ModifiedAt=$modified WHERE AssetId=$id AND SourcePath=$source AND ModifiedAt=$observed AND IsArchived=0 AND (Width IS NULL OR Width<=0 OR Height IS NULL OR Height<=0);";
                 update.Parameters.AddWithValue("$width", metadata.PixelWidth.Value); update.Parameters.AddWithValue("$height", metadata.PixelHeight.Value);
                 update.Parameters.AddWithValue("$orientation", string.IsNullOrEmpty(metadata.Orientation) ? DBNull.Value : metadata.Orientation);
                 update.Parameters.AddWithValue("$modified", DateTimeOffset.UtcNow.ToString("O")); update.Parameters.AddWithValue("$id", id.ToString("D"));
-                updated += await update.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
+                update.Parameters.AddWithValue("$source", sourcePath);
+                update.Parameters.AddWithValue("$observed", modified);
+                if (await update.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false) == 1) updated++;
+                else skipped++; // Moved, edited, archived or already filled by another reader.
             }
             catch (OperationCanceledException) { return new(candidates.Count, updated, skipped, failed, true, warnings); }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)

@@ -837,7 +837,6 @@ public sealed partial class AssetLibraryViewModel : ObservableObject, IAsyncDisp
             RecordLoadState("repository-initialization-entered", attempt);
             await _repository.InitializeAsync(lifetimeToken);
             await _inspirationTray.InitializeAsync(lifetimeToken);
-            _ = RunDimensionBackfillAsync(lifetimeToken);
             if (_loadStateController is not null)
                 await CaptureRepositoryIdentityAndSchemaAsync(lifetimeToken);
             RecordLoadState("repository-initialized", attempt);
@@ -860,6 +859,7 @@ public sealed partial class AssetLibraryViewModel : ObservableObject, IAsyncDisp
             IsReady = true;
             RaiseActions();
             RecordLoadState("ready", attempt);
+            _ = RunTrackedP3OperationAsync(() => RunDimensionBackfillAsync(lifetimeToken));
         }
         catch (OperationCanceledException) when (_lifetimeCancellation.IsCancellationRequested)
         {
@@ -884,19 +884,29 @@ public sealed partial class AssetLibraryViewModel : ObservableObject, IAsyncDisp
 
     private async Task RunDimensionBackfillAsync(CancellationToken token)
     {
+        var query = Volatile.Read(ref _queryGeneration);
+        var paging = Volatile.Read(ref _loadMoreGeneration);
+        var status = Status;
+        bool IsCurrent() => !token.IsCancellationRequested && IsReady && !IsLoading && !IsLoadingMore &&
+            !P3ShutdownStarted && query == Volatile.Read(ref _queryGeneration) &&
+            paging == Volatile.Read(ref _loadMoreGeneration) && status == Status && SelectionCount == 0;
         try
         {
-            var result = await _repository.BackfillMissingDimensionsAsync(token);
-            if (result.Updated > 0)
-            {
-                Status = $"已回填素材尺寸 {result.Updated} 项";
-                if (IsReady) await RefreshAsync();
-            }
+            // SQLite may finish every await synchronously. A metadata scan must not run
+            // on the dispatcher or delay the first page. Dispose drains this tracked task.
+            var result = await Task.Run(() => _repository.BackfillMissingDimensionsAsync(token), token);
+            if (result.Cancelled || !IsCurrent()) return;
+            // Never replace a newer query or discard pages loaded while the scan ran.
+            // The next user-initiated refresh will read any new dimensions in that case.
             if (result.Failed > 0) Status = $"尺寸回填完成：成功 {result.Updated}，失败 {result.Failed}";
+            if (result.Updated > 0) await RefreshAsync();
         }
         catch (OperationCanceledException) when (token.IsCancellationRequested) { }
-        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or Microsoft.Data.Sqlite.SqliteException)
-        { Status = $"尺寸回填失败：{exception.Message}"; }
+        catch (Exception exception)
+        {
+            _logService?.Error("素材尺寸回填失败。", exception);
+            if (IsCurrent()) Status = "尺寸回填失败，素材仍可浏览。";
+        }
     }
 
     private Task RetryLoadAsync() => IsReady ? RefreshAsync() : InitializeAsync();
