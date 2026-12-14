@@ -1,0 +1,27 @@
+{
+  "source": "117c79ce34c0bf00c3658062fb7b71abf80da38b",
+  "configuration": "Release solution build, filtered WPF on non-input desktop, isolated runtime, separate from full suite",
+  "sha256": "a638f5e482d4ae241d31ada47cbd42c1c134418f9cf142df2eddee16d650ed0c",
+  "tests": [
+    {
+      "name": "OrdinarySrgbCompositeEditsApplyButUnsupportedDomainsAndLocksStayProtected",
+      "outcome": "Passed",
+      "duration": "00:00:00.0084116"
+    },
+    {
+      "name": "ActualAutoArrangeUsesSharedUndoAndKeepsComplexGraphAcrossModes",
+      "outcome": "Passed",
+      "duration": "00:00:00.0307244"
+    },
+    {
+      "name": "LongNodeNamesKeepBlendAndStrengthOnTheirOwnRows",
+      "outcome": "Passed",
+      "duration": "00:00:00.0239882"
+    },
+    {
+      "name": "StageSelectionAndRecipeWindowRetireOnVariantSwitch",
+      "outcome": "Passed",
+      "duration": "00:00:02.9614988"
+    }
+  ]
+}

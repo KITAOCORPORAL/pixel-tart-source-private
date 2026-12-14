@@ -1,34 +1,34 @@
 {
-  "sourceCommit": "d682de87f7ec42b19043eabb75cc80a892d57f9e",
+  "sourceCommit": "117c79ce34c0bf00c3658062fb7b71abf80da38b",
   "binarySha256": {
-    "KitaoPhotoSelector.exe": "49c714e35f0059503abfce71469ebc3feda37b61fdd1f64d220560120cfaf575",
-    "KitaoPhotoSelector.dll": "e45fd4c76b6aaa7d6e8f5be994763a688131b20098327f4823a344ced568e065",
-    "RAWSelectionAssistant.Core.dll": "b32fd7c32e9df93a1771ad084f18cb5352fbaf77d485cc6f6d1c428f6172e9b3",
-    "PixelTart.Modules.AssetLibrary.dll": "79157828174cee9342474b415581f5cff7fa59317bbc2ea69e95d3d6ad4645e3"
+    "KitaoPhotoSelector.exe": "8053cb7b2d90ee069d79caecc0e291c363865723ee6ae3dc2e3c651619e0bc60",
+    "KitaoPhotoSelector.dll": "9bef097d0e299f9e02617538d3fcfc81b4dccb15eb1223f14742dfc301fdde1a",
+    "RAWSelectionAssistant.Core.dll": "e664e0f5af6f419ecafff044bb6abd8756e01460106906ede099e176ec35e764",
+    "PixelTart.Modules.AssetLibrary.dll": "8082ecf1e961095cf5001027cd447a54a2821432ce9931cf6411abf022093e42"
   },
-  "serviceSha256": "b7d27daf773800560980d532d2807905311689d233922084834e0e3e411a82f5",
+  "serviceSha256": "f918bc5979bcbe4c6c5d766513dc4538dfde608c1f88e7adf9fcb2eef2ecc6ef",
   "publish": [
     {
       "component": "GuangJing-x64",
-      "productVersion": "2.3.0+d682de87f7ec42b19043eabb75cc80a892d57f9e",
-      "seconds": 34.378,
+      "productVersion": "2.3.0+117c79ce34c0bf00c3658062fb7b71abf80da38b",
+      "seconds": 16.16,
       "warningLines": 6
     },
     {
       "component": "service",
-      "productVersion": "2.3.0+d682de87f7ec42b19043eabb75cc80a892d57f9e",
-      "seconds": 6.482,
+      "productVersion": "2.3.0+117c79ce34c0bf00c3658062fb7b71abf80da38b",
+      "seconds": 3.247,
       "warningLines": 0
     }
   ],
   "configuration": "Release win-x64 self-contained",
   "entry": "GuangJing-x64/KitaoPhotoSelector.exe",
   "service": "service/PixelTart.SelectionApi.Server.exe",
-  "archive": "GuangJing-RC6-d682de87-win-x64.zip",
-  "sha256": "e1e1bf6648129547370dccbfd578b232ca3a23831f041e0bb3e80f69ab05367c",
-  "archiveBytes": 161235670,
+  "archive": "GuangJing-RC6-117c79ce-win-x64.zip",
+  "sha256": "ae5bf9b0381862b875f6c9c6864e5cfb4e73f127b66ac124434617654b4eef06",
+  "archiveBytes": 161235999,
   "extractedFiles": 853,
-  "extractedBytes": 394275009,
+  "extractedBytes": 394275521,
   "verifiedEveryFile": true,
   "files": {
     "GuangJing-x64/Accessibility.dll": {
@@ -108,11 +108,11 @@
       "bytes": 49416
     },
     "GuangJing-x64/KitaoPhotoSelector.dll": {
-      "sha256": "e45fd4c76b6aaa7d6e8f5be994763a688131b20098327f4823a344ced568e065",
-      "bytes": 4338176
+      "sha256": "9bef097d0e299f9e02617538d3fcfc81b4dccb15eb1223f14742dfc301fdde1a",
+      "bytes": 4338688
     },
     "GuangJing-x64/KitaoPhotoSelector.exe": {
-      "sha256": "49c714e35f0059503abfce71469ebc3feda37b61fdd1f64d220560120cfaf575",
+      "sha256": "8053cb7b2d90ee069d79caecc0e291c363865723ee6ae3dc2e3c651619e0bc60",
       "bytes": 179200
     },
     "GuangJing-x64/KitaoPhotoSelector.runtimeconfig.json": {
@@ -268,31 +268,31 @@
       "bytes": 158032
     },
     "GuangJing-x64/PixelTart.BrowserCapture.Contracts.dll": {
-      "sha256": "72fad21bdab6bae0912bb0f5da7786a8b4e0ebefdfa3dbec744929746fcb0f33",
+      "sha256": "3b44e2862ad25192f670bf9de10713b8eb8e7265cbafabd28b1f5210de9de582",
       "bytes": 27136
     },
     "GuangJing-x64/PixelTart.Kernel.dll": {
-      "sha256": "aa60d0680dbf0dc53841271d0db9d633c26adc59efab1313ff81d359e8d99ea3",
+      "sha256": "b76098630888ee009a9ff5e1c893071642be8d0d8b37fc3fa3e98e01729d1dd3",
       "bytes": 38912
     },
     "GuangJing-x64/PixelTart.MatchV4.Dx12.dll": {
-      "sha256": "cfeb473d001245d4fd54c9fbb80e0dcfb0e28af40621d49462456e9bab95b66a",
+      "sha256": "0819725c622b7845ca4f0b8f5fafb2c068b707bfd605fb6904fc20c4e81d7b93",
       "bytes": 66048
     },
     "GuangJing-x64/PixelTart.Modules.AssetLibrary.dll": {
-      "sha256": "79157828174cee9342474b415581f5cff7fa59317bbc2ea69e95d3d6ad4645e3",
+      "sha256": "8082ecf1e961095cf5001027cd447a54a2821432ce9931cf6411abf022093e42",
       "bytes": 1266688
     },
     "GuangJing-x64/PixelTart.Modules.OnlineSelection.dll": {
-      "sha256": "2462a983668f6af7b80eb5c3ac5abcabfe4e86e7c5789aae1ecbfd410dbfce96",
+      "sha256": "0db6c466df67b30070c34f4fc4039a246cfce55368c56ced7d9ffe1179821fa1",
       "bytes": 11776
     },
     "GuangJing-x64/PixelTart.Modules.RawTool.dll": {
-      "sha256": "b76e9f7d9097e7662d652f2e1fa08459d87dc2379c5ac3163456d5a297a38872",
+      "sha256": "14dfb54a665e12b1e3a10995437c96f7681ed526077b7a7e12209f93bd2a318e",
       "bytes": 11264
     },
     "GuangJing-x64/PixelTart.SelectionApi.Contracts.dll": {
-      "sha256": "a94bb5a9142f014ef760c8017b5297f4a574679ba220e229c1ad9441b3cfb051",
+      "sha256": "219bbe47333b97a51442e0719e8b893bdf11625ee15757c83137cc48581961d5",
       "bytes": 67072
     },
     "GuangJing-x64/PresentationCore.dll": {
@@ -364,7 +364,7 @@
       "bytes": 1102848
     },
     "GuangJing-x64/RAWSelectionAssistant.Core.dll": {
-      "sha256": "b32fd7c32e9df93a1771ad084f18cb5352fbaf77d485cc6f6d1c428f6172e9b3",
+      "sha256": "e664e0f5af6f419ecafff044bb6abd8756e01460106906ede099e176ec35e764",
       "bytes": 7991296
     },
     "GuangJing-x64/ReachFramework.dll": {
@@ -2232,7 +2232,7 @@
       "bytes": 158032
     },
     "service/PixelTart.SelectionApi.Contracts.dll": {
-      "sha256": "a94bb5a9142f014ef760c8017b5297f4a574679ba220e229c1ad9441b3cfb051",
+      "sha256": "219bbe47333b97a51442e0719e8b893bdf11625ee15757c83137cc48581961d5",
       "bytes": 67072
     },
     "service/PixelTart.SelectionApi.Server.deps.json": {
@@ -2240,11 +2240,11 @@
       "bytes": 60067
     },
     "service/PixelTart.SelectionApi.Server.dll": {
-      "sha256": "ce7369bcb99ea2631579bdb79520ae9c510b8112dc6ad0238ce23f91cbf74e24",
+      "sha256": "fcfd461c439a712a8665096ba5bb9827a6b07f02c103c82d7ca3976936a34b5d",
       "bytes": 78848
     },
     "service/PixelTart.SelectionApi.Server.exe": {
-      "sha256": "b7d27daf773800560980d532d2807905311689d233922084834e0e3e411a82f5",
+      "sha256": "f918bc5979bcbe4c6c5d766513dc4538dfde608c1f88e7adf9fcb2eef2ecc6ef",
       "bytes": 162304
     },
     "service/PixelTart.SelectionApi.Server.runtimeconfig.json": {
@@ -2252,7 +2252,7 @@
       "bytes": 656
     },
     "service/PixelTart.SelectionApi.Server.staticwebassets.endpoints.json": {
-      "sha256": "a12fba98445c98c851e44301c6d62514c0e0b65a7cd0e1ad205188c29ab48ab0",
+      "sha256": "12a55322e140cedfa555393424038c6e7587f3a6602d45447d50e019b9154e03",
       "bytes": 20345
     },
     "service/pl/PresentationCore.resources.dll": {

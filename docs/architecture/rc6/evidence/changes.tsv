@@ -24,6 +24,7 @@ M	src/RAWSelectionAssistant/ViewModels/CaptureReviewViewModel.cs
 M	src/RAWSelectionAssistant/ViewModels/ReferenceColorWorkspaceViewModel.Analysis.cs
 M	src/RAWSelectionAssistant/ViewModels/ReferenceColorWorkspaceViewModel.Filmstrip.cs
 M	src/RAWSelectionAssistant/ViewModels/ReferenceColorWorkspaceViewModel.Identity.cs
+M	src/RAWSelectionAssistant/ViewModels/ReferenceColorWorkspaceViewModel.LightPrint.cs
 A	src/RAWSelectionAssistant/ViewModels/ReferenceColorWorkspaceViewModel.NavigationCache.cs
 M	src/RAWSelectionAssistant/ViewModels/ReferenceColorWorkspaceViewModel.cs
 M	src/RAWSelectionAssistant/ViewModels/TetherReferenceModeViewModel.Graph.cs
@@ -64,6 +65,7 @@ M	tests/RAWSelectionAssistant.WpfTests/PlanningSummaryCanvasSnapshotTests.cs
 M	tests/RAWSelectionAssistant.WpfTests/PlanningSummaryExportTests.cs
 M	tests/RAWSelectionAssistant.WpfTests/PlanningSummaryImageExportTests.cs
 M	tests/RAWSelectionAssistant.WpfTests/PlanningTableContentTests.cs
+M	tests/RAWSelectionAssistant.WpfTests/R54DevelopedStageTests.cs
 A	tests/RAWSelectionAssistant.WpfTests/Rc6GraphCommandsTests.cs
 M	tests/RAWSelectionAssistant.WpfTests/StudioInteractiveSchedulingTests.cs
 M	tests/RAWSelectionAssistant.WpfTests/V3NumericalStageTests.cs
