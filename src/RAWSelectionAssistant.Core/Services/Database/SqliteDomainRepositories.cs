@@ -46,13 +46,29 @@ public sealed partial class SqliteProjectRepository(IPixelTartDatabase database)
             source.Parameters.AddWithValue("$id", Guid.NewGuid().ToString("D")); source.Parameters.AddWithValue("$project", project.Id.ToString("D")); source.Parameters.AddWithValue("$path", project.SourceDirectories[index]); source.Parameters.AddWithValue("$priority", index); source.Parameters.AddWithValue("$available", Directory.Exists(project.SourceDirectories[index]) ? 1 : 0); source.Parameters.AddWithValue("$checked", DateTimeOffset.UtcNow.ToString("O"));
             await source.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
         }
-        foreach (var value in project.SelectionInputs)
+        if (project.SelectionInputs.Count != 0)
         {
-            await using var input = connection.CreateCommand(); input.Transaction = transaction;
+            await using var input = connection.CreateCommand();
+            input.Transaction = transaction;
             input.CommandText = "INSERT INTO SelectionInputs(Id,ProjectId,OriginalInput,NormalizedName,NumericId,SourceType,CreatedAt) VALUES($id,$project,$value,$normalized,$number,'CurrentProject',$created);";
-            input.Parameters.AddWithValue("$id", Guid.NewGuid().ToString("D")); input.Parameters.AddWithValue("$project", project.Id.ToString("D")); input.Parameters.AddWithValue("$value", value); input.Parameters.AddWithValue("$normalized", Path.GetFileNameWithoutExtension(value).ToUpperInvariant());
-            var digits = new string(value.Where(char.IsDigit).ToArray()); input.Parameters.AddWithValue("$number", long.TryParse(digits, out var number) ? number : DBNull.Value); input.Parameters.AddWithValue("$created", DateTimeOffset.UtcNow.ToString("O"));
-            await input.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
+            var id = input.Parameters.Add("$id", SqliteType.Text);
+            input.Parameters.AddWithValue("$project", project.Id.ToString("D"));
+            var original = input.Parameters.Add("$value", SqliteType.Text);
+            var normalized = input.Parameters.Add("$normalized", SqliteType.Text);
+            var numeric = input.Parameters.Add("$number", SqliteType.Integer);
+            var created = input.Parameters.Add("$created", SqliteType.Text);
+            input.Prepare();
+            foreach (var value in project.SelectionInputs)
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                id.Value = Guid.NewGuid().ToString("D");
+                original.Value = value;
+                normalized.Value = Path.GetFileNameWithoutExtension(value).ToUpperInvariant();
+                var digits = new string(value.Where(char.IsDigit).ToArray());
+                numeric.Value = long.TryParse(digits, out var number) ? number : DBNull.Value;
+                created.Value = DateTimeOffset.UtcNow.ToString("O");
+                await input.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
+            }
         }
         await transaction.CommitAsync(cancellationToken).ConfigureAwait(false);
     }
@@ -90,7 +106,7 @@ public sealed partial class SqliteProjectRepository(IPixelTartDatabase database)
         await using (var input = connection.CreateCommand())
         {
             input.Transaction = transaction;
-            input.CommandText = "SELECT s.ProjectId,s.OriginalInput FROM SelectionInputs s INNER JOIN Projects p ON p.Id=s.ProjectId WHERE p.IsArchived=0 ORDER BY s.ProjectId,s.CreatedAt;";
+            input.CommandText = "SELECT s.ProjectId,s.OriginalInput FROM SelectionInputs s INNER JOIN Projects p ON p.Id=s.ProjectId WHERE p.IsArchived=0 ORDER BY s.ProjectId,s.CreatedAt,s.rowid;";
             await using var inputReader = await input.ExecuteReaderAsync(cancellationToken).ConfigureAwait(false);
             while (await inputReader.ReadAsync(cancellationToken).ConfigureAwait(false))
                 if (byId.TryGetValue(Guid.Parse(inputReader.GetString(0)), out var project)) project.SelectionInputs.Add(inputReader.GetString(1));
@@ -164,11 +180,24 @@ public sealed class SqliteMediaIndexRepository(IPixelTartDatabase database) : IM
     {
         var result = new List<MediaFileRecord>();
         await using var connection = await database.OpenConnectionAsync(cancellationToken: cancellationToken).ConfigureAwait(false);
-        await using var command = connection.CreateCommand(); command.CommandText = "SELECT FullPath,FileName,Extension,FileSize,ModifiedAt,Format,IsAvailable FROM MediaFiles WHERE ProjectId IS NULL ORDER BY FileName;";
+        await using var command = connection.CreateCommand(); command.CommandText = "SELECT FullPath,FileName,Extension,FileSize,ModifiedAt,Format FROM MediaFiles WHERE ProjectId IS NULL ORDER BY FileName;";
         await using var reader = await command.ExecuteReaderAsync(cancellationToken).ConfigureAwait(false);
         while (await reader.ReadAsync(cancellationToken).ConfigureAwait(false))
         {
-            result.Add(new MediaFileRecord { FullPath = reader.GetString(0), FileName = reader.GetString(1), BaseName = Path.GetFileNameWithoutExtension(reader.GetString(1)), NormalizedName = Path.GetFileNameWithoutExtension(reader.GetString(1)).ToUpperInvariant(), Extension = reader.GetString(2), Size = reader.GetInt64(3), LastWriteTimeUtc = DateTimeOffset.Parse(reader.GetString(4)).UtcDateTime, Category = Enum.TryParse<FileCategory>(reader.GetString(5), out var category) ? category : FileCategory.Custom, SourceRoot = Path.GetDirectoryName(reader.GetString(0)) ?? string.Empty });
+            var path = reader.GetString(0);
+            var file = reader.GetString(1);
+            var stem = Path.GetFileNameWithoutExtension(file);
+            var text = reader.GetString(4);
+            // Current rows are written with the invariant round-trip format. Older rows may not be.
+            if (!DateTimeOffset.TryParseExact(text, "O", System.Globalization.CultureInfo.InvariantCulture,
+                    System.Globalization.DateTimeStyles.None, out var modified)) modified = DateTimeOffset.Parse(text);
+            result.Add(new MediaFileRecord
+            {
+                FullPath = path, FileName = file, BaseName = stem, NormalizedName = stem.ToUpperInvariant(),
+                Extension = reader.GetString(2), Size = reader.GetInt64(3), LastWriteTimeUtc = modified.UtcDateTime,
+                Category = Enum.TryParse<FileCategory>(reader.GetString(5), out var category) ? category : FileCategory.Custom,
+                SourceRoot = Path.GetDirectoryName(path) ?? string.Empty
+            });
         }
         return result;
     }

@@ -8,6 +8,31 @@ namespace RAWSelectionAssistant.Tests;
 public sealed class ProjectHistoryReadTests
 {
     [TestMethod]
+    public async Task ReusedSelectionParametersKeepOriginalOrderNullNumbersAndDuplicateNames()
+    {
+        using var temp = new TempDirectory();
+        var db = new PixelTartDatabase(temp.Combine("batch.db"));
+        Assert.IsTrue((await new DatabaseMigrator(db, new DatabaseBackupService(db, temp.Combine("backups"))).MigrateAsync()).Success);
+        var project = new PhotoProjectRecord { Name = "batch", SelectionInputs = ["DSC0001.jpg", "FRAME.tif", "1.ARW", "FRAME.tif", "9999999999999999999999999.jpg"] };
+        var repo = new SqliteProjectRepository(db);
+        await repo.UpsertAsync(project);
+        await repo.UpsertAsync(project);
+        var row = (await repo.ListAsync()).Single();
+        CollectionAssert.AreEqual(project.SelectionInputs, row.SelectionInputs);
+        Assert.AreEqual(3, row.SelectionCount);
+        await using var connection = await db.OpenConnectionAsync();
+        await using var cmd = connection.CreateCommand();
+        cmd.CommandText = "SELECT NumericId FROM SelectionInputs ORDER BY rowid";
+        await using var reader = await cmd.ExecuteReaderAsync();
+        foreach (long? expected in new long?[] { 1, null, 1, null, null })
+        {
+            Assert.IsTrue(await reader.ReadAsync());
+            Assert.AreEqual(expected, reader.IsDBNull(0) ? (long?)null : reader.GetInt64(0));
+        }
+        Assert.IsFalse(await reader.ReadAsync());
+    }
+
+    [TestMethod]
     public async Task ReopenCountsDistinctLocalNumbersButRetainsTwoSameNameOnlineImages()
     {
         using var temp = new TempDirectory();
