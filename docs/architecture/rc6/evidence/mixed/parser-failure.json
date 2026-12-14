@@ -1,0 +1,11 @@
+{
+  "parserFailureSeed": 100,
+  "originalSha256": "c4c4617dc7035b9d8c53c766a1b674f0135c23cec4d3f1c49c6744870cf0aa6d",
+  "originalBytes": 28104704,
+  "category": "Authorized existing Leica DNG fixture",
+  "productCall": "SqliteAssetLibraryRepository.ImportAsync -> UpsertAssetAsync -> JpegMetadataService.Read -> XmpReader.Extract",
+  "exception": "System.IndexOutOfRangeException",
+  "scanOutcome": "100/100 indexed; scanner reads JPEG metadata only",
+  "synthetic": "26-byte II TIFF with IFD tag700 type1 count0 reproduces; no customer image included",
+  "sourceFixtureUnmodified": true
+}

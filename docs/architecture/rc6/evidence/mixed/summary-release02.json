@@ -1,0 +1,72 @@
+{
+  "sourceCommit": "da9c74eb6ed371115d75d21ec159b025efc4a034",
+  "coreSha256": "230952d0f65280a894efaeebd9dcee27ce54a34828cc45cb1411bd9e60159ca4",
+  "privatePeakMiB": 112.22265625,
+  "rows": [
+    {
+      "size": 100,
+      "scanFirstMs": 67.49,
+      "scanP50Ms": 22.9198,
+      "openP50Ms": 1.2247,
+      "openP95Ms": 16.3954,
+      "importMs": 619.2311,
+      "duplicateImportP50Ms": 587.2565,
+      "ratingP50Ms": 0.8178,
+      "colorP50Ms": 0.9774,
+      "searchP50Ms": 1.6476,
+      "allPagesMs": 2.5667,
+      "excluded": 0,
+      "cancelMs": 0.1632
+    },
+    {
+      "size": 500,
+      "scanFirstMs": 120.2439,
+      "scanP50Ms": 104.2085,
+      "openP50Ms": 2.911,
+      "openP95Ms": 5.7635,
+      "importMs": 3187.362,
+      "duplicateImportP50Ms": 2976.8802,
+      "ratingP50Ms": 1.0377,
+      "colorP50Ms": 1.3411,
+      "searchP50Ms": 1.2519,
+      "allPagesMs": 8.6926,
+      "excluded": 0,
+      "cancelMs": 0.0422
+    },
+    {
+      "size": 1000,
+      "scanFirstMs": 244.6127,
+      "scanP50Ms": 189.8959,
+      "openP50Ms": 4.0116,
+      "openP95Ms": 26.4504,
+      "importMs": 6427.1291,
+      "duplicateImportP50Ms": 6861.8061,
+      "ratingP50Ms": 1.0066,
+      "colorP50Ms": 1.7352,
+      "searchP50Ms": 1.5407,
+      "allPagesMs": 11.4843,
+      "excluded": 0,
+      "cancelMs": 0.0296
+    },
+    {
+      "size": 5000,
+      "scanFirstMs": 1060.1743,
+      "scanP50Ms": 1013.021,
+      "openP50Ms": 29.1525,
+      "openP95Ms": 71.118,
+      "importMs": 32854.8068,
+      "duplicateImportP50Ms": 31913.8671,
+      "ratingP50Ms": 1.4948,
+      "colorP50Ms": 5.7777,
+      "searchP50Ms": 15.741,
+      "allPagesMs": 123.7276,
+      "excluded": 0,
+      "cancelMs": 0.0682
+    }
+  ],
+  "whole100InputsPreserved": true,
+  "sqliteIntegrity": "ok each case",
+  "hashCheckCountPerCase": 100,
+  "noSourceWrites": true,
+  "scope": "Metadata only; default import ComputeContentHash=false; separate first100 hash validation; whole-picture pipeline not measured"
+}

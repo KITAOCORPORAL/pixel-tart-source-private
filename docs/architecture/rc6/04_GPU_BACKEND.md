@@ -106,4 +106,3 @@ dotnet $probe $source $reference $fullOut stream
 ```
 
 探针初始缺 `System.IO` 引用编译失败已修正；原 build.log 保留本机。最终构建成功0错、2个既有 Onboarding 未读参数警告。此专项只有 CPU/GPU Match V4 的实际测量，没有把结果扩展成全部暗室计算、全节点或全部色彩空间的 GPU 支持。最终 Release 包运行和屏幕显示需以发行报告为准。
-

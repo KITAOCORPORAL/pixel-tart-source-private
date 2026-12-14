@@ -1,0 +1,32 @@
+[
+  {
+    "count": 0,
+    "exception": "System.IndexOutOfRangeException",
+    "stack": "   at MetadataExtractor.Formats.Xmp.XmpReader.Extract(Byte[] xmpBytes, Int32 offset, Int32 length)\n   at MetadataExtractor.Formats.Xmp.XmpReader.Extract(Byte[] xmpBytes)\n   at MetadataExtractor.Formats.Exif.ExifTiffHandler.CustomProcessTag(TiffReaderContext& context, Int32 tagId, Int32 valueOffset, Int32 byteCount)\n   at MetadataExtractor.Formats.Tiff.TiffReader.ProcessIfd(ITiffHandler handler, TiffReaderContext context, Int32 ifdOffset)\n   at MetadataExtractor.Formats.Tiff.TiffReader.ProcessTiff(IndexedReader reader, ITiffHandler handler)\n   at MetadataExtractor.Formats.Tiff.TiffMetadataReader.ReadMetadata(Stream stream)\n   at MetadataExtractor.ImageMetadataReader.ReadMetadata(Stream stream, String fileName)\n   at MetadataExtractor.ImageMetadataReader.ReadMetadata(String filePath)\n   at RAWSelectionAssistant.Core.Services.JpegMetadataService.Read(String filePath)"
+  },
+  {
+    "count": 1,
+    "exception": "System.IndexOutOfRangeException",
+    "stack": "   at MetadataExtractor.Formats.Xmp.XmpReader.Extract(Byte[] xmpBytes, Int32 offset, Int32 length)\n   at MetadataExtractor.Formats.Xmp.XmpReader.Extract(Byte[] xmpBytes)\n   at MetadataExtractor.Formats.Exif.ExifTiffHandler.CustomProcessTag(TiffReaderContext& context, Int32 tagId, Int32 valueOffset, Int32 byteCount)\n   at MetadataExtractor.Formats.Tiff.TiffReader.ProcessIfd(ITiffHandler handler, TiffReaderContext context, Int32 ifdOffset)\n   at MetadataExtractor.Formats.Tiff.TiffReader.ProcessTiff(IndexedReader reader, ITiffHandler handler)\n   at MetadataExtractor.Formats.Tiff.TiffMetadataReader.ReadMetadata(Stream stream)\n   at MetadataExtractor.ImageMetadataReader.ReadMetadata(Stream stream, String fileName)\n   at MetadataExtractor.ImageMetadataReader.ReadMetadata(String filePath)\n   at RAWSelectionAssistant.Core.Services.JpegMetadataService.Read(String filePath)"
+  },
+  {
+    "count": 2,
+    "exception": "System.IndexOutOfRangeException",
+    "stack": "   at MetadataExtractor.Formats.Xmp.XmpReader.Extract(Byte[] xmpBytes, Int32 offset, Int32 length)\n   at MetadataExtractor.Formats.Xmp.XmpReader.Extract(Byte[] xmpBytes)\n   at MetadataExtractor.Formats.Exif.ExifTiffHandler.CustomProcessTag(TiffReaderContext& context, Int32 tagId, Int32 valueOffset, Int32 byteCount)\n   at MetadataExtractor.Formats.Tiff.TiffReader.ProcessIfd(ITiffHandler handler, TiffReaderContext context, Int32 ifdOffset)\n   at MetadataExtractor.Formats.Tiff.TiffReader.ProcessTiff(IndexedReader reader, ITiffHandler handler)\n   at MetadataExtractor.Formats.Tiff.TiffMetadataReader.ReadMetadata(Stream stream)\n   at MetadataExtractor.ImageMetadataReader.ReadMetadata(Stream stream, String fileName)\n   at MetadataExtractor.ImageMetadataReader.ReadMetadata(String filePath)\n   at RAWSelectionAssistant.Core.Services.JpegMetadataService.Read(String filePath)"
+  },
+  {
+    "count": 3,
+    "exception": "System.IndexOutOfRangeException",
+    "stack": "   at MetadataExtractor.Formats.Xmp.XmpReader.Extract(Byte[] xmpBytes, Int32 offset, Int32 length)\n   at MetadataExtractor.Formats.Xmp.XmpReader.Extract(Byte[] xmpBytes)\n   at MetadataExtractor.Formats.Exif.ExifTiffHandler.CustomProcessTag(TiffReaderContext& context, Int32 tagId, Int32 valueOffset, Int32 byteCount)\n   at MetadataExtractor.Formats.Tiff.TiffReader.ProcessIfd(ITiffHandler handler, TiffReaderContext context, Int32 ifdOffset)\n   at MetadataExtractor.Formats.Tiff.TiffReader.ProcessTiff(IndexedReader reader, ITiffHandler handler)\n   at MetadataExtractor.Formats.Tiff.TiffMetadataReader.ReadMetadata(Stream stream)\n   at MetadataExtractor.ImageMetadataReader.ReadMetadata(Stream stream, String fileName)\n   at MetadataExtractor.ImageMetadataReader.ReadMetadata(String filePath)\n   at RAWSelectionAssistant.Core.Services.JpegMetadataService.Read(String filePath)"
+  },
+  {
+    "count": 4,
+    "exception": "System.IndexOutOfRangeException",
+    "stack": "   at MetadataExtractor.Formats.Xmp.XmpReader.Extract(Byte[] xmpBytes, Int32 offset, Int32 length)\n   at MetadataExtractor.Formats.Xmp.XmpReader.Extract(Byte[] xmpBytes)\n   at MetadataExtractor.Formats.Exif.ExifTiffHandler.CustomProcessTag(TiffReaderContext& context, Int32 tagId, Int32 valueOffset, Int32 byteCount)\n   at MetadataExtractor.Formats.Tiff.TiffReader.ProcessIfd(ITiffHandler handler, TiffReaderContext context, Int32 ifdOffset)\n   at MetadataExtractor.Formats.Tiff.TiffReader.ProcessTiff(IndexedReader reader, ITiffHandler handler)\n   at MetadataExtractor.Formats.Tiff.TiffMetadataReader.ReadMetadata(Stream stream)\n   at MetadataExtractor.ImageMetadataReader.ReadMetadata(Stream stream, String fileName)\n   at MetadataExtractor.ImageMetadataReader.ReadMetadata(String filePath)\n   at RAWSelectionAssistant.Core.Services.JpegMetadataService.Read(String filePath)"
+  },
+  {
+    "count": 8,
+    "exception": "System.IndexOutOfRangeException",
+    "stack": "   at MetadataExtractor.Formats.Xmp.XmpReader.Extract(Byte[] xmpBytes, Int32 offset, Int32 length)\n   at MetadataExtractor.Formats.Xmp.XmpReader.Extract(Byte[] xmpBytes)\n   at MetadataExtractor.Formats.Exif.ExifTiffHandler.CustomProcessTag(TiffReaderContext& context, Int32 tagId, Int32 valueOffset, Int32 byteCount)\n   at MetadataExtractor.Formats.Tiff.TiffReader.ProcessIfd(ITiffHandler handler, TiffReaderContext context, Int32 ifdOffset)\n   at MetadataExtractor.Formats.Tiff.TiffReader.ProcessTiff(IndexedReader reader, ITiffHandler handler)\n   at MetadataExtractor.Formats.Tiff.TiffMetadataReader.ReadMetadata(Stream stream)\n   at MetadataExtractor.ImageMetadataReader.ReadMetadata(Stream stream, String fileName)\n   at MetadataExtractor.ImageMetadataReader.ReadMetadata(String filePath)\n   at RAWSelectionAssistant.Core.Services.JpegMetadataService.Read(String filePath)"
+  }
+]

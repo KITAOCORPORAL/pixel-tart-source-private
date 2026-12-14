@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-14",
+  "files": [
+    {
+      "file": "content-summary.json",
+      "bytes": 3244,
+      "sha256": "866120b652b9a7b0fcbd2d3a180e358f01214c918e0e99b050864df69d119a6c"
+    },
+    {
+      "file": "fixture.json",
+      "bytes": 24989,
+      "sha256": "fe641344f96c068a810d951e12960e42f0e5e9c2da8d0c3ec61045a73c8f95ef"
+    },
+    {
+      "file": "import-failure-stack.txt",
+      "bytes": 843,
+      "sha256": "d5b9ed3f8f5253a9c23242155d3633a2b396d8ab44d529f050e2c210b53c80f0"
+    },
+    {
+      "file": "make-fixture.ps1",
+      "bytes": 3459,
+      "sha256": "580ea809e0869f6bb0c42175fa9881bd5b4d1f39da7d0048e718d5b3a043b0f7"
+    },
+    {
+      "file": "MixedStudy.csproj",
+      "bytes": 1310,
+      "sha256": "a2c139f5ac4dc4b41d95f9b1ca89876deba084c047c97a91c9a4802d46ba1cf6"
+    },
+    {
+      "file": "package-binding.json",
+      "bytes": 358,
+      "sha256": "7018dded715d30f902660fd6c9787ebd25b0f66e58c1894aa03520d1c5592796"
+    },
+    {
+      "file": "parser-failure.json",
+      "bytes": 601,
+      "sha256": "159859d8f04346b41cdfc005a2a8c671df78d64637d6ee2031cc61ac4f2f7ffd"
+    },
+    {
+      "file": "parser-fixed-release02.json",
+      "bytes": 1053,
+      "sha256": "418e8aee6e396afb6f6d693abd5fa0e2b48624b0ac4a2edfadce842671fd6187"
+    },
+    {
+      "file": "parser-synthetic.json",
+      "bytes": 5897,
+      "sha256": "7210f9bf2c0780b8caa43fd6cb2221c926c03d14589c05996d76f479e797f252"
+    },
+    {
+      "file": "ParserProbe.cs",
+      "bytes": 991,
+      "sha256": "9b458e9f9b669527c13bc83f7c2553e3066242e8aee28fc7d5df70f3f74f0eb3"
+    },
+    {
+      "file": "Program.cs",
+      "bytes": 10652,
+      "sha256": "1b7ab04d6cbf483b168143e122ade3f1dfc379d2134784dcc69bc09c60dbd237"
+    },
+    {
+      "file": "release02.json",
+      "bytes": 47956,
+      "sha256": "8c999af788b45f391b33c114ca2267d2f19a07778eff268db5a12f64b186c40f"
+    },
+    {
+      "file": "scan-comparison.json",
+      "bytes": 1588,
+      "sha256": "4eecd3e68fbc345a16bf765ba38d9cbddc98dc733357cb51223d1c9fcddfa90d"
+    },
+    {
+      "file": "scan-rc5.json",
+      "bytes": 39852,
+      "sha256": "5c4019a94e7359a1eac483c0d26cfe9113e13b4faf9a033ac7d4595b1ab9c487"
+    },
+    {
+      "file": "scan-release01.json",
+      "bytes": 39854,
+      "sha256": "467a4b70d70ac90bb781d389e1aad3dde30956c40ca31a920c99b48475b4371a"
+    },
+    {
+      "file": "source-preservation.json",
+      "bytes": 213,
+      "sha256": "ea3ba7947c95e72097f5c845ae183330fa8dccdaf2f206e95a7ad6e2a00fed44"
+    },
+    {
+      "file": "summary-release02.json",
+      "bytes": 2049,
+      "sha256": "31882abb74e9c558807b105b667f2c314a3860ce6f3472917e67fb042d225d2d"
+    }
+  ],
+  "firstPackageImport": "FAIL short XMP parser; preserved",
+  "secondPackageAllFourCases": "PASS no exclusions",
+  "photoPixelsNotCommitted": true
+}

@@ -1,0 +1,5 @@
+Unhandled exception. System.IndexOutOfRangeException: Index was outside the bounds of the array.
+   at MetadataExtractor.Formats.Xmp.XmpReader.Extract(Byte[] xmpBytes, Int32 offset, Int32 length)
+   at RAWSelectionAssistant.Core.Services.JpegMetadataService.Read(String filePath)
+   at RAWSelectionAssistant.Core.Services.AssetLibrary.SqliteAssetLibraryRepository.UpsertAssetAsync(SqliteConnection connection, SqliteTransaction transaction, Guid assetId, String sourcePath, String normalized, String duplicateDiscriminator, FileInfo info, AssetImportRequest request, String managedCopyPath, String precomputedContentHash, CancellationToken cancellationToken)
+   at RAWSelectionAssistant.Core.Services.AssetLibrary.SqliteAssetLibraryRepository.ImportAsync(IEnumerable`1 requests, CancellationToken cancellationToken, IProgress`1 progress)
