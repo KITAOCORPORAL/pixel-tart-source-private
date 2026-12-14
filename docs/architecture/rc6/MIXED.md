@@ -74,6 +74,23 @@
 [第三包回执](evidence/mixed/release03.json) · [两包重复比较](evidence/mixed/summary-release03.json) · [二进制绑定](evidence/mixed/package-binding-release03.json) · [原片保护](evidence/mixed/source-preservation-release03.json) · [空XMP继续通过](evidence/mixed/parser-fixed-release03.json)
 本专项未执行真实滚动/切片、批量同步调色、批量导出/送选、长时操作和关闭整个WPF项目的显存释放。这些由其他正式验收报告或标UNVERIFIED，不因元数据查询毫秒宣称5000张调色流畅。
 
+## 第四包同集合复跑（前三包保留）
+
+第四包产品源 `117c79ce34c0bf00c3658062fb7b71abf80da38b`，正式解压包 Core SHA `e664e0f5af6f419ecafff044bb6abd8756e01460106906ede099e176ec35e764`；独立驱动直接引用发布组件，加载哈希一致。复用同100个授权隔离种子、相同四档输入，夹具JSON SHA仍为 `fe641344f96c068a810d951e12960e42f0e5e9c2da8d0c3ec61045a73c8f95ef`，项目/索引/图库数据库全部新建，未使用前三包数据库。四档全PASS、排除0，原DNG与6个短XMP合成继续完整保留且不抛异常。
+
+|路径数|首次导入ms|第四包重复P50 ms|第三包重复P50 ms|完整重扫P50 ms|项目+索引P50 ms|
+|---|---:|---:|---:|---:|---:|
+|100|407.91|38.39|53.66|17.71|.42|
+|500|2161.29|178.03|214.22|97.64|1.70|
+|1000|3963.47|337.26|491.76|211.88|3.32|
+|5000|21562.74|1598.85|2250.66|965.91|18.19|
+
+5000路径重复一遍约 **1.60秒**，首次约 **21.56秒**。4星/蓝标/FRAME搜索P50 **1.23/3.92/10.98ms**，5000条完整分页 **74.20ms**；身份、条数、星级/颜色CAS、SQLite完整性、取消传播及100条显式内容SHA全部通过。三次扫描、七次打开/查询、两次重复导入及一次首次导入/分页，原样本不裁剪；原件100份运行前后摘要全部相同，隔离种子亦由驱动前后核验。私有峰 **118.50MiB**，比第三包111.43MiB高，2GiB停止保护未触发，未强制GC。
+
+第四包此时六工程全量测试仍运行，是并发负载下的单次复验；OS缓存、硬链接、前三轮预热和负载不同，不将21.56秒与31.61秒之差归因为本次两处WPF修复提高Core导入速度。依然只有100种字节内容（92真实/衍生+8合成方向），5000路径包括4900重复硬链接；不代表5000张不同RAW或真实滚动/切片/调色/导出。CPU累计与托管分配逐阶段保留在原回执，无新增显存实测。
+
+[第四包回执](evidence/mixed/release04.json) · [逐档汇总](evidence/mixed/summary-release04.json) · [发布绑定](evidence/mixed/package-binding-release04.json) · [原片前后保护](evidence/mixed/source-preservation-release04.json) · [短XMP](evidence/mixed/parser-fixed-release04.json) · [证据指纹](evidence/mixed/manifest-release04.json)
+
 ## 可重复执行
 
 [make-fixture.ps1](evidence/mixed/make-fixture.ps1) 只接受明确授权来源，并要求全新隔离root，先复制再硬链接；已有root拒绝覆盖。[MixedStudy](evidence/mixed/MixedStudy.csproj) 用 `ProductDir` 引用解压包组件，非重新构建Core。`$fixture`为上述隔离输入，`$out`必须不存在。

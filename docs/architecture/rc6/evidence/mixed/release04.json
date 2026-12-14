@@ -1,0 +1,1682 @@
+{
+  "date": "2026-12-14",
+  "label": "RC6-release04",
+  "coreSha256": "e664e0f5af6f419ecafff044bb6abd8756e01460106906ede099e176ec35e764",
+  "scope": "Actual packaged Core and SQLite services, own isolated copied camera files and hard-linked repeated entries. No UI, image decode, export or physical scroll.",
+  "seeds": [
+    {
+      "id": 1,
+      "extension": ".arw",
+      "bytes": 9601024,
+      "sha256": "e5737fc8debb5ddea8d557de050565f3516635e093d246450ea2b3d1a27947a3",
+      "PixelWidth": null,
+      "PixelHeight": null,
+      "Orientation": "\u6B63\u5E38",
+      "MetadataReadError": "",
+      "camera": "DSLR-A330",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 2,
+      "extension": ".arw",
+      "bytes": 14975994,
+      "sha256": "5f1f9b5b7899d983042ca038e7718b4ef6bb9d0f54ce05c15b66bf86316c02dd",
+      "PixelWidth": null,
+      "PixelHeight": null,
+      "Orientation": "\u6B63\u5E38",
+      "MetadataReadError": "",
+      "camera": "DSLR-A550",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 3,
+      "extension": ".jpg",
+      "bytes": 1375297,
+      "sha256": "0af9c14af306b59a4da3a59d2d6e80f98f3b5d2e86a87ad67da9955e52479d4d",
+      "PixelWidth": 3880,
+      "PixelHeight": 2608,
+      "Orientation": "\u6B63\u5E38",
+      "MetadataReadError": "",
+      "camera": "DSLR-A330",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 4,
+      "extension": ".jpg",
+      "bytes": 5435601,
+      "sha256": "0116a3e20f0c0ebeb0972c20f45d43eb177ac61843b41ab01554a9f1fd22120e",
+      "PixelWidth": 4608,
+      "PixelHeight": 3072,
+      "Orientation": "\u6B63\u5E38",
+      "MetadataReadError": "",
+      "camera": "DSLR-A550",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 5,
+      "extension": ".tif",
+      "bytes": 60714435,
+      "sha256": "7ec4c247cec23bffb56906761c0e650bc1f7a36c407ee0badad224f39d2f6b70",
+      "PixelWidth": 3880,
+      "PixelHeight": 2608,
+      "Orientation": "\u6B63\u5E38",
+      "MetadataReadError": "",
+      "camera": "",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 6,
+      "extension": ".tif",
+      "bytes": 84934851,
+      "sha256": "0813563588dc7d4c793d4c4932a2b7ee258bd50ef01a53122c4db02670a29f1b",
+      "PixelWidth": 4608,
+      "PixelHeight": 3072,
+      "Orientation": "\u6B63\u5E38",
+      "MetadataReadError": "",
+      "camera": "",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 7,
+      "extension": ".jpg",
+      "bytes": 835,
+      "sha256": "a493220fbdeab8d65838f394161b5cc771f3d9b7c4e140f3bfda6b8da352e9ae",
+      "PixelWidth": 80,
+      "PixelHeight": 48,
+      "Orientation": "\u6B63\u5E38",
+      "MetadataReadError": "",
+      "camera": "",
+      "syntheticOrientation": true
+    },
+    {
+      "id": 8,
+      "extension": ".jpg",
+      "bytes": 835,
+      "sha256": "c324c9c8ce64429410dd73fa7aa5a2e014276f30de80209df1888b6d36d66552",
+      "PixelWidth": 80,
+      "PixelHeight": 48,
+      "Orientation": "\u6C34\u5E73\u7FFB\u8F6C",
+      "MetadataReadError": "",
+      "camera": "",
+      "syntheticOrientation": true
+    },
+    {
+      "id": 9,
+      "extension": ".jpg",
+      "bytes": 835,
+      "sha256": "cc2de28d8ced0595533f935b0f84cd87294b8d508dfaa67d254119aad1002a1c",
+      "PixelWidth": 80,
+      "PixelHeight": 48,
+      "Orientation": "\u65CB\u8F6C 180\u00B0",
+      "MetadataReadError": "",
+      "camera": "",
+      "syntheticOrientation": true
+    },
+    {
+      "id": 10,
+      "extension": ".jpg",
+      "bytes": 835,
+      "sha256": "e3c8d45051a8c435029c5454724a87d4cf067473c3c08b18120c35a3ec200ef5",
+      "PixelWidth": 80,
+      "PixelHeight": 48,
+      "Orientation": "\u5782\u76F4\u7FFB\u8F6C",
+      "MetadataReadError": "",
+      "camera": "",
+      "syntheticOrientation": true
+    },
+    {
+      "id": 11,
+      "extension": ".jpg",
+      "bytes": 835,
+      "sha256": "5c28141bf5161205c9d6ea7b45fce381618facc7dbcfd69dd411c0fd344c7320",
+      "PixelWidth": 80,
+      "PixelHeight": 48,
+      "Orientation": "\u8F6C\u7F6E",
+      "MetadataReadError": "",
+      "camera": "",
+      "syntheticOrientation": true
+    },
+    {
+      "id": 12,
+      "extension": ".jpg",
+      "bytes": 835,
+      "sha256": "013806c326db19cead154a0b16306f5be3a609c8b374cdabdde611e905da01b9",
+      "PixelWidth": 80,
+      "PixelHeight": 48,
+      "Orientation": "\u987A\u65F6\u9488 90\u00B0",
+      "MetadataReadError": "",
+      "camera": "",
+      "syntheticOrientation": true
+    },
+    {
+      "id": 13,
+      "extension": ".jpg",
+      "bytes": 835,
+      "sha256": "6c5172ccb60c7d18fce5d031bc9cda4bca452ef3ab4c4e97a95802b9832d1f98",
+      "PixelWidth": 80,
+      "PixelHeight": 48,
+      "Orientation": "\u6A2A\u5411\u8F6C\u7F6E",
+      "MetadataReadError": "",
+      "camera": "",
+      "syntheticOrientation": true
+    },
+    {
+      "id": 14,
+      "extension": ".jpg",
+      "bytes": 835,
+      "sha256": "78e3d5b0bda07f749bb4cd19fb38f355752145428fdaeda902da1efe193ba11a",
+      "PixelWidth": 80,
+      "PixelHeight": 48,
+      "Orientation": "\u9006\u65F6\u9488 90\u00B0",
+      "MetadataReadError": "",
+      "camera": "",
+      "syntheticOrientation": true
+    },
+    {
+      "id": 15,
+      "extension": ".arw",
+      "bytes": 16941056,
+      "sha256": "5b0924d39151239dce19e92e08318f4f62a5a8ac276bd7180ec8463d2cfee709",
+      "PixelWidth": null,
+      "PixelHeight": null,
+      "Orientation": "\u6B63\u5E38",
+      "MetadataReadError": "",
+      "camera": "DSLR-A580",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 16,
+      "extension": ".arw",
+      "bytes": 37573120,
+      "sha256": "b33cba6cd13158919fcb44efe47eb8dd29c333a74d9aa33fd67f25752394ec9f",
+      "PixelWidth": null,
+      "PixelHeight": null,
+      "Orientation": "\u6B63\u5E38",
+      "MetadataReadError": "",
+      "camera": "DSLR-A850",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 17,
+      "extension": ".arw",
+      "bytes": 25133056,
+      "sha256": "0cbd81eeb9a45d426bdebf1a3a59208af7bcb212157d25864c5d67d9350120df",
+      "PixelWidth": null,
+      "PixelHeight": null,
+      "Orientation": "\u6B63\u5E38",
+      "MetadataReadError": "",
+      "camera": "ILCE-6000",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 18,
+      "extension": ".srf",
+      "bytes": 17393344,
+      "sha256": "9f7a71381f540507d17d4ff848351d42b9039c488f7631a607b05567018e3d29",
+      "PixelWidth": 3360,
+      "PixelHeight": 2460,
+      "Orientation": "\u6B63\u5E38",
+      "MetadataReadError": "",
+      "camera": "DSC-F828",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 19,
+      "extension": ".arw",
+      "bytes": 20753408,
+      "sha256": "6c487794bd238246734c3d8e55a6b8981d6512b34233648dd450f9bcbd958258",
+      "PixelWidth": null,
+      "PixelHeight": null,
+      "Orientation": "\u987A\u65F6\u9488 90\u00B0",
+      "MetadataReadError": "",
+      "camera": "DSC-RX100M2",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 20,
+      "extension": ".arw",
+      "bytes": 25198592,
+      "sha256": "0c1521bf9798abef00621d8d3df83def9236598b94702bf40e86e5c9e91a0249",
+      "PixelWidth": null,
+      "PixelHeight": null,
+      "Orientation": "\u6B63\u5E38",
+      "MetadataReadError": "",
+      "camera": "ILCA-77M2",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 21,
+      "extension": ".arw",
+      "bytes": 25001984,
+      "sha256": "45417f17a78d85c6459677f6260c58cac5df91b3bf9a9f6608dc079aefdcf769",
+      "PixelWidth": null,
+      "PixelHeight": null,
+      "Orientation": "\u6B63\u5E38",
+      "MetadataReadError": "",
+      "camera": "ILCE-7M2",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 22,
+      "extension": ".arw",
+      "bytes": 43029800,
+      "sha256": "6347bc46ffb1c05b968c4e7cdc1dad7dd95c7aeddac9c77cae6f4f3ed870c5ee",
+      "PixelWidth": null,
+      "PixelHeight": null,
+      "Orientation": "\u6B63\u5E38",
+      "MetadataReadError": "",
+      "camera": "ILCE-7RM2",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 23,
+      "extension": ".arw",
+      "bytes": 17235968,
+      "sha256": "2cafaca4c03567a852dea648c87f30c9851fdbce1e44cce909299f5ffec93102",
+      "PixelWidth": null,
+      "PixelHeight": null,
+      "Orientation": "\u6B63\u5E38",
+      "MetadataReadError": "",
+      "camera": "NEX-5R",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 24,
+      "extension": ".arw",
+      "bytes": 17072128,
+      "sha256": "6f5dee8e4dcf1b43ca92d2d252314f5be61fd48f576fbddd7777f61dfb2b27d1",
+      "PixelWidth": null,
+      "PixelHeight": null,
+      "Orientation": "\u6B63\u5E38",
+      "MetadataReadError": "",
+      "camera": "NEX-6",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 25,
+      "extension": ".arw",
+      "bytes": 14713446,
+      "sha256": "eeaaa6f8c246021c90c0ee29f6624e05ee6175601c85f4699e642f63a66df57d",
+      "PixelWidth": null,
+      "PixelHeight": null,
+      "Orientation": "\u6B63\u5E38",
+      "MetadataReadError": "",
+      "camera": "NEX-3",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 26,
+      "extension": ".arw",
+      "bytes": 17039360,
+      "sha256": "029309d4b60bafa1d10178338e75be30b880e326470b39eeb228bd38bb89b4bd",
+      "PixelWidth": null,
+      "PixelHeight": null,
+      "Orientation": "\u9006\u65F6\u9488 90\u00B0",
+      "MetadataReadError": "",
+      "camera": "NEX-3N",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 27,
+      "extension": ".arw",
+      "bytes": 25001984,
+      "sha256": "520543bb362a03b9fa79870537e82c1492fa3f036e4a17f233d5b56e97caf647",
+      "PixelWidth": null,
+      "PixelHeight": null,
+      "Orientation": "\u6B63\u5E38",
+      "MetadataReadError": "",
+      "camera": "NEX-7",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 28,
+      "extension": ".arw",
+      "bytes": 20829696,
+      "sha256": "fc161003bbe4baf0dd367ef4d1b8feac3005ac7473e6256940b4583d0170f8b9",
+      "PixelWidth": null,
+      "PixelHeight": null,
+      "Orientation": "\u6B63\u5E38",
+      "MetadataReadError": "",
+      "camera": "DSC-RX10",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 29,
+      "extension": ".arw",
+      "bytes": 20879360,
+      "sha256": "df9010ae163f40091d2e0217b5eb3003587337c9894c5f409a27658fd4e7a115",
+      "PixelWidth": null,
+      "PixelHeight": null,
+      "Orientation": "\u6B63\u5E38",
+      "MetadataReadError": "",
+      "camera": "DSC-RX100",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 30,
+      "extension": ".arw",
+      "bytes": 21491200,
+      "sha256": "ee5da0eb567e5f2ef534e381e933d0b5e989adcb9fa284b785e107f3092ec344",
+      "PixelWidth": null,
+      "PixelHeight": null,
+      "Orientation": "\u6B63\u5E38",
+      "MetadataReadError": "",
+      "camera": "DSC-RX100M3",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 31,
+      "extension": ".arw",
+      "bytes": 21035520,
+      "sha256": "65cc4c4c0271e14ebc9be7975f89cc409af22e008a68d155a38bf01ffc40a520",
+      "PixelWidth": null,
+      "PixelHeight": null,
+      "Orientation": "\u6B63\u5E38",
+      "MetadataReadError": "",
+      "camera": "DSC-RX100M4",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 32,
+      "extension": ".arw",
+      "bytes": 21035008,
+      "sha256": "a82f287e78d8573981b812776739c02de924634ab111101dd8fda8e18a597bda",
+      "PixelWidth": null,
+      "PixelHeight": null,
+      "Orientation": "\u6B63\u5E38",
+      "MetadataReadError": "",
+      "camera": "DSC-RX10M2",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 33,
+      "extension": ".arw",
+      "bytes": 16908288,
+      "sha256": "ebd5eef5aa96217ea5ba5fc5eb6e7584f5b8a5fb95bf41a9663071bbc1997c09",
+      "PixelWidth": null,
+      "PixelHeight": null,
+      "Orientation": "\u6B63\u5E38",
+      "MetadataReadError": "",
+      "camera": "SLT-A35",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 34,
+      "extension": ".arw",
+      "bytes": 20742144,
+      "sha256": "f2a878932d0575d6ad5c4e0cd898fbc45b2a346a1d3302bc6cd69f9b71d9d7ae",
+      "PixelWidth": null,
+      "PixelHeight": null,
+      "Orientation": "\u6B63\u5E38",
+      "MetadataReadError": "",
+      "camera": "SLT-A58",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 35,
+      "extension": ".arw",
+      "bytes": 24870912,
+      "sha256": "3ead95d4c081691c77119b5e0f428e52feffde4dd804c23f6ec04cbb0875293d",
+      "PixelWidth": null,
+      "PixelHeight": null,
+      "Orientation": "\u6B63\u5E38",
+      "MetadataReadError": "",
+      "camera": "SLT-A77V",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 36,
+      "extension": ".arw",
+      "bytes": 24870912,
+      "sha256": "ae36c6127ed2d816ecb6620455bbddd8ef5de659b5a45a4437a669509a0bd3ed",
+      "PixelWidth": null,
+      "PixelHeight": null,
+      "Orientation": "\u65CB\u8F6C 180\u00B0",
+      "MetadataReadError": "",
+      "camera": "SLT-A99V",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 37,
+      "extension": ".arw",
+      "bytes": 16908878,
+      "sha256": "5ad6fc710f77e5db7b7984f0c6c7c8abf0a9dd95755121cd496aae93e0fe63e8",
+      "PixelWidth": null,
+      "PixelHeight": null,
+      "Orientation": "\u6B63\u5E38",
+      "MetadataReadError": "",
+      "camera": "SLT-A55V",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 38,
+      "extension": ".arw",
+      "bytes": 24511621,
+      "sha256": "c2cf7826d61a108225cab86d323d7541947ee8e1ca79a622993e711f2a4a295d",
+      "PixelWidth": null,
+      "PixelHeight": null,
+      "Orientation": "\u6B63\u5E38",
+      "MetadataReadError": "",
+      "camera": "SLT-A65V",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 39,
+      "extension": ".arw",
+      "bytes": 9125404,
+      "sha256": "40ac6d96421f62b37e19b7f3ee3ca2b42af189f1546985af31e49639c2f8d879",
+      "PixelWidth": 3872,
+      "PixelHeight": 2592,
+      "Orientation": "\u6B63\u5E38",
+      "MetadataReadError": "",
+      "camera": "DSLR-A100",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 40,
+      "extension": ".arw",
+      "bytes": 10265112,
+      "sha256": "8c70c020d0fdec94dd335399b78e066e146d8d6acd0ce2cfee55190e325b9437",
+      "PixelWidth": null,
+      "PixelHeight": null,
+      "Orientation": "\u987A\u65F6\u9488 90\u00B0",
+      "MetadataReadError": "",
+      "camera": "DSLR-A200",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 41,
+      "extension": ".arw",
+      "bytes": 10519152,
+      "sha256": "daaa25127006b1178c298bce14de41c80ef0fd95101f0b3513e5126dfb8cced2",
+      "PixelWidth": null,
+      "PixelHeight": null,
+      "Orientation": "\u6B63\u5E38",
+      "MetadataReadError": "",
+      "camera": "DSLR-A300",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 42,
+      "extension": ".arw",
+      "bytes": 15464408,
+      "sha256": "30f443f9f127877f5140814529b4a3c3c9dc19235534478bac159880792c1bc4",
+      "PixelWidth": null,
+      "PixelHeight": null,
+      "Orientation": "\u6B63\u5E38",
+      "MetadataReadError": "",
+      "camera": "DSLR-A350",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 43,
+      "extension": ".arw",
+      "bytes": 12934656,
+      "sha256": "af64d1d52b3cc4f55b2050e45e6022ebf7d7553f14e2810a0558b6a5589bd978",
+      "PixelWidth": null,
+      "PixelHeight": null,
+      "Orientation": "\u6B63\u5E38",
+      "MetadataReadError": "",
+      "camera": "DSLR-A700",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 44,
+      "extension": ".arw",
+      "bytes": 37835264,
+      "sha256": "0908bcf3532709b6bc03d79d0712ec58f549507b2cabb65cba917caa8918f767",
+      "PixelWidth": null,
+      "PixelHeight": null,
+      "Orientation": "\u6B63\u5E38",
+      "MetadataReadError": "",
+      "camera": "DSLR-A900",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 45,
+      "extension": ".sr2",
+      "bytes": 21035488,
+      "sha256": "529cdcbe90a067e49e20d8ad29f302d3f7d62522a2d6bab8acdf3ddb370459c8",
+      "PixelWidth": null,
+      "PixelHeight": null,
+      "Orientation": "\u6B63\u5E38",
+      "MetadataReadError": "",
+      "camera": "DSC-R1",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 46,
+      "extension": ".crw",
+      "bytes": 1987400,
+      "sha256": "3e583286dd5e63b03aca3de6671b7921fc9fd814a7f4cbed50a20c028728c802",
+      "PixelWidth": null,
+      "PixelHeight": null,
+      "Orientation": "",
+      "MetadataReadError": "",
+      "camera": "",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 47,
+      "extension": ".raf",
+      "bytes": 6850400,
+      "sha256": "a069dd0244039f1f00aea4fc7882eec5ea4b2e21609b87c626c92168a932c0a6",
+      "PixelWidth": 1280,
+      "PixelHeight": 960,
+      "Orientation": "\u6B63\u5E38",
+      "MetadataReadError": "",
+      "camera": "FinePix S5000",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 48,
+      "extension": ".3fr",
+      "bytes": 22810624,
+      "sha256": "f7c0f941bd542ec638073bfa9febdc4efa01f4a4855d73c5d9218b975d1de91a",
+      "PixelWidth": 218,
+      "PixelHeight": 218,
+      "Orientation": "\u987A\u65F6\u9488 90\u00B0",
+      "MetadataReadError": "",
+      "camera": "Hasselblad 500 mech.",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 49,
+      "extension": ".raw",
+      "bytes": 2247168,
+      "sha256": "2559fe48b49fedb0ce62c48e6767966aeb6b4e9538525bb2eab1b77d9023a5bf",
+      "PixelWidth": null,
+      "PixelHeight": null,
+      "Orientation": "",
+      "MetadataReadError": "\u56FE\u50CF\u5143\u6570\u636E\u635F\u574F\u6216\u6587\u4EF6\u683C\u5F0F\u4E0D\u53D7\u652F\u6301\u3002",
+      "camera": "",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 50,
+      "extension": ".mos",
+      "bytes": 42520458,
+      "sha256": "d6bee434c5f85f8494a95a50671f56d4268001947a4b1913147162306d7ffb82",
+      "PixelWidth": 4992,
+      "PixelHeight": 6666,
+      "Orientation": "",
+      "MetadataReadError": "",
+      "camera": "",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 51,
+      "extension": ".raw",
+      "bytes": 9903232,
+      "sha256": "73d792eaf9df9c6fe82b780c0af1e076f08546b95f2485ea5b64c7ebed00de74",
+      "PixelWidth": null,
+      "PixelHeight": null,
+      "Orientation": "",
+      "MetadataReadError": "",
+      "camera": "",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 52,
+      "extension": ".mef",
+      "bytes": 36575308,
+      "sha256": "bcd63507c3c4cc3ea1bad2945e3f88cb4677a1a3c762e1acc38df4445714eb7c",
+      "PixelWidth": 144,
+      "PixelHeight": 192,
+      "Orientation": "\u987A\u65F6\u9488 90\u00B0",
+      "MetadataReadError": "",
+      "camera": "MAMIYA ZD",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 53,
+      "extension": ".nef",
+      "bytes": 4055474,
+      "sha256": "7886d8b0e1257897faa7404b98fe1086ee2d95606531b6285aed83a0939b768f",
+      "PixelWidth": 160,
+      "PixelHeight": 120,
+      "Orientation": "",
+      "MetadataReadError": "",
+      "camera": "NIKON D1",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 54,
+      "extension": ".orf",
+      "bytes": 7457792,
+      "sha256": "f4b013e78204ebaadd740d93416080856b3c51ec154760e2e2de0e552873044a",
+      "PixelWidth": 2576,
+      "PixelHeight": 1925,
+      "Orientation": "\u9006\u65F6\u9488 90\u00B0",
+      "MetadataReadError": "",
+      "camera": "C5050Z",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 55,
+      "extension": ".rw2",
+      "bytes": 3997696,
+      "sha256": "821e5440da1cc24a1a79f5e153c7a6f4ba1d402152407dadbfc9a151a916367e",
+      "PixelWidth": 1920,
+      "PixelHeight": 1080,
+      "Orientation": "\u6B63\u5E38",
+      "MetadataReadError": "",
+      "camera": "DMC-LX3",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 56,
+      "extension": ".raw",
+      "bytes": 6114240,
+      "sha256": "1dd0b5c28574589d3a4543a7db8acd07424ff1f79b8f1fc9d2ebd67ccb08e212",
+      "PixelWidth": null,
+      "PixelHeight": null,
+      "Orientation": "",
+      "MetadataReadError": "\u56FE\u50CF\u5143\u6570\u636E\u635F\u574F\u6216\u6587\u4EF6\u683C\u5F0F\u4E0D\u53D7\u652F\u6301\u3002",
+      "camera": "",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 57,
+      "extension": ".dng",
+      "bytes": 17168592,
+      "sha256": "2c5ff77dab3db88fff8c80e52809ab341c70ce2aa49a6478ef9a268a1032317c",
+      "PixelWidth": 512,
+      "PixelHeight": 384,
+      "Orientation": "\u987A\u65F6\u9488 90\u00B0",
+      "MetadataReadError": "",
+      "camera": "One A0001",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 58,
+      "extension": ".x3f",
+      "bytes": 6964424,
+      "sha256": "151b4411058b768adc69183edd11656a4224ca03d3a118442cfa692986fb4754",
+      "PixelWidth": null,
+      "PixelHeight": null,
+      "Orientation": "",
+      "MetadataReadError": "\u56FE\u50CF\u5143\u6570\u636E\u635F\u574F\u6216\u6587\u4EF6\u683C\u5F0F\u4E0D\u53D7\u652F\u6301\u3002",
+      "camera": "",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 59,
+      "extension": ".dng",
+      "bytes": 11342221,
+      "sha256": "378498b4363cbdec6789a5534617b96d2d4b1afe0ac4dde04ef7c954e8639804",
+      "PixelWidth": 160,
+      "PixelHeight": 120,
+      "Orientation": "\u6B63\u5E38",
+      "MetadataReadError": "",
+      "camera": "GR",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 60,
+      "extension": ".srw",
+      "bytes": 4697978,
+      "sha256": "32839e110591a4541c133b5beea1d679b3e770023e4d13c2546925217f3b6bd3",
+      "PixelWidth": 6480,
+      "PixelHeight": 4320,
+      "Orientation": "\u6B63\u5E38",
+      "MetadataReadError": "",
+      "camera": "NX500",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 61,
+      "extension": ".x3f",
+      "bytes": 7380128,
+      "sha256": "9faed9efe3bb53f34534b487da3045f01d58935f7377450097b6063947964109",
+      "PixelWidth": null,
+      "PixelHeight": null,
+      "Orientation": "",
+      "MetadataReadError": "\u56FE\u50CF\u5143\u6570\u636E\u635F\u574F\u6216\u6587\u4EF6\u683C\u5F0F\u4E0D\u53D7\u652F\u6301\u3002",
+      "camera": "",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 62,
+      "extension": ".crw",
+      "bytes": 2685874,
+      "sha256": "116a24e0994621c4e398da3445dc83c9780da980ad8b82ffaf1fd87c838ab014",
+      "PixelWidth": null,
+      "PixelHeight": null,
+      "Orientation": "",
+      "MetadataReadError": "",
+      "camera": "",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 63,
+      "extension": ".raf",
+      "bytes": 11214560,
+      "sha256": "8d24ac05af61c8af0a2e7e97166e0db142b5cfb126655462704bf3de03d30d23",
+      "PixelWidth": 1600,
+      "PixelHeight": 1200,
+      "Orientation": "\u6B63\u5E38",
+      "MetadataReadError": "",
+      "camera": "FinePix S5600",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 64,
+      "extension": ".3fr",
+      "bytes": 33503232,
+      "sha256": "f859bc7f68692a9326e053156ba6374d3677331396d840184822c8667462a799",
+      "PixelWidth": 218,
+      "PixelHeight": 290,
+      "Orientation": "\u987A\u65F6\u9488 90\u00B0",
+      "MetadataReadError": "",
+      "camera": "Flash Sync",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 65,
+      "extension": ".raw",
+      "bytes": 2247168,
+      "sha256": "d3c945dff5f0f20f850183c6b5ac06d9eecad3f420e84313bcbeb101517674df",
+      "PixelWidth": null,
+      "PixelHeight": null,
+      "Orientation": "",
+      "MetadataReadError": "\u56FE\u50CF\u5143\u6570\u636E\u635F\u574F\u6216\u6587\u4EF6\u683C\u5F0F\u4E0D\u53D7\u652F\u6301\u3002",
+      "camera": "",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 66,
+      "extension": ".mos",
+      "bytes": 43383462,
+      "sha256": "f92bd9eef32e6665e4cebaba386bf36f27337759d835962bcf80bfc5570b3e0c",
+      "PixelWidth": 4008,
+      "PixelHeight": 5344,
+      "Orientation": "",
+      "MetadataReadError": "",
+      "camera": "",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 67,
+      "extension": ".dng",
+      "bytes": 10575296,
+      "sha256": "081bc2378ad24e36670ad39028fd167953dfb4972699b00404a303744c5be4b6",
+      "PixelWidth": 320,
+      "PixelHeight": 240,
+      "Orientation": "\u6B63\u5E38",
+      "MetadataReadError": "",
+      "camera": "M8 Digital Camera",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 68,
+      "extension": ".nef",
+      "bytes": 5494331,
+      "sha256": "7ad000210f00246aa46dc8f70eb39a4c97c5267120c8b12612eab502a93bf061",
+      "PixelWidth": 160,
+      "PixelHeight": 120,
+      "Orientation": "\u6B63\u5E38",
+      "MetadataReadError": "",
+      "camera": "NIKON D40",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 69,
+      "extension": ".orf",
+      "bytes": 7646208,
+      "sha256": "1c657d52775c2b5e57e50bdd4d4813a8265c0c17409e7e1d08d9a02df48aff3c",
+      "PixelWidth": 2608,
+      "PixelHeight": 1949,
+      "Orientation": "\u6B63\u5E38",
+      "MetadataReadError": "",
+      "camera": "C5060WZ",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 70,
+      "extension": ".rw2",
+      "bytes": 10908160,
+      "sha256": "53feae9e055d8387700c53e167259fba3021471444a622f14a3fb575f5d19c65",
+      "PixelWidth": 1920,
+      "PixelHeight": 1080,
+      "Orientation": "\u6B63\u5E38",
+      "MetadataReadError": "",
+      "camera": "DMC-LX3",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 71,
+      "extension": ".pef",
+      "bytes": 10456536,
+      "sha256": "679d89517997a5a922ba6eee90c09d862e166198c0df62ae0c13b4da7705fc96",
+      "PixelWidth": 4352,
+      "PixelHeight": 2868,
+      "Orientation": "\u6B63\u5E38",
+      "MetadataReadError": "",
+      "camera": "PENTAX K-x",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 72,
+      "extension": ".dng",
+      "bytes": 49719488,
+      "sha256": "0a5bc55096c0d4b43effc4d49947f3b9337c5cfa1e76dac026f6286190f4daf0",
+      "PixelWidth": 880,
+      "PixelHeight": 656,
+      "Orientation": "\u6B63\u5E38",
+      "MetadataReadError": "",
+      "camera": "Lumia 1020",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 73,
+      "extension": ".dng",
+      "bytes": 15157764,
+      "sha256": "43d6b45c9e05c0d5906c08300a7a51aba5968e38d46ec27034ae3bab0fe605f5",
+      "PixelWidth": 160,
+      "PixelHeight": 120,
+      "Orientation": "\u6B63\u5E38",
+      "MetadataReadError": "",
+      "camera": "GR DIGITAL 2",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 74,
+      "extension": ".srw",
+      "bytes": 21396144,
+      "sha256": "b4208c33befd1782cac5eba4adea9d1ab267dbd274ee7fea7b1cd4d6b5ca7821",
+      "PixelWidth": 5472,
+      "PixelHeight": 3648,
+      "Orientation": "\u987A\u65F6\u9488 90\u00B0",
+      "MetadataReadError": "",
+      "camera": "NX300",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 75,
+      "extension": ".x3f",
+      "bytes": 8103008,
+      "sha256": "ea436ba459a7478d7b338428656fae905469de269f928749f3388db2b7b0d53f",
+      "PixelWidth": null,
+      "PixelHeight": null,
+      "Orientation": "",
+      "MetadataReadError": "\u56FE\u50CF\u5143\u6570\u636E\u635F\u574F\u6216\u6587\u4EF6\u683C\u5F0F\u4E0D\u53D7\u652F\u6301\u3002",
+      "camera": "",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 76,
+      "extension": ".crw",
+      "bytes": 2795766,
+      "sha256": "585e9317b0804743371b53e6d6a785c68310d29a66aa331016d4a946376347d0",
+      "PixelWidth": null,
+      "PixelHeight": null,
+      "Orientation": "",
+      "MetadataReadError": "",
+      "camera": "",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 77,
+      "extension": ".raf",
+      "bytes": 13215160,
+      "sha256": "3803f0fa98fdc452dd623b0d66bc9b6912014b4463c0b683be92b6986811b4f2",
+      "PixelWidth": 1440,
+      "PixelHeight": 960,
+      "Orientation": "\u6B63\u5E38",
+      "MetadataReadError": "",
+      "camera": "FinePixS2Pro",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 78,
+      "extension": ".3fr",
+      "bytes": 55007232,
+      "sha256": "c3e148896399a4cbea615c5a730e0297f0dc7c5c4d1ac753c3a07299dd68b49a",
+      "PixelWidth": 320,
+      "PixelHeight": 240,
+      "Orientation": "\u6B63\u5E38",
+      "MetadataReadError": "",
+      "camera": "Hasselblad H3D",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 79,
+      "extension": ".raw",
+      "bytes": 3370752,
+      "sha256": "89803afa81c763ba7da0a3b7837bff38a10f37e30fbff45d82155b55c8c36e8a",
+      "PixelWidth": null,
+      "PixelHeight": null,
+      "Orientation": "",
+      "MetadataReadError": "\u56FE\u50CF\u5143\u6570\u636E\u635F\u574F\u6216\u6587\u4EF6\u683C\u5F0F\u4E0D\u53D7\u652F\u6301\u3002",
+      "camera": "",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 80,
+      "extension": ".raw",
+      "bytes": 18001356,
+      "sha256": "6ec19030c8d86584f69d8fe0cfc27d5fc8d57be9e943c7ce5eeb0735f4329813",
+      "PixelWidth": null,
+      "PixelHeight": null,
+      "Orientation": "",
+      "MetadataReadError": "",
+      "camera": "",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 81,
+      "extension": ".nef",
+      "bytes": 5511611,
+      "sha256": "5f46deac60a47dc45a033e4b11eb162c08caed265899e5b7bf99df6e65c34047",
+      "PixelWidth": 160,
+      "PixelHeight": 120,
+      "Orientation": "\u6B63\u5E38",
+      "MetadataReadError": "",
+      "camera": "NIKON D50",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 82,
+      "extension": ".orf",
+      "bytes": 9017344,
+      "sha256": "076d1a979bba1cfb48c3e90410305de60e8ae4f988eabd246d684117f80a9f96",
+      "PixelWidth": 2832,
+      "PixelHeight": 2117,
+      "Orientation": "\u6B63\u5E38",
+      "MetadataReadError": "",
+      "camera": "SP500UZ",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 83,
+      "extension": ".raw",
+      "bytes": 11615232,
+      "sha256": "1f32f1bbbb32e08be217368976bc9bfb37bb016f62bced5eb0052d58f97e9a98",
+      "PixelWidth": null,
+      "PixelHeight": null,
+      "Orientation": "",
+      "MetadataReadError": "",
+      "camera": "",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 84,
+      "extension": ".pef",
+      "bytes": 10756156,
+      "sha256": "cd63b472d272fb3d1e0aa04d9a9e4faf726d4ad003bf5b2f74eea44f4b84ce5d",
+      "PixelWidth": 3040,
+      "PixelHeight": 2024,
+      "Orientation": "\u6B63\u5E38",
+      "MetadataReadError": "",
+      "camera": "PENTAX *ist DL2",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 85,
+      "extension": ".srw",
+      "bytes": 21806832,
+      "sha256": "48223789de821ed9855611902b1cd55e2d6dda69241d4cf51520914b514fc34e",
+      "PixelWidth": 5472,
+      "PixelHeight": 3648,
+      "Orientation": "\u6B63\u5E38",
+      "MetadataReadError": "",
+      "camera": "NX300M",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 86,
+      "extension": ".x3f",
+      "bytes": 14289348,
+      "sha256": "dc667efc0c9314124c95c2b9d67a5ba9e6c372f77a9bbea81cae559e3a99436f",
+      "PixelWidth": null,
+      "PixelHeight": null,
+      "Orientation": "",
+      "MetadataReadError": "\u56FE\u50CF\u5143\u6570\u636E\u635F\u574F\u6216\u6587\u4EF6\u683C\u5F0F\u4E0D\u53D7\u652F\u6301\u3002",
+      "camera": "",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 87,
+      "extension": ".crw",
+      "bytes": 3120810,
+      "sha256": "6a58e2cda297b370ac2a83945cf1adee14737f854e9b68970b7965fa4fd85667",
+      "PixelWidth": null,
+      "PixelHeight": null,
+      "Orientation": "",
+      "MetadataReadError": "",
+      "camera": "",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 88,
+      "extension": ".raf",
+      "bytes": 13252480,
+      "sha256": "c3686a66f9159043bd27afb0d749d566c2912a0374319e38f68fa6255ea565b4",
+      "PixelWidth": 1280,
+      "PixelHeight": 960,
+      "Orientation": "\u6B63\u5E38",
+      "MetadataReadError": "",
+      "camera": "FinePix F700",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 89,
+      "extension": ".tif",
+      "bytes": 5544738,
+      "sha256": "a302c4354faaa9eaac7054dad8a05b7e4e37ff4c4474184b38bb111a2ddae14a",
+      "PixelWidth": 156,
+      "PixelHeight": 104,
+      "Orientation": "\u672A\u77E5\uFF089\uFF09",
+      "MetadataReadError": "",
+      "camera": "DCS560C",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 90,
+      "extension": ".raw",
+      "bytes": 21123276,
+      "sha256": "5d622b0480037c322fb593500b8ef28cc79ca4ad41cd810a7a2214b643a534e1",
+      "PixelWidth": null,
+      "PixelHeight": null,
+      "Orientation": "",
+      "MetadataReadError": "",
+      "camera": "",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 91,
+      "extension": ".nef",
+      "bytes": 5533313,
+      "sha256": "18e287009b15b20fc73fd2223ed1551231f3853398a38a7b0a4308b630e1f805",
+      "PixelWidth": 160,
+      "PixelHeight": 120,
+      "Orientation": "\u9006\u65F6\u9488 90\u00B0",
+      "MetadataReadError": "",
+      "camera": "NIKON D70",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 92,
+      "extension": ".orf",
+      "bytes": 9928832,
+      "sha256": "888e84a03f4174be2cc6d577587ebee80813a410cd6587b485a7d1ffeec6dac8",
+      "PixelWidth": 2576,
+      "PixelHeight": 1924,
+      "Orientation": "\u6B63\u5E38",
+      "MetadataReadError": "",
+      "camera": "E-20,E-20N,E-20P",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 93,
+      "extension": ".rw2",
+      "bytes": 11904512,
+      "sha256": "58f5a3464044da8406bd350b20a94dd720606a6dd24aacd98a4f8c18bdd1a42f",
+      "PixelWidth": 1920,
+      "PixelHeight": 1280,
+      "Orientation": "\u6B63\u5E38",
+      "MetadataReadError": "",
+      "camera": "DMC-LX7",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 94,
+      "extension": ".pef",
+      "bytes": 11170849,
+      "sha256": "7a1fb767d46bd7b6852b8eccf7d55265ed0b79ae7f2da8d8cc6176e01b1f3e4e",
+      "PixelWidth": 3040,
+      "PixelHeight": 2024,
+      "Orientation": "\u6B63\u5E38",
+      "MetadataReadError": "",
+      "camera": "PENTAX *ist DL",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 95,
+      "extension": ".srw",
+      "bytes": 22088622,
+      "sha256": "b26c7d5c88e59b6ff076dcc224785c9a2d81e0660d0230080497bc7d3e309819",
+      "PixelWidth": 3648,
+      "PixelHeight": 2736,
+      "Orientation": "\u6B63\u5E38",
+      "MetadataReadError": "",
+      "camera": "WB2000",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 96,
+      "extension": ".x3f",
+      "bytes": 16247748,
+      "sha256": "b7b326de857806c67dea0f346605d3a4725053f633429110a22415ceb70edf18",
+      "PixelWidth": null,
+      "PixelHeight": null,
+      "Orientation": "",
+      "MetadataReadError": "\u56FE\u50CF\u5143\u6570\u636E\u635F\u574F\u6216\u6587\u4EF6\u683C\u5F0F\u4E0D\u53D7\u652F\u6301\u3002",
+      "camera": "",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 97,
+      "extension": ".crw",
+      "bytes": 3350332,
+      "sha256": "05bdd52c725dcd1aedb0f642731c7397711bdb91ed596f0bc12e1642b5ece98a",
+      "PixelWidth": null,
+      "PixelHeight": null,
+      "Orientation": "",
+      "MetadataReadError": "",
+      "camera": "",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 98,
+      "extension": ".raf",
+      "bytes": 13285512,
+      "sha256": "82d1010a1eb8cdf4b2de7ca30a3a4db4e96f290536f06ed2798a67c1fe81e6ae",
+      "PixelWidth": 1600,
+      "PixelHeight": 1200,
+      "Orientation": "\u6B63\u5E38",
+      "MetadataReadError": "",
+      "camera": "FinePix E550",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 99,
+      "extension": ".tif",
+      "bytes": 6367232,
+      "sha256": "a6d2a001dbe8a963826a7aa7fc715fdcfee87d689ea655a50207ee7bead75486",
+      "PixelWidth": 192,
+      "PixelHeight": 128,
+      "Orientation": "",
+      "MetadataReadError": "",
+      "camera": "DCS460D         FILE VERSION 3",
+      "syntheticOrientation": false
+    },
+    {
+      "id": 100,
+      "extension": ".dng",
+      "bytes": 28104704,
+      "sha256": "c4c4617dc7035b9d8c53c766a1b674f0135c23cec4d3f1c49c6744870cf0aa6d",
+      "PixelWidth": null,
+      "PixelHeight": null,
+      "Orientation": "",
+      "MetadataReadError": "\u56FE\u50CF\u5143\u6570\u636E\u4E0D\u5B8C\u6574\uFF0C\u5DF2\u4FDD\u7559\u539F\u6587\u4EF6\u3002",
+      "camera": "",
+      "syntheticOrientation": false
+    }
+  ],
+  "excludedParserSeedIds": [],
+  "rows": [
+    {
+      "size": 100,
+      "libraryImportedFiles": 100,
+      "excludedParserFiles": 0,
+      "logicalBytes": 1591368266,
+      "firstAndWarmScans": {
+        "samplesMs": [
+          40.0395,
+          17.7074,
+          15.6684
+        ],
+        "p50Ms": 17.7074,
+        "p95Ms": 40.0395,
+        "cpuMs": 78.125,
+        "allocatedBytes": 1476800
+      },
+      "openProjectAndIndex": {
+        "samplesMs": [
+          7.9975,
+          0.5816,
+          0.5542,
+          0.4202,
+          0.3949,
+          0.3931,
+          0.3797
+        ],
+        "p50Ms": 0.4202,
+        "p95Ms": 7.9975,
+        "cpuMs": 15.625,
+        "allocatedBytes": 852800
+      },
+      "libraryFirstImport": {
+        "samplesMs": [
+          407.9092
+        ],
+        "p50Ms": 407.9092,
+        "p95Ms": 407.9092,
+        "cpuMs": 468.75,
+        "allocatedBytes": 107693192
+      },
+      "libraryDuplicateImport": {
+        "samplesMs": [
+          38.3906,
+          34.8479
+        ],
+        "p50Ms": 38.3906,
+        "p95Ms": 38.3906,
+        "cpuMs": 62.5,
+        "allocatedBytes": 1841000
+      },
+      "hashDedupCheck": {
+        "count": 100,
+        "ImportedCount": 0,
+        "SkippedCount": 100
+      },
+      "rating": {
+        "samplesMs": [
+          1.1274,
+          0.452,
+          0.4239,
+          0.3666,
+          0.3864,
+          0.3772,
+          0.3718
+        ],
+        "p50Ms": 0.3864,
+        "p95Ms": 1.1274,
+        "cpuMs": 15.625,
+        "allocatedBytes": 401800
+      },
+      "color": {
+        "samplesMs": [
+          11.2835,
+          0.5908,
+          0.4792,
+          0.4638,
+          0.4765,
+          0.4715,
+          0.4583
+        ],
+        "p50Ms": 0.4765,
+        "p95Ms": 11.2835,
+        "cpuMs": 15.625,
+        "allocatedBytes": 459200
+      },
+      "search": {
+        "samplesMs": [
+          1.3102,
+          0.8177,
+          0.7844,
+          0.7416,
+          0.7601,
+          0.8687,
+          0.8416
+        ],
+        "p50Ms": 0.8177,
+        "p95Ms": 1.3102,
+        "cpuMs": 0,
+        "allocatedBytes": 762600
+      },
+      "allMetadataPages": {
+        "samplesMs": [
+          2.0422
+        ],
+        "p50Ms": 2.0422,
+        "p95Ms": 2.0422,
+        "cpuMs": 0,
+        "allocatedBytes": 106600
+      },
+      "sourceFiles": 100,
+      "uniqueByteContents": 100,
+      "libraryUniqueByteContents": 100,
+      "repeatEntries": 0,
+      "cancelled": true,
+      "cancelMs": 0.1268,
+      "metadataWarnings": 0
+    },
+    {
+      "size": 500,
+      "libraryImportedFiles": 500,
+      "excludedParserFiles": 0,
+      "logicalBytes": 7956841330,
+      "firstAndWarmScans": {
+        "samplesMs": [
+          97.6392,
+          84.3206,
+          98.1089
+        ],
+        "p50Ms": 97.6392,
+        "p95Ms": 98.1089,
+        "cpuMs": 531.25,
+        "allocatedBytes": 6905336
+      },
+      "openProjectAndIndex": {
+        "samplesMs": [
+          1.8837,
+          1.7004,
+          2.9232,
+          2.7273,
+          1.698,
+          1.6405,
+          1.6551
+        ],
+        "p50Ms": 1.7004,
+        "p95Ms": 2.9232,
+        "cpuMs": 15.625,
+        "allocatedBytes": 3698200
+      },
+      "libraryFirstImport": {
+        "samplesMs": [
+          2161.29
+        ],
+        "p50Ms": 2161.29,
+        "p95Ms": 2161.29,
+        "cpuMs": 3781.25,
+        "allocatedBytes": 538510648
+      },
+      "libraryDuplicateImport": {
+        "samplesMs": [
+          178.0296,
+          115.3844
+        ],
+        "p50Ms": 178.0296,
+        "p95Ms": 178.0296,
+        "cpuMs": 546.875,
+        "allocatedBytes": 9033368
+      },
+      "hashDedupCheck": {
+        "count": 100,
+        "ImportedCount": 0,
+        "SkippedCount": 100
+      },
+      "rating": {
+        "samplesMs": [
+          1.1891,
+          0.9999,
+          0.9177,
+          1.0035,
+          0.9418,
+          0.9752,
+          0.6455
+        ],
+        "p50Ms": 0.9752,
+        "p95Ms": 1.1891,
+        "cpuMs": 31.25,
+        "allocatedBytes": 754400
+      },
+      "color": {
+        "samplesMs": [
+          27.9773,
+          1.6909,
+          1.3632,
+          1.1878,
+          1.282,
+          1.2281,
+          1.2272
+        ],
+        "p50Ms": 1.282,
+        "p95Ms": 27.9773,
+        "cpuMs": 31.25,
+        "allocatedBytes": 1147016
+      },
+      "search": {
+        "samplesMs": [
+          1.2614,
+          1.1918,
+          1.0055,
+          1.1423,
+          1.1556,
+          1.1819,
+          1.1118
+        ],
+        "p50Ms": 1.1556,
+        "p95Ms": 1.2614,
+        "cpuMs": 15.625,
+        "allocatedBytes": 795400
+      },
+      "allMetadataPages": {
+        "samplesMs": [
+          3.0213
+        ],
+        "p50Ms": 3.0213,
+        "p95Ms": 3.0213,
+        "cpuMs": 0,
+        "allocatedBytes": 579592
+      },
+      "sourceFiles": 500,
+      "uniqueByteContents": 100,
+      "libraryUniqueByteContents": 100,
+      "repeatEntries": 400,
+      "cancelled": true,
+      "cancelMs": 0.0323,
+      "metadataWarnings": 0
+    },
+    {
+      "size": 1000,
+      "libraryImportedFiles": 1000,
+      "excludedParserFiles": 0,
+      "logicalBytes": 15913682660,
+      "firstAndWarmScans": {
+        "samplesMs": [
+          225.7542,
+          195.218,
+          211.8833
+        ],
+        "p50Ms": 211.8833,
+        "p95Ms": 225.7542,
+        "cpuMs": 796.875,
+        "allocatedBytes": 13642832
+      },
+      "openProjectAndIndex": {
+        "samplesMs": [
+          6.3524,
+          3.4816,
+          22.2166,
+          3.3196,
+          3.0427,
+          2.9682,
+          2.9629
+        ],
+        "p50Ms": 3.3196,
+        "p95Ms": 22.2166,
+        "cpuMs": 46.875,
+        "allocatedBytes": 7294672
+      },
+      "libraryFirstImport": {
+        "samplesMs": [
+          3963.4747
+        ],
+        "p50Ms": 3963.4747,
+        "p95Ms": 3963.4747,
+        "cpuMs": 5812.5,
+        "allocatedBytes": 1076690032
+      },
+      "libraryDuplicateImport": {
+        "samplesMs": [
+          337.2583,
+          306.7184
+        ],
+        "p50Ms": 337.2583,
+        "p95Ms": 337.2583,
+        "cpuMs": 1062.5,
+        "allocatedBytes": 18069536
+      },
+      "hashDedupCheck": {
+        "count": 100,
+        "ImportedCount": 0,
+        "SkippedCount": 100
+      },
+      "rating": {
+        "samplesMs": [
+          0.675,
+          0.546,
+          0.5229,
+          0.5282,
+          0.5444,
+          0.5092,
+          0.5098
+        ],
+        "p50Ms": 0.5282,
+        "p95Ms": 0.675,
+        "cpuMs": 0,
+        "allocatedBytes": 762232
+      },
+      "color": {
+        "samplesMs": [
+          1.0718,
+          0.9431,
+          0.9419,
+          1.6157,
+          1.0767,
+          0.9182,
+          0.8931
+        ],
+        "p50Ms": 0.9431,
+        "p95Ms": 1.6157,
+        "cpuMs": 15.625,
+        "allocatedBytes": 844600
+      },
+      "search": {
+        "samplesMs": [
+          0.882,
+          0.7867,
+          0.7815,
+          0.7768,
+          0.7974,
+          0.756,
+          0.7712
+        ],
+        "p50Ms": 0.7815,
+        "p95Ms": 0.882,
+        "cpuMs": 0,
+        "allocatedBytes": 787200
+      },
+      "allMetadataPages": {
+        "samplesMs": [
+          5.9679
+        ],
+        "p50Ms": 5.9679,
+        "p95Ms": 5.9679,
+        "cpuMs": 0,
+        "allocatedBytes": 1194016
+      },
+      "sourceFiles": 1000,
+      "uniqueByteContents": 100,
+      "libraryUniqueByteContents": 100,
+      "repeatEntries": 900,
+      "cancelled": true,
+      "cancelMs": 0.0325,
+      "metadataWarnings": 0
+    },
+    {
+      "size": 5000,
+      "libraryImportedFiles": 5000,
+      "excludedParserFiles": 0,
+      "logicalBytes": 79568413300,
+      "firstAndWarmScans": {
+        "samplesMs": [
+          1059.8032,
+          938.5737,
+          965.9143
+        ],
+        "p50Ms": 965.9143,
+        "p95Ms": 1059.8032,
+        "cpuMs": 2968.75,
+        "allocatedBytes": 68371216
+      },
+      "openProjectAndIndex": {
+        "samplesMs": [
+          40.5168,
+          26.3529,
+          19.6861,
+          18.191,
+          16.9177,
+          17.4158,
+          15.302
+        ],
+        "p50Ms": 18.191,
+        "p95Ms": 40.5168,
+        "cpuMs": 156.25,
+        "allocatedBytes": 36793912
+      },
+      "libraryFirstImport": {
+        "samplesMs": [
+          21562.7387
+        ],
+        "p50Ms": 21562.7387,
+        "p95Ms": 21562.7387,
+        "cpuMs": 26921.875,
+        "allocatedBytes": 5383900496
+      },
+      "libraryDuplicateImport": {
+        "samplesMs": [
+          1484.5818,
+          1598.8545
+        ],
+        "p50Ms": 1598.8545,
+        "p95Ms": 1598.8545,
+        "cpuMs": 4265.625,
+        "allocatedBytes": 90341936
+      },
+      "hashDedupCheck": {
+        "count": 100,
+        "ImportedCount": 0,
+        "SkippedCount": 100
+      },
+      "rating": {
+        "samplesMs": [
+          3.2768,
+          1.2117,
+          1.1459,
+          1.1488,
+          1.2399,
+          1.2411,
+          1.228
+        ],
+        "p50Ms": 1.228,
+        "p95Ms": 3.2768,
+        "cpuMs": 46.875,
+        "allocatedBytes": 762600
+      },
+      "color": {
+        "samplesMs": [
+          4.6584,
+          3.9206,
+          3.936,
+          3.7068,
+          5.5332,
+          3.3868,
+          3.4594
+        ],
+        "p50Ms": 3.9206,
+        "p95Ms": 5.5332,
+        "cpuMs": 46.875,
+        "allocatedBytes": 843672
+      },
+      "search": {
+        "samplesMs": [
+          10.4412,
+          11.4823,
+          10.9325,
+          10.8547,
+          10.9785,
+          11.9513,
+          11.9168
+        ],
+        "p50Ms": 10.9785,
+        "p95Ms": 11.9513,
+        "cpuMs": 140.625,
+        "allocatedBytes": 807896
+      },
+      "allMetadataPages": {
+        "samplesMs": [
+          74.2039
+        ],
+        "p50Ms": 74.2039,
+        "p95Ms": 74.2039,
+        "cpuMs": 140.625,
+        "allocatedBytes": 5955752
+      },
+      "sourceFiles": 5000,
+      "uniqueByteContents": 100,
+      "libraryUniqueByteContents": 100,
+      "repeatEntries": 4900,
+      "cancelled": true,
+      "cancelMs": 0.0262,
+      "metadataWarnings": 0
+    }
+  ],
+  "privatePeakBytes": 124260352,
+  "twoGiBRespected": true,
+  "twoGiBLimit": 2147483648
+}

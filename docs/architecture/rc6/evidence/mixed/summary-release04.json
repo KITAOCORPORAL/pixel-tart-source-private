@@ -1,0 +1,64 @@
+{
+  "source": "117c79ce34c0bf00c3658062fb7b71abf80da38b",
+  "coreSha256": "e664e0f5af6f419ecafff044bb6abd8756e01460106906ede099e176ec35e764",
+  "privatePeakMiB": 118.50390625,
+  "twoGiB": true,
+  "allInputsRetained": true,
+  "sameFixtureAsThird": true,
+  "concurrentLoad": "tests04 six-project ordinary Release suite running; not exclusive performance comparison",
+  "rows": [
+    {
+      "size": 100,
+      "firstImportMs": 407.9092,
+      "repeatImportP50Ms": 38.3906,
+      "thirdRepeatImportP50Ms": 53.6641,
+      "scanP50Ms": 17.7074,
+      "openP50Ms": 0.4202,
+      "ratingP50Ms": 0.3864,
+      "colorP50Ms": 0.4765,
+      "searchP50Ms": 0.8177,
+      "allPagesMs": 2.0422,
+      "excluded": 0
+    },
+    {
+      "size": 500,
+      "firstImportMs": 2161.29,
+      "repeatImportP50Ms": 178.0296,
+      "thirdRepeatImportP50Ms": 214.2212,
+      "scanP50Ms": 97.6392,
+      "openP50Ms": 1.7004,
+      "ratingP50Ms": 0.9752,
+      "colorP50Ms": 1.282,
+      "searchP50Ms": 1.1556,
+      "allPagesMs": 3.0213,
+      "excluded": 0
+    },
+    {
+      "size": 1000,
+      "firstImportMs": 3963.4747,
+      "repeatImportP50Ms": 337.2583,
+      "thirdRepeatImportP50Ms": 491.7638,
+      "scanP50Ms": 211.8833,
+      "openP50Ms": 3.3196,
+      "ratingP50Ms": 0.5282,
+      "colorP50Ms": 0.9431,
+      "searchP50Ms": 0.7815,
+      "allPagesMs": 5.9679,
+      "excluded": 0
+    },
+    {
+      "size": 5000,
+      "firstImportMs": 21562.7387,
+      "repeatImportP50Ms": 1598.8545,
+      "thirdRepeatImportP50Ms": 2250.656,
+      "scanP50Ms": 965.9143,
+      "openP50Ms": 18.191,
+      "ratingP50Ms": 1.228,
+      "colorP50Ms": 3.9206,
+      "searchP50Ms": 10.9785,
+      "allPagesMs": 74.2039,
+      "excluded": 0
+    }
+  ],
+  "limitations": "100 byte-distinct contents, 92 photographic/derived and 8 synthetic; 5000 paths include4900 same-volume hardlink duplicates; metadata APIs only, not UI RAW decode/scroll/grade/export."
+}
