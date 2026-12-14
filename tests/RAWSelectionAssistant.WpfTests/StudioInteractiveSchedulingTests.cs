@@ -9,6 +9,108 @@ namespace RAWSelectionAssistant.WpfTests;
 [TestClass]
 public sealed class StudioInteractiveSchedulingTests
 {
+    private static Task<(RAWSelectionAssistant.Core.Services.Color.HighBitDepthImageBuffer? Raw, BitmapSource? Image)> Prepare(
+        TetherReferenceModeViewModel editor, BitmapSource? source, RAWSelectionAssistant.Core.Services.Color.HighBitDepthImageBuffer? raw = null) =>
+        (Task<(RAWSelectionAssistant.Core.Services.Color.HighBitDepthImageBuffer?, BitmapSource?)>)typeof(TetherReferenceModeViewModel)
+            .GetMethod("PrepareInteractiveSourceAsync", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!
+            .Invoke(editor, [source, raw, CancellationToken.None])!;
+
+    private static object[] CacheEntries(TetherReferenceModeViewModel editor) =>
+        ((System.Collections.IEnumerable)typeof(TetherReferenceModeViewModel)
+            .GetField("_interactiveSources", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!
+            .GetValue(editor)!).Cast<object>().ToArray();
+
+    private static BitmapSource Source(int width, int height)
+    {
+        var values = Enumerable.Range(0, width * height * 4).Select(i => (byte)(i % 251)).ToArray();
+        var image = BitmapSource.Create(width, height, 96, 96, PixelFormats.Bgra32, null, values, width * 4);
+        image.Freeze(); return image;
+    }
+
+    private static byte[] PixelBytes(BitmapSource image)
+    {
+        var stride = (image.PixelWidth * image.Format.BitsPerPixel + 7) / 8;
+        var pixels = new byte[stride * image.PixelHeight]; image.CopyPixels(pixels, stride, 0); return pixels;
+    }
+
+    [TestMethod]
+    public Task InteractiveCacheWeakKeysAndDetachedProxyKeepExactExistingPixels() => RunSta(async () =>
+    {
+        using var editor = new TetherReferenceModeViewModel();
+        var source = Source(1600, 40);
+        var raw = new RAWSelectionAssistant.Core.Services.Color.HighBitDepthImageBuffer(1600, 40,
+            Enumerable.Range(0, 1600 * 40 * 3).Select(i => i % 251 / 250f).ToArray(), "16", "sRGB");
+        var first = await Prepare(editor, source, raw);
+        var same = await Prepare(editor, source, raw);
+        Assert.AreSame(first.Image, same.Image); Assert.AreSame(first.Raw, same.Raw);
+        Assert.AreEqual(800, first.Image!.PixelWidth);
+        Assert.IsNotInstanceOfType<TransformedBitmap>(first.Image, "The cached output must not retain TransformedBitmap.Source.");
+        var expected = new TransformedBitmap(source, new ScaleTransform(.5, .5)); expected.Freeze();
+        Assert.AreEqual(expected.Format, first.Image.Format);
+        CollectionAssert.AreEqual(PixelBytes(expected), PixelBytes(first.Image), "Detachment must preserve exact existing WPF sampling and alpha.");
+        var expectedRaw = new RawMatchTiff16ProductPipeline(new RAWSelectionAssistant.Core.Services.RawToJpeg.LibRawDecoder()).PreviewMaster(raw, 800);
+        CollectionAssert.AreEqual(expectedRaw.Rgb32.ToArray(), first.Raw!.Rgb32.ToArray());
+        var entry = CacheEntries(editor).Single();
+        Assert.IsInstanceOfType<WeakReference<BitmapSource>>(entry.GetType().GetField("Source")!.GetValue(entry));
+        Assert.IsInstanceOfType<WeakReference<RAWSelectionAssistant.Core.Services.Color.HighBitDepthImageBuffer>>(entry.GetType().GetField("RawSource")!.GetValue(entry));
+        Assert.AreEqual(800L * 20 * (12 + 4), (long)entry.GetType().GetProperty("Bytes")!.GetValue(entry)!);
+        var replacement = Source(1600, 40);
+        var different = await Prepare(editor, replacement, raw);
+        Assert.AreNotSame(first.Image, different.Image, "Equal pixels do not substitute for input object identity.");
+    });
+
+    [TestMethod]
+    public Task SmallSourceAliasesAreWeakAndStillCountAgainstTheBudget() => RunSta(async () =>
+    {
+        using var editor = new TetherReferenceModeViewModel();
+        var source = Source(40, 20);
+        var raw = new RAWSelectionAssistant.Core.Services.Color.HighBitDepthImageBuffer(40, 20, new float[40 * 20 * 3]);
+        var result = await Prepare(editor, source, raw);
+        Assert.AreSame(source, result.Image); Assert.AreSame(raw, result.Raw);
+        var entry = CacheEntries(editor).Single();
+        Assert.IsNull(entry.GetType().GetField("ownedImage", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!.GetValue(entry));
+        Assert.IsNull(entry.GetType().GetField("ownedRaw", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!.GetValue(entry));
+        Assert.AreEqual(40L * 20 * (12 + 4), (long)entry.GetType().GetProperty("Bytes")!.GetValue(entry)!);
+        // Deterministically retire the weak identity; do not force GC or infer reachability from timing.
+        ((WeakReference<BitmapSource>)entry.GetType().GetField("Source")!.GetValue(entry)!).SetTarget(null!);
+        await Prepare(editor, null);
+        Assert.IsEmpty(CacheEntries(editor), "A source retirement must prune the retained proxy without GC.");
+        Assert.HasCount(40 * 20 * 3, raw.Rgb32.ToArray(), "Pruning never disposes a caller-owned source alias.");
+    });
+
+    [TestMethod]
+    public Task InteractiveCachePrunesRetiredRawKeysAndCoalescesConcurrentInsertions() => RunSta(async () =>
+    {
+        using var editor = new TetherReferenceModeViewModel();
+        var source = Source(1600, 40);
+        var raw = new RAWSelectionAssistant.Core.Services.Color.HighBitDepthImageBuffer(1600, 40, new float[1600 * 40 * 3]);
+        var requests = Enumerable.Range(0, 8).Select(_ => Prepare(editor, source, raw)).ToArray();
+        var results = await Task.WhenAll(requests);
+        Assert.HasCount(1, CacheEntries(editor));
+        Assert.IsTrue(results.All(x => ReferenceEquals(results[0].Image, x.Image) && ReferenceEquals(results[0].Raw, x.Raw)), "Concurrent waiters share one published cache entry.");
+        var entry = CacheEntries(editor).Single();
+        ((WeakReference<RAWSelectionAssistant.Core.Services.Color.HighBitDepthImageBuffer>)entry.GetType().GetField("RawSource")!.GetValue(entry)!).SetTarget(null!);
+        await Prepare(editor, null);
+        Assert.IsEmpty(CacheEntries(editor));
+        var retired = Prepare(editor, source, raw);
+        typeof(TetherReferenceModeViewModel).GetMethod("ClearInteractiveSources", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!.Invoke(editor, null);
+        try { await retired; Assert.Fail("A retired preparation must not repopulate the cache."); } catch (OperationCanceledException) { }
+        Assert.IsEmpty(CacheEntries(editor));
+    });
+    [TestMethod]
+    public Task InteractiveCacheRetainedOutputsRespectTwentyFourMiBWithoutDisposingCallers() => RunSta(async () =>
+    {
+        using var editor = new TetherReferenceModeViewModel();
+        var inputs = Enumerable.Range(0, 4).Select(_ => (
+            Image: Source(900, 900),
+            Raw: new RAWSelectionAssistant.Core.Services.Color.HighBitDepthImageBuffer(900, 900, new float[900 * 900 * 3]))).ToArray();
+        foreach (var input in inputs) await Prepare(editor, input.Image, input.Raw);
+        var entries = CacheEntries(editor);
+        Assert.HasCount(2, entries, "Three 800-square RGBf32+BGRA proxies exceed the unchanged 24MiB budget.");
+        var bytes = entries.Sum(entry => (long)entry.GetType().GetProperty("Bytes")!.GetValue(entry)!);
+        Assert.IsLessThanOrEqualTo(24L * 1024 * 1024, bytes);
+        foreach (var input in inputs) Assert.HasCount(900 * 900 * 3, input.Raw.Rgb32.ToArray(), "Evicting a cache entry does not dispose caller input.");
+    });
     [TestMethod]
     public Task NewSourceCommitRejectsAnOlderAsynchronousPreparationWithoutCallerCancellation() => RunSta(async () =>
     {
