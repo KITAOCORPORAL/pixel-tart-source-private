@@ -1,0 +1,804 @@
+{
+  "date": "2026-12-14",
+  "configuration": "RC6Graph",
+  "scope": "targeted tests; separate from formal Release suite",
+  "productCommits": [
+    "b7cedca8",
+    "90b07a0f",
+    "4ab09183"
+  ],
+  "runs": [
+    {
+      "run": "graph-core-final.trx",
+      "sha256": "54c7e3002fdd196e05c3aadd96941f89bcfada1a6d28937363bbbb5e98bf6c7b",
+      "results": [
+        {
+          "name": "BlendOpacityMaskBoundariesAndLegacyIdentity",
+          "outcome": "Passed",
+          "duration": "00:00:00.0147011",
+          "failure": ""
+        },
+        {
+          "name": "MaskViewportCropCoordinatesAndZoomPanAreSourceNormalized",
+          "outcome": "Passed",
+          "duration": "00:00:00.0102189",
+          "failure": ""
+        },
+        {
+          "name": "StrongCurvesAndLevelsFallBackWithoutChangingNumericalBudget",
+          "outcome": "Passed",
+          "duration": "00:00:00.0006599",
+          "failure": ""
+        },
+        {
+          "name": "ParallelMixMatchesExistingOrderedCompositeWithMaskAndBypass",
+          "outcome": "Passed",
+          "duration": "00:00:00.0398945",
+          "failure": ""
+        },
+        {
+          "name": "InvalidPortsCycleAndBranchesRejected",
+          "outcome": "Passed",
+          "duration": "00:00:00.0276934",
+          "failure": ""
+        },
+        {
+          "name": "BoundedAndSpatialRoutesPreserveSameGraphBlendOnce",
+          "outcome": "Passed",
+          "duration": "00:00:00.0630692",
+          "failure": ""
+        },
+        {
+          "name": "EmptyMaskHiddenNodeVersionGuardsAndInvalidCoordinatesAreExplicit",
+          "outcome": "Passed",
+          "duration": "00:00:00.0225212",
+          "failure": ""
+        },
+        {
+          "name": "BvhPreservesV1ExactOverlapEraseInverseSemantics",
+          "outcome": "Passed",
+          "duration": "00:00:00.1630614",
+          "failure": ""
+        },
+        {
+          "name": "MasksBypassGroupAndReferenceAllRetainedOracleAreBitExact",
+          "outcome": "Passed",
+          "duration": "00:00:00.0205607",
+          "failure": ""
+        },
+        {
+          "name": "PointwiseFullFrameAndRowBandsUseIdenticalCompositeCoordinates",
+          "outcome": "Passed",
+          "duration": "00:00:00.0576047",
+          "failure": ""
+        },
+        {
+          "name": "BrushEraseFeatherDensityInverseAndFrozenVariantIsolation",
+          "outcome": "Passed",
+          "duration": "00:00:00.1107914",
+          "failure": ""
+        },
+        {
+          "name": "LayoutPersistenceClampsInvalidViewport",
+          "outcome": "Passed",
+          "duration": "00:00:00.0071350",
+          "failure": ""
+        },
+        {
+          "name": "CancelledGraphCacheStaysBoundedAndRetiredGenerationCannotPublish",
+          "outcome": "Passed",
+          "duration": "00:00:00.0030453",
+          "failure": ""
+        },
+        {
+          "name": "DisconnectMeansIdentityAndDetachedNodesPersist",
+          "outcome": "Passed",
+          "duration": "00:00:00.0394174",
+          "failure": ""
+        },
+        {
+          "name": "EditingMiddleBranchKeepsSharedAndSiblingPixelsAndInvalidatesOnlyDownstream",
+          "outcome": "Passed",
+          "duration": "00:00:00.0051535",
+          "failure": ""
+        },
+        {
+          "name": "ProcessingVersionInvalidatesOtherwiseIdenticalDependencies",
+          "outcome": "Passed",
+          "duration": "00:00:00.0011867",
+          "failure": ""
+        },
+        {
+          "name": "EmitFixedBlendCorpusForTwoIndependentImplementations",
+          "outcome": "NotExecuted",
+          "duration": "00:00:00.0265762",
+          "failure": "Assert.Inconclusive 失败。Explicit reference corpus path required"
+        },
+        {
+          "name": "ConnectionsDriveActualPixelsNotListOrder",
+          "outcome": "Passed",
+          "duration": "00:00:00.0377116",
+          "failure": ""
+        },
+        {
+          "name": "AllExifOrientationsGeometryCropTurnAndRowsKeepSameSourcePosition",
+          "outcome": "Passed",
+          "duration": "00:00:00.2140329",
+          "failure": ""
+        },
+        {
+          "name": "LruRetainsRecentlyViewedSourceAndBorrowerSurvivesEvictionAndClear",
+          "outcome": "Passed",
+          "duration": "00:00:00.0006549",
+          "failure": ""
+        },
+        {
+          "name": "LastConsumerDisposalSharedAncestorAndEscapedOutputLease",
+          "outcome": "Passed",
+          "duration": "00:00:00.0606542",
+          "failure": ""
+        },
+        {
+          "name": "MissingMixInputIdentityAndCycleRejected",
+          "outcome": "Passed",
+          "duration": "00:00:00.0393327",
+          "failure": ""
+        },
+        {
+          "name": "AutoArrangementPreservesParallelRouteLocksPixelsAndSerializedReopen",
+          "outcome": "Passed",
+          "duration": "00:00:00.0126862",
+          "failure": ""
+        },
+        {
+          "name": "InsertDeleteAndSerializationAreExplicit",
+          "outcome": "Passed",
+          "duration": "00:00:00.1192028",
+          "failure": ""
+        },
+        {
+          "name": "LegacyDefinitionUnchangedExplicitExtensionMatchesSharedSrgbStack",
+          "outcome": "Passed",
+          "duration": "00:00:00.2390100",
+          "failure": ""
+        },
+        {
+          "name": "LatestOnlyCancelsAndRejectsStaleResultEvenIfRendererIgnoresToken",
+          "outcome": "Passed",
+          "duration": "00:00:00.0077640",
+          "failure": ""
+        },
+        {
+          "name": "PreviewIsAreaAverageOfFullEffectsAndExtendedCompositeDomainIsExplicit",
+          "outcome": "Passed",
+          "duration": "00:00:00.0510800",
+          "failure": ""
+        },
+        {
+          "name": "UnknownCompiledMaskOrCoordinateDelegatesCannotReusePixels",
+          "outcome": "Passed",
+          "duration": "00:00:00.0042925",
+          "failure": ""
+        },
+        {
+          "name": "CancellationExceptionAndUnusedTemporaryReleaseEveryReservation",
+          "outcome": "Passed",
+          "duration": "00:00:00.0096951",
+          "failure": ""
+        },
+        {
+          "name": "ProfessionalGroupZeroIdentityAndOneFullRoute",
+          "outcome": "Passed",
+          "duration": "00:00:00.1157150",
+          "failure": ""
+        },
+        {
+          "name": "RiskAdmissionSeparatesHighFrequencyFineMasksGeometryAndSpatialTools",
+          "outcome": "Passed",
+          "duration": "00:00:00.0078046",
+          "failure": ""
+        },
+        {
+          "name": "LayoutDoesNotChangeHistoricalSerialPixelsOrOrder",
+          "outcome": "Passed",
+          "duration": "00:00:00.0526126",
+          "failure": ""
+        },
+        {
+          "name": "InteractiveDependencyCacheIsExactInvalidatesByInputAndReleases",
+          "outcome": "Passed",
+          "duration": "00:00:00.0513881",
+          "failure": ""
+        },
+        {
+          "name": "CacheBypassesFinalResolutionAndInvalidatesMaskGeometryAndSource",
+          "outcome": "Passed",
+          "duration": "00:00:00.0046188",
+          "failure": ""
+        },
+        {
+          "name": "LabelsNamesLocksAndParameterInsertionOrderDoNotInvalidatePixelKey",
+          "outcome": "Passed",
+          "duration": "00:00:00.0011072",
+          "failure": ""
+        }
+      ]
+    },
+    {
+      "run": "graph-enabled-boundary.trx",
+      "sha256": "059958c515317ebdc0a91ba5449c0fdba9c5f52d6d430bea33fa05420fcc93c8",
+      "results": [
+        {
+          "name": "WideInspectorOpensOwnedNonmodalWithoutMovingImageAndReopens",
+          "outcome": "Passed",
+          "duration": "00:00:03.2789900",
+          "failure": ""
+        },
+        {
+          "name": "ActualAutoArrangeUsesSharedUndoAndKeepsComplexGraphAcrossModes",
+          "outcome": "Passed",
+          "duration": "00:00:00.0893443",
+          "failure": ""
+        },
+        {
+          "name": "PersistentSyntheticDarkroomSampleAndOffscreenLayoutEvidence",
+          "outcome": "NotExecuted",
+          "duration": "00:00:00.0261527",
+          "failure": "Assert.Inconclusive 失败。Explicit synthetic sample output required"
+        },
+        {
+          "name": "OriginalAndMainVariantDeleteConfirmUndoAndIsolationPersist",
+          "outcome": "Passed",
+          "duration": "00:00:00.6107857",
+          "failure": ""
+        },
+        {
+          "name": "DipBreakpointsAndProfessionalNodeFilmstripOrderAreRealLayout",
+          "outcome": "Passed",
+          "duration": "00:00:02.3857149",
+          "failure": ""
+        },
+        {
+          "name": "CloseFlushPersistsImmediateEditsAndRejectsConcurrentFileChanges",
+          "outcome": "Passed",
+          "duration": "00:00:00.3787447",
+          "failure": ""
+        },
+        {
+          "name": "SamePhotoSimpleProfessionalSaveReopenAndExportShareDefinition",
+          "outcome": "Passed",
+          "duration": "00:00:02.0986972",
+          "failure": ""
+        },
+        {
+          "name": "LegacySimpleControlsCannotBypassReferenceLocksOrOriginalReadOnly",
+          "outcome": "Passed",
+          "duration": "00:00:00.1228429",
+          "failure": ""
+        },
+        {
+          "name": "IndependentReopenRetainsSelectedToolsGraphAndPixels",
+          "outcome": "Passed",
+          "duration": "00:00:00.3570145",
+          "failure": ""
+        },
+        {
+          "name": "BrushAndCompareShortcutHaveSingleNonConflictingMeaning",
+          "outcome": "Passed",
+          "duration": "00:00:02.5838744",
+          "failure": ""
+        },
+        {
+          "name": "LockedNodesBlockParametersNameOrderDeleteButKeepVisibilityUndo",
+          "outcome": "Passed",
+          "duration": "00:00:00.1853810",
+          "failure": ""
+        },
+        {
+          "name": "OrdinarySrgbCompositeEditsApplyButUnsupportedDomainsAndLocksStayProtected",
+          "outcome": "Passed",
+          "duration": "00:00:00.0175171",
+          "failure": ""
+        },
+        {
+          "name": "ReopenedOriginalRemainsReadOnlyAndF2ChildBecomesEditable",
+          "outcome": "Passed",
+          "duration": "00:00:00.1672481",
+          "failure": ""
+        },
+        {
+          "name": "MainVariantOutputAndDebouncedExistingSessionSaveUseSharedPipeline",
+          "outcome": "Passed",
+          "duration": "00:00:01.9571407",
+          "failure": ""
+        },
+        {
+          "name": "ParameterPanelUsesTheSameBreakpointForLayoutAndBothVisibleButtons",
+          "outcome": "Passed",
+          "duration": "00:00:04.7456075",
+          "failure": ""
+        },
+        {
+          "name": "ExposureBrushDoesNotTakeOverGeneratedVariantUndoOrRedo",
+          "outcome": "Passed",
+          "duration": "00:00:00.3461464",
+          "failure": ""
+        }
+      ]
+    },
+    {
+      "run": "graph-enabled-final-existing.trx",
+      "sha256": "91512189870a3937e1a25b3d53c6e718d10889f77e360b6c900cbcbdc76df4a2",
+      "results": [
+        {
+          "name": "SelectedNodeThumbnailsMasksLabelsToolsAndActualPhotoFrameCards",
+          "outcome": "Passed",
+          "duration": "00:00:10.2706647",
+          "failure": ""
+        },
+        {
+          "name": "ExistingColorToolsGroupAndMaskUseSelectedNode",
+          "outcome": "Passed",
+          "duration": "00:00:05.0485887",
+          "failure": ""
+        }
+      ]
+    },
+    {
+      "run": "graph-enabled-final-reopen.trx",
+      "sha256": "640393a57119a389e8b3015af79d762ae4be4b1473535c6320e7a81d8f5ff755",
+      "results": [
+        {
+          "name": "IndependentReopenRetainsSelectedToolsGraphAndPixels",
+          "outcome": "Passed",
+          "duration": "00:00:00.8747370",
+          "failure": ""
+        }
+      ]
+    },
+    {
+      "run": "graph-enabled-final-scope.trx",
+      "sha256": "81ae147ebc3e1bd2c08b786c57a18647d3e576e4279992e6ac41f2bb6294512f",
+      "results": [
+        {
+          "name": "GraphPreviewSaveReopenExportAndStillsUseActualRoute",
+          "outcome": "Passed",
+          "duration": "00:00:01.0379820",
+          "failure": ""
+        },
+        {
+          "name": "OrdinarySrgbCompositeEditsApplyButUnsupportedDomainsAndLocksStayProtected",
+          "outcome": "Passed",
+          "duration": "00:00:00.0037706",
+          "failure": ""
+        },
+        {
+          "name": "RawSharedStackMaskUndoCopySaveReopenAndTiffExportStayRaw",
+          "outcome": "Passed",
+          "duration": "00:00:07.8221788",
+          "failure": ""
+        },
+        {
+          "name": "ActualAutoArrangeUsesSharedUndoAndKeepsComplexGraphAcrossModes",
+          "outcome": "Passed",
+          "duration": "00:00:00.0101172",
+          "failure": ""
+        }
+      ]
+    },
+    {
+      "run": "graph-enabled.trx",
+      "sha256": "ad2f4ad187959b0035ff94d708232d110b2bdfe2495a36870f05055462ed46f4",
+      "results": [
+        {
+          "name": "GraphPreviewSaveReopenExportAndStillsUseActualRoute",
+          "outcome": "Passed",
+          "duration": "00:00:01.0412023",
+          "failure": ""
+        },
+        {
+          "name": "SelectedNodeThumbnailsMasksLabelsToolsAndActualPhotoFrameCards",
+          "outcome": "Passed",
+          "duration": "00:00:06.9150568",
+          "failure": ""
+        },
+        {
+          "name": "RawSharedStackMaskUndoCopySaveReopenAndTiffExportStayRaw",
+          "outcome": "Passed",
+          "duration": "00:00:07.8429440",
+          "failure": ""
+        },
+        {
+          "name": "ExistingColorToolsGroupAndMaskUseSelectedNode",
+          "outcome": "Passed",
+          "duration": "00:00:04.3652702",
+          "failure": ""
+        }
+      ]
+    },
+    {
+      "run": "graph-existing-home.trx",
+      "sha256": "d18874ed16b2df0e27417e4a3dd176b5540c205b655b2f4536e12d1fa927363e",
+      "results": [
+        {
+          "name": "ExistingColorToolsGroupAndMaskUseSelectedNode",
+          "outcome": "Failed",
+          "duration": "00:00:05.8964635",
+          "failure": "Assert.IsTrue 失败。‘condition’表达式:‘graph.TryOpenMaskAt(new Point(pos.X+100,pos.Y+35))’。"
+        }
+      ]
+    },
+    {
+      "run": "graph-existing.trx",
+      "sha256": "1e259f64ff158c9d3577249169fe5fb3718a140ad173c9ddb6cdcc1d5dd93b13",
+      "results": [
+        {
+          "name": "LastConsumerDisposalSharedAncestorAndEscapedOutputLease",
+          "outcome": "Passed",
+          "duration": "00:00:00.0390897",
+          "failure": ""
+        },
+        {
+          "name": "InvalidPortsCycleAndBranchesRejected",
+          "outcome": "Passed",
+          "duration": "00:00:00.0314541",
+          "failure": ""
+        },
+        {
+          "name": "InsertDeleteAndSerializationAreExplicit",
+          "outcome": "Passed",
+          "duration": "00:00:00.1301970",
+          "failure": ""
+        },
+        {
+          "name": "LayoutPersistenceClampsInvalidViewport",
+          "outcome": "Passed",
+          "duration": "00:00:00.0119629",
+          "failure": ""
+        },
+        {
+          "name": "CancelledGraphCacheStaysBoundedAndRetiredGenerationCannotPublish",
+          "outcome": "Passed",
+          "duration": "00:00:00.0029799",
+          "failure": ""
+        },
+        {
+          "name": "RiskAdmissionSeparatesHighFrequencyFineMasksGeometryAndSpatialTools",
+          "outcome": "Passed",
+          "duration": "00:00:00.0071974",
+          "failure": ""
+        },
+        {
+          "name": "MissingMixInputIdentityAndCycleRejected",
+          "outcome": "Passed",
+          "duration": "00:00:00.0333427",
+          "failure": ""
+        },
+        {
+          "name": "MasksBypassGroupAndReferenceAllRetainedOracleAreBitExact",
+          "outcome": "Passed",
+          "duration": "00:00:00.0123518",
+          "failure": ""
+        },
+        {
+          "name": "BoundedAndSpatialRoutesPreserveSameGraphBlendOnce",
+          "outcome": "Passed",
+          "duration": "00:00:00.0907990",
+          "failure": ""
+        },
+        {
+          "name": "InteractiveDependencyCacheIsExactInvalidatesByInputAndReleases",
+          "outcome": "Passed",
+          "duration": "00:00:00.0509372",
+          "failure": ""
+        },
+        {
+          "name": "CacheBypassesFinalResolutionAndInvalidatesMaskGeometryAndSource",
+          "outcome": "Passed",
+          "duration": "00:00:00.0052101",
+          "failure": ""
+        },
+        {
+          "name": "ConnectionsDriveActualPixelsNotListOrder",
+          "outcome": "Passed",
+          "duration": "00:00:00.0382743",
+          "failure": ""
+        },
+        {
+          "name": "ParallelMixMatchesExistingOrderedCompositeWithMaskAndBypass",
+          "outcome": "Passed",
+          "duration": "00:00:00.0448544",
+          "failure": ""
+        },
+        {
+          "name": "LatestOnlyCancelsAndRejectsStaleResultEvenIfRendererIgnoresToken",
+          "outcome": "Passed",
+          "duration": "00:00:00.0051995",
+          "failure": ""
+        },
+        {
+          "name": "CancellationExceptionAndUnusedTemporaryReleaseEveryReservation",
+          "outcome": "Passed",
+          "duration": "00:00:00.0023367",
+          "failure": ""
+        },
+        {
+          "name": "LayoutDoesNotChangeHistoricalSerialPixelsOrOrder",
+          "outcome": "Passed",
+          "duration": "00:00:00.0497452",
+          "failure": ""
+        },
+        {
+          "name": "ProfessionalGroupZeroIdentityAndOneFullRoute",
+          "outcome": "Passed",
+          "duration": "00:00:00.1271814",
+          "failure": ""
+        },
+        {
+          "name": "StrongCurvesAndLevelsFallBackWithoutChangingNumericalBudget",
+          "outcome": "Passed",
+          "duration": "00:00:00.0006439",
+          "failure": ""
+        },
+        {
+          "name": "EmitFixedBlendCorpusForTwoIndependentImplementations",
+          "outcome": "NotExecuted",
+          "duration": "00:00:00.0126212",
+          "failure": "Assert.Inconclusive 失败。Explicit reference corpus path required"
+        },
+        {
+          "name": "DisconnectMeansIdentityAndDetachedNodesPersist",
+          "outcome": "Passed",
+          "duration": "00:00:00.0346402",
+          "failure": ""
+        }
+      ]
+    },
+    {
+      "run": "graph-rc6.trx",
+      "sha256": "304dcae330e15e93d230725374876337898d5dc5b90dde134852154ffc45e274",
+      "results": [
+        {
+          "name": "ProcessingVersionInvalidatesOtherwiseIdenticalDependencies",
+          "outcome": "Passed",
+          "duration": "00:00:00.0011893",
+          "failure": ""
+        },
+        {
+          "name": "RiskAdmissionSeparatesHighFrequencyFineMasksGeometryAndSpatialTools",
+          "outcome": "Passed",
+          "duration": "00:00:00.0068809",
+          "failure": ""
+        },
+        {
+          "name": "DisconnectMeansIdentityAndDetachedNodesPersist",
+          "outcome": "Passed",
+          "duration": "00:00:00.0337667",
+          "failure": ""
+        },
+        {
+          "name": "LayoutDoesNotChangeHistoricalSerialPixelsOrOrder",
+          "outcome": "Passed",
+          "duration": "00:00:00.0487879",
+          "failure": ""
+        },
+        {
+          "name": "InsertDeleteAndSerializationAreExplicit",
+          "outcome": "Passed",
+          "duration": "00:00:00.1295766",
+          "failure": ""
+        },
+        {
+          "name": "MissingMixInputIdentityAndCycleRejected",
+          "outcome": "Passed",
+          "duration": "00:00:00.0408978",
+          "failure": ""
+        },
+        {
+          "name": "EmitFixedBlendCorpusForTwoIndependentImplementations",
+          "outcome": "NotExecuted",
+          "duration": "00:00:00.0174876",
+          "failure": "Assert.Inconclusive 失败。Explicit reference corpus path required"
+        },
+        {
+          "name": "EditingMiddleBranchKeepsSharedAndSiblingPixelsAndInvalidatesOnlyDownstream",
+          "outcome": "Passed",
+          "duration": "00:00:00.0036790",
+          "failure": ""
+        },
+        {
+          "name": "InvalidPortsCycleAndBranchesRejected",
+          "outcome": "Passed",
+          "duration": "00:00:00.0302887",
+          "failure": ""
+        },
+        {
+          "name": "CancelledGraphCacheStaysBoundedAndRetiredGenerationCannotPublish",
+          "outcome": "Passed",
+          "duration": "00:00:00.0028491",
+          "failure": ""
+        },
+        {
+          "name": "LruRetainsRecentlyViewedSourceAndBorrowerSurvivesEvictionAndClear",
+          "outcome": "Passed",
+          "duration": "00:00:00.0005760",
+          "failure": ""
+        },
+        {
+          "name": "ConnectionsDriveActualPixelsNotListOrder",
+          "outcome": "Passed",
+          "duration": "00:00:00.0371401",
+          "failure": ""
+        },
+        {
+          "name": "ParallelMixMatchesExistingOrderedCompositeWithMaskAndBypass",
+          "outcome": "Passed",
+          "duration": "00:00:00.0358409",
+          "failure": ""
+        },
+        {
+          "name": "UnknownCompiledMaskOrCoordinateDelegatesCannotReusePixels",
+          "outcome": "Passed",
+          "duration": "00:00:00.0036542",
+          "failure": ""
+        },
+        {
+          "name": "ProfessionalGroupZeroIdentityAndOneFullRoute",
+          "outcome": "Passed",
+          "duration": "00:00:00.1264088",
+          "failure": ""
+        },
+        {
+          "name": "LayoutPersistenceClampsInvalidViewport",
+          "outcome": "Passed",
+          "duration": "00:00:00.0064994",
+          "failure": ""
+        },
+        {
+          "name": "LabelsNamesLocksAndParameterInsertionOrderDoNotInvalidatePixelKey",
+          "outcome": "Passed",
+          "duration": "00:00:00.0010680",
+          "failure": ""
+        },
+        {
+          "name": "CancellationExceptionAndUnusedTemporaryReleaseEveryReservation",
+          "outcome": "Passed",
+          "duration": "00:00:00.0022036",
+          "failure": ""
+        },
+        {
+          "name": "CacheBypassesFinalResolutionAndInvalidatesMaskGeometryAndSource",
+          "outcome": "Passed",
+          "duration": "00:00:00.0050420",
+          "failure": ""
+        },
+        {
+          "name": "LastConsumerDisposalSharedAncestorAndEscapedOutputLease",
+          "outcome": "Passed",
+          "duration": "00:00:00.0403580",
+          "failure": ""
+        },
+        {
+          "name": "BoundedAndSpatialRoutesPreserveSameGraphBlendOnce",
+          "outcome": "Passed",
+          "duration": "00:00:00.0899549",
+          "failure": ""
+        },
+        {
+          "name": "StrongCurvesAndLevelsFallBackWithoutChangingNumericalBudget",
+          "outcome": "Passed",
+          "duration": "00:00:00.0006201",
+          "failure": ""
+        },
+        {
+          "name": "MasksBypassGroupAndReferenceAllRetainedOracleAreBitExact",
+          "outcome": "Passed",
+          "duration": "00:00:00.0122931",
+          "failure": ""
+        },
+        {
+          "name": "LatestOnlyCancelsAndRejectsStaleResultEvenIfRendererIgnoresToken",
+          "outcome": "Passed",
+          "duration": "00:00:00.0051719",
+          "failure": ""
+        },
+        {
+          "name": "InteractiveDependencyCacheIsExactInvalidatesByInputAndReleases",
+          "outcome": "Passed",
+          "duration": "00:00:00.0499226",
+          "failure": ""
+        },
+        {
+          "name": "AutoArrangementPreservesParallelRouteLocksPixelsAndSerializedReopen",
+          "outcome": "Passed",
+          "duration": "00:00:00.0112037",
+          "failure": ""
+        }
+      ]
+    },
+    {
+      "run": "graph-wpf-configured.trx",
+      "sha256": "62da4598f92b63d7f09cc59b3a2447d7b68dbe0544e1b36cc0cc5bb67103745e",
+      "results": [
+        {
+          "name": "WheelsAndScopesUseSelectedNodeAndRememberPresentation",
+          "outcome": "Passed",
+          "duration": "00:00:03.0725930",
+          "failure": ""
+        },
+        {
+          "name": "GraphPreviewSaveReopenExportAndStillsUseActualRoute",
+          "outcome": "Passed",
+          "duration": "00:00:01.1272677",
+          "failure": ""
+        },
+        {
+          "name": "ScopeLatestSourceAndCancellationAreBounded",
+          "outcome": "Passed",
+          "duration": "00:00:03.8601256",
+          "failure": ""
+        },
+        {
+          "name": "GraphRouteUsesSharedUndoLockAndOffscreenLayout",
+          "outcome": "Passed",
+          "duration": "00:00:06.6905672",
+          "failure": ""
+        },
+        {
+          "name": "ActualAutoArrangeUsesSharedUndoAndKeepsComplexGraphAcrossModes",
+          "outcome": "Passed",
+          "duration": "00:00:00.0098063",
+          "failure": ""
+        }
+      ]
+    },
+    {
+      "run": "graph-wpf.trx",
+      "sha256": "e23be6b8b8f1c7b1ed0a848e8321e9b9ca88f6b86be1936318486701866f009a",
+      "results": [
+        {
+          "name": "ScopeLatestSourceAndCancellationAreBounded",
+          "outcome": "Passed",
+          "duration": "00:00:00.2228433",
+          "failure": ""
+        },
+        {
+          "name": "IndependentReopenRetainsSelectedToolsGraphAndPixels",
+          "outcome": "Failed",
+          "duration": "00:00:00.0036114",
+          "failure": "测试方法 RAWSelectionAssistant.WpfTests.R54HomeDesignFixTests。IndependentReopenRetainsSelectedToolsGraphAndPixels 引发了异常: \r\nSystem.InvalidOperationException: Explicit isolated evidence root required"
+        },
+        {
+          "name": "ExistingColorToolsGroupAndMaskUseSelectedNode",
+          "outcome": "Failed",
+          "duration": "00:00:00.0088805",
+          "failure": "测试方法 RAWSelectionAssistant.WpfTests.R54HomeDesignFixTests。ExistingColorToolsGroupAndMaskUseSelectedNode 引发了异常: \r\nSystem.InvalidOperationException: Explicit isolated evidence root required"
+        },
+        {
+          "name": "WheelsAndScopesUseSelectedNodeAndRememberPresentation",
+          "outcome": "Failed",
+          "duration": "00:00:00.0033572",
+          "failure": "测试方法 RAWSelectionAssistant.WpfTests.R54StageLayoutTests。WheelsAndScopesUseSelectedNodeAndRememberPresentation 引发了异常: \r\nSystem.InvalidOperationException: explicit output required"
+        },
+        {
+          "name": "GraphRouteUsesSharedUndoLockAndOffscreenLayout",
+          "outcome": "Passed",
+          "duration": "00:00:03.9439136",
+          "failure": ""
+        },
+        {
+          "name": "GraphPreviewSaveReopenExportAndStillsUseActualRoute",
+          "outcome": "Passed",
+          "duration": "00:00:01.2053465",
+          "failure": ""
+        },
+        {
+          "name": "SelectedNodeThumbnailsMasksLabelsToolsAndActualPhotoFrameCards",
+          "outcome": "Failed",
+          "duration": "00:00:03.9158940",
+          "failure": "测试方法 RAWSelectionAssistant.WpfTests.R54ClosureUiTests。SelectedNodeThumbnailsMasksLabelsToolsAndActualPhotoFrameCards 引发了异常: \r\nSystem.InvalidOperationException: Sequence contains no matching element"
+        }
+      ]
+    }
+  ]
+}

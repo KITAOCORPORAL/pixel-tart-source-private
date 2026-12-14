@@ -1,0 +1,112 @@
+# RC6 专业节点与双模式审计
+
+日期：2026-12-14。基线 RC5 `a5148284605e6cc89f36040c45a4250d330fa568`（产品 `70b59411`）。延续 WPF、Stack schema 2/3、Graph1/2、既有色彩处理版本，未复制外部实现或引入运行库。这里的 PASS 限于列明的自动回归；真实鼠标、五档实体 DPI 和摄影样片颜色质量另验。
+
+## 本批实际变更
+
+1. `StudioGraphRenderer` 的交互依赖包含处理版本、工作空间、来源位深和显式外部依赖。传入任意坐标或编译蒙版委托，却未提供可验证的依赖身份时，跳过跨请求节点缓存。`ProfessionalRawLocalRenderer.Fast` 的正式调用用冻结几何、原始宽高及现有蒙版契约声明依赖；节点自身蒙版仍在内容签名中。
+2. `GraphInteractiveCache` 不再因改名、标签、编辑锁或字典插入顺序丢失命中；启用状态、工具参数、类型、混合、强度、蒙版和父端口签名仍决定失效。命中计数使用原子读写。
+3. `LeasedPreviewBufferCache` 从插入顺序淘汰改为最近使用淘汰。源代理缓存也复用该类。清空、驱逐和项目关闭后，正在借用的图像到最后一个租约释放才释放资源。上限不变；节点最多 8 张、最长边 800，最坏像素量约 58.59 MiB，不包括临时渲染、托管对象和 GPU。没有强制 GC。
+4. 图画布右键新增“自动排列节点”。按真实依赖深度分列，避让锁定节点，保留连线、节点参数和选中节点。使用共享撤销历史；只是布局，不触发像素重算。
+
+## 原有引擎与数学边界
+
+`StudioNodeGraph.Freeze` 检查 Graph1/2、64 节点/192 边、唯一输入、rgb/base/layer 端口和环路。`RoutedIds` 从输出向上游遍历得到依赖顺序；共享祖先只计算一次。断开的草稿仍保存；任一必需输入未连完整时回到源图，不冒充有效混合。
+
+Graph2 真实执行显式 base/layer DAG，不把分支转成列表。现有 `StudioLayerComposite` 为 **encoded sRGB D65** 浮点、不透明分支结果合成：`base + opacity × mask × (blend(base, layer) − base)`。GraphMix 支持 Normal/Multiply/Screen/Darken/Lighten；旁路 Mix 返回 base。此处“并行”是分支结构，不等于 CPU 同时运行，亦不等于 Resolve Parallel Mixer 的专有合成语义。线性宽域 Graph2 明确拒绝，不能称为三工作空间全图支持。
+
+既有两份固定实现与 4,000 样本对照见 [R54 数值记录](../../validation/r54-node-system-20261028/NODE_COMPARISON.md) 和 [结果](../../validation/r54-node-system-20261028/BLEND_TWO_REFERENCE_RESULT.json)。本批不改变合成、色轮、曲线、肤色或 RAW 数学，未升级其科学准入。新缓存与无缓存逐浮点完全一致的断言实际通过。PV7 与合成 ICC 仍默认关闭研究。
+
+## 30 项节点能力矩阵
+
+“有实现”表示找到正式源码入口；不把源码存在视为该项完整实机通过。
+
+| # | 能力 | 现状及真实计算边界 |
+|---|---|---|
+| 01 | 创建 | 有：串行插入、并行分支与 GraphMix；显式用户操作 |
+| 02 | 删除 | 有：Graph2 下游接 primary/base；不会压平其他分支 |
+| 03 | 复制 | 有：普通节点，混合节点及复杂子图复制未实现 |
+| 04 | 重命名 | 有：画布 F2，缓存不再因此失效 |
+| 05 | 颜色标记 | 有：6 种青绿色系，缓存不再因此失效 |
+| 06 | 缩略图 | 有：实际节点输出与已有蒙版缩略图，缺输出显示等待 |
+| 07 | 自由拖动 | 有：二维位置持久化；锁定不可移动 |
+| 08 | 输入输出端口 | 有：rgb 与显式 base/layer；无通用多格式端口 |
+| 09 | 连线/断线 | 有：真实渲染路由，环路/非法端口拒绝 |
+| 10 | 串行 | PASS 回归：连线顺序决定像素，列表和布局不决定 |
+| 11 | 并行分支 | PASS 回归：共享上游只算一次；目前串行调度分支 |
+| 12 | 并行混合器 | PARTIAL：现有 GraphMix，不冒称 Resolve Parallel Mixer |
+| 13 | 图层混合器 | PASS Core：五模式、强度、旁路、蒙版现有数值路径；交互限制见下 |
+| 14 | 分离/合并 | 未实现通道 splitter/combiner；已有扇出与 GraphMix 不能代替 |
+| 15 | 节点分组 | PARTIAL：简易整栈专业组；不支持任意可编辑子图分组 |
+| 16 | 复合节点 | 未实现子图封装与展开 |
+| 17 | 节点旁路 | 有：普通返回输入，混合返回 base |
+| 18 | 整体旁路 | 有：GroupEnabled，关闭返回源图 |
+| 19 | 强度 | 有存储/渲染；专业组 UI 可用，支持的显示域节点 UI 已开放；线性/其他类型保留限制 |
+| 20 | 独立蒙版 | 有持久化/渲染；支持的显示域节点 UI 已开放；非任意节点 |
+| 21 | 范围限定 | PARTIAL：旧取样颜色编辑；独立 HSL/luma 限定器未实现 |
+| 22 | 锁定 | 有：仍参与计算，禁止参数/位置/邻边更改；显隐可撤销 |
+| 23 | 多选/批量节点操作 | 未实现画布节点多选与批量编辑 |
+| 24 | 画布缩放/平移 | 有：0.25–2 倍、适应、布局保存，原生指针本批未验 |
+| 25 | 自动排列 | RC6 新增：锁位避让、依赖分列、共享撤销，Core/WPF PASS |
+| 26 | 撤销/重做 | PASS WPF：共享历史，自动排列及专业组不另建历史 |
+| 27 | 树保存/复用 | 有：schema3 保存 Graph2，旧 reader 明确拒绝未知图；实际保存重开导出 PASS |
+| 28 | 跨照片复制 | PARTIAL：整体方案支持；复杂图按类别同步明确拒绝，保留原图 |
+| 29 | 节点单独预览 | PARTIAL：实际节点卡输出；未实现任意节点隔离到主画面 |
+| 30 | 当前节点前后对比 | PARTIAL：诊断输入/输出可取；尚非正式独立主画面对比入口 |
+
+## 调色工具实际情况
+
+| 工具 | 当前实际路径与缺口 |
+|---|---|
+| RAW 基础显影 | 既有高精度 RAW 引擎，非任意中间节点可重复解码 |
+| 白平衡/曝光 | 已有工具；RAW 链与显示域局部工具分开，不宣称同一物理数学 |
+| Primary/四轮 | 现有 OKLab 分区色相/强度（暗、中、高、全局）；不是标准 LGG 或 HDR 轮 |
+| Lift/Gamma/Gain、Offset、Log/HDR 分区轮 | 未形成独立参数和算法契约；不得用色阶 gamma 或现有四轮充数 |
+| RGB 曲线 | 有 RGB/R/G/B、可移动点、保形三次插值及 LUT 加速 |
+| 独立亮度曲线/五种 Hue/Luma/Sat 对曲线 | 未形成独立正式节点 |
+| Color Warper | UI 禁用说明“尚未实现”，未接实际网格计算 |
+| HSL/亮度限定器 | 独立范围页禁用；旧 ColorRange 为正负取样 OKLab 颜色编辑 |
+| 肤色 | 有色相/色度/亮度均匀化，非相机实测肤色校准 |
+| 色彩平衡 | 有既有 OKLab 分区实现，与 Primary 命名区分 |
+| 清晰度/结构/降噪/锐化 | 既有 Details；专业 RAW 局部链明确不接空间 Details |
+| 胶片模拟/参考仿色 | 既有 Film/ReferenceMatch/独立冻结即时胶片路径；新节点库不能代表全部后端准入 |
+| LUT/CST/输出变换 | 有其他既有处理及输出管理；当前可编辑图没有独立通用 LUT/CST 节点类型 |
+| 局部蒙版 | 已有精确笔迹与源坐标采样；RC6 开放受支持显示域；其他节点继续限制 |
+
+## 双模式与正式入口的关键缺口
+
+`PhotoGradePageView.R54.cs` 将 Graph2 在简易模式安全显示为 38 DIP 锁定专业组，只可显隐和整组强度，点击“专业”返回图编辑。完整 DAG 不会展平；切换工具类别仅改变展示，不能自动创建/选择节点。新 WPF 测试实际验证往返模式后整份序列化数据不变。
+
+**本批定位并修复普通 Release 原有静默功能门禁。** `LocalCompositeEditingAvailable` 先前只有 `WHOLE_APP_DIAGNOSTIC` 为 true，造成图层强度/混合/蒙版看似有入口却不改参数。RC6 在现有显示 sRGB 局部引擎中开放 BasicTone、WhiteBalance、ColorBalance、Levels、Curve、Details、SkinTone、Preset、GraphMix，保留原版数值和持久化格式；只提供已有两参考验证的五种混合。ReadOnly 仍只读、锁仍保护参数、LinearDocumentEditing 仍禁用、独立 RAW 未进入局部模式仍禁用。ReferenceMatch、ColorRange、Film、Develop 和 TransitionBlend 仍不开放新蒙版/强度，避免将全局统计/胶片等未经专门验证的组合扩张。已有历史高阶混合配方仍按原定义渲染，没有迁移。
+
+相应状态通知由预览调度改动在 `TetherReferenceModeViewModel.cs` 共同补齐。Core 算法未改；不把开放既有交互描述成新 RAW 数学、全工作空间蒙版或全精度 GPU 节点。
+
+## 本批真实验收
+
+- PASS：最终 Core 34 通过、0 失败、1 原参考语料缺显式路径跳过（35 总）。其中新增 6 项覆盖中段分支/末端修改局部失效、处理版本隔离、未知委托拒绝复用、UI 信息不失效、LRU 与借用生命周期、自动布局/保存读回逐浮点一致。保留原有全部断言。
+- PASS：5 项 WPF，包括新增共享撤销/双模式用例，原图路由、真实预览/保存/重开/PNG 导出一致、四色轮所选节点与示波取消/布局。测试使用 RC6Graph 自定义构建（无 WHOLE_APP_DIAGNOSTIC），不代表正式 Release 全仓成绩。
+- PASS 受支持编辑：解除上述有范围的门禁后，4 项旧原样用例通过，包括此前 RC5 的两项蒙版失败，以及 synthetic RAW 的局部蒙版/强度/变体/撤销/重开和 TIFF16 `MaximumError==0`。另外分进程独立重开和新支持域/锁/禁用高阶混合边界随 R53 Stage 组共 15 通过、1 显式图像夹具未配置跳过。最终收紧后再次复验：支持域/锁/RAW TIFF/保存导出 4 通过、旧两项 UI 2 通过、独立进程重开 1 通过。旧失败及首轮输出未配置失败均保留在证据，不混算为最终全仓成绩。
+- PARTIAL 视觉：实际查看生产 WPF 控件的 [专业布局](evidence/nodes/OFFSCREEN-pro-1366.png) 与 [四色轮](evidence/nodes/OFFSCREEN-wheels-1366.png)。节点在照片下方、胶片条上方，右侧参数；后者是合成图。另补有合成照片的实际节点预览见 [带照片专业图](evidence/nodes/OFFSCREEN-pro-photo-1366.png)。前者无加载照片不代表黑屏故障。均离屏测试输出，不是普通最终 EXE 实机截图或 DPI 验收。
+- 未测：新 GPU 图执行、多分支 CPU 并发、超过 800 的持久节点缓存、真实摄影大图增量的端到端收益、任意节点隔离/子图/分组。最终导出仍执行原有精度路径。
+
+原始 TRX 和日志本机保留 `artifacts/rc6/nodes/tests/`，脱敏逐项结果和哈希见 [tests.json](evidence/nodes/tests.json)。首轮失败与配置复跑分别保留，不相抵。
+
+## 新研究与复用决定
+
+[固定源码及 SHA-256](evidence/nodes/references.json) 是实际 GitHub 文件读取，不是项目名清单。公开 Resolve 20 参考手册 URL 以 HTTP HEAD 验证 200（约 209 MB），未下载运行或将其算法移入产品。
+
+| 参考 | 已核入口/技术 | 许可与局限/决策 |
+|---|---|---|
+| Blender | `node_tree_evaluator.cc`、schedule/operation；C++ 图合成 | GPL-2.0-or-later，研究依赖调度/结果生命周期；不复制或捆绑 |
+| Natron | `Engine/Node.cpp`，节点 age 进入 RAM/disk/viewer hash | GPL-2.0；参考失效语义，不引入其 Qt/OpenFX 宿主 |
+| OpenColorIO | `Processor.cpp`/`getCacheID()`；C++ CPU/GPU 色彩处理 | BSD-3-Clause；不是相机显影/DAG 编辑器；未替换已有色彩管理 |
+| OpenFX | `ofxImageEffect.h`，宿主缓存/时序与输出契约 | BSD-3-Clause；插件 API 不是现成图引擎；未新增插件执行 |
+| vkdt | `src/pipe/graph.c`；C/Vulkan 图和资源调度 | BSD-2-Clause 主许可，同时仓库有 GPL3 部件；只研究图布局/依赖，不将 Vulkan 移入 WPF |
+| darktable | `pixelpipe_cache.c`；C/OpenCL pixelpipe cache | GPL-3.0；参考缓存生命周期/失效，不移植算法 |
+| Resolve | [公开手册](https://documents.blackmagicdesign.com/UserManuals/DaVinci_Resolve_20_Reference_Manual.pdf) | 专有软件资料；只作交互逻辑参考，未宣称源码研究/相同数学 |
+
+本次适用方法均独立实现于既有 C# 架构，不增加发行许可负担。本批没有重新执行上述参考软件的数值对照，因此不能据本研究改色轮/肤色/曲线算法或作色准结论。既有合成/蒙版对照、正式交互开放范围及本批逐位回归另见 [交互开放记录](evidence/nodes/EXISTING_COMPOSITE_ENABLEMENT.md)。
+
+## 回退
+
+按对应提交逆向恢复本批缓存/排列文件即可；无数据库迁移、无配方版本改写，未触及用户图库或原片。自动排列是可撤销布局操作；节点旧保存文件继续保留原布局和像素定义。

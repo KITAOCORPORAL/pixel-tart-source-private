@@ -1,0 +1,113 @@
+{
+  "retrieved": "2026-12-14",
+  "scope": "Source review only. No external runtime or pixel algorithms introduced.",
+  "files": [
+    {
+      "repository": "blender/blender",
+      "commit": "e75512495c1979592e440f6245bfac1afcfdad0f",
+      "path": "source/blender/compositor/intern/node_tree_evaluator.cc",
+      "url": "https://github.com/blender/blender/blob/e75512495c1979592e440f6245bfac1afcfdad0f/source/blender/compositor/intern/node_tree_evaluator.cc",
+      "bytes": 25522,
+      "sha256": "45ff5841d6bfb5d48497c8a7984de45c0b78cf99d96b6054846fb886987dd90f",
+      "observations": [
+        "/* SPDX-FileCopyrightText: 2023 Blender Authors",
+        "* SPDX-License-Identifier: GPL-2.0-or-later */",
+        "#include \"COM_scheduler.hh\"",
+        "const Schedule &schedule,"
+      ]
+    },
+    {
+      "repository": "NatronGitHub/Natron",
+      "commit": "3613d3f172295981fb92f0f06ae1fae87a3f0079",
+      "path": "Engine/Node.cpp",
+      "url": "https://github.com/NatronGitHub/Natron/blob/3613d3f172295981fb92f0f06ae1fae87a3f0079/Engine/Node.cpp",
+      "bytes": 311443,
+      "sha256": "032da6a485d5ce08f272bbf1884e7c09a875220ba53cbed1ce168fb611736d8d",
+      "observations": [
+        "* along with Natron.  If not, see <http://www.gnu.org/licenses/gpl-2.0.html>",
+        "#include \"Engine/DiskCacheNode.h\"",
+        "#include \"Engine/GenericSchedulerThreadWatcher.h\"",
+        "// The age is mixed into the node hash, which keys the RAM, disk and viewer caches. The disk and viewer caches"
+      ]
+    },
+    {
+      "repository": "AcademySoftwareFoundation/OpenColorIO",
+      "commit": "056325d88424627381572baa039c297ec9411de3",
+      "path": "src/OpenColorIO/Processor.cpp",
+      "url": "https://github.com/AcademySoftwareFoundation/OpenColorIO/blob/056325d88424627381572baa039c297ec9411de3/src/OpenColorIO/Processor.cpp",
+      "bytes": 18359,
+      "sha256": "1eddd3e41e6c17169efc1eebdf8f8b7d8216375abe525f78e968d4e64b036c0f",
+      "observations": [
+        "// SPDX-License-Identifier: BSD-3-Clause",
+        "// Copyright Contributors to the OpenColorIO Project.",
+        "const char * Processor::getCacheID() const",
+        "return getImpl()->getCacheID();"
+      ]
+    },
+    {
+      "repository": "AcademySoftwareFoundation/openfx",
+      "commit": "c3471dfbc4a7bf4875076960499330321f9cf09f",
+      "path": "include/ofxImageEffect.h",
+      "url": "https://github.com/AcademySoftwareFoundation/openfx/blob/c3471dfbc4a7bf4875076960499330321f9cf09f/include/ofxImageEffect.h",
+      "bytes": 94912,
+      "sha256": "a945333491fe8e7cd40ea3aff26274a93512255461be16f4a85c509c0fe579d2",
+      "observations": [
+        "// Copyright OpenFX and contributors to the OpenFX project.",
+        "// SPDX-License-Identifier: BSD-3-Clause",
+        "However if a host caches output, any frame frame generated in random temporal order needs to be considered invalid and needs to be re-rendered when the host finally performs a firs",
+        "useful if a plugin caches analysed information about the image (for example motion vectors). The plugin can label the"
+      ]
+    },
+    {
+      "repository": "AcademySoftwareFoundation/openfx",
+      "commit": "c3471dfbc4a7bf4875076960499330321f9cf09f",
+      "path": "LICENSE.md",
+      "url": "https://github.com/AcademySoftwareFoundation/openfx/blob/c3471dfbc4a7bf4875076960499330321f9cf09f/LICENSE.md",
+      "bytes": 1532,
+      "sha256": "63b0f0533a90223e7dbe5dd50b94821b069672f91797ac03dbbad496b4ca7d9b",
+      "observations": [
+        "BSD 3-Clause License",
+        "Copyright (c) 2025, OpenFX and contributors to the OpenFX project",
+        "Redistribution and use in source and binary forms, with or without",
+        "1. Redistributions of source code must retain the above copyright notice, this"
+      ]
+    },
+    {
+      "repository": "hanatos/vkdt",
+      "commit": "7776188e1598108b7bd1b5086753ffed492b7e55",
+      "path": "src/pipe/graph.c",
+      "url": "https://github.com/hanatos/vkdt/blob/7776188e1598108b7bd1b5086753ffed492b7e55/src/pipe/graph.c",
+      "bytes": 44879,
+      "sha256": "daef93a529e506b00b3c71ae572ad3ebef8ec42c9a9345fc65fb3c3f9ecb0ff6",
+      "observations": "// TODO: cache somewhere on graph?"
+    },
+    {
+      "repository": "hanatos/vkdt",
+      "commit": "7776188e1598108b7bd1b5086753ffed492b7e55",
+      "path": "LICENCE.bsd2",
+      "url": "https://github.com/hanatos/vkdt/blob/7776188e1598108b7bd1b5086753ffed492b7e55/LICENCE.bsd2",
+      "bytes": 1269,
+      "sha256": "bded01141afbe5bcf501a7d3bb21ae4d997b0314d5bce050239439cbc47fae63",
+      "observations": [
+        "copyright 2019 johannes hanika",
+        "Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:",
+        "1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.",
+        "2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provid"
+      ]
+    },
+    {
+      "repository": "darktable-org/darktable",
+      "commit": "2799e97753b9f45ecd5904da9639b62fb203fabd",
+      "path": "src/develop/pixelpipe_cache.c",
+      "url": "https://github.com/darktable-org/darktable/blob/2799e97753b9f45ecd5904da9639b62fb203fabd/src/develop/pixelpipe_cache.c",
+      "bytes": 20863,
+      "sha256": "9257d38b8dfbafe07585571b0d7634d71a5d42577cde9f229025ee09a4c61b6e",
+      "observations": [
+        "Copyright (C) 2009-2026 darktable developers.",
+        "#include \"develop/pixelpipe_cache.h\"",
+        "gboolean dt_dev_pixelpipe_cache_init(dt_dev_pixelpipe_t *pipe,",
+        "dt_dev_pixelpipe_cache_t *cache = &pipe->cache;"
+      ]
+    }
+  ]
+}
