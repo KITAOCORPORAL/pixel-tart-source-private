@@ -2,7 +2,7 @@ using RAWSelectionAssistant.Core.Services.Projects;
 namespace RAWSelectionAssistant.ViewModels;
 public sealed partial class TetherReferenceModeViewModel
 {
-    // Numerical/reference and native acceptance are not release approval.
+    // Existing display-sRGB compositor only. Linear documents and independent RAW without local editing remain gated.
     public bool LocalCompositeEditingAvailable
     {
         get
@@ -10,14 +10,23 @@ public sealed partial class TetherReferenceModeViewModel
 #if WHOLE_APP_DIAGNOSTIC
             return true;
 #else
-            return false;
+            return !ReadOnlyTarget&&!LinearDocumentEditing&&(!IndependentRawMode||RawLocalEditing)&&SelectedAdjustmentNode is {Type:ColorStudioNodeType.BasicTone or ColorStudioNodeType.WhiteBalance or ColorStudioNodeType.ColorBalance or ColorStudioNodeType.Levels or ColorStudioNodeType.Curve or ColorStudioNodeType.Details or ColorStudioNodeType.SkinTone or ColorStudioNodeType.Preset or ColorStudioNodeType.GraphMix};
 #endif
         }
     }
 
     public double SelectedLayerOpacity{get=>SelectedAdjustmentNode?.Opacity??1;set{if(!LocalCompositeEditingAvailable||!double.IsFinite(value))return;if(SelectedAdjustmentNode is {} node)ChangeStack(nodes=>nodes.Select(n=>n.Id==node.Id?n with{CompositeVersion=Math.Max(1,n.CompositeVersion),Opacity=Math.Clamp(value,0,1)}:n).ToArray());OnPropertyChanged();}}
     public StudioLayerBlend SelectedLayerBlend{get=>SelectedAdjustmentNode?.Blend??StudioLayerBlend.Normal;set{if(!LocalCompositeEditingAvailable||!LayerBlendModes.Contains(value))return;if(SelectedAdjustmentNode is {} node)ChangeStack(nodes=>nodes.Select(n=>n.Id==node.Id?n with{CompositeVersion=(int)value>=3?2:Math.Max(1,n.CompositeVersion),Blend=value}:n).ToArray());OnPropertyChanged();}}
-    public IReadOnlyList<StudioLayerBlend> LayerBlendModes=>SelectedAdjustmentNode?.Type==ColorStudioNodeType.GraphMix?[StudioLayerBlend.Normal,StudioLayerBlend.Multiply,StudioLayerBlend.Screen,StudioLayerBlend.Darken,StudioLayerBlend.Lighten]:[StudioLayerBlend.Normal,StudioLayerBlend.Multiply,StudioLayerBlend.Screen,StudioLayerBlend.Darken,StudioLayerBlend.Lighten,StudioLayerBlend.Overlay,StudioLayerBlend.SoftLight,StudioLayerBlend.Color,StudioLayerBlend.Luminosity];
+    public IReadOnlyList<StudioLayerBlend> LayerBlendModes
+    {
+        get
+        {
+#if WHOLE_APP_DIAGNOSTIC
+            if(SelectedAdjustmentNode?.Type!=ColorStudioNodeType.GraphMix)return [StudioLayerBlend.Normal,StudioLayerBlend.Multiply,StudioLayerBlend.Screen,StudioLayerBlend.Darken,StudioLayerBlend.Lighten,StudioLayerBlend.Overlay,StudioLayerBlend.SoftLight,StudioLayerBlend.Color,StudioLayerBlend.Luminosity];
+#endif
+            return [StudioLayerBlend.Normal,StudioLayerBlend.Multiply,StudioLayerBlend.Screen,StudioLayerBlend.Darken,StudioLayerBlend.Lighten];
+        }
+    }
     public void AddMaskStroke(StudioMaskStroke stroke)
     {
         if(!LocalCompositeEditingAvailable)return;
@@ -54,7 +63,7 @@ public sealed partial class TetherReferenceModeViewModel
         if (mask.Strokes.Count >= 2000 || mask.Strokes.Sum(s => s.Points.Count) + stroke.Points.Count > 100000)
         {
             StatusText = "蒙版已达到 2,000 笔或 100,000 点限制，本笔未应用。";
-            return false;
+            return !ReadOnlyTarget&&!LinearDocumentEditing&&(!IndependentRawMode||RawLocalEditing)&&SelectedAdjustmentNode is {Type:ColorStudioNodeType.BasicTone or ColorStudioNodeType.WhiteBalance or ColorStudioNodeType.ColorBalance or ColorStudioNodeType.Levels or ColorStudioNodeType.Curve or ColorStudioNodeType.Details or ColorStudioNodeType.SkinTone or ColorStudioNodeType.Preset or ColorStudioNodeType.GraphMix};
         }
         var changed = mask with { Strokes = mask.Strokes.Append(stroke.Freeze()).ToArray() };
         ChangeStack(nodes => nodes.Select(n => n.Id == selected.Id
