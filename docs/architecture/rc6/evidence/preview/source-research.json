@@ -1,0 +1,54 @@
+[
+  {
+    "path": "rtgui/previewloader.cc",
+    "commit": "ed85e6628fdc7a7ef305cb8c32c7075f70111abf",
+    "repo": "RawTherapee/RawTherapee",
+    "sha256": "b15ffb84f5457f777123c1156511d5dd2f77b842dbce20a5740e3c3ce31333e3"
+  },
+  {
+    "path": "rtgui/cachemanager.cc",
+    "commit": "ed85e6628fdc7a7ef305cb8c32c7075f70111abf",
+    "repo": "RawTherapee/RawTherapee",
+    "sha256": "92a26a966aea0d9db91d309629d3b2104a991b1715c3013a4a65e7d249b9dfe4"
+  },
+  {
+    "path": "src-tauri/src/render/preview_worker.rs",
+    "commit": "27cb481eb5fdc8e99f86c9143acffb6ed5a00182",
+    "repo": "CyberTimon/RapidRAW",
+    "sha256": "ca1c4932bb8c4f54bfe5e6190af0bffcd640b504664a5c7eb3743787a697ee37"
+  },
+  {
+    "path": "src/utils/ImageLRUCache.ts",
+    "commit": "27cb481eb5fdc8e99f86c9143acffb6ed5a00182",
+    "repo": "CyberTimon/RapidRAW",
+    "sha256": "a7d006c6aaca1ab2724afa0a95c2e8730883f0c316da6e08d9771c27c9b85aa2"
+  },
+  {
+    "commit": "2799e97753b9f45ecd5904da9639b62fb203fabd",
+    "path": "src/common/mipmap_cache.c",
+    "repo": "darktable-org/darktable",
+    "sha256": "ce7b93e07a80ea0fa1b24808c4eea2ac36ecfa8f53678a14c7ed1dff30a3037f",
+    "license": "GPL-3.0"
+  },
+  {
+    "commit": "33d0457e20adda97c003f3dee652a1749406ff9f",
+    "path": "core/libs/threadimageio/preview/previewloadthread.cpp",
+    "repo": "KDE/digikam",
+    "sha256": "d075bb306986f9138d28bd3a1c7fe6f5e2530e37f11a30f49bac72868e7ddb01",
+    "license": "GPL-2.0"
+  },
+  {
+    "commit": "a006f6a107bffb6ed36ae187ebc57b16c0b55094",
+    "path": "libvips/iofuncs/cache.c",
+    "repo": "libvips/libvips",
+    "sha256": "89600d99ad56eea558d868098502a70c04a8626526a963111c33fe9fbe31d45f",
+    "license": "LGPL-2.1"
+  },
+  {
+    "commit": "1300aebcf85c0f34399fab6e69a3483cddd00643",
+    "path": "src/Microsoft.DotNet.Wpf/src/PresentationCore/System/Windows/Media/Imaging/BitmapImage.cs",
+    "repo": "dotnet/wpf",
+    "sha256": "51adedc9eea1d5486066feaec775d52c2889a42518e09b13ad4fccf5b7440345",
+    "license": "MIT"
+  }
+]
