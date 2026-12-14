@@ -59,6 +59,35 @@ public sealed class CaptureReviewTests
     }
 
     [TestMethod]
+    public async Task StudioHandoffRequiresTheSameProjectMountedLibraryAssetAndOriginalBytes()
+    {
+        using var s = new Scene(); await s.Initialize();
+        var photo = await s.Add("A/FRAME.jpg");
+        var waiting = (await s.Read()).Photos.Single();
+        await Assert.ThrowsAsync<InvalidDataException>(() => s.Review.ResolveForStudioAsync(s.Project.Id, waiting));
+        var live = s.Library = await new AssetLibraryContainerService().CreateAsync(s.Files.Combine("live.ptlibrary"), "Live");
+        Assert.IsNull(await s.Review.RetryAsync(s.Project.Id, photo.Id, live.LibraryId));
+        var row = (await s.Read()).Photos.Single();
+        var resolved = await s.Review.ResolveForStudioAsync(s.Project.Id, row);
+        Assert.AreEqual(row.AssetId, resolved.AssetId);
+        Assert.AreEqual(live.LibraryId, resolved.LibraryId);
+        Assert.AreEqual(photo.SourcePath, resolved.ResolvedPath);
+        Assert.AreEqual((await s.Bridge.GetLinkAsync(photo.Id, live.LibraryId))!.SourceContentHash, resolved.ActualContentHash);
+        await Assert.ThrowsAsync<InvalidDataException>(() => s.Review.ResolveForStudioAsync(Guid.NewGuid(), row));
+        await Assert.ThrowsAsync<InvalidDataException>(() => s.Review.ResolveForStudioAsync(s.Project.Id, row with { AssetId = Guid.NewGuid() }));
+        s.Library = null;
+        await Assert.ThrowsAsync<InvalidDataException>(() => s.Review.ResolveForStudioAsync(s.Project.Id, row));
+        s.Library = await new AssetLibraryContainerService().CreateAsync(s.Files.Combine("other.ptlibrary"), "Other");
+        await Assert.ThrowsAsync<InvalidDataException>(() => s.Review.ResolveForStudioAsync(s.Project.Id, row));
+        s.Library = live;
+        File.WriteAllBytes(photo.SourcePath, [3, 2, 1]);
+        await Assert.ThrowsAsync<InvalidDataException>(() => s.Review.ResolveForStudioAsync(s.Project.Id, row));
+        File.WriteAllBytes(photo.SourcePath, [1, 2, 3]);
+        Assert.AreEqual(resolved, await s.Review.ResolveForStudioAsync(s.Project.Id, row));
+        Assert.AreEqual(1, (await s.Read()).Filed);
+    }
+
+    [TestMethod]
     public async Task ReconciliationRetriesOnlyThisSessionAndMountedLibraryOnce()
     {
         using var s = new Scene(); await s.Initialize();

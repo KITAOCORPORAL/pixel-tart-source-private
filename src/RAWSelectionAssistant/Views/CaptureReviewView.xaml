@@ -75,8 +75,13 @@
                                 </Style>
                             </Button.Style>
                         </Button>
-                        <Button Content="重试此张入库" HorizontalAlignment="Left" Command="{Binding Retry}" Style="{StaticResource PrimaryButton}" Margin="0,10,0,0"
-                                AutomationProperties.AutomationId="CaptureReviewRetry"/>
+                        <WrapPanel Margin="0,10,0,0">
+                            <Button Content="在暗室打开" Command="{Binding OpenStudio}" Style="{StaticResource PrimaryButton}" Margin="0,0,10,4"
+                                    ToolTip="打开收片时的图库，选择一张已入库照片" ToolTipService.ShowOnDisabled="True"
+                                    AutomationProperties.AutomationId="CaptureReviewStudio"/>
+                            <Button Content="重试此张入库" Command="{Binding Retry}" Style="{StaticResource SecondaryButton}" Margin="0,0,0,4"
+                                    AutomationProperties.AutomationId="CaptureReviewRetry"/>
+                        </WrapPanel>
                         <Expander Header="查看来源记录" Margin="0,12,0,0"><TextBox Text="{Binding Selected.Trace, Mode=OneWay}" IsReadOnly="True" BorderThickness="0"
                                   FontSize="{DynamicResource SecondaryFontSize}" TextWrapping="Wrap" Background="Transparent"/></Expander>
                     </StackPanel>

@@ -139,6 +139,33 @@ public sealed class CaptureReviewService(IdentityBridgeRepository bridge, ITethe
         return asset;
     }
 
+    // A row on screen may predate a library switch, archive or a retry. Resolve the
+    // committed link afresh, never substitute a file with the same name or another library.
+    public async Task<AssetResolutionResult> ResolveForStudioAsync(Guid project, CapturePhoto row, CancellationToken token = default)
+    {
+        if (row.Receipt.ProjectId != project || row.Progress != CaptureProgress.Filed ||
+            row.LibraryId is not Guid libraryId || row.AssetId is not Guid assetId)
+            throw new InvalidDataException("请在当前项目选择已入库的照片。");
+        var receipt = await CheckedAssetAsync(project, row.Receipt.Id, token).ConfigureAwait(false);
+        var library = await currentLibrary(token).ConfigureAwait(false);
+        if (library is null || library.LibraryId != libraryId || !File.Exists(library.DatabasePath))
+            throw new InvalidDataException("请重新打开收片时的图库。");
+        var link = await bridge.GetLinkAsync(receipt.Id, libraryId, token).ConfigureAwait(false);
+        if (receipt.SessionId != row.Receipt.SessionId || link is not { State: IdentityBridgeState.Ready, SourceContentHash.Length: 64 } ||
+            link.AssetId != assetId || await bridge.IsBoundElsewhereAsync(receipt.Id, libraryId, token).ConfigureAwait(false))
+            throw new InvalidDataException("入库记录与当前照片不一致，请刷新后核对来源。");
+        await using var repository = new SqliteAssetLibraryRepository(library.DatabasePath);
+        var result = await new AssetLibraryIdentityResolver(library, repository)
+            .ResolveLocalAsync(new(libraryId, assetId, link.SourceContentHash), token).ConfigureAwait(false);
+        if (result.Status != AssetResolutionStatus.Available || result.ResolvedPath is null ||
+            !string.Equals(result.ActualContentHash, link.SourceContentHash, StringComparison.OrdinalIgnoreCase))
+            throw new InvalidDataException(result.Message ?? "原片不可用或内容已经改变。");
+        if (await handoff.ResolveLinkAsync(receipt.Id, token).ConfigureAwait(false) != link ||
+            !await bridge.IsEditableCaptureAsync(project, receipt.Id, token).ConfigureAwait(false))
+            throw new InvalidDataException("核验期间图库、收片或项目已改变，请刷新后重试。");
+        return result;
+    }
+
     public async Task AssignAsync(Guid project, CapturePhoto receipt, Guid shot, CancellationToken token = default)
     {
         var photo = await CheckedAssetAsync(project, receipt.Receipt.Id, token).ConfigureAwait(false);
