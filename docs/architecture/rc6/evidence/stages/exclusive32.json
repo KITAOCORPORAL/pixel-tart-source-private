@@ -1,0 +1,397 @@
+{
+  "scope": "Final packaged exclusive 32-key case only; no rerun, paths, pixels or other-case trace",
+  "sourceCommit": "d682de87f7ec42b19043eabb75cc80a892d57f9e",
+  "frequency": 10000000,
+  "clock": "QPC; retained WPF drawing observer, not monitor scanout",
+  "rows": [
+    {
+      "key": 1,
+      "expected": "A",
+      "observed": "A",
+      "drawCount": 1,
+      "inputToRetainedDrawingMs": 96.7446,
+      "nextInputSpacingMs": 124.5565,
+      "controlLookupAndInvokeMs": 44.6488,
+      "width": 1600,
+      "height": 1075
+    },
+    {
+      "key": 2,
+      "expected": "B",
+      "observed": "B",
+      "drawCount": 1,
+      "inputToRetainedDrawingMs": 68.6098,
+      "nextInputSpacingMs": 126.6623,
+      "controlLookupAndInvokeMs": 47.5317,
+      "width": 1600,
+      "height": 1067
+    },
+    {
+      "key": 3,
+      "expected": "A",
+      "observed": "A",
+      "drawCount": 1,
+      "inputToRetainedDrawingMs": 57.5778,
+      "nextInputSpacingMs": 124.5108,
+      "controlLookupAndInvokeMs": 46.6241,
+      "width": 1600,
+      "height": 1075
+    },
+    {
+      "key": 4,
+      "expected": "B",
+      "observed": "B",
+      "drawCount": 1,
+      "inputToRetainedDrawingMs": 70.7348,
+      "nextInputSpacingMs": 125.8155,
+      "controlLookupAndInvokeMs": 47.0229,
+      "width": 1600,
+      "height": 1067
+    },
+    {
+      "key": 5,
+      "expected": "A",
+      "observed": "A",
+      "drawCount": 1,
+      "inputToRetainedDrawingMs": 67.57,
+      "nextInputSpacingMs": 126.0288,
+      "controlLookupAndInvokeMs": 47.0828,
+      "width": 1600,
+      "height": 1075
+    },
+    {
+      "key": 6,
+      "expected": "B",
+      "observed": "B",
+      "drawCount": 1,
+      "inputToRetainedDrawingMs": 56.0276,
+      "nextInputSpacingMs": 126.2332,
+      "controlLookupAndInvokeMs": 47.5404,
+      "width": 1600,
+      "height": 1067
+    },
+    {
+      "key": 7,
+      "expected": "A",
+      "observed": "A",
+      "drawCount": 1,
+      "inputToRetainedDrawingMs": 70.1873,
+      "nextInputSpacingMs": 125.9858,
+      "controlLookupAndInvokeMs": 47.9088,
+      "width": 1600,
+      "height": 1075
+    },
+    {
+      "key": 8,
+      "expected": "B",
+      "observed": "B",
+      "drawCount": 1,
+      "inputToRetainedDrawingMs": 63.6753,
+      "nextInputSpacingMs": 125.3161,
+      "controlLookupAndInvokeMs": 46.108,
+      "width": 1600,
+      "height": 1067
+    },
+    {
+      "key": 9,
+      "expected": "A",
+      "observed": "A",
+      "drawCount": 1,
+      "inputToRetainedDrawingMs": 56.7872,
+      "nextInputSpacingMs": 126.5574,
+      "controlLookupAndInvokeMs": 47.4997,
+      "width": 1600,
+      "height": 1075
+    },
+    {
+      "key": 10,
+      "expected": "B",
+      "observed": "B",
+      "drawCount": 1,
+      "inputToRetainedDrawingMs": 55.0232,
+      "nextInputSpacingMs": 125.5513,
+      "controlLookupAndInvokeMs": 46.498,
+      "width": 1600,
+      "height": 1067
+    },
+    {
+      "key": 11,
+      "expected": "A",
+      "observed": "A",
+      "drawCount": 1,
+      "inputToRetainedDrawingMs": 58.5709,
+      "nextInputSpacingMs": 125.9178,
+      "controlLookupAndInvokeMs": 46.6954,
+      "width": 1600,
+      "height": 1075
+    },
+    {
+      "key": 12,
+      "expected": "B",
+      "observed": "B",
+      "drawCount": 1,
+      "inputToRetainedDrawingMs": 52.8876,
+      "nextInputSpacingMs": 125.0023,
+      "controlLookupAndInvokeMs": 46.7302,
+      "width": 1600,
+      "height": 1067
+    },
+    {
+      "key": 13,
+      "expected": "A",
+      "observed": "A",
+      "drawCount": 1,
+      "inputToRetainedDrawingMs": 59.8418,
+      "nextInputSpacingMs": 124.0424,
+      "controlLookupAndInvokeMs": 47.522,
+      "width": 1600,
+      "height": 1075
+    },
+    {
+      "key": 14,
+      "expected": "B",
+      "observed": "B",
+      "drawCount": 1,
+      "inputToRetainedDrawingMs": 62.3545,
+      "nextInputSpacingMs": 126.3345,
+      "controlLookupAndInvokeMs": 46.5341,
+      "width": 1600,
+      "height": 1067
+    },
+    {
+      "key": 15,
+      "expected": "A",
+      "observed": "A",
+      "drawCount": 1,
+      "inputToRetainedDrawingMs": 50.7749,
+      "nextInputSpacingMs": 265.902,
+      "controlLookupAndInvokeMs": 46.5661,
+      "width": 1600,
+      "height": 1075
+    },
+    {
+      "key": 16,
+      "expected": "B",
+      "observed": "B",
+      "drawCount": 1,
+      "inputToRetainedDrawingMs": 63.901,
+      "nextInputSpacingMs": 123.4546,
+      "controlLookupAndInvokeMs": 45.4225,
+      "width": 1600,
+      "height": 1067
+    },
+    {
+      "key": 17,
+      "expected": "A",
+      "observed": "A",
+      "drawCount": 1,
+      "inputToRetainedDrawingMs": 54.2543,
+      "nextInputSpacingMs": 126.1413,
+      "controlLookupAndInvokeMs": 47.6403,
+      "width": 1600,
+      "height": 1075
+    },
+    {
+      "key": 18,
+      "expected": "B",
+      "observed": "B",
+      "drawCount": 1,
+      "inputToRetainedDrawingMs": 62.7224,
+      "nextInputSpacingMs": 124.6567,
+      "controlLookupAndInvokeMs": 46.4869,
+      "width": 1600,
+      "height": 1067
+    },
+    {
+      "key": 19,
+      "expected": "A",
+      "observed": "A",
+      "drawCount": 1,
+      "inputToRetainedDrawingMs": 56.8076,
+      "nextInputSpacingMs": 125.5783,
+      "controlLookupAndInvokeMs": 47.5451,
+      "width": 1600,
+      "height": 1075
+    },
+    {
+      "key": 20,
+      "expected": "B",
+      "observed": "B",
+      "drawCount": 1,
+      "inputToRetainedDrawingMs": 67.1646,
+      "nextInputSpacingMs": 125.6873,
+      "controlLookupAndInvokeMs": 48.0569,
+      "width": 1600,
+      "height": 1067
+    },
+    {
+      "key": 21,
+      "expected": "A",
+      "observed": "A",
+      "drawCount": 1,
+      "inputToRetainedDrawingMs": 57.7582,
+      "nextInputSpacingMs": 127.3776,
+      "controlLookupAndInvokeMs": 47.691,
+      "width": 1600,
+      "height": 1075
+    },
+    {
+      "key": 22,
+      "expected": "B",
+      "observed": "B",
+      "drawCount": 1,
+      "inputToRetainedDrawingMs": 68.0114,
+      "nextInputSpacingMs": 125.8186,
+      "controlLookupAndInvokeMs": 47.64,
+      "width": 1600,
+      "height": 1067
+    },
+    {
+      "key": 23,
+      "expected": "A",
+      "observed": "A",
+      "drawCount": 1,
+      "inputToRetainedDrawingMs": 53.2001,
+      "nextInputSpacingMs": 127.0013,
+      "controlLookupAndInvokeMs": 47.6825,
+      "width": 1600,
+      "height": 1075
+    },
+    {
+      "key": 24,
+      "expected": "B",
+      "observed": "B",
+      "drawCount": 1,
+      "inputToRetainedDrawingMs": 63.5062,
+      "nextInputSpacingMs": 127.5661,
+      "controlLookupAndInvokeMs": 48.0444,
+      "width": 1600,
+      "height": 1067
+    },
+    {
+      "key": 25,
+      "expected": "A",
+      "observed": "A",
+      "drawCount": 1,
+      "inputToRetainedDrawingMs": 54.7169,
+      "nextInputSpacingMs": 126.0933,
+      "controlLookupAndInvokeMs": 47.0361,
+      "width": 1600,
+      "height": 1075
+    },
+    {
+      "key": 26,
+      "expected": "B",
+      "observed": "B",
+      "drawCount": 1,
+      "inputToRetainedDrawingMs": 53.9232,
+      "nextInputSpacingMs": 125.6147,
+      "controlLookupAndInvokeMs": 47.4436,
+      "width": 1600,
+      "height": 1067
+    },
+    {
+      "key": 27,
+      "expected": "A",
+      "observed": "A",
+      "drawCount": 1,
+      "inputToRetainedDrawingMs": 60.9391,
+      "nextInputSpacingMs": 126.4209,
+      "controlLookupAndInvokeMs": 47.451,
+      "width": 1600,
+      "height": 1075
+    },
+    {
+      "key": 28,
+      "expected": "B",
+      "observed": "B",
+      "drawCount": 1,
+      "inputToRetainedDrawingMs": 54.8722,
+      "nextInputSpacingMs": 125.6541,
+      "controlLookupAndInvokeMs": 47.5874,
+      "width": 1600,
+      "height": 1067
+    },
+    {
+      "key": 29,
+      "expected": "A",
+      "observed": "A",
+      "drawCount": 1,
+      "inputToRetainedDrawingMs": 67.6103,
+      "nextInputSpacingMs": 121.9931,
+      "controlLookupAndInvokeMs": 45.5294,
+      "width": 1600,
+      "height": 1075
+    },
+    {
+      "key": 30,
+      "expected": "B",
+      "observed": "B",
+      "drawCount": 1,
+      "inputToRetainedDrawingMs": 53.7449,
+      "nextInputSpacingMs": 124.031,
+      "controlLookupAndInvokeMs": 46.3169,
+      "width": 1600,
+      "height": 1067
+    },
+    {
+      "key": 31,
+      "expected": "A",
+      "observed": "A",
+      "drawCount": 1,
+      "inputToRetainedDrawingMs": 58.0603,
+      "nextInputSpacingMs": 124.354,
+      "controlLookupAndInvokeMs": 46.8531,
+      "width": 1600,
+      "height": 1075
+    },
+    {
+      "key": 32,
+      "expected": "B",
+      "observed": "B",
+      "drawCount": 1,
+      "inputToRetainedDrawingMs": 53.4232,
+      "nextInputSpacingMs": null,
+      "controlLookupAndInvokeMs": 47.3558,
+      "width": 1600,
+      "height": 1067
+    }
+  ],
+  "inputToDrawing": {
+    "n": 32,
+    "p50": 58.3156,
+    "p95": 70.7348,
+    "maximum": 96.7446
+  },
+  "spacing": {
+    "n": 31,
+    "p50": 125.8155,
+    "p95": 127.5661,
+    "maximum": 265.902
+  },
+  "control": {
+    "n": 32,
+    "p50": 47.219300000000004,
+    "p95": 48.0444,
+    "maximum": 48.0569
+  },
+  "previewTraceFiles": 0,
+  "stageDurationsAvailable": false,
+  "missingStages": [
+    "UI input handler",
+    "identity change",
+    "memory cache",
+    "disk cache",
+    "source/proxy read",
+    "decode",
+    "color preview",
+    "BitmapSource creation",
+    "Dispatcher submit",
+    "render thread/display scanout"
+  ],
+  "sourceLogs": {
+    "arrows.json": "be8156615ef78c7469e525a95c20b0a31e3f6afeca68f18bb0d915b6dddb33ac",
+    "drawing.jsonl": "61902946fff0b8b455d1622e0d5f0bd17a01f3ff7b225d16584bb72a4f11acd3",
+    "arrows-launch.json": "54056c6880b18b3a75b6c9df1aa7a50347582ba919270dd379a52de32c9e69cb"
+  }
+}
