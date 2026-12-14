@@ -72,7 +72,8 @@ public sealed class FileOperationExecutor(
             }
             var destinationHash = await VerifiedFilePublication.CopyAsync(item.SourcePath, destination,
                 verification, verifyHash, sourceHash, originalSize, originalModified, cancellationToken,
-                !move && !string.IsNullOrEmpty(item.OptionalSourceHash) ? Observe : null).ConfigureAwait(false);
+                !move && !string.IsNullOrEmpty(item.OptionalSourceHash) ? Observe : null,
+                () => evidence).ConfigureAwait(false);
             // Commit one verified output at a time. A late cancellation must never
             // delete the last copy, or interrupt its undo and completion records.
             committed = true;
@@ -273,7 +274,8 @@ internal static class VerifiedFilePublication
     public static async Task<string> CopyAsync(string sourcePath, string destinationPath,
         IFileVerificationService verification, bool verifyHash, string? expectedHash,
         long? expectedSize, DateTime? expectedModifiedUtc, CancellationToken token,
-        Func<string, string?, string?, string?, string, Task>? observe = null)
+        Func<string, string?, string?, string?, string, Task>? observe = null,
+        Func<FilePublicationEvidence?>? ownership = null)
     {
         var directory = Path.GetDirectoryName(Path.GetFullPath(destinationPath))!;
         var temporary = Path.Combine(directory, $".gj-{Guid.NewGuid():N}.tmp");
@@ -311,7 +313,11 @@ internal static class VerifiedFilePublication
         }
         finally
         {
-            if (owned) File.Delete(temporary);
+            if (owned)
+            {
+                if (ownership?.Invoke() is { HasOwnership: true } evidence) FilePublicationEvidence.DeleteTemporary(evidence);
+                else File.Delete(temporary);
+            }
         }
     }
 

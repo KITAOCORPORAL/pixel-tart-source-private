@@ -129,6 +129,30 @@ public sealed class FilePublicationSafetyTests
     }
 
     [TestMethod]
+    public async Task ReplacedTemporaryPath_IsNeverDeletedByOwnedCleanup()
+    {
+        var plan = await Plan(FileOperationType.Copy);
+        var original = plan.Items[0];
+        var item = original with { OptionalSourceHash = await _verification.ComputeSha256Async(original.SourcePath) };
+        string? temporary = null;
+        var probe = new OnVerify(_verification, () =>
+        {
+            temporary = Directory.GetFiles(plan.DestinationRoot, ".gj-*.tmp").Single();
+            File.Move(temporary, temporary + ".original");
+            File.WriteAllBytes(temporary, [21, 22, 23]);
+            throw new InvalidDataException("Isolated temporary path replaced");
+        });
+        var result = await new FileOperationExecutor(new FileOperationValidator(), probe, _journal, _db).ExecuteAsync(plan with { Items = [item] });
+        Assert.AreEqual(1, result.Summary.Failed);
+        Assert.IsNotNull(temporary);
+        CollectionAssert.AreEqual(new byte[] { 21, 22, 23 }, File.ReadAllBytes(temporary));
+        CollectionAssert.AreEqual(Content, File.ReadAllBytes(temporary + ".original"));
+        Assert.IsFalse(File.Exists(item.DestinationPath));
+        CollectionAssert.AreEqual(Content, File.ReadAllBytes(item.SourcePath));
+        Assert.IsEmpty(await _journal.ListAsync(plan.TaskId));
+    }
+
+    [TestMethod]
     public async Task CancelRestoringMoveCanRetryWithoutAConflictOrPartialOriginal()
     {
         var plan = await Plan(FileOperationType.Move);

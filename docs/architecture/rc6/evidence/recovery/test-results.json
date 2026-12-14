@@ -1,220 +1,225 @@
 {
+  "counters": [],
   "tests": [
     {
       "outcome": "Passed",
-      "name": "Validator_ReportsLockedFile",
-      "duration": "00:00:00.0074841"
-    },
-    {
-      "outcome": "Passed",
-      "name": "UndoCopy_DeletesOnlyTaskCreatedUnchangedOutput",
-      "duration": "00:00:00.4859476"
-    },
-    {
-      "outcome": "Passed",
-      "name": "Executor_MoveDeletesSourceOnlyAfterVerification",
-      "duration": "00:00:00.7642424"
-    },
-    {
-      "outcome": "Passed",
-      "name": "AbandonInterruptedTask_PreservesFilesAndCancelsRecord",
-      "duration": "00:00:00.4281710"
-    },
-    {
-      "outcome": "Passed",
-      "name": "UndoMove_RestoresOriginalWithoutOverwrite",
-      "duration": "00:00:00.4551573"
-    },
-    {
-      "outcome": "Passed",
-      "name": "CancellationDuringJournalPreservesCommittedFileAndStopsBeforeNext (Copy)",
-      "duration": "00:00:00.9612344"
-    },
-    {
-      "outcome": "Passed",
-      "name": "Validator_ReportsMissingSource",
-      "duration": "00:00:00.0051396"
-    },
-    {
-      "outcome": "Passed",
-      "name": "PublishedBeforeCompletion_RepairsJournalAndContinuesIdempotently (False)",
-      "duration": "00:00:02.1586205"
-    },
-    {
-      "outcome": "Passed",
-      "name": "MissingOwnershipOrReplacedIdentity_RequiresManualReview (\"source-replaced\")",
-      "duration": "00:00:01.3753697"
-    },
-    {
-      "outcome": "Passed",
-      "name": "Validator_BlocksDestinationInsideSource",
-      "duration": "00:00:00.0073597"
-    },
-    {
-      "outcome": "Passed",
-      "name": "MissingOwnershipOrReplacedIdentity_RequiresManualReview (\"completed-replaced\")",
-      "duration": "00:00:01.9097581"
-    },
-    {
-      "outcome": "Passed",
-      "name": "CancelDuringVerificationNeverExposesTheFinalNameAndLeavesNoTemporaryFile",
-      "duration": "00:00:01.9454574"
-    },
-    {
-      "outcome": "Passed",
-      "name": "Executor_PartialCompletionPreservesSuccessfulItems",
-      "duration": "00:00:00.4039544"
-    },
-    {
-      "outcome": "Passed",
-      "name": "Reopen_OnlyFillsMissingFiles_WithoutOriginalDelegate (3,False)",
-      "duration": "00:00:02.2020530"
-    },
-    {
-      "outcome": "Passed",
-      "name": "Validator_BlocksSameSourceAndDestination",
-      "duration": "00:00:00.0234871"
-    },
-    {
-      "outcome": "Passed",
-      "name": "Executor_DoesNotOverwriteExistingFile",
-      "duration": "00:00:00.7611513"
-    },
-    {
-      "outcome": "Passed",
-      "name": "PublishedBeforeCompletion_RepairsJournalAndContinuesIdempotently (True)",
-      "duration": "00:00:02.2267597"
-    },
-    {
-      "outcome": "Passed",
-      "name": "CompetingDestinationCreatedDuringVerificationIsNotRemovedOrOverwritten",
-      "duration": "00:00:01.6752220"
-    },
-    {
-      "outcome": "Passed",
-      "name": "JournalFailureLeavesBothVerifiedCopiesAndNeverDeletesOriginal",
-      "duration": "00:00:01.9001377"
-    },
-    {
-      "outcome": "Passed",
-      "name": "UndoMove_RejectsWhenOriginalPathNowOccupied",
-      "duration": "00:00:00.5168667"
-    },
-    {
-      "outcome": "Passed",
-      "name": "Planner_PreservesRelativeFolders",
-      "duration": "00:00:00.0155656"
-    },
-    {
-      "outcome": "Passed",
-      "name": "Retry_RejectsConflictsBeforeAnyAdditionalWrite (\"broken\")",
-      "duration": "00:00:02.0616396"
-    },
-    {
-      "outcome": "Passed",
-      "name": "CancelRestoringMoveCanRetryWithoutAConflictOrPartialOriginal",
-      "duration": "00:00:02.0162485"
-    },
-    {
-      "outcome": "Passed",
-      "name": "Executor_CopiesWithCreateNewAndHash",
-      "duration": "00:00:00.7635600"
-    },
-    {
-      "outcome": "Passed",
-      "name": "IdenticalForeignFile_NeverAdoptedOrDeleted (False)",
-      "duration": "00:00:02.0716058"
-    },
-    {
-      "outcome": "Passed",
-      "name": "RollbackSafeOutputs_UsesUndoJournalPreconditions",
-      "duration": "00:00:00.5217616"
-    },
-    {
-      "outcome": "Passed",
-      "name": "CancellationDuringJournalPreservesCommittedFileAndStopsBeforeNext (Move)",
-      "duration": "00:00:01.2148412"
-    },
-    {
-      "outcome": "Passed",
-      "name": "Retry_RejectsConflictsBeforeAnyAdditionalWrite (\"completed\")",
-      "duration": "00:00:02.0346539"
-    },
-    {
-      "outcome": "Passed",
-      "name": "InterruptedCopy_ContinuesOnlyPendingItems",
-      "duration": "00:00:00.6552627"
-    },
-    {
-      "outcome": "Passed",
       "name": "Executor_CancellationDoesNotDeleteSource",
-      "duration": "00:00:00.4125510"
-    },
-    {
-      "outcome": "Passed",
-      "name": "MissingOwnershipOrReplacedIdentity_RequiresManualReview (\"stamp\")",
-      "duration": "00:00:01.5335922"
-    },
-    {
-      "outcome": "Passed",
-      "name": "Reopen_OnlyFillsMissingFiles_WithoutOriginalDelegate (1,True)",
-      "duration": "00:00:02.1722173"
-    },
-    {
-      "outcome": "Passed",
-      "name": "SameSession_RetryUsesOriginalNumberingAndNeverInvokesCancelledCallback",
-      "duration": "00:00:02.1854357"
-    },
-    {
-      "outcome": "Passed",
-      "name": "Planner_DefaultsToCopyAndAutoNumber",
-      "duration": "00:00:00.0101637"
-    },
-    {
-      "outcome": "Passed",
-      "name": "DiskFullDuringVerifiedCopy_KeepsSourcesAndDoesNotPublish",
-      "duration": "00:00:02.1514773"
-    },
-    {
-      "outcome": "Passed",
-      "name": "Retry_RejectsConflictsBeforeAnyAdditionalWrite (\"source\")",
-      "duration": "00:00:02.0907564"
+      "duration": "00:00:00.4662073"
     },
     {
       "outcome": "Passed",
       "name": "Retry_RejectsConflictsBeforeAnyAdditionalWrite (\"foreign\")",
-      "duration": "00:00:02.1507377"
+      "duration": "00:00:02.2198554"
     },
     {
       "outcome": "Passed",
-      "name": "Retry_RejectsConflictsBeforeAnyAdditionalWrite (\"escape\")",
-      "duration": "00:00:02.1004750"
+      "name": "CancellationDuringJournalPreservesCommittedFileAndStopsBeforeNext (Copy)",
+      "duration": "00:00:01.8807642"
     },
     {
       "outcome": "Passed",
       "name": "UndoCopy_RejectsUserModifiedOutput",
-      "duration": "00:00:00.4475240"
-    },
-    {
-      "outcome": "Passed",
-      "name": "Retry_RejectsConflictsBeforeAnyAdditionalWrite (\"move\")",
-      "duration": "00:00:02.1385330"
-    },
-    {
-      "outcome": "Passed",
-      "name": "Reopen_OnlyFillsMissingFiles_WithoutOriginalDelegate (1,False)",
-      "duration": "00:00:02.2111397"
-    },
-    {
-      "outcome": "Passed",
-      "name": "InterruptedMove_RequiresExplicitHighRiskConfirmation",
-      "duration": "00:00:00.5885278"
+      "duration": "00:00:00.7081573"
     },
     {
       "outcome": "Passed",
       "name": "IdenticalForeignFile_NeverAdoptedOrDeleted (True)",
-      "duration": "00:00:02.0582977"
+      "duration": "00:00:02.0834919"
+    },
+    {
+      "outcome": "Passed",
+      "name": "CompetingDestinationCreatedDuringVerificationIsNotRemovedOrOverwritten",
+      "duration": "00:00:01.9753172"
+    },
+    {
+      "outcome": "Passed",
+      "name": "RollbackSafeOutputs_UsesUndoJournalPreconditions",
+      "duration": "00:00:00.4300148"
+    },
+    {
+      "outcome": "Passed",
+      "name": "AbandonInterruptedTask_PreservesFilesAndCancelsRecord",
+      "duration": "00:00:00.6146442"
+    },
+    {
+      "outcome": "Passed",
+      "name": "Executor_DoesNotOverwriteExistingFile",
+      "duration": "00:00:00.8516229"
+    },
+    {
+      "outcome": "Passed",
+      "name": "UndoCopy_DeletesOnlyTaskCreatedUnchangedOutput",
+      "duration": "00:00:00.7339094"
+    },
+    {
+      "outcome": "Passed",
+      "name": "Executor_CopiesWithCreateNewAndHash",
+      "duration": "00:00:00.8597462"
+    },
+    {
+      "outcome": "Passed",
+      "name": "JournalFailureLeavesBothVerifiedCopiesAndNeverDeletesOriginal",
+      "duration": "00:00:01.1027840"
+    },
+    {
+      "outcome": "Passed",
+      "name": "MissingOwnershipOrReplacedIdentity_RequiresManualReview (\"source-replaced\")",
+      "duration": "00:00:01.2672851"
+    },
+    {
+      "outcome": "Passed",
+      "name": "Executor_PartialCompletionPreservesSuccessfulItems",
+      "duration": "00:00:00.4972151"
+    },
+    {
+      "outcome": "Passed",
+      "name": "InterruptedCopy_ContinuesOnlyPendingItems",
+      "duration": "00:00:00.7614832"
+    },
+    {
+      "outcome": "Passed",
+      "name": "Retry_RejectsConflictsBeforeAnyAdditionalWrite (\"move\")",
+      "duration": "00:00:02.2595512"
+    },
+    {
+      "outcome": "Passed",
+      "name": "Reopen_OnlyFillsMissingFiles_WithoutOriginalDelegate (1,True)",
+      "duration": "00:00:02.3367963"
+    },
+    {
+      "outcome": "Passed",
+      "name": "PublishedBeforeCompletion_RepairsJournalAndContinuesIdempotently (False)",
+      "duration": "00:00:02.2940528"
+    },
+    {
+      "outcome": "Passed",
+      "name": "Reopen_OnlyFillsMissingFiles_WithoutOriginalDelegate (3,False)",
+      "duration": "00:00:02.3253629"
+    },
+    {
+      "outcome": "Passed",
+      "name": "ReplacedTemporaryPath_IsNeverDeletedByOwnedCleanup",
+      "duration": "00:00:02.0627805"
+    },
+    {
+      "outcome": "Passed",
+      "name": "DiskFullDuringVerifiedCopy_KeepsSourcesAndDoesNotPublish",
+      "duration": "00:00:02.2784669"
+    },
+    {
+      "outcome": "Passed",
+      "name": "Validator_ReportsMissingSource",
+      "duration": "00:00:00.0132002"
+    },
+    {
+      "outcome": "Passed",
+      "name": "CancelRestoringMoveCanRetryWithoutAConflictOrPartialOriginal",
+      "duration": "00:00:02.1781251"
+    },
+    {
+      "outcome": "Passed",
+      "name": "Retry_RejectsConflictsBeforeAnyAdditionalWrite (\"completed\")",
+      "duration": "00:00:02.2086960"
+    },
+    {
+      "outcome": "Passed",
+      "name": "Validator_BlocksDestinationInsideSource",
+      "duration": "00:00:00.0143914"
+    },
+    {
+      "outcome": "Passed",
+      "name": "MissingOwnershipOrReplacedIdentity_RequiresManualReview (\"stamp\")",
+      "duration": "00:00:02.1133191"
+    },
+    {
+      "outcome": "Passed",
+      "name": "Validator_BlocksSameSourceAndDestination",
+      "duration": "00:00:00.0142142"
+    },
+    {
+      "outcome": "Passed",
+      "name": "IdenticalForeignFile_NeverAdoptedOrDeleted (False)",
+      "duration": "00:00:02.1586932"
+    },
+    {
+      "outcome": "Passed",
+      "name": "Retry_RejectsConflictsBeforeAnyAdditionalWrite (\"broken\")",
+      "duration": "00:00:02.0915255"
+    },
+    {
+      "outcome": "Passed",
+      "name": "SameSession_RetryUsesOriginalNumberingAndNeverInvokesCancelledCallback",
+      "duration": "00:00:02.3141174"
+    },
+    {
+      "outcome": "Passed",
+      "name": "Planner_DefaultsToCopyAndAutoNumber",
+      "duration": "00:00:00.0097032"
+    },
+    {
+      "outcome": "Passed",
+      "name": "MissingOwnershipOrReplacedIdentity_RequiresManualReview (\"completed-replaced\")",
+      "duration": "00:00:01.2450141"
+    },
+    {
+      "outcome": "Passed",
+      "name": "UndoMove_RejectsWhenOriginalPathNowOccupied",
+      "duration": "00:00:00.5933538"
+    },
+    {
+      "outcome": "Passed",
+      "name": "UndoMove_RestoresOriginalWithoutOverwrite",
+      "duration": "00:00:00.7275626"
+    },
+    {
+      "outcome": "Passed",
+      "name": "Executor_MoveDeletesSourceOnlyAfterVerification",
+      "duration": "00:00:00.5108946"
+    },
+    {
+      "outcome": "Passed",
+      "name": "PublishedBeforeCompletion_RepairsJournalAndContinuesIdempotently (True)",
+      "duration": "00:00:02.2802119"
+    },
+    {
+      "outcome": "Passed",
+      "name": "CancellationDuringJournalPreservesCommittedFileAndStopsBeforeNext (Move)",
+      "duration": "00:00:01.4100702"
+    },
+    {
+      "outcome": "Passed",
+      "name": "Retry_RejectsConflictsBeforeAnyAdditionalWrite (\"source\")",
+      "duration": "00:00:02.2330638"
+    },
+    {
+      "outcome": "Passed",
+      "name": "InterruptedMove_RequiresExplicitHighRiskConfirmation",
+      "duration": "00:00:00.5600076"
+    },
+    {
+      "outcome": "Passed",
+      "name": "Reopen_OnlyFillsMissingFiles_WithoutOriginalDelegate (1,False)",
+      "duration": "00:00:02.3156504"
+    },
+    {
+      "outcome": "Passed",
+      "name": "Retry_RejectsConflictsBeforeAnyAdditionalWrite (\"escape\")",
+      "duration": "00:00:02.2238746"
+    },
+    {
+      "outcome": "Passed",
+      "name": "CancelDuringVerificationNeverExposesTheFinalNameAndLeavesNoTemporaryFile",
+      "duration": "00:00:02.2447515"
+    },
+    {
+      "outcome": "Passed",
+      "name": "Validator_ReportsLockedFile",
+      "duration": "00:00:00.0212650"
+    },
+    {
+      "outcome": "Passed",
+      "name": "Planner_PreservesRelativeFolders",
+      "duration": "00:00:00.0156877"
     }
-  ],
-  "counters": []
+  ]
 }
