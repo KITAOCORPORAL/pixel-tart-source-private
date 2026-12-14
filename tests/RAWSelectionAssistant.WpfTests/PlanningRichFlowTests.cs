@@ -45,7 +45,7 @@ public sealed class PlanningRichFlowTests
         using var f=await PlanningFoundationWpfTests.Fixture.Create();await f.Vm.LoadAsync(f.Id);await f.Vm.NewShotCommand.ExecuteAsync(null);EnsureTestApplication();
         f.Vm.DocumentBody="原正文";await f.Vm.SwitchPlanningModeAsync(true);var view=new PlanningCenterView{DataContext=f.Vm};var content=(StackPanel)view.FindName("DocumentContent");
         var path=Path.Combine(f.Root,"locked.docx");Assert.IsTrue(await f.Vm.ExportPlanningDocxAsync(path));
-        using(var package=DocumentFormat.OpenXml.Packaging.WordprocessingDocument.Open(path,true)){package.MainDocumentPart!.Document.Body!.Elements<W.Paragraph>().First().Descendants<W.Text>().First().Text="失败后仍须保留的导回正文";package.MainDocumentPart.Document.Save();}
+        using(var package=DocumentFormat.OpenXml.Packaging.WordprocessingDocument.Open(path,true)){package.RequiredBody().Elements<W.Paragraph>().First().Descendants<W.Text>().First().Text="失败后仍须保留的导回正文";package.RequiredDocument().Save();}
         var review=f.Vm.PreviewPlanningDocxImport(path);var old=content.Children.OfType<PlanningRichEditor>().Single();
         var file=Path.Combine(f.Root,"planning",$"{f.Id:N}.planning.json");var bytes=await File.ReadAllBytesAsync(file);
         using(var held=new FileStream(file,FileMode.Open,FileAccess.ReadWrite,FileShare.None))Assert.IsFalse(await f.Vm.ApplyPlanningDocxImportAsync(review,[],true));
@@ -125,9 +125,9 @@ public sealed class PlanningRichFlowTests
         using(var package=DocumentFormat.OpenXml.Packaging.WordprocessingDocument.Open(path,true))
         {
             Assert.IsEmpty(new DocumentFormat.OpenXml.Validation.OpenXmlValidator().Validate(package).ToArray());
-            Assert.IsGreaterThanOrEqualTo(1,package.MainDocumentPart!.ImageParts.Count());Assert.HasCount(2,package.MainDocumentPart.Document.Body!.Elements<W.Table>());
-            var cell=package.MainDocumentPart.Document.Body.Elements<W.Table>().Last().Elements<W.TableRow>().Skip(1).First().Elements<W.TableCell>().Skip(1).First();
-            cell.Descendants<W.Text>().First().Text="DOCX导回的合成镜头名称";package.MainDocumentPart.Document.Body.Elements<W.Paragraph>().First().Descendants<W.Text>().First().Text="DOCX导回正文标记";package.MainDocumentPart.Document.Save();
+            Assert.IsGreaterThanOrEqualTo(1,package.MainDocumentPart!.ImageParts.Count());Assert.HasCount(2,package.RequiredBody().Elements<W.Table>());
+            var cell=package.RequiredBody().Elements<W.Table>().Last().Elements<W.TableRow>().Skip(1).First().Elements<W.TableCell>().Skip(1).First();
+            cell.Descendants<W.Text>().First().Text="DOCX导回的合成镜头名称";package.RequiredBody().Elements<W.Paragraph>().First().Descendants<W.Text>().First().Text="DOCX导回正文标记";package.RequiredDocument().Save();
         }
         var review=f.Vm.PreviewPlanningDocxImport(path);Assert.HasCount(1,review.Differences);
         Assert.IsTrue(PlanningTextSearch.Paragraphs(PlanningDocxAdapter.Import(path).Document.Blocks).SelectMany(p=>p.Inlines).OfType<InlineUIContainer>().Any(i=>i.Child is Image),"DOCX image survives inline import in original position");

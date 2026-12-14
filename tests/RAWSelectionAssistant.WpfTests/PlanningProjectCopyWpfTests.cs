@@ -45,8 +45,8 @@ public sealed class PlanningProjectCopyWpfTests
         var docx=Path.Combine(output,"relocated-project-summary.docx");Assert.IsNotNull(await relocated.ExportPlanningSummaryDocxAsync(docx));
         using(var package=WordprocessingDocument.Open(docx,false))
         {
-            Assert.IsFalse(new OpenXmlValidator().Validate(package).Any());var text=package.MainDocumentPart!.Document.InnerText;StringAssert.Contains(text,"项目自有副本");StringAssert.Contains(text,"call-sheet.txt");StringAssert.Contains(text,sourceHash);StringAssert.Contains(text,"缺失文件");
-            var drawing=package.MainDocumentPart.Document.Descendants<DocumentFormat.OpenXml.Wordprocessing.Drawing>().Count();Assert.AreEqual(2,drawing,"Same owned reference appears in reference and lighting sections; external-only source never embedded.");
+            Assert.IsFalse(new OpenXmlValidator().Validate(package).Any());var text=package.RequiredDocument().InnerText;StringAssert.Contains(text,"项目自有副本");StringAssert.Contains(text,"call-sheet.txt");StringAssert.Contains(text,sourceHash);StringAssert.Contains(text,"缺失文件");
+            var drawing=package.RequiredDocument().Descendants<DocumentFormat.OpenXml.Wordprocessing.Drawing>().Count();Assert.AreEqual(2,drawing,"Same owned reference appears in reference and lighting sections; external-only source never embedded.");
         }
         var imported=PlanningDocxAdapter.Import(docx);PlanningProposalPdf.ExportDocument(imported.Document,Path.Combine(output,"summary-product-layout.pdf"),144);
         Assert.AreEqual(beforeExport,Hash(metadata),"Summary must not mutate saved planning content.");
@@ -68,7 +68,7 @@ public sealed class PlanningProjectCopyWpfTests
         var unsupported=vm.AllProjectReferences.Single(r=>r.Link.Source.ExternalReference==text);Assert.IsTrue(unsupported.SourceAvailable);Assert.IsNull(unsupported.PreviewPath);Assert.IsNotNull(await vm.ResolveOriginalAsync(unsupported));
         var doc=(await f.Planning.LoadAsync(f.Id)).Document!;var copy=doc.References.Single(r=>r.Source.ExternalReference==png).ProjectCopy!;await File.WriteAllBytesAsync(PlanningProjectCopyStorage.Resolve(copy),[9,9,9]);await vm.RefreshDocumentReferencesAsync();Assert.IsFalse(vm.AllProjectReferences.Single(r=>r.Id==copy.ReferenceId).SourceAvailable);Assert.IsNull(await vm.ResolveOriginalAsync(vm.AllProjectReferences.Single(r=>r.Id==copy.ReferenceId)));
         var path=Path.Combine(f.Root,"unavailable.docx");var result=await vm.ExportPlanningSummaryDocxAsync(path);Assert.IsNotNull(result);Assert.IsTrue(result.Warnings.Count>=2);
-        using var package=WordprocessingDocument.Open(path,false);Assert.AreEqual(0,package.MainDocumentPart!.ImageParts.Count());StringAssert.Contains(package.MainDocumentPart.Document.InnerText,"未读取外部原件");Assert.IsTrue(File.Exists(png));
+        using var package=WordprocessingDocument.Open(path,false);Assert.AreEqual(0,package.MainDocumentPart!.ImageParts.Count());StringAssert.Contains(package.RequiredDocument().InnerText,"未读取外部原件");Assert.IsTrue(File.Exists(png));
     });
     static void Layout(System.Windows.FrameworkElement view){view.Measure(new System.Windows.Size(1280,900));view.Arrange(new System.Windows.Rect(0,0,1280,900));view.UpdateLayout();}
     static string Hash(string path)=>Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path)));

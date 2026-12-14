@@ -20,7 +20,7 @@ public sealed class PlanningR7PageExtrasTests
   var layout=PlanningDocumentLayout.Capture(box.Document,new(),[]);Assert.AreEqual(extras,layout.HeaderFooter);
   System.Windows.Input.ApplicationCommands.Undo.Execute(null,editor);Assert.AreEqual(new PlanningHeaderFooter(),box.Document.Tag as PlanningHeaderFooter??new());System.Windows.Input.ApplicationCommands.Redo.Execute(null,editor);Assert.AreEqual(extras,box.Document.Tag);
   var path=Path.Combine(Path.GetTempPath(),Guid.NewGuid()+".docx");var pdf=path+".pdf";
-  try{PlanningDocxAdapter.Export(box.Document,path);using(var pkg=WordprocessingDocument.Open(path,false)){Assert.IsEmpty(new DocumentFormat.OpenXml.Validation.OpenXmlValidator().Validate(pkg));Assert.HasCount(2,pkg.MainDocumentPart!.HeaderParts);Assert.IsTrue(pkg.MainDocumentPart.FooterParts.Any(p=>p.Footer.Descendants<W.SimpleField>().Any(f=>f.Instruction?.Value?.Trim()=="NUMPAGES")));}
+  try{PlanningDocxAdapter.Export(box.Document,path);using(var pkg=WordprocessingDocument.Open(path,false)){Assert.IsEmpty(new DocumentFormat.OpenXml.Validation.OpenXmlValidator().Validate(pkg));Assert.HasCount(2,pkg.MainDocumentPart!.HeaderParts);Assert.IsTrue(pkg.MainDocumentPart.FooterParts.Any(p=>p.RequiredFooter().Descendants<W.SimpleField>().Any(f=>f.Instruction?.Value?.Trim()=="NUMPAGES")));}
    var back=PlanningDocxAdapter.Import(path).Document;Assert.AreEqual(extras,back.Tag);var paginator=new PlanningPaginator(back);Assert.AreEqual(2,paginator.PageCount);Assert.AreEqual("首页提案",paginator.HeaderText(0));StringAssert.Contains(paginator.FooterText(1),"第8页/共2页");PlanningProposalPdf.ExportDocument(back,pdf,96);StringAssert.Contains(await File.ReadAllTextAsync(pdf),"/Count 2");
   }finally{File.Delete(path);File.Delete(pdf);}
  });

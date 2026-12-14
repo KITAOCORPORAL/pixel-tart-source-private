@@ -39,7 +39,7 @@ public sealed class PlanningSummaryImageExportTests
   var path=Path.Combine(f.Root,"images-summary.docx");var result=await reopened.ExportPlanningSummaryDocxAsync(path);Assert.IsNotNull(result);Assert.AreEqual(15,result.Sections);Assert.AreEqual(2,result.Warnings.Count,"Missing body position and lighting position must both be declared");
   using(var package=WordprocessingDocument.Open(path,false))
   {
-   Assert.IsEmpty(new OpenXmlValidator().Validate(package).ToArray());var body=package.MainDocumentPart!.Document.Body!;var headings=body.Elements<W.Paragraph>().Where(p=>p.ParagraphProperties?.ParagraphStyleId?.Val?.Value=="Heading1").Select(p=>p.InnerText).ToArray();CollectionAssert.AreEqual(PlanningReadableSummaryBuilder.SectionOrder.Select((name,index)=>$"{index+1:00} {name}").ToArray(),headings);
+   Assert.IsEmpty(new OpenXmlValidator().Validate(package).ToArray());var body=package.RequiredDocument().Body!;var headings=body.Elements<W.Paragraph>().Where(p=>p.ParagraphProperties?.ParagraphStyleId?.Val?.Value=="Heading1").Select(p=>p.InnerText).ToArray();CollectionAssert.AreEqual(PlanningReadableSummaryBuilder.SectionOrder.Select((name,index)=>$"{index+1:00} {name}").ToArray(),headings);
    var drawings=Drawings(path);Assert.AreEqual(9,drawings.Count);Assert.AreEqual(5,drawings.Count(x=>x.ImageId==a.DocumentImageId));
    foreach(var row in drawings){Assert.IsTrue(row.Width<=520.01&&row.Height<=360.01);Assert.IsTrue(row.Section>0);}
    CollectionAssert.AreEqual(new[]{a.DocumentImageId,a.DocumentImageId,b.DocumentImageId,c.DocumentImageId},drawings.Where(x=>x.Section==2).Select(x=>x.ImageId).ToArray());
@@ -95,11 +95,11 @@ public sealed class PlanningSummaryImageExportTests
  static List<DrawingPosition> Drawings(string path)
  {
   using var package=WordprocessingDocument.Open(path,false);var result=new List<DrawingPosition>();var section=0;
-  foreach(var block in package.MainDocumentPart!.Document.Body!.ChildElements){if(block is W.Paragraph p&&p.ParagraphProperties?.ParagraphStyleId?.Val?.Value=="Heading1"&&int.TryParse(p.InnerText.AsSpan(0,2),out var index))section=index;
+  foreach(var block in package.RequiredBody().ChildElements){if(block is W.Paragraph p&&p.ParagraphProperties?.ParagraphStyleId?.Val?.Value=="Heading1"&&int.TryParse(p.InnerText.AsSpan(0,2),out var index))section=index;
    foreach(var drawing in block.Descendants<W.Drawing>()){var xml=System.Xml.Linq.XElement.Parse(drawing.OuterXml);var property=xml.Descendants().Single(x=>x.Name.LocalName=="docPr");var description=property.Attribute("descr")!.Value;using var meta=JsonDocument.Parse(description["KitaoImageV1:".Length..]);var extent=xml.Descendants().First(x=>x.Name.LocalName=="extent");result.Add(new(section,meta.RootElement.GetProperty("DocumentImageId").GetGuid(),double.Parse(extent.Attribute("cx")!.Value)/9525d,double.Parse(extent.Attribute("cy")!.Value)/9525d));}}
   return result;
  }
  static byte[] Portrait(){var w=240;var h=1440;var data=new byte[w*h*3];for(int i=0;i<data.Length;i++)data[i]=(byte)(30+i%180);var bitmap=BitmapSource.Create(w,h,96,96,PixelFormats.Rgb24,null,data,w*3);var encoder=new PngBitmapEncoder();encoder.Frames.Add(BitmapFrame.Create(bitmap));using var memory=new MemoryStream();encoder.Save(memory);return memory.ToArray();}
  static string Hash(byte[] bytes)=>Convert.ToHexString(SHA256.HashData(bytes));
- static string Text(string path){using var doc=WordprocessingDocument.Open(path,false);return doc.MainDocumentPart!.Document.Body!.InnerText;}
+ static string Text(string path){using var doc=WordprocessingDocument.Open(path,false);return doc.RequiredBody().InnerText;}
 }

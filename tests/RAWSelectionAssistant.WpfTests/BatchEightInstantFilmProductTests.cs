@@ -180,7 +180,7 @@ public sealed class BatchEightInstantFilmProductTests
                 Record("eviction-active-reference");Assert.IsTrue(float.IsFinite(active.Image.Rgb32.Span[0]));
                 Assert.Throws<InvalidOperationException>(()=>StudioGlobalResources.ReserveWork(StudioGlobalResources.TotalLimit));
             }
-            workspaces[0].QuickExportFormat=StudioExportFormat.Tiff;await workspaces[0].ExportSelectedCommand.ExecuteAsync(null);Assert.AreEqual(ReferenceExportStatus.Succeeded,workspaces[0].ActiveTarget!.ExportStatus,workspaces[0].ActiveTarget.Error);Record("export");
+            workspaces[0].QuickExportFormat=StudioExportFormat.Tiff;await workspaces[0].ExportSelectedCommand.ExecuteAsync(null);Assert.AreEqual(ReferenceExportStatus.Succeeded,workspaces[0].ActiveTarget!.ExportStatus,workspaces[0].ActiveTarget?.Error);Record("export");
             workspaces[2].QuickExportFormat=StudioExportFormat.Tiff;var exporting=workspaces[2].ExportSelectedCommand.ExecuteAsync(null);workspaces[2].Dispose();await exporting;Record("close-active-export");
             var pending=workspaces[1].UpdateProfessionalViewportAsync(new Rect(0,0,1000,800),1,1);workspaces[1].Dispose();await pending;Record("cancel-close");
             var replacement=temp.File("replacement.arw");await File.WriteAllBytesAsync(replacement,[9,8,7]);await workspaces[0].LoadTargetAsync(replacement);Record("switch-photo");

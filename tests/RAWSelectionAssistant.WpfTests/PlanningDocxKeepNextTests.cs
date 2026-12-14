@@ -20,7 +20,7 @@ public sealed class PlanningDocxKeepNextTests
    PlanningDocxAdapter.Export(document,path);
    using(var package=WordprocessingDocument.Open(path,false))
    {
-    Assert.IsEmpty(new OpenXmlValidator().Validate(package));var paragraphs=package.MainDocumentPart!.Document.Body!.Elements<W.Paragraph>().ToArray();
+    Assert.IsEmpty(new OpenXmlValidator().Validate(package));var paragraphs=package.RequiredBody().Elements<W.Paragraph>().ToArray();
     Assert.IsNotNull(paragraphs[0].ParagraphProperties?.KeepNext,"Image title must carry w:keepNext");Assert.IsNotNull(paragraphs[1].ParagraphProperties?.KeepNext);Assert.IsNull(paragraphs[2].ParagraphProperties?.KeepNext);Assert.IsNull(paragraphs[3].ParagraphProperties?.KeepNext);
    }
    var back=PlanningDocxAdapter.Import(path).Document.Blocks.OfType<Paragraph>().ToArray();Assert.IsTrue(back[0].KeepWithNext);Assert.IsTrue(back[1].KeepWithNext);Assert.IsFalse(back[2].KeepWithNext);Assert.IsFalse(back[3].KeepWithNext);

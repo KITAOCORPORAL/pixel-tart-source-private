@@ -139,9 +139,9 @@ public sealed class PlanningFoundationWpfTests
         var path=Path.Combine(f.Root,"proposal.docx");Assert.IsTrue(await f.Vm.ExportPlanningDocxAsync(path));
         using(var package=DocumentFormat.OpenXml.Packaging.WordprocessingDocument.Open(path,true))
         {
-            var table=package.MainDocumentPart!.Document.Body!.Elements<DocumentFormat.OpenXml.Wordprocessing.Table>().Last();
+            var table=package.RequiredBody().Elements<DocumentFormat.OpenXml.Wordprocessing.Table>().Last();
             var cell=table.Elements<DocumentFormat.OpenXml.Wordprocessing.TableRow>().Skip(1).First().Elements<DocumentFormat.OpenXml.Wordprocessing.TableCell>().Skip(1).First();
-            cell.Descendants<DocumentFormat.OpenXml.Wordprocessing.Text>().First().Text="DOCX修改镜头";package.MainDocumentPart.Document.Save();
+            cell.Descendants<DocumentFormat.OpenXml.Wordprocessing.Text>().First().Text="DOCX修改镜头";package.RequiredDocument().Save();
         }
         var review=f.Vm.PreviewPlanningDocxImport(path);Assert.HasCount(1,review.Differences);var id=review.Differences[0].ShotId;
         Assert.IsFalse(await f.Vm.ApplyPlanningDocxImportAsync(review,[id],false));Assert.AreEqual("未命名拍摄",f.Vm.Shots[0].Name);
