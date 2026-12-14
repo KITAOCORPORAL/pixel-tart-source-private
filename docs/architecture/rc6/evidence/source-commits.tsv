@@ -1,0 +1,29 @@
+commit	subject
+8902ff3a02644696985e6e034aea4b9daabd7081	Reject missing or mismatched planning documents before importing or publishing a project
+b7cedca84eec7dbe787217f64a598399f8748209	Fix graph preview cache dependency identity and leased LRU eviction
+90b07a0fcc6d1e4082d6effe9fac5931acad2b82	Add undoable topology based node arrangement without changing pixels
+d5434d08f9645ccac9d5fb1fb0226ea5124cee76	fix(recovery): persist per-file publication ownership and repair interrupted matched copies
+6e9d1e2f8f020a4ad3b29040affb202ff003e3c4	Pass WIC transform interface identifier as read-only input
+85f7a84dc54a5095721dcf6db0f22ea38b05ca6e	Reuse per-project selection statements and reduce allocations when reopening the media index
+4ab091834b6d2271ade212d431fee67b0b09cd8d	Enable verified display-domain layer and mask editing with explicit capability limits
+82c10cddd07c21852ac6ef468271485fa11a1cfc	Reuse bounded JPEG scan metadata by Windows file identity and change time
+37d724e00cbe64439df51d9fdbd72df23125ef56	fix(recovery): verify temporary ownership on locked handle before cleanup
+a65de53fec08d45dc49bc777c4afd0265a6d68e2	Open a verified filed capture in the same project and retain its library and asset identities
+b76b265a0dd47edf6afd80ecaf7001cdb2659407	fix(recovery): reject malformed ownership and preserve unproven temporary files
+114aa03407beae9372ececed85a056409603c216	Reuse bounded RAW navigation proxies across cancelled selections and advance requested filmstrip cursor
+110b37b38f88b8d70334fb86fa57d042eef64b6e	Track actual studio leases, evict cold resources by class and trim under memory pressure
+c74f684ea7e12d37907f2731048045b07917e66d	Release owned Match V4 preview pixels after WPF bitmap materialization
+20edf3f813b947ed10eb9ced7b3d6d6fdc32a29f	Keep DNG imports intact when MetadataExtractor indexes an empty or all-NUL XMP packet
+21135775f09b83ac0f092ef77ed88af4bf1ac8ff	Reject stale asynchronous source preparation before committing editor state
+da9c74eb6ed371115d75d21ec159b025efc4a034	Route color temperature and tone slider gestures through the existing continuous preview transaction
+385ab4638c07cf5f93659ae2093e9c28c4e2050c	Keep detached canvas tools, selection and responsive rails synchronized without requesting hidden pixels
+212930c9ececf62313593bc3981ac1c8a3d0fc5b	Reuse unchanged capture metadata during repeated library imports and preserve on-demand SHA verification
+907c0d4cb76c02573193df374462001fa18b5ad8	Assert required document parts and live photo targets before dereferencing in planning and export tests
+d682de87f7ec42b19043eabb75cc80a892d57f9e	Preserve RC6 assertion strength with typed MSTest checks and explicit document-body validation
+2adbbcbaaf0eb75a42b5d2752732345e102b8d98	Restore the committed film stage on cancelled reshoots even when a hidden tab skipped preview generation
+60b5e85d73ff0718c531b75f911fb9f345f3bd60	Keep node opacity and blend visible on one line per row even for long names at mixed DPI
+117c79ce34c0bf00c3658062fb7b71abf80da38b	Use an explicit maximum-width assertion for node captions without adding a warning
+038a194e549c0b6865d1ac377aa98efd49c4f9f1	Keep interactive proxy identities weak and detach retained preview pixels from full-size inputs
+ab0c8983d8c87851010f5ab9c61cf5d01846a5da	fix(recovery): verify and publish tracked copies through one locked Windows handle
+a26b2d376c5bd61482bfd805673dd6f3064c2798	Bound gallery WIC decodes across windows, cancel waiting misses and release closed library providers
+6d133e2822490decfa6683c59e8288187ea2ae15	Defer missing dimension scans until the library is ready, drain on close and guard against obsolete updates
