@@ -1,6 +1,6 @@
 # RC6 图像资源、预算与释放现状
 
-本文件按最终第四包源码 `117c79ce34c0bf00c3658062fb7b71abf80da38b` 核对接入边界，保留第三包 `d682de87` 与早期测量各自身份。第四包两产品修复只涉及隐藏重拍取消状态与节点文字排版，没有修改像素算法、共享预算或各缓存上限。**已有共享准入账本、缓存上限和借用保护，尚未统一所有图像/原生/GPU资源。** `StudioGlobalResources.AccountedBytes` 不是进程私有内存、工作集、已用物理内存或显存。没有通过强制GC掩盖生命周期问题；本次仅文档核对，不重新运行产品。
+本文件按第五包源码 `ab0c8983d8c87851010f5ab9c61cf5d01846a5da` 核对接入边界，第四包 `117c79ce`、第三包 `d682de87` 与早期测量保留各自身份。第五包修复交互代理强引用保留全尺寸输入的问题，另修复复制发布的句柄归属；不改变像素算法、处理版本、共享预算或各缓存上限。**已有共享准入账本、缓存上限和借用保护，尚未统一所有图像/原生/GPU资源。** `StudioGlobalResources.AccountedBytes` 不是进程私有内存、工作集、已用物理内存或显存。没有通过强制GC掩盖生命周期问题；本文不以旧测量冒充新包实测。
 
 ## 像素成本与副本
 
@@ -46,7 +46,7 @@
 | legacy RAW冻结母片 | `ReferenceTargetItem.RawMaster`仍是普通持有属性，供激活、导出复用，未以Master entry完整注册。session Dispose清所有target引用，但大批次保留多母片的总量没有统一上限。LibRaw部分大图请求有约28B/源像素工作估算，不能代表所有路径均已接入 |
 | 原生解码与RGB48 | 原生及RGB48到float转换可能重叠；`HeavyWork`对专业大解码/编码串行，部分入口`ReserveWork`作保守估算。不能逐分配追踪所有LibRaw/WIC/native scratch。`RawDecodeCache`类有默认512MiB RGB48/RGB24 LRU，但源码检索未见正式`new RawDecodeCache`装配，不能据此称全产品已有该级缓存 |
 | 快速导航1600代理 | `NavigationCache`最多3项、64MiB；GC压力85%时24MiB；计float+真实WPF格式，generation键不持有全母片，取消等待不丢有用缓存任务，最多2个不同生成任务。此局部LRU未注册全局账本；小源直接复用母片的情形仍可能由entry间接保留源对象，不应宣称绝无任何母片引用 |
-| 800交互代理 | `InteractiveSources`最多3项、24MiB，以源Bitmap及RAW代理对象身份复用，后台构造；局部成本统计，不进共享Master/Detail。entry还持有输入Source/RawSource引用，24MiB只计输出代理，不能视为完整持有图的硬上限 |
+| 800交互代理 | 第五包`InteractiveSources`仍最多3项、24MiB，输入Bitmap/RAW身份改弱引用；大图缩放后物化同格式/调色板/alpha/DPI的既有像素，断开`TransformedBitmap.Source`对全图的隐式强引用。小源输出别名也弱持有且仍计费；退役key清理、同身份并发完成合并、epoch拒绝迟到插入。输出仍局部成本统计、不进共享Master/Detail，不能因此称原生/调用方所有持有图都受24MiB硬限 |
 | 普通源WPF缓存 | `_sourceCache`最多3项、通常128MiB且命中移动队首，按真实BitsPerPixel计；保留单幅超限条目规则，故128MiB不是绝对单图限制。源、Editor、历史或UI还可能共享引用，未完整接入全局 |
 | Editor调色预览结果 | `_previewCache`最多4项，普通128MiB/RAW256MiB，只估结果像素；还持有Source引用。完整配方/源对象/参考修改状态键，旧代次禁止回写；没有全局资源注册 |
 | 专业高质量代理 | `HqPreview`最多4份、96MiB float缓存，汇总注册Detail；返回克隆拥有Work租约；母片Pin，计算用`HeavyWork`。缓存不等于完全零复制，返回图本身是额外内容 |
@@ -80,12 +80,18 @@
 
 第四包进一步修复隐藏胶片页重拍取消：隐藏页仍不触发新像素预览，但重拍身份和取消恢复不再依赖预览快照存在；恢复已提交配方/锁定状态，不能用“暂停计算”省略必要状态同步。节点长名修复只是按DPI创建单行文字并保留混合/强度宽度，不改变节点图分配、缓存或GPU预算。[节点报告](NODES.md)列明正式测试与五态线性B的覆盖范围。
 
+第五包代理修复只改变资源所有权，不更换原采样/颜色运算。缓存身份弱引用避免仅因key保留冻结母片；缩放输出物化解决“Freeze仍持有TransformedBitmap.Source”的隐式引用，清理缓存不Dispose调用方的小源或正在使用输出。四项新增回归覆盖弱key/像素不变、小源弱别名计费、退役RAW清理/并发插入、24MiB输出上限，既有旧代次拒绝用例继续保留；成绩以本轮全量报告为准，不仅凭源码存在称全产品内存问题已解决。
+
 ## 2GiB门槛、真实观察与验证边界
 
 2GiB有两种独立含义：共享账本的产品准入计费上限，以及本轮外部测试守卫对进程私有/OS工作集峰的停止条件。两者不等价，产品账本未登记所有内存，守卫也不含整卡VRAM。普通桌面快捷入口没有测试停止器，不能说产品到2GiB会被自动结束。
 
 | 保留的真实测量 | 观察与判定 |
 |---|---|
+| 第五包modes05五态线性B | 正常退出、模式/整幅位图/项目非布局相等PASS；私有886.15MiB、工作集857.11MiB，守卫未触发 |
+| 第五包view06十态线性B | 对比/调色/撤销/重做/100%/平移/适应原检查通过、正常退出，私有1733.78MiB、工作集1554.70MiB，守卫未触发；观察器和产品未作分配因果分离 |
+| 第五包GPU预览/全幅验收器 | 私有1308.87MiB/1.099GiB，采样工作集1279.27MiB/1.086GiB，2GiB保护PASS；全幅CPU累计25.22秒。与混合集顺序执行，但全量和其他验收存在并发 |
+| 第五包混合库100–5000路径 | 私有111.35MiB、保护PASS；原100份及隔离种子前后hash保持，只有元数据API与重复硬链接集合，不是暗室像素资源峰 |
 | 第四包modes03五态线性B | 正常退出、模式/整幅位图/项目非布局一致PASS；私有1022.07MiB、工作集1072.41MiB，守卫未触发 |
 | 第四包modes04五态线性B | 同范围PASS；私有863.79MiB、工作集852.68MiB，守卫未触发；不是关闭项目后全部资源归零证明 |
 | 第四包早期view02 | 私有2055.10MiB、工作集1856.30MiB；约17.604秒时2GiB守卫触发，退出-1，资源FAIL保留 |
@@ -101,9 +107,9 @@
 
 [独占原值](evidence/interaction/release03-exclusive/arrows.json) · [曝光原值](evidence/interaction/release03-exclusive/exposure.json) · [工具原值](evidence/interaction/release03-exclusive/color-drags.json) · [GPU资源失败及复验](04_GPU_BACKEND.md)。这些实测只涵盖指定样片和流程，不证明5000份不同真实高像素RAW长时稳定、项目关闭后所有native/GPU内存都完全归零或全产品无泄漏。整卡瞬时峰和显存不能归给本程序；V4按进程GPU counter实测及漏采局限另见GPU报告。
 
-[第四包modes03](evidence/continuous/modes03.json) · [modes04](evidence/continuous/modes04.json) · [第四包GPU原值](evidence/gpu-release/release04/full.json) · [第四包混合库](evidence/mixed/summary-release04.json)。早期view01–04本地退出/守卫回执原样保留；上述view02是实际停止事件，不能因后来模式核验通过而抹去。它提示该取证流程在2GiB回归预算下未通过，尚不足单凭一次峰值认定产品泄漏，也不能把失败自动归为验收器无关问题。view05具体交互/资源结果另由工作流报告解释，本文件不抢先赋予PASS。第三包箭头/滑杆和早期GPU数据仍只是原轮次，不改称第四包。
+[第五包modes05](evidence/continuous/modes05.json) · [view06](evidence/continuous/view06.json) · [第五包GPU](evidence/gpu-release/release05/full.json) · [第五包混合库](evidence/mixed/summary-release05.json)；[第四包modes03](evidence/continuous/modes03.json)与[modes04](evidence/continuous/modes04.json)继续保留。早期view01–04的退出/守卫及后续第四包view05原结果见 [view尝试清单](evidence/continuous/view-attempts.json)；上述view02是实际停止事件，不能因后来模式/view核验通过而抹去。它提示该取证流程在2GiB回归预算下未通过，尚不足单凭一次峰值认定产品泄漏，也不能把失败自动归为验收器无关问题。新view06具体交互由工作流报告单列，不据单次峰值差异声称代理修复解决全部内存风险。第三包箭头/滑杆和早期GPU数据仍只是原轮次，不改称新包。
 
-`StudioResourceBudgetTests`两项在最终第四包全仓 [candidate.tsv](evidence/tests/final04/candidate.tsv) 均Passed，第三包原结果保留；覆盖硬件/压力软目标不改硬上限、按类LRU/在用保护/命中统计，不做真实低内存或GTX1650硬件压力。第四包全仓仍95失败、91未运行，局部预算回归PASS不能替代整体验收。当前结论为 **PARTIAL**：已改善接入资源的预算与租约，仍须把legacy RAW母片、普通源/显示缓存、全部缩略/在线选片及GPU实际资源逐步统一，并验证多模块同时打开和长时间商业拍摄。
+`StudioResourceBudgetTests`两项在最终第五包全仓 [candidate.tsv](evidence/tests/final05/candidate.tsv) 均Passed，旧结果保留；覆盖硬件/压力软目标不改硬上限、按类LRU/在用保护/命中统计，不做真实低内存或GTX1650硬件压力。第五包新增4个代理生命周期方法均PASS，但全仓仍97失败、91未运行，含复杂蒙版预算与临时文件清理占用两项旧通过回退，不能因局部预算通过宣称资源已全面稳定。当前结论为 **PARTIAL**：已改善接入资源的预算与租约，仍须把legacy RAW母片、普通源/显示缓存、全部缩略/在线选片及GPU实际资源逐步统一，并验证多模块同时打开和长时间商业拍摄。
 
 ## 文档脚本格式核对
 
