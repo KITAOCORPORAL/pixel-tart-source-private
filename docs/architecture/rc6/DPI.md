@@ -53,3 +53,23 @@
 本轮按最终测量安排不再重复启动测试，直接只读核对第五全仓DPI的完整 `run.trx` 和退出0的 `run.json`，[91/91通过、0失败/未运行](evidence/dpi-release05-tests.json)，保留TRX摘要与全部逐项结果。所有UiReview进程已退出，再进入独占性能测量窗口，不启动额外UI或压力负载。
 
 第五组仍保留17张启发式重叠提示，日历各档及175%均9项；原合同检查的溢出、零尺寸、文字裁剪及意外白面为0。已实际查看第五四档工作台与175%八状态联系图，无明显布局退步。物理跨屏和系统缩放切换仍未手测。第五包Core的8个异常进程场景通过另见[恢复报告](01_RECOVERY.md)，离屏布局与辅助进程恢复都不能扩充为整个商业工作流无缺陷。
+
+## 第六包：a26b2d37
+
+第六候选源码 `a26b2d376c5bd61482bfd805673dd6f3064c2798`。第五全量DPI已退出0后，先按原清单绝对路径核验106图，再把第五整个目录保全到 `artifacts/current-run-visual-release05`；5445文件按相对路径、长度、SHA-256逐项回读，0差异，见[第五备份](evidence/dpi-release05-backup.json)。第六独立UiReview发布0错误、6行既有警告，使用独立构建/临时/输出目录，主106与175补充均在冻结a26b2d37 HEAD启动，未覆盖旧轮或拼图。
+
+[第六主106图](evidence/dpi-release06-summary.json)全部新生成，四档100/125/150/200各8张、6种图库分辨率完整；每项退出、截图SHA与合成原片前后不变检查通过。[175%独立补充](evidence/dpi-release06-175-summary.json)8/8通过。生产结束后只读核对tests06已有[整个DPI91项回执](evidence/dpi-release06-tests.json)，91通过、0失败/未运行、空过滤器/退出0且source同a26b；未重复启动测试。
+
+第六冻结UiReview组件摘要逐一与捕获清单核对，构建日志与清单摘要见[来源绑定](evidence/dpi-release06-source-binding.json)。核验不依赖随后工作树改动，不把后续末轮源码等同第六包；UiReview条件二进制亦不冒充普通发行EXE。第六包清单及文件的备份核对结果见下一节。
+
+实际查看本轮四档工作台及175%八状态联系图，画面、图库、筛选、菜单、大图、日历和集合未见明显布局退步。17张启发式重叠提示及日历四档/175%各9项继续保留，不声称所有BlockingIssueCount为0；原合同的溢出、零尺寸、文字裁剪及意外白面均为0。全部本轮UiReview进程正常退出。物理屏幕切换、跨屏拖动仍UNVERIFIED；本DPI通过不能否定本轮大图库打开/线程响应/内存等其他专项发现的问题。
+
+## 第七包：6d133e28
+
+第七候选源码 `6d133e2822490decfa6683c59e8288187ea2ae15`。第六DPI全量已确认91/91通过、退出0后，再按原绝对路径验证106图，将第六全目录保全到 `artifacts/current-run-visual-release06`；5446文件的相对位置、长度、SHA-256全部回读一致，0差异，见[第六备份](evidence/dpi-release06-backup.json)。第六原清单未改写。
+
+第七独立UiReview发布0错误、6行既有警告；[175%补充](evidence/dpi-release07-175-summary.json)8/8通过、[主106图](evidence/dpi-release07-summary.json)全部新生成，四档各8张DPI、6种图库分辨率完整。每张图SHA、元数据布局合同、进程逐项退出和合成原片不变检查通过。捕获HEAD与冻结构建均6d133e28，[组件来源绑定](evidence/dpi-release07-source-binding.json)单列实际DLL/EXE及清单/构建日志指纹，未使用前六轮截图。
+
+本轮只读取tests07已生成的[完整91项DPI TRX](evidence/dpi-release07-tests.json)，91通过、0失败/未运行、run.json空filter/同源/退出0，未额外重复测试。实际查看第七四档工作台及175%八状态联系图，无明显布局退步；17张启发式重叠提示、日历四档与175%各9项仍原样保留。溢出、零尺寸、文字裁剪及意外白面均0，不能写成全部BlockingIssueCount为0。
+
+全部本轮UiReview进程已退出，第七包主清单保留原位。DPI仅为逻辑缩放/离屏生产控件验收，物理屏幕切换与跨屏拖动未验证，也不取代大型图库真实滚动/响应和图像资源压力专项。

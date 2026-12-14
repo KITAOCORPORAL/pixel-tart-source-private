@@ -1,4 +1,4 @@
-param([Parameter(Mandatory)][string]$Suite,[Parameter(Mandatory)][string]$Output)
+param([Parameter(Mandatory)][string]$Suite,[Parameter(Mandatory)][string]$Output,[switch]$PhotographerOnly)
 $ErrorActionPreference='Stop'
 $repo=(git rev-parse --show-toplevel).Trim()
 $Suite=(Resolve-Path -LiteralPath $Suite).Path
@@ -21,6 +21,7 @@ try{
  New-Item -ItemType Directory -Path $Output|Out-Null
  foreach($job in $jobs){
   $project=$job[0];$method=$job[1];$key="$project.$method"
+  if($PhotographerOnly -and $project -ne 'RAWSelectionAssistant.WpfTests'){continue}
   $source=Join-Path $Suite "full/$project/run.trx"
   $original=([xml](Get-Content -LiteralPath $source -Raw)).TestRun.Results.UnitTestResult|Where-Object testName -eq $method.Split('.')[-1]
   if(@($original).Count -ne 1 -or $original.outcome -ne 'Failed'){throw 'Expected one original failure'}
@@ -40,7 +41,10 @@ try{
    $rows+=$row;Write-Host "$key $pass $($run.outcome) $($probe.firstFrameMs)"
   }
  }
- [ordered]@{sourceCommit=$receipt.sourceCommit;binaryHashesChecked=$receipt.binaryImages.Count;scope='Separate per-process diagnostic runs of the two failed tests, same Release binaries and assertions. Does not replace the ordinary full results.';results=$rows}|ConvertTo-Json -Depth 7|Set-Content "$Output/results.json" -Encoding utf8NoBOM
+ $expected=if($PhotographerOnly){3}else{6}
+ if($rows.Count -ne $expected){throw 'Missing diagnostic rows'}
+ $scope=if($PhotographerOnly){'PhotographerTrialPage only, three fresh processes on the same Release binaries. Does not replace the ordinary full results.'}else{'Separate per-process diagnostic runs of the two failed tests, same Release binaries and assertions. Does not replace the ordinary full results.'}
+ [ordered]@{sourceCommit=$receipt.sourceCommit;binaryHashesChecked=$receipt.binaryImages.Count;scope=$scope;results=$rows}|ConvertTo-Json -Depth 7|Set-Content "$Output/results.json" -Encoding utf8NoBOM
 }finally{
  Get-ChildItem Env: |Where-Object {$_.Name -match '^(KITAO_|PIXEL_?TART)'}|ForEach-Object {Remove-Item -LiteralPath ('Env:'+$_.Name)}
  foreach($p in $start.GetEnumerator()){[Environment]::SetEnvironmentVariable($p.Key,$p.Value)}

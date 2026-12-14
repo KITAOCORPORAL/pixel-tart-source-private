@@ -1,0 +1,31 @@
+{
+  "source": "a26b2d376c5bd61482bfd805673dd6f3064c2798",
+  "allCandidateBinaryHashesRechecked": 21,
+  "previousCandidateTsvHashesUnchanged": {
+    "first01": "696ff31928679788582b460625299b7692cb9f41f987f70dd51e227f06af286b",
+    "final02": "0490b9d728e84bd692bc967083babaa031541b4e2127ac8bd23c77d17d714949",
+    "final03": "1b0124bcbd3588a1254538544ec8284e6bc8b6e76dd38501fec732e84d2e4d5c",
+    "final04": "9a25a005757c893e262e8b7c56bbb1614a5a5a85db830f0e5c509ff1071f2959",
+    "final05": "497c526e7625e8d7e36ca5ae2fed464f822cbe5c1a2d08ce065ca899e19bf62c"
+  },
+  "dpiManifestSha256": "2bbe903da002c961a7e8c4cfb686b703a0048fbd27261f7eb381530aece918ec",
+  "dpiManifestSource": "a26b2d376c5bd61482bfd805673dd6f3064c2798",
+  "captures": 106,
+  "wpfEnvironment": {
+    "cms_root": "absent",
+    "source_root_explicit": true,
+    "isolated_runtime": true,
+    "human_acceptance_enabled": false,
+    "selection_endpoint_configured": false
+  },
+  "resume": {
+    "runnerSHA256": "17C180A8131F2ADF559720AA50EE907F064E5542B448966155E160F9713997C8",
+    "firstProjectRetained": true,
+    "binaryImagesRechecked": 21,
+    "scope": "Resume remaining five projects from unchanged candidate after first project; initial stop retained; transient source-state reason unconfirmed",
+    "sourceCommit": "a26b2d376c5bd61482bfd805673dd6f3064c2798",
+    "sourceClean": true
+  },
+  "initialStop": "After Document only: source-state guard reported dirty; immediate recheck clean, exact reason unconfirmed; original Document kept, candidate hashes verified and remaining five resumed without build",
+  "sourceProof": "Frozen candidate and six per-project run receipts, plus current artifact hashes; no claim based on later mutable worktree"
+}

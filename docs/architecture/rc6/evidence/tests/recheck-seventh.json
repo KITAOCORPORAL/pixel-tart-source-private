@@ -1,0 +1,37 @@
+{
+  "sourceCommit": "6d133e2822490decfa6683c59e8288187ea2ae15",
+  "binaryHashesChecked": 21,
+  "scope": "PhotographerTrialPage only, three fresh processes on the same Release binaries. Does not replace the ordinary full results.",
+  "results": [
+    {
+      "test": "RAWSelectionAssistant.WpfTests.PhotographerTrialPageTests.NamesModesPreviewsAndHistoryUseActualProductState",
+      "attempt": 1,
+      "fullSuite": "Failed",
+      "outcome": "Passed",
+      "exit": 0,
+      "duration": "00:00:02.9244540",
+      "trxSha256": "8fe0e10d774b90c5b7e1e1685673c49412f2eae1769d004f95cefe9aac728d41",
+      "probe": null
+    },
+    {
+      "test": "RAWSelectionAssistant.WpfTests.PhotographerTrialPageTests.NamesModesPreviewsAndHistoryUseActualProductState",
+      "attempt": 2,
+      "fullSuite": "Failed",
+      "outcome": "Passed",
+      "exit": 0,
+      "duration": "00:00:02.9441033",
+      "trxSha256": "b5d3085db028bbbcb033386d3e71f2b46e515bba57784b38e2313cc5ccdb6966",
+      "probe": null
+    },
+    {
+      "test": "RAWSelectionAssistant.WpfTests.PhotographerTrialPageTests.NamesModesPreviewsAndHistoryUseActualProductState",
+      "attempt": 3,
+      "fullSuite": "Failed",
+      "outcome": "Passed",
+      "exit": 0,
+      "duration": "00:00:02.8713968",
+      "trxSha256": "c4b61d01e8cc6f2af32e59dcdd78e0d431e73de18d35a9777dbbdddc3735bf82",
+      "probe": null
+    }
+  ]
+}
