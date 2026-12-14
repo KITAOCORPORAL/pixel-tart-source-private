@@ -53,7 +53,7 @@ def compare(old,new,label):
  return rows
 
 def main():
- a=argparse.ArgumentParser(description=__doc__);a.add_argument('--root',required=True,type=Path);a.add_argument('--output',required=True,type=Path);a.add_argument('--previous',type=Path);a.add_argument('--allow-partial',action='store_true');args=a.parse_args();root=args.root.resolve()
+ a=argparse.ArgumentParser(description=__doc__);a.add_argument('--root',required=True,type=Path);a.add_argument('--output',required=True,type=Path);a.add_argument('--previous',type=Path);a.add_argument('--first',type=Path);a.add_argument('--allow-partial',action='store_true');args=a.parse_args();root=args.root.resolve()
  if args.output.exists():raise FileExistsError('New report directory required')
  receipt,rows,missing,evidence=parse(root,args.allow_partial);old=baseline();comparison=compare(old,rows,'RC5->RC6');changes=[r for r in comparison if r['before']!=r['after']]
  original=legacy.counts(old);new=legacy.counts(rows);categories={p:dict(collections.Counter(r['category'] for r in rows if r['project']==p and r['outcome']=='Failed')) for p in legacy.PROJECTS}
@@ -73,6 +73,8 @@ def main():
  write_tsv(args.output/'supplements.tsv',FIELDS,supplemental)
  summary['supplements']={'counts':legacy.counts(supplemental),'evidence':supplemental_evidence,'scope':'Separate results only; never replace full outcomes','fullFailedIndependentPassed':[{k:r[k] for k in ['project','class','method','row_name']} for r in rows if r['outcome']=='Failed' and any(legacy.key(r)==legacy.key(x) and x['outcome']=='Passed' for x in supplemental)]}
  if args.previous:
-  prior,pr,pm,pe=parse(args.previous.resolve(),False);delta=compare(pr,rows,'RC6-first->RC6-second');summary['previous']={'sourceCommit':prior['sourceCommit'],'counts':legacy.counts(pr),'transition':dict(sorted(collections.Counter(r['before']+'->'+r['after'] for r in delta).items()))};write_tsv(args.output/'vs-first.tsv',list(delta[0]),delta)
+  prior,pr,pm,pe=parse(args.previous.resolve(),False);delta=compare(pr,rows,'RC6-second->RC6-third' if args.first else 'RC6-first->RC6-second');summary['previous']={'sourceCommit':prior['sourceCommit'],'counts':legacy.counts(pr),'transition':dict(sorted(collections.Counter(r['before']+'->'+r['after'] for r in delta).items()))};write_tsv(args.output/('vs-second.tsv' if args.first else 'vs-first.tsv'),list(delta[0]),delta)
+ if args.first:
+  initial,ir,im,ie=parse(args.first.resolve(),False);delta=compare(ir,rows,'RC6-first->RC6-third');summary['first']={'sourceCommit':initial['sourceCommit'],'counts':legacy.counts(ir),'transition':dict(sorted(collections.Counter(r['before']+'->'+r['after'] for r in delta).items()))};write_tsv(args.output/'vs-first.tsv',list(delta[0]),delta)
  (args.output/'summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps({k:summary[k] for k in ['sourceCommit','status','complete','rc5','rc6','projects','transition','missingRC5Occurrences']},ensure_ascii=False))
 if __name__=='__main__':main()
