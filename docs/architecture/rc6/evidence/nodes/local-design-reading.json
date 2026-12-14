@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-14",
+  "scope": "Read-only targeted project design folders and Downloads target-name listing; no browser, application preview, private-library scan or media copying",
+  "files": [
+    {
+      "relativeSource": "Guangjing-R53-Home-20261026/design-reference/UI设计规划文档-R5.3.md",
+      "sha256": "19afdb11bffca84ad513cb8ca5279cf839c8079332e958429074caf9116588ea",
+      "read": "Design priorities and darkroom sections 2.1-2.4; source text only"
+    },
+    {
+      "relativeSource": "Guangjing-R53-Home-20261026/design-reference/01-暗室/darkroom-r5.html",
+      "sha256": "333d56e58e34503cfdf4193a37253324e419946001073ccfa31e9c8d530896d7",
+      "read": "HTML source node-card/strip rules; never executed or rendered"
+    },
+    {
+      "relativeSource": "Guangjing-R54-Home-20261028/design54-recheck/ref-04.png",
+      "originalName": "UI5.4/R5.4-草图2-1-简易模式-v2含类型.png",
+      "sha256": "c75e77a910c8d04fdfa2c83151362d9b7488bb6b61ba4e5d89a8232220809d2e",
+      "read": "Actually viewed local original design image: right linear layers, locked professional group, bottom filmstrip"
+    },
+    {
+      "relativeSource": "Guangjing-R54-Home-20261028/design54-recheck/ref-06.png",
+      "originalName": "UI5.4/R5.4-草图2-2-专业模式-v2含类型.png",
+      "sha256": "543c30505c03382633b9f59c6cceb5fb4d5e9873e03b5dea7781daffa942b47f",
+      "read": "Actually viewed: 2D branch graph between central photo and filmstrip, selected-node tools at right; six type concepts are design, not implementation proof"
+    },
+    {
+      "relativeSource": "Guangjing-R54-Home-20261028/design54-recheck/ref-08.png",
+      "originalName": "UI5.4/R5.4-草图2-3-节点右键菜单-v2含类型.png",
+      "sha256": "464e86e751e96f0a1595c75b55b4d5f8b537decbbada24d61dbcb7bfe7f686b2",
+      "read": "Actually viewed: node types, serial/parallel/layer mix/external and mask menu concepts; unimplemented actions remain absent/disabled in product"
+    },
+    {
+      "relativeSource": "docs/design/r55/R55_SPEC.md",
+      "sha256": "0e5454d3d542c244c7cf898178dcf011043ef59d809a0cf5c61a912950d519f3",
+      "read": "Authority order plus complete chapter 9 and decisions 15-20; repository copy, not byte-identical archive proof"
+    }
+  ],
+  "imageBinding": "Three v2 images match their SHA256 in local historical R54 manifest; no image files committed",
+  "limitations": [
+    "R54 original ZIP/DOCX and R55 complete original ZIP were not reopened/rehashed",
+    "R55 repository MD hash differs from original package MD index; no original-byte equivalence claim",
+    "R53 HTML source reading is not visual or interactive HTML acceptance",
+    "Downloads target-named demo is not identified as requested design versions; its photographic assets were not read"
+  ]
+}
