@@ -86,8 +86,11 @@ public static class PlanningProjectPackage
         {
             foreach(var item in checkedPackage.Data.Where(p=>p.Key.StartsWith("planning/",StringComparison.Ordinal))){token.ThrowIfCancellationRequested();var path=Path.Combine(stage,item.Key);PlanningImageStorage.RejectLinks(stage,path);Directory.CreateDirectory(Path.GetDirectoryName(path)!);await File.WriteAllBytesAsync(path,item.Value,token).ConfigureAwait(false);progress?.Report(item.Value.Length);}
             var planning=new PlanningProjectStore(Path.Combine(stage,"planning"));await planning.SaveAsync(checkedPackage.State with{Document=RequireLocalReconnect(checkedPackage.State.Document!)},token).ConfigureAwait(false);var shots=new ProjectShotStore(Path.Combine(stage,"shots"));await shots.SaveCatalogAsync(checkedPackage.Shots,token).ConfigureAwait(false);
-            var loaded=await planning.LoadAsync(m.ProjectId,token).ConfigureAwait(false);foreach(var copy in PlanningReferenceLinks.Copies(loaded.Document!))PlanningProjectCopyStorage.ReadVerified(copy);
-            foreach(var image in loaded.Document.Package?.RichLayout?.Images??[])PlanningImageStorage.Resolve(image);
+            var loaded = await planning.LoadAsync(m.ProjectId, token).ConfigureAwait(false);
+            if (loaded.Document is not { Package: { } packageInfo } document || packageInfo.DocumentId != m.DocumentId)
+                throw new InvalidDataException("导入后的策划文档缺失或身份不匹配，未发布项目");
+            foreach (var copy in PlanningReferenceLinks.Copies(document)) PlanningProjectCopyStorage.ReadVerified(copy);
+            foreach (var image in packageInfo.RichLayout?.Images ?? []) PlanningImageStorage.Resolve(image);
             await File.WriteAllTextAsync(Path.Combine(stage,"imported-manifest.json"),JsonSerializer.Serialize(m,Json),token).ConfigureAwait(false);
             var db=new PixelTartDatabase(Path.Combine(stage,"project.db"));var migration=await new DatabaseMigrator(db,new DatabaseBackupService(db,Path.Combine(stage,"backup"))).MigrateAsync(token).ConfigureAwait(false);if(!migration.Success)throw new IOException("隔离项目数据库建立失败");
             await new SqliteProjectRepository(db).UpsertAsync(new PhotoProjectRecord{Id=m.ProjectId,Name=m.Name},token).ConfigureAwait(false);Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
