@@ -79,6 +79,7 @@ public partial class ReferenceColorWorkspaceView : UserControl
         AdjustmentNodeList.DragLeave += (_, _) => ClearInsertion();
         SizeChanged += (_, _) => UpdateResponsiveLayout();
         Loaded += (_, _) => UpdateResponsiveLayout();
+        IsVisibleChanged += (_, _) => { if (IsVisible && IsLoaded) { RestoreLayout(); UpdateResponsiveLayout(); EditorOnPropertyChanged(_editor, new PropertyChangedEventArgs(nameof(TetherReferenceModeViewModel.SourceImage))); } };
         WorkspaceGrid.SizeChanged += (_, _) => UpdateResponsiveLayout();
         LayoutUpdated += (_, _) =>
         {
@@ -429,6 +430,9 @@ public partial class ReferenceColorWorkspaceView : UserControl
     }
     private void EditorOnPropertyChanged(object? sender, PropertyChangedEventArgs args)
     {
+        // The legacy workspace remains bound behind PhotoGrade. Its hidden canvas
+        // must not rebuild toolbars/selection/overlays for every current-photo notification.
+        if (!IsVisible || !IsLoaded) return;
         if (args.PropertyName == nameof(TetherReferenceModeViewModel.SourceImage)) ResetCanvasInteraction();
         if (args.PropertyName == nameof(TetherReferenceModeViewModel.IsSampling))
         {

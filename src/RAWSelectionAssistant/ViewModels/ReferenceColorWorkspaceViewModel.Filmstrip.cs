@@ -94,7 +94,9 @@ public sealed partial class ReferenceColorWorkspaceViewModel
     public async Task MoveVisibleTargetAsync(int delta, bool shift = false, bool control = false)
     {
         if (VisibleTargets.Count == 0) return;
-        var index = ActiveTarget is null ? -1 : VisibleTargets.IndexOf(ActiveTarget);
+        if (delta != 0) _navigationDirection = Math.Sign(delta);
+        var cursor = _requestedTarget is { } requested && VisibleTargets.Contains(requested) ? requested : ActiveTarget;
+        var index = cursor is null ? -1 : VisibleTargets.IndexOf(cursor);
         var next = Math.Clamp(index < 0 ? 0 : index + delta, 0, VisibleTargets.Count - 1);
         var target = VisibleTargets[next];
         if (shift || !control) SelectVisibleFilmstripTarget(next, shift, control);

@@ -56,7 +56,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel
         {
             // Coalesce source/result/view notifications and slider updates. WPF images are read
             // only after the current target transition completes; obsolete results never publish.
-            await Task.Delay(120, cancellation.Token);
+            await Task.Delay(IsLoading ? 300 : 120, cancellation.Token);
             var image = inspectedImage ?? (Editor.ShowOriginal ? Editor.SourceImage : Editor.MatchedImage ?? Editor.SourceImage);
             if (image is null || _disposed) return;
             var tier = SamplingTier;

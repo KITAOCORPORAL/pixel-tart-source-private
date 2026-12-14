@@ -77,6 +77,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel
 
     private async Task<bool> ValidateTargetIdentityAsync(ReferenceTargetItem target, CancellationToken token)
     {
+        using var identityTiming = RAWSelectionAssistant.Services.StudioPreviewDiagnostics.Measure("SourceIdentityAndHash");
         if (target.LibraryId is Guid libraryId && target.AssetId is Guid assetId)
         {
             await using var repository = OpenMetadataRepository(target);
@@ -98,7 +99,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel
             { target.Error = "素材库离线或身份清单无效"; return false; }
         }
         if (!File.Exists(target.Path)) { target.Error = "源文件缺失或离线"; return false; }
-        await using var stream = new FileStream(target.Path, FileMode.Open, FileAccess.Read, FileShare.Read);
+        await using var stream = new FileStream(target.Path, FileMode.Open, FileAccess.Read, FileShare.Read, 1024 * 1024, FileOptions.Asynchronous | FileOptions.SequentialScan);
         var hash = Convert.ToHexString(await SHA256.HashDataAsync(stream, token)).ToLowerInvariant();
         if (target.SourceHash is not null && !string.Equals(target.SourceHash.Trim(), hash, StringComparison.OrdinalIgnoreCase))
         { target.Error = "源文件内容已变化，未替换历史照片"; return false; }

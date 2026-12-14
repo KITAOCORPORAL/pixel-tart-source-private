@@ -115,7 +115,8 @@ public sealed partial class TetherReferenceModeViewModel : ObservableObject, IDi
         else if (State is not ProcessingState.Failed and not ProcessingState.Cancelled) State = ProcessingState.Idle;
         OnPropertyChanged(nameof(IsSettled)); OnPropertyChanged(nameof(IsBusy));
     }
-    public bool IndependentRawMode {get;set;}
+    private bool independentRawMode;
+    public bool IndependentRawMode {get=>independentRawMode;set{if(SetProperty(ref independentRawMode,value))OnPropertyChanged(nameof(LocalCompositeEditingAvailable));}}
     public IReadOnlyList<StudioDetailTile> IndependentDetailTiles {get;private set;}=[];
     public void PresentIndependentTiles(IReadOnlyList<StudioDetailTile> tiles){IndependentDetailTiles=tiles;OnPropertyChanged(nameof(IndependentDetailTiles));}
     public System.Windows.Size IndependentRawSize {get;private set;}
@@ -136,8 +137,9 @@ public sealed partial class TetherReferenceModeViewModel : ObservableObject, IDi
         State = ProcessingState.Cancelling; StatusText = "正在停止…";
         _render?.Cancel();
     }
-    public bool RawLocalEditing {get;internal set;}
-    private bool linearDocumentEditing;public bool LinearDocumentEditing {get=>linearDocumentEditing;internal set=>SetProperty(ref linearDocumentEditing,value);}
+    private bool rawLocalEditing;
+    public bool RawLocalEditing {get=>rawLocalEditing;internal set{if(SetProperty(ref rawLocalEditing,value))OnPropertyChanged(nameof(LocalCompositeEditingAvailable));}}
+    private bool linearDocumentEditing;public bool LinearDocumentEditing {get=>linearDocumentEditing;internal set{if(SetProperty(ref linearDocumentEditing,value))OnPropertyChanged(nameof(LocalCompositeEditingAvailable));}}
     public void CopyCurrentLookTo(IEnumerable<ReferenceTargetItem> targets)
     {
         var snapshot = SelectedLook?.Normalize();
@@ -290,7 +292,7 @@ public sealed partial class TetherReferenceModeViewModel : ObservableObject, IDi
     public bool ContextRailOpen { get => _contextRailOpen; set { if (SetProperty(ref _contextRailOpen, value)) OnPropertyChanged(nameof(IsContextVisible)); } }
     public bool IsContextVisible => !FocusView && ContextRailOpen;
     public bool IsLeftRailVisible => !FocusView;
-    public ColorAdjustmentStack AdjustmentStack { get => _adjustmentStack; private set { if (SetProperty(ref _adjustmentStack, value)) { OnPropertyChanged(nameof(HasProfessionalRouting));OnPropertyChanged(nameof(ProfessionalGroupEnabled));OnPropertyChanged(nameof(ProfessionalGroupAmount));OnPropertyChanged(nameof(AdjustmentNodes)); OnPropertyChanged(nameof(SelectedAdjustmentNode)); OnPropertyChanged(nameof(SelectedLayerOpacity));OnPropertyChanged(nameof(SelectedLayerBlend));OnPropertyChanged(nameof(SelectedNodeEditable));OnPropertyChanged(nameof(SelectedNodeLocked)); RaiseAdjustmentCommands(); SyncSimpleFromStack(); NotifyDevelop(); OnPropertyChanged(nameof(HasSessionAdjustment)); OnPropertyChanged(nameof(SessionAdjustmentText)); RestoreSchemeCommand?.RaiseCanExecuteChanged(); } } }
+    public ColorAdjustmentStack AdjustmentStack { get => _adjustmentStack; private set { if (SetProperty(ref _adjustmentStack, value)) { OnPropertyChanged(nameof(LocalCompositeEditingAvailable));OnPropertyChanged(nameof(HasProfessionalRouting));OnPropertyChanged(nameof(ProfessionalGroupEnabled));OnPropertyChanged(nameof(ProfessionalGroupAmount));OnPropertyChanged(nameof(AdjustmentNodes)); OnPropertyChanged(nameof(SelectedAdjustmentNode)); OnPropertyChanged(nameof(SelectedLayerOpacity));OnPropertyChanged(nameof(SelectedLayerBlend));OnPropertyChanged(nameof(SelectedNodeEditable));OnPropertyChanged(nameof(SelectedNodeLocked)); RaiseAdjustmentCommands(); SyncSimpleFromStack(); NotifyDevelop(); OnPropertyChanged(nameof(HasSessionAdjustment)); OnPropertyChanged(nameof(SessionAdjustmentText)); RestoreSchemeCommand?.RaiseCanExecuteChanged(); } } }
     public IReadOnlyList<ColorAdjustmentStackNode> AdjustmentNodes => AdjustmentStack.Nodes;
     public ColorAdjustmentStackNode? SelectedAdjustmentNode
     {
@@ -299,7 +301,7 @@ public sealed partial class TetherReferenceModeViewModel : ObservableObject, IDi
         {
             // ItemsSource replacement transiently clears WPF selection. Keep the canonical ID when it still exists.
             if (value is null && AdjustmentStack.Nodes.Any(node => node.Id == _selectedAdjustmentNodeId)) return;
-            _selectedAdjustmentNodeId = value?.Id; OnPropertyChanged();OnPropertyChanged(nameof(SelectedLayerOpacity));OnPropertyChanged(nameof(SelectedLayerBlend)); RaiseAdjustmentCommands();
+            _selectedAdjustmentNodeId = value?.Id; OnPropertyChanged();OnPropertyChanged(nameof(LocalCompositeEditingAvailable));OnPropertyChanged(nameof(SelectedNodeEditable));OnPropertyChanged(nameof(SelectedLayerOpacity));OnPropertyChanged(nameof(SelectedLayerBlend)); RaiseAdjustmentCommands();
         }
     }
     public bool SelectedNodeEnabled { get => SelectedAdjustmentNode?.Enabled == true; set { if (SelectedAdjustmentNode is { } selected && value != selected.Enabled) ChangeStack(nodes => nodes.Select(node => node.Id == selected.Id ? node with { Enabled = value } : node).ToArray()); OnPropertyChanged(); } }
@@ -454,7 +456,7 @@ public sealed partial class TetherReferenceModeViewModel : ObservableObject, IDi
     public bool ReadOnlyTarget
     {
         get => _readOnlyTarget;
-        set { if (SetProperty(ref _readOnlyTarget, value)) OnPropertyChanged(nameof(SelectedNodeEditable)); }
+        set { if (SetProperty(ref _readOnlyTarget, value)) { OnPropertyChanged(nameof(SelectedNodeEditable));OnPropertyChanged(nameof(LocalCompositeEditingAvailable)); } }
     }
     private bool CanEditLegacyReference()
     {
@@ -823,9 +825,9 @@ public sealed partial class TetherReferenceModeViewModel : ObservableObject, IDi
         var reuseRawPreview = frozenRawMaster is not null && rawPreviewMaster is not null && source is not null
             && ReferenceEquals(_frozenRawMaster, frozenRawMaster) && ReferenceEquals(_rawPreviewMaster, rawPreviewMaster)
             && ReferenceEquals(_rawProxySource, source);
-        var interactiveRaw = reuseRawPreview ? _interactiveRawMaster : rawPreviewMaster is null ? null
-            : new RawMatchTiff16ProductPipeline(new RAWSelectionAssistant.Core.Services.RawToJpeg.LibRawDecoder()).PreviewMaster(rawPreviewMaster, 800, token);
-        var interactiveSource = reuseRawPreview ? _interactiveSource : source is null ? null : CreateInteractiveProxy(source, 800);
+        var (interactiveRaw, interactiveSource) = reuseRawPreview
+            ? (_interactiveRawMaster, _interactiveSource)
+            : await PrepareInteractiveSourceAsync(source, rawPreviewMaster, token);
         token.ThrowIfCancellationRequested();
         ComparisonUnavailable=IndependentRawMode&&source is null;
         _rawPreviewMaster = rawPreviewMaster;
@@ -1346,7 +1348,7 @@ public sealed partial class TetherReferenceModeViewModel : ObservableObject, IDi
         OnPropertyChanged(nameof(StatusText));
     }
     private void OnLanguageChanged(object? sender, PropertyChangedEventArgs args) => OnPropertyChanged(nameof(StatusText));
-    public void Dispose(){PropertyChangedEventManager.RemoveHandler(StudioLocalizationService.Current, OnLanguageChanged, nameof(StudioLocalizationService.Language));Interlocked.Increment(ref _revision);_brushRefinedFrame=null;_lifetime.Cancel();_lifetime.Dispose();_render?.Cancel();_render?.Dispose();_previewCache.Clear();_source=null;_interactiveSource=null;_rawProxySource=null;_rawPreviewMaster=null;_interactiveRawMaster=null;_frozenRawMaster=null;_fullRawDisplay=null;_matchV4Session=null;MatchedImage=null;ClearIndependentDetail();}
+    public void Dispose(){PropertyChangedEventManager.RemoveHandler(StudioLocalizationService.Current, OnLanguageChanged, nameof(StudioLocalizationService.Language));Interlocked.Increment(ref _revision);_brushRefinedFrame=null;_lifetime.Cancel();_lifetime.Dispose();_render?.Cancel();_render?.Dispose();_previewCache.Clear();ClearInteractiveSources();_source=null;_interactiveSource=null;_rawProxySource=null;_rawPreviewMaster=null;_interactiveRawMaster=null;_frozenRawMaster=null;_fullRawDisplay=null;_matchV4Session=null;MatchedImage=null;ClearIndependentDetail();}
 }
 
 public sealed record ReferenceSourceCategory(string Label, string? Kind);

@@ -1,4 +1,4 @@
-﻿using System.IO;
+using System.IO;
 using System.Diagnostics;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
@@ -127,6 +127,50 @@ public sealed class BatchExportProcessedPixelsTests
         finally { Directory.Delete(folder, true); }
     }
 
+    [TestMethod]
+    public async Task ConsecutiveArrowRequestsAdvanceBeforeAnySourceHasCommitted()
+    {
+        var folder = Path.Combine(Path.GetTempPath(), "PixelTart-RequestedCursor-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(folder);
+        try
+        {
+            using var workspace = new ReferenceColorWorkspaceViewModel(new FolderDialog(folder));
+            foreach (var index in Enumerable.Range(0, 4))
+                workspace.Targets.Add(new ReferenceTargetItem(CreatePng(folder, "cursor" + index, (byte)(30 + index * 40), 30, 30)));
+            await workspace.ActivateTargetCommand.ExecuteAsync(workspace.Targets[0]);
+            var requests = new[] { workspace.MoveVisibleTargetAsync(1), workspace.MoveVisibleTargetAsync(1), workspace.MoveVisibleTargetAsync(1) };
+            await Task.WhenAll(requests).WaitAsync(TimeSpan.FromSeconds(10));
+            Assert.AreSame(workspace.Targets[3], workspace.ActiveTarget, "Every key advances the requested cursor, including while its predecessor loads.");
+            await workspace.MoveVisibleTargetAsync(-1);
+            Assert.AreSame(workspace.Targets[2], workspace.ActiveTarget, "Reversal starts at the latest requested photo.");
+            Assert.IsFalse(workspace.IsLoading);
+        }
+        finally { Directory.Delete(folder, true); }
+    }
+    [TestMethod]
+    public async Task RawNavigationProxySurvivesASelectionCancellationAndReusesExactPixels()
+    {
+        using var workspace = new ReferenceColorWorkspaceViewModel(new FolderDialog(Path.GetTempPath()));
+        var values = Enumerable.Range(0, 1700 * 20 * 3).Select(i => (i % 251) / 250f).ToArray();
+        var pixels = new RAWSelectionAssistant.Core.Services.Color.HighBitDepthImageBuffer(1700, 20, values, "16", "sRGB");
+        var master = new FrozenRawMaster("synthetic.arw", new string('a', 64), Guid.NewGuid(), pixels);
+        var method = typeof(ReferenceColorWorkspaceViewModel).GetMethod("LoadRawNavigationPreviewAsync", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!;
+        using var cancelled = new CancellationTokenSource(); cancelled.Cancel();
+        var first = (Task<(RAWSelectionAssistant.Core.Services.Color.HighBitDepthImageBuffer Pixels, BitmapSource Image)>)method.Invoke(workspace, [master, cancelled.Token])!;
+        try { await first; Assert.Fail("Cancelled waiter must not publish"); } catch (OperationCanceledException) { }
+        var result = await (Task<(RAWSelectionAssistant.Core.Services.Color.HighBitDepthImageBuffer Pixels, BitmapSource Image)>)method.Invoke(workspace, [master, CancellationToken.None])!;
+        var again = await (Task<(RAWSelectionAssistant.Core.Services.Color.HighBitDepthImageBuffer Pixels, BitmapSource Image)>)method.Invoke(workspace, [master, CancellationToken.None])!;
+        Assert.AreSame(result.Image, again.Image);
+        Assert.AreSame(result.Pixels, again.Pixels);
+        Assert.AreEqual(1L, workspace.NavigationPreviewMisses, "Cancelled selection must not discard completed shared cache work.");
+        var expected = new RawMatchTiff16ProductPipeline(new RAWSelectionAssistant.Core.Services.RawToJpeg.LibRawDecoder()).PreviewMaster(master.Image);
+        CollectionAssert.AreEqual(expected.Rgb32.ToArray(), result.Pixels.Rgb32.ToArray(), "Cache keeps the existing exact proxy pixels.");
+        Assert.IsTrue(result.Image.IsFrozen);
+        Assert.IsTrue(workspace.NavigationPreviewBytes <= 64L * 1024 * 1024);
+        var replacement = new FrozenRawMaster("synthetic.arw", new string('b', 64), Guid.NewGuid(), pixels);
+        var changed = await (Task<(RAWSelectionAssistant.Core.Services.Color.HighBitDepthImageBuffer Pixels, BitmapSource Image)>)method.Invoke(workspace, [replacement, CancellationToken.None])!;
+        Assert.AreNotSame(result.Image, changed.Image, "New decode generation must not borrow a previous source bitmap.");
+    }
     [TestMethod]
     public async Task CachedCurrentFrameDoesNotStayBusyWhileCancelledRenderUnwinds()
     {

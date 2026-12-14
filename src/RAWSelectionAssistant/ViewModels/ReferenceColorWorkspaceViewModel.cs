@@ -322,6 +322,8 @@ public sealed partial class ReferenceColorWorkspaceViewModel : ObservableObject,
                 removed.PropertyChanged -= OnTargetMetadataChanged;
                 removed.PropertyChanged -= OnTargetAdjustmentChanged;
                 CancelTargetThumbnail(removed.Id);
+                if (removed.RawMaster is { } retiredMaster)
+                { for (var entry = _navigationPreviews.First; entry is not null;) { var next = entry.Next; if (entry.Value.Generation == retiredMaster.DecodeGenerationId) _navigationPreviews.Remove(entry); entry = next; } }
                 _observedTargets.Remove(removed);
             }
             if (args.NewItems is not null) foreach (ReferenceTargetItem target in args.NewItems)
@@ -733,17 +735,19 @@ public sealed partial class ReferenceColorWorkspaceViewModel : ObservableObject,
 
     private async Task ActivateTargetAsync(ReferenceTargetItem target)
     {
-        CancelRawLocalPreview();
-        ClearR53CompareCache();
-        CancelLightPrintTask(false);await LightPrintPreviewWork;_lightPrintBeforeDraft=null;_lightPrintReshoot=false;
-        if(!ReferenceEquals(ActiveTarget,target))ClearPhotographerPreviews();
-        _paperPreviewCancellation?.Cancel();await StopComparisonAsync();
-        _secondSelectionCancellation?.Cancel();if(IsInstantGenerating)_instantCancellation?.Cancel();
-        InvalidateProfessionalPreview();foreach(var other in Targets.Where(x=>!ReferenceEquals(x,target)))other.LinearRawMaster=null;if(target.RawDefinition is null)target.LinearRawMaster=null;
+        _requestedTarget = target;
         var revision = Interlocked.Increment(ref _activationRevision);
         _activationCancellation?.Cancel(); _activationCancellation?.Dispose();
         _activationCancellation = new CancellationTokenSource();
         var token = _activationCancellation.Token;
+        using var activationTiming = StudioPreviewDiagnostics.Measure("TargetActivation:"+revision);
+        CancelRawLocalPreview();
+        ClearR53CompareCache();
+        CancelLightPrintTask(false);await LightPrintPreviewWork;if(revision!=Volatile.Read(ref _activationRevision)||_disposed)return;_lightPrintBeforeDraft=null;_lightPrintReshoot=false;
+        if(!ReferenceEquals(ActiveTarget,target))ClearPhotographerPreviews();
+        _paperPreviewCancellation?.Cancel();await StopComparisonAsync();if(revision!=Volatile.Read(ref _activationRevision)||_disposed)return;
+        _secondSelectionCancellation?.Cancel();if(IsInstantGenerating)_instantCancellation?.Cancel();
+        InvalidateProfessionalPreview();foreach(var other in Targets.Where(x=>!ReferenceEquals(x,target)))other.LinearRawMaster=null;if(target.RawDefinition is null)target.LinearRawMaster=null;
         if (ActiveTarget is { } previous && !ReferenceEquals(previous, target))
             Editor.CopyCurrentLookTo([previous]);
         try
@@ -766,8 +770,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel : ObservableObject,
                 image = await LoadSourcePreviewAsync(target.Path, target.SourceHash ?? target.ObservedSourceHash, token);
             else if (!Editor.TryGetRawSourcePreview(rawMaster, out rawProxy, out image))
             {
-                rawProxy = _rawPipeline.PreviewMaster(rawMaster.Image, token: token);
-                image = RawDisplayBitmapAdapter.ToBitmap(rawProxy.ToVisualRgb24(token));
+                (rawProxy, image) = await LoadRawNavigationPreviewAsync(rawMaster, token);
             }
             if (revision != Volatile.Read(ref _activationRevision)) return;
             target.SourceHash ??= target.ObservedSourceHash;
@@ -778,11 +781,15 @@ public sealed partial class ReferenceColorWorkspaceViewModel : ObservableObject,
             await FlushMetadataAsync();
             if (revision != Volatile.Read(ref _activationRevision)) return;
             OnPropertyChanged(nameof(IsProfessionalRaw));OnPropertyChanged(nameof(PhotoGradeRasterToolsEnabled));OnPropertyChanged(nameof(IsLegacyRaw));
+            StudioPreviewDiagnostics.Mark("RestoreEditor:"+revision);
             Editor.RestoreTargetEngine(target.EngineSnapshot, target.ExecutionModeSnapshot);
             Editor.ApplyTargetSnapshot(target.AppliedLookSnapshot, target.FilmSettingsSnapshot, target.ColorAdjustmentStackSnapshot, render: false, targetIdentity: target.ActiveEditVersionId ?? target.Id);
+            StudioPreviewDiagnostics.Mark("CommitSource:"+revision);
             TargetImage = image; TargetName = target.FileName; ActiveTarget = target; RestoreInstantControls(target.RawDefinition?.InstantFilm); target.IsActive = true;OnPropertyChanged(nameof(IsProfessionalRaw));OnPropertyChanged(nameof(PhotoGradeRasterToolsEnabled));OnPropertyChanged(nameof(IsLegacyRaw));
             foreach (var other in Targets.Where(other => !ReferenceEquals(other, target))) other.IsActive = false;
+            StudioPreviewDiagnostics.Mark("SetSource:"+revision);
             await Editor.SetSourceAsync(target.AssetId, image, token, rawPreviewMaster: rawProxy, frozenRawMaster: rawMaster);
+            StudioPreviewDiagnostics.Mark("SourceReady:"+revision);
             if (revision != Volatile.Read(ref _activationRevision)) return;
             target.Status = target.AppliedLookSnapshot is null && target.ColorAdjustmentStackSnapshot is null ? ReferenceTargetStatus.Pending : ReferenceTargetStatus.Adjusted;
             StatusText = "待调色照片已载入。中央显示目标照片；参考图片位于独立辅助栏。";
@@ -791,6 +798,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel : ObservableObject,
             CaptureEditVersion(target);EnsureR53Variants(target);
             ScheduleTargetThumbnail(target);
             if (ReferenceEquals(FailedTarget, target)) FailedTarget = null;
+            PrefetchNavigationNeighbor(target);
         }
         catch (OperationCanceledException) { }
         catch (Exception ex) when (ex is System.Runtime.InteropServices.COMException or InvalidDataException or IOException or UnauthorizedAccessException or NotSupportedException or ArgumentException or InvalidOperationException)
@@ -810,7 +818,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel : ObservableObject,
     {
         var stamp = File.GetLastWriteTimeUtc(path).Ticks;
         var cached = _sourceCache.FirstOrDefault(item => item.Path == path && item.Stamp == stamp && string.Equals(item.SourceHash, sourceHash, StringComparison.OrdinalIgnoreCase));
-        if (cached.Image is not null) return cached.Image;
+        if (cached.Image is not null) { _sourceCache.Remove(cached); _sourceCache.AddFirst(cached); return cached.Image; }
         var image = await Task.Run(() =>
         {
             token.ThrowIfCancellationRequested();
@@ -819,7 +827,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel : ObservableObject,
         }, token);
         _sourceCache.AddFirst((path, stamp, sourceHash, image.Decoded, image.IsJpeg));
         // Bound cached decoded sources. Exports continue to use frozen target inputs.
-        while (_sourceCache.Count > 3 || (_sourceCache.Count > 1 && _sourceCache.Sum(item => (long)item.Image.PixelWidth * item.Image.PixelHeight * 4) > 128L * 1024 * 1024))
+        while (_sourceCache.Count > 3 || (_sourceCache.Count > 1 && _sourceCache.Sum(item => ((long)item.Image.PixelWidth * item.Image.Format.BitsPerPixel + 7) / 8 * item.Image.PixelHeight) > 128L * 1024 * 1024))
             _sourceCache.RemoveLast();
         return image.Decoded;
     }
@@ -836,7 +844,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel : ObservableObject,
         _sessionPreparationCancellation?.Cancel();_secondSelectionCancellation?.Cancel();_secondSelectionCancellation?.Dispose();
         _instantCancellation?.Cancel();_instantCancellation?.Dispose();
         _comparisonKey=null;_comparisonImage=null;ClearHqPreview();InvalidateProfessionalPreview();_professionalDetailCancellation?.Dispose();foreach(var target in Targets){target.LinearRawMaster=null;target.RawMaster=null;}
-        _activationCancellation?.Cancel(); _activationCancellation?.Dispose(); _sourceCache.Clear();
+        _activationCancellation?.Cancel(); _activationCancellation?.Dispose(); _sourceCache.Clear(); ClearNavigationPreviews();
         foreach (var target in _observedTargets)
         {
             target.PropertyChanged -= OnTargetMetadataChanged;
