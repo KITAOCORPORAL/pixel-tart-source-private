@@ -32,7 +32,19 @@ public sealed class JpegMetadataService(ILogService? logService = null) : IJpegM
                 return result;
             }
 
-            var directories = ImageMetadataReader.ReadMetadata(filePath);
+            IReadOnlyList<MetadataExtractor.Directory> directories;
+            try
+            {
+                directories = ImageMetadataReader.ReadMetadata(filePath);
+            }
+            catch (IndexOutOfRangeException ex)
+            {
+                // MetadataExtractor 2.9 can index an empty span while trimming all-NUL XMP (TIFF tag 700).
+                // Keep this fallback at the vendor call so our own indexing errors remain visible.
+                result.MetadataReadError = "图像元数据不完整，已保留原文件。";
+                logService?.Error($"无法解析图像元数据：{filePath}", ex);
+                return result;
+            }
             var jpeg = directories.OfType<JpegDirectory>().FirstOrDefault();
             if (jpeg is not null)
             {
