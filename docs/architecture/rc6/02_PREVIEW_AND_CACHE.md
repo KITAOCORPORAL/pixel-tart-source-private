@@ -59,7 +59,8 @@ Python 需要 psutil；可在独立目录安装后以 PYTHONPATH 指向它。run
 |---|---|---|---|
 | darktable C/GTK | 2799e97753b9f45ecd5904da9639b62fb203fabd | src/common/mipmap_cache.c，mipmap获取/释放；src/control/jobs/image_jobs.c | GPL-3.0；mipmap并非光镜配方/身份协议，代码不能直接移入 |
 | RawTherapee C++/GTK | ed85e6628fdc7a7ef305cb8c32c7075f70111abf | rtgui/previewloader.cc PreviewLoader::Impl；rtgui/cachemanager.cc CacheManager | GPL-3.0；源预览与精细显影不同，不能把快速预览当最终色彩 |
-| digiKam C++/Qt | 33d0457e20adda97c003f3dee652a1749406ff9f | core/libs/threadimageio/preview/previewloadthread.cpp，createLoadingDescription含profile | GPL-2.0；KDE GitHub镜像该头停2019年，仅作为历史实现，不称最新上游 |
+| digiKam C++/Qt（历史镜像） | 33d0457e20adda97c003f3dee652a1749406ff9f | core/libs/threadimageio/preview/previewloadthread.cpp，createLoadingDescription含profile | KDE/digikam GitHub镜像该头停2019年，仅历史对照，不称最新上游；该旧记录不替代下行官方核查 |
+| digiKam KDE Invent官方主仓 | fa92155e0f66faf6ca1b0566eb2a48050e882cf2 | preview/previewloadthread.cpp 的 loadFast/loadFastButLarge/loadHighQuality；fileio/loadingcache.cpp；engine/managedloadsavethread.cpp | 核查文件SPDX GPL-2.0-or-later；固定源码CMake版本9.3.0，未据此宣称最新已发布包；仅研究，不复制GPL实现 |
 | RapidRAW Rust/Tauri/React | 27cb481eb5fdc8e99f86c9143acffb6ed5a00182 | src-tauri/src/render/preview_worker.rs；src/utils/ImageLRUCache.ts | AGPL-3.0；任务及前端缓存不能证明光镜高精度像素一致 |
 | libvips C | a006f6a107bffb6ed36ae187ebc57b16c0b55094 | libvips/iofuncs/cache.c；libvips/conversion/tilecache.c | LGPL-2.1；operation/tile cache不同于全图摄影配方缓存，codec scratch非硬上限 |
 | Microsoft WPF C# | 1300aebcf85c0f34399fab6e69a3483cddd00643 | BitmapImage.cs，DecodePixelWidth/Height、OnLoad缓存及decoder生命周期 | MIT；Freeze仅线程可共享，不证明完全脱离decoder或原生资源费用 |
@@ -69,3 +70,12 @@ Python 需要 psutil；可在独立目录安装后以 PYTHONPATH 指向它。run
 ## 最终第三包独占复测
 
 全仓及其它自有UI/GPU测试结束后，同一 `d682de87` 正式包串行复测原32键和曝光完整链。32/32逐键严格PASS，实际输入中位125.816ms，输入至绘图P50/P95 58.316/70.735ms、最大96.745ms；末帧及原片正确。原曝光完整链也严格PASS。此前第三包另两轮32/32和30/32、第二包1/32两轮及全部开发失败仍保留，不能据一次独占通过宣称各种系统负载下都稳定。详见 [03最后一节](03_DARKROOM_PERFORMANCE.md)及 [独占32原回执](evidence/interaction/release03-exclusive/arrows.json)。色温连续drag已明显改善，高光/阴影仍较慢，未修改像素算法、位深或资源停止器。
+
+
+### digiKam 官方主仓补核
+
+以命令行HTTP GET直接读取 [KDE Invent graphics/digikam](https://invent.kde.org/graphics/digikam)，提交API返回固定头 `fa92155e0f66faf6ca1b0566eb2a48050e882cf2`。随后按该完整commit重新GET源码、CMake和许可证，HTTP均200、保存每份响应长度/摘要和有限具体源码摘录，见 [官方研究记录](evidence/preview/digikam-official-research.json)。CMake声明9.3.0，这是本次可访问源码的版本，不是独立核实的“最新正式发布包”。最初猜测的 `cache/loadingcache.cpp` 返回404，官方tree核实实际为 `fileio/loadingcache.cpp`，失败也保留。
+
+具体行为：`PreviewLoadThread`分Fast/FastButLarge/HighQuality请求，`createLoadingDescription`在启用受管预览时把显示ICC或sRGB写入post-processing描述；不是简单按文件路径合并不同色彩预览。`LoadingCache`使用独立`QCache<QString,DImg/QImage/QPixmap>`，图像缓存按物理内存6%并限制100–1024MiB初始化，图像成本检查使用`DImg.memorySize()/1024`，缩略图另按数量配置；同时按cache key登记/取得在途`LoadingProcess`。`ManagedLoadSaveThread`提供移除旧请求、前插/后插和预载策略，前台任务可停止并推迟预载任务；不能把只改队列顺序等同GPU提速。
+
+这些入口支持本轮“多级缓存、区分完整请求身份、共享在途工作、前景优先/后台预取”架构研究，但未运行digiKam本身或做同RAW数值/性能比较，也没有移植其GPL代码。所读预览、cache、调度源码均标明 `GPL-2.0-or-later`；根COPYING指向 `LICENSES/GPL-2.0-or-later.txt`，许可证文本实际读取并留摘要。光镜现有处理版本和像素算法仍不因此变化；前面旧GitHub镜像的陈旧性限制继续保留。

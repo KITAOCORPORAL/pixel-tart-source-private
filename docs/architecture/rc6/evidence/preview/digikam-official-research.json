@@ -1,0 +1,231 @@
+{
+  "discovery": [
+    {
+      "url": "https://invent.kde.org/graphics/digikam/-/raw/master/core/libs/threadimageio/preview/previewloadthread.cpp",
+      "bytes": 5047,
+      "httpStatus": "200",
+      "sample": [
+        " * SPDX-FileCopyrightText: 2005-2011 by Marcel Wiesweg <marcel dot wiesweg at gmx dot de>",
+        " * SPDX-FileCopyrightText: 2005-2026 by Gilles Caulier <caulier dot gilles at gmail dot com>",
+        " * SPDX-License-Identifier: GPL-2.0-or-later",
+        "#include \"previewloadthread.h\"",
+        "PreviewLoadThread::PreviewLoadThread(QObject* const parent)",
+        "LoadingDescription PreviewLoadThread::createLoadingDescription(const QString& filePath, const PreviewSettings& settings, int size)",
+        "LoadingDescription PreviewLoadThread::createLoadingDescription(const QString& filePath,",
+        "void PreviewLoadThread::loadFast(const QString& filePath, int size)",
+        "void PreviewLoadThread::loadFastButLarge(const QString& filePath, int size)",
+        "void PreviewLoadThread::loadHighQuality(const QString& filePath, PreviewSettings::RawLoading rawLoadingMode)",
+        "void PreviewLoadThread::load(const QString& filePath, const PreviewSettings& settings, int size)",
+        "void PreviewLoadThread::load(const LoadingDescription& description)"
+      ],
+      "sha256": "bb249f5056eb6309bacc936d83451ecc9af68b630b2ad1d75824f0c906496d4c",
+      "curlExit": 0
+    },
+    {
+      "url": "https://invent.kde.org/graphics/digikam/-/raw/master/core/libs/threadimageio/cache/loadingcache.cpp",
+      "bytes": 2679,
+      "httpStatus": "404",
+      "sample": [],
+      "sha256": "8153a2ca85612c6ed96da98ca3c1c4c932845d706947e99be89be40bae6e5ce7",
+      "curlExit": 0
+    },
+    {
+      "url": "https://invent.kde.org/graphics/digikam/-/raw/master/COPYING",
+      "bytes": 31,
+      "httpStatus": "200",
+      "sample": [
+        "./LICENSES/GPL-2.0-or-later.txt"
+      ],
+      "sha256": "05df68bb2da9cfd947f389ec04d7085811c078e5accca36d9d0e3729fe462067",
+      "curlExit": 0
+    },
+    {
+      "url": "https://invent.kde.org/api/v4/projects/graphics%2Fdigikam/repository/commits?ref_name=master&per_page=1",
+      "bytes": 1143,
+      "httpStatus": "200",
+      "sample": [
+        "[{\"id\":\"fa92155e0f66faf6ca1b0566eb2a48050e882cf2\",\"short_id\":\"fa92155e\",\"created_at\":\"2026-12-14T16:45:33.000+01:00\",\"parent_ids\":[\"ddcbb87dc0b15832575e695e3799d1f672bad565\"],\"title\":\"create the git history of the source archives\",\"message\":\"create the git history of the source archives\\n\\nThe source archive script creates the git history of the archived\\nsource folder with the new history option: a git bundle carries the\\nfull history of the current branch of the repository, ready to clone\\nand to search who did what, when, and why, and a text log of the\\ncommits carries the readable history of the repository. The bundle is\\nverified before the script reports it, and the files are created\\nbeside the archive, so the archive keeps its size.\\n\",\"author_name\":\"Gilles Caulier\",\"author_email\":\"caulier.gilles@gmail.com\",\"authored_date\":\"2026-12-15T01:00:00.000+01:00\",\"committer_name\":\"Gilles Caulier\",\"committer_email\":\"caulier.gilles@gmail.com\",\"committed_date\":\"2026-12-14T16:45:33.000+01:00\",\"trailers\":{},\"extended_trailers\":{},\"web_url\":\"https://invent.kde.org/graphics/digikam/-/commit/fa92155e0f66faf6ca1b0566eb2a48050e882cf2\"}]"
+      ],
+      "sha256": "22c0497ae856dcc6128c1de9bccc8138aafd9dd4055adc92cbebbac950afa973",
+      "curlExit": 0
+    },
+    {
+      "url": "https://invent.kde.org/graphics/digikam/-/raw/master/core/app/utils/digikam_version.h.cmake.in",
+      "bytes": 1423,
+      "httpStatus": "200",
+      "sample": [
+        " * SPDX-FileCopyrightText: 2004-2026 by Gilles Caulier <caulier dot gilles at gmail dot com>",
+        " * SPDX-License-Identifier: GPL-2.0-or-later",
+        "static const char digikam_version_short[]  = \"@DIGIKAM_VERSION_SHORT@\";",
+        "static const char digikam_version[]        = \"@DIGIKAM_VERSION_STRING@\";",
+        "static const char digikam_version_suffix[] = \"@DIGIKAM_SUFFIX_VERSION@\";"
+      ],
+      "sha256": "b4d744c973bd8f93d70342a6f84935258dd979e897dedd9ba36d0133c26a0abe",
+      "curlExit": 0
+    }
+  ],
+  "pinnedFiles": [
+    {
+      "bytes": 8970,
+      "sha256": "622c9473c49a805249b54b4ab6c5714c62fffad03d0473fec5b535780c3b1fab",
+      "path": "CMakeLists.txt",
+      "httpStatus": "200",
+      "evidence": [
+        "# SPDX-License-Identifier: BSD-3-Clause",
+        "set(DIGIKAM_MAJOR_VERSION \"9\")",
+        "set(DIGIKAM_MINOR_VERSION \"3\")",
+        "set(DIGIKAM_PATCH_VERSION \"0\")",
+        "set(DIGIKAM_SUFFIX_VERSION \"\")",
+        "    \"${DIGIKAM_MAJOR_VERSION}.${DIGIKAM_MINOR_VERSION}.${DIGIKAM_PATCH_VERSION}\"",
+        "    \"${DIGIKAM_VERSION_SHORT}${DIGIKAM_SUFFIX_VERSION}\""
+      ],
+      "url": "https://invent.kde.org/graphics/digikam/-/raw/fa92155e0f66faf6ca1b0566eb2a48050e882cf2/CMakeLists.txt",
+      "curlExit": 0
+    },
+    {
+      "bytes": 5047,
+      "sha256": "bb249f5056eb6309bacc936d83451ecc9af68b630b2ad1d75824f0c906496d4c",
+      "path": "core/libs/threadimageio/preview/previewloadthread.cpp",
+      "httpStatus": "200",
+      "evidence": [
+        " * SPDX-License-Identifier: GPL-2.0-or-later",
+        "      m_loadingPolicy = LoadingPolicyFirstRemovePrevious;",
+        "    if (settings.enableCM && settings.useManagedPreviews)",
+        "        description.postProcessingParameters.colorManagement = LoadingDescription::ConvertForDisplay;",
+        "    ManagedLoadSaveThread::loadPreview(description, m_loadingPolicy);"
+      ],
+      "url": "https://invent.kde.org/graphics/digikam/-/raw/fa92155e0f66faf6ca1b0566eb2a48050e882cf2/core/libs/threadimageio/preview/previewloadthread.cpp",
+      "curlExit": 0
+    },
+    {
+      "bytes": 13692,
+      "sha256": "597e0af5da9bbc26ff4754778bdd519a3c4d034cdb47610eb978b679fabcca52",
+      "path": "core/libs/threadimageio/fileio/loadingcache.cpp",
+      "httpStatus": "200",
+      "evidence": [
+        " * SPDX-License-Identifier: GPL-2.0-or-later",
+        "#include <QCache>",
+        "class Q_DECL_HIDDEN LoadingCache::Private",
+        "    QCache<QString, DImg>           imageCache;",
+        "    QCache<QString, QImage>         thumbnailImageCache;",
+        "    QCache<QString, QPixmap>        thumbnailPixmapCache;",
+        "    QCache<QString, QPixmap>        bufferedTPixmapCache;",
+        "LoadingCacheFileWatch* LoadingCache::Private::fileWatch() const",
+        "void LoadingCache::Private::mapImageFilePath(const QString& filePath, const QString& cacheKey)",
+        "void LoadingCache::Private::mapThumbnailFilePath(const QString& filePath, const QString& cacheKey)",
+        "void LoadingCache::Private::cleanUpImageFilePathHash()",
+        "void LoadingCache::Private::cleanUpThumbnailFilePathHash()",
+        "LoadingCache* LoadingCache::m_instance = nullptr;",
+        "LoadingCache* LoadingCache::cache()",
+        "void LoadingCache::cleanUp()",
+        "LoadingCache::LoadingCache()",
+        "    setCacheSize(qBound(100, (int)(memInfo.totalPhysical() / 1024.0 / 1024.0 * 0.06), 1024));",
+        "    setThumbnailCacheSize(10, 200);",
+        "LoadingCache::~LoadingCache()",
+        "DImg* LoadingCache::retrieveImage(const QString& cacheKey) const",
+        "bool LoadingCache::putImage(const QString& cacheKey, const DImg& img, const QString& filePath) const",
+        "void LoadingCache::removeImage(const QString& cacheKey)",
+        "void LoadingCache::removeImages()",
+        "bool LoadingCache::isCacheable(const DImg& img) const",
+        "    return ((quint64)d->imageCache.maxCost() >= (img.memorySize() / 1024));",
+        "void LoadingCache::addLoadingProcess(LoadingProcess* const process)",
+        "LoadingProcess* LoadingCache::retrieveLoadingProcess(const QString& cacheKey) const",
+        "void LoadingCache::removeLoadingProcess(LoadingProcess* const process)"
+      ],
+      "url": "https://invent.kde.org/graphics/digikam/-/raw/fa92155e0f66faf6ca1b0566eb2a48050e882cf2/core/libs/threadimageio/fileio/loadingcache.cpp",
+      "curlExit": 0
+    },
+    {
+      "bytes": 10441,
+      "sha256": "e3826c19c7cc5f67440f2fc0c623594a9b1f75235696d0aaa2beed564d5eb5c8",
+      "path": "core/libs/threadimageio/fileio/loadingcache.h",
+      "httpStatus": "200",
+      "evidence": [
+        " * SPDX-License-Identifier: GPL-2.0-or-later",
+        "     * The thumbnail cache is not affected and setThumbnailCacheSize takes the maximum number.",
+        "    void setCacheSize(int megabytes);",
+        "    quint64 getCacheSize() const;",
+        "     *        and setCacheSize takes megabytes as parameter.",
+        "    void setThumbnailCacheSize(int numberOfQImages, int numberOfQPixmaps);"
+      ],
+      "url": "https://invent.kde.org/graphics/digikam/-/raw/fa92155e0f66faf6ca1b0566eb2a48050e882cf2/core/libs/threadimageio/fileio/loadingcache.h",
+      "curlExit": 0
+    },
+    {
+      "bytes": 13196,
+      "sha256": "7c7826125519c7a310a68909bdfbde84a0db0c345c4b9f9020279bc010cd42db",
+      "path": "core/libs/threadimageio/fileio/loadingdescription.cpp",
+      "httpStatus": "200",
+      "evidence": [
+        " * SPDX-License-Identifier: GPL-2.0-or-later"
+      ],
+      "url": "https://invent.kde.org/graphics/digikam/-/raw/fa92155e0f66faf6ca1b0566eb2a48050e882cf2/core/libs/threadimageio/fileio/loadingdescription.cpp",
+      "curlExit": 0
+    },
+    {
+      "bytes": 18461,
+      "sha256": "efb6a035e2d13b78add05fc921cc9baa7525fddc548b219c2e1d5b03d12634c9",
+      "path": "core/libs/threadimageio/engine/managedloadsavethread.cpp",
+      "httpStatus": "200",
+      "evidence": [
+        " * SPDX-License-Identifier: GPL-2.0-or-later",
+        "        case TerminationPolicyTerminatePreloading:",
+        "            if ((loadingTask = checkLoadingTask(m_currentTask, LoadingTaskFilterPreloading)))",
+        "            removeLoadingTasks(LoadingDescription(QString()), LoadingTaskFilterPreloading);",
+        "        else if (filter == LoadingTaskFilterPreloading)",
+        "            if (loadingTask && (loadingTask->status() == LoadingTask::LoadingTaskStatusPreloading))",
+        "void ManagedLoadSaveThread::setLoadingPolicy(LoadingPolicy policy)",
+        "    m_loadingPolicy = policy;",
+        "ManagedLoadSaveThread::LoadingPolicy ManagedLoadSaveThread::loadingPolicy() const",
+        "    return m_loadingPolicy;",
+        "void ManagedLoadSaveThread::load(const LoadingDescription& description, LoadingPolicy policy)",
+        "    load(description, LoadingModeNormal, m_loadingPolicy);",
+        "    load(description, loadingMode, m_loadingPolicy, accessMode);",
+        "                                 LoadingPolicy policy, AccessMode accessMode)",
+        "    if ((policy != LoadingPolicySimplePrepend) && (policy != LoadingPolicySimpleAppend))",
+        "        case LoadingPolicyFirstRemovePrevious:",
+        "            qCDebug(DIGIKAM_GENERAL_LOG) << \"LoadingPolicyFirstRemovePrevious, Existing task \" << existingTask",
+        "        case LoadingPolicyPrepend:",
+        "            // stop and postpone current task if it is a preloading task",
+        "            if ((loadingTask = checkLoadingTask(m_currentTask, LoadingTaskFilterPreloading)))",
+        "                load(loadingTask->loadingDescription(), LoadingPolicyPreload);",
+        "            qCDebug(DIGIKAM_GENERAL_LOG) << \"LoadingPolicyPrepend, Existing task \" << existingTask << \", m_currentTask \" << m_currentTask;",
+        "        case LoadingPolicySimplePrepend:",
+        "        case LoadingPolicyAppend:",
+        "            // stop and postpone current task if it is a preloading task",
+        "            if ((loadingTask = checkLoadingTask(m_currentTask, LoadingTaskFilterPreloading)))",
+        "                load(loadingTask->loadingDescription(), LoadingPolicyPreload);",
+        "            qCDebug(DIGIKAM_GENERAL_LOG) << \"LoadingPolicyAppend, Existing task \" << existingTask << \", m_currentTask \" << m_currentTask;"
+      ],
+      "url": "https://invent.kde.org/graphics/digikam/-/raw/fa92155e0f66faf6ca1b0566eb2a48050e882cf2/core/libs/threadimageio/engine/managedloadsavethread.cpp",
+      "curlExit": 0
+    },
+    {
+      "bytes": 17622,
+      "sha256": "606aa26338f69ce178f1cbc648b7574aec4b5bbaeb20f4df36ff49010cb8fbbd",
+      "path": "LICENSES/GPL-2.0-or-later.txt",
+      "httpStatus": "200",
+      "evidence": [
+        "GNU GENERAL PUBLIC LICENSE",
+        "and change it. By contrast, the GNU General Public License is intended to",
+        "the terms of the GNU General Public License as published by the Free Software",
+        "FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.",
+        "You should have received a copy of the GNU General Public License along with"
+      ],
+      "url": "https://invent.kde.org/graphics/digikam/-/raw/fa92155e0f66faf6ca1b0566eb2a48050e882cf2/LICENSES/GPL-2.0-or-later.txt",
+      "curlExit": 0
+    }
+  ],
+  "method": "Command-line HTTP GET using curl.exe; no browser/Computer Use",
+  "observedUtc": "2026-12-14T16:50:02.9892518+00:00",
+  "license": "GPL-2.0-or-later in inspected preview/cache C++ sources; root COPYING points to LICENSES/GPL-2.0-or-later.txt",
+  "versionFromPinnedCMake": "9.3.0; source version, not independently established latest released package",
+  "pinnedCommit": "fa92155e0f66faf6ca1b0566eb2a48050e882cf2",
+  "officialProject": "https://invent.kde.org/graphics/digikam",
+  "limitations": [
+    "Initial guessed cache/loadingcache.cpp returned HTTP 404; official tree resolved fileio/loadingcache.cpp.",
+    "Old KDE/digikam GitHub mirror remains historic at 33d0457e20adda97c003f3dee652a1749406ff9f.",
+    "Official master source/version inspected; no latest-release package installation, build, numerical comparison, or performance experiment performed.",
+    "No GPL implementation copied into product; only concrete architecture behavior reviewed."
+  ]
+}
