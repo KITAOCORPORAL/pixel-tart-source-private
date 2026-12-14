@@ -43,3 +43,9 @@
 [第四主106图](evidence/dpi-release04-summary.json)全部完成，捕获HEAD直接为冻结产品 `117c79ce`，每图摘要、退出回执及合成原片不变检查通过。四档各8张DPI、6种分辨率完整；[175%独立补充](evidence/dpi-release04-175-summary.json)8/8通过。等第四全量DPI的 `run.json` 确认退出0之后，再独立复核[整个91项DPI工程](evidence/dpi-release04-tests.json)，91通过、0失败/未运行。
 
 第四组仍有17张启发式重叠提示，日历各档及175%均9项；未将其改成零。原合同的溢出、零尺寸、文字裁剪及意外白面为零。实际查看第四组四档工作台及175%八状态联系图，无明显布局退步。物理显示切换DPI/跨屏拖动仍未手测。正式第四包Core的8个进程异常场景独立通过，见[恢复报告](01_RECOVERY.md)；UiReview离屏布局不冒充普通发行EXE全工作流实操。
+
+## 第五包准备记录
+
+第五候选源码 `ab0c8983d8c87851010f5ab9c61cf5d01846a5da`。第四全量DPI已退出0后，第四证据完整保留到 `artifacts/current-run-visual-release04`，5453文件按相对路径、长度、SHA-256核对0差异，见[第四备份](evidence/dpi-release04-backup.json)。第五独立UiReview构建0错误、6警告；第五主106和175补充均在冻结HEAD启动，首张元数据、175清单与正式发布package均已核对同一源码后才提交本轮文档，不覆盖前三轮或第四轮。
+
+[第五175补充](evidence/dpi-release05-175-summary.json)8/8通过。主106仍在新目录逐项生成，91项等待全套完成及第五全量DPI结束后复核，不能拿前轮结果充当本轮验收。

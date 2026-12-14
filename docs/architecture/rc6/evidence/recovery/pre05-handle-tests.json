@@ -1,0 +1,309 @@
+{
+  "scope": "Scoped Core file/recovery regressions for locked-handle publication; historical failures retained and not combined with passing runs",
+  "runs": [
+    {
+      "trxSHA256": "65D376A5639D1FBC86BADF8AF3272B811871642D64A6A7C41699BA615F29C742",
+      "run": "results01",
+      "failed": 20,
+      "total": 51,
+      "passed": 31
+    },
+    {
+      "trxSHA256": "7E39ADBB4FD037E341842D23DB813A0A3CDFE74B77D29700E2BF80937DA63131",
+      "run": "results03",
+      "failed": 3,
+      "total": 51,
+      "passed": 48
+    },
+    {
+      "trxSHA256": "28F8117F0D1A5B31195502446688D0325000C4430BE99CF244E96EFB7D38B2FE",
+      "run": "results04",
+      "failed": 5,
+      "total": 6,
+      "passed": 1
+    },
+    {
+      "trxSHA256": "5DBEC1F4F68D125F9901B202F5F2DD5542CDFA61F52EC76A78EDD1B52D61A462",
+      "run": "results05",
+      "failed": 20,
+      "total": 51,
+      "passed": 31
+    },
+    {
+      "trxSHA256": "FA734DF9F7D877839D113B561934E6DD6E7BF3A67B9601AF62CBAD33980A5569",
+      "run": "results06",
+      "failed": 0,
+      "total": 51,
+      "passed": 51
+    },
+    {
+      "trxSHA256": "18A1ED13DEABE1682A3372DCF4D32C4AD485274E58DE64DCDF69BAA8C4395E53",
+      "run": "results07",
+      "failed": 0,
+      "total": 52,
+      "passed": 52
+    }
+  ],
+  "finalTests": [
+    {
+      "duration": "00:00:00.6521118",
+      "name": "Executor_MoveDeletesSourceOnlyAfterVerification",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0028514",
+      "name": "Validator_ReportsMissingSource",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.6587091",
+      "name": "UndoCopy_RejectsUserModifiedOutput",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0039308",
+      "name": "Validator_BlocksDestinationInsideSource",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:01.7047354",
+      "name": "Reopen_OnlyFillsMissingFiles_WithoutOriginalDelegate (3,False)",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:01.7158180",
+      "name": "SameSession_RetryUsesOriginalNumberingAndNeverInvokesCancelledCallback",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:01.1310867",
+      "name": "MutationAfterFinalPathHash_NeverPublishesOrCreatesUndo (\"in-place\")",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:01.2555494",
+      "name": "MalformedOwnedUndoJson_IsRejectedAndOtherEntriesStillUndo",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.3486639",
+      "name": "InterruptedMove_RequiresExplicitHighRiskConfirmation",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:01.6545659",
+      "name": "Retry_RejectsConflictsBeforeAnyAdditionalWrite (\"escape\")",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:01.1691786",
+      "name": "MutationAfterFinalPathHash_NeverPublishesOrCreatesUndo (\"identical-foreign\")",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:01.1811990",
+      "name": "ReplacedTemporaryPath_IsNeverDeletedByOwnedCleanup",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.7791574",
+      "name": "IdenticalForeignFile_NeverAdoptedOrDeleted (False)",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:01.3303649",
+      "name": "Reopen_OnlyFillsMissingFiles_WithoutOriginalDelegate (1,True)",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:01.2358791",
+      "name": "CancelRestoringMoveCanRetryWithoutAConflictOrPartialOriginal",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.5848872",
+      "name": "UndoMove_RejectsWhenOriginalPathNowOccupied",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.7377346",
+      "name": "MissingOwnershipOrReplacedIdentity_RequiresManualReview (\"stamp\")",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:01.0781208",
+      "name": "JournalFailureLeavesBothVerifiedCopiesAndNeverDeletesOriginal",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.6289238",
+      "name": "Executor_CopiesWithCreateNewAndHash",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:01.3105003",
+      "name": "Reopen_OnlyFillsMissingFiles_WithoutOriginalDelegate (1,False)",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.6651632",
+      "name": "Executor_DoesNotOverwriteExistingFile",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:01.7621367",
+      "name": "PublishedBeforeCompletion_RepairsJournalAndContinuesIdempotently (False)",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0046969",
+      "name": "Planner_DefaultsToCopyAndAutoNumber",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:01.1493772",
+      "name": "UnsupportedAdsCapability_LiveHandlePublicationStillWorksWithoutClaimingRecoveryOwnership",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:01.1134936",
+      "name": "RemovedRequiredOwnershipStamp_AfterHashFailsClosed",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:01.1937693",
+      "name": "DiskFullDuringVerifiedCopy_KeepsSourcesAndDoesNotPublish",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.6418433",
+      "name": "UndoMove_RestoresOriginalWithoutOverwrite",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.6777723",
+      "name": "UndoCopy_DeletesOnlyTaskCreatedUnchangedOutput",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0038594",
+      "name": "Validator_ReportsLockedFile",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:01.2182680",
+      "name": "MutationAfterFinalPathHash_NeverPublishesOrCreatesUndo (\"different-foreign\")",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.5720843",
+      "name": "InterruptedCopy_ContinuesOnlyPendingItems",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0027649",
+      "name": "Planner_PreservesRelativeFolders",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.3087204",
+      "name": "RollbackSafeOutputs_UsesUndoJournalPreconditions",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:01.6318986",
+      "name": "Retry_RejectsConflictsBeforeAnyAdditionalWrite (\"source\")",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.6247416",
+      "name": "Executor_CancellationDoesNotDeleteSource",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:01.6873017",
+      "name": "Retry_RejectsConflictsBeforeAnyAdditionalWrite (\"foreign\")",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.6969798",
+      "name": "MissingOwnershipOrReplacedIdentity_RequiresManualReview (\"source-replaced\")",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.7331627",
+      "name": "MissingOwnershipOrReplacedIdentity_RequiresManualReview (\"completed-replaced\")",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.7367747",
+      "name": "IdenticalForeignFile_NeverAdoptedOrDeleted (True)",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:01.0638101",
+      "name": "CompetingDestinationCreatedDuringVerificationIsNotRemovedOrOverwritten",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0035149",
+      "name": "Validator_BlocksSameSourceAndDestination",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:01.5944159",
+      "name": "Retry_RejectsConflictsBeforeAnyAdditionalWrite (\"broken\")",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:01.0979295",
+      "name": "MutationAfterFinalPathHash_NeverPublishesOrCreatesUndo (\"same-bytes-in-place\")",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:01.0921453",
+      "name": "CancelDuringVerificationNeverExposesTheFinalNameAndLeavesNoTemporaryFile",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.3186084",
+      "name": "AbandonInterruptedTask_PreservesFilesAndCancelsRecord",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:01.5794449",
+      "name": "CancellationDuringJournalPreservesCommittedFileAndStopsBeforeNext (Move)",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:01.6732192",
+      "name": "Retry_RejectsConflictsBeforeAnyAdditionalWrite (\"completed\")",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:01.6142203",
+      "name": "Retry_RejectsConflictsBeforeAnyAdditionalWrite (\"move\")",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.7189359",
+      "name": "MalformedPublicationEvidence_StopsBeforeAdditionalWrite",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:01.5455374",
+      "name": "CancellationDuringJournalPreservesCommittedFileAndStopsBeforeNext (Copy)",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.6449213",
+      "name": "Executor_PartialCompletionPreservesSuccessfulItems",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:01.7352634",
+      "name": "PublishedBeforeCompletion_RepairsJournalAndContinuesIdempotently (True)",
+      "outcome": "Passed"
+    }
+  ]
+}

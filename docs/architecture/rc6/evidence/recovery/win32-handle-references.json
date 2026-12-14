@@ -1,0 +1,19 @@
+{
+  "references": [
+    {
+      "bytes": 51574,
+      "name": "file-rename-info.html",
+      "sha256": "128057FEEF3020EE99DBBF6FE69253832619DC5EB27E749E6E840FBF4BB240E9"
+    },
+    {
+      "bytes": 59360,
+      "name": "set-info.html",
+      "sha256": "0F90A80F007ACF499147DF6014A0EAE84F4DA47AC8139DC36CC590BC2A0A1310"
+    }
+  ],
+  "implementation": "Windows x64: FILE_RENAME_INFO offset 0 FALSE, RootDirectory NULL offset8, length offset16, UTF16 filename offset20, zero-filled 24+filenameBytes allocation with trailing zero; same READ|DELETE handle with FILE_SHARE_READ verifies identity, optional ADS, length, mtime and final SHA256 before FileRenameInfo no-overwrite publication; destination directory FILE_SHARE_READ|FILE_SHARE_WRITE lease",
+  "urls": [
+    "https://learn.microsoft.com/en-us/windows/win32/api/winbase/ns-winbase-file_rename_info",
+    "https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-setfileinformationbyhandle"
+  ]
+}
