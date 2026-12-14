@@ -6,7 +6,7 @@ using RAWSelectionAssistant.Core.Services.Tethering;
 namespace RAWSelectionAssistant.Core.Services;
 
 // A scan hint only. Neither delivery identity nor undo may use this cache as content evidence.
-internal sealed class MediaIndexMetadataCache(IJpegMetadataService reader)
+internal sealed class MediaIndexMetadataCache(IJpegMetadataService reader, bool requireDimensions = true)
 {
     private const int Capacity = 8192;
     private readonly Dictionary<string, LinkedListNode<Entry>> _byPath = new(StringComparer.Ordinal);
@@ -33,6 +33,15 @@ internal sealed class MediaIndexMetadataCache(IJpegMetadataService reader)
             !GetFileInformationByHandleEx(handle, 0, out var info, (uint)Marshal.SizeOf<BasicInfo>()) || info.ChangeTime <= 0)
             return null;
         return new(id, info.CreationTime, info.LastWriteTime, info.ChangeTime, RandomAccess.GetLength(handle));
+    }
+
+    public void Clear()
+    {
+        lock (_byPath)
+        {
+            _byPath.Clear();
+            _recent.Clear();
+        }
     }
 
     public JpegQualityInfo Read(string path)
@@ -66,7 +75,7 @@ internal sealed class MediaIndexMetadataCache(IJpegMetadataService reader)
             }
             var value = reader.Read(path);
             if (!string.IsNullOrEmpty(value.MetadataReadError) || value.FileSizeBytes != stamp.Value.Size ||
-                value.PixelWidth is not > 0 || value.PixelHeight is not > 0) return value;
+                (requireDimensions && (value.PixelWidth is not > 0 || value.PixelHeight is not > 0))) return value;
             lock (_byPath)
             {
                 if (_byPath.Remove(path, out var old)) _recent.Remove(old);

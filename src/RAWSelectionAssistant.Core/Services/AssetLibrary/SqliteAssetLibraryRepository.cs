@@ -17,6 +17,9 @@ namespace RAWSelectionAssistant.Core.Services.AssetLibrary;
 public sealed partial class SqliteAssetLibraryRepository : IAssetLibraryRepository
 {
     private readonly AssetLibraryDatabase _database;
+    // Per library lifetime. Reuse parsing only. Deduplication, file hashes, managed
+    // copies, annotations and transaction checks still run for every request.
+    private readonly MediaIndexMetadataCache _captureMetadata = new(new JpegMetadataService(), requireDimensions: false);
     private readonly ConcurrentDictionary<Guid, Func<CancellationToken, Task>> _undo = new();
     private readonly ConcurrentDictionary<Guid,AssetItem> _observedMetadata=new();
     private int _initialized;
@@ -636,6 +639,7 @@ public sealed partial class SqliteAssetLibraryRepository : IAssetLibraryReposito
 
     public ValueTask DisposeAsync()
     {
+        _captureMetadata.Clear();
         _database.ClearConnectionPool();
         return ValueTask.CompletedTask;
     }
@@ -854,10 +858,10 @@ public sealed partial class SqliteAssetLibraryRepository : IAssetLibraryReposito
         return result;
     }
 
-    private static async Task UpsertAssetAsync(SqliteConnection connection, SqliteTransaction transaction, Guid assetId, string sourcePath, string normalized, string duplicateDiscriminator, FileInfo info, AssetImportRequest request, string? managedCopyPath, string? precomputedContentHash, CancellationToken cancellationToken)
+    private async Task UpsertAssetAsync(SqliteConnection connection, SqliteTransaction transaction, Guid assetId, string sourcePath, string normalized, string duplicateDiscriminator, FileInfo info, AssetImportRequest request, string? managedCopyPath, string? precomputedContentHash, CancellationToken cancellationToken)
     {
         var now = DateTimeOffset.UtcNow; var displayName = info.Name; var extension = NormalizeExtension(info.Extension); var mediaType = ClassifyMediaType(extension); var contentHash = precomputedContentHash ?? (request.ComputeContentHash && info.Exists ? await ComputeHashAsync(sourcePath, cancellationToken).ConfigureAwait(false) : null); var modified = info.Exists ? new DateTimeOffset(info.LastWriteTimeUtc, TimeSpan.Zero) : now;
-        var captureMetadata = info.Exists ? new RAWSelectionAssistant.Core.Services.JpegMetadataService().Read(sourcePath) : null;
+        var captureMetadata = info.Exists ? _captureMetadata.Read(sourcePath) : null;
         var camera = captureMetadata is null ? null : string.Join(' ', new[] { captureMetadata.CameraMake, captureMetadata.CameraModel }.Where(value => !string.IsNullOrWhiteSpace(value))).Trim();
         await using var command = connection.CreateCommand(); command.Transaction = transaction; command.CommandText = """
             INSERT INTO AssetItems(AssetId,SourcePath,NormalizedSourcePath,DuplicateDiscriminator,DisplayName,Extension,MediaType,FileSize,ContentHash,Width,Height,Orientation,CaptureTime,Camera,Lens,AddedAt,ModifiedAt,Rating,Comment,IsMissing,IsArchived,ImportMode,ManagedCopyPath)
