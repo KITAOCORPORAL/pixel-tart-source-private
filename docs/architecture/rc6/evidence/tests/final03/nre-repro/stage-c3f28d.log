@@ -1,0 +1,15 @@
+MARK Stage dereference: {"stage":true,"IsLightPrintLocked":true,"IsLoading":false,"active":true,"LightPrintStatus":"\u663E\u5F71\u5B8C\u6210 \u00B7 \u5DF2\u9501\u5B9A\uFF1B\u53EF\u5728\u8C03\u6574\u9875\u7F16\u8F91\u753B\u9762\u7A97\u53E3\u3002"}
+MARK Stage invalid-version clone: {"light":true}
+MARK Before reshoot internal: {"before":false,"visible":false,"IsLightPrintLocked":true}
+MARK Before cancel internal: {"before":false,"visible":false,"IsLightPrintLocked":false,"IsLoading":false,"IsInstantGenerating":false}
+MARK Stage dereference: {"stage":false,"IsLightPrintLocked":false,"IsLoading":false,"active":true,"LightPrintStatus":"\u4ECE\u539F\u56FE\u91CD\u65B0\u62CD\u6444 \u00B7 \u65E7\u53D8\u4F53\u4FDD\u7559\uFF1B\u663E\u5F71\u540E\u751F\u6210\u65B0\u53D8\u4F53\u3002"}
+FIRST_NRE System.NullReferenceException: Object reference not set to an instance of an object.
+   at RAWSelectionAssistant.WpfTests.R54DevelopedStageTests.<>c.<<StageSelectionAndRecipeWindowRetireOnVariantSwitch>b__7_0>d.MoveNext() in [isolated-probe]\R54DevelopedStageTests.cs:line 167
+FIRST_NRE System.NullReferenceException: Object reference not set to an instance of an object.
+   at RAWSelectionAssistant.WpfTests.R54DevelopedStageTests.<>c.<<StageSelectionAndRecipeWindowRetireOnVariantSwitch>b__7_0>d.MoveNext() in [isolated-probe]\R54DevelopedStageTests.cs:line 167
+--- End of stack trace from previous location ---
+   at System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+CASE_FAIL System.NullReferenceException: Object reference not set to an instance of an object.
+   at RAWSelectionAssistant.WpfTests.R54DevelopedStageTests.<>c.<<StageSelectionAndRecipeWindowRetireOnVariantSwitch>b__7_0>d.MoveNext() in [isolated-probe]\R54DevelopedStageTests.cs:line 167
+--- End of stack trace from previous location ---
+   at Program.<Main>$(String[] args) in [isolated-probe]\Program.cs:line 4

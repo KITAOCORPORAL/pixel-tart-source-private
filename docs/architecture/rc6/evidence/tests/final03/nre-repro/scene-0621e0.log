@@ -1,0 +1,11 @@
+MARK Scene initial mask: {"active":true,"definition":true,"scene":false,"CanEditSceneExposure":false,"RawLocalEditing":true,"StatusText":"\u539F\u5C3A\u5BF8\u7BA1\u7EBF\u9884\u89C8\u5B8C\u6210\uFF1B\u5373\u65F6\u80F6\u7247\u4E3A\u521B\u4F5C\u8FD1\u4F3C\uFF0C\u975E\u76F8\u7EB8\u6807\u5B9A"}
+FIRST_NRE System.NullReferenceException: Object reference not set to an instance of an object.
+   at RAWSelectionAssistant.WpfTests.R53HomeSceneWorkspaceTests.<>c.<<SceneMaskSnapshotLockUndoVariantReopenAndThumbnails>b__0_0>d.MoveNext() in [isolated-probe]\R53HomeSceneWorkspaceTests.cs:line 41
+FIRST_NRE System.NullReferenceException: Object reference not set to an instance of an object.
+   at RAWSelectionAssistant.WpfTests.R53HomeSceneWorkspaceTests.<>c.<<SceneMaskSnapshotLockUndoVariantReopenAndThumbnails>b__0_0>d.MoveNext() in [isolated-probe]\R53HomeSceneWorkspaceTests.cs:line 41
+--- End of stack trace from previous location ---
+   at System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+CASE_FAIL System.NullReferenceException: Object reference not set to an instance of an object.
+   at RAWSelectionAssistant.WpfTests.R53HomeSceneWorkspaceTests.<>c.<<SceneMaskSnapshotLockUndoVariantReopenAndThumbnails>b__0_0>d.MoveNext() in [isolated-probe]\R53HomeSceneWorkspaceTests.cs:line 41
+--- End of stack trace from previous location ---
+   at Program.<Main>$(String[] args) in [isolated-probe]\Program.cs:line 4
