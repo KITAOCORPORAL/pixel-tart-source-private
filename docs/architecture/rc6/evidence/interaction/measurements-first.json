@@ -1,0 +1,185 @@
+[
+  {
+    "tool": "temperature02",
+    "gestures": [
+      {
+        "gesture": 0,
+        "changedBeforeRelease": 0,
+        "firstChangeMs": 622.2136,
+        "releaseToFinalMs": 590.3172,
+        "finalValue": 43.29812045547983,
+        "releaseValue": 43.29812045547983,
+        "fullSize": [
+          1600,
+          1067
+        ],
+        "correctFinal": true,
+        "staleTargetFrames": 0
+      },
+      {
+        "gesture": 1,
+        "changedBeforeRelease": 0,
+        "firstChangeMs": 599.5594,
+        "releaseToFinalMs": 581.9716,
+        "finalValue": -9.493757717109457,
+        "releaseValue": -9.493757717109457,
+        "fullSize": [
+          1600,
+          1067
+        ],
+        "correctFinal": true,
+        "staleTargetFrames": 0
+      },
+      {
+        "gesture": 2,
+        "changedBeforeRelease": 1,
+        "firstChangeMs": 319.0042,
+        "releaseToFinalMs": 692.6441,
+        "finalValue": 43.298120455479825,
+        "releaseValue": 43.298120455479825,
+        "fullSize": [
+          1600,
+          1067
+        ],
+        "correctFinal": true,
+        "staleTargetFrames": 0
+      }
+    ],
+    "firstChangeP50Ms": 599.5594,
+    "firstChangeP95Ms": 622.2136,
+    "releaseFinalP50Ms": 590.3172,
+    "releaseFinalP95Ms": 692.6441,
+    "savedValue": 43.298120455479825,
+    "persistedValue": 43.298120455479825,
+    "guard": {
+      "Id": 35680,
+      "ExitCode": 0,
+      "stop": false,
+      "samples": 595,
+      "peakPrivateBytes": 1363873792,
+      "osPeakWorkingSetBytes": 1244790784
+    }
+  },
+  {
+    "tool": "highlights",
+    "gestures": [
+      {
+        "gesture": 0,
+        "changedBeforeRelease": 0,
+        "firstChangeMs": 712.9253,
+        "releaseToFinalMs": 1046.0568,
+        "finalValue": 41.37723951556666,
+        "releaseValue": 41.37723951556666,
+        "fullSize": [
+          1600,
+          1067
+        ],
+        "correctFinal": true,
+        "staleTargetFrames": 0
+      },
+      {
+        "gesture": 1,
+        "changedBeforeRelease": 0,
+        "firstChangeMs": 665.2505,
+        "releaseToFinalMs": 1021.5996,
+        "finalValue": -9.108197377638982,
+        "releaseValue": -9.108197377638982,
+        "fullSize": [
+          1600,
+          1067
+        ],
+        "correctFinal": true,
+        "staleTargetFrames": 0
+      },
+      {
+        "gesture": 2,
+        "changedBeforeRelease": 0,
+        "firstChangeMs": 584.8644,
+        "releaseToFinalMs": 619.0545,
+        "finalValue": 41.37723951556766,
+        "releaseValue": 41.37723951556766,
+        "fullSize": [
+          1600,
+          1067
+        ],
+        "correctFinal": true,
+        "staleTargetFrames": 0
+      }
+    ],
+    "firstChangeP50Ms": 665.2505,
+    "firstChangeP95Ms": 712.9253,
+    "releaseFinalP50Ms": 1021.5996,
+    "releaseFinalP95Ms": 1046.0568,
+    "savedValue": 41.37723951556766,
+    "persistedValue": 41.37723951556766,
+    "guard": {
+      "Id": 34000,
+      "ExitCode": 0,
+      "stop": false,
+      "samples": 531,
+      "peakPrivateBytes": 1326854144,
+      "osPeakWorkingSetBytes": 1219510272
+    }
+  },
+  {
+    "tool": "shadows",
+    "gestures": [
+      {
+        "gesture": 0,
+        "changedBeforeRelease": 0,
+        "firstChangeMs": 744.3874,
+        "releaseToFinalMs": 941.1853,
+        "finalValue": 41.377239515566664,
+        "releaseValue": 41.377239515566664,
+        "fullSize": [
+          1600,
+          1067
+        ],
+        "correctFinal": true,
+        "staleTargetFrames": 0
+      },
+      {
+        "gesture": 1,
+        "changedBeforeRelease": 0,
+        "firstChangeMs": 595.3563,
+        "releaseToFinalMs": 621.4318,
+        "finalValue": -9.108197377638646,
+        "releaseValue": -9.108197377638646,
+        "fullSize": [
+          1600,
+          1067
+        ],
+        "correctFinal": true,
+        "staleTargetFrames": 0
+      },
+      {
+        "gesture": 2,
+        "changedBeforeRelease": 0,
+        "firstChangeMs": 640.8884,
+        "releaseToFinalMs": 681.8362,
+        "finalValue": 41.37723951556832,
+        "releaseValue": 41.37723951556832,
+        "fullSize": [
+          1600,
+          1067
+        ],
+        "correctFinal": true,
+        "staleTargetFrames": 0
+      }
+    ],
+    "firstChangeP50Ms": 640.8884,
+    "firstChangeP95Ms": 744.3874,
+    "releaseFinalP50Ms": 681.8362,
+    "releaseFinalP95Ms": 941.1853,
+    "savedValue": 41.37723951556832,
+    "persistedValue": 41.37723951556832,
+    "guard": {
+      "Id": 2968,
+      "ExitCode": 0,
+      "stop": false,
+      "samples": 503,
+      "peakPrivateBytes": 1398140928,
+      "osPeakWorkingSetBytes": 1266106368
+    }
+  }
+]

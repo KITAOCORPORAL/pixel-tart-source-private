@@ -1,0 +1,230 @@
+[
+  {
+    "tool": "temperature03",
+    "gestures": [
+      {
+        "gesture": 0,
+        "changedBeforeRelease": 0,
+        "firstChangeMs": 559.3686,
+        "releaseToFinalMs": 486.3281,
+        "finalValue": 43.29812045548086,
+        "releaseValue": 43.29812045548086,
+        "fullSize": [
+          1600,
+          1067
+        ],
+        "correctFinal": true,
+        "staleTargetFrames": 0,
+        "observedChangedWhileHeldFps": 0.0
+      },
+      {
+        "gesture": 1,
+        "changedBeforeRelease": 0,
+        "firstChangeMs": 580.3742,
+        "releaseToFinalMs": 500.7892,
+        "finalValue": -9.49375771710808,
+        "releaseValue": -9.49375771710808,
+        "fullSize": [
+          1600,
+          1067
+        ],
+        "correctFinal": true,
+        "staleTargetFrames": 0,
+        "observedChangedWhileHeldFps": 0.0
+      },
+      {
+        "gesture": 2,
+        "changedBeforeRelease": 0,
+        "firstChangeMs": 561.9466,
+        "releaseToFinalMs": 320.5085,
+        "finalValue": 43.29812045548086,
+        "releaseValue": 43.29812045548086,
+        "fullSize": [
+          1600,
+          1067
+        ],
+        "correctFinal": true,
+        "staleTargetFrames": 0,
+        "observedChangedWhileHeldFps": 0.0
+      }
+    ],
+    "firstChangeP50Ms": 561.9466,
+    "firstChangeP95Ms": 580.3742,
+    "releaseFinalP50Ms": 486.3281,
+    "releaseFinalP95Ms": 500.7892,
+    "savedValue": 43.29812045548086,
+    "persistedValue": 43.29812045548086,
+    "guard": {
+      "Id": 40484,
+      "ExitCode": 0,
+      "stop": false,
+      "samples": 500,
+      "peakPrivateBytes": 1305206784,
+      "osPeakWorkingSetBytes": 1161601024
+    },
+    "reopen": {
+      "expected": 43.29812045548086,
+      "actual": 43.29812045548086,
+      "slider": "CompactStudioSlider-WhiteBalance-temperature",
+      "passed": true
+    },
+    "version": "2.3.0+c74f684ea7e12d37907f2731048045b07917e66d",
+    "sourceLogs": {
+      "drawing.jsonl": "b28970dc50854db222cb9df290257474a8a40f437ca5214318b721683bc3d2d9",
+      "input.jsonl": "907a76a850741512dc337c790f0d0a3de37670abcfc2bba3f089938f0e9e216c",
+      "project.ptstudio.json": "5039002f39bef335db6c5e8256c76c337b1be00b7a917dfc1884fe5a8db37f6a"
+    }
+  },
+  {
+    "tool": "highlights02",
+    "gestures": [
+      {
+        "gesture": 0,
+        "changedBeforeRelease": 0,
+        "firstChangeMs": 709.8778,
+        "releaseToFinalMs": 932.3759,
+        "finalValue": 41.927734961468076,
+        "releaseValue": 41.927734961468076,
+        "fullSize": [
+          1600,
+          1067
+        ],
+        "correctFinal": true,
+        "staleTargetFrames": 0,
+        "observedChangedWhileHeldFps": 0.0
+      },
+      {
+        "gesture": 1,
+        "changedBeforeRelease": 0,
+        "firstChangeMs": 589.6338,
+        "releaseToFinalMs": 629.126,
+        "finalValue": -8.557701931737235,
+        "releaseValue": -8.557701931737235,
+        "fullSize": [
+          1600,
+          1067
+        ],
+        "correctFinal": true,
+        "staleTargetFrames": 0,
+        "observedChangedWhileHeldFps": 0.0
+      },
+      {
+        "gesture": 2,
+        "changedBeforeRelease": 0,
+        "firstChangeMs": 649.0883,
+        "releaseToFinalMs": 680.63,
+        "finalValue": 41.92773496146973,
+        "releaseValue": 41.92773496146973,
+        "fullSize": [
+          1600,
+          1067
+        ],
+        "correctFinal": true,
+        "staleTargetFrames": 0,
+        "observedChangedWhileHeldFps": 0.0
+      }
+    ],
+    "firstChangeP50Ms": 649.0883,
+    "firstChangeP95Ms": 709.8778,
+    "releaseFinalP50Ms": 680.63,
+    "releaseFinalP95Ms": 932.3759,
+    "savedValue": 41.92773496146973,
+    "persistedValue": 41.92773496146973,
+    "guard": {
+      "Id": 36432,
+      "ExitCode": 0,
+      "stop": false,
+      "samples": 512,
+      "peakPrivateBytes": 1395277824,
+      "osPeakWorkingSetBytes": 1253838848
+    },
+    "reopen": {
+      "expected": 41.92773496146973,
+      "actual": 41.92773496146973,
+      "slider": "CompactStudioSlider-BasicTone-highlights",
+      "passed": true
+    },
+    "version": "2.3.0+c74f684ea7e12d37907f2731048045b07917e66d",
+    "sourceLogs": {
+      "drawing.jsonl": "ccc542cd7a855591daa4e05e9c57a4ab34b7b2a2eabc10675e430c9c05139224",
+      "input.jsonl": "8eb5880293652882799ab2fc7a858eca8dce057d39dadb49f509430041a6f315",
+      "project.ptstudio.json": "82c4d6a163783412d6daa84c913a684b41f16e85145597f671942c0421a78a6f"
+    }
+  },
+  {
+    "tool": "shadows02",
+    "gestures": [
+      {
+        "gesture": 0,
+        "changedBeforeRelease": 0,
+        "firstChangeMs": 682.7148,
+        "releaseToFinalMs": 1031.2328,
+        "finalValue": 41.37723951556666,
+        "releaseValue": 41.37723951556666,
+        "fullSize": [
+          1600,
+          1067
+        ],
+        "correctFinal": true,
+        "staleTargetFrames": 0,
+        "observedChangedWhileHeldFps": 0.0
+      },
+      {
+        "gesture": 1,
+        "changedBeforeRelease": 0,
+        "firstChangeMs": 655.0222,
+        "releaseToFinalMs": 1024.1785,
+        "finalValue": -9.108197377638653,
+        "releaseValue": -9.108197377638653,
+        "fullSize": [
+          1600,
+          1067
+        ],
+        "correctFinal": true,
+        "staleTargetFrames": 0,
+        "observedChangedWhileHeldFps": 0.0
+      },
+      {
+        "gesture": 2,
+        "changedBeforeRelease": 0,
+        "firstChangeMs": 696.4167,
+        "releaseToFinalMs": 719.4396,
+        "finalValue": 41.37723951556831,
+        "releaseValue": 41.37723951556831,
+        "fullSize": [
+          1600,
+          1067
+        ],
+        "correctFinal": true,
+        "staleTargetFrames": 0,
+        "observedChangedWhileHeldFps": 0.0
+      }
+    ],
+    "firstChangeP50Ms": 682.7148,
+    "firstChangeP95Ms": 696.4167,
+    "releaseFinalP50Ms": 1024.1785,
+    "releaseFinalP95Ms": 1031.2328,
+    "savedValue": 41.37723951556831,
+    "persistedValue": 41.37723951556831,
+    "guard": {
+      "Id": 36008,
+      "ExitCode": 0,
+      "stop": false,
+      "samples": 517,
+      "peakPrivateBytes": 1351651328,
+      "osPeakWorkingSetBytes": 1236660224
+    },
+    "reopen": {
+      "expected": 41.37723951556831,
+      "actual": 41.37723951556831,
+      "slider": "CompactStudioSlider-BasicTone-shadows",
+      "passed": true
+    },
+    "version": "2.3.0+c74f684ea7e12d37907f2731048045b07917e66d",
+    "sourceLogs": {
+      "drawing.jsonl": "2c31f51aa91eb77441b5e333bd364fe912f69f122d84b40b10f5788b3a5c5313",
+      "input.jsonl": "cf38a48697bfbf637bd438ebb534412c354f57669976a1e8227702fa8f710a56",
+      "project.ptstudio.json": "79ef5372c0cdad23b14ef43a461e9aa5643ade3fbb534742e6701f0a5276be00"
+    }
+  }
+]
