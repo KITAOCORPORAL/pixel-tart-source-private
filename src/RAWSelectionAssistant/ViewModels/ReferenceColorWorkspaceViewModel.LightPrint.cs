@@ -66,7 +66,12 @@ public sealed partial class ReferenceColorWorkspaceViewModel
    try{if(_lightPrintBeforeDraft is{} prior)Editor.RestorePreparedSource(prior,target.AssetId);InstantDevelopmentDemo=InstantCameraAnimation;InstantEngineVersion="V3";await GenerateInstantFilmAsync(false);if(target.RawDefinition?.LightPrint is not null){_lightPrintReshoot=false;_lightPrintBeforeDraft=null;LightPrintStatus="显影完成 · 已锁定；可在调整页编辑画面窗口。";}}
    finally{_developingLightPrint=false;InstantDevelopmentDemo=animation;NotifyLightPrint();}
   },_=>ActiveTarget is not null&&!IsLightPrintLocked&&!IsLoading&&!IsExporting&&!IsInstantGenerating);
-  ReshootLightPrintCommand=new(_=>{if(_disposed||IsLoading||IsExporting||IsInstantGenerating||ActiveTarget is null)return;CancelLightPrintTask(false);_lightPrintReshoot=true;InstantInputMode="Original";InstantV3Seed=BitConverter.ToUInt64(RandomNumberGenerator.GetBytes(8));LightPrintStatus="从原图重新拍摄 · 旧变体保留；显影后生成新变体。";NotifyLightPrint();QueueLightPrintPreview();});
+  ReshootLightPrintCommand=new(_=>{
+  if(_disposed||IsLoading||IsExporting||IsInstantGenerating||ActiveTarget is not{} target)return;
+  CancelLightPrintTask(false);
+  // Hidden tabs skip rendering and never capture a preview. The reshoot still belongs to this target.
+  if(_lightPrintDraftTarget!=target.Id){_lightPrintBeforeDraft=null;_lightPrintDraftTarget=target.Id;}
+  _lightPrintReshoot=true;InstantInputMode="Original";InstantV3Seed=BitConverter.ToUInt64(RandomNumberGenerator.GetBytes(8));LightPrintStatus="从原图重新拍摄 · 旧变体保留；显影后生成新变体。";NotifyLightPrint();QueueLightPrintPreview();});
   CancelLightPrintPreviewCommand=new(_=>CancelLightPrintTask(true));
   NewNormalLightPrintVariantCommand=new(async _=>
   {
@@ -116,7 +121,18 @@ public sealed partial class ReferenceColorWorkspaceViewModel
  private void CancelLightPrintTask(bool restore)
  {
   Interlocked.Increment(ref _lightPrintPreviewRevision);_lightPrintPreviewCancellation?.Cancel();
-  if(restore&&!_disposed&&_lightPrintBeforeDraft is{} prior&&ActiveTarget?.Id==_lightPrintDraftTarget){Editor.RestorePreparedSource(prior,ActiveTarget!.AssetId);_lightPrintBeforeDraft=null;_lightPrintReshoot=false;RestoreInstantControls(ActiveTarget.RawDefinition?.InstantFilm??Layout.FilmDraft);if(ActiveTarget.RawDefinition?.InstantFilm is null){if(Layout.FilmDraftFrameId is{} savedFrame)_selectedLightPrintFrameId=savedFrame;if(Layout.FilmDraftInputMode is{} mode)InstantInputMode=mode;}NotifyLightPrint();LightPrintStatus="预览已取消，保留上一有效结果。";}
+  if(!restore||_disposed||ActiveTarget is not{} target||target.Id!=_lightPrintDraftTarget)return;
+  if(_lightPrintBeforeDraft is{} prior)Editor.RestorePreparedSource(prior,target.AssetId);
+  else if(!_lightPrintReshoot)return;
+  _lightPrintBeforeDraft=null;
+  _lightPrintReshoot=false;
+  RestoreInstantControls(target.RawDefinition?.InstantFilm??Layout.FilmDraft);
+  if(target.RawDefinition?.InstantFilm is null)
+  {
+   if(Layout.FilmDraftFrameId is{} savedFrame)_selectedLightPrintFrameId=savedFrame;
+   if(Layout.FilmDraftInputMode is{} mode)InstantInputMode=mode;
+  }
+  NotifyLightPrint();LightPrintStatus="预览已取消，保留上一有效结果。";
  }
  private void QueueLightPrintPreview()
  {

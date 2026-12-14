@@ -19,7 +19,24 @@ namespace RAWSelectionAssistant.WpfTests;
  });
  [TestMethod]public Task StageSelectionAndRecipeWindowRetireOnVariantSwitch()=>RunSta(async()=>
  {
-  EnsureTestApplication();var root=Path.Combine(Root(),"switch");using var vm=new ReferenceColorWorkspaceViewModel(new Dialogs());await vm.LoadTargetAsync(Image(root));vm.EnableLightPrintWorkspace();vm.InstantCameraAnimation=false;await vm.LightPrintPreviewWork;await vm.DevelopLightPrintCommand.ExecuteAsync(null);var developed=vm.ActiveTarget!.ActiveEditVersionId!.Value;var original=vm.ActiveTarget.EditVersions.First(v=>v.IsOriginal).Id;var page=new PhotoGradePageView{DataContext=vm};Layout(page);vm.R53Professional=true;vm.Layout=vm.Layout with{R54GraphCollapsed=false};page.DataContext=null;page.DataContext=vm;Layout(page);var graph=(StudioNodeGraphView)((Grid)page.FindName("R53NodeContent")).Children[0];Assert.IsNotNull(graph.Stage);Assert.IsTrue(graph.SelectStageAt(new Point(80,80)));Assert.AreEqual(0,Application.Current.Windows.OfType<Window>().Count(w=>w.Title=="光镜 · 冻结显影配方"));Assert.IsNotNull(typeof(PhotoGradePageView).GetField("developedSummary",BindingFlags.Instance|BindingFlags.NonPublic)!.GetValue(page));await vm.SwitchEditVersionAsync(original);Assert.IsNull(graph.Stage);Assert.IsNull(typeof(PhotoGradePageView).GetField("developedSummary",BindingFlags.Instance|BindingFlags.NonPublic)!.GetValue(page));Assert.AreEqual(0,Application.Current.Windows.OfType<Window>().Count(w=>w.Title=="光镜 · 冻结显影配方"));await vm.SwitchEditVersionAsync(developed);Assert.AreEqual(developed,graph.Stage!.VariantId);var definition=vm.ActiveTarget.RawDefinition!;Assert.ThrowsExactly<InvalidDataException>(()=>DevelopedStageProjection.FromCommitted(developed,definition with{LightPrint=definition.LightPrint! with{Version=999}}));vm.ReshootLightPrintCommand.Execute(null);await vm.LightPrintPreviewWork;Assert.IsNull(graph.Stage);vm.CancelLightPrintPreviewCommand.Execute(null);await vm.LightPrintPreviewWork;Assert.AreEqual(developed,graph.Stage!.VariantId);page.DataContext=null;
+  EnsureTestApplication();var root=Path.Combine(Root(),"switch");using var vm=new ReferenceColorWorkspaceViewModel(new Dialogs());await vm.LoadTargetAsync(Image(root));vm.EnableLightPrintWorkspace();vm.InstantCameraAnimation=false;await vm.LightPrintPreviewWork;await vm.DevelopLightPrintCommand.ExecuteAsync(null);var developed=vm.ActiveTarget!.ActiveEditVersionId!.Value;var original=vm.ActiveTarget.EditVersions.First(v=>v.IsOriginal).Id;var page=new PhotoGradePageView{DataContext=vm};Layout(page);vm.R53Professional=true;vm.Layout=vm.Layout with{R54GraphCollapsed=false};page.DataContext=null;page.DataContext=vm;Layout(page);var graph=(StudioNodeGraphView)((Grid)page.FindName("R53NodeContent")).Children[0];Assert.IsNotNull(graph.Stage);Assert.IsTrue(graph.SelectStageAt(new Point(80,80)));Assert.AreEqual(0,Application.Current.Windows.OfType<Window>().Count(w=>w.Title=="光镜 · 冻结显影配方"));Assert.IsNotNull(typeof(PhotoGradePageView).GetField("developedSummary",BindingFlags.Instance|BindingFlags.NonPublic)!.GetValue(page));await vm.SwitchEditVersionAsync(original);Assert.IsNull(graph.Stage);Assert.IsNull(typeof(PhotoGradePageView).GetField("developedSummary",BindingFlags.Instance|BindingFlags.NonPublic)!.GetValue(page));Assert.AreEqual(0,Application.Current.Windows.OfType<Window>().Count(w=>w.Title=="光镜 · 冻结显影配方"));await vm.SwitchEditVersionAsync(developed);Assert.AreEqual(developed,graph.Stage!.VariantId);var definition=vm.ActiveTarget.RawDefinition!;Assert.ThrowsExactly<InvalidDataException>(()=>DevelopedStageProjection.FromCommitted(developed,definition with{LightPrint=definition.LightPrint! with{Version=999}}));
+  var oldPixels=Hash(vm.Editor.MatchedImage!);
+  var oldDefinition=JsonSerializer.Serialize(definition);
+  vm.SetLightPrintPreviewVisible(false);
+  var priorWork=vm.LightPrintPreviewWork;
+  vm.ReshootLightPrintCommand.Execute(null);await vm.LightPrintPreviewWork;
+  Assert.IsNull(graph.Stage);
+  Assert.AreSame(priorWork,vm.LightPrintPreviewWork);
+  vm.CancelLightPrintPreviewCommand.Execute(null);await vm.LightPrintPreviewWork;
+  Assert.IsTrue(vm.IsLightPrintLocked);
+  Assert.IsNotNull(graph.Stage);
+  Assert.AreEqual(developed,graph.Stage!.VariantId);
+  Assert.AreEqual(oldDefinition,JsonSerializer.Serialize(vm.ActiveTarget.RawDefinition));
+  Assert.AreEqual(oldPixels,Hash(vm.Editor.MatchedImage!));
+  vm.CancelLightPrintPreviewCommand.Execute(null);
+  Assert.IsNotNull(graph.Stage);
+  Assert.AreEqual(developed,graph.Stage.VariantId);
+  page.DataContext=null;
  });
  [TestMethod]public Task IndependentStageReopen()=>RunSta(async()=>
  {
