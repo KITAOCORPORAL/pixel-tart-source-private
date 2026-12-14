@@ -6,6 +6,7 @@
  <Reference Include="SQLitePCLRaw.core" HintPath="$(ProductDir)/SQLitePCLRaw.core.dll" />
  <Reference Include="SQLitePCLRaw.batteries_v2" HintPath="$(ProductDir)/SQLitePCLRaw.batteries_v2.dll" />
  <Reference Include="SQLitePCLRaw.provider.e_sqlite3" HintPath="$(ProductDir)/SQLitePCLRaw.provider.e_sqlite3.dll" />
- <None Include="$(ProductDir)/runtimes/win-x64/native/e_sqlite3.dll" Link="e_sqlite3.dll" CopyToOutputDirectory="PreserveNewest" />
+ <None Include="$(ProductDir)/e_sqlite3.dll" Condition="Exists('$(ProductDir)/e_sqlite3.dll')" Link="e_sqlite3.dll" CopyToOutputDirectory="PreserveNewest" />
+ <None Include="$(ProductDir)/runtimes/win-x64/native/e_sqlite3.dll" Condition="!Exists('$(ProductDir)/e_sqlite3.dll')" Link="e_sqlite3.dll" CopyToOutputDirectory="PreserveNewest" />
  </ItemGroup>
 </Project>

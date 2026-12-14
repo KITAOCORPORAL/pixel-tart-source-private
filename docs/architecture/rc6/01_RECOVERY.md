@@ -37,7 +37,9 @@ RC5 旧中断现场没有预发布凭据，继续保留冲突，不事后仅凭�
 | 完成记录写入后 | 77 | 2 → 3 | PASS |
 | 发布中断后，恢复补账再次自退 | 74、77 | 2 → 3 | PASS；第二次重开重试次数 2 |
 
-助手使用 Debug Core 的源绑定隔离验证；正式 Release 包需由总体验收再运行，不能将本记录称为最终包普通窗口验收。最初两个新测试错误地假设 Completed 可以再次 Retry，另两项暴露删除句柄与命名流共享模式不兼容，已修复并原样保留有效断言。旧七场景诊断中两处验证器边界判断有误，已修正生产器后在全新目录重跑；失败日志保留本机 artifacts，未用旧结果拼接通过。
+首次验证使用 Debug Core；源码冻结 `c74f684ea7e12d37907f2731048045b07917e66d` 后，另在全新目录针对 [Release Core](evidence/recovery/release-hard-exit-results.json) 重跑 8 场景全部通过。该 Core 来自独立 UiReview 构建，不是普通窗口工作流验收。最初两个新测试错误地假设 Completed 可以再次 Retry，另两项暴露删除句柄与命名流共享模式不兼容，已修复并原样保留有效断言。旧七场景诊断中两处验证器边界判断有误，已修正生产器后在全新目录重跑；失败日志保留本机 artifacts，未用旧结果拼接通过。
+
+随后针对正式候选 ZIP 解压目录的 Core 再以新目录复跑，[打包组件结果](evidence/recovery/packaged-hard-exit-results.json) 8/8 通过，证据绑定该 DLL SHA-256。仍为独立辅助进程故障注入，不是普通窗口退出或实际断电。
 
 复跑入口为 `evidence/recovery/Interruption.csproj`，传入含 Core/BCL/SQLite 引用的 `ProductDir`，按 `prepare <stage> <new-directory>`、`recover <stage> <same-directory>` 运行；恢复再次中断用 `recover-crash published`。生产器不会查找或终止任何外部 PID。原始 TRX 和数据库仅留本机，提交的摘要不含用户照片或机器路径。
 
