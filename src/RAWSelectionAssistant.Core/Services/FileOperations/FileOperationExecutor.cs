@@ -315,7 +315,11 @@ internal static class VerifiedFilePublication
         {
             if (owned)
             {
-                if (ownership?.Invoke() is { HasOwnership: true } evidence) FilePublicationEvidence.DeleteTemporary(evidence);
+                if (ownership?.Invoke() is { } evidence)
+                {
+                    if (evidence.HasOwnership) FilePublicationEvidence.DeleteTemporary(evidence);
+                    // A tracked temporary without ownership proof remains for review.
+                }
                 else File.Delete(temporary);
             }
         }

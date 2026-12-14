@@ -128,6 +128,8 @@ public sealed class MatchedCopyRecovery(IPixelTartDatabase database, IFileOperat
             if (evidence is not null && (evidence.TaskId != task.Id || evidence.PlanId != plan.PlanId || evidence.ItemId != item.Id ||
                 evidence.Sequence != item.Sequence || evidence.Source != item.SourcePath || evidence.Destination != item.DestinationPath ||
                 (item.OptionalSourceIdentity is not null && evidence.SourceId != item.OptionalSourceIdentity) ||
+                evidence.Nonce is not { Length: 64 } || !evidence.Nonce.All(char.IsAsciiHexDigit) ||
+                string.IsNullOrWhiteSpace(evidence.Temporary) || !Path.IsPathFullyQualified(evidence.Temporary) ||
                 evidence.Size != item.ExpectedSourceSize || Path.GetDirectoryName(evidence.Temporary) != Path.GetDirectoryName(item.DestinationPath) ||
                 !Path.GetFileName(evidence.Temporary).StartsWith(".gj-", StringComparison.Ordinal) || !evidence.Temporary.EndsWith(".tmp", StringComparison.Ordinal))) throw InvalidPlan();
             if (done && evidence is { HasOwnership: true })

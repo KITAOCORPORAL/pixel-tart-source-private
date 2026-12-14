@@ -74,7 +74,7 @@ internal sealed record FilePublicationEvidence(Guid TaskId, Guid PlanId, Guid It
 
     internal bool Owns(string path, SafeFileHandle handle)
     {
-        if (!HasOwnership || FileId is null || Identity(handle) != FileId || Nonce.Length != 64) return false;
+        if (!HasOwnership || FileId is null || Identity(handle) != FileId || Nonce is not { Length: 64 }) return false;
         try
         {
             using var stream = new FileStream(path + StreamName, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete);

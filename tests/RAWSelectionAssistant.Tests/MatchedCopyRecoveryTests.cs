@@ -258,6 +258,26 @@ public sealed class MatchedCopyRecoveryTests
         CollectionAssert.AreEqual(new byte[] { 1, 42 }, File.ReadAllBytes(output));
     }
 
+    [TestMethod]
+    public async Task MalformedPublicationEvidence_StopsBeforeAdditionalWrite()
+    {
+        _faultJournal = new InterruptJournal(_journal, false);
+        var id = await StopAfterAsync(1);
+        await using (var connection = await _db.OpenConnectionAsync(write: true))
+        {
+            await using var command = connection.CreateCommand();
+            command.CommandText = "UPDATE TaskSteps SET Checkpoint=json_set(Checkpoint,'$.Nonce',NULL) WHERE Sequence=-1";
+            await command.ExecuteNonQueryAsync();
+        }
+        var (_, engine) = OpenEngine();
+        await engine.RetryAsync(id);
+        await engine.WaitForCompletionAsync(id);
+        Assert.AreEqual(ErrorCodeCatalog.CheckpointInvalid, (await _tasks.GetAsync(id))!.LastErrorCode);
+        Assert.IsFalse(File.Exists(Path.Combine(Output, "IMG_0002.JPG")));
+        Assert.HasCount(0, await _journal.ListAsync(id));
+        CollectionAssert.AreEqual(new byte[] { 1, 42 }, File.ReadAllBytes(Path.Combine(Output, "IMG_0001.JPG")));
+    }
+
     private sealed class InterruptJournal(IUndoJournalRepository inner, bool appendFirst) : IUndoJournalRepository
     {
         public async Task AppendAsync(UndoJournalEntry entry, CancellationToken token = default)
