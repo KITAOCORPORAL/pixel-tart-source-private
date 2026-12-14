@@ -1,0 +1,425 @@
+{
+  "sourceCommit": "ab0c8983d8c87851010f5ab9c61cf5d01846a5da",
+  "status": "PARTIAL",
+  "scope": "Normal curve menu and one native point input/pixel response observed; complete drag/save/reopen NOT verified",
+  "exclusive": false,
+  "loadLimit": "Other non-UI tests were permitted; no continuous system-load trace collected; do not compare this as exclusive performance",
+  "packageManifestSha256": "803f7fee1215cad2221b79a86ac000ffaf2f05cc6f440628d927bbcfca93b94b",
+  "imageHashesMatchAuthorizedOriginals": true,
+  "attempts": [
+    {
+      "case": "curve05-loaded",
+      "status": "FAIL",
+      "failure": "Directed drag did not change points",
+      "observedProcess": 26588,
+      "sourceVersion": "2.3.0+ab0c8983d8c87851010f5ab9c61cf5d01846a5da",
+      "guard": {
+        "Id": 26588,
+        "ExitCode": -1,
+        "stop": false,
+        "samples": 248,
+        "peakPrivateBytes": 894418944,
+        "osPeakWorkingSetBytes": 847196160
+      },
+      "nativeButtonHitTypes": [
+        null,
+        null
+      ],
+      "postedFirstPoint": [
+        2168,
+        2676
+      ],
+      "curveFinalPoints": [
+        {
+          "X": 0,
+          "Y": 0
+        },
+        {
+          "X": 0.25,
+          "Y": 0.25
+        },
+        {
+          "X": 0.5,
+          "Y": 0.5
+        },
+        {
+          "X": 0.75,
+          "Y": 0.75
+        },
+        {
+          "X": 1,
+          "Y": 1
+        }
+      ],
+      "observedDrawCount": 1,
+      "lastDraw": {
+        "width": 1600,
+        "height": 1067,
+        "rgb": [
+          176,
+          125,
+          142,
+          101,
+          64,
+          0,
+          124,
+          59,
+          48,
+          234,
+          146,
+          79,
+          159,
+          111,
+          89
+        ],
+        "matched": true
+      },
+      "logSha256": {
+        "drawing": "7413b330bec67119570a586a02cf4a6b605cd837888a420c68261301e320583c",
+        "input": "f17bd139d19c4b6f1818bf08879339b4a87481460cddbd351152cf3e1d974d47",
+        "ui": "3dc667f2b8d2b594010f4ef1a118227f32e0c8b6c380c39ff0bd45d57fe7200b"
+      }
+    },
+    {
+      "case": "curve05-loaded02",
+      "status": "FAIL",
+      "failure": "Directed drag did not change points",
+      "observedProcess": 39528,
+      "sourceVersion": "2.3.0+ab0c8983d8c87851010f5ab9c61cf5d01846a5da",
+      "guard": {
+        "Id": 39528,
+        "ExitCode": -1,
+        "stop": false,
+        "samples": 253,
+        "peakPrivateBytes": 1013002240,
+        "osPeakWorkingSetBytes": 861519872
+      },
+      "nativeButtonHitTypes": [
+        null,
+        null
+      ],
+      "postedFirstPoint": [
+        2156,
+        2664
+      ],
+      "curveFinalPoints": [
+        {
+          "X": 0,
+          "Y": 0
+        },
+        {
+          "X": 0.25,
+          "Y": 0.25
+        },
+        {
+          "X": 0.5,
+          "Y": 0.5
+        },
+        {
+          "X": 0.75,
+          "Y": 0.75
+        },
+        {
+          "X": 1,
+          "Y": 1
+        }
+      ],
+      "observedDrawCount": 1,
+      "lastDraw": {
+        "width": 1600,
+        "height": 1067,
+        "rgb": [
+          176,
+          125,
+          142,
+          101,
+          64,
+          0,
+          124,
+          59,
+          48,
+          234,
+          146,
+          79,
+          159,
+          111,
+          89
+        ],
+        "matched": true
+      },
+      "logSha256": {
+        "drawing": "c0afc8d6ba590923d7baa36d18b3458027a8c23a9401a42151a75302d1254b39",
+        "input": "2056de9b1654ceef508bd3d656f4fc4d41222c85e5cf7e9fe6eee01f59dfd061",
+        "ui": "a6c49ee0cbee37d2d397938df18269674ffcc868898049cb2cc368a847f53327"
+      }
+    },
+    {
+      "case": "curve05-loaded03",
+      "status": "FAIL",
+      "failure": "Directed drag did not change points",
+      "observedProcess": 14372,
+      "sourceVersion": "2.3.0+ab0c8983d8c87851010f5ab9c61cf5d01846a5da",
+      "guard": {
+        "Id": 14372,
+        "ExitCode": -1,
+        "stop": false,
+        "samples": 271,
+        "peakPrivateBytes": 1014194176,
+        "osPeakWorkingSetBytes": 861822976
+      },
+      "nativeButtonHitTypes": [
+        null,
+        null
+      ],
+      "postedFirstPoint": [
+        2156,
+        2664
+      ],
+      "curveFinalPoints": [
+        {
+          "X": 0,
+          "Y": 0
+        },
+        {
+          "X": 0.25,
+          "Y": 0.25
+        },
+        {
+          "X": 0.5,
+          "Y": 0.5
+        },
+        {
+          "X": 0.75,
+          "Y": 0.75
+        },
+        {
+          "X": 1,
+          "Y": 1
+        }
+      ],
+      "observedDrawCount": 1,
+      "lastDraw": {
+        "width": 1600,
+        "height": 1067,
+        "rgb": [
+          176,
+          125,
+          142,
+          101,
+          64,
+          0,
+          124,
+          59,
+          48,
+          234,
+          146,
+          79,
+          159,
+          111,
+          89
+        ],
+        "matched": true
+      },
+      "logSha256": {
+        "drawing": "f12164d1f4f4333342049694e68c1140b0371ba87a9fb7496e2eb0cfa7c1d083",
+        "input": "80296dce28677d87da48a3498adc534acd037f2402cc3f44f31507d2cf9c75de",
+        "ui": "3f5bfeb1e0c3f98428c09503222aaa275bb0b9c3a25f553ee3f235b9c1789243"
+      }
+    },
+    {
+      "case": "curve05-visible04",
+      "status": "FAIL",
+      "failure": "Driver rejected unchanged stale observer snapshot before later point and rendering observations",
+      "observedProcess": 25380,
+      "sourceVersion": "2.3.0+ab0c8983d8c87851010f5ab9c61cf5d01846a5da",
+      "guard": {
+        "Id": 25380,
+        "ExitCode": -1,
+        "stop": false,
+        "samples": 250,
+        "peakPrivateBytes": 1082671104,
+        "osPeakWorkingSetBytes": 942223360
+      },
+      "readyVisibilityGate": {
+        "isVisible": true,
+        "descendant": true,
+        "hit": "CurveSurface",
+        "hitMatches": true,
+        "prepared": true
+      },
+      "nativeButtonHitTypes": [
+        "CurveSurface",
+        "Border"
+      ],
+      "curveInitialPoints": [
+        {
+          "X": 0,
+          "Y": 0
+        },
+        {
+          "X": 0.25,
+          "Y": 0.25
+        },
+        {
+          "X": 0.5,
+          "Y": 0.5
+        },
+        {
+          "X": 0.75,
+          "Y": 0.75
+        },
+        {
+          "X": 1,
+          "Y": 1
+        }
+      ],
+      "curveFinalPoints": [
+        {
+          "X": 0,
+          "Y": 0
+        },
+        {
+          "X": 0.25,
+          "Y": 0.25
+        },
+        {
+          "X": 0.501190476190476,
+          "Y": 1
+        },
+        {
+          "X": 0.75,
+          "Y": 0.75
+        },
+        {
+          "X": 1,
+          "Y": 1
+        }
+      ],
+      "observedDrawCount": 3,
+      "changedDrawSizes": [
+        800,
+        534,
+        1600,
+        1067
+      ],
+      "firstPostedHeldMoveToFirstChangedDrawMs": 294.6393,
+      "mouseUpToFinalDrawMs": 663.0912,
+      "singleObservationNotDistribution": true,
+      "wrongTargetDraws": 0,
+      "lastDraw": {
+        "width": 1600,
+        "height": 1067,
+        "rgb": [
+          200,
+          254,
+          247,
+          192,
+          64,
+          0,
+          253,
+          58,
+          43,
+          229,
+          242,
+          105,
+          223,
+          228,
+          144
+        ],
+        "matched": true
+      },
+      "logSha256": {
+        "drawing": "397c3d5919abc7a56e11e72597a69cac3c811a05e22493c19133817205b1ee23",
+        "input": "5b390bc0e1c5aaa3cdd6d0a77ab6049a6edcaffd12744183466e457f5582e231",
+        "ui": "1aae39144a488aaa330981d16f5cb566b07871bcac4f3e5f841bf4c4d7965c08"
+      }
+    },
+    {
+      "case": "curve05-generation05",
+      "status": "FAIL",
+      "failure": "Curve moved to unexpected point; input/layout mismatch",
+      "observedProcess": 42552,
+      "sourceVersion": "2.3.0+ab0c8983d8c87851010f5ab9c61cf5d01846a5da",
+      "guard": {
+        "Id": 42552,
+        "ExitCode": -1,
+        "stop": false,
+        "samples": 261,
+        "peakPrivateBytes": 1083654144,
+        "osPeakWorkingSetBytes": 954273792
+      },
+      "readyVisibilityGate": {
+        "isVisible": true,
+        "descendant": true,
+        "hit": "CurveSurface",
+        "hitMatches": true,
+        "prepared": true
+      },
+      "nativeButtonHitTypes": [
+        "CurveSurface",
+        "Border"
+      ],
+      "gesture": {
+        "generation": 1,
+        "afterGeneration": 2,
+        "postedAfter": 734997855633,
+        "expectedX": 0.5,
+        "expectedY": 0.67,
+        "actualX": 0.501190476190476,
+        "actualY": 1,
+        "passed": false
+      },
+      "gate": "QPC newer than mouse-up; point generation increased; settled; new 1600x1067 final draw after mouse-up",
+      "observedDrawCount": 3,
+      "firstPostedHeldMoveToFirstChangedDrawMs": 320.7133,
+      "mouseUpToFinalDrawMs": 559.8737,
+      "singleObservationNotDistribution": true,
+      "wrongTargetDraws": 0,
+      "lastDraw": {
+        "width": 1600,
+        "height": 1067,
+        "rgb": [
+          200,
+          254,
+          247,
+          192,
+          64,
+          0,
+          253,
+          58,
+          43,
+          229,
+          242,
+          105,
+          223,
+          228,
+          144
+        ],
+        "matched": true
+      },
+      "logSha256": {
+        "drawing": "d9c3d48d006c1cc1cbfeee3c1e963a6d1a12af085c5c817e4f1ff834f3489685",
+        "input": "e8b5af26f3ee74a3530407773ef1b972f6eae6c20f724a222feb3e22734356eb",
+        "ui": "fad33031637828ba4646f6c3e54b73a53d6a9c1d15ceb3778af73238bdb3ad87"
+      }
+    }
+  ],
+  "firstChangeMs": null,
+  "finalRenderMs": null,
+  "frameRate": null,
+  "savedCurveVerified": false,
+  "reopenVerified": false,
+  "limitations": [
+    "First three attempts failed before a curve edit was established; native-button hit was null.",
+    "Fourth attempt prepared only normal BringIntoView/Focus; isVisible, descendant and InputHitTest gate passed; native down hit CurveSurface and points/pixels changed. Native up hit Border after further layout movement.",
+    "Fourth driver still failed on an earlier observer snapshot. Full three gestures, save/reopen and ordinary close were NOT accepted.",
+    "Single fourth latency is diagnostic only; not a P50/P95 distribution, FPS or exclusive performance measurement.",
+    "All private 2GiB guards remained below limit and did not stop; failure cleanup ended process with -1.",
+    "No presets tested. Raw images and absolute-path logs stay local.",
+    "Fifth attempt rejected unexpected point (expected 0.5,0.67; actual 0.501190476,1) after QPC/generation/final-render gates passed. No accurate curve drag/save/reopen acceptance."
+  ],
+  "finalReplaySources": {
+    "observer": "ca3bc099395e000150444452c2e3901096c5b3b0e72fd745c989c3ab06edf10e",
+    "driver": "bf6aa28595070498c6f02c2da0fd456c67290722761f595ece3693e0c235698c"
+  }
+}
