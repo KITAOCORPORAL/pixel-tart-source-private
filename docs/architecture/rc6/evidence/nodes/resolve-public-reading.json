@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-14",
+  "method": "Command-line HTTP GET; no browser, Computer Use, CDP or software execution",
+  "requestedUrl": "https://www.blackmagicdesign.com/products/davinciresolve/color",
+  "finalUrl": "http://www.blackmagicdesign.com/products/davinciresolve/color",
+  "httpStatus": 200,
+  "responseBytes": 370410,
+  "bodyUtf8Sha256": "6176d6b5e671f15107441d6ffd381c0d7310ade3f9297fb5c5119491ab3c7f7c",
+  "transportLimitation": "Official endpoint redirected HTTPS to same-host HTTP. Fingerprint identifies read content, not a TLS-authenticated release signature. Training page GET could not complete without such redirect; no training PDF or full manual read claimed.",
+  "readSections": [
+    {
+      "heading": "Work with Nodes",
+      "shortQuote": "Nodes can be connected by dragging the output of one to the input of another.",
+      "observed": "The node editor is a flow chart, image starts at left and passes correction/effect nodes to right output."
+    },
+    {
+      "heading": "Share Grades on Multiple Clips",
+      "shortQuote": "By default, shared nodes are locked to prevent accidental changes across multiple clips.",
+      "observed": "Create a corrector, right-click save as a named shared node; reuse via Add Node; unlocked changes propagate to other clips sharing it. Guangjing does not claim this capability."
+    },
+    {
+      "heading": "RAW image processing paragraph",
+      "shortQuote": "processes the clips before the node editor input",
+      "observed": "RAW interpretation is described as preceding node input; no camera/RAW mathematical equivalence inferred."
+    }
+  ],
+  "excludedClaims": [
+    "No complete Resolve manual or training book reading",
+    "No private source code or parallel-mixer formula",
+    "No numerical parity, precision, cache, GPU scheduling or performance inference",
+    "No software installation, license grant or bundled reference material"
+  ],
+  "localDesignReadback": [
+    "docs/validation/r54-node-system-20261028/DESIGN_READBACK.md",
+    "docs/roadmap/R54_DARKROOM_IMPLEMENTATION.md",
+    "docs/validation/company-r55-20261030/DESIGN_IMPLEMENTATION_MAP.md",
+    "docs/roadmap/R55_IMPLEMENTATION.md"
+  ],
+  "localDesignLimitation": "Read repository historical readbacks; original R5.3 HTML, R5.4 ZIP/v2 artwork and R5.5 design originals not reopened in this documentation supplement."
+}

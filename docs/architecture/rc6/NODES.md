@@ -109,7 +109,11 @@ Graph2 真实执行显式 base/layer DAG，不把分支转成列表。现有 `St
 
 ## 新研究与复用决定
 
-[固定源码及 SHA-256](evidence/nodes/references.json) 是实际 GitHub 文件读取，不是项目名清单。公开 Resolve 20 参考手册 URL 以 HTTP HEAD 验证 200（约 209 MB），未下载运行或将其算法移入产品。
+[固定源码及 SHA-256](evidence/nodes/references.json) 是实际 GitHub 文件读取，不是项目名清单。早期公开 Resolve 20 参考手册 URL 仅 HTTP HEAD 验证 200（约 209 MB），不能算阅读手册。最终另以命令行 HTTP GET 实际读取官方 Color 页面正文的 **Work with Nodes**、**Share Grades on Multiple Clips** 及 RAW 段落；[小型引用清单](evidence/nodes/resolve-public-reading.json) 记录响应、正文指纹、章节与简短原句。官方本次把 HTTPS 请求跳到同域 HTTP，回执如实保留，因此不能把该正文指纹称为 TLS 认证的发布签名；未将网页或私有数学移入产品。
+
+已读公开资料可证实的交互仅为：节点编辑器以流程图表达从左输入到右输出；从一个节点输出拖到另一节点输入完成连接；共享节点通过右键保存并命名，再从 Add Node 复用；默认锁定以防跨片误改，解锁后的更改传播到共享片；RAW 解释发生在节点编辑器输入之前。这里只参考显式连线、命名、锁定和前置 RAW 边界，**不据网页推断 Resolve 的并行混合公式、像素精度、缓存或 GPU 调度**。光镜尚无上述共享节点跨片联动，整体方案复制不能充数；保留下文 PARTIAL。
+
+本机设计资料的本轮读取为仓库已有读回，不冒称重新打开全部原始设计包：[R5.4 设计读回](../../validation/r54-node-system-20261028/DESIGN_READBACK.md) 明确第9章与节点 v2 优先，R5.3 外壳延续；[R5.4 实施大纲](../../roadmap/R54_DARKROOM_IMPLEMENTATION.md) 保留 Graph1/2、专业组及历史边界；[R5.5 设计实施映射](../../validation/company-r55-20261030/DESIGN_IMPLEMENTATION_MAP.md) 明确原 ZIP 与另导出 DOCX 不同，并保留未完成视觉项；[R5.5 实施记录](../../roadmap/R55_IMPLEMENTATION.md) 为历史接续。原 R5.3 HTML、R5.4 ZIP/v2 图及 R5.5 设计原件本次未重新定位并逐页检查，不能将历史阅读记录升级为 RC6 原件复验。
 
 | 参考 | 已核入口/技术 | 许可与局限/决策 |
 |---|---|---|
@@ -119,7 +123,7 @@ Graph2 真实执行显式 base/layer DAG，不把分支转成列表。现有 `St
 | OpenFX | `ofxImageEffect.h`，宿主缓存/时序与输出契约 | BSD-3-Clause；插件 API 不是现成图引擎；未新增插件执行 |
 | vkdt | `src/pipe/graph.c`；C/Vulkan 图和资源调度 | BSD-2-Clause 主许可，同时仓库有 GPL3 部件；只研究图布局/依赖，不将 Vulkan 移入 WPF |
 | darktable | `pixelpipe_cache.c`；C/OpenCL pixelpipe cache | GPL-3.0；参考缓存生命周期/失效，不移植算法 |
-| Resolve | [公开手册](https://documents.blackmagicdesign.com/UserManuals/DaVinci_Resolve_20_Reference_Manual.pdf) | 专有软件资料；只作交互逻辑参考，未宣称源码研究/相同数学 |
+| Resolve | [官方 Color 页](https://www.blackmagicdesign.com/products/davinciresolve/color)正文实际 GET 阅读；[公开手册](https://documents.blackmagicdesign.com/UserManuals/DaVinci_Resolve_20_Reference_Manual.pdf) 仍仅早期 HEAD | 专有软件公开资料；只参考所列节点交互，不宣称阅读完整手册、源码研究或相同像素数学 |
 
 本次适用方法均独立实现于既有 C# 架构，不增加发行许可负担。本批没有重新执行上述参考软件的数值对照，因此不能据本研究改色轮/肤色/曲线算法或作色准结论。既有合成/蒙版对照、正式交互开放范围及本批逐位回归另见 [交互开放记录](evidence/nodes/EXISTING_COMPOSITE_ENABLEMENT.md)。
 
