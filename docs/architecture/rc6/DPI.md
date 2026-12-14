@@ -36,6 +36,10 @@
 
 第三组有一项来源标签差异：应用在 `d682de87` 冻结源码构建，主生产器启动时 Git HEAD 已到仅含文档的 `e333cf4b`，175%生产器启动时为仅文档的 `971880eb`，所以原始清单如实记录当时 HEAD。没有改写清单或元数据伪装成相同提交。[来源绑定](evidence/dpi-release03-source-binding.json)单列产品源码与两个捕获HEAD，核对它们的 `src`、`tests` 变化均为空，并绑定实际应用DLL、Core及构建日志摘要。UiReview是独立条件构建，其二进制不等同普通发行EXE，不能以apphost EXE摘要相同证明产品相同。第三正式包的Core另由[8场景恢复证据](evidence/recovery/packaged03-hard-exit-results.json)直接绑定。
 
-## 第四包准备记录
+## 第四包：117c79ce
 
 第四候选源码 `117c79ce34c0bf00c3658062fb7b71abf80da38b`。第三全量DPI已退出0后，第三证据保留到 `artifacts/current-run-visual-release03`；移动前按原绝对路径读取，移动后复核5450文件相对位置、长度与SHA-256，0差异，见[第三备份](evidence/dpi-release03-backup.json)。第三清单不修改，原捕获HEAD与冻结产品来源分别保留。第四独立UiReview构建0错误、6警告，主106与175补充均新目录生成，不覆盖或拼接前三轮。
+
+[第四主106图](evidence/dpi-release04-summary.json)全部完成，捕获HEAD直接为冻结产品 `117c79ce`，每图摘要、退出回执及合成原片不变检查通过。四档各8张DPI、6种分辨率完整；[175%独立补充](evidence/dpi-release04-175-summary.json)8/8通过。等第四全量DPI的 `run.json` 确认退出0之后，再独立复核[整个91项DPI工程](evidence/dpi-release04-tests.json)，91通过、0失败/未运行。
+
+第四组仍有17张启发式重叠提示，日历各档及175%均9项；未将其改成零。原合同的溢出、零尺寸、文字裁剪及意外白面为零。实际查看第四组四档工作台及175%八状态联系图，无明显布局退步。物理显示切换DPI/跨屏拖动仍未手测。正式第四包Core的8个进程异常场景独立通过，见[恢复报告](01_RECOVERY.md)；UiReview离屏布局不冒充普通发行EXE全工作流实操。

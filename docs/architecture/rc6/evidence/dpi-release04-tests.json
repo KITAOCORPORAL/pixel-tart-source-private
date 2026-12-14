@@ -1,0 +1,463 @@
+{
+  "passed": 91,
+  "failed": 0,
+  "scope": "Whole unchanged DPI test project after fresh release04 106-image producer and after fourth full-suite DPI run completed",
+  "rows": [
+    {
+      "duration": "00:00:00.0004785",
+      "name": "ApprovedLogicalDpi_IsAnAutomatedHardGate (150)",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0001518",
+      "name": "BookingEditor_SupportedDpiUsesStableLogicalGeometry (150)",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0012525",
+      "name": "EveryRequiredProductStatePassesAtAllFourDpis (\"AssetRecentLibraries\")",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0024818",
+      "name": "FullscreenExitAndKeyboardFocusPathsAreVisible",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0002790",
+      "name": "WeatherPanels_UseDynamicThemesHighContrastResourcesAndAccessibilityNames",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0003418",
+      "name": "WeatherPanels_AreIncludedInEveryLogicalDpiGate (125)",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0002026",
+      "name": "Rc3EvidenceManifest_ReservesApprovedLogicalViewport (\"Tether_CompactToolbar.png\")",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0003868",
+      "name": "TetherView_HasKeyboardReachableNamedActions",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0005507",
+      "name": "Toolbox_PinKeepsAccessibleHitTargetAtDpi (150)",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0006553",
+      "name": "Compact1280_CollapsesInspectorAndKeepsCentralMinimum",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0022336",
+      "name": "CurrentEvidenceCaptureSetMatchesTheCurrentProducerContract",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0015323",
+      "name": "EachCurrentDpiHasEightPassingProductStates (125)",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0005745",
+      "name": "MainWorkbench_PreservesResponsiveTaskCenterAndScheduleRows",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0004899",
+      "name": "MiniCalendarBadge_UsesLogicalSizeWithoutScalingOrClipping (150)",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0001708",
+      "name": "Rc3EvidenceManifest_ReservesApprovedLogicalViewport (\"Finance_Dashboard.png\")",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0002025",
+      "name": "ClientMonitor_PortraitLayoutRemainsPositive",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0005353",
+      "name": "TaskCenter_RetainsMinimumUsableHeightAcrossWindowHeights (1080)",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0001178",
+      "name": "TetherView_IsIncludedInEveryApprovedLogicalDpiGate (200,\"720, 480\")",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0004366",
+      "name": "ClientMonitor_XamlUsesStretchUniformAndNoFixedImageSize",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0013760",
+      "name": "EveryRequiredProductStatePassesAtAllFourDpis (\"CalendarBookingAssets\")",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0003662",
+      "name": "Full1600Workspace_UsesRecommendedColumnBounds",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0001222",
+      "name": "BookingEditor_SupportedDpiUsesStableLogicalGeometry (200)",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0014430",
+      "name": "EveryRequiredProductStatePassesAtAllFourDpis (\"AssetContextMenu\")",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0002401",
+      "name": "FullCalendar_BadgeAndLockRemainLogicalSized (150)",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0024520",
+      "name": "IsolatedSyntheticSourceImagesRemainByteIdentical",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0005593",
+      "name": "StageDViews_HaveScrollOrBoundedNotificationSurfaces",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0001826",
+      "name": "ClientMonitor_MixedDpiScalesBounds (125)",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0003604",
+      "name": "TetherView_IsIncludedInEveryApprovedLogicalDpiGate (150,\"854, 534\")",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0005045",
+      "name": "Rc3EvidenceManifest_ReservesApprovedLogicalViewport (\"DatePicker_Light.png\")",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0003580",
+      "name": "StageDViews_UseLogicalUnitsAndThemeResources",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0003446",
+      "name": "PerMonitorV2AwarenessRemainsEnabled",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0114929",
+      "name": "EachCurrentDpiHasEightPassingProductStates (100)",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0003314",
+      "name": "StageC_UsesSharedDarkLightAndHighContrastThemes (\"Theme.HighContrast.xaml\")",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0005174",
+      "name": "BookingEditor_SupportedDpiUsesStableLogicalGeometry (100)",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0000009",
+      "name": "ClientMonitor_MixedDpiScalesBounds (175)",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0001821",
+      "name": "Rc3EvidenceManifest_ReservesApprovedLogicalViewport (\"Workbench_1280.png\")",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0002625",
+      "name": "FullCalendar_BadgeAndLockRemainLogicalSized (200)",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0006189",
+      "name": "TaskCenter_RetainsMinimumUsableHeightAcrossWindowHeights (900)",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0001115",
+      "name": "HistoricalReleaseEvidenceIsNotPartOfTheCurrentProductGate",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0014765",
+      "name": "EveryRequiredProductStatePassesAtAllFourDpis (\"AssetLibraryGrid\")",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0014166",
+      "name": "EveryRequiredProductStatePassesAtAllFourDpis (\"AssetInspirationCollection\")",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0006056",
+      "name": "Toolbox_PinKeepsAccessibleHitTargetAtDpi (200)",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0004668",
+      "name": "StarsColorsAndNotesRemainThemeAwareAndComplete",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0003943",
+      "name": "StageC_HasRequiredAutomationNamesAndHelpText",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0005391",
+      "name": "Rc3EvidenceManifest_ReservesApprovedLogicalViewport (\"DatePicker_Dark.png\")",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0004218",
+      "name": "ClientMonitor_HighContrastKeepsTextLabels",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0005085",
+      "name": "ColorControls_HaveKeyboardAccessibleNames",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0003515",
+      "name": "TetherView_UsesRecyclingVirtualizedScrollableAssetList",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0000044",
+      "name": "ClientMonitor_MixedDpiScalesBounds (150)",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0006396",
+      "name": "StageC_DeclaresAllRequiredLogicalDpiScales (100)",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0001635",
+      "name": "ApprovedLogicalDpi_IsAnAutomatedHardGate (200)",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0005030",
+      "name": "StageC_DeclaresAllRequiredLogicalDpiScales (125)",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0001830",
+      "name": "Rc3EvidenceManifest_ReservesApprovedLogicalViewport (\"LightTheme.png\")",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0014251",
+      "name": "EachCurrentDpiHasEightPassingProductStates (200)",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0005695",
+      "name": "ColorControls_UseThemeResourcesNotSystemWhite",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0013141",
+      "name": "EachCurrentDpiHasEightPassingProductStates (150)",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0006409",
+      "name": "StageC_ReleaseSafetyStillUsesWinExeNoneProviderAndNoLocalhost",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0012959",
+      "name": "EveryRequiredProductStatePassesAtAllFourDpis (\"AssetViewer\")",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0003838",
+      "name": "BookingEditor_SupportedDpiUsesStableLogicalGeometry (125)",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0009158",
+      "name": "ApprovedLogicalDpi_IsAnAutomatedHardGate (125)",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0007786",
+      "name": "PhysicalDpiManualTesting_RemainsAnAllowedKnownLimitation",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0002257",
+      "name": "Rc3EvidenceManifest_ReservesApprovedLogicalViewport (\"Calendar_150Dpi.png\")",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0008305",
+      "name": "StageC_UsesSharedDarkLightAndHighContrastThemes (\"Theme.Dark.xaml\")",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0020968",
+      "name": "CurrentProducerUsesRealApplicationDarkThemeAndProcessIsolation",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0001288",
+      "name": "BookingEditor_SupportedDpiUsesStableLogicalGeometry (175)",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0003574",
+      "name": "MiniCalendarBadge_UsesLogicalSizeWithoutScalingOrClipping (200)",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0003388",
+      "name": "Inspector_IsScrollableAndHistogramHasStableLogicalHeight",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0004292",
+      "name": "ClientWindowManualBoundsAccountForDpi",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0002822",
+      "name": "StageC_DeclaresAllRequiredLogicalDpiScales (150)",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0013365",
+      "name": "EveryRequiredProductStatePassesAtAllFourDpis (\"AssetFilter\")",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0007874",
+      "name": "Compact1280_UsesExistingInspectorDrawer",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0002820",
+      "name": "ClientMonitor_MixedDpiScalesBounds (100)",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0002229",
+      "name": "Rc3EvidenceManifest_ReservesApprovedLogicalViewport (\"Calendar_200Dpi.png\")",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0008216",
+      "name": "StageC_UsesSharedDarkLightAndHighContrastThemes (\"Theme.Light.xaml\")",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0002178",
+      "name": "Rc3EvidenceManifest_ReservesApprovedLogicalViewport (\"Documents_Images.png\")",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0000004",
+      "name": "ClientMonitor_MixedDpiScalesBounds (200)",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0002565",
+      "name": "StageC_DeclaresAllRequiredLogicalDpiScales (175)",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0004392",
+      "name": "ClientMonitor_FourKAnd1080pHaveIndependentBounds",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0001772",
+      "name": "WeatherPanels_AreIncludedInEveryLogicalDpiGate (200)",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0390356",
+      "name": "DpiScreenshotsAndMetadataAreCompleteAndByteValid",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0032415",
+      "name": "EveryRequiredProductStatePassesAtAllFourDpis (\"MainWindow\")",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0003239",
+      "name": "TetherView_UsesLogicalUnitsAndNoManualDpiTransform",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0002743",
+      "name": "StageC_DeclaresAllRequiredLogicalDpiScales (200)",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0002382",
+      "name": "TetherView_DoesNotRequireScreenshotOrWindowsScaleSwitching",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0005695",
+      "name": "TaskCenter_RetainsMinimumUsableHeightAcrossWindowHeights (768)",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0001736",
+      "name": "Rc3EvidenceManifest_ReservesApprovedLogicalViewport (\"HighContrast.png\")",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0011246",
+      "name": "Rc3ViewsUseDynamicResourcesForDpiAndThemeScaling",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0002389",
+      "name": "Rc3EvidenceManifest_ReservesApprovedLogicalViewport (\"DatePicker_HighContrast.png\")",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0005227",
+      "name": "TetherView_IsIncludedInEveryApprovedLogicalDpiGate (125,\"1024, 640\")",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0002599",
+      "name": "Rc3EvidenceManifest_ReservesApprovedLogicalViewport (\"Documents_Pdf.png\")",
+      "outcome": "Passed"
+    },
+    {
+      "duration": "00:00:00.0003845",
+      "name": "WeatherPanels_AreIncludedInEveryLogicalDpiGate (150)",
+      "outcome": "Passed"
+    }
+  ],
+  "total": 91
+}
