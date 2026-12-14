@@ -27,3 +27,7 @@
 第二独立 UiReview 构建0错误、6警告；[175%补充](evidence/dpi-release02-175-summary.json) 8/8通过，物理屏幕仍未手测。[第二主106图](evidence/dpi-release02-summary.json)在全新 `artifacts/current-run-visual` 全部生成，逐图重新读取 SHA-256、元数据及退出回执通过，合成原片摘要保持一致。随后整个 DPI 测试工程独立重跑，[91/91通过、0失败/未运行](evidence/dpi-release02-tests.json)。32张 DPI 各四档8张完整，6种图库分辨率完整；没有以第一包图像填补第二包结果。
 
 第二包同样保留17张启发式重叠提示，日历各档及175%仍各9项。原合同检查的溢出、零尺寸、文字裁剪和意外白面为0。已查看第二包四档工作台联系图及175%八状态联系图，无明显画面比例或布局退步。完整截图留本机第二 UiReview 构建目录的 `formal-main-contact.png`、`formal-175-contact.png` 及工作树 current-run-visual 原图，未上传私有内容。第二正式候选包核心的独立异常进程恢复也8/8通过，见[恢复报告](01_RECOVERY.md)。
+
+## 第三包准备记录
+
+第三候选源码 `d682de87f7ec42b19043eabb75cc80a892d57f9e`。第二轮全仓DPI确认退出0后，把第二目录保留到 `artifacts/current-run-visual-release02`；移动前按原绝对路径读取，移动后复核5446文件的相对位置、长度与 SHA-256，0差异，见[第二备份](evidence/dpi-release02-backup.json)。第三独立UiReview构建0错误、6警告。图像生产等待独立预览性能测量结束后开始，不将前两包图像填入本轮。

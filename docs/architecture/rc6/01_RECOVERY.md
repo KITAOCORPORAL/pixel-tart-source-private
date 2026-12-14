@@ -43,6 +43,8 @@ RC5 旧中断现场没有预发布凭据，继续保留冲突，不事后仅凭�
 
 第二候选源码 `da9c74eb6ed371115d75d21ec159b025efc4a034`，对其正式解压包独立重跑，[第二包结果](evidence/recovery/packaged02-hard-exit-results.json) 8/8 通过。保留第一包及调试各组证据，没有用不同包结果拼接一次通过。
 
+第三候选源码 `d682de87f7ec42b19043eabb75cc80a892d57f9e`，以全新目录针对第三正式解压包 Core 再跑相同8场景，[第三包结果](evidence/recovery/packaged03-hard-exit-results.json) 8/8通过。源与已有成品、数据库完整性、原任务身份及恢复重试次数均核对通过。仍没有实际断电、实体磁盘写满或普通窗口异常退出结论。
+
 复跑入口为 `evidence/recovery/Interruption.csproj`，传入含 Core/BCL/SQLite 引用的 `ProductDir`，按 `prepare <stage> <new-directory>`、`recover <stage> <same-directory>` 运行；恢复再次中断用 `recover-crash published`。生产器不会查找或终止任何外部 PID。原始 TRX 和数据库仅留本机，提交的摘要不含用户照片或机器路径。
 
 ## 研究与自主决策
