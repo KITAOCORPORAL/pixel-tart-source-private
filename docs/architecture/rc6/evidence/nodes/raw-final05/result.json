@@ -1,0 +1,84 @@
+{
+  "status": "PASS",
+  "sourceCommit": "ab0c8983d8c87851010f5ab9c61cf5d01846a5da",
+  "coreSha256": "49CB80605399277AE9243BC9869889996BB1D81F5423B35BBA42697BB8858BB6",
+  "inputSha256": "5F1F9B5B7899D983042CA038E7718B4EF6BB9D0F54CE05C15B66BF86316C02DD",
+  "inputUnchanged": true,
+  "Width": 4608,
+  "Height": 3072,
+  "WorkingColorSpace": "sRGB",
+  "SourceBitDepth": "16",
+  "Orientation": 1,
+  "stages": [
+    {
+      "tag": "cold",
+      "hash": "35C4FCA74A22A689C91BF38121A5F84F678F841CC1EF45F7AFDD4C8502472E26",
+      "hits": 0,
+      "shared": 1,
+      "left": 1,
+      "right": 1,
+      "end": 1,
+      "exact": true
+    },
+    {
+      "tag": "middle-left",
+      "hash": "B64221F2D9DCC71BC6D7E5C3DEE8AE68945D4EB422950DD760799633DD6F83B4",
+      "hits": 2,
+      "shared": 0,
+      "left": 1,
+      "right": 0,
+      "end": 1,
+      "exact": true
+    },
+    {
+      "tag": "last",
+      "hash": "FDEC102EE6B1A8FCB5BA046A7883A5F59989BBD67828F0FBE4216AA85C844CD5",
+      "hits": 4,
+      "shared": 0,
+      "left": 0,
+      "right": 0,
+      "end": 1,
+      "exact": true
+    },
+    {
+      "tag": "first",
+      "hash": "D6493CE448C08B0F25EC7B33FF1281C6599DA38C546DD3CBF8C89DE0452EEB6F",
+      "hits": 0,
+      "shared": 1,
+      "left": 1,
+      "right": 1,
+      "end": 1,
+      "exact": true
+    },
+    {
+      "tag": "reloaded",
+      "hash": "D6493CE448C08B0F25EC7B33FF1281C6599DA38C546DD3CBF8C89DE0452EEB6F",
+      "hits": 4,
+      "shared": 0,
+      "left": 0,
+      "right": 0,
+      "end": 1,
+      "exact": true
+    }
+  ],
+  "serialExact": true,
+  "saveReloadExact": true,
+  "fullHash": "16520D32F6A4FF6536F5A1FF60ABABB4D8B0BA5F01C97A0A09A40D042738B9EA",
+  "fullMs": 7915.8139,
+  "reloadedFullMs": 7590.4972,
+  "tiff": {
+    "Width": 4608,
+    "Height": 3072,
+    "BitsPerSample": 16,
+    "Orientation": 1,
+    "PixelSha256": "185283B89EB3B189CFC7B2916D7AC84591E3771E3D28E35DA428921C914E32D8",
+    "iccBytes": 0,
+    "exactReload": true
+  },
+  "resources": {
+    "peakPrivateBytes": 1491857408,
+    "peakWorkingSetBytes": 1512935424,
+    "twoGiB": true
+  },
+  "scope": "Actual authorized RAW through existing professional RGB16 encoded-sRGB decoder; existing point-tool and Graph2 compositor, CPU. 800 cache only; full-resolution graph uncached. New isolated recipe and TIFFs, no WPF/UI, no linear-domain Graph2 or camera-quality claim."
+}
