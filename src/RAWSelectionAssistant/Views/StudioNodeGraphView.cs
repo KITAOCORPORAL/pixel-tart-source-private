@@ -51,6 +51,14 @@ public sealed class StudioNodeGraphView:FrameworkElement
     private string wireInput="rgb";
     private static Brush Color(string s)=>(Brush)new BrushConverter().ConvertFromString(s)!;
     private static void Text(DrawingContext d,string text,Point p,double size=11,Brush? brush=null)=>d.DrawText(new FormattedText(text,CultureInfo.CurrentUICulture,FlowDirection.LeftToRight,new Typeface("Microsoft YaHei UI"),size,brush??Brushes.Gainsboro,1){MaxTextWidth=121,Trimming=TextTrimming.CharacterEllipsis},p);
+    // Node cards keep the 132 x 88 hit rectangle. Reserve the top right for strength
+    // and the lock so the name can be trimmed without losing the blend or percentage.
+    internal static FormattedText CardLabel(string value,double width,double pixelsPerDip) =>
+        new(value,CultureInfo.CurrentUICulture,FlowDirection.LeftToRight,
+            new Typeface("Microsoft YaHei UI"),10,Brushes.Gainsboro,pixelsPerDip)
+        {
+            MaxTextWidth=width,MaxLineCount=1,Trimming=TextTrimming.CharacterEllipsis
+        };
     protected override void OnRender(DrawingContext d)
     {
         base.OnRender(d);d.DrawRectangle(Color("#17171A"),null,new Rect(RenderSize));d.PushTransform(new MatrixTransform(zoom,0,0,zoom,pan.X,pan.Y));
@@ -58,6 +66,7 @@ public sealed class StudioNodeGraphView:FrameworkElement
         var graph=dragGraph??editor.GraphView;var by=graph.Positions.ToDictionary(p=>p.NodeId);
         foreach(var e in graph.Edges){var a=Port(by[e.From],true);var b=Port(by[e.To],false,e.Input);DrawEdge(d,a,b,Color("#6E9B91"));}
         if(wire is{} id)DrawEdge(d,wireFromOutput?Port(by[id],true):World(screen),wireFromOutput?World(screen):Port(by[id],false,wireInput),Brushes.White);
+        var dpi=VisualTreeHelper.GetDpi(this).PixelsPerDip;
         int index=0;
         foreach(var p in graph.Positions)
         {
@@ -72,7 +81,13 @@ public sealed class StudioNodeGraphView:FrameworkElement
                 var area=new Rect(p.X+7,p.Y+25,n.LocalMask is null?116:82,40);var thumb=Thumbnail?.Invoke(n.Id);
                 d.DrawRectangle(Color("#111214"),null,area);if(thumb is not null)DrawImageFit(d,thumb,area);else Text(d,"等待实际输出",new(area.X+4,area.Y+12),9,Color("#777D7B"));
                 if(n.LocalMask is not null){var maskArea=new Rect(p.X+94,p.Y+25,30,40);d.DrawRectangle(Brushes.Black,new Pen(Color("#7FA89F"),.7),maskArea);var mask=MaskThumbnail?.Invoke(n.Id);if(mask is not null)DrawImageFit(d,mask,maskArea);}
-                var blend=n.Blend switch{StudioLayerBlend.Normal=>"正常",StudioLayerBlend.Multiply=>"正片叠底",StudioLayerBlend.Screen=>"滤色",StudioLayerBlend.Darken=>"变暗",StudioLayerBlend.Lighten=>"变亮",_=>n.Blend.ToString()};Text(d,n.Name+" · "+blend+" "+n.Opacity.ToString("P0"),new(p.X+6,p.Y+69),10);if(n.IsLocked)Text(d,"▣",new(p.X+116,p.Y+7),9,Brushes.White);
+                var blend=n.Blend switch{StudioLayerBlend.Normal=>"正常",StudioLayerBlend.Multiply=>"正片叠底",StudioLayerBlend.Screen=>"滤色",StudioLayerBlend.Darken=>"变暗",StudioLayerBlend.Lighten=>"变亮",_=>n.Blend.ToString()};
+                var strength=CardLabel(n.Opacity.ToString("P0"),45,dpi);
+                d.DrawText(strength,new(p.X+111-strength.Width,p.Y+6));
+                if(n.IsLocked)Text(d,"▣",new(p.X+116,p.Y+7),9,Brushes.White);
+                var mode=CardLabel(blend,56,dpi);
+                d.DrawText(CardLabel(n.Name,116-mode.Width,dpi),new(p.X+6,p.Y+69));
+                d.DrawText(mode,new(p.X+126-mode.Width,p.Y+69));
             }
             else Text(d,type,new(p.X+12,p.Y+37),12);
             if(p.NodeId!=StudioNodeGraph.Source)foreach(var port in InputPorts(p.NodeId)){d.DrawEllipse(Color("#9CC4BA"),new Pen(Color("#17171A"),1),Port(p,false,port),4,4);if(port!="rgb")Text(d,port=="base"?"底":"层",new(p.X+5,p.Y+(port=="base"?13:39)),8);}

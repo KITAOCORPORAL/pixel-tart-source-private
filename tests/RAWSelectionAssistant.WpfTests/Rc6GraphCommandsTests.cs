@@ -2,12 +2,29 @@ using System.Text.Json;
 using RAWSelectionAssistant.Core.Services.Projects;
 using RAWSelectionAssistant.Services;
 using RAWSelectionAssistant.ViewModels;
+using RAWSelectionAssistant.Views;
 using static RAWSelectionAssistant.WpfTests.RuntimeCorrectionWpfTests;
 namespace RAWSelectionAssistant.WpfTests;
 
 [TestClass][DoNotParallelize]
 public sealed class Rc6GraphCommandsTests
 {
+    [TestMethod]public Task LongNodeNamesKeepBlendAndStrengthOnTheirOwnRows()=>RunSta(async()=>
+    {
+        EnsureTestApplication();
+        foreach(var dpi in new[]{1.0,1.25,1.5,1.75,2.0})
+        {
+            var blend=StudioNodeGraphView.CardLabel("正片叠底",56,dpi);
+            var strength=StudioNodeGraphView.CardLabel(1d.ToString("P0"),45,dpi);
+            var name=StudioNodeGraphView.CardLabel("基础与 HDR 影调 · 很长的自定义名称及局部蒙版",116-blend.Width,dpi);
+            Assert.IsTrue(name.Height<=19 && blend.Height<=19 && strength.Height<=19);
+            Assert.IsTrue(name.Width+blend.Width<=116.01);
+            Assert.IsTrue(strength.Width<=45 && strength.Width>0);
+            Assert.AreEqual(1,name.MaxLineCount);
+            Assert.AreEqual(System.Windows.TextTrimming.CharacterEllipsis,name.Trimming);
+        }
+        await Task.CompletedTask;
+    });
     [TestMethod]public Task ActualAutoArrangeUsesSharedUndoAndKeepsComplexGraphAcrossModes()=>RunSta(async()=>
     {
         EnsureTestApplication();using var vm=new ReferenceColorWorkspaceViewModel(new Dialogs());var e=vm.Editor;e.AddAdjustmentNodeCommand.Execute("BasicTone");e.AddAdjustmentNodeCommand.Execute("Curve");Assert.IsTrue(e.AddParallelGraphBranch(),e.StatusText);
