@@ -301,13 +301,16 @@ internal static class VerifiedFilePublication
             if (observe is not null) await observe(temporary, null, null, null, "TemporaryWritten").ConfigureAwait(false);
             if (!await verification.VerifyAsync(sourcePath, temporary, verifyHash, token).ConfigureAwait(false))
                 throw new InvalidDataException(ErrorCodeCatalog.HashMismatch);
+            var verifiedModifiedUtc = File.GetLastWriteTimeUtc(temporary);
             var hash = await verification.ComputeSha256Async(temporary, token).ConfigureAwait(false);
             if (string.IsNullOrEmpty(hash)) throw new InvalidDataException(ErrorCodeCatalog.HashMismatch);
             if (!string.IsNullOrEmpty(expectedHash) && !string.Equals(hash, expectedHash, StringComparison.OrdinalIgnoreCase))
                 throw new IOException(ErrorCodeCatalog.SourceChanged);
             if (observe is not null) await observe(temporary, null, null, hash, "Verified").ConfigureAwait(false);
             token.ThrowIfCancellationRequested();
-            File.Move(temporary, destinationPath, overwrite: false);
+            if (ownership?.Invoke() is { } evidence)
+                await evidence.PublishAsync(destinationPath, hash, verifiedModifiedUtc, token).ConfigureAwait(false);
+            else File.Move(temporary, destinationPath, overwrite: false);
             owned = false;
             return hash;
         }

@@ -153,6 +153,123 @@ public sealed class FilePublicationSafetyTests
     }
 
     [TestMethod]
+    [DataRow("identical-foreign")]
+    [DataRow("different-foreign")]
+    [DataRow("in-place")]
+    [DataRow("same-bytes-in-place")]
+    public async Task MutationAfterFinalPathHash_NeverPublishesOrCreatesUndo(string mutation)
+    {
+        var plan = await Plan(FileOperationType.Copy);
+        var item = plan.Items[0] with { OptionalSourceHash = await _verification.ComputeSha256Async(plan.Items[0].SourcePath) };
+        string? temporary = null;
+        var probe = new OnHash(_verification, path =>
+        {
+            if (!path.EndsWith(".tmp", StringComparison.Ordinal)) return;
+            temporary = path;
+            if (mutation.EndsWith("foreign", StringComparison.Ordinal))
+            {
+                File.Move(path, path + ".original");
+                File.WriteAllBytes(path, mutation == "identical-foreign" ? Content : [1, 2, 3, 4, 5]);
+            }
+            else
+            {
+                var previous = File.GetLastWriteTimeUtc(path);
+                File.WriteAllBytes(path, mutation == "same-bytes-in-place" ? Content : [1, 2, 3, 4, 5]);
+                File.SetLastWriteTimeUtc(path, previous.AddSeconds(2));
+            }
+        });
+        var result = await new FileOperationExecutor(new FileOperationValidator(), probe, _journal, _db).ExecuteAsync(plan with { Items = [item] });
+        Assert.IsNotNull(temporary);
+        Assert.AreEqual(0, result.Summary.Succeeded);
+        Assert.AreEqual(1, result.Summary.Failed);
+        Assert.IsFalse(File.Exists(item.DestinationPath));
+        Assert.IsEmpty(await _journal.ListAsync(plan.TaskId));
+        CollectionAssert.AreEqual(Content, File.ReadAllBytes(item.SourcePath));
+        if (mutation.EndsWith("foreign", StringComparison.Ordinal))
+        {
+            CollectionAssert.AreEqual(mutation == "identical-foreign" ? Content : new byte[] { 1, 2, 3, 4, 5 }, File.ReadAllBytes(temporary));
+            CollectionAssert.AreEqual(Content, File.ReadAllBytes(temporary + ".original"));
+        }
+    }
+
+    [TestMethod]
+    public async Task RemovedRequiredOwnershipStamp_AfterHashFailsClosed()
+    {
+        var plan = await Plan(FileOperationType.Copy);
+        var item = plan.Items[0] with { OptionalSourceHash = await _verification.ComputeSha256Async(plan.Items[0].SourcePath) };
+        var probe = new OnHash(_verification, path =>
+        {
+            if (!path.EndsWith(".tmp", StringComparison.Ordinal)) return;
+            File.Delete(path + ":guangjing-publication-v1");
+        });
+        // A removed required stamp must fail closed rather than pretending the
+        // volume did not support it. Genuine unsupported-ADS stamps are optional.
+        var result = await new FileOperationExecutor(new FileOperationValidator(), probe, _journal, _db).ExecuteAsync(plan with { Items = [item] });
+        Assert.AreEqual(0, result.Summary.Succeeded);
+        Assert.IsFalse(File.Exists(item.DestinationPath));
+        Assert.IsEmpty(await _journal.ListAsync(plan.TaskId));
+    }
+
+    [TestMethod]
+    public async Task UnsupportedAdsCapability_LiveHandlePublicationStillWorksWithoutClaimingRecoveryOwnership()
+    {
+        var plan = await Plan(FileOperationType.Copy);
+        var item = plan.Items[0] with { OptionalSourceHash = await _verification.ComputeSha256Async(plan.Items[0].SourcePath) };
+        string? temporary = null;
+        // Keep the stamped file away from cleanup without modifying product hooks.
+        var retained = _temp.Combine("out/retained.tmp");
+        var capture = new OnHash(_verification, path =>
+        {
+            if (!path.EndsWith(".tmp", StringComparison.Ordinal)) return;
+            temporary = path;
+            File.Move(path, retained);
+            throw new InvalidDataException("Isolated capability fixture");
+        });
+        await new FileOperationExecutor(new FileOperationValidator(), capture, _journal, _db).ExecuteAsync(plan with { Items = [item] });
+        Assert.IsNotNull(temporary);
+        File.Move(retained, temporary);
+        File.Delete(temporary + ":guangjing-publication-v1");
+        string json;
+        await using (var connection = await _db.OpenConnectionAsync())
+        {
+            await using var query = connection.CreateCommand();
+            query.CommandText = "SELECT Checkpoint FROM TaskSteps WHERE Sequence=-1";
+            json = (string)(await query.ExecuteScalarAsync())!;
+        }
+        var payload = System.Text.Json.Nodes.JsonNode.Parse(json)!;
+        payload["HasOwnership"] = false;
+        var type = typeof(FileOperationExecutor).Assembly.GetType("RAWSelectionAssistant.Core.Services.FileOperations.FilePublicationEvidence")!;
+        var evidence = System.Text.Json.JsonSerializer.Deserialize(payload.ToJsonString(), type)!;
+        var method = type.GetMethod("PublishAsync", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!;
+        await (Task)method.Invoke(evidence, [item.DestinationPath, item.OptionalSourceHash!, File.GetLastWriteTimeUtc(temporary), CancellationToken.None])!;
+        CollectionAssert.AreEqual(Content, File.ReadAllBytes(item.DestinationPath));
+        Assert.IsFalse(File.Exists(temporary));
+        Assert.IsEmpty(await _journal.ListAsync(plan.TaskId));
+    }
+
+    [TestMethod]
+    public async Task MalformedOwnedUndoJson_IsRejectedAndOtherEntriesStillUndo()
+    {
+        var plan = await Plan(FileOperationType.Copy);
+        var items = new List<FileOperationItem>();
+        foreach (var item in plan.Items) items.Add(item with { OptionalSourceHash = await _verification.ComputeSha256Async(item.SourcePath) });
+        var execution = await VerifiedExecutor().ExecuteAsync(plan with { Items = items });
+        Assert.AreEqual(2, execution.Summary.Succeeded, System.Text.Json.JsonSerializer.Serialize(execution.Items));
+        await using (var connection = await _db.OpenConnectionAsync(write: true))
+        {
+            await using var command = connection.CreateCommand();
+            command.CommandText = "UPDATE UndoJournals SET Preconditions='publication-owner:v1:{broken' WHERE Sequence=1";
+            await command.ExecuteNonQueryAsync();
+        }
+        var result = await new UndoJournalService(_journal, _verification).UndoAsync(plan.TaskId);
+        Assert.AreEqual(1, result.Succeeded, System.Text.Json.JsonSerializer.Serialize(result));
+        Assert.AreEqual(1, result.WaitingForAttention);
+        Assert.IsTrue(File.Exists(items[1].DestinationPath));
+        Assert.IsFalse(File.Exists(items[0].DestinationPath));
+        CollectionAssert.AreEqual(new byte[] { 99 }, File.ReadAllBytes(items[1].SourcePath));
+    }
+
+    [TestMethod]
     public async Task CancelRestoringMoveCanRetryWithoutAConflictOrPartialOriginal()
     {
         var plan = await Plan(FileOperationType.Move);
@@ -172,6 +289,17 @@ public sealed class FilePublicationSafetyTests
     }
 
     private FileOperationExecutor VerifiedExecutor() => new(new FileOperationValidator(), _verification, _journal, _db);
+
+    private sealed class OnHash(IFileVerificationService inner, Action<string> afterHash) : IFileVerificationService
+    {
+        public async Task<string?> ComputeSha256Async(string path, CancellationToken token = default)
+        {
+            var result = await inner.ComputeSha256Async(path, token);
+            afterHash(path);
+            return result;
+        }
+        public Task<bool> VerifyAsync(string a, string b, bool hash, CancellationToken token = default) => inner.VerifyAsync(a, b, hash, token);
+    }
 
     private sealed class OnVerify(IFileVerificationService inner, Action onVerify) : IFileVerificationService
     {

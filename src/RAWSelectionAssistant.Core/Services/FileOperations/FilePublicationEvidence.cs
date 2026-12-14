@@ -100,7 +100,9 @@ internal sealed record FilePublicationEvidence(Guid TaskId, Guid PlanId, Guid It
     // window between ownership/hash validation and deletion.
     internal static bool DeleteOwned(UndoJournalEntry entry)
     {
-        var evidence = JsonSerializer.Deserialize<FilePublicationEvidence>(entry.Preconditions[UndoPrefix.Length..]);
+        FilePublicationEvidence? evidence;
+        try { evidence = JsonSerializer.Deserialize<FilePublicationEvidence>(entry.Preconditions[UndoPrefix.Length..]); }
+        catch (JsonException) { return false; }
         if (evidence is null || evidence.TaskId != entry.TaskId || evidence.Sequence != entry.Sequence ||
             evidence.Destination != entry.DestinationPath || evidence.Hash != entry.ExpectedCurrentHash || evidence.Size != entry.ExpectedCurrentSize) return false;
         using var handle = CreateFile(entry.DestinationPath, 0x80010000, 1, IntPtr.Zero, 3, 0, IntPtr.Zero);
@@ -113,9 +115,50 @@ internal sealed record FilePublicationEvidence(Guid TaskId, Guid PlanId, Guid It
         return true;
     }
 
+    internal async Task PublishAsync(string destination, string expectedHash, DateTime verifiedModifiedUtc, CancellationToken token)
+    {
+        // FILE_RENAME_INFO on Windows x64: BOOLEAN/flags at 0, HANDLE at 8,
+        // DWORD length at 16, UTF-16 filename at 20. ReplaceIfExists remains FALSE.
+        if (!OperatingSystem.IsWindows() || IntPtr.Size != 8 || FileId is null)
+            throw new IOException("文件系统无法提供安全发布所需的身份或句柄支持。");
+        using var handle = CreateFile(Temporary, 0x80010000, 1, IntPtr.Zero, 3, 0, IntPtr.Zero);
+        if (handle.IsInvalid) throw new IOException("无法锁定待发布的任务文件。", Marshal.GetLastWin32Error());
+        if (Identity(handle) != FileId || HasOwnership && !Owns(Temporary, handle))
+            throw new IOException("待发布文件的任务归属已变化。");
+        using var input = new FileStream(handle, FileAccess.Read);
+        if (input.Length != Size || File.GetLastWriteTimeUtc(handle) != verifiedModifiedUtc ||
+            Convert.ToHexString(await SHA256.HashDataAsync(input, token).ConfigureAwait(false)) != expectedHash)
+            throw new InvalidDataException("待发布文件内容已变化。");
+        // The same handle denies writes and replacement throughout the final hash
+        // and rename. ADS is optional for this live attempt; stable file ID is not.
+        token.ThrowIfCancellationRequested();
+        using var parent = CreateFile(Path.GetDirectoryName(Path.GetFullPath(destination))!, 0, 3,
+            IntPtr.Zero, 3, 0x02000000, IntPtr.Zero);
+        var canonical = new System.Text.StringBuilder(32768);
+        if (parent.IsInvalid || GetFinalPathNameByHandle(parent, canonical, (uint)canonical.Capacity, 0) is 0 or >= 32768)
+            throw new IOException("无法解析安全发布的目标目录身份。");
+        var filename = System.Text.Encoding.Unicode.GetBytes(canonical.ToString().TrimEnd('\\') + "\\" + Path.GetFileName(destination));
+        var length = checked(24 + filename.Length);
+        var info = Marshal.AllocHGlobal(length);
+        try
+        {
+            Marshal.Copy(new byte[length], 0, info, length);
+            Marshal.WriteInt32(info, 16, filename.Length);
+            Marshal.Copy(filename, 0, IntPtr.Add(info, 20), filename.Length);
+            if (!SetRenameInformation(handle, 3, info, (uint)length))
+                throw new IOException("无法无覆盖发布已核验的任务文件。Win32=" + Marshal.GetLastWin32Error());
+        }
+        finally { Marshal.FreeHGlobal(info); }
+    }
+
     [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
     private static extern SafeFileHandle CreateFile(string path, uint access, uint share, IntPtr security, uint creation, uint flags, IntPtr template);
     [DllImport("kernel32.dll", SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]
     private static extern bool SetFileInformationByHandle(SafeFileHandle file, int infoClass, [MarshalAs(UnmanagedType.U1)] ref bool info, uint size);
+    [DllImport("kernel32.dll", EntryPoint = "SetFileInformationByHandle", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool SetRenameInformation(SafeFileHandle file, int infoClass, IntPtr info, uint size);
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+    private static extern uint GetFinalPathNameByHandle(SafeFileHandle file, System.Text.StringBuilder path, uint length, uint flags);
 }
