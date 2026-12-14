@@ -1,0 +1,128 @@
+{
+  "sourceCommit": "117c79ce34c0bf00c3658062fb7b71abf80da38b",
+  "manifestSha256": "0da2b7cb6cb1c618e4192e52a15b5fcf8448ba47bff8bbe76e0ed732cb054d24",
+  "clock": "QPC to retained WPF drawing; not display scanout",
+  "status": "PASS",
+  "receipt": {
+    "case": "stress-arrows-final01",
+    "processes": {
+      "fresh": {
+        "exitCode": 0,
+        "guardStop": false,
+        "guardSamples": 745,
+        "privatePeakMiB": 781.48,
+        "osWorkingPeakMiB": 818.67,
+        "totalMs": 46767.2643,
+        "closeWithControlLookupMs": 2843.837599999999,
+        "launchSHA256": "cb6ba4a34680af20bebae5c3089bc4b35a24fec038ce3537a01901d9f082b5c6",
+        "resources": {
+          "samples": 311,
+          "lastSec": 46.686,
+          "privateMiBMedian": 294.51,
+          "privateMiBPeak": 781.48,
+          "workingMiBPeak": 818.67,
+          "cpuSeconds": 37.0,
+          "readMiB": 140.83,
+          "writeMiB": 3.43,
+          "firstUiInventoryMs": 3426.4
+        }
+      },
+      "arrows": {
+        "exitCode": 0,
+        "guardStop": false,
+        "guardSamples": 506,
+        "privatePeakMiB": 965.41,
+        "osWorkingPeakMiB": 986.96,
+        "totalMs": 31824.0881,
+        "closeWithControlLookupMs": 2687.0054999999993,
+        "launchSHA256": "30a674bc7b8cfc584bf96230738b1349070e591652fd3242c562ad6ea1aa2f64",
+        "resources": {
+          "samples": 212,
+          "lastSec": 31.817,
+          "privateMiBMedian": 742.84,
+          "privateMiBPeak": 965.41,
+          "workingMiBPeak": 986.73,
+          "cpuSeconds": 29.0156,
+          "readMiB": 563.39,
+          "writeMiB": 1.28
+        }
+      }
+    },
+    "systemGpu": {
+      "samples": 79,
+      "percentMedian": 0,
+      "percentMax": 25,
+      "vramMiBMax": 2975
+    },
+    "ratingFilter": {
+      "visible": true,
+      "onlyFive": "B",
+      "count": 1,
+      "cleared": 2
+    },
+    "rawHashesUnchanged": true,
+    "drawingLogSHA256": "7318795c5b3e6d234545f930683f9d49c9ea54653ca31630f8b4fce584c8554c",
+    "switch": {
+      "stage": "arrows",
+      "actions": 32,
+      "postedMs": 4135.3044,
+      "sameLastFrame": true,
+      "controlActionMs": {
+        "n": 32,
+        "median": 47.055,
+        "p95": 47.609,
+        "maximum": 48.004
+      },
+      "observedTargets": "ABABABABABABABABABABABABABABABAB",
+      "status": "PASS",
+      "distinctProbes": true,
+      "displayCount": 32,
+      "inputToDrawingMs": [
+        94.9663,
+        80.5089,
+        63.7601,
+        77.2395,
+        64.4536,
+        68.1777,
+        70.8427,
+        59.2803,
+        67.9483,
+        72.9971,
+        73.926,
+        61.1147,
+        61.3875,
+        58.9061,
+        66.3459,
+        65.9324,
+        54.1566,
+        65.804,
+        59.7749,
+        67.0887,
+        54.2249,
+        71.075,
+        56.2891,
+        64.4406,
+        65.7478,
+        55.9084,
+        62.412,
+        55.9043,
+        69.7904,
+        54.5641,
+        60.4166,
+        54.2613
+      ],
+      "latencyMs": {
+        "n": 32,
+        "median": 64.447,
+        "p95": 80.509,
+        "maximum": 94.966
+      },
+      "spacingMs": {
+        "n": 31,
+        "median": 125.407,
+        "p95": 126.979,
+        "maximum": 251.753
+      }
+    }
+  }
+}

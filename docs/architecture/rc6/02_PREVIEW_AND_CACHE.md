@@ -79,3 +79,9 @@ Python 需要 psutil；可在独立目录安装后以 PYTHONPATH 指向它。run
 具体行为：`PreviewLoadThread`分Fast/FastButLarge/HighQuality请求，`createLoadingDescription`在启用受管预览时把显示ICC或sRGB写入post-processing描述；不是简单按文件路径合并不同色彩预览。`LoadingCache`使用独立`QCache<QString,DImg/QImage/QPixmap>`，图像缓存按物理内存6%并限制100–1024MiB初始化，图像成本检查使用`DImg.memorySize()/1024`，缩略图另按数量配置；同时按cache key登记/取得在途`LoadingProcess`。`ManagedLoadSaveThread`提供移除旧请求、前插/后插和预载策略，前台任务可停止并推迟预载任务；不能把只改队列顺序等同GPU提速。
 
 这些入口支持本轮“多级缓存、区分完整请求身份、共享在途工作、前景优先/后台预取”架构研究，但未运行digiKam本身或做同RAW数值/性能比较，也没有移植其GPL代码。所读预览、cache、调度源码均标明 `GPL-2.0-or-later`；根COPYING指向 `LICENSES/GPL-2.0-or-later.txt`，许可证文本实际读取并留摘要。光镜现有处理版本和像素算法仍不因此变化；前面旧GitHub镜像的陈旧性限制继续保留。
+
+## 第四包独占复验（117c79ce，另列新成绩）
+
+第四包 `117c79ce34c0bf00c3658062fb7b71abf80da38b` 在同源DPI全量结束且其它自有UI/testhost/GPU专项停止后，串行复验原32键和曝光完整链及3工具。原32 **32/32严格PASS**，输入间隔中位125.407ms，输入至保留绘图P50/P95 **64.447/80.509ms**、最大94.966ms；原件、末帧及逐键归属正确。原曝光完整链PASS，首变97.927/246.879ms、松手265.747/624.784ms，保存和两次重开一致。三工具各3drag最终帧、保存重开正确，全部保留2GiB守卫。
+
+第四包资料见 [03第四包附录](03_DARKROOM_PERFORMANCE.md)和 [第四包原32回执](evidence/interaction/release04/arrows-final01.json)。前三包历史（含第三包独占58.316/70.735ms）与全部失败不改，不能将其标为第四包。高光去重探针每次仅变化一次，阴影也有等待，不据32键PASS宣称所有调色工具流畅。
