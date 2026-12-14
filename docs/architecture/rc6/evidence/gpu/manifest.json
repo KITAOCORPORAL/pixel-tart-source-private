@@ -1,0 +1,51 @@
+{
+  "files": [
+    {
+      "file": "bindings.json",
+      "sha256": "29f609ce1d4aca892d151ae4e9bb016e37b90712e3e5123be2db809d29c279da",
+      "bytes": 1809
+    },
+    {
+      "file": "full03.json",
+      "sha256": "e0be321162f5b23d48c75f0215e568a981f918f5e02cbefcc1787a0cca47f73b",
+      "bytes": 4400
+    },
+    {
+      "file": "GpuProbe.csproj",
+      "sha256": "b6d1834074a79c4dd8ff5a47f6826801fd9a8360e230d2e827f3bf404955143e",
+      "bytes": 959
+    },
+    {
+      "file": "Program.cs",
+      "sha256": "a38f15979da0feaac956dea32327d49d59e823eeb733cd733557c12be8cd98aa",
+      "bytes": 16046
+    },
+    {
+      "file": "resources02.json",
+      "sha256": "2867ff73ecbf4ef941cf914bb239c9538e1ab1e6c7fc8cf53b01deb96ccf5cd5",
+      "bytes": 14546
+    },
+    {
+      "file": "results01.json",
+      "sha256": "69f0a63a7630fe4d3492a71990aadecd3695368b07ac1f337c24f29d4e4f3ce8",
+      "bytes": 42145
+    },
+    {
+      "file": "results02.json",
+      "sha256": "2bc8e330bf2dacd4edcf0e9fe62e88c3839f1650dde2c3e85cb683d05680e86d",
+      "bytes": 42130
+    },
+    {
+      "file": "stream04.json",
+      "sha256": "175fc14231fcea6aa212544a8f3ab980045fcf64f800b486b5c3b2fe0e27aaf9",
+      "bytes": 3664
+    },
+    {
+      "file": "summary.json",
+      "sha256": "f3a4beee10541de70f8e10e5c134f42864c71270fe44dde3c474dcde0cc6b24a",
+      "bytes": 3467
+    }
+  ],
+  "full03ResourceVerdict": "FAIL; original numeric status PASS preserved",
+  "full04ResourceVerdict": "PASS; no forced GC; all pixels compared; per-band percentile maxima are conservative bounds"
+}

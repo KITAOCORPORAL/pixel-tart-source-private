@@ -1,0 +1,49 @@
+{
+  "product": "c74f684ea7e12d37907f2731048045b07917e66d",
+  "sourceBindings": [
+    {
+      "path": "src/PixelTart.MatchV4.Dx12/Dx12ColorMatchComputeBackend.cs",
+      "sha256": "1b65afea4293442f00eeacab3d6c19df358d094cb41e9a5618d48433c1d04291"
+    },
+    {
+      "path": "src/RAWSelectionAssistant.Core/Services/Projects/MatchV4ProductSession.cs",
+      "sha256": "68e510caadca3058ce7dbebcdc0f368fb2249329c04fc8b6852e11ab8cd7b2d7"
+    },
+    {
+      "path": "src/RAWSelectionAssistant.Core/Services/Projects/MatchV4PixelExecutor.cs",
+      "sha256": "90f66d081b78ae157625555d4edcc3b5f45b79de8da66751e7adb31496f4b02f"
+    },
+    {
+      "path": "src/RAWSelectionAssistant/Services/MatchV4BackendResolver.cs",
+      "sha256": "3b9cbd16edf1be958e13cc8ceec31a9d6a49f181a0d3e2859db00b38d02cb299"
+    },
+    {
+      "path": "tools/MatchV4NumericalClosure/ClosureMetrics.cs",
+      "sha256": "2759bc838b09b88480c854313fb9b96b1795ef41fab5b839c1f5e4ba0f53d9c3"
+    }
+  ],
+  "computeSharpResearch": {
+    "repo": "Sergio0694/ComputeSharp",
+    "sha": "40dbe40de0b1eafb570e2af43f78bcdbffdcc00a",
+    "branch": "main",
+    "pushed": "2026-12-03T20:55:36Z",
+    "license": "MIT",
+    "archived": false
+  },
+  "researchFiles": [
+    {
+      "file": "BufferExtensions.cs",
+      "sha256": "b1dfb787a1ca6b5a4887b6dc2307226429997ccfb74c352172e7be1b48781578"
+    },
+    {
+      "file": "GraphicsDevice.cs",
+      "sha256": "0e7792fd69823b31da8cd70f1b85ab8230a088f1b31becc15231d4c153c7a90f"
+    },
+    {
+      "file": "LICENSE",
+      "sha256": "4d891651f349b7048416511c89f43810c91203b1e0b6061f671daddaadfb55f1"
+    }
+  ],
+  "actualPackageVersion": "3.2.0",
+  "scope": "Current source review latest pinned upstream; runtime uses existing package version, no package upgrade"
+}

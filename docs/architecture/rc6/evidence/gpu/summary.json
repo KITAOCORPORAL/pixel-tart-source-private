@@ -1,0 +1,93 @@
+{
+  "runs": [
+    {
+      "run": "01",
+      "sha256": "69f0a63a7630fe4d3492a71990aadecd3695368b07ac1f337c24f29d4e4f3ce8",
+      "status": "PASS",
+      "summary": [
+        {
+          "edge": 320,
+          "warmPixelCpuMedianMs": 42.459,
+          "warmPixelGpuMedianMs": 7.7299,
+          "warmUploadMedianMs": 2.4501,
+          "warmClassificationMedianMs": 2.8829,
+          "warmComputeMedianMs": 0.2823,
+          "warmReadbackMedianMs": 0.7948,
+          "sessionThroughBitmapCpuMedianMs": 58.60375,
+          "sessionThroughBitmapGpuMedianMs": 23.3335,
+          "maxChannelError": 3.2782554626464844E-06
+        },
+        {
+          "edge": 800,
+          "warmPixelCpuMedianMs": 250.8103,
+          "warmPixelGpuMedianMs": 33.0719,
+          "warmUploadMedianMs": 9.5818,
+          "warmClassificationMedianMs": 14.3788,
+          "warmComputeMedianMs": 0.9472,
+          "warmReadbackMedianMs": 3.0063,
+          "sessionThroughBitmapCpuMedianMs": 296.00350000000003,
+          "sessionThroughBitmapGpuMedianMs": 80.1517,
+          "maxChannelError": 2.991408109664917E-06
+        },
+        {
+          "edge": 1600,
+          "warmPixelCpuMedianMs": 1005.7781,
+          "warmPixelGpuMedianMs": 124.1306,
+          "warmUploadMedianMs": 30.9849,
+          "warmClassificationMedianMs": 57.5248,
+          "warmComputeMedianMs": 2.7758,
+          "warmReadbackMedianMs": 9.7332,
+          "sessionThroughBitmapCpuMedianMs": 1148.6448500000001,
+          "sessionThroughBitmapGpuMedianMs": 268.42295,
+          "maxChannelError": 3.3117830753326416E-06
+        }
+      ]
+    },
+    {
+      "run": "02",
+      "sha256": "2bc8e330bf2dacd4edcf0e9fe62e88c3839f1650dde2c3e85cb683d05680e86d",
+      "status": "PASS",
+      "summary": [
+        {
+          "edge": 320,
+          "warmPixelCpuMedianMs": 42.0492,
+          "warmPixelGpuMedianMs": 7.486,
+          "warmUploadMedianMs": 2.3013,
+          "warmClassificationMedianMs": 3.134,
+          "warmComputeMedianMs": 0.2477,
+          "warmReadbackMedianMs": 0.6956,
+          "sessionThroughBitmapCpuMedianMs": 59.613749999999996,
+          "sessionThroughBitmapGpuMedianMs": 23.95275,
+          "maxChannelError": 3.2782554626464844E-06
+        },
+        {
+          "edge": 800,
+          "warmPixelCpuMedianMs": 257.5986,
+          "warmPixelGpuMedianMs": 35.4511,
+          "warmUploadMedianMs": 9.5642,
+          "warmClassificationMedianMs": 17.1113,
+          "warmComputeMedianMs": 0.8936,
+          "warmReadbackMedianMs": 3.1762,
+          "sessionThroughBitmapCpuMedianMs": 308.5452,
+          "sessionThroughBitmapGpuMedianMs": 84.1411,
+          "maxChannelError": 2.991408109664917E-06
+        },
+        {
+          "edge": 1600,
+          "warmPixelCpuMedianMs": 1050.7677,
+          "warmPixelGpuMedianMs": 130.218,
+          "warmUploadMedianMs": 31.4896,
+          "warmClassificationMedianMs": 62.2209,
+          "warmComputeMedianMs": 2.7248,
+          "warmReadbackMedianMs": 10.3328,
+          "sessionThroughBitmapCpuMedianMs": 1177.4477,
+          "sessionThroughBitmapGpuMedianMs": 276.2117,
+          "maxChannelError": 3.3117830753326416E-06
+        }
+      ]
+    }
+  ],
+  "driver": "610.88",
+  "gpu": "RTX5060Ti",
+  "scope": "Five warm kernel repeats; four product session repeats; median middle-pair for four, warm excludes first pixel loop only. No display frame endpoint."
+}

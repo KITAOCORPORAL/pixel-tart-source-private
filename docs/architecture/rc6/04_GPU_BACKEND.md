@@ -1,0 +1,109 @@
+# RC6 GPU 后端与 RTX 5060 Ti 实测
+
+日期 2026-12-14；正式冻结源 `c74f684ea7e12d37907f2731048045b07917e66d`。本专项没有更换 GPU 算法、包版本、处理版本或默认 Stable 引擎。实测由独立进程调用真实产品装配、RAW 解码、Match V4 会话、ComputeSharp DX12 和既有编码器。
+
+## 摄影师可理解的结果
+
+RTX 5060 Ti 上，**Match V4 Beta 参考仿色**的同图同变换计算确实得到加速。800 边长预览，从同一冻结输入开始计算到 WPF 位图准备好，中位约 **296 → 80 ms**；1600 边长约 **1149 → 268 ms**。另一进程重跑为 **309 → 84 ms**、**1177 → 276 ms**。这不是全部暗室滑杆性能，也不是屏幕真正画出来的耗时；本测试未提交 Dispatcher 或采样显示器。
+
+第一张 320 预览的 GPU 冷处理 **51.14 ms**，CPU **41.38 ms**，GPU 此次较慢；设备创建和自检另花 **499.76 ms**。后续预热计算才受益。不能只报着色器毫秒或把 WPF 显示加速当作整条色彩计算 GPU 化。
+
+## 实际调用范围
+
+| 计算 | 正式路径与当前实际后端 |
+|---|---|
+| RAW 解码/嵌入预览 | Sdcb.LibRaw/native/既有 Sony 解码分支，CPU；本轮没有 GPU RAW 解码 |
+| Stable 仿色、曝光/色温、曲线、肤色、蒙版、DAG | 既有 C# CPU/并行 CPU 路径；Graph2 分支结构不代表 GPU 图调度 |
+| WPF 图片合成/控件 | WPF 显示加速由系统渲染层承担，不能算 Match 算法在 GPU 上 |
+| Match V4 Beta 分析 | `MatchV4BackendResolver` 注入 `Dx12ColorMatchComputeBackend`：pairwise kernel GPU，保护与 Sinkhorn 等仍有 CPU 部分 |
+| Match V4 Beta 像素变换 | 真 DX12 `PixelTransformShader`，上传 RGB/CPU 保护分类、分瓦片、读回后才生成位图 |
+| 高精度导出 | 适用冻结 RAW 的 V4 路由可执行同变换后编码；普通 RAW/ICC/其他图仍走各自既有 CPU 路径 |
+| Core `GpuColorMatchComputeBackend` / `GpuCapabilityDetector` | 未注入平台后端时不可用占位，不代表 GPU 成功；App 的正式装配使用真实 DX12 resolver |
+| 三线性工作空间与 ACES/PV7 | 有 CPU 数学/研究调用，未形成三空间 GPU 全管线；PV7 仍研究关闭 |
+
+产品入口沿用普通暗室“帮助与诊断 → 旧版工作区 → 高级 → 匹配引擎 → Match V4 Beta”，Auto/Cpu 显式选择。需要冻结高精度 RAW、参考及受支持的调整栈；普通默认仍 Stable。`SupportsExperimentalV4Stack` 拒绝不支持的组合，保留上张有效预览，不能据 Beta 可执行宣称完整节点图 GPU 支持。
+
+本轮专项还发现 `TetherReferenceModeViewModel` 的 V4 临时结果转显示位图后未 Dispose。已由预览改动精确补齐 `using var matchedPixels = result.Pixels`，冻结源和其他持有者不受影响。没有借强制 GC 掩盖生命周期。
+
+## 输入、方法与门槛
+
+- 目标为 RC5 已授权 Sony ARW B，SHA-256 `5f1f9b5b7899d983042ca038e7718b4ef6bb9d0f54ce05c15b66bf86316c02dd`；参考为 A，独立内容。只读原件，实验输出全部隔离。原片、TIFF、路径和照片像素未提交；输出只有指标/哈希。
+- 目标正式解码 **4608×3072**、RGB float32 来自真实 RGB16、encoded sRGB、方向 1，单幅 float 缓冲 **162 MiB**。用产品 `PreviewMaster` 生成 320/800/1600 输入，同一尺寸 CPU/GPU 使用同一份浮点输入。
+- `MaximumRepresentativeSamples=256`、`SinkhornIterations=24`、`TileSize=512`、强度 .72、keep luminance=false，其余保护参数相同。同一冻结分析/变换供 CPU/Auto 执行。分析为 GPU，无回退；首轮源解码 1500 ms、参考解码 624 ms、分析 77 ms，单独记录，不塞进预热像素表。
+- 每尺寸 6 对交替 CPU/GPU，第 0 对冷启动保留，后 5 对给中位；产品会话每模式 4 次，中位取中间两项均值。第二次独立进程完整复验，没有混并两轮样本。
+- 原 `ClosureMetrics.Compare` 门槛不变：mean≤1e−5、P95≤3e−5、P99≤5e−5、max≤1e−4、非有限值 0。三种模拟故障则要求与 CPU 逐位相同。
+- GPU 子阶段来自既有 backend host stopwatch，不是 GPU timestamp queries。`device.For`/`CopyTo` 的驱动同步可能把等待分布到调用阶段；着色器“compute”不能脱离整段 wall time解释。
+
+## 两轮预览结果
+
+首轮预热像素 wall time，包括分类、上传、计算、读回及瓦片拼接；第二轮独立结果见括号。单位 ms。
+
+| 边长/实际尺寸 | CPU | GPU | CPU分类 | 上传 | compute 调用 | 读回 | 瓦片 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 320 / 320×213 | 42.46（42.05） | 7.73（7.49） | 2.88 | 2.45 | .28 | .79 | 1 |
+| 800 / 800×533 | 250.81（257.60） | 33.07（35.45） | 14.38 | 9.58 | .95 | 3.01 | 4 |
+| 1600 / 1600×1067 | 1005.78（1050.77） | 124.13（130.22） | 57.52 | 30.98 | 2.78 | 9.73 | 12 |
+
+每列各取中位，不能直接相加还原总中位。GPU 最大浮点通道差三尺寸分别 3.2783e−6、2.9914e−6、3.3118e−6；所有预览门槛 PASS、非有限 0。CPU/GPU 不是逐位相同，不能写成无误差。
+
+产品会话会重新完整 SHA 核验原 RAW，随后 CPU/GPU 处理、RGB24 显示适配和 `BitmapSource.Create`/Freeze；完整到位图的中位：
+
+| 边长 | 首轮 CPU→Auto | 第二轮 CPU→Auto |
+|---|---:|---:|
+| 320 | 58.60→23.33 | 59.61→23.95 |
+| 800 | 296.00→80.15 | 308.55→84.14 |
+| 1600 | 1148.64→268.42 | 1177.45→276.21 |
+
+其中 1600 Auto 的显示适配和 WPF 位图阶段约 132–141 ms，已接近/超过 GPU 处理段；这解释了不能按纯 shader 比率宣称用户能快数百倍。真正 Dispatcher 提交、WPF 绘制、屏幕首光 UNVERIFIED。
+
+## 全幅与 TIFF16
+
+原 `full03` 两对全幅 CPU/GPU 为 9328/1044 ms、8449/920 ms。最大浮点差 **7.2345e−6**、mean **8.5512e−8**、P95 **2.6822e−7**、P99 **4.1723e−7**，两轮输出各自 hash 稳定。编码/读回 TIFF16：98.3282% 像素完全相同，全部像素最大差≤1码，方向同；两侧 ICC 为空且相同，这不证明通用 ICC 转换。
+
+**full03 的资源验收 FAIL。** 探针同时保留双输出、整图误差数组和两份 TIFF 完整读回，私有峰 **2.356 GiB**、工作集峰 **2.233 GiB**，超过保留的 2 GiB 回归标准。原始 JSON 的 `status:PASS` 只来自当时数值检查，不能据此把整体列为 PASS；`resources.twoGiBGuardRespected:false` 与原回执一起保留。
+
+独立新进程 `stream04` 只优化验收器内存：逐 32 行调用同一个 ClosureMetrics，取各带 P95/P99 的最大值作为更保守上界，仍检每个像素；编码后及时释放两幅输出；`TiffStreamValidator` 完整逐行读回比较所有 RGB16、同样≤1码门槛，文件哈希也流式。**不修改产品、不用强制 GC、不减少像素。** 重新完整执行同一 4608×3072 输入，CPU **8389.79 ms**、GPU **1004.75 ms**；CPU/GPU TIFF SHA 与 full03 一致，所有像素指标与原结果相同，P95/P99 上界更严格且通过。私有峰 **1.082 GiB**、工作集峰 **1.067 GiB**，2 GiB 保护 PASS。这个结果证明验收器改动减少了副本，不能声称整个应用所有大图已受控。
+
+[预览第一轮](evidence/gpu/results01.json) · [第二轮](evidence/gpu/results02.json) · [汇总](evidence/gpu/summary.json) · [full03 原资源超限](evidence/gpu/full03.json) · [stream04 完整复验](evidence/gpu/stream04.json)
+
+## 取消、故障与工作空间
+
+PASS：两轮产品会话预取消均传播 `OperationCanceledException`；CPU约 .65–.70 ms、Auto约 .16 ms。真实 GPU 全图瓦片执行开始后取消，观察到异常约 1.00–1.01 ms，未向调用方发布完整结果。这是在 host tile 边界观察，不是 GPU kernel 抢占延迟或 UI 响应。
+
+PASS：在既有 `IMatchV4PixelBackend` 测试缝注入不可用、派发异常、分配异常，实际原因分别 BackendUnavailable/ExecutionFailure/OutOfMemory；三次回 CPU、输出逐位相同、变换/处理代次保持；不可用未派发，其余一次。未模拟真实驱动重置或人为耗尽显存，不能把注入等同硬件故障实机。
+
+| 工作域 | 本轮实际结论 |
+|---|---|
+| encoded sRGB RGB16→float | 上述 GPU 预览、全幅、TIFF16实际 PASS |
+| Linear sRGB | 与冻结 sRGB 主图标签不符，实际进入 GPU 前拒绝；未GPU实现 |
+| Linear ProPhoto D50 / ACEScg | 同样实际拒绝；既有三空间 CPU 数学不是 GPU 实现 |
+| scRGB / Rec.2100 PQ | 同样拒绝；WPF中间格式不能代替 HDR GPU 输出 |
+
+保留原 PV4 线性 ProPhoto D65→显示映射与受管文档 ProPhoto D50 的区别。没有擅自将宽域源贴 sRGB 标签做比较，没有启用研究 PV7。
+
+## 资源与显存预算
+
+RTX 5060 Ti 16311 MiB、驱动 610.88；真实设备创建、自检着色器 PASS。backend 报告 ULTRA/1024 边预算，但本测显式 512，实际每张最多一瓦片在 GPU 上执行；`ParallelTiles=4` 是预算字段，不能当作此实现实际4路并发。512² 的 source RGBf32+分类 int+output RGBf32 理论 **7 MiB**，加中间/驱动/着色器开销另计；全图 float source/output 在 CPU，未整个塞入 VRAM。
+
+预览首轮20ms进程内采样私有峰 **1285.98 MiB**、工作集 **1297.46 MiB**，CPU累计46.48秒；第二轮私有 **1289.48 MiB**、工作集 **1299.62 MiB**、CPU50.50秒。与墙钟不同，CPU并行可超过墙钟。原全幅超限与流式复验如上，均未强制GC。
+
+第二轮另有45条外部按 **PID+创建身份+可执行文件路径** 核对的 Windows GPU counters：专用显存峰 **23.89 MiB**、共享峰 **30.46 MiB**，单引擎瞬时最高 **1%**。读 counters 本身使间隔较长，短 GPU dispatch 可能漏采，不能推断持续占用低或当作功耗积分；没有把整卡其他应用的 4GB 显存归给光镜。[按进程资源原值](evidence/gpu/resources02.json)
+
+GTX1650 本轮不可用，保留旧公司实测为历史，不能当作本机 RC6 回归。该硬件仍应另验设备、tile预算、取消与全部门槛。
+
+## 上游、许可与复跑
+
+开工前实际读取 ComputeSharp 固定 `40dbe40de0b1eafb570e2af43f78bcdbffdcc00a` 的 `GraphicsDevice.cs`、`BufferExtensions.cs` 和 MIT LICENSE，核对默认设备、硬件能力、buffer 传输与生命周期。运行仍用仓库 **ComputeSharp 3.2.0**，没有把 main 升级进产品。[来源与源码绑定](evidence/gpu/bindings.json)。MIT 许可归属义务保持，现有包发布链不变；未移植 darktable/vkdt/RapidRAW GPL/AGPL 算法。
+
+[GpuProbe.csproj](evidence/gpu/GpuProbe.csproj) 复用旧 GpuProbe 产品装配和 ClosureMetrics，新增尺寸/阶段/资源/位图/全幅流式比较。以下为复跑入口：`$source/$reference` 指向上述两份授权不同原件，`$out` 是不存在的新 JSON，输出目录预先建立。不能改传其他私人照片。
+
+```powershell
+dotnet build docs/architecture/rc6/evidence/gpu/GpuProbe.csproj -c RC6Gpu
+$probe='docs/architecture/rc6/evidence/gpu/bin/RC6Gpu/net10.0-windows10.0.19041.0/GpuProbe.dll'
+dotnet $probe $source $reference $out
+# 另一个新JSON/隔离目录运行全幅，保留所有输入和门槛
+dotnet $probe $source $reference $fullOut stream
+```
+
+探针初始缺 `System.IO` 引用编译失败已修正；原 build.log 保留本机。最终构建成功0错、2个既有 Onboarding 未读参数警告。此专项只有 CPU/GPU Match V4 的实际测量，没有把结果扩展成全部暗室计算、全节点或全部色彩空间的 GPU 支持。最终 Release 包运行和屏幕显示需以发行报告为准。
+
