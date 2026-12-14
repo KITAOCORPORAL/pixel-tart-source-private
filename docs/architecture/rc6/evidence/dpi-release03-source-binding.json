@@ -1,0 +1,55 @@
+{
+  "components": [
+    {
+      "name": "KitaoPhotoSelector.UiReview.dll",
+      "sha256": "55B646F2B70D4D8803D86A84FC813D6B1226FAB8C9A8B1F524A06365D7A8AFD5"
+    },
+    {
+      "name": "KitaoPhotoSelector.UiReview.exe",
+      "sha256": "64835DEB5F115EA581A92388331EA29CF4E6C4264952254E2D403C8C1112116D"
+    },
+    {
+      "name": "PixelTart.BrowserCapture.Contracts.dll",
+      "sha256": "790DB15D4F45E1CBAED664C0F680FD67CADE0F6540C8AB5827A42C8AB2D6D899"
+    },
+    {
+      "name": "PixelTart.Kernel.dll",
+      "sha256": "F6C981CB3A43A48C3623BDFEC4B51AB602C988129E805B01D9A2D97BC20871EE"
+    },
+    {
+      "name": "PixelTart.MatchV4.Dx12.dll",
+      "sha256": "C3F4E533E46256BC8A8338374C07ED9639C9D9EA2FA4FB09090287E0459CFF06"
+    },
+    {
+      "name": "PixelTart.Modules.AssetLibrary.dll",
+      "sha256": "C18F7E46B49ED16A07140EC69B429F7DC87A228758A1436D769E9A181F331E81"
+    },
+    {
+      "name": "PixelTart.Modules.OnlineSelection.dll",
+      "sha256": "03FE85043FFE8612443FCC9924C42968A13C616462C97D117CCAEF2F4F6C22BA"
+    },
+    {
+      "name": "PixelTart.Modules.RawTool.dll",
+      "sha256": "4731E07D329CF33DD30AC58A621F213B7966E97959F40B1DC14BE9E32C1CB8AA"
+    },
+    {
+      "name": "PixelTart.SelectionApi.Contracts.dll",
+      "sha256": "5261798A8052043213E479275FB9AD977A6687DDD680F5324C6EC002968CF472"
+    },
+    {
+      "name": "RAWSelectionAssistant.Core.dll",
+      "sha256": "40F109826E7D4A5A47657985359A3FADAE7A5F427395BABC2A83D3D69969F1F9"
+    }
+  ],
+  "sourceRevisionPassedToBuild": "d682de87f7ec42b19043eabb75cc80a892d57f9e",
+  "normalReleaseCoreSHA256": "B32FD7C32E9DF93A1771AD084F18CB5352FBAF77D485CC6F6D1C428F6172E9B3",
+  "uiReviewCoreSHA256": "40F109826E7D4A5A47657985359A3FADAE7A5F427395BABC2A83D3D69969F1F9",
+  "scope": "Preserve capture-time Git HEAD labels separately from frozen product build source; no rewriting original capture metadata",
+  "mainCaptureHead": "e333cf4b84eeeb9d58aecd5110483eb4d0fcbd55",
+  "mainProductTestDifferences": [],
+  "uiReviewAppDLLSHA256": "55B646F2B70D4D8803D86A84FC813D6B1226FAB8C9A8B1F524A06365D7A8AFD5",
+  "supplement175CaptureHead": "971880eb882097c3f2ff381a57b81f6cbc7d5afc",
+  "buildLogSHA256": "21BA86D94D741EAD2BB41F564ED61E4C3EE80C811A427BF2B76D25AA9BCE8194",
+  "productSource": "d682de87f7ec42b19043eabb75cc80a892d57f9e",
+  "supplementProductTestDifferences": []
+}

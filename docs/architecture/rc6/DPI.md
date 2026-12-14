@@ -28,6 +28,10 @@
 
 第二包同样保留17张启发式重叠提示，日历各档及175%仍各9项。原合同检查的溢出、零尺寸、文字裁剪和意外白面为0。已查看第二包四档工作台联系图及175%八状态联系图，无明显画面比例或布局退步。完整截图留本机第二 UiReview 构建目录的 `formal-main-contact.png`、`formal-175-contact.png` 及工作树 current-run-visual 原图，未上传私有内容。第二正式候选包核心的独立异常进程恢复也8/8通过，见[恢复报告](01_RECOVERY.md)。
 
-## 第三包准备记录
+## 第三包：d682de87
 
 第三候选源码 `d682de87f7ec42b19043eabb75cc80a892d57f9e`。第二轮全仓DPI确认退出0后，把第二目录保留到 `artifacts/current-run-visual-release02`；移动前按原绝对路径读取，移动后复核5446文件的相对位置、长度与 SHA-256，0差异，见[第二备份](evidence/dpi-release02-backup.json)。第三独立UiReview构建0错误、6警告。图像生产等待独立预览性能测量结束后开始，不将前两包图像填入本轮。
+
+[第三主106图](evidence/dpi-release03-summary.json)全部由全新目录生成，32张四档DPI与6种分辨率完整，图像 SHA-256、逐项退出确认及合成原片前后摘要通过。[175%第三组](evidence/dpi-release03-175-summary.json)独立8/8通过。随后[整个DPI工程91/91通过、0失败/未运行](evidence/dpi-release03-tests.json)，保持所有原断言。实际查看第三组175%八状态及四档工作台联系图，无明显布局退步；17张启发式重叠提示及日历9项提示仍按真实数据保留，物理屏幕切换仍未验证。
+
+第三组有一项来源标签差异：应用在 `d682de87` 冻结源码构建，主生产器启动时 Git HEAD 已到仅含文档的 `e333cf4b`，175%生产器启动时为仅文档的 `971880eb`，所以原始清单如实记录当时 HEAD。没有改写清单或元数据伪装成相同提交。[来源绑定](evidence/dpi-release03-source-binding.json)单列产品源码与两个捕获HEAD，核对它们的 `src`、`tests` 变化均为空，并绑定实际应用DLL、Core及构建日志摘要。UiReview是独立条件构建，其二进制不等同普通发行EXE，不能以apphost EXE摘要相同证明产品相同。第三正式包的Core另由[8场景恢复证据](evidence/recovery/packaged03-hard-exit-results.json)直接绑定。
