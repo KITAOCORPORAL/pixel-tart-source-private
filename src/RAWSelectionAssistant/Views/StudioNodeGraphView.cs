@@ -174,6 +174,7 @@ public sealed class StudioNodeGraphView:FrameworkElement
     {
         var menu=new ContextMenu();void Add(string title,Action run,bool enabled=true,string? why=null){var i=new MenuItem{Header=title,IsEnabled=enabled,ToolTip=why};i.Click+=(_,_)=>run();menu.Items.Add(i);}
         var addNode=new MenuItem{Header="添加节点"};foreach(var (group,items) in NodeLibrary){var category=new MenuItem{Header=group};foreach(var (name,id) in items){var item=new MenuItem{Header=name,IsEnabled=!id.StartsWith("disabled:")};item.ToolTip=id.StartsWith("disabled:")?id[9..]:name;item.Click+=(_,_)=>ExecuteLibraryItem(id);category.Items.Add(item);}addNode.Items.Add(category);}menu.Items.Add(addNode);
+        Add("自动排列节点",()=>editor.AutoArrangeGraph());
         Add("添加串行节点 · 基础",()=>editor.AddGraphSerialNode("BasicTone"));
         Add("添加并行节点",()=>editor.AddParallelGraphBranch(),editor.SelectedNodeEditable);
         Add("添加图层混合节点",()=>editor.AddParallelGraphBranch(),editor.SelectedNodeEditable);Add("添加外部节点",()=>{},false,"外部反向蒙版节点尚未实现");menu.Items.Add(new Separator());

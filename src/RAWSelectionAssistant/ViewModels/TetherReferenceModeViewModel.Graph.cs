@@ -56,6 +56,7 @@ public sealed partial class TetherReferenceModeViewModel
         if(incoming is not null)edges.AddRange(outgoing.Select(e=>new StudioGraphEdge(incoming.From,"rgb",e.To,e.Input)));
         return CommitGraphStack(AdjustmentStack with{Nodes=AdjustmentNodes.Where(n=>n.Id!=node.Id).ToArray(),Graph=graph with{Edges=edges,Positions=graph.Positions.Where(p=>p.NodeId!=node.Id).ToArray()}});
     }
+    public bool AutoArrangeGraph()=>CommitGraph(GraphView.AutoArrange(AdjustmentStack.Nodes),render:false);
     public bool HasProfessionalRouting=>AdjustmentStack.Graph?.Version==2;
 
     public bool ProfessionalGroupEnabled {get=>AdjustmentStack.Graph?.GroupEnabled??true;set{if(AdjustmentStack.Graph is{} g&&g.GroupEnabled!=value)CommitGraph(g with{GroupEnabled=value});}}

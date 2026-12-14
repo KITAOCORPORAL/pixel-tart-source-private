@@ -36,6 +36,25 @@ public sealed record StudioNodeGraph(int Version,IReadOnlyList<StudioGraphPositi
             foreach(var edge in incoming)if(!Visit(edge.From))return false;seen.Add(id);ordered.Add(id);return true;}
         return Visit(Output)?ordered:[];
     }
+    /// <summary>Arrange by dependency depth without changing connections, node order or locked positions.</summary>
+    public StudioNodeGraph AutoArrange(IReadOnlyList<ColorAdjustmentStackNode> nodes)
+    {
+        var graph=Freeze(nodes);var locked=nodes.Where(n=>n.IsLocked).Select(n=>n.Id).ToHashSet();
+        var levels=new Dictionary<Guid,int>();
+        int Level(Guid id){if(levels.TryGetValue(id,out var found))return found;var parents=graph.Edges.Where(e=>e.To==id).Select(e=>e.From).ToArray();return levels[id]=parents.Length==0?0:parents.Max(Level)+1;}
+        var occupied=graph.Positions.Where(p=>locked.Contains(p.NodeId)).ToList();var result=new Dictionary<Guid,StudioGraphPosition>();
+        foreach(var p in occupied)result.Add(p.NodeId,p);
+        foreach(var column in graph.Positions.Where(p=>!locked.Contains(p.NodeId)).GroupBy(p=>Level(p.NodeId)).OrderBy(g=>g.Key))
+        {
+            double x=24+column.Key*180d,y=40;
+            foreach(var p in column.OrderBy(p=>p.Y).ThenBy(p=>p.X))
+            {
+                while(occupied.Any(q=>Math.Abs(q.X-x)<148&&Math.Abs(q.Y-y)<104))y+=120;
+                var next=p with{X=x,Y=y};occupied.Add(next);result.Add(p.NodeId,next);y+=120;
+            }
+        }
+        return (graph with{Positions=graph.Positions.Select(p=>result[p.NodeId]).ToArray()}).Freeze(nodes);
+    }
     public bool HasMix=>Version==2;
     public static string DefaultInput(ColorAdjustmentStackNode? node)=>node?.Type==ColorStudioNodeType.GraphMix?"base":"rgb";
 
