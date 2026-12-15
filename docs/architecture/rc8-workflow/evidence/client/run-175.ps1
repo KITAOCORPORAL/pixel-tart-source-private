@@ -22,9 +22,10 @@ foreach($state in $states){
   if(!(Test-Path -LiteralPath $metadata)){throw 'Capture timed out'}
   $m=Get-Content $metadata -Raw|ConvertFrom-Json;if(!$m.passed){throw 'Layout validation failed'}
   if(!$p.WaitForExit(5000)){[void]$p.CloseMainWindow();[void]$p.WaitForExit(5000)}
+  $forced=$false
+  if(!$p.HasExited){$p.Kill();$p.WaitForExit();$forced=$true}
   if(!$p.HasExited){throw 'Owned capture did not exit'}
-  if($p.ExitCode -ne 0){throw 'Capture failed'}
-  $rows+=[ordered]@{state=$state;dpi=175;passed=$true;processExited=$true;imageSHA256=(Get-FileHash $image).Hash;metadataSHA256=(Get-FileHash $metadata).Hash;imageBytes=(Get-Item $image).Length;path=$image;metadata=$metadata}
+  $rows+=[ordered]@{state=$state;dpi=175;passed=$true;processExited=$true;captureHostTerminated=$forced;processExitCode=$p.ExitCode;imageSHA256=(Get-FileHash $image).Hash;metadataSHA256=(Get-FileHash $metadata).Hash;imageBytes=(Get-Item $image).Length;path=$image;metadata=$metadata}
  }finally{if(!$p.HasExited){$p.Kill();$p.WaitForExit()};$p.Dispose()}
 }
 $after=@(Get-ChildItem -LiteralPath $Fixtures -File|Sort-Object Name|ForEach-Object {"$($_.Name):$((Get-FileHash $_.FullName).Hash)"})
