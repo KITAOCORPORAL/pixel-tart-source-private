@@ -170,7 +170,7 @@ public sealed class OrganizePhotosViewModel : ObservableObject
 
     private Task AddPhotosAsync() => AddPathsAsync(_dialogs.ChooseFiles("选择要整理的照片", "照片|*.jpg;*.jpeg;*.png;*.tif;*.tiff;*.webp;*.heic;*.arw;*.cr2;*.cr3;*.nef;*.raf;*.dng;*.rw2;*.orf;*.pef|所有文件|*.*"));
     private Task AddFolderAsync() { var folder = _dialogs.ChooseFolder("选择要整理的照片文件夹"); return folder is null ? Task.CompletedTask : AddPathsAsync([folder]); }
-    private void BrowseOutput() { var folder = _dialogs.ChooseFolder("选择整理输出目录", OutputPath); if (folder is not null) OutputPath = folder; }
+    private void BrowseOutput() { var folder = _dialogs.ChooseOutputFolder("选择整理输出目录", OutputPath); if (folder is not null) OutputPath = folder; }
     private void Regroup() { if (Photos.Count == 0) { NotifyStageState(); RefreshCommandStates(); return; } Groups.Clear(); foreach (var group in _service.Group(Photos, new OrganizeRule(SelectedRule.Value, CustomParameter, FixedCount))) Groups.Add(group); InvalidatePlan(); StatusMessage = $"已生成 {Groups.Count} 个分组"; NotifyStageState(); RefreshCommandStates(); }
     private void NotifyStageState()
     {

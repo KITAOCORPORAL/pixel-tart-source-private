@@ -137,6 +137,7 @@
                 <MenuItem Header="工作台首页" Command="{Binding NavigateCommand}" CommandParameter="Workbench" />
                 <MenuItem Header="本地分片" Command="{Binding NavigateCommand}" CommandParameter="LocalSplit" />
                 <MenuItem Header="归片工作区" Command="{Binding NavigateCommand}" CommandParameter="Workflow" />
+                <MenuItem Header="项目目录与模板…" Command="{Binding ChooseProjectFolderCommand}" AutomationProperties.AutomationId="PhotographyFolderSettings" />
                 <MenuItem Header="项目历史" Command="{Binding NavigateCommand}" CommandParameter="History" />
                 <Separator />
                 <MenuItem Header="清空当前任务" Command="{Binding ClearTaskCommand}" />

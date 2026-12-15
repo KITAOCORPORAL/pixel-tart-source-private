@@ -178,6 +178,18 @@ public sealed partial class MainViewModel : ObservableObject, IShellEscapeServic
         _weatherState = weatherState;
         SurfaceNavigationHost = new SurfaceNavigationHost(_currentPage, IsValidNavigationSurface);
         WorkCalendarPage = workCalendarPage;
+        if (dialogService is WpfDialogService picker)
+            picker.FolderContext = () => (ActivePhotographyProjectId, Settings.AssetLibraryPortable.CurrentContainerPath);
+        ChooseProjectFolderCommand = new RelayCommand(_ =>
+        {
+            var id = ActivePhotographyProjectId;
+            if (id is null) { dialogService.ShowInfo("请先新建或继续一个摄影项目。"); return; }
+            var selected = dialogService.ChooseOutputFolder("项目存储位置 · 确认后将记住此目录", PhotographyFolders.ProjectRoot(id));
+            if (selected is null || ActivePhotographyProjectId != id) return;
+            try { PhotographyFolders.SetProjectRoot(id.Value, selected); StatusMessage = "已设置项目目录 · " + selected; }
+            catch (Exception ex) when (ex is IOException or InvalidDataException or UnauthorizedAccessException or System.Text.Json.JsonException or ArgumentException)
+            { dialogService.ShowError("项目目录未保存。" + ex.Message); }
+        });
         WorkCalendarPage.CalendarPageRequested += WorkCalendarPage_CalendarPageRequested;
         WorkCalendarPage.AssetLibraryRequested += WorkCalendarPage_AssetLibraryRequested;
         WorkCalendarPage.PlanningRequested += async (_,request)=>await OpenPlanningAsync(request.ProjectId,request.BookingId).ConfigureAwait(true);
@@ -1008,6 +1020,11 @@ public sealed partial class MainViewModel : ObservableObject, IShellEscapeServic
     public AsyncRelayCommand ContinueProjectCommand { get; }
     public AsyncRelayCommand OpenProjectPlanningCommand { get; }
     public AsyncRelayCommand ReturnToPlanningCommand { get; }
+    public Guid? ActivePhotographyProjectId => IsPlanningPage && PlanningPage?.ProjectId is Guid plan ? plan :
+        IsTetherPage && TetherPage?.SelectedProject?.Id is Guid live ? live :
+        CurrentPage == "ReferenceColor" && ReferenceColorPage.WorkflowProjectId is Guid studio ? studio :
+        string.IsNullOrWhiteSpace(ProjectName) ? null : _currentProject.Id;
+    public RelayCommand ChooseProjectFolderCommand { get; }
     public AsyncRelayCommand RefreshProjectHistoryCommand { get; }
     public AsyncRelayCommand ActivateLicenseCommand { get; }
     public AsyncRelayCommand DeactivateLicenseCommand { get; }
@@ -1333,7 +1350,7 @@ public sealed partial class MainViewModel : ObservableObject, IShellEscapeServic
             _ = AdvanceTutorialAsync(TutorialAction.SelectOutputDirectory, CreateTutorialContext());
             return;
         }
-        var folder = _dialogService.ChooseFolder("选择输出目录", OutputBaseDirectory);
+        var folder = _dialogService.ChooseOutputFolder("选择输出目录", OutputBaseDirectory);
         if (folder is not null) OutputBaseDirectory = folder;
     }
 

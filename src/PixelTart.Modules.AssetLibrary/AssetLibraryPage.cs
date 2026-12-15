@@ -68,7 +68,8 @@ public partial class AssetLibraryPage : UserControl, IAsyncDisposable
         string? onlineSelectionWorkspaceFile = null,
         string? inspirationTrayDatabasePath = null,
         Func<string, IReadOnlyList<string>, Task>? selectionToolHandler = null,
-        Func<RAWSelectionAssistant.Core.Services.AssetLibrary.AssetResolutionResult, Task>? studioHandler = null)
+        Func<RAWSelectionAssistant.Core.Services.AssetLibrary.AssetResolutionResult, Task>? studioHandler = null,
+        Func<string, bool, string?>? chooseFolder = null)
     {
         InitializeComponent();
         _ = focusedChrome; // Compatibility switch; the migrated toolbar is now the only chrome.
@@ -91,6 +92,7 @@ public partial class AssetLibraryPage : UserControl, IAsyncDisposable
             onlineSelectionWorkspaceFile,
             inspirationTrayDatabasePath,
             thumbnailProvider);
+        _viewModel.ChoosePhotographyFolder = chooseFolder;
         _viewModel.SelectionToolHandler = selectionToolHandler;
         _viewModel.OpenStudioHandler = studioHandler;
         _viewModel.OpenCanvasHandler = OpenCanvasAsync;
@@ -288,6 +290,8 @@ public partial class AssetLibraryPage : UserControl, IAsyncDisposable
         if (sender is Button { ContextMenu: { } menu } button)
         {
             menu.Items.Clear();
+            if (_viewModel.ChoosePhotographyFolder is not null)
+                menu.Items.Add(PopupAction("从文件夹导入引用…", "AssetFolderImport", _viewModel.ImportPhotographyFolderAsync));
             menu.Items.Add(CreateMoreItem(_viewModel.OrganizationPaneToggleLabel, _viewModel.ToggleOrganizationPaneCommand));
             menu.Items.Add(CreateMoreItem(_viewModel.InspectorPaneToggleLabel, _viewModel.ToggleInspectorPaneCommand));
             menu.Items.Add(CreateMoreItem("打开灵感板", _viewModel.OpenCollectionsCommand));

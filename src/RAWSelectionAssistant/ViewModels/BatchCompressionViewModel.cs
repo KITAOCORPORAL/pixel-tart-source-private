@@ -120,7 +120,7 @@ public sealed class BatchCompressionViewModel : ObservableObject
 
     private void ChooseDestination()
     {
-        var folder = _dialogs.ChooseFolder("选择独立输出目录", DestinationDirectory);
+        var folder = _dialogs.ChooseOutputFolder("选择独立输出目录", DestinationDirectory);
         if (folder is not null) DestinationDirectory = folder;
     }
 

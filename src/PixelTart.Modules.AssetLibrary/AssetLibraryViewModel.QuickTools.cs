@@ -7,6 +7,22 @@ namespace PixelTart.Modules.AssetLibrary;
 
 public sealed partial class AssetLibraryViewModel
 {
+    public Func<string, bool, string?>? ChoosePhotographyFolder { get; set; }
+    public async Task ImportPhotographyFolderAsync()
+    {
+        if (!IsReady || ChoosePhotographyFolder?.Invoke("选择照片文件夹 · 仅索引本层文件",false) is not { } folder) return;
+        var token = _lifetimeCancellation.Token;
+        try
+        {
+            var files = await Task.Run(() => Directory.EnumerateFiles(folder)
+                .Where(path => { token.ThrowIfCancellationRequested(); return IsSupportedReferencePath(path) &&
+                    !File.GetAttributes(path).HasFlag(FileAttributes.ReparsePoint); }).ToArray(), token);
+            token.ThrowIfCancellationRequested();
+            await ImportDroppedFilesAsync(files);
+        }
+        catch (OperationCanceledException) when (token.IsCancellationRequested) { }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { Status = "无法读取目录。" + ex.Message; }
+    }
     public Func<AssetResolutionResult, Task>? OpenStudioHandler { get; set; }
     public Func<string, IReadOnlyList<string>, Task>? SelectionToolHandler { get; set; }
     public Func<IReadOnlyList<AssetItem>, Task>? OpenCanvasHandler { get; set; }
@@ -72,9 +88,15 @@ public sealed partial class AssetLibraryViewModel
             }
             if (action == "Export")
             {
-                var dialog = new OpenFolderDialog { Title = "导出所选照片副本" };
-                if (dialog.ShowDialog() != true) return;
-                var result = await new AssetSelectionExportService().ExportFilesAsync(selected, dialog.FolderName, false, _lifetimeCancellation.Token);
+                string? destination;
+                if (ChoosePhotographyFolder is not null) destination = ChoosePhotographyFolder("导出所选照片副本",true);
+                else
+                {
+                    var dialog = new OpenFolderDialog { Title = "导出所选照片副本" };
+                    destination = dialog.ShowDialog() == true ? dialog.FolderName : null;
+                }
+                if (destination is null) return;
+                var result = await new AssetSelectionExportService().ExportFilesAsync(selected, destination, false, _lifetimeCancellation.Token);
                 Status = $"已导出 {result.ExportedCount} 张；源照片未改变。";
                 return;
             }

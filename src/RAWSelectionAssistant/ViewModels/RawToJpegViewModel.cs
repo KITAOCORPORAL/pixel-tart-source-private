@@ -86,7 +86,7 @@ public sealed class RawToJpegViewModel : ObservableObject
     private void AddFiles() => AddFiles(_dialogs.ChooseFiles("选择 RAW 文件", RawFileFilter, true));
     private void ChooseDestination()
     {
-        var folder = _dialogs.ChooseFolder("选择 JPG 输出目录", DestinationDirectory);
+        var folder = _dialogs.ChooseOutputFolder("选择 JPG 输出目录", DestinationDirectory);
         if (folder is not null) DestinationDirectory = folder;
     }
 

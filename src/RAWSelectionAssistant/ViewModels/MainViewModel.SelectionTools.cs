@@ -2,6 +2,9 @@ namespace RAWSelectionAssistant.ViewModels;
 
 public partial class MainViewModel
 {
+    internal string? ChooseLibraryLocation(string title, bool writing) => writing
+        ? _dialogService.ChooseOutputFolder(title) : _dialogService.ChooseFolder(title);
+
     public Task OpenSelectionToolAsync(string tool, IReadOnlyList<string> paths)
     {
         if (IsBusy) throw new InvalidOperationException("请等待当前任务完成。");

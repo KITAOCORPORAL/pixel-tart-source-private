@@ -780,6 +780,7 @@ public partial class App : Application
                     _logService,
                     assetLibraryP1StateController,
                     focusedChrome: true,
+                    chooseFolder: (title, writing) => _mainViewModel?.ChooseLibraryLocation(title, writing),
                     openCalendarBooking: bookingId => _mainViewModel?.NavigateToCalendarBookingAsync(bookingId) ?? Task.CompletedTask,
                     selectionToolHandler: (tool, paths) => _mainViewModel?.OpenSelectionToolAsync(tool, paths) ?? Task.CompletedTask,
                     studioHandler: async resolved =>

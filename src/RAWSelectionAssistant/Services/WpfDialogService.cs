@@ -13,15 +13,17 @@ public sealed class WpfDialogService : IDialogService, IReferenceAdjustmentDialo
 
     public WpfDialogService(IFeedbackService feedbackService) => _feedbackService = feedbackService;
 
-    public string? ChooseFolder(string title, string? initialDirectory = null)
+    internal Func<(Guid? Project, string? Library)>? FolderContext { get; set; }
+    public string? ChooseFolder(string title, string? initialDirectory = null) => PickFolder(title, initialDirectory, false);
+    public string? ChooseOutputFolder(string title, string? initialDirectory = null) => PickFolder(title, initialDirectory, true);
+
+    private string? PickFolder(string title, string? initial, bool writing)
     {
-        var dialog = new OpenFolderDialog
-        {
-            Title = title,
-            Multiselect = false,
-            InitialDirectory = Directory.Exists(initialDirectory) ? initialDirectory : null
-        };
-        return dialog.ShowDialog(Application.Current.MainWindow) == true ? dialog.FolderName : null;
+        var owner = Application.Current?.Windows.OfType<Window>().FirstOrDefault(w => w.IsActive) ?? Application.Current?.MainWindow;
+        var context = FolderContext?.Invoke() ?? default;
+        var picker = new PhotographyFolderDialog(title, initial, context.Project, context.Library, writing);
+        if (owner?.IsVisible == true) picker.Owner = owner;
+        return picker.ShowDialog() == true ? picker.SelectedPath : null;
     }
 
     // Keep image selection separate from the legacy process-wide Shell dialog state.
