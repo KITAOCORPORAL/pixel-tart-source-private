@@ -501,6 +501,9 @@ public sealed partial class TetherReferenceModeViewModel : ObservableObject, IDi
         _editTransactionBefore = CloneHistoryStack(EffectiveEditingStack()); _editTransactionSelection = _selectedAdjustmentNodeId;
         _transactionRedo = _redoStacks.ToArray(); _transactionRedoSelections = _redoSelections.ToArray();
     }
+    // All compact parameter sliders share the continuous-edit transaction.
+    internal bool IsParameterDragActive => _exposureDragStartRevision is not null;
+
     internal bool BeginExposureDrag()
     {
         if (IndependentRawMode || ReadOnlyTarget || _editTransactionBefore is not null) return false;

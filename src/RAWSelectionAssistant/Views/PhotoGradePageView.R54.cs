@@ -19,13 +19,16 @@ public partial class PhotoGradePageView
             if(selected?.Id!=parameterNodeId)
             {
                 parameterNodeId=selected?.Id;
-                r53ParameterTab=selected?.Type switch
-                {
-                    RAWSelectionAssistant.Core.Services.Projects.ColorStudioNodeType.Curve=>"曲线",
-                    RAWSelectionAssistant.Core.Services.Projects.ColorStudioNodeType.ColorBalance=>"色轮",
-                    RAWSelectionAssistant.Core.Services.Projects.ColorStudioNodeType.ColorRange=>"HSL",
-                    _=>"基础"
-                };
+                // The first drag of a missing tool inserts and selects its node. Keep the
+                // active panel (and its captured Thumb) in place until the gesture ends.
+                if(model?.Editor.IsParameterDragActive!=true)
+                    r53ParameterTab=selected?.Type switch
+                    {
+                        RAWSelectionAssistant.Core.Services.Projects.ColorStudioNodeType.Curve=>"曲线",
+                        RAWSelectionAssistant.Core.Services.Projects.ColorStudioNodeType.ColorBalance=>"色轮",
+                        RAWSelectionAssistant.Core.Services.Projects.ColorStudioNodeType.ColorRange=>"HSL",
+                        _=>"基础"
+                    };
             }
         }
         if(e.PropertyName is "AdjustmentStack" or "SelectedAdjustmentNode")ApplyR53Layout();

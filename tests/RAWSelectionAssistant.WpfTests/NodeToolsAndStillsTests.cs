@@ -17,6 +17,45 @@ public class NodeToolsAndStillsTests
  static async Task Settle(TetherReferenceModeViewModel e){var until=DateTime.UtcNow.AddSeconds(15);while(!e.IsSettled&&DateTime.UtcNow<until)await Task.Delay(15);Assert.IsTrue(e.IsSettled,e.StatusText);}
  static string Synthetic(string root){var p=Path.Combine(root,"photo.png");var bytes=new byte[128*80*3];for(int i=0;i<bytes.Length;i++)bytes[i]=(byte)(i%239);var image=BitmapSource.Create(128,80,96,96,PixelFormats.Rgb24,null,bytes,128*3);var png=new PngBitmapEncoder();png.Frames.Add(BitmapFrame.Create(image));using var f=File.Create(p);png.Save(f);return p;}
  [TestMethod]
+ public Task FirstSkinToneGestureKeepsAllToolsAndExplicitSelectionStillNavigates()=>RunSta(async()=>
+ {
+  EnsureTestApplication();
+  var root=Directory.CreateTempSubdirectory("rc7-skin-tab-").FullName;
+  using var vm=new ReferenceColorWorkspaceViewModel(new Dialogs());
+  await vm.LoadTargetAsync(Synthetic(root));
+  await vm.CreateR53VariantAsync(true);
+  var page=new PhotoGradePageView{DataContext=vm};
+  try
+  {
+   void Layout(){page.ApplyR53Layout();page.Measure(new Size(1550,920));page.Arrange(new Rect(0,0,1550,920));page.UpdateLayout();}
+   var sections=((StackPanel)((ScrollViewer)page.FindName("AdjustmentScroll")).Content).Children.OfType<Expander>();
+   Expander Skin()=>sections.Single(x=>Equals(x.Tag,"AdjustmentScroll.8"));
+   var editor=vm.Editor;
+   editor.AddAdjustmentNodeCommand.Execute("BasicTone");
+   var basic=editor.SelectedAdjustmentNode!.Id;
+   var field=ColorStudioToolCatalog.GetParameters(ColorStudioNodeType.SkinTone).Single(x=>x.Key=="hue_uniformity");
+   page.SelectClosureNodeTool("全部"); Layout();
+   Assert.AreEqual(Visibility.Visible,Skin().Visibility);
+   Assert.IsTrue(editor.BeginExposureDrag());
+   try
+   {
+    foreach(var value in new[]{1.5,5,14,32})
+    {
+     editor.SetToolParameter(field,value); Layout();
+     Assert.AreEqual(ColorStudioNodeType.SkinTone,editor.SelectedAdjustmentNode?.Type);
+     Assert.AreEqual(Visibility.Visible,Skin().Visibility,"Parameter creation hid the active gesture");
+     Assert.AreEqual(value,editor.ToolValue(field));
+    }
+   }
+   finally { editor.EndExposureDrag(); }
+   await Settle(editor);
+   editor.SelectedAdjustmentNode=editor.AdjustmentNodes.Single(x=>x.Id==basic); Layout();
+   Assert.AreEqual(Visibility.Collapsed,Skin().Visibility,"Explicit selection still switches tools");
+  }
+  finally { page.DataContext=null; }
+ });
+
+ [TestMethod]
  public Task ParameterUpdatesDoNotHideTheActiveCurveOrCollapseTheAllToolsPanel()=>RunSta(async()=>
  {
   EnsureTestApplication();
