@@ -7,6 +7,7 @@ using RAWSelectionAssistant.Core.Utilities;
 namespace RAWSelectionAssistant.ViewModels;
 public sealed partial class OnlineSelectionProjectViewModel
 {
+ public ICommand ReopenCustomerSelectionCommand{get;private set;}=null!;
  public ICommand UploadProxiesCommand{get;private set;}=null!;public ICommand RefreshCustomerResultsCommand{get;private set;}=null!;public ICommand CopyPublishedLinkCommand{get;private set;}=null!;public ICommand UnpublishCommand{get;private set;}=null!;
  public Func<SelectionProject,SelectionFinalResult,IReadOnlyList<SelectionAsset>,string,Task<Guid>>? WorkflowHandoff{get;set;}
  public int CloudConfirmedCount=>Assets.Count(a=>a.Status==SelectionAssetStatus.Ready&&!string.IsNullOrWhiteSpace(a.CloudAssetId));
@@ -14,8 +15,8 @@ public sealed partial class OnlineSelectionProjectViewModel
  public string ConfirmationReceiptText=>FinalResult is {IsLocked:true} result?$"服务器确认回执：v{result.SelectionVersion} / r{result.Revision} · {result.ConfirmedAtUtc:yyyy-MM-dd HH:mm:ss zzz}":"尚未收到有效的服务器确认回执。";
  public string UploadSummary=>$"本地代理 {Assets.Count(a=>!string.IsNullOrWhiteSpace(a.ProxyJpegPath))} 张 · 服务确认 {CloudConfirmedCount} 张";
  public string? PublishedLink=>(_provider as IHttpOnlineSelectionWorkflow)?.PublishedLink(Project?.Id??Guid.Empty);
- private void InitializeHttpCommands(){UploadProxiesCommand=new AsyncRelayCommand(_=>UploadProxiesAsync(),_=>!IsBusy&&IsProjectOpen&&FinalResult?.IsLocked!=true&&_provider is IHttpOnlineSelectionWorkflow);RefreshCustomerResultsCommand=new AsyncRelayCommand(_=>RefreshCustomerResultsAsync(),_=>!IsBusy&&IsProjectOpen&&_provider is IHttpOnlineSelectionWorkflow);CopyPublishedLinkCommand=new RelayCommand(_=>{if(PublishedLink is not string link){StatusText="没有有效的服务签发链接。";return;}try{Clipboard.SetText(link);StatusText="服务签发的受保护链接已复制。";}catch(System.Runtime.InteropServices.ExternalException){StatusText="复制未完成，请重试。";}},_=>!IsBusy&&PublishedLink is not null);UnpublishCommand=new AsyncRelayCommand(_=>UnpublishHttpAsync(),_=>!IsBusy&&IsProjectOpen&&_provider is IHttpOnlineSelectionWorkflow&&PublishedLink is not null);}
- private void RefreshHttpCommandStates(){OnPropertyChanged(nameof(ConfirmationReceiptText));OnPropertyChanged(nameof(UploadSummary));OnPropertyChanged(nameof(CloudConfirmedCount));OnPropertyChanged(nameof(PublishedLink));(UploadProxiesCommand as AsyncRelayCommand)?.RaiseCanExecuteChanged();(RefreshCustomerResultsCommand as AsyncRelayCommand)?.RaiseCanExecuteChanged();(CopyPublishedLinkCommand as RelayCommand)?.RaiseCanExecuteChanged();(UnpublishCommand as AsyncRelayCommand)?.RaiseCanExecuteChanged();}
+ private void InitializeHttpCommands(){ReopenCustomerSelectionCommand=new AsyncRelayCommand(_=>ReopenCustomerSelectionAsync(),_=>!IsBusy&&FinalResult?.IsLocked==true&&_provider is RAWSelectionAssistant.Services.OnlineSelection.HttpOnlineSelectionProvider);UploadProxiesCommand=new AsyncRelayCommand(_=>UploadProxiesAsync(),_=>!IsBusy&&IsProjectOpen&&FinalResult?.IsLocked!=true&&_provider is IHttpOnlineSelectionWorkflow);RefreshCustomerResultsCommand=new AsyncRelayCommand(_=>RefreshCustomerResultsAsync(),_=>!IsBusy&&IsProjectOpen&&_provider is IHttpOnlineSelectionWorkflow);CopyPublishedLinkCommand=new RelayCommand(_=>{if(PublishedLink is not string link){StatusText="没有有效的服务签发链接。";return;}try{Clipboard.SetText(link);StatusText="服务签发的受保护链接已复制。";}catch(System.Runtime.InteropServices.ExternalException){StatusText="复制未完成，请重试。";}},_=>!IsBusy&&PublishedLink is not null);UnpublishCommand=new AsyncRelayCommand(_=>UnpublishHttpAsync(),_=>!IsBusy&&IsProjectOpen&&_provider is IHttpOnlineSelectionWorkflow&&PublishedLink is not null);}
+ private void RefreshHttpCommandStates(){(ReopenCustomerSelectionCommand as AsyncRelayCommand)?.RaiseCanExecuteChanged();OnPropertyChanged(nameof(ConfirmationReceiptText));OnPropertyChanged(nameof(UploadSummary));OnPropertyChanged(nameof(CloudConfirmedCount));OnPropertyChanged(nameof(PublishedLink));(UploadProxiesCommand as AsyncRelayCommand)?.RaiseCanExecuteChanged();(RefreshCustomerResultsCommand as AsyncRelayCommand)?.RaiseCanExecuteChanged();(CopyPublishedLinkCommand as RelayCommand)?.RaiseCanExecuteChanged();(UnpublishCommand as AsyncRelayCommand)?.RaiseCanExecuteChanged();}
  public async Task<bool> EnsureRemoteProjectAsync(CancellationToken ct=default){if(Project is null||_provider is not IHttpOnlineSelectionWorkflow)return false;await SaveAsync(ct);var local=Project;var result=await _provider.CreateProjectAsync(local,ct);if(Project?.Id!=local.Id)return false;if(!result.Success||result.Value is null){StatusText=result.Message;await SaveAsync(ct);return false;}if(result.Value.Id!=local.Id){StatusText="远端项目身份不匹配，未替换本地项目。";return false;}Project=result.Value with{LocalSourceDirectory=local.LocalSourceDirectory,WorkflowProjectId=local.WorkflowProjectId};await SaveAsync(ct);return true;}
  public async Task UploadProxiesAsync(CancellationToken ct=default)
  {
@@ -33,6 +34,9 @@ public sealed partial class OnlineSelectionProjectViewModel
      IsBusy = true;
      try
      {
+         var state = await _provider.GetProjectAsync(album.Id, ct);
+         if (!IsCurrent()) return;
+         if (!state.Success || state.Value?.Id != album.Id) { StatusText = state.Message; return; }
          var result = await _provider.GetFinalSelectionAsync(album.Id, ct);
          if (!IsCurrent()) return;
          if (!result.Success || result.Value is null) { StatusText = result.Message; return; }
@@ -57,6 +61,21 @@ public sealed partial class OnlineSelectionProjectViewModel
          if (IsCurrent()) StatusText = "客户结果读取或保存失败，未替换当前选择，请重试。";
      }
      finally { IsBusy = false; }
+ }
+
+ public async Task ReopenCustomerSelectionAsync(CancellationToken ct=default)
+ {
+  var album=Project;var previous=FinalResult;
+  if(album is null||previous is not {IsLocked:true}||_provider is not RAWSelectionAssistant.Services.OnlineSelection.HttpOnlineSelectionProvider provider)return;
+  IsBusy=true;
+  try{
+   var result=await provider.ReopenCustomerSelectionAsync(album.Id,previous.SelectionVersion,previous.Revision,ct);
+   if(Project?.Id!=album.Id||!ReferenceEquals(FinalResult,previous))return;
+   if(!result.Success){StatusText=result.Message;return;}
+   // Save the old immutable receipt before clearing only the active view. Existing RAW copies stay intact.
+   await SaveAsync(ct);Project=album with{Status=SelectionProjectStatus.Published};FinalResult=null;
+   await SaveAsync(ct);StatusText="已授权客户重新提交；上次确认及归片结果保留。请让客户刷新原链接。";
+  }finally{IsBusy=false;}
  }
 
  private bool TryBindLocalNames(Guid albumId, IReadOnlyList<SelectionFinalItem> items, out SelectionFinalItem[] bound)

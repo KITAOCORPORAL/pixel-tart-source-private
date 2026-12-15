@@ -209,7 +209,7 @@ public sealed partial class OnlineSelectionProjectViewModel : ObservableObject
         cancellationToken.ThrowIfCancellationRequested();
         Project = project;
         Rule = rule ?? SelectionRule.Default(project.Id, project.TargetCount, project.DeadlineUtc);
-        if(rule is null && _provider is IHttpOnlineSelectionWorkflow)Rule=Rule with{AllowComments=false,AllowExtraSelections=false};
+        if(rule is null && _provider is IHttpOnlineSelectionWorkflow)Rule=Rule with{AllowComments=true,AllowExtraSelections=false};
         Assets.Clear();
         RawMatches.Clear();
         var recoveredInterruptedProxy = false;
@@ -558,7 +558,10 @@ public sealed partial class OnlineSelectionProjectViewModel : ObservableObject
             var results = finalResult is null
                 ? snapshot.FinalResults.ToArray()
                 : snapshot.FinalResults.Where(item => item.SelectionProjectId != project.Id).Append(finalResult).ToArray();
-            await _store.SaveAsync(snapshot with { Projects = projects, Assets = assets, Rules = rules, FinalResults = results }, cancellationToken).ConfigureAwait(false);
+            var history = snapshot.ConfirmationHistory.ToList();
+            foreach (var receipt in snapshot.FinalResults.Where(item => item.SelectionProjectId == project.Id).Concat(finalResult is null ? [] : new[] { finalResult }))
+                if (receipt.IsLocked && !history.Any(item => item.SelectionProjectId == receipt.SelectionProjectId && item.SelectionVersion == receipt.SelectionVersion)) history.Add(receipt);
+            await _store.SaveAsync(snapshot with { Projects = projects, Assets = assets, Rules = rules, FinalResults = results, ConfirmationHistory = history }, cancellationToken).ConfigureAwait(false);
         }
         finally
         {
@@ -566,7 +569,7 @@ public sealed partial class OnlineSelectionProjectViewModel : ObservableObject
         }
     }
 
-    private static SemaphoreSlim GetStoreWriteGate(ISelectionWorkspaceStore store) =>
+    internal static SemaphoreSlim GetStoreWriteGate(ISelectionWorkspaceStore store) =>
         store is JsonSelectionWorkspaceStore jsonStore
             ? FileStoreWriteGates.GetOrAdd(jsonStore.FilePath, static _ => new SemaphoreSlim(1, 1))
             : StoreWriteGates.GetValue(store, static _ => new SemaphoreSlim(1, 1));
@@ -596,7 +599,7 @@ public sealed partial class OnlineSelectionProjectViewModel : ObservableObject
     }
 }
 
-public sealed class OnlineSelectionViewModel : ObservableObject
+public sealed partial class OnlineSelectionViewModel : ObservableObject
 {
     private readonly ISelectionWorkspaceStore _store;
     private readonly IOnlineSelectionProvider _provider;
@@ -743,7 +746,7 @@ public sealed class OnlineSelectionViewModel : ObservableObject
             Projects.Add(new(project));
             SelectedProject = project;
             var initialRule=SelectionRule.Default(project.Id,targetCount,project.DeadlineUtc);
-            if(_provider is IHttpOnlineSelectionWorkflow)initialRule=initialRule with{AllowComments=false,AllowExtraSelections=false};
+            if(_provider is IHttpOnlineSelectionWorkflow)initialRule=initialRule with{AllowComments=true,AllowExtraSelections=false};
             await ProjectPage.OpenProjectAsync(project, initialRule, cancellationToken: cancellationToken).ConfigureAwait(true);
             if(_provider is IHttpOnlineSelectionWorkflow)await ProjectPage.EnsureRemoteProjectAsync(cancellationToken).ConfigureAwait(true);
             await ProjectPage.ImportAssetsAsync(selectedPaths, cancellationToken).ConfigureAwait(true);

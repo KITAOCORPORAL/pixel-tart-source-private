@@ -12,7 +12,7 @@ using RAWSelectionAssistant.Core.Services.OnlineSelection;
 namespace RAWSelectionAssistant.Services.OnlineSelection;
 
 /// <summary>Explicitly configured loopback HTTP/HTTPS test adapter; no listener or implicit cloud service.</summary>
-public sealed class HttpOnlineSelectionProvider : IHttpOnlineSelectionWorkflow, IDisposable
+public sealed partial class HttpOnlineSelectionProvider : IHttpOnlineSelectionWorkflow, IDisposable
 {
  private sealed record Access(Guid ProjectId,string PublicId,string OwnerToken,int Version,long Revision,string? Link=null,long AppliedRevision=0,DateTimeOffset? Expires=null);
  private readonly HttpClient client;private readonly string path;private readonly string ownerKey;private readonly ConcurrentDictionary<Guid,Access> access=new();private readonly SemaphoreSlim accessGate=new(1,1);

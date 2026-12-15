@@ -55,7 +55,7 @@
         <local:StudioPageHeader Style="{StaticResource PixelTart.PageHeader}">
             <StackPanel>
                 <TextBlock Text="在线选片" Style="{StaticResource PageTitleText}" /><ProgressBar Style="{StaticResource PixelTart.ProgressBar.Delayed}" studio:StudioBusyFeedback.IsBusy="{Binding IsBusy}" IsIndeterminate="True"/>
-                <TextBlock Text="云服务未配置时，仅可本地选片。" Style="{StaticResource SecondaryBodyText}" Margin="{DynamicResource Spacing4Thickness}" />
+                <TextBlock Text="{Binding CustomerSyncStatus}" Style="{StaticResource SecondaryBodyText}" Margin="{DynamicResource Spacing4Thickness}" />
             </StackPanel>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
                 <TextBlock Text="{Binding ServiceStatusText}" ToolTip="在线选片服务尚未配置，本地原型仍可使用。" Style="{StaticResource SecondaryBodyText}" VerticalAlignment="Center" Margin="{DynamicResource SpacingHorizontal16}" />
@@ -125,6 +125,7 @@
                             <Button Content="上传 / 重试代理" AutomationProperties.AutomationId="OnlineUploadProxies" Command="{Binding UploadProxiesCommand}" Style="{StaticResource Av2SecondaryButton}" Margin="4" />
                             <Button Content="复制选片链接" AutomationProperties.AutomationId="OnlineCopyLink" Command="{Binding CopyPublishedLinkCommand}" Style="{StaticResource Av2SecondaryButton}" Margin="4" />
                             <Button Content="刷新客户结果" AutomationProperties.AutomationId="OnlineRefreshResults" Command="{Binding RefreshCustomerResultsCommand}" Style="{StaticResource Av2SecondaryButton}" Margin="4" />
+                            <Button Content="授权重新提交" AutomationProperties.AutomationId="OnlineReopenSelection" Command="{Binding ReopenCustomerSelectionCommand}" Style="{StaticResource Av2SecondaryButton}" Margin="4" />
                             <Button Content="撤销发布" AutomationProperties.AutomationId="OnlineUnpublish" Command="{Binding UnpublishCommand}" Style="{StaticResource Av2GhostButton}" Margin="4" />
                         </WrapPanel>
                     </local:StudioPageHeader>
@@ -154,7 +155,7 @@
                                 <TextBlock Style="{StaticResource BodyText}"><Run Text="{Binding Rule.MinimumCount}" /><Run Text=" / " /><Run Text="{Binding Rule.MaximumCount}" /></TextBlock>
                                 <CheckBox Content="允许加选" IsChecked="{Binding Rule.AllowExtraSelections, Mode=OneWay}" Margin="{DynamicResource SpacingVertical12}" />
                                 <CheckBox Content="允许收藏" IsEnabled="False" IsChecked="{Binding Rule.AllowFavorites, Mode=OneWay}" Margin="{DynamicResource SpacingVertical8}" />
-                                <CheckBox Content="允许备注" IsEnabled="False" IsChecked="{Binding Rule.AllowComments, Mode=OneWay}" Margin="{DynamicResource SpacingVertical8}" />
+                                <CheckBox Content="允许客户备注" IsEnabled="False" IsChecked="{Binding Rule.AllowComments, Mode=OneWay}" Margin="{DynamicResource SpacingVertical8}" />
                                 <CheckBox Content="确认后锁定" IsEnabled="False" IsChecked="{Binding Rule.LockAfterConfirmation, Mode=OneWay}" Margin="{DynamicResource SpacingVertical8}" />
                             </StackPanel>
                         </ScrollViewer>

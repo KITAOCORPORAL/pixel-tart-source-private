@@ -221,6 +221,7 @@ public sealed record SelectionWorkspaceSnapshot(
 {
     // A missing entry means no recorded copy. Older workspaces have no such field.
     public IReadOnlyList<SelectionRawCopyReceipt> RawCopies { get; init; } = [];
+    public IReadOnlyList<SelectionFinalResult> ConfirmationHistory { get; init; } = [];
     public static SelectionWorkspaceSnapshot Empty { get; } = new([], [], [], []);
 }
 

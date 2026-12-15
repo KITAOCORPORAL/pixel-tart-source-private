@@ -332,6 +332,8 @@ public partial class App : Application
                 _compositionRoot.SelectionProxyJpegService,
                 Path.Combine(AppDataPaths.OnlineSelectionDirectory, "Proxies"),
                 dialogService);
+            _onlineSelectionMonitor = onlineSelectionPage;
+            onlineSelectionPage.StartCustomerResultMonitoring(_compositionRoot.NotificationCenter);
 
             _mainViewModel = new MainViewModel(
                 normalizer,
@@ -489,10 +491,12 @@ public partial class App : Application
 
     internal Task StopNormalTasksAsync() => _compositionRoot?.TaskEngine.StopAsync() ?? Task.CompletedTask;
 
+    private OnlineSelectionViewModel? _onlineSelectionMonitor;
     private Task? _normalShutdown;
     internal Task PrepareNormalShutdownAsync() => _normalShutdown ??= PrepareNormalShutdownCoreAsync();
     private async Task PrepareNormalShutdownCoreAsync()
     {
+        if (_onlineSelectionMonitor is not null) await _onlineSelectionMonitor.StopCustomerResultMonitoringAsync();
         if (_compositionRoot is not null)
         {
             await _compositionRoot.BookingReminderScheduler.StopAsync();
@@ -509,6 +513,9 @@ public partial class App : Application
     protected override void OnExit(ExitEventArgs e)
     {
         _capturePipe?.Dispose();
+        // Cancellation is immediate; normal shutdown has already awaited monitor completion.
+        if (_normalShutdown?.IsCompletedSuccessfully != true && _onlineSelectionMonitor is not null)
+            _ = _onlineSelectionMonitor.StopCustomerResultMonitoringAsync();
 #if ASSET_LIBRARY_P3_AUTOMATED_ACCEPTANCE
         CompleteP3AutomatedExit(e);
 #else
