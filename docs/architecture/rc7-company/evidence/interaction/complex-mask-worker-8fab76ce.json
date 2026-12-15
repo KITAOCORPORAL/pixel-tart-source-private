@@ -1,0 +1,17 @@
+{
+  "test": "ContinuousComplexMaskWorkerPublishesBeforePenStops",
+  "scope": "compiled mask sampler under continuous 20 ms timed inputs",
+  "lastValueAllRuns": 99, "maxConcurrencyAllRuns": 1,
+  "releaseAssemblies": [
+    {
+      "source": "9dc1547fb3cd53d16045b26ec159ace230194812", "runs": 6, "passed": 6,
+      "firstFrameMs": [412.713, 449.145, 367.2528, 367.5395, 381.3684, 375.8972],
+      "duringFrames": [43, 44, 47, 45, 46, 46], "fullSuiteResult": "Failed: first frame exceeded the 1000 ms assertion budget"
+    },
+    {
+      "source": "8fab76ce0dab490726ebb7486934324cb5897b10", "runs": 6, "passed": 6,
+      "firstFrameMs": [363.7375, 412.183, 441.4689, 348.3611, 498.9894, 436.0218],
+      "duringFrames": [42, 37, 40, 40, 39, 36], "fullSuiteResult": "Passed"
+    }
+  ]
+}
