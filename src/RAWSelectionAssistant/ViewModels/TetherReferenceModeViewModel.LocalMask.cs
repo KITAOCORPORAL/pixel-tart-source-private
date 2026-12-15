@@ -2,7 +2,7 @@ using RAWSelectionAssistant.Core.Services.Projects;
 namespace RAWSelectionAssistant.ViewModels;
 public sealed partial class TetherReferenceModeViewModel
 {
-    // Existing display-sRGB compositor only. Linear documents and independent RAW without local editing remain gated.
+    // Linear graph compositing is evaluated by PV8. Earlier linear documents retain their original gate.
     public bool LocalCompositeEditingAvailable
     {
         get
@@ -10,7 +10,7 @@ public sealed partial class TetherReferenceModeViewModel
 #if WHOLE_APP_DIAGNOSTIC
             return true;
 #else
-            return !ReadOnlyTarget&&!LinearDocumentEditing&&(!IndependentRawMode||RawLocalEditing)&&SelectedAdjustmentNode is {Type:ColorStudioNodeType.BasicTone or ColorStudioNodeType.WhiteBalance or ColorStudioNodeType.ColorBalance or ColorStudioNodeType.Levels or ColorStudioNodeType.Curve or ColorStudioNodeType.Details or ColorStudioNodeType.SkinTone or ColorStudioNodeType.Preset or ColorStudioNodeType.GraphMix};
+            return !ReadOnlyTarget&&(!LinearDocumentEditing||IsLinearGraph)&&(!IndependentRawMode||RawLocalEditing)&&SelectedAdjustmentNode is {Type:ColorStudioNodeType.BasicTone or ColorStudioNodeType.WhiteBalance or ColorStudioNodeType.ColorBalance or ColorStudioNodeType.Levels or ColorStudioNodeType.Curve or ColorStudioNodeType.Details or ColorStudioNodeType.SkinTone or ColorStudioNodeType.Preset or ColorStudioNodeType.GraphMix};
 #endif
         }
     }
@@ -63,7 +63,7 @@ public sealed partial class TetherReferenceModeViewModel
         if (mask.Strokes.Count >= 2000 || mask.Strokes.Sum(s => s.Points.Count) + stroke.Points.Count > 100000)
         {
             StatusText = "蒙版已达到 2,000 笔或 100,000 点限制，本笔未应用。";
-            return !ReadOnlyTarget&&!LinearDocumentEditing&&(!IndependentRawMode||RawLocalEditing)&&SelectedAdjustmentNode is {Type:ColorStudioNodeType.BasicTone or ColorStudioNodeType.WhiteBalance or ColorStudioNodeType.ColorBalance or ColorStudioNodeType.Levels or ColorStudioNodeType.Curve or ColorStudioNodeType.Details or ColorStudioNodeType.SkinTone or ColorStudioNodeType.Preset or ColorStudioNodeType.GraphMix};
+            return false;
         }
         var changed = mask with { Strokes = mask.Strokes.Append(stroke.Freeze()).ToArray() };
         ChangeStack(nodes => nodes.Select(n => n.Id == selected.Id

@@ -11,7 +11,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel
     public AsyncRelayCommand CreateProfessionalRawCommand {get;private set;}=null!;
     public AsyncRelayCommand ApplyProfessionalRawCommand {get;private set;}=null!;
     public bool IsProfessionalRaw=>ActiveTarget?.RawDefinition is not null;
-    public bool IsLinearProfessionalRaw=>ActiveTarget?.RawDefinition is {InputConfiguration:"LibRaw021LinearProPhotoD65V1",RawWideOutput:null};
+    public bool IsLinearProfessionalRaw=>ActiveTarget?.RawDefinition is {InputConfiguration:"LibRaw021LinearProPhotoD65V1"} d && (d.RawWideOutput is null || LinearGraphV8.IsActive(d));
     public bool IsLegacyRaw=>!IsProfessionalRaw;
     public double RawExposureEv {get;set;}
     public double RawRedGain {get;set;}=1;
@@ -76,12 +76,12 @@ public sealed partial class ReferenceColorWorkspaceViewModel
         });
         ApplyProfessionalRawCommand=new AsyncRelayCommand(async _=>
         {
-            if(ActiveTarget is not {} target||target.RawDefinition is null||target.RawDefinition.IsRenderedInput||target.RawDefinition.RawWideOutput is not null||IsLoading||IsExporting||IsInstantGenerating||Editor.ReadOnlyTarget||target.RawDefinition.SceneExposure?.Locked==true)return;
+            if(ActiveTarget is not {} target||target.RawDefinition is null||target.RawDefinition.IsRenderedInput||target.RawDefinition.RawWideOutput is not null&&!LinearGraphV8.IsActive(target.RawDefinition)||IsLoading||IsExporting||IsInstantGenerating||Editor.ReadOnlyTarget||target.RawDefinition.SceneExposure?.Locked==true)return;
             try
             {
                 var previous=target.RawDefinition;var version=target.ActiveEditVersionId;var revision=Volatile.Read(ref _activationRevision);
-                var next=previous with{WhiteBalance=RawUseCameraWhiteBalance?"Camera":"CameraGains",RedGain=RawRedGain,GreenGain=RawGreenGain,BlueGain=RawBlueGain,ExposureEv=RawExposureEv};next=next.Validate();
-                var master=target.LinearRawMaster?.Contract.DecodeKey==next.DecodeKey?target.LinearRawMaster:await _professionalDecoder.DecodeAsync(target.Path,next);
+                var next=previous with{WhiteBalance=RawUseCameraWhiteBalance?"Camera":"CameraGains",RedGain=RawRedGain,GreenGain=RawGreenGain,BlueGain=RawBlueGain,ExposureEv=LinearGraphV8.IsActive(previous)?0:RawExposureEv};next=next.Validate();
+                var master=target.LinearRawMaster?.Contract.DecodeKey==next.DecodeKey?target.LinearRawMaster:await DecodeProfessionalInputAsync(target.Path,next);
                 if(_disposed||!ReferenceEquals(ActiveTarget,target)||target.ActiveEditVersionId!=version||target.RawDefinition!=previous||revision!=Volatile.Read(ref _activationRevision))return;
                 if(!string.Equals(master.Contract.SourceSha256,target.SourceHash,StringComparison.OrdinalIgnoreCase))throw new IOException("RAW 源身份改变。");
                 RememberRawLocal(target,previous);target.RawDefinition=next;target.LinearRawMaster=master;target.RawInput=master.Contract;await ActivateTargetAsync(target);CaptureEditVersion(target);
@@ -141,13 +141,13 @@ public sealed partial class ReferenceColorWorkspaceViewModel
         RawExposureEv=definition.ExposureEv;RawRedGain=definition.RedGain;RawGreenGain=definition.GreenGain;RawBlueGain=definition.BlueGain;RawUseCameraWhiteBalance=definition.WhiteBalance=="Camera";
         foreach(var name in new[]{nameof(PhotoGradeRasterToolsEnabled),nameof(IsProfessionalRaw),nameof(IsLinearProfessionalRaw),nameof(IsLegacyRaw),nameof(RawExposureEv),nameof(RawRedGain),nameof(RawGreenGain),nameof(RawBlueGain),nameof(RawUseCameraWhiteBalance)})OnPropertyChanged(name);
         RestoreInstantControls(definition.InstantFilm);RefreshSyncAvailability();
-        RawPipelineStatus=definition.SrgbExposure is not null?"Rendered sRGB D65 → Linear sRGB exposure v1 → sRGB encode/clip；非场景RAW/显示ICC":definition.InputConfiguration=="LegacyRawEditsSrgbFloatV1"?"PV6 · 旧RAW完整编辑 → 已渲染sRGB · 不重复白平衡/曝光/显示转换":definition.InputConfiguration=="RenderedSrgbFloatV1"?"PV5 · 完整JPEG → WIC sRGB · 不重复应用白平衡；创作非标定":$"PV4 · {master.Contract.Model} · LibRaw Linear ProPhoto D65 → sRGB · 解码饱和通道 {master.Contract.SaturatedChannelSamples:N0}；不代表未裁切传感器";OnPropertyChanged(nameof(RawPipelineStatus));
+        RawPipelineStatus=LinearGraphV8.IsActive(definition)?$"PV8 · {LinearSpaceName(definition.LocalEdits!.Stack.WorkingSpace)} · 输出 {definition.ColorState!.Output.Label}":definition.SrgbExposure is not null?"Rendered sRGB D65 → Linear sRGB exposure v1 → sRGB encode/clip；非场景RAW/显示ICC":definition.InputConfiguration=="LegacyRawEditsSrgbFloatV1"?"PV6 · 旧RAW完整编辑 → 已渲染sRGB · 不重复白平衡/曝光/显示转换":definition.InputConfiguration=="RenderedSrgbFloatV1"?"PV5 · 完整JPEG → WIC sRGB · 不重复应用白平衡；创作非标定":$"PV4 · {master.Contract.Model} · LibRaw Linear ProPhoto D65 → sRGB · 解码饱和通道 {master.Contract.SaturatedChannelSamples:N0}；不代表未裁切传感器";OnPropertyChanged(nameof(RawPipelineStatus));
         StatusText="原尺寸管线预览完成；即时胶片为创作近似，非相纸标定";
         Kitao.InstantFilm.Research.CandidateProcessingEvidence.Enter("PreviewCommit",token);
         if(_disposed||revision!=Volatile.Read(ref _activationRevision))throw new OperationCanceledException(token);
         if(before is not null){_comparisonKey=ComparisonKey(master,ComparisonDefinition(definition));_comparisonImage=before;}
         UpdateComparisonAvailability();
-        CaptureEditVersion(target);EnsureR53Variants(target);if(Editor.RawLocalEditing)WarmRawFastBase(master,definition);NotifySceneExposure();NotifyColorState();QueueLayerThumbnails();await RefreshPreviewAnalysisAsync(token,image);
+        CaptureEditVersion(target);EnsureR53Variants(target);if(Editor.RawLocalEditing && definition.ColorState?.Version!=2)WarmRawFastBase(master,definition);NotifySceneExposure();NotifyColorState();QueueLayerThumbnails();await RefreshPreviewAnalysisAsync(token,image);
         token.ThrowIfCancellationRequested();if(_disposed||revision!=Volatile.Read(ref _activationRevision)||target.RawDefinition!=definition)throw new OperationCanceledException(token);
     }
     private async Task ExportProfessionalRawAsync(ReferenceTargetItem target,ProfessionalRawDefinition definition,string temporary,StudioExportFormat format,CancellationToken token)

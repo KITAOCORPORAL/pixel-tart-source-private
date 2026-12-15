@@ -12,7 +12,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel
  public bool ExplicitSdrDisplayColor{get=>Layout.ExplicitSdrDisplayColor;set{Layout=Layout with{ExplicitSdrDisplayColor=value};OnPropertyChanged();ScheduleR53Autosave();}}
  public RgbIccIdentityV1? ManualMonitorProfile=>Layout.ManualMonitorProfile;
  public void SetManualMonitorProfile(string? file){if(file is null){Layout=Layout with{ManualMonitorProfile=null};}else{var profile=RgbIccIdentityV1.FromBytes(File.ReadAllBytes(file),"Manual monitor ICC");using var cms=new LcmsRgbEngine();cms.Validate(profile);Layout=Layout with{ManualMonitorProfile=profile};}OnPropertyChanged(nameof(ManualMonitorProfile));ScheduleR53Autosave();}
- public string ColorManagementStatus=>ActiveTarget?.RawDefinition?.ColorState is{} s?$"颜色变体 V{s.Version} · {s.InputPolicy} · 输入 {s.Input.Sha256[..8]} → 编辑 {(s.Version==2?"线性ProPhoto D50":"encoded sRGB·V1")} → 输出 {s.Output.Label}":"兼容颜色路径 · 未迁移；创建颜色变体后才执行显式 ICC 转换";
+ public string ColorManagementStatus=>ActiveTarget?.RawDefinition is {} d && LinearGraphV8.IsActive(d)?$"PV8 · {LinearSpaceName(d.LocalEdits!.Stack.WorkingSpace)} · 输入 {d.ColorState!.Input.Label} → 输出 {d.ColorState.Output.Label}":ActiveTarget?.RawDefinition?.ColorState is{} s?$"颜色变体 V{s.Version} · {s.InputPolicy} · 输入 {s.Input.Sha256[..8]} → 编辑 {(s.Version==2?"线性ProPhoto D50":"encoded sRGB·V1")} → 输出 {s.Output.Label}":"兼容颜色路径 · 未迁移；创建颜色变体后才执行显式 ICC 转换";
  public async Task CreateManagedColorVariantAsync(bool assign=false,bool linearWide=false)
  {
 #if WHOLE_APP_DIAGNOSTIC

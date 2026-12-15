@@ -445,6 +445,7 @@ public sealed partial class TetherReferenceModeViewModel : ObservableObject, IDi
     {
         if(ReadOnlyTarget||AdjustmentStack.Nodes.Any(n=>n.IsLocked)){StatusText="当前变体或图层锁定，未替换方案。";return;}
         if (SelectedColorScheme is not { } scheme) return;
+        if (!LinearGraphV8.Compatible(AdjustmentStack,scheme.Stack)) { StatusText="请在同一处理版本与线性空间内应用方案。";return; }
         CommitEditTransaction();
         _undoStacks.Push(CloneHistoryStack(EffectiveEditingStack())!); _undoSelections.Push(_selectedAdjustmentNodeId);
         _redoStacks.Clear(); _redoSelections.Clear();
@@ -467,6 +468,7 @@ public sealed partial class TetherReferenceModeViewModel : ObservableObject, IDi
     }
     private bool CanReplaceLegacyScheme()
     {
+        if (IsLinearGraph) { StatusText="旧版方案不能覆盖线性图。";return false; }
         if (!ReadOnlyTarget && !AdjustmentStack.Nodes.Any(n => n.IsLocked)) return true;
         StatusText = "原始变体或图层已锁定，未替换方案。";
         return false;
@@ -477,7 +479,7 @@ public sealed partial class TetherReferenceModeViewModel : ObservableObject, IDi
         _presetPreviewNode = null; NotifyPresetPreview();
         var previous = EffectiveEditingStack(); var nodes = change(previous.Nodes).ToArray();
         if(RawLocalEditing&&nodes.Any(n=>!ProfessionalRawLocalRenderer.Supports(n.Type))){StatusText="当前RAW局部层不支持此工具；原定义保持。";return;} if (nodes.Length == 0) return;
-        if(LinearDocumentEditing&&nodes.Any(n=>!LinearWideToolsV1.Supported(n))){StatusText="此线性工作域尚未支持该工具或混合模式，原调整保留。";return;}
+        if(LinearDocumentEditing&&(IsLinearGraph ? nodes.Length>64 || nodes.Any(n=>!LinearGraphV8.Supported(n)) : nodes.Any(n=>!LinearWideToolsV1.Supported(n)))){StatusText="此线性工作域尚未支持该工具或混合模式，原调整保留。";return;}
         // Enforce at the mutation boundary, including tool panels, curves and drag reorder.
         // Visibility and user-lock toggles are allowed; system locks cannot be removed.
         foreach(var locked in previous.Nodes.Where(n=>n.IsLocked))
@@ -491,7 +493,7 @@ public sealed partial class TetherReferenceModeViewModel : ObservableObject, IDi
         if(reconciled is not null&&previous.Nodes.Any(n=>n.IsLocked&& !previous.Graph!.Edges.Where(e=>e.From==n.Id||e.To==n.Id).SequenceEqual(reconciled.Edges.Where(e=>e.From==n.Id||e.To==n.Id)))){StatusText="锁定节点连线保持，未重排。";return;}
         if (previous.Nodes.SequenceEqual(nodes)) return;
         if (_editTransactionBefore is null) { _undoStacks.Push(previous); _undoSelections.Push(_selectedAdjustmentNodeId); }
-        _redoStacks.Clear(); _redoSelections.Clear(); AdjustmentStack = (previous with { Nodes = nodes, Graph=reconciled, ProcessingVersion = processingVersion ?? previous.ProcessingVersion }).Normalize(); if (render) _ = DebouncedRenderAsync();
+        _redoStacks.Clear(); _redoSelections.Clear(); AdjustmentStack = (previous with { Nodes = nodes, Graph=reconciled, ProcessingVersion = IsLinearGraph ? LinearGraphV8.Version : processingVersion ?? previous.ProcessingVersion }).Normalize(); if (render) _ = DebouncedRenderAsync();
     }
     public void BeginEditTransaction()
     {
