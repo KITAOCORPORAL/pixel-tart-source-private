@@ -12,6 +12,7 @@ Get-ChildItem Env: |Where-Object {$_.Name -match '^(KITAO_|PIXEL_?TART)|^(TMP|TE
 try{
  New-Item -ItemType Directory -Path $Output,"$Output/temp","$Output/runtime"|Out-Null
  $env:KITAO_TEST_RESOURCE_ROOT=$repo;$env:PIXEL_TART_ISOLATED_RUNTIME='1';$env:PIXEL_TART_ISOLATED_RUNTIME_ROOT="$Output/runtime";$env:TEMP=$env:TMP="$Output/temp"
+ $env:KITAO_RC8_SELECTION_HANDOFF="$Output/selected-handoff.private.json";
  $env:KITAO_RC8_SELECTION_SERVER=$server;$env:KITAO_RC8_SELECTION_EVIDENCE="$Output/summary.json"
  if($InputManifest){$env:KITAO_RC8_SELECTION_INPUT=(Resolve-Path -LiteralPath $InputManifest).Path}else{Remove-Item Env:KITAO_RC8_SELECTION_INPUT -ErrorAction SilentlyContinue}
  $args=@('test',"$repo/tests/RAWSelectionAssistant.WpfTests/RAWSelectionAssistant.WpfTests.csproj",'-c','Release','--artifacts-path',$Artifacts,'--no-build','--nologo','--logger','trx;LogFileName=run.trx','--results-directory',$Output,'--filter','FullyQualifiedName~Rc8SelectionHttpWorkflowTests')

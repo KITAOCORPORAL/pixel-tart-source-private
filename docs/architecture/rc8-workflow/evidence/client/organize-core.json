@@ -1,0 +1,14 @@
+{
+  "scope": "Development Core actual-files copy/preview regressions; no UI or persistent task claims",
+  "trxSHA256": "0437fc45813f4ea47d92b99a60aa42710d8fcdae7aead38ab99a49a33481848d",
+  "tests": [
+    {
+      "name": "OldOrOfflineSourcesCannotAcquireCopyAuthorityAndCollectionsDoNotCopy",
+      "outcome": "Passed"
+    },
+    {
+      "name": "SameNamesUseStableIdsAndCopyRetryPreservesForeignOutputs",
+      "outcome": "Passed"
+    }
+  ]
+}

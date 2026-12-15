@@ -23,6 +23,8 @@
 - **PASS，协议测试**：`node --test tests/SelectionMiniProgram.Tests/selection-client.test.js` 5/5，包括HTTPS约束、凭据不入URL、模糊网络结果重试、错批次确认拒绝及禁止RAW端点。使用受控wx网络适配器，不冒充微信真机。
 - **UNVERIFIED**：微信开发者工具、真机、AppID、域名审核、正式部署；浏览器真实手动操作尚未执行。本轮未使用浏览器/Computer Use。
 
+同一项目进一步完成[20份源文件安全归片](evidence/client/http-psylos02.json)：集合去重、预览、复制、重复执行、外来冲突保留及离线拒绝通过，详见[归片报告](06_ORGANIZE_AND_NOTIFICATION.md)。
+
 ## 复验
 
 先将 WPF 测试与 SelectionApi.Server Release 编译到同一个外置 `--artifacts-path`，运行[私有桌面组件脚本](evidence/client/run-http.ps1)。可传 `InputManifest`，内容仅为 `projectId` 和隔离照片 `paths`。脚本新建服务、临时授权和工作区，不读取用户既有access、DPAPI凭据或真实客户数据。新生成的私有授权与完整日志只留测试输出目录，仓库仅保留脱敏摘要。
