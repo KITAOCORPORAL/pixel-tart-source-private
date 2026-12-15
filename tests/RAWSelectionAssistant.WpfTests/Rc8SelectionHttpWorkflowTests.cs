@@ -98,7 +98,22 @@ public sealed class Rc8SelectionHttpWorkflowTests
             await vm.SynchronizeCustomerConfirmationsAsync(); await vm.SynchronizeCustomerConfirmationsAsync(); await vm.StopCustomerResultMonitoringAsync();
             var saved = await store.LoadAsync(); Assert.AreEqual(workflow, saved.Projects.Single().WorkflowProjectId); Assert.AreEqual(20, saved.FinalResults.Single().Items.Count(a => a.Selected)); Assert.AreEqual(3, saved.FinalResults.Single().Items.Count(a => !string.IsNullOrEmpty(a.CustomerNote))); Assert.AreEqual(1, (await center.GetHistoryAsync()).Count);
             var reopened = CreateVm(); await reopened.RefreshAsync(); await reopened.OpenProjectAsync(reopened.Projects.Single());
-            Assert.AreEqual(20, reopened.ProjectPage.SelectedCount); await reopened.ProjectPage.ReopenCustomerSelectionAsync(); Assert.IsNull(reopened.ProjectPage.FinalResult);
+            Assert.AreEqual(20, reopened.ProjectPage.SelectedCount);
+            await reopened.ProjectPage.CreateSelectedCollectionAsync(); await reopened.ProjectPage.CreateSelectedCollectionAsync();
+            Assert.AreEqual(1, (await store.LoadAsync()).SelectedCollections.Count);
+            var destination=Path.Combine(root,"organized");var organizePreview=await reopened.ProjectPage.PreviewSelectedSourcesAsync(destination);
+            Assert.IsTrue(organizePreview.CanExecute);Assert.AreEqual(20,organizePreview.Items.Count);
+            var outputs=await reopened.ProjectPage.CopySelectedSourcesAsync(destination);var repeat=await reopened.ProjectPage.CopySelectedSourcesAsync(destination);
+            CollectionAssert.AreEqual(outputs.ToArray(),repeat.ToArray());Assert.AreEqual(20,Directory.GetFiles(destination,"*",SearchOption.AllDirectories).Length);
+            Assert.IsTrue(organizePreview.Items.All(i=>Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(i.OutputPath!)))==i.SourceSha256));
+            await File.WriteAllTextAsync(outputs[0],"foreign content");var conflict=await reopened.ProjectPage.PreviewSelectedSourcesAsync(destination);Assert.IsFalse(conflict.CanExecute);
+            await Assert.ThrowsAsync<InvalidDataException>(()=>reopened.ProjectPage.CopySelectedSourcesAsync(destination));Assert.AreEqual("foreign content",await File.ReadAllTextAsync(outputs[0]));
+            var selectedFirst=organizePreview.Items[0];var offline=paths.Select(p=>p==selectedFirst.SourcePath?p+".offline":p).ToArray();
+            var models=reopened.ProjectPage.Assets.Select(a=>a.ToModel()).Select(a=>a.Id==selectedFirst.ImageId?a with{LocalSourcePath=a.LocalSourcePath+".offline"}:a).ToArray();
+            Assert.IsFalse((await SelectionOrganizeService.PreviewAsync(reopened.ProjectPage.Project!,reopened.ProjectPage.FinalResult!,models)).CanExecute);
+            var receiptHandoff=Environment.GetEnvironmentVariable("KITAO_RC8_SELECTION_HANDOFF");
+            if(!string.IsNullOrWhiteSpace(receiptHandoff))await File.WriteAllTextAsync(receiptHandoff,JsonSerializer.Serialize(new{projectId=workflow,albumId=reopened.ProjectPage.Project!.Id,selectionVersion=1,selected=organizePreview.Items.Select(i=>new{selectionAssetId=i.ImageId,sourceHash=i.SourceSha256,sourcePath=i.SourcePath}).ToArray()}));
+            await reopened.ProjectPage.ReopenCustomerSelectionAsync(); Assert.IsNull(reopened.ProjectPage.FinalResult);
             view = await Get(route); revision = view.GetProperty("project").GetProperty("revision").GetInt64();
             Assert.AreEqual(2, view.GetProperty("project").GetProperty("selectionVersion").GetInt32());
             var changed = await Send(route + "/choices/" + assets[0].GetProperty("selectionAssetId").GetGuid(), new { selected = false, favorite = false, expectedSelectionVersion = 2, expectedRevision = revision, operationId = "v2-change" }, HttpMethod.Put);
@@ -107,7 +122,7 @@ public sealed class Rc8SelectionHttpWorkflowTests
             Assert.AreEqual(19, reopened.ProjectPage.SelectedCount); Assert.AreEqual(2, saved.ConfirmationHistory.Count); Assert.AreEqual(20, saved.ConfirmationHistory.First(a => a.SelectionVersion == 1).Items.Count(a => a.Selected));
             Assert.IsTrue(paths.All(p => hashes[p] == Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(p)))));
             var evidence = Environment.GetEnvironmentVariable("KITAO_RC8_SELECTION_EVIDENCE");
-            if (!string.IsNullOrWhiteSpace(evidence)) await File.WriteAllTextAsync(evidence, JsonSerializer.Serialize(new { scope = "Real desktop view models, isolated loopback SelectionApi.Server, generated or explicitly supplied fixture photos; no camera/WeChat/native menu claims", sourceCount=paths.Length, distinctSourceHashes=hashes.Values.Distinct().Count(), workflowProjectId=workflow, albumId=saved.Projects.Single().Id, firstSelected=20, secondSelected=19, comments=3, confirmations=saved.ConfirmationHistory.Count, persistedNotifications=(await center.GetHistoryAsync()).Count, sourcesIntact=true, normalProviderAccessOnly=true }));
+            if (!string.IsNullOrWhiteSpace(evidence)) await File.WriteAllTextAsync(evidence, JsonSerializer.Serialize(new { scope = "Real desktop view models, isolated loopback SelectionApi.Server, generated or explicitly supplied fixture photos; no camera/WeChat/native menu claims", sourceCount=paths.Length, distinctSourceHashes=hashes.Values.Distinct().Count(), workflowProjectId=workflow, albumId=saved.Projects.Single().Id, firstSelected=20, secondSelected=19, comments=3, confirmations=saved.ConfirmationHistory.Count, persistedNotifications=(await center.GetHistoryAsync()).Count, sourcesIntact=true, normalProviderAccessOnly=true,logicalCollections=1,organizedFiles=20,duplicateCopySafe=true,foreignOutputPreserved=true,offlineRejected=true }));
         }
         finally
         {

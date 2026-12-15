@@ -89,6 +89,7 @@ public sealed record SelectionAsset(
 {
     // Local workspace provenance. HTTP providers project explicit client DTOs; never upload this record.
     public SelectionRawSourceIdentity? RawSource { get; init; }
+    public string? SourceContentSha256 { get; init; }
 }
 
 public sealed record SelectionRawSourceIdentity(Guid WorkflowProjectId, Guid StudioTargetId,
@@ -222,6 +223,7 @@ public sealed record SelectionWorkspaceSnapshot(
     // A missing entry means no recorded copy. Older workspaces have no such field.
     public IReadOnlyList<SelectionRawCopyReceipt> RawCopies { get; init; } = [];
     public IReadOnlyList<SelectionFinalResult> ConfirmationHistory { get; init; } = [];
+    public IReadOnlyList<RAWSelectionAssistant.Core.Services.OnlineSelection.SelectionCollection> SelectedCollections { get; init; } = [];
     public static SelectionWorkspaceSnapshot Empty { get; } = new([], [], [], []);
 }
 

@@ -158,6 +158,7 @@ public sealed partial class OnlineSelectionProjectViewModel : ObservableObject
         DeleteCloudAssetCommand = new AsyncRelayCommand(parameter => DeleteCloudAssetAsync(parameter as OnlineSelectionAssetViewModel), _ => !IsBusy && IsProjectOpen);
         InitializeHttpCommands();
         InitializeRawCommands();
+        InitializeOrganizeCommands();
     }
 
     public ObservableCollection<OnlineSelectionAssetViewModel> Assets { get; }
@@ -265,7 +266,7 @@ public sealed partial class OnlineSelectionProjectViewModel : ObservableObject
                 var now = DateTimeOffset.UtcNow;
                 var model = new SelectionAsset(Guid.NewGuid(), Project.Id, Path.GetFileName(path), path, null,
                     SelectionAssetStatus.Queued, order++, false, now, now);
-                model = model with { RawSource = await SelectionRawIdentityResolver.ReadIdentityAsync(Project, model, cancellationToken).ConfigureAwait(true) };
+                model = model with { RawSource = await SelectionRawIdentityResolver.ReadIdentityAsync(Project, model, cancellationToken).ConfigureAwait(true), SourceContentSha256 = await SourceDigestAsync(path, cancellationToken) };
                 var item = new OnlineSelectionAssetViewModel(model);
                 Assets.Add(item);
                 await SaveAsync(cancellationToken).ConfigureAwait(true);
@@ -288,6 +289,8 @@ public sealed partial class OnlineSelectionProjectViewModel : ObservableObject
         }
     }
 
+    private static async Task<string> SourceDigestAsync(string path, CancellationToken ct) { await using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read, 131072, FileOptions.Asynchronous | FileOptions.SequentialScan); return Convert.ToHexString(await System.Security.Cryptography.SHA256.HashDataAsync(stream, ct)); }
+
     private async Task ImportAssetsWithoutProxyAsync(IEnumerable<string> paths, CancellationToken cancellationToken = default)
     {
         if (Project is null) return;
@@ -301,7 +304,7 @@ public sealed partial class OnlineSelectionProjectViewModel : ObservableObject
             if (!File.Exists(path) || !existing.Add(path)) continue;
             var now = DateTimeOffset.UtcNow;
             var asset = new SelectionAsset(Guid.NewGuid(), Project.Id, Path.GetFileName(path), path, null, SelectionAssetStatus.LocalOnly, order++, false, now, now);
-            asset = asset with { RawSource = await SelectionRawIdentityResolver.ReadIdentityAsync(Project, asset, cancellationToken).ConfigureAwait(true) };
+            asset = asset with { RawSource = await SelectionRawIdentityResolver.ReadIdentityAsync(Project, asset, cancellationToken).ConfigureAwait(true), SourceContentSha256 = await SourceDigestAsync(path, cancellationToken) };
             Assets.Add(new OnlineSelectionAssetViewModel(asset));
         }
         StatusText = Assets.Count == 0 ? "尚未导入照片。" : $"已导入 {Assets.Count} 张本地照片；RAW 需先生成代理 JPG。";
@@ -596,6 +599,7 @@ public sealed partial class OnlineSelectionProjectViewModel : ObservableObject
         (DeleteCloudAssetCommand as AsyncRelayCommand)?.RaiseCanExecuteChanged();
         RefreshHttpCommandStates();
         RefreshRawCommandStates();
+        RefreshOrganizeCommands();
     }
 }
 
