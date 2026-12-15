@@ -1,0 +1,22 @@
+{
+  "scope": "Real isolated server repository and filesystem; delayed duplicate requests must not misrepresent newer state",
+  "trxSha256": "3a0ef177b0c5c069c164c20fe054c74d8dffdf0707e5cf9f70f3ea1c4fcff1ec",
+  "tests": [
+    {
+      "name": "AcknowledgedOperationCannotPretendToRestoreAnOvertakenValue",
+      "outcome": "Passed"
+    },
+    {
+      "name": "ChoiceOperationCannotBeReusedForDifferentAssetOrComment",
+      "outcome": "Passed"
+    },
+    {
+      "name": "CommentsAreBoundedVersionedIdempotentAndCannotCrossAlbums",
+      "outcome": "Passed"
+    },
+    {
+      "name": "OwnerAuthorizesAnotherVersionAndBothConfirmedReceiptsSurviveRestart",
+      "outcome": "Passed"
+    }
+  ]
+}
