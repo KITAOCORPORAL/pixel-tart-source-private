@@ -5,7 +5,7 @@ namespace RAWSelectionAssistant.Core.Services.BatchCompression;
 
 public sealed class BatchCompressionTaskHandler(
     IBatchCompressionRequestStore requests,
-    IBatchCompressionService compression) : ITaskHandler, ITaskTerminalStateObserver
+    IBatchCompressionService compression, BatchCompressionOutputStore? outputs=null) : ITaskHandler, ITaskTerminalStateObserver
 {
     public string TaskType => BatchCompressionDefaults.TaskType;
 
@@ -55,6 +55,7 @@ public sealed class BatchCompressionTaskHandler(
 
             var aggregate = Merge(checkpoint, current.Items);
             var durableCheckpoint = CreateCheckpoint(checkpoint.OriginalRequest, aggregate);
+            if(outputs is not null)await outputs.SaveAsync(await BatchCompressionOutputStore.CaptureAsync(context.Definition.Id,checkpoint.OriginalRequest.ProjectId,aggregate,CancellationToken.None),CancellationToken.None).ConfigureAwait(false);
             var summary = Summarize(checkpoint.OriginalRequest.SourceFiles.Count, aggregate);
             var state = ResolveState(checkpoint.OriginalRequest.SourceFiles.Count, aggregate);
             requests.Update(context.Definition.Id, durableCheckpoint);
@@ -132,7 +133,7 @@ public sealed class BatchCompressionTaskHandler(
 
 public sealed class BatchCompressionTaskCoordinator(
     ITaskEngine taskEngine,
-    IBatchCompressionRequestStore requests) : IBatchCompressionTaskCoordinator
+    IBatchCompressionRequestStore requests, BatchCompressionOutputStore? outputs=null) : IBatchCompressionTaskCoordinator
 {
     public async Task<Guid> StartAsync(BatchCompressionRequest request, CancellationToken cancellationToken = default)
     {
@@ -152,6 +153,9 @@ public sealed class BatchCompressionTaskCoordinator(
             throw;
         }
     }
+
+    public Task<BatchCompressedOutputs?> GetOutputsAsync(Guid taskId,CancellationToken cancellationToken=default) =>
+        outputs?.LoadAsync(taskId,cancellationToken) ?? Task.FromResult<BatchCompressedOutputs?>(null);
 
     public Task CancelAsync(Guid taskId, CancellationToken cancellationToken = default) =>
         taskEngine.CancelAsync(taskId, cancellationToken);

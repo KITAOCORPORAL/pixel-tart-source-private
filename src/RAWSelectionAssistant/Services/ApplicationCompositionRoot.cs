@@ -156,7 +156,8 @@ public sealed class ApplicationCompositionRoot
         var batchCompression = new BatchCompressionSafeService(
             new RAWSelectionAssistant.Services.BatchCompression.WpfBatchCompressionEncoder(),
             new FileOperationValidator(), new FileConflictResolver(), verification, audit, notifications, executor);
-        var batchHandler = new BatchCompressionTaskHandler(batchRequests, batchCompression);
+        var compressedOutputs=new BatchCompressionOutputStore();
+        var batchHandler = new BatchCompressionTaskHandler(batchRequests, batchCompression,compressedOutputs);
         var publishingRequests = new PublishingRequestStore();
         var publishingHandler = new PublishingTaskHandler(publishingRequests, new PublishingExportService(new RAWSelectionAssistant.Services.Publishing.WpfPublishingRenderer()));
         var engine = new TaskEngine(repository, new ConservativeTaskScheduler(), [bridge, rawHandler, batchHandler, publishingHandler], audit, notifications);
@@ -167,7 +168,7 @@ public sealed class ApplicationCompositionRoot
         await taskCenter.InitializeAsync(cancellationToken);
         return new(database, migration, jsonMigration, bridge, engine, taskCenter, notifications, audit, planner, executor, verification, undo,
             new RawToJpegTaskCoordinator(engine, rawRequests, rawDecoder),
-            new BatchCompressionTaskCoordinator(engine, batchRequests),
+            new BatchCompressionTaskCoordinator(engine, batchRequests,compressedOutputs),
             new PublishingTaskCoordinator(engine, publishingRequests),
             selectionProxyJpegService);
     }

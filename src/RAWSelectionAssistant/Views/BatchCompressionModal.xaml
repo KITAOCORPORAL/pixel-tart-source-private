@@ -50,6 +50,7 @@
 
                     <TextBlock Text="最长边（像素）" Style="{StaticResource Av2FieldLabel}" Margin="0,16,0,4" />
                     <TextBox Style="{StaticResource Av2TextBox}" Text="{Binding LongestEdge, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Text="关闭保留元数据可移除EXIF及GPS；ICC单独选择保留。" Style="{StaticResource CaptionText}" TextWrapping="Wrap" Margin="0,8,0,0"/>
                     <CheckBox Content="保留元数据" IsChecked="{Binding PreserveMetadata}" Margin="0,16,0,0" />
                     <CheckBox Content="保留 ICC 色彩配置" IsChecked="{Binding PreserveIccProfile}" Margin="0,8,0,0" />
 
@@ -71,6 +72,8 @@
                     <ProgressBar Style="{StaticResource PixelTart.ProgressBar.Delayed}" studio:StudioBusyFeedback.IsBusy="{Binding IsBusy}" Width="180" Height="6" Value="{Binding Progress, Mode=OneWay}" Margin="0,8,0,0" HorizontalAlignment="Left" />
                 </StackPanel>
                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Content="清空批次" Style="{StaticResource Av2SecondaryButton}" Command="{Binding ClearBatchCommand}" Margin="0,0,8,0"/>
+                    <Button Content="ZIP / 邮件草稿" Style="{StaticResource Av2SecondaryButton}" Command="{Binding CreateDeliveryCommand}" AutomationProperties.Name="生成交付ZIP和未发送邮件草稿" Margin="0,0,8,0"/>
                     <Button Content="停止" Style="{StaticResource Av2SecondaryButton}" Command="{Binding CancelCommand}" Margin="0,0,8,0"
                             AutomationProperties.AutomationId="BatchCompressCancelTaskButton" />
                     <Button Content="开始压缩" Style="{StaticResource Av2PrimaryButton}" Command="{Binding StartCommand}" IsDefault="True" />

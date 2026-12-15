@@ -30,6 +30,7 @@ public interface IBatchCompressionRequestStore
 public interface IBatchCompressionTaskCoordinator : ITaskCompletionStateProvider
 {
     Task<Guid> StartAsync(BatchCompressionRequest request, CancellationToken cancellationToken = default);
+    Task<BatchCompressedOutputs?> GetOutputsAsync(Guid taskId,CancellationToken cancellationToken=default)=>Task.FromResult<BatchCompressedOutputs?>(null);
     Task WaitForCompletionAsync(Guid taskId, CancellationToken cancellationToken = default);
     Task CancelAsync(Guid taskId, CancellationToken cancellationToken = default);
 }

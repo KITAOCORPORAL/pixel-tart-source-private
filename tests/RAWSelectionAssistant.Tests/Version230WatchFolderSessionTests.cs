@@ -610,10 +610,11 @@ public sealed class Version230WatchFolderSessionTests
     {
         using var setup=await SetupAsync();var (adapter,source)=setup.Adapter(new StableProbe());
         await using var session=await adapter.StartAsync(new(setup.WatchDirectory,ImportExisting:true));
-        var ready=setup.Temp.CreateFile("watch/final.jpg",[1,2,3]);
+        // Match the production export protocol: marker is durable before image publication.
         setup.Temp.CreateFile("watch/final.jpg.kitao-export.json",[1]);
-        var pending=setup.Temp.CreateFile("watch/pending.tif",[3,2,1]);
+        var ready=setup.Temp.CreateFile("watch/final.jpg",[1,2,3]);
         setup.Temp.CreateFile("watch/pending.tif.kitao-export.pending.json",[1]);
+        var pending=setup.Temp.CreateFile("watch/pending.tif",[3,2,1]);
         source.Publish(WatchFolderEventKind.Created,ready);source.Publish(WatchFolderEventKind.Created,pending);
         await session.ReconcileAsync();await session.ReconcileAsync();
         Assert.IsFalse(WatchFolderPathPolicy.IsCandidate(setup.WatchDirectory,ready));
