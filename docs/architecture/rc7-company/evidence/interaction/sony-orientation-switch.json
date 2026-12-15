@@ -1,0 +1,51 @@
+[
+  {
+    "case": "paired-mixed-arw02",
+    "stage": "arrows",
+    "source": "2.3.0+180a6c13060473bb6b33f9f81b41b64b9f79e306",
+    "status": "DRIVER_SNAPSHOT_REPLACE_FAILED",
+    "observedDrawingsSinceObserverStarted": 31,
+    "dimensionMismatchCount": 0,
+    "matchingProbeHashes": {
+      "B": [
+        "67a662054f13510f3126268ffc577122d91e6cc20936bb53b5ee50c9bd61b94d"
+      ],
+      "A": [
+        "7fef0003c9785bd22eb218a3b736a46a0318f6c70e2d45787e820dd9f4e5dbc3"
+      ]
+    },
+    "inputSHA256": {
+      "A": "73c79fd9fbd73dff89548b611aaedc3c5a7e3412ec190c23881ea8434ff2214c",
+      "B": "142d6b48607724aea500ac64929e9df1ac7de0178065f0e09d6030155ff60eb8"
+    },
+    "guard": null
+  },
+  {
+    "case": "paired-mixed-arw03",
+    "stage": "arrows-paced",
+    "source": "2.3.0+180a6c13060473bb6b33f9f81b41b64b9f79e306",
+    "status": "GUARD_STOP",
+    "observedDrawingsSinceObserverStarted": 13,
+    "dimensionMismatchCount": 0,
+    "matchingProbeHashes": {
+      "B": [
+        "67a662054f13510f3126268ffc577122d91e6cc20936bb53b5ee50c9bd61b94d"
+      ],
+      "A": [
+        "7fef0003c9785bd22eb218a3b736a46a0318f6c70e2d45787e820dd9f4e5dbc3"
+      ]
+    },
+    "inputSHA256": {
+      "A": "73c79fd9fbd73dff89548b611aaedc3c5a7e3412ec190c23881ea8434ff2214c",
+      "B": "142d6b48607724aea500ac64929e9df1ac7de0178065f0e09d6030155ff60eb8"
+    },
+    "guard": {
+      "Id": 37372,
+      "ExitCode": -1,
+      "stop": true,
+      "samples": 438,
+      "peakPrivateBytes": 2154782720,
+      "osPeakWorkingSetBytes": 2117349376
+    }
+  }
+]

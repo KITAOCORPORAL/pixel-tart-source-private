@@ -22,7 +22,7 @@ internal static partial class Driver
 #if GESTURE
         if (stage!="exposure") return 2;
 #else
-        if (stage is not ("fresh" or "switch" or "burst" or "clicks" or "keys" or "arrows" or "verify1" or "verify2")) return 2;
+        if (stage is not ("fresh" or "switch" or "burst" or "clicks" or "keys" or "arrows" or "arrows-paced" or "verify1" or "verify2")) return 2;
 #endif
         desktop=GetThreadDesktop(GetCurrentThreadId());
         var name=DesktopName(desktop); var input=OpenInputDesktop(0,false,1);
@@ -38,9 +38,11 @@ internal static partial class Driver
         start.Environment["KITAO_EXPOSURE_OBSERVATION"]=root;
 #else
         start.Environment["KITAO_SPLIT_OBSERVATION"]=root;
-        if(stage is "burst" or "clicks" or "keys" or "arrows")
+        if(stage is "burst" or "clicks" or "keys" or "arrows" or "arrows-paced")
         {
-            start.Environment["KITAO_EXPOSURE_OBSERVATION"]=root;
+            var observation = stage == "arrows-paced" ? P("arrows-paced-observation") : root;
+            Directory.CreateDirectory(observation);
+            start.Environment["KITAO_EXPOSURE_OBSERVATION"]=observation;
             start.Environment["DOTNET_STARTUP_HOOKS"]+=Path.PathSeparator+P("tools/Gesture/observer/ExposureObserver.dll");
         }
 #endif
@@ -146,6 +148,42 @@ internal static partial class Driver
             finally {if(restore)SetKeyboardState(old);AttachThreadInput(GetCurrentThreadId(),thread,false);}
         };
     }
+    static bool IsPortraitPair => Environment.GetEnvironmentVariable("GUANGJING_TEST_SONY_PORTRAIT_PAIR") == "1";
+    static (int Width, int Height) ExpectedDrawing(string role) => (IsPortraitPair, role) switch
+    {
+        (true, "A") => (1600, 1067),
+        (true, "B") => (1067, 1600),
+        (false, "A") => (1600, 1075),
+        (false, "B") => (1600, 1067),
+        _ => throw new ArgumentOutOfRangeException(nameof(role))
+    };
+    static JsonElement WaitForPacedDrawing(long keyTime, string role)
+    {
+        JsonElement matched = default;
+        var log = P("arrows-paced-observation/drawing.jsonl");
+        Until(() =>
+        {
+            if (!File.Exists(log)) return false;
+            using var stream = new FileStream(log, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+            using var reader = new StreamReader(stream);
+            while (reader.ReadLine() is string line)
+            {
+                if (!line.EndsWith('}')) break;
+                using var row = JsonDocument.Parse(line);
+                var evt = row.RootElement;
+                if (evt.GetProperty("kind").GetString() != "draw" || evt.GetProperty("ticks").GetInt64() < keyTime) continue;
+                var data = evt.GetProperty("data");
+                if (Path.GetFileName(Path.GetDirectoryName(data.GetProperty("target").GetString())) != role) continue;
+                if ((data.GetProperty("width").GetInt32(), data.GetProperty("height").GetInt32()) != ExpectedDrawing(role))
+                    continue;
+                matched = evt.Clone();
+                return true;
+            }
+            return false;
+        }, $"expected drawing of {role} after one directed key", 20);
+        return matched;
+    }
+
     static void Inspect(string stage)
     {
         DeliveryWaitDarkroom();
@@ -155,7 +193,7 @@ internal static partial class Driver
         var b=UpperPhoto(before,"B");var identity=b.GetProperty("id").GetGuid();
         if(before.GetProperty("activeTargetId").GetGuid()!=identity)throw new InvalidDataException("Wrong active image after restart");
         var first=ObservePhoto(stage+"-b","B");
-        if(stage is "switch" or "burst" or "clicks" or "keys" or "arrows")
+        if(stage is "switch" or "burst" or "clicks" or "keys" or "arrows" or "arrows-paced")
         {
             Mark("rating filter");
             var rating=Find(e=>Name(e,"评分筛选")&&e.Current.ControlType==ControlType.Slider&&!e.Current.IsOffscreen && e.Current.BoundingRectangle.Width>0);
@@ -181,27 +219,43 @@ internal static partial class Driver
                 return stage is "clicks" or "keys" or "arrows" ? DirectedClick(hit,stage=="keys") : ((InvokePattern)hit.GetCurrentPattern(InvokePattern.Pattern)).Invoke;
             }
             var indexA=Array.FindIndex(before.GetProperty("targets").EnumerateArray().ToArray(),item=>item.GetProperty("id").GetGuid()==UpperPhoto(before,"A").GetProperty("id").GetGuid());
-            var actions=stage=="arrows"?DirectedArrows(VisibleName("Filmstrip",ControlType.List),indexA):stage=="switch"?null:cards.Select(Locate).ToArray();
+            var actions=(stage is "arrows" or "arrows-paced")?DirectedArrows(VisibleName("Filmstrip",ControlType.List),indexA):stage=="switch"?null:cards.Select(Locate).ToArray();
             Mark(stage+" filmstrip");var elapsed=Stopwatch.StartNew();var times=new List<double>();var ticks=new List<long>();
+            bool paced = stage == "arrows-paced";
+            var acknowledgements = new List<double>();
+            var observedColors = new Dictionary<string, string>();
             for(int i=0;i<32;i++)
             {
                 var t=Stopwatch.GetTimestamp(); ticks.Add(t); if(actions==null)OpenUpperPhoto(cards[i%2]);else actions[i%2].Invoke();
                 times.Add(Stopwatch.GetElapsedTime(t).TotalMilliseconds);Thread.Sleep(65);
-                if(i==14 && stage is ("clicks" or "keys" or "arrows"))
+                if (paced)
+                {
+                    var role = i % 2 == 0 ? "A" : "B";
+                    var frame = WaitForPacedDrawing(t, role);
+                    var data = frame.GetProperty("data");
+                    var rgb = data.GetProperty("rgb").GetRawText();
+                    if (!observedColors.TryAdd(role, rgb) && observedColors[role] != rgb)
+                        throw new InvalidDataException($"Observed pixels changed for {role}");
+                    if (observedColors.Count == 2 && observedColors["A"] == observedColors["B"])
+                        throw new InvalidDataException("Observed pixels do not distinguish A and B");
+                    acknowledgements.Add(Stopwatch.GetElapsedTime(t, frame.GetProperty("ticks").GetInt64()).TotalMilliseconds);
+                }
+                if(i==14 && stage is ("clicks" or "keys" or "arrows" or "arrows-paced"))
                 {
                     var mid=ObservePhoto("mid-a","A");
-                    if(mid.GetProperty("viewSourceSize")[0].GetInt32()!=3880)throw new InvalidDataException("Midpoint is not A");
+                    if(mid.GetProperty("viewSourceSize")[0].GetInt32()!=(IsPortraitPair ? 7028 : 3880))throw new InvalidDataException("Midpoint is not A");
                 }
             }
             var posted=elapsed.Elapsed.TotalMilliseconds;
-            if(stage is "burst" or "clicks" or "keys" or "arrows") Thread.Sleep(1500);
+            if(stage is "burst" or "clicks" or "keys" or "arrows" or "arrows-paced") Thread.Sleep(1500);
             var end=ObservePhoto("last-b","B"); Thread.Sleep(1400);var late=ObservePhoto("late-b","B");
             bool EqualFrame(JsonElement left,JsonElement right)=>new[]{"rgb","originalSize","viewSourceSize"}.All(p=>left.GetProperty(p).GetRawText()==right.GetProperty(p).GetRawText());
             var same=EqualFrame(first,end)&&EqualFrame(end,late);
             Write(stage+".json", new {switches=times.Count,lookupAndInvokeMs=times,postedMs=posted,firstTick=ticks.First(),lastTick=ticks.Last(),ticks,withLateProbeMs=elapsed.Elapsed.TotalMilliseconds,sameLastFrame=same,firstSize=first.GetProperty("originalSize"),lastSize=late.GetProperty("originalSize")});
             if(!same)throw new InvalidDataException("A late or different frame replaced B");
+            if (paced) Write("arrows-paced-timing.json", new { acknowledgementsMs = acknowledgements, stableDistinctRolePixels = true });
         }
-        var expected=stage is "switch" or "burst" or "clicks" or "keys" or "arrows"?0:Doc(P("saved.json")).GetProperty("finalValue").GetDouble();
+        var expected=stage is "switch" or "burst" or "clicks" or "keys" or "arrows" or "arrows-paced"?0:Doc(P("saved.json")).GetProperty("finalValue").GetDouble();
         UpperSave(stage+"-persisted",doc=>Ratings(doc)&&doc.GetProperty("activeTargetId").GetGuid()==identity&&
             Math.Abs(DeliveryExposure(ActiveVersion(UpperPhoto(doc,"B")))-expected)<1e-8 &&
             Math.Abs(DeliveryExposure(ActiveVersion(UpperPhoto(doc,"A"))))<1e-8);

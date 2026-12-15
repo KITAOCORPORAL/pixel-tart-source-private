@@ -1,0 +1,154 @@
+{
+  "paired-final-arrows01": {
+    "source": "2.3.0+180a6c13060473bb6b33f9f81b41b64b9f79e306",
+    "posted": 32,
+    "observed": [
+      [
+        "A",
+        "A"
+      ],
+      [
+        "B",
+        "B"
+      ],
+      [
+        "A",
+        "A"
+      ],
+      [
+        "B",
+        "B"
+      ],
+      [
+        "A",
+        "A"
+      ],
+      [
+        "B",
+        "B"
+      ],
+      [
+        "A",
+        "A"
+      ],
+      [
+        "B",
+        "B"
+      ],
+      [
+        "A",
+        "A"
+      ],
+      [
+        "B",
+        "B"
+      ],
+      [
+        "A",
+        "A"
+      ],
+      [
+        "B",
+        "B"
+      ]
+    ],
+    "sameLastFrame": true,
+    "guard": {
+      "Id": 15112,
+      "ExitCode": 0,
+      "stop": false,
+      "samples": 677,
+      "peakPrivateBytes": 1716989952,
+      "osPeakWorkingSetBytes": 1680769024
+    },
+    "medianInputGapMs": 124.6879,
+    "drawingSHA256": "8a5f4eaec0576c815d4d1c4fb46e5c268b175cc00b08e544d0d8579679d8aa3f"
+  },
+  "paired-rc6-arrows01": {
+    "source": "2.3.0+6d133e2822490decfa6683c59e8288187ea2ae15",
+    "posted": 32,
+    "observed": [
+      [
+        "A",
+        "A"
+      ],
+      [
+        "A",
+        "A"
+      ],
+      [
+        "B",
+        "A"
+      ],
+      [
+        "B",
+        "B"
+      ]
+    ],
+    "sameLastFrame": true,
+    "guard": {
+      "Id": 36596,
+      "ExitCode": 0,
+      "stop": false,
+      "samples": 800,
+      "peakPrivateBytes": 1711517696,
+      "osPeakWorkingSetBytes": 1671720960
+    },
+    "medianInputGapMs": 124.3563,
+    "drawingSHA256": "ef896ce08627a00f47c4bcdbfe666f14f050cbc5939299c048008b1116156089"
+  },
+  "paced": {
+    "source": "2.3.0+180a6c13060473bb6b33f9f81b41b64b9f79e306",
+    "sample": "two horizontal RAW photos",
+    "posted": 32,
+    "matchedDrawings": 32,
+    "stableDistinctRolePixels": true,
+    "medianMs": 138.03635,
+    "p95Ms": 163.2047,
+    "maxMs": 164.9813,
+    "perKeyMs": [
+      157.8016,
+      163.2047,
+      134.2025,
+      144.4689,
+      138.492,
+      148.3599,
+      138.6609,
+      141.5258,
+      144.14,
+      149.0786,
+      137.5807,
+      144.9124,
+      147.4766,
+      138.8157,
+      164.9813,
+      140.1011,
+      117.9631,
+      124.6402,
+      123.8342,
+      133.4696,
+      120.2959,
+      128.01,
+      128.1873,
+      157.2433,
+      122.6242,
+      128.8808,
+      143.5833,
+      125.789,
+      127.3082,
+      123.2644,
+      117.5677,
+      129.5177
+    ],
+    "guard": {
+      "Id": 54228,
+      "ExitCode": 0,
+      "stop": false,
+      "samples": 622,
+      "peakPrivateBytes": 1684865024,
+      "osPeakWorkingSetBytes": 1648107520
+    },
+    "sameLastFrame": true,
+    "restoredActive": "B"
+  }
+}
