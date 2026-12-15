@@ -1,0 +1,27 @@
+{
+  "source": "fb578ebdad962e5c991a8d132eced4bf2c6ebe18",
+  "binarySha256": {
+    "KitaoPhotoSelector.exe": "2c1aba85a8e1653fbe1a032845ee93d2bccd3b9926a5edee8479ebc7cd0ee765",
+    "KitaoPhotoSelector.dll": "c18e1232b6845eb8b809d24e1530600566e7c50485fbbca0e139a29f57d96c21",
+    "RAWSelectionAssistant.Core.dll": "a7a5fcedca34736b795fa5ba416b914d9a7c23f0978ffc6a4fa704e1a1b07fea"
+  },
+  "slider": "CompactStudioSlider-SkinTone-hue_uniformity",
+  "gestures": [
+    {"before": 0.0, "after": 25.499999999999147, "dragCompletedCanceled": false, "thumbHit": true, "pixelsChanged": true, "observedDuringDrag": 1},
+    {"before": 25.499999999999147, "after": 0.0, "dragCompletedCanceled": false, "thumbHit": true, "pixelsChanged": true, "observedDuringDrag": 4},
+    {"before": 0.0, "after": 25.499999999999147, "dragCompletedCanceled": false, "thumbHit": true, "pixelsChanged": true, "observedDuringDrag": 4}
+  ],
+  "frame": {
+    "width": 1067, "height": 1600, "format": "RGB24",
+    "hashAtZero": "1394C85D6B97757850D38FAE1D17C12F54E35EF8BF0895F4A98424E49E3F427C",
+    "hashAt25_5": "ED8CF4C4DC54DF0DED86DCAFCD0F2B28FCF353A2126C64417D2BFAB9448C3D9F",
+    "zeroMatchesInitialFrame": true, "firstAndThirdFinalFramesMatch": true, "sameAfterReopen": true
+  },
+  "targetRole": "B", "sameTargetAndVariantAfterReopen": true,
+  "originalSha256": {"A": "73c79fd9fbd73dff89548b611aaedc3c5a7e3412ec190c23881ea8434ff2214c", "B": "142d6b48607724aea500ac64929e9df1ac7de0178065f0e09d6030155ff60eb8"},
+  "privateBytesPeak": {"firstRun": 1675870208, "reopen": 1442078720},
+  "osPeakWorkingSetBytes": {"firstRun": 1674895360, "reopen": 1387388928},
+  "guardLimitBytes": 2147483648, "guardStopped": false,
+  "exitCode": {"firstRun": 0, "reopen": 0},
+  "verificationScope": "UIA scroll recovery, native mouse drag, WPF observer, full RGB24 frame hash, save and reopen"
+}
