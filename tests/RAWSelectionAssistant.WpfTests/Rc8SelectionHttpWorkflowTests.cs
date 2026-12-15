@@ -101,6 +101,13 @@ public sealed class Rc8SelectionHttpWorkflowTests
             Assert.AreEqual(20, reopened.ProjectPage.SelectedCount);
             await reopened.ProjectPage.CreateSelectedCollectionAsync(); await reopened.ProjectPage.CreateSelectedCollectionAsync();
             Assert.HasCount(1, (await store.LoadAsync()).SelectedCollections);
+            SelectionOrganizePreview? opened=null;var toolbox=false;
+            reopened.ProjectPage.OpenVerifiedSelection=(batch,compress,current)=>
+            {Assert.IsTrue(current());opened=batch;toolbox=compress;return Task.CompletedTask;};
+            var open=(RAWSelectionAssistant.Utilities.AsyncRelayCommand)reopened.ProjectPage.OpenSelectedPhotosCommand;
+            await open.ExecuteAsync("Studio");Assert.IsNotNull(opened,reopened.ProjectPage.StatusText);Assert.IsFalse(toolbox);
+            Assert.AreEqual(workflow,opened.ProjectId);Assert.HasCount(20,opened.Items);
+            await open.ExecuteAsync("Compress");Assert.IsTrue(toolbox);
             var destination=Path.Combine(root,"organized");var organizePreview=await reopened.ProjectPage.PreviewSelectedSourcesAsync(destination);
             Assert.IsTrue(organizePreview.CanExecute);Assert.HasCount(20,organizePreview.Items);
             var outputs=await reopened.ProjectPage.CopySelectedSourcesAsync(destination);var repeat=await reopened.ProjectPage.CopySelectedSourcesAsync(destination);

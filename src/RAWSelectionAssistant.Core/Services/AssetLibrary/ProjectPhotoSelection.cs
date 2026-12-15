@@ -1,5 +1,6 @@
 using System.Text.Json;
 using RAWSelectionAssistant.Core.Models;
+using RAWSelectionAssistant.Core.Services.OnlineSelection;
 
 namespace RAWSelectionAssistant.Core.Services.AssetLibrary;
 
@@ -45,6 +46,44 @@ public sealed record ProjectPhotoSelection(Guid? ProjectId, IReadOnlyList<AssetR
 
 public sealed partial class SqliteAssetLibraryRepository
 {
+    // A non-Studio album has selection IDs, not library IDs. Resolve only the exact registered
+    // path in the linked project and check its saved digest again. A basename or hash alone is insufficient.
+    public async Task<ProjectPhotoSelection> ResolveSelectedSourcesAsync(AssetLibraryContainerDescriptor library,
+        SelectionOrganizePreview preview, CancellationToken token=default)
+    {
+        if (!preview.CanExecute || preview.ProjectId==Guid.Empty || preview.AlbumId==Guid.Empty ||
+            !string.Equals(Path.GetFullPath(library.DatabasePath),Path.GetFullPath(DatabasePath),StringComparison.OrdinalIgnoreCase) ||
+            !File.Exists(DatabasePath)) throw new InvalidDataException("请先核验原照片及其所属项目。");
+        var paths=preview.Items.Select(i=>NormalizePath(Path.GetFullPath(i.SourcePath))).ToArray();
+        if (paths.Distinct(StringComparer.OrdinalIgnoreCase).Count()!=paths.Length ||
+            preview.Items.Any(i=>i.ImageId==Guid.Empty || i.SourceSha256 is not {Length:64}) ||
+            preview.Items.Select(i=>i.ImageId).Distinct().Count()!=paths.Length) throw new InvalidDataException("所选照片身份存在重复或缺失。");
+        await InitializeAsync(token).ConfigureAwait(false);
+        var found=new Dictionary<string,Guid>(StringComparer.OrdinalIgnoreCase);
+        await using(var db=await _database.OpenConnectionAsync(cancellationToken:token).ConfigureAwait(false))
+        {
+            await using var q=db.CreateCommand();
+            q.CommandText="""
+                SELECT a.NormalizedSourcePath,a.AssetId FROM AssetItems a JOIN ProjectAssetLinks l ON a.AssetId=l.AssetId
+                WHERE l.ProjectId=$project AND a.IsArchived=0 AND a.NormalizedSourcePath IN (SELECT value FROM json_each($paths));
+                """;
+            q.Parameters.AddWithValue("$project",preview.ProjectId.ToString("D"));
+            q.Parameters.AddWithValue("$paths",JsonSerializer.Serialize(paths));
+            await using var rows=await q.ExecuteReaderAsync(token).ConfigureAwait(false);
+            while(await rows.ReadAsync(token).ConfigureAwait(false))
+                if(!found.TryAdd(rows.GetString(0),rows.GetGuid(1)))throw new InvalidDataException("同一路径有多个图库身份，请先核对素材。");
+        }
+        var assets=new List<AssetItem>();
+        for (var i=0;i<paths.Length;i++)
+        {
+            if (!found.TryGetValue(paths[i],out var id) || await GetAssetAsync(id,token).ConfigureAwait(false) is not { } item ||
+                !string.Equals(item.ContentHash,preview.Items[i].SourceSha256,StringComparison.OrdinalIgnoreCase) ||
+                NormalizePath(Path.GetFullPath(item.SourcePath))!=paths[i]) throw new InvalidDataException("客户选择与当前项目的原片记录不对应，未自动匹配同名照片。");
+            assets.Add(item);
+        }
+        return await ProjectPhotoSelection.ResolveAsync(library,this,assets,preview.ProjectId,assets[0].AssetId,token).ConfigureAwait(false);
+    }
+
     internal async Task<IReadOnlyList<ProjectAssetLink>> ListSelectedProjectLinksAsync(IReadOnlySet<Guid> assets, CancellationToken token)
     {
         await InitializeAsync(token).ConfigureAwait(false);

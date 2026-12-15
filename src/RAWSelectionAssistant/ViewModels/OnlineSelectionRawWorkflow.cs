@@ -27,7 +27,7 @@ public sealed partial class OnlineSelectionProjectViewModel
         }), parameter => !IsBusy && FinalResult?.IsLocked == true && parameter is SelectionRawMatch { Selection.Selected: true });
         CopySelectedRawCommand = new AsyncRelayCommand(_ => RunRawActionAsync(async () =>
         {
-            var directory = _dialogs?.ChooseFolder("选择隔离的客户已选 RAW 交付目录");
+            var directory = _dialogs?.ChooseOutputFolder("选择隔离的客户已选 RAW 交付目录");
             if (directory is not null) await CopySelectedRawAsync(directory);
         }), _ => !IsBusy && FinalResult?.IsLocked == true);
     }
@@ -36,7 +36,7 @@ public sealed partial class OnlineSelectionProjectViewModel
     {
         IsBusy = true;
         try { await action(); }
-        catch (Exception ex) when (ex is IOException or InvalidOperationException or UnauthorizedAccessException or ArgumentException or System.Text.Json.JsonException)
+        catch (Exception ex) when (ex is IOException or InvalidDataException or InvalidOperationException or UnauthorizedAccessException or ArgumentException or NotSupportedException or Microsoft.Data.Sqlite.SqliteException or System.Text.Json.JsonException)
         { StatusText = "原片操作未完成，原片和客户确认保留：" + ex.Message; }
         finally { IsBusy = false; }
     }

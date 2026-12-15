@@ -1,13 +1,56 @@
 using System.IO;
 using RAWSelectionAssistant.Core.Services.AssetLibrary;
+using RAWSelectionAssistant.Core.Services.OnlineSelection;
+using RAWSelectionAssistant.Core.Utilities;
 
 namespace RAWSelectionAssistant.ViewModels;
 
 public sealed partial class MainViewModel
 {
-    public async Task OpenLibraryPhotosAsync(ProjectPhotoSelection batch, string action, Func<bool> current)
+    private async Task OpenCustomerPhotosAsync(SelectionOrganizePreview preview, bool compress, Func<bool> current)
     {
-        if (IsBusy || !current() || !IsAssetLibraryPage) throw new InvalidOperationException("图库或当前选择已改变，请重新选择。");
+        bool Valid()=>current() && IsOnlineSelectionPage && !IsBusy;
+        if (!Valid())return;
+        if (compress)
+        {
+            AcceptCompressionBatch(preview.ProjectId,preview.Items.Select(i=>i.SourcePath).ToArray());
+            return;
+        }
+        var studio=ReferenceColorPage;
+        studio.CheckProjectContext(preview.ProjectId);
+        var prepared=Path.Combine(AppDataPaths.OnlineSelectionDirectory,"Prepared");
+        if(preview.Items.Any(i=>IsPreparedSource(i.SourcePath,prepared)))
+        {
+            if (studio.WorkflowProjectId!=preview.ProjectId || studio.ConfirmedCustomerAlbumId!=preview.AlbumId ||
+                !preview.Items.All(i=>IsPreparedSource(i.SourcePath,Path.Combine(prepared,preview.ProjectId.ToString("N")))))
+                throw new InvalidOperationException("请先重开送选工作文件，并同步此批客户确认。");
+            var choices=OnlineSelectionPage.ProjectPage.Assets.Select(a=>a.ToModel()).Where(a=>preview.Items.Any(x=>x.ImageId==a.Id)).ToArray();
+            var targets=studio.Targets.ToArray();
+            var frozen=await Task.Run(()=>PlanStudioSelection(targets,choices,prepared,preview.ProjectId));
+            if (!Valid() || !targets.SequenceEqual(studio.Targets) || frozen.Count!=preview.Items.Count ||
+                targets.Count(t=>t.HasConfirmedCustomerVersion)!=frozen.Count || targets.Where(t=>t.HasConfirmedCustomerVersion).Any(t=>
+                    !frozen.TryGetValue(t.Id,out var binding) || binding is null || System.Text.Json.JsonSerializer.Serialize(binding)!=System.Text.Json.JsonSerializer.Serialize(t.ConfirmedCustomerVersion)))
+                throw new InvalidOperationException("已同步的客户版本不一致，请重新同步后打开。");
+            NavigateToSurface("ReferenceColor");await studio.SelectConfirmedPhotosAsync();return;
+        }
+        var path=Settings.AssetLibraryPortable.CurrentContainerPath;
+        if (string.IsNullOrWhiteSpace(path))throw new InvalidOperationException("请先打开这些照片所属的项目素材库。");
+        var batch=await Task.Run(async()=>
+        {
+            var library=await new AssetLibraryContainerService().OpenAsync(path);
+            await using var catalog=new SqliteAssetLibraryRepository(library.DatabasePath);
+            return await catalog.ResolveSelectedSourcesAsync(library,preview);
+        });
+        if (Valid() && Settings.AssetLibraryPortable.CurrentContainerPath==path)
+            await OpenProjectBatchAsync(batch,"Studio",()=>Valid() && Settings.AssetLibraryPortable.CurrentContainerPath==path);
+    }
+
+    public Task OpenLibraryPhotosAsync(ProjectPhotoSelection batch, string action, Func<bool> current) =>
+        OpenProjectBatchAsync(batch,action,()=>IsAssetLibraryPage && current());
+
+    private async Task OpenProjectBatchAsync(ProjectPhotoSelection batch, string action, Func<bool> current)
+    {
+        if (IsBusy || !current()) throw new InvalidOperationException("图库或当前选择已改变，请重新选择。");
         if (action == "BatchCompress")
         {
             AcceptCompressionBatch(batch.ProjectId,batch.Photos.Select(x=>x.ResolvedPath!).ToArray());
@@ -21,7 +64,7 @@ public sealed partial class MainViewModel
         {
             var project = (await _projectHistoryService.LoadVisibleAsync()).SingleOrDefault(p=>p.Id==id)
                 ?? throw new InvalidOperationException("摄影项目已归档或不可用，未载入其他项目。");
-            if (!current() || !IsAssetLibraryPage || IsBusy) return;
+            if (!current() || IsBusy) return;
             if (id!=_currentProject.Id || string.IsNullOrWhiteSpace(ProjectName))
             {
                 if (Sources.Count>0 || Selections.Count>0 || !string.IsNullOrWhiteSpace(ProjectName))
@@ -30,11 +73,11 @@ public sealed partial class MainViewModel
                         throw new InvalidOperationException("请先保存当前项目，再切换项目。");
                     if (!await SaveCurrentProjectAsync()) throw new InvalidOperationException(StatusMessage);
                 }
-                if (!current() || !IsAssetLibraryPage || IsBusy) return;
+                if (!current() || IsBusy) return;
                 await ContinueProjectAsync(project, navigate:false);
             }
         }
-        bool Valid() => current() && IsAssetLibraryPage && !IsBusy && (batch.ProjectId is null || _currentProject.Id==batch.ProjectId);
+        bool Valid() => current() && !IsBusy && (batch.ProjectId is null || _currentProject.Id==batch.ProjectId);
         if (!Valid()) return;
         await studio.OpenProjectPhotosAsync(batch,Valid);
         if (!Valid() || batch.ProjectId!=studio.WorkflowProjectId) return;

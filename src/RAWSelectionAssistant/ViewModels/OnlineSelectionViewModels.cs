@@ -374,7 +374,7 @@ public sealed partial class OnlineSelectionProjectViewModel : ObservableObject
             await SyncResultsAsync().ConfigureAwait(true);
             return;
         }
-        var directory = _dialogs.ChooseFolder("选择选片结果归档目录", Project?.LocalSourceDirectory);
+        var directory = _dialogs.ChooseOutputFolder("选择选片结果归档目录", Project?.LocalSourceDirectory);
         if (directory is null)
         {
             StatusText = "未选择归档目录，选片结果尚未同步。";
@@ -477,6 +477,7 @@ public sealed partial class OnlineSelectionProjectViewModel : ObservableObject
             // Legacy snapshots used FirstOrDefault. Keep the first occurrence when reopening them.
             foreach (var choice in result.Items) byImage.TryAdd(choice.ImageId, choice);
         }
+        OrganizeItems.Clear();
         FinalResult = result;
         foreach (var asset in Assets)
         {

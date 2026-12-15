@@ -200,6 +200,7 @@ public sealed partial class MainViewModel : ObservableObject, IShellEscapeServic
         OnlineSelectionPage = onlineSelectionPage ?? new OnlineSelectionViewModel(
             store: new Core.Services.OnlineSelection.JsonSelectionWorkspaceStore(AppDataPaths.OnlineSelectionWorkspaceFile));
         OnlineSelectionPage.ProjectPage.WorkflowHandoff = AcceptOnlineSelectionWorkflowAsync;
+        OnlineSelectionPage.ProjectPage.OpenVerifiedSelection = OpenCustomerPhotosAsync;
         RawToJpegPage = rawToJpegPage;
         BatchCompressionPage = batchCompressionPage;
         PublishingPage = publishingPage;

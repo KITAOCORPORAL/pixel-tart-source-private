@@ -5,6 +5,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using RAWSelectionAssistant.Core.Models;
 using RAWSelectionAssistant.Core.Services.AssetLibrary;
+using RAWSelectionAssistant.Core.Services.OnlineSelection;
 using RAWSelectionAssistant.Core.Services.Projects;
 using RAWSelectionAssistant.Core.Utilities;
 using RAWSelectionAssistant.Services;
@@ -67,7 +68,12 @@ public sealed class Rc8StudioOutputTests
             }
             await using var repo=new SqliteAssetLibraryRepository(library.DatabasePath);
             var before=await repo.ListProjectAssetLinksAsync(projectId:project);
-            var batch=await ProjectPhotoSelection.ResolveAsync(library,repo,selected,project,selected[0].AssetId,default);
+            var items=selected.Select(t=>new SelectionOrganizeItem(Guid.NewGuid(),t.SourcePath,null,t.FileSize,t.ContentHash,"Ready","")).ToArray();
+            var preview=new SelectionOrganizePreview(project,Guid.NewGuid(),1,1,items,items.Sum(x=>x.Bytes),null);
+            var batch=await repo.ResolveSelectedSourcesAsync(library,preview);
+            CollectionAssert.AreEqual(selected.Select(x=>x.AssetId).ToArray(),batch.Photos.Select(x=>x.AssetId).ToArray());
+            await Assert.ThrowsAsync<InvalidDataException>(()=>repo.ResolveSelectedSourcesAsync(library,preview with {ProjectId=Guid.NewGuid()}));
+            await Assert.ThrowsAsync<InvalidDataException>(()=>repo.ResolveSelectedSourcesAsync(library,preview with {Items=[items[0] with{SourceSha256=items[1].SourceSha256}]}));
             var versions=new StudioVersionRepository(Path.Combine(root,"versions"));
             ReferenceColorWorkspaceViewModel Open()=>new(dialogs,assetRepositoryFactory:()=>new SqliteAssetLibraryRepository(library.DatabasePath),versionRepository:versions);
             Guid? active;

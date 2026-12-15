@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using System.IO;
 using System.Windows.Input;
 using RAWSelectionAssistant.Core.Models;
 using RAWSelectionAssistant.Core.Services.OnlineSelection;
@@ -12,23 +13,42 @@ public sealed partial class OnlineSelectionProjectViewModel
     public ICommand PreviewSelectedSourcesCommand { get; private set; } = null!;
     public ICommand CreateSelectedCollectionCommand { get; private set; } = null!;
     public ICommand CopySelectedSourcesCommand { get; private set; } = null!;
+    public ICommand OpenSelectedPhotosCommand { get; private set; } = null!;
+    public Func<SelectionOrganizePreview, bool, Func<bool>, Task>? OpenVerifiedSelection { get; set; }
     private void InitializeOrganizeCommands()
     {
+        OpenSelectedPhotosCommand = new AsyncRelayCommand(mode => RunRawActionAsync(async () =>
+        {
+            var album=Project;var receipt=FinalResult;
+            var preview=await PreviewSelectedSourcesAsync();
+            bool Current()=>ReferenceEquals(Project,album) && ReferenceEquals(FinalResult,receipt);
+            if(!Current() || !preview.CanExecute || OpenVerifiedSelection is null)
+                throw new InvalidDataException("确认版本已变化或部分照片离线，未打开任何照片。");
+            var saved=await _store.LoadAsync();
+            var persisted=saved.FinalResults.SingleOrDefault(r=>r.SelectionProjectId==preview.AlbumId);
+            if(!Current() || persisted is not {IsLocked:true} || persisted.SelectionVersion!=preview.SelectionVersion || persisted.Revision!=preview.Revision ||
+               !persisted.Items.Where(x=>x.Selected).Select(x=>x.ImageId).ToHashSet().SetEquals(preview.Items.Select(x=>x.ImageId)))
+                throw new InvalidDataException("客户选择已更新，请同步后重试。");
+            await OpenVerifiedSelection(preview,mode is "Compress",Current);
+        }), _=> !IsBusy && FinalResult?.IsLocked==true && OpenVerifiedSelection is not null);
         PreviewSelectedSourcesCommand = new AsyncRelayCommand(_ => RunRawActionAsync(async () => await PreviewSelectedSourcesAsync()), _ => !IsBusy && FinalResult?.IsLocked == true);
         CreateSelectedCollectionCommand = new AsyncRelayCommand(_ => RunRawActionAsync(async () => await CreateSelectedCollectionAsync()), _ => !IsBusy && FinalResult?.IsLocked == true);
         CopySelectedSourcesCommand = new AsyncRelayCommand(_ => RunRawActionAsync(async () =>
         {
-            var folder = _dialogs?.ChooseFolder("选择客户已选源文件归片目录");
-            if (folder is null) return;
+            var album=Project;var receipt=FinalResult;
+            var folder = _dialogs?.ChooseOutputFolder("选择客户已选源文件归片目录");
+            if (folder is null || !ReferenceEquals(album,Project) || !ReferenceEquals(receipt,FinalResult)) return;
             var preview = await PreviewSelectedSourcesAsync(folder);
             if (!preview.CanExecute) { StatusText = "请先处理离线、来源变化、目标冲突或容量不足；原片未修改。"; return; }
             // Deliberate two-step native flow: preview is always populated before the copy prompt.
             if (_dialogs?.Confirm($"将复制 {preview.Items.Count} 张客户已选源文件，共 {preview.TotalBytes:N0} 字节。使用相册/确认版本/照片身份子目录，原片不移动，已有不同内容不覆盖。", "确认安全归片") != true) return;
+            if (!ReferenceEquals(album,Project) || !ReferenceEquals(receipt,FinalResult)) throw new InvalidOperationException("确认批次已更换，请重新预览。");
             await CopySelectedSourcesAsync(folder);
         }), _ => !IsBusy && FinalResult?.IsLocked == true);
     }
     private void RefreshOrganizeCommands()
     {
+        (OpenSelectedPhotosCommand as AsyncRelayCommand)?.RaiseCanExecuteChanged();
         (PreviewSelectedSourcesCommand as AsyncRelayCommand)?.RaiseCanExecuteChanged();
         (CreateSelectedCollectionCommand as AsyncRelayCommand)?.RaiseCanExecuteChanged();
         (CopySelectedSourcesCommand as AsyncRelayCommand)?.RaiseCanExecuteChanged();
