@@ -85,8 +85,8 @@ public static class LinearRgbColorScience
     public static ColorVector3 Convert(ColorVector3 linearRgb, WorkingColorSpace source, WorkingColorSpace destination)
     {
         ValidateFinite(linearRgb);
-        if (source == destination) return linearRgb;
         var from = Get(source); var to = Get(destination);
+        if (source == destination) return linearRgb;
         var xyz = from.ToXyz.Transform(linearRgb);
         if (Math.Abs(from.WhiteX - to.WhiteX) > 1e-12 || Math.Abs(from.WhiteY - to.WhiteY) > 1e-12)
             xyz = ChromaticAdaptation(from.WhiteX, from.WhiteY, to.WhiteX, to.WhiteY).Transform(xyz);

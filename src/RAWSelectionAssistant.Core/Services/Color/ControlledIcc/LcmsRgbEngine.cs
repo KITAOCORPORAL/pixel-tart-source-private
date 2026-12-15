@@ -62,6 +62,15 @@ public sealed class LcmsRgbEngine:IDisposable
  [StructLayout(LayoutKind.Sequential)]private struct Xyz{public double X,Y,Z;public Xyz(double x,double y,double z){X=x;Y=y;Z=z;}}
  [UnmanagedFunctionPointer(CallingConvention.Cdecl)]private delegate int Adapt(ref Xyz result,ref Xyz source,ref Xyz destination,ref Xyz value);
  public ColorVector3 AdaptWhite(ColorVector3 xyz,ColorVector3 sourceWhite,ColorVector3 destinationWhite){Borrow();try{var src=new Xyz(sourceWhite.X,sourceWhite.Y,sourceWhite.Z);var dst=new Xyz(destinationWhite.X,destinationWhite.Y,destinationWhite.Z);var input=new Xyz(xyz.X,xyz.Y,xyz.Z);var output=new Xyz();if(Fn<Adapt>("cmsAdaptToIlluminant")(ref output,ref src,ref dst,ref input)==0)throw new InvalidDataException("LCMS chromatic adaptation refused");return new(output.X,output.Y,output.Z);}finally{Return();}}
+ // CIELAB values must share illuminant/observer. This diagnostic never changes rendered pixels.
+ [StructLayout(LayoutKind.Sequential)]private struct Lab{public double L,A,B;public Lab(ColorVector3 value){L=value.X;A=value.Y;B=value.Z;}}
+ [UnmanagedFunctionPointer(CallingConvention.Cdecl)]private delegate double Cie2000(ref Lab first,ref Lab second,double kl,double kc,double kh);
+ public double Ciede2000(ColorVector3 first,ColorVector3 second)
+ {
+  static bool Finite(ColorVector3 v)=>double.IsFinite(v.X)&&double.IsFinite(v.Y)&&double.IsFinite(v.Z);
+  if(!Finite(first)||!Finite(second))throw new ArgumentException("CIELAB 色差需要相同白点与观察者下的有限数值。");
+  Borrow();try{var a=new Lab(first);var b=new Lab(second);var value=Fn<Cie2000>("cmsCIE2000DeltaE")(ref a,ref b,1,1,1);if(!double.IsFinite(value)||value<0)throw new InvalidDataException("LCMS 返回无效 CIEDE2000 色差。");return value;}finally{Return();}
+ }
  public RgbIccIdentityV1 StandardProfile(string id)
  {
   ObjectDisposedException.ThrowIf(disposed,this);var white=new XyY(.3127,.3290);var primaries=new Primaries{R=new(.64,.33),G=new(.30,.60),B=new(.15,.06)};bool srgb=true;double gamma=1;
