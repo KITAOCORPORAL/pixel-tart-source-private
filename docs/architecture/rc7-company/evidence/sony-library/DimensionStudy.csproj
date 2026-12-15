@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="RAWSelectionAssistant.Core;Microsoft.Data.Sqlite;SQLitePCLRaw.core;SQLitePCLRaw.batteries_v2;SQLitePCLRaw.provider.e_sqlite3;MetadataExtractor;XmpCore;Sdcb.LibRaw">
+      <HintPath>$(ProductDir)/%(Identity).dll</HintPath>
+    </Reference>
+    <None Include="$(ProductDir)/e_sqlite3.dll;$(ProductDir)/raw_r.dll;$(ProductDir)/jpeg8.dll;$(ProductDir)/lcms2.dll;$(ProductDir)/zlib1.dll;$(ProductDir)/KitaoSonyYcc0222.dll" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
