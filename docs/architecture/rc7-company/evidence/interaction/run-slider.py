@@ -14,6 +14,7 @@ for key in ('package', 'seed', 'work', 'driver', 'observer'):
 parser.add_argument('slider')
 parser.add_argument('--gestures', type=int, default=3)
 parser.add_argument('--seed-project', default='stars-B.json')
+parser.add_argument('--verify-gestures', action='store_true', help='Require native thumb events and compare settled RGB previews')
 a = parser.parse_args()
 read = lambda file: json.loads(file.read_bytes())
 def digest(file):
@@ -36,6 +37,9 @@ launcher = Path(__file__).resolve().parents[3] / '20261213' / 'evidence' / 'work
 cmd = [sys.executable, '-B', str(launcher), '--', str(a.driver.resolve()), str(a.work.resolve()), str(exe.resolve()), str(a.observer.resolve()), str(a.gestures)]
 env = dict(os.environ, GUANGJING_INTERACTION_SLIDER=a.slider)
 env.pop('GUANGJING_INTERACTION_VERIFY', None)
+env.pop('GUANGJING_INTERACTION_STRICT', None)
+if a.verify_gestures:
+    env['GUANGJING_INTERACTION_STRICT'] = '1'
 with (a.work / 'driver.log').open('w', encoding='utf-8') as log:
     code = subprocess.run(cmd, env=env, stdout=log, stderr=subprocess.STDOUT).returncode
 launch = read(a.work / 'launch.json')
@@ -44,8 +48,15 @@ audit = {'source': manifest['sourceCommit'], 'originals': list(originals.values(
 if code == 0:
     snapshots = a.work / 'drag-evidence'
     snapshots.mkdir()
-    for name in ('drawing.jsonl','input.jsonl','saved.json','exposure-exit.json','launch.json','project.ptstudio.json'):
+    names = ['drawing.jsonl', 'input.jsonl', 'saved.json', 'exposure-exit.json', 'launch.json', 'project.ptstudio.json']
+    if a.verify_gestures:
+        names.append('gesture-checks.json')
+        checks = read(a.work / 'gesture-checks.json')
+        assert len(checks) == a.gestures and all(check['dragOk'] for check in checks)
+    for name in names:
         shutil.copyfile(a.work / name, snapshots / name)
+    for name in ('thumb.json', 'frame-request.txt', 'settled-frame.json'):
+        (a.work / name).unlink(missing_ok=True)
     env['GUANGJING_INTERACTION_VERIFY'] = '1'
     with (a.work / 'reopen.log').open('w', encoding='utf-8') as log:
         code = subprocess.run(cmd, env=env, stdout=log, stderr=subprocess.STDOUT).returncode

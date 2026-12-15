@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.IO;
+using System.Security.Cryptography;
 using System.Text.Json;
 using System.Windows;
 using System.Windows.Automation;
@@ -45,6 +46,25 @@ public static class StartupHook
 
     private static object? Property(object? target, string name) => target?.GetType().GetProperty(name)?.GetValue(target);
 
+    private static T? Ancestor<T>(DependencyObject? element) where T : DependencyObject
+    {
+        while (element is Visual or System.Windows.Media.Media3D.Visual3D)
+        {
+            if (element is T match) return match;
+            element = VisualTreeHelper.GetParent(element);
+        }
+        return null;
+    }
+
+    private static string PixelHash(BitmapSource image)
+    {
+        var rgb = new FormatConvertedBitmap(image, PixelFormats.Rgb24, null, 0);
+        var stride = checked(3 * rgb.PixelWidth);
+        var bytes = new byte[checked(stride * rgb.PixelHeight)];
+        rgb.CopyPixels(bytes, stride, 0);
+        return Convert.ToHexString(SHA256.HashData(bytes));
+    }
+
     private static int[] Colors(BitmapSource image)
     {
         double[][] points = [[.2, .22], [.38, .4], [.47, .54], [.63, .68], [.78, .81]];
@@ -69,6 +89,8 @@ public static class StartupHook
         var hooked = false;
         Task? previousFrameCards = null;
         bool previousFrameCardsCompleted = false;
+        var strict = Environment.GetEnvironmentVariable("GUANGJING_INTERACTION_STRICT") == "1";
+        string? snapshotId = null;
         var journal = new StreamWriter(Path.Combine(directory, "drawing.jsonl")) { AutoFlush = true };
         void Write(string kind, object data, long? ticks = null) =>
             journal.WriteLine(JsonSerializer.Serialize(new { kind, ticks = ticks ?? Stopwatch.GetTimestamp(), data }));
@@ -88,15 +110,19 @@ public static class StartupHook
                     slider = Find<Slider>(window, s => s.IsVisible && AutomationProperties.GetAutomationId(s) == ExposureId);
                     if (slider is not null)
                     {
-                        slider.ValueChanged += (_, e) => Write("value", new { previous = e.OldValue, value = e.NewValue });
+                        var observedSlider = slider;
+                        slider.ValueChanged += (sender, e) =>
+                        {
+                            if (ReferenceEquals(sender, slider)) Write("value", new { previous = e.OldValue, value = e.NewValue });
+                        };
                         slider.AddHandler(UIElement.PreviewMouseDownEvent, new MouseButtonEventHandler((_, e) =>
-                            Write("mouse-down", new { button = e.ChangedButton.ToString(), value = slider.Value })), true);
+                            Write("mouse-down", new { button = e.ChangedButton.ToString(), value = observedSlider.Value })), true);
                         slider.AddHandler(UIElement.PreviewMouseUpEvent, new MouseButtonEventHandler((_, e) =>
-                            Write("mouse-up", new { button = e.ChangedButton.ToString(), value = slider.Value })), true);
+                            Write("mouse-up", new { button = e.ChangedButton.ToString(), value = observedSlider.Value })), true);
                         slider.AddHandler(Thumb.DragStartedEvent, new DragStartedEventHandler((_, _) =>
-                            Write("drag-start", new { value = slider.Value })), true);
+                            Write("drag-start", new { value = observedSlider.Value })), true);
                         slider.AddHandler(Thumb.DragCompletedEvent, new DragCompletedEventHandler((_, e) =>
-                            Write("drag-end", new { value = slider.Value, e.Canceled })), true);
+                            Write("drag-end", new { value = observedSlider.Value, e.Canceled })), true);
                     }
                 }
 
@@ -145,7 +171,9 @@ public static class StartupHook
                         {
                             var point = source.CompositionTarget.TransformFromDevice.Transform(new Point((short)(lp & 0xFFFF), (short)((lp >> 16) & 0xFFFF)));
                             var hit = window.InputHitTest(point) as FrameworkElement;
-                            Write("native-button", new { message, point = new[] { point.X, point.Y }, hit = hit?.GetType().Name, hitName = hit?.Name });
+                            var hitThumb = Ancestor<Thumb>(hit);
+                            Write("native-button", new { message, point = new[] { point.X, point.Y }, hit = hit?.GetType().Name, hitName = hit?.Name,
+                                onExpectedThumb = hitThumb is not null && ReferenceEquals(Ancestor<Slider>(hitThumb), slider) });
                         }
                         return 0;
                     });
@@ -153,21 +181,51 @@ public static class StartupHook
                 var anchor = thumb.PointToScreen(new Point(thumb.ActualWidth / 2, thumb.ActualHeight / 2));
                 var left = slider.PointToScreen(new Point(0, 0));
                 var right = slider.PointToScreen(new Point(slider.ActualWidth, slider.ActualHeight));
+                var local = window.PointFromScreen(new Point(Math.Round(anchor.X), Math.Round(anchor.Y)));
+                var onExpectedThumb = ReferenceEquals(Ancestor<Thumb>(window.InputHitTest(local) as DependencyObject), thumb);
+                var scroll = Ancestor<ScrollViewer>(slider);
+                var viewport = scroll?.Template?.FindName("PART_ScrollContentPresenter", scroll) as FrameworkElement;
+                var scrollTop = viewport?.PointToScreen(new Point()).Y;
+                var scrollBottom = viewport?.PointToScreen(new Point(0, viewport.ActualHeight)).Y;
+                var scrollableHeight = scroll is { ViewportHeight: > 0 } && viewport is not null
+                    ? scroll.ScrollableHeight * (scrollBottom - scrollTop) / scroll.ViewportHeight : null;
                 var next = JsonSerializer.Serialize(new
                 {
                     x = anchor.X, y = anchor.Y, left = left.X, right = right.X, top = left.Y, bottom = right.Y,
                     hwnd = source.Handle.ToInt64(), value = slider.Value, minimum = slider.Minimum, maximum = slider.Maximum,
-                    settled, captured = slider.IsMouseCaptureWithin
+                    settled, captured = slider.IsMouseCaptureWithin, onExpectedThumb, scrollTop, scrollBottom, scrollableHeight
                 });
-                if (next == publishedAnchor) return;
-                publishedAnchor = next;
-                var file = Path.Combine(directory, "thumb.json");
-                File.WriteAllText(file + ".tmp", next);
-                File.Move(file + ".tmp", file, true);
+                if (next != publishedAnchor)
+                {
+                    WriteAtomic("thumb.json", next);
+                    publishedAnchor = next;
+                }
+                var requestFile = Path.Combine(directory, "frame-request.txt");
+                if (strict && settled == true && File.Exists(requestFile)
+                    && FindImage(VisualTreeHelper.GetDrawing(view)) is { ImageSource: BitmapSource frame })
+                {
+                    var requested = File.ReadAllText(requestFile);
+                    if (requested.Length == 0 || requested == snapshotId) return;
+                    var target = Property(model, "ActiveTarget");
+                    WriteAtomic("settled-frame.json", JsonSerializer.Serialize(new
+                    {
+                        id = requested, width = frame.PixelWidth, height = frame.PixelHeight, pixelHash = PixelHash(frame),
+                        value = slider.Value, target = Property(target, "Id"), variant = Property(target, "ActiveEditVersionId"),
+                        matched = ReferenceEquals(frame, Property(view, "Matched"))
+                    }));
+                    snapshotId = requested;
+                }
             }
             catch (IOException) { }
             catch (Exception error) { Write("error", new { error = error.ToString() }); timer.Stop(); }
         };
         timer.Start();
+
+        void WriteAtomic(string name, string json)
+        {
+            var file = Path.Combine(directory, name);
+            File.WriteAllText(file + ".tmp", json);
+            File.Move(file + ".tmp", file, true);
+        }
     }
 }
