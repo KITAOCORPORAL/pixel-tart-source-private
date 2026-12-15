@@ -24,6 +24,23 @@ public partial class PhotoGradePageView
     private void R53FileActions(object s,RoutedEventArgs e)
     {
         var menu=new ContextMenu{PlacementTarget=(UIElement)s};
+        if (model is { } studio)
+        {
+            var imports = new MenuItem { Header="导入与项目管理" };
+            var folder = new MenuItem { Header="从本地文件夹打开…" };
+            folder.Click += async (_,_) => await studio.ImportFolderAsync(); imports.Items.Add(folder);
+            if (Window.GetWindow(this)?.DataContext is RAWSelectionAssistant.ViewModels.MainViewModel main)
+            {
+                imports.Items.Add(new MenuItem { Header="返回素材库 / 选择照片", Command=main.NavigateCommand, CommandParameter="AssetLibrary" });
+                var photos=new MenuItem{Header="浏览当前摄影项目的素材"}; photos.Click+=(_,_)=>main.ShowProjectPhotos(); imports.Items.Add(photos);
+                imports.Items.Add(new MenuItem { Header="从当前归片索引打开", Command=main.EditIndexedProjectCommand });
+                imports.Items.Add(new MenuItem { Header="项目目录与模板…", Command=main.ChooseProjectFolderCommand });
+            }
+            var confirmed = new MenuItem { Header="选择已同步的客户照片" };
+            confirmed.Click += async (_,_)=> await studio.SelectConfirmedPhotosAsync(); imports.Items.Add(confirmed);
+            imports.Items.Add(new MenuItem{Header="发送客户选片…",Command=studio.PrepareOnlineSelectionCommand});
+            menu.Items.Add(imports);
+        }
         menu.Items.Add(new MenuItem{Header="导入照片…",Command=model?.ChooseTargetCommand});
         menu.Items.Add(new MenuItem{Header="打开项目…",Command=model?.OpenSessionCommand});
         menu.Items.Add(new MenuItem{Header="保存项目 / 重试保存",Command=model?.SaveSessionCommand});

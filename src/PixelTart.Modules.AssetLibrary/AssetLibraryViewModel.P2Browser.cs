@@ -453,10 +453,11 @@ public sealed partial class AssetLibraryViewModel
     public async Task ApplyProjectFilterAsync(Guid projectId)
     {
         var links = await _repository.ListProjectAssetLinksAsync(projectId: projectId, cancellationToken: _lifetimeCancellation.Token);
-        await ApplyRelationshipFilterAsync(links.Select(link => link.AssetId).ToArray(), "这个项目的照片");
+        await ApplyRelationshipFilterAsync(links.Select(link => link.AssetId).ToArray(), "这个项目的照片", projectId);
     }
 
-    private async Task ApplyRelationshipFilterAsync(IReadOnlyList<Guid> assetIds, string description)
+    private Guid? _filteredProject;
+    private async Task ApplyRelationshipFilterAsync(IReadOnlyList<Guid> assetIds, string description, Guid? projectId = null)
     {
         StopSearchDebounce();
         ResetVisualModeState();
@@ -466,6 +467,7 @@ public sealed partial class AssetLibraryViewModel
         ClearSmartFolderSelectionState();
         _searchText = string.Empty;
         _workspaceSettings.SearchText = string.Empty;
+        _filteredProject = projectId;
         _relationshipFilterAssetIds = assetIds.Distinct().ToArray();
         _relationshipFilterDescription = description;
         OnPropertyChanged(nameof(SearchText));

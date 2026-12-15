@@ -69,7 +69,8 @@ public partial class AssetLibraryPage : UserControl, IAsyncDisposable
         string? inspirationTrayDatabasePath = null,
         Func<string, IReadOnlyList<string>, Task>? selectionToolHandler = null,
         Func<RAWSelectionAssistant.Core.Services.AssetLibrary.AssetResolutionResult, Task>? studioHandler = null,
-        Func<string, bool, string?>? chooseFolder = null)
+        Func<string, bool, string?>? chooseFolder = null,
+        Func<RAWSelectionAssistant.Core.Services.AssetLibrary.ProjectPhotoSelection, string, Func<bool>, Task>? projectBatch = null)
     {
         InitializeComponent();
         _ = focusedChrome; // Compatibility switch; the migrated toolbar is now the only chrome.
@@ -93,6 +94,7 @@ public partial class AssetLibraryPage : UserControl, IAsyncDisposable
             inspirationTrayDatabasePath,
             thumbnailProvider);
         _viewModel.ChoosePhotographyFolder = chooseFolder;
+        _viewModel.OpenProjectBatch = projectBatch;
         _viewModel.SelectionToolHandler = selectionToolHandler;
         _viewModel.OpenStudioHandler = studioHandler;
         _viewModel.OpenCanvasHandler = OpenCanvasAsync;

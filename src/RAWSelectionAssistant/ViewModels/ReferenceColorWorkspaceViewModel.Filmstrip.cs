@@ -55,9 +55,12 @@ public sealed partial class ReferenceColorWorkspaceViewModel
         try
         {
             var desired = Targets.Where(MatchesFilmstrip).ToArray();
-            for (var i = VisibleTargets.Count - 1; i >= 0; i--) if (!desired.Contains(VisibleTargets[i])) VisibleTargets.RemoveAt(i);
+            var membership = desired.ToHashSet();
+            for (var i = VisibleTargets.Count - 1; i >= 0; i--) if (!membership.Contains(VisibleTargets[i])) VisibleTargets.RemoveAt(i);
             for (var i = 0; i < desired.Length; i++)
             {
+                if (i>=VisibleTargets.Count) { VisibleTargets.Add(desired[i]); continue; }
+                if (ReferenceEquals(desired[i],VisibleTargets[i])) continue;
                 var existing = VisibleTargets.IndexOf(desired[i]);
                 if (existing < 0) VisibleTargets.Insert(i, desired[i]);
                 else if (existing != i) VisibleTargets.Move(existing, i);

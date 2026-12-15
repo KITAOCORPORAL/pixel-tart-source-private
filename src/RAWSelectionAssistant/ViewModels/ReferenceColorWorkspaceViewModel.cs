@@ -316,7 +316,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel : ObservableObject,
         };
         Targets.CollectionChanged += (_, args) =>
         {
-            foreach (var removed in _observedTargets.Where(item => !Targets.Contains(item)).ToArray())
+            foreach (var removed in args.Action == System.Collections.Specialized.NotifyCollectionChangedAction.Add ? Array.Empty<ReferenceTargetItem>() : _observedTargets.Where(item => !Targets.Contains(item)).ToArray())
             {
                 removed.PropertyChanged -= OnTargetSelectionChanged;
                 removed.PropertyChanged -= OnTargetMetadataChanged;
@@ -854,7 +854,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel : ObservableObject,
         _observedTargets.Clear();
         foreach (var id in _thumbnailJobs.Keys.ToArray()) CancelTargetThumbnail(id);
         // The running export owns disposal in its finally block; closing only signals cancellation.
-        _exportCancellation?.Cancel(); Editor.Dispose();TargetImage=null;foreach(var target in Targets){target.Thumbnail=null;target.SourceThumbnail=null;}
+        _projectThumbnails?.Cancel(); _exportCancellation?.Cancel(); Editor.Dispose();TargetImage=null;foreach(var target in Targets){target.Thumbnail=null;target.SourceThumbnail=null;}
     }
 
     private async Task ChooseTargetAsync()

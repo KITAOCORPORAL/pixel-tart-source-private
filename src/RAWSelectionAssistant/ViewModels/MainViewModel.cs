@@ -216,10 +216,16 @@ public sealed partial class MainViewModel : ObservableObject, IShellEscapeServic
         ReferenceColorPage.ValidateOnlineSelection = id => Task.FromResult(ValidateSelectionPreparation(id));
         if (TetherPage is not null) TetherPage.ReferenceMode.FullEditorRequested += async (_, _) =>
         {
-            await ReferenceColorPage.AcceptContextAsync(TetherPage.SelectedProject?.Id, null, null).ConfigureAwait(true);
+            var project = TetherPage.SelectedProject?.Id;
+            try { ReferenceColorPage.CheckProjectContext(project); }
+            catch (InvalidOperationException ex) { _dialogService.ShowInfo(ex.Message); return; }
+            await ReferenceColorPage.AcceptContextAsync(project, null, null).ConfigureAwait(true);
+            if (project != TetherPage.SelectedProject?.Id) return;
+            if (project is Guid liveId) ReferenceColorPage.BindWorkflowProject(liveId);
             if (TetherPage.SelectedAsset?.Record is { } captured)
             {
                 var link = TetherPage.ResolveLibraryLink is null ? null : await TetherPage.ResolveLibraryLink(captured.Id);
+                if (project != TetherPage.SelectedProject?.Id || captured.Id != TetherPage.SelectedAsset?.Record.Id || captured.ProjectId!=project) return;
                 if (!await ReferenceColorPage.LoadTargetAsync(captured.ProjectCopyPath ?? captured.SourcePath, link?.AssetId, link?.LibraryId, link?.SourceContentHash).ConfigureAwait(true))
                 {
                     _dialogService.ShowError(ReferenceColorPage.StatusText);
@@ -2533,7 +2539,9 @@ public sealed partial class MainViewModel : ObservableObject, IShellEscapeServic
         OnPropertyChanged(nameof(CurrentProjectAccessText));
     }
 
-    private async Task ContinueProjectAsync(object? parameter)
+    private Task ContinueProjectAsync(object? parameter) => ContinueProjectAsync(parameter, navigate:true);
+
+    private async Task ContinueProjectAsync(object? parameter, bool navigate)
     {
         var project = parameter as PhotoProjectRecord ?? ProjectHistory.FirstOrDefault();
         if (project is null) return;
@@ -2554,7 +2562,7 @@ public sealed partial class MainViewModel : ObservableObject, IShellEscapeServic
         ExportCsvForCurrentProject = project.ExportCsvReport;
         ExportJsonForCurrentProject = project.ExportJsonReport;
         ExportLogForCurrentProject = project.ExportLogReport;
-        NavigateToSurface("Workflow");
+        if (navigate) NavigateToSurface("Workflow");
         CurrentWorkflowStep = project.Status == PhotoProjectStatus.Completed ? 4 : 1;
         StatusMessage = IsCurrentProjectReadOnly ? CurrentProjectAccessText : "项目已载入，可继续工作。";
         OnPropertyChanged(nameof(CurrentProjectStatus));

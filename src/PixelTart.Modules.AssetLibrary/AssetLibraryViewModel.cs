@@ -2011,6 +2011,7 @@ public sealed partial class AssetLibraryViewModel : ObservableObject, IAsyncDisp
         _workspaceSettings.SelectedTagId = null;
         _workspaceSettings.SelectedSmartFolderId = null;
         _workspaceSettings.SearchText = string.Empty;
+        _filteredProject = null;
         _relationshipFilterAssetIds = null;
         _relationshipFilterDescription = null;
         OnPropertyChanged(nameof(SearchText));

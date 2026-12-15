@@ -781,6 +781,7 @@ public partial class App : Application
                     assetLibraryP1StateController,
                     focusedChrome: true,
                     chooseFolder: (title, writing) => _mainViewModel?.ChooseLibraryLocation(title, writing),
+                    projectBatch: (batch, action, current) => _mainViewModel?.OpenLibraryPhotosAsync(batch,action,current) ?? Task.CompletedTask,
                     openCalendarBooking: bookingId => _mainViewModel?.NavigateToCalendarBookingAsync(bookingId) ?? Task.CompletedTask,
                     selectionToolHandler: (tool, paths) => _mainViewModel?.OpenSelectionToolAsync(tool, paths) ?? Task.CompletedTask,
                     studioHandler: async resolved =>
