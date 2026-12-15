@@ -119,4 +119,63 @@ internal static partial class Driver
         if(File.Exists(P("brightness.json")))throw new IOException("Brightness checkpoint already recorded");
         Write("brightness.json",new{prior,after=exposure.Current.Value,beforeRgb=unchanged.GetProperty("rgb"),afterRgb=bright.GetProperty("rgb"),beforeFrame=unchanged,afterFrame=bright});
     }
+
+    // Real-entry PV8 candidate. This deliberately uses the visible color-management menu
+    // and the normal exposure control before the existing customer-delivery replay.
+    static void CreatePv8BrightVariant()
+    {
+        Mark("create PV8 variant from Sony Bayer B");
+        var before=Doc(work);
+        var b=UpperPhoto(before,"B");
+        var prior=ActiveVersion(b);
+        if (prior.GetProperty("processingVersion").GetInt32()==8 ||
+            before.GetProperty("activeTargetId").GetGuid()!=b.GetProperty("id").GetGuid())
+            throw new InvalidDataException("PV8 replay requires Bayer B already active in the reopened rated project");
+        Press("文件与编辑操作");
+        Click("新建线性变体 · PV8…");
+        var create=Wait(e=>e.Current.AutomationId=="CreateLinearGraphVariant"&&!e.Current.IsOffscreen&&e.Current.IsEnabled,
+            "PV8 creation control",35);
+        Mark("invoke visible PV8 creation for Sony Bayer B");
+        ((InvokePattern)create.GetCurrentPattern(InvokePattern.Pattern)).Invoke();
+        // Closing the modal invalidates its UIA tree between enumeration and property access.
+        // Reacquire on the next poll and require the editor to be usable before continuing.
+        Until(() => {
+            try
+            {
+                return !Elements().Any(e => e.Current.AutomationId == "CreateLinearGraphVariant" && !e.Current.IsOffscreen)
+                    && Find(e => Name(e,"文件与编辑操作") && !e.Current.IsOffscreen) is not null;
+            }
+            catch (ElementNotAvailableException) { return false; }
+        }, "PV8 color-management dialog close and editor ready",90);
+        Press("文件与编辑操作");
+        Click("所有现有调整工具");
+        var slider=Wait(e=>Name(e,"CompactStudioSlider-BasicTone-exposure")&&e.Current.IsEnabled,
+            "PV8 exposure control",35);
+        if(slider.Current.IsOffscreen)slider.SetFocus();
+        var exposure=(RangeValuePattern)slider.GetCurrentPattern(RangeValuePattern.Pattern);
+        var capture=Environment.GetEnvironmentVariable("SONY_COMPOSITION")=="1";
+        var baseline=capture?ObservePhoto("composition-B-pv8-neutral","B"):default;
+        exposure.SetValue(1.25);
+        Until(()=>Math.Abs(exposure.Current.Value-1.25)<.001,"PV8 bright exposure accepted",35);
+        UpperSave("pv8-created",d=>{
+            var target=UpperPhoto(d,"B");
+            var version=ActiveVersion(target);
+            return version.GetProperty("processingVersion").GetInt32()==8 &&
+                version.GetProperty("rawDefinition").GetProperty("localEdits").GetProperty("stack").GetProperty("processingVersion").GetInt32()==8 &&
+                Math.Abs(DeliveryExposure(version)-1.25)<.001 &&
+                version.GetProperty("rawDefinition").GetProperty("localEdits").GetProperty("stack").GetProperty("workingSpace").GetString()=="LinearProPhotoD50V2";
+        });
+        if(capture)
+        {
+            for(int i=0;i<12;i++)
+            {
+                var bright=ObservePhoto("texture-after-pv8-"+i,"B");
+                if(bright.GetProperty("rgb").GetRawText()!=baseline.GetProperty("rgb").GetRawText() &&
+                    bright.GetProperty("matchedSize")[1].ValueKind==JsonValueKind.Number &&
+                    bright.GetProperty("matchedSize")[1].GetInt32()==1600)return;
+                Thread.Sleep(350);
+            }
+            throw new InvalidDataException("No changed 1600px PV8 portrait after setting exposure");
+        }
+    }
 }

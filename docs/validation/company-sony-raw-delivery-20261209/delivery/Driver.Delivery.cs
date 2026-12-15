@@ -206,7 +206,10 @@ internal static partial class Driver
 
     static double DeliveryExposure(JsonElement version)
     {
-        if (!version.TryGetProperty("stack", out var stack) || stack.ValueKind != JsonValueKind.Object) return 0;
+        JsonElement stack;
+        if (version.GetProperty("processingVersion").GetInt32()==8)
+            stack=version.GetProperty("rawDefinition").GetProperty("localEdits").GetProperty("stack");
+        else if (!version.TryGetProperty("stack", out stack) || stack.ValueKind != JsonValueKind.Object) return 0;
         var nodes=stack.GetProperty("nodes").EnumerateArray().Where(n=>n.GetProperty("enabled").GetBoolean() && n.GetProperty("type").GetInt32()==7);
         return nodes.SingleOrDefault() is var n && n.ValueKind==JsonValueKind.Object && n.GetProperty("numericParameters").TryGetProperty("exposure",out var ev) ? ev.GetDouble() : 0;
     }

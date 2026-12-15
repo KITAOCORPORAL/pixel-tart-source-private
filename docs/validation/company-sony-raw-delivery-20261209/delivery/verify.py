@@ -8,7 +8,22 @@ from pixels import digest, difference, display, native, one, output_image, requi
 old = Path(__file__).resolve().parents[2] / 'company-confirmed-edit-20261208/replay/verify.py'
 spec = importlib.util.spec_from_file_location('receipt_checks',old)
 receipt_checks = importlib.util.module_from_spec(spec); spec.loader.exec_module(receipt_checks)
-read, same_keys, exposure = receipt_checks.read, receipt_checks.same_keys, receipt_checks.exposure
+read, same_keys = receipt_checks.read, receipt_checks.same_keys
+
+
+def linear_stack(version):
+    require(version['processingVersion'] == 8, 'expected PV8 edit version')
+    stack = version['rawDefinition']['localEdits']['stack']
+    require(stack['processingVersion'] == 8 and stack['workingSpace'] == 'LinearProPhotoD50V2',
+            'expected saved PV8 ProPhoto graph')
+    return stack
+
+
+def exposure(version):
+    if version['processingVersion'] != 8:
+        return receipt_checks.exposure(version)
+    node = one((n for n in linear_stack(version)['nodes'] if n['enabled'] and n['type'] == 7), 'PV8 BasicTone')
+    return node['numericParameters']['exposure']
 
 
 def require_same_frame_shape(observed, expected, label):
@@ -29,6 +44,12 @@ def verify(case):
     approved=current(identity['B']); require(exposure(approved)==1.25,'published exposure')
     after=read(case/'after-main-change.json'); main=current(target(after,'B'))
     require(main['mainExplicit'] and main['isMain'] and main['id']!=approved['id'] and exposure(main)==-1.5,'photographer alternate dark main')
+    pv8=(case/'pv8-created.json').is_file()
+    if pv8:
+        created=current(target(read(case/'pv8-created.json'),'B'))
+        require(created['id']==approved['id'] and linear_stack(created)==linear_stack(approved),
+                'publication did not retain the PV8 edit created via the color-management dialog')
+        linear_stack(main)
     ws=read(case/'runtime/OnlineSelection/workspace.json');album=one(ws['Projects'],'album')['Id'];locked=one(ws['FinalResults'],'confirmed selection'); browser=read(case/'browser.json'); remote=read(case/'service-state/Data/selection-v1.json')[album]
     require(locked['IsLocked'] and remote['locked'] and locked['Revision']==remote['confirmedRevision'] and locked['SelectionVersion']==remote['version'] and locked['SelectionProjectId']==album,'confirmed revision not locked')
     archive=read(one((case/'archive').rglob('*.json'),'archived selection'))
@@ -68,6 +89,8 @@ def verify(case):
         folder=case/phase;image=output_image(folder);side=Path(str(image)+'.kitao-export.json'); t=identity[k];r=read(side); task=read(one(folder.rglob('task.json'),phase+' task'))
         require(set(p for p in folder.iterdir() if p.is_file())=={image,side} and task==r and r['CompletionState']=='Completed' and r['OutputHash'].lower()==digest(image) and r['SourceHash'].lower()==hashes[k] and r['EditVersionId']==v['id'] and r['AssetId']==t['assetId'] and r['LibraryId']==t['libraryId'],phase+' wrong finished output or photo/version')
         pixels=native(image);recipe=r['RecipeSnapshot'];require(recipe['BitDepth']==pixels['bitDepth'] and [recipe['Width'],recipe['Height']]==pixels['size'],phase+' wrong reported geometry')
+        if pv8 and k=='B':
+            require(r['ProcessingVersion']==8 and same_keys(recipe['RawDefinition'])==v['rawDefinition'],phase+' wrong PV8 export recipe')
         if phase in ('first','second','manual-customer'):require(r['StudioTargetId']==t['id'] and recipe['AdjustmentFingerprint'].lower()==fingerprint[k],phase+' frozen fingerprint')
         outs[phase]=dict(pixels=pixels,taskId=r['ManagedTaskId'],outputSHA256=digest(image),assetId=r['AssetId'],targetId=t['id'],sourceSHA256=hashes[k],versionId=r['EditVersionId']);pids.add(r['ManagedTaskId'])
     require(len(pids)==len(phases) and outs['first']['pixels']==outs['second']['pixels']==outs['approved-control']['pixels'] and outs['current-main']['pixels']==outs['reopen-main']['pixels'] and outs['current-main']['pixels']!=outs['first']['pixels'],'full-precision final RAW pixels mismatch')
@@ -84,7 +107,7 @@ def verify(case):
         if p!='grade' or not recovery: require(end['ExitCode']==0,p+' incomplete product window')
         guards[p]={'normalExit':end['ExitCode']==0,'exitCode':end['ExitCode'],'pid':end['Id'],'stop':end['stop'],'peakPrivateBytes':end['peakPrivateBytes'],'osPeakWorkingSetBytes':end['osPeakWorkingSetBytes'],'samples':end['samples']}
     require(len({s['pid'] for s in guards.values()})==len(guards),'reopen must use a fresh process')
-    return dict(workflowProjectId=workflow,albumId=album,selectionVersion=remote['version'],confirmedRevision=remote['confirmedRevision'],realPhone=False,manualSelectionControlsVerified=manual,continuedOriginalLockedSession=recovery,guards=guards,browser=browser['browser'],photos=photos,approvedVersionId=approved['id'],approvedEV=1.25,currentMainVersionId=main['id'],mainEV=-1.5,brightDarkDisplayDifference=delta,outputs=outs)
+    return dict(workflowProjectId=workflow,albumId=album,selectionVersion=remote['version'],confirmedRevision=remote['confirmedRevision'],realPhone=False,manualSelectionControlsVerified=manual,continuedOriginalLockedSession=recovery,guards=guards,browser=browser['browser'],photos=photos,approvedVersionId=approved['id'],approvedEV=1.25,currentMainVersionId=main['id'],mainEV=-1.5,brightDarkDisplayDifference=delta,outputs=outs,processingVersion=approved['processingVersion'],workingSpace=linear_stack(approved)['workingSpace'] if pv8 else None)
 
 
 if __name__=='__main__':

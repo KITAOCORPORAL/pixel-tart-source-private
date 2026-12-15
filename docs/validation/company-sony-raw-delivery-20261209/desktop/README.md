@@ -27,3 +27,24 @@ python -B ../delivery/verify.py $newCase $deliveryReceipt
 ```
 
 `-Phase fresh` 可只执行扫描至正常关闭；`-Phase grade` 留下重开后的可见亮版；`-Phase prepare` 直接点正常送选，适合独立验证两张原片的准备阶段。`-Mode continue-confirmed` 只用于本机已经保存 `browser.json`、`after-confirm.json` 且仍带同一客户确认的项目，直接从该项目进入改主与导出阶段，不再次签发或确认相册。每次执行前核对目标源码与公司包身份。[分割观察器](observer/StartupHook.cs) · [亮版与星级核验](verify_upper.py)
+
+## A7 IV PV8 客户交付复跑
+
+用同一对已验证的 A7 IV Bayer 横竖片，将上面的命令改为 `-Phase pv8-delivery`。重开后在 B 上经「文件与编辑操作 → 新建线性变体 · PV8…」选择默认的线性 ProPhoto D50，再用曝光控件调到 +1.25 EV。若创建成功，驱动继续以原有可见控件送选、接收浏览器确认、创建 −1.50 EV 暗主版本并两次导出。
+
+同一 NTFS 卷上可以加 `-HardLinkIsolatedRawCopies` 复用授权的隔离样片副本。此选项对两个 RAW 建立硬链接，输入和链接共享文件内容。目标目录须为新目录。`grade-STOP.json` 记录内存守卫的首个停点。完整交付后，运行 `../delivery/verify.py` 检查配方、照片身份、客户冻结版本、工作域、全尺寸成片和解码像素。`verify_upper.py` 用于旧调色路径的首帧观测。
+
+在本目录启动独立 PowerShell 进程。先将 `$release` 指向带有 `package.json` 和 `unpacked` 的发行目录，`$inputs` 指向上文列出的授权隔离副本，`$newCase` 指向尚未创建的本地目录，`$dotnet` 指向 SDK 的 dotnet.exe。Python 搜索路径需能导入 Pillow、Playwright、NumPy 和 tifffile。Chrome 使用默认安装路径，其他位置用 `-Chrome` 指明。验证器自行在随机回环端口启动配套服务。
+
+```powershell
+$package = Join-Path $release "unpacked/GuangJing-x64"
+$server = Join-Path $release "unpacked/service/PixelTart.SelectionApi.Server.exe"
+$env:SONY_COMPOSITION = "1"
+./run.ps1 -Root $newCase -Product $package -Sources $inputs -Service $server -Sdk $dotnet -Phase pv8-delivery
+python -B ../delivery/verify.py $newCase "$newCase/DELIVERY.json"
+./manual_tail.ps1 -Case $newCase -Product $package -Sdk $dotnet -Mode manual-tail
+python -B ../delivery/verify.py $newCase "$newCase/DELIVERY-WITH-MANUAL.json"
+./manual_tail.ps1 -Case $newCase -Product $package -Sdk $dotnet -Mode customer-jpeg
+```
+
+每一步均需正常退出。保留失败目录，另取空目录重跑。此脚本针对这对照片和固定项目格式。客户 JPEG 的任务、冻结配方和两份 TIFF 的独立解码误差由 [RC7 交付核验器](../../../architecture/rc7-company/evidence/sony-library/verify-release.py) 另行核对。

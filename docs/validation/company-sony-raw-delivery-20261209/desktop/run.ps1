@@ -1,8 +1,14 @@
-param([Parameter(Mandatory)][string]$Root,[Parameter(Mandatory)][string]$Product,[Parameter(Mandatory)][string]$Sources,[string]$Sdk='dotnet.exe',[string]$Service,[ValidateSet('full','fresh','grade','prepare')][string]$Phase='full',[string]$Chrome="$env:ProgramFiles\Google\Chrome\Application\chrome.exe")
+param([Parameter(Mandatory)][string]$Root,[Parameter(Mandatory)][string]$Product,[Parameter(Mandatory)][string]$Sources,[string]$Sdk='dotnet.exe',[string]$Service,[ValidateSet('full','fresh','grade','prepare','pv8-delivery')][string]$Phase='full',[string]$Chrome="$env:ProgramFiles\Google\Chrome\Application\chrome.exe",[switch]$HardLinkIsolatedRawCopies)
 $ErrorActionPreference='Stop'
 if(Test-Path $Root){throw 'Fresh root required'}
 foreach($n in 'runtime','runtime-local','runtime-temp','private','reference','sources/A','sources/B'){ New-Item -ItemType Directory -Path (Join-Path $Root $n) -Force | Out-Null }
-foreach($n in 'A','B'){ Copy-Item (Join-Path $Sources "$n/FRAME.ARW") (Join-Path $Root "sources/$n/FRAME.ARW");Copy-Item (Join-Path $Sources "$n-decoded.png") (Join-Path $Root "reference/$n-decoded.png") }
+foreach($n in 'A','B'){
+    $source = (Resolve-Path -LiteralPath (Join-Path $Sources "$n/FRAME.ARW")).Path
+    $destination = Join-Path $Root "sources/$n/FRAME.ARW"
+    if ($HardLinkIsolatedRawCopies) { New-Item -ItemType HardLink -Path $destination -Target $source | Out-Null }
+    else { Copy-Item -LiteralPath $source -Destination $destination }
+    Copy-Item -LiteralPath (Join-Path $Sources "$n-decoded.png") -Destination (Join-Path $Root "reference/$n-decoded.png")
+}
 if ($env:SONY_COMPOSITION -eq '1') {
     foreach ($n in 'A','B') {
         $larger = Join-Path $Sources "$n-reference1024.png"

@@ -5,6 +5,13 @@ from urllib.request import build_opener, ProxyHandler
 
 
 def run(case, product, service, chrome, driver):
+    if os.environ.get('SONY_FLOW_PHASE', 'full') in ('full', 'pv8-delivery'):
+        # Fail before creating the project or publishing a private album if the browser driver is absent.
+        try:
+            from playwright.sync_api import sync_playwright
+        except ModuleNotFoundError:
+            sys.path.insert(0, str(case.parent / 'python-deps'))
+            from playwright.sync_api import sync_playwright
     with socket.socket() as available:
         available.bind(('127.0.0.1',0));port=available.getsockname()[1]
     endpoint=f'http://127.0.0.1:{port}'; env={k:v for k,v in os.environ.items() if not k.startswith(('PIXELTART_','PIXEL_TART_','KITAO_'))}
