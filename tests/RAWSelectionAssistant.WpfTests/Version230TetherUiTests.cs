@@ -4,6 +4,9 @@ using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using RAWSelectionAssistant.Core.Models;
+using RAWSelectionAssistant.Core.Services;
+using RAWSelectionAssistant.Core.Services.Database;
+using RAWSelectionAssistant.Core.Services.Tethering;
 using RAWSelectionAssistant.Services;
 using RAWSelectionAssistant.Views;
 
@@ -123,6 +126,47 @@ public sealed class Version230TetherUiTests
         Assert.IsNotNull(regenerated.Image);
         Assert.AreEqual(preview.Image.PixelHeight, regenerated.Image.PixelHeight);
     });
+
+    [TestMethod]
+    public async Task WatchFolderStoresReadyUprightPreviewWhenOnlyAnOriginalRawArrives()
+    {
+        var original = Environment.GetEnvironmentVariable("KITAO_A7M4_YCC_RAW");
+        if (original is null) Assert.Inconclusive("Supply the authorized external A7 IV original.");
+        using var temp = new TempDirectory();
+        var watch = Directory.CreateDirectory(temp.Combine("watch")).FullName;
+        var database = new PixelTartDatabase(temp.Combine("test.db"));
+        var migration = await new DatabaseMigrator(database, new DatabaseBackupService(database, temp.Combine("backups"))).MigrateAsync();
+        Assert.IsTrue(migration.Success);
+        var sessions = new SqliteTetherSessionRepository(database);
+        var assets = new SqliteTetherAssetRepository(database);
+        var project = new PhotoProjectRecord { Name = "Isolated watch-folder test" };
+        await new SqliteProjectRepository(database).UpsertAsync(project);
+        var cache = new TetherProxyCacheService(temp.Combine("proxies"));
+        var adapter = new WatchFolderCameraAdapter(sessions, assets, new FileStabilityProbe(), new TetherPairingService(assets),
+            cache, null!, new AuditLogService(database), new NotificationCenter(database)); // Both optional transfer destinations are off.
+        await using var session = await adapter.StartAsync(new(watch, ProjectId: project.Id));
+        var ready = new TaskCompletionSource<TetherAssetRecord>(TaskCreationOptions.RunContinuationsAsynchronously);
+        session.SnapshotChanged += (_, snapshot) =>
+        {
+            var raw = snapshot.Assets.SingleOrDefault(a => a.MediaKind == TetherMediaKind.Raw && a.PreviewState == TetherPreviewState.Ready);
+            if (raw is not null) ready.TrySetResult(raw);
+        };
+        var pending = Path.Combine(watch, "capture.partial");
+        File.Copy(original, pending);
+        var path = Path.Combine(watch, "capture.arw");
+        File.Move(pending, path);
+        var received = await ready.Task.WaitAsync(TimeSpan.FromSeconds(30));
+        Assert.AreEqual(project.Id, received.ProjectId);
+        Assert.IsNull(received.PairedAssetId);
+        Assert.IsTrue(File.Exists(cache.ResolvePath(received.ProxyCacheKey)));
+        var stored = await assets.GetAsync(received.Id);
+        Assert.IsNotNull(stored);
+        var monitor = await new PreviewImageLoader(cache, assets).LoadAsync(stored, 225);
+        Assert.IsNotNull(monitor.Image);
+        Assert.IsFalse(monitor.UsedPairedPreview);
+        Assert.AreEqual((225, 300), (monitor.Image.PixelWidth, monitor.Image.PixelHeight));
+        Assert.AreEqual(new FileInfo(original).Length, new FileInfo(path).Length);
+    }
 
     [TestMethod]
     public Task ProxyCache_CorruptEntryIsRebuilt() => RunSta(async () =>
