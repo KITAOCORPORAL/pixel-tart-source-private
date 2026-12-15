@@ -13,6 +13,29 @@ public sealed class ColorStudioToolProcessorTests
     private static float[] Apply(HighBitDepthImageBuffer image, ColorAdjustmentStackNode node) => ColorStudioToolProcessor.Apply(image, node).Rgb32.ToArray();
 
     [TestMethod]
+    public void BasicToneLargeFrameMatchesSerialStripsIncludingLastPartialBand()
+    {
+        const int width = 769;
+        const int height = 173;
+        var pixels = new float[width * height * 3];
+        for (var i = 0; i < pixels.Length; i++) pixels[i] = (i % 251) / 250f;
+        var node = Node(ColorStudioNodeType.BasicTone, ("exposure", 1.25), ("highlights", -45),
+            ("shadows", 37), ("whites", 8), ("blacks", -3), ("contrast", 12), ("brightness", 5));
+        using var source = new HighBitDepthImageBuffer(width, height, pixels);
+        using var full = ColorStudioToolProcessor.Apply(source, node);
+        for (var row = 0; row < height; row += 11)
+        {
+            var rows = Math.Min(11, height - row);
+            var offset = row * width * 3;
+            var length = rows * width * 3;
+            using var strip = new HighBitDepthImageBuffer(width, rows, pixels.AsSpan(offset, length).ToArray());
+            using var expected = ColorStudioToolProcessor.Apply(strip, node);
+            Assert.IsTrue(full.Rgb32.Span.Slice(offset, length).SequenceEqual(expected.Rgb32.Span), $"Rows {row} to {row + rows - 1}");
+        }
+    }
+
+
+    [TestMethod]
     public void EveryNewToolDefaultIsExactFloatIdentityAndDisabledNodesPreserveIt()
     {
         var source = Image(0, 0, 0, .0051f, .0071f, .0049f, .234567f, .654321f, .555555f, 1, 1, 1);
