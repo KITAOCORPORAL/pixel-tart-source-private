@@ -33,6 +33,44 @@ internal static class SonyYccRawDecoder
     [DefaultDllImportSearchPaths(DllImportSearchPath.AssemblyDirectory | DllImportSearchPath.System32)]
     private static extern void Free(IntPtr image);
 
+    [DllImport(Library, EntryPoint = "sony_ycc_visible_size", CallingConvention = CallingConvention.Cdecl)]
+    [DefaultDllImportSearchPaths(DllImportSearchPath.AssemblyDirectory | DllImportSearchPath.System32)]
+    private static extern void ReadVisibleSize(IntPtr decoder, out int width, out int height);
+
+    [DllImport(Library, EntryPoint = "sony_ycc_thumbnail", CallingConvention = CallingConvention.Cdecl)]
+    [DefaultDllImportSearchPaths(DllImportSearchPath.AssemblyDirectory | DllImportSearchPath.System32)]
+    private static extern int ReadThumbnail(IntPtr decoder, out Bitmap image);
+
+    internal static (int Width, int Height)? TryGetVisibleSize(string path)
+    {
+        if (Open(path, out var decoder, out _) != 0) return null;
+        try
+        {
+            ReadVisibleSize(decoder, out var width, out var height);
+            return width > 0 && height > 0 ? (width, height) : null;
+        }
+        finally { Close(decoder); }
+    }
+
+    internal static byte[]? TryGetCameraJpeg(string path)
+    {
+        if (Open(path, out var decoder, out _) != 0) return null;
+        Bitmap image = default;
+        try
+        {
+            if (ReadThumbnail(decoder, out image) != 0 || image.Pixels == IntPtr.Zero ||
+                image.Bytes is <= 0 or > RawFileInspection.MaximumEmbeddedJpegBytes) return null;
+            var jpeg = new byte[image.Bytes];
+            Marshal.Copy(image.Pixels, jpeg, 0, jpeg.Length);
+            return jpeg;
+        }
+        finally
+        {
+            if (image.Owner != IntPtr.Zero) Free(image.Owner);
+            Close(decoder);
+        }
+    }
+
     internal static bool TryDecode<T>(string path, RawToJpegOptions options, int viewingEdge, CancellationToken token,
         Func<RawBitmap, RawImageMetadata, T> consume, out T result)
     {

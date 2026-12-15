@@ -19,7 +19,7 @@ public sealed partial class SqliteAssetLibraryRepository : IAssetLibraryReposito
     private readonly AssetLibraryDatabase _database;
     // Per library lifetime. Reuse parsing only. Deduplication, file hashes, managed
     // copies, annotations and transaction checks still run for every request.
-    private readonly MediaIndexMetadataCache _captureMetadata = new(new JpegMetadataService(), requireDimensions: false);
+    private readonly MediaIndexMetadataCache _captureMetadata = new(new AssetFileMetadataReader(), requireDimensions: false);
     private readonly ConcurrentDictionary<Guid, Func<CancellationToken, Task>> _undo = new();
     private readonly ConcurrentDictionary<Guid,AssetItem> _observedMetadata=new();
     private int _initialized;

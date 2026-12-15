@@ -41,6 +41,36 @@ EXPORT int sony_ycc_open(const wchar_t* path, LibRaw** handle, SourceInfo* info)
       catch (...) { return LIBRAW_UNSPECIFIED_ERROR; }
 }
 
+// Header-only visible image size (before applying EXIF rotation). Keep the original open ABI.
+EXPORT void sony_ycc_visible_size(const LibRaw* raw, int* width, int* height) noexcept
+{
+    *width = raw->imgdata.sizes.width;
+    *height = raw->imgdata.sizes.height;
+}
+
+// Only the embedded camera JPEG is read. The caller frees the returned owner with sony_ycc_free_image.
+EXPORT int sony_ycc_thumbnail(LibRaw* raw, Bitmap* output) noexcept
+{
+    *output = {};
+    try {
+        raw->imgdata.rawparams.max_raw_memory_mb = 64;
+        int result = raw->unpack_thumb();
+        if (result != LIBRAW_SUCCESS) return result;
+        const auto& thumb = raw->imgdata.thumbnail;
+        if (thumb.tformat != LIBRAW_THUMBNAIL_JPEG || !thumb.tlength || thumb.tlength > (32u << 20))
+            return LIBRAW_UNSUPPORTED_THUMBNAIL;
+        std::unique_ptr<libraw_processed_image_t, decltype(&LibRaw::dcraw_clear_mem)>
+            image(raw->dcraw_make_mem_thumb(&result), &LibRaw::dcraw_clear_mem);
+        if (result != LIBRAW_SUCCESS) return result;
+        if (!image || image->type != LIBRAW_IMAGE_JPEG || !image->data_size || image->data_size > (32u << 20))
+            return LIBRAW_DATA_ERROR;
+        *output = {image.get(), image->data, 0, 0, 8, static_cast<int>(image->data_size)};
+        image.release();
+        return LIBRAW_SUCCESS;
+    } catch (const std::bad_alloc&) { return LIBRAW_UNSUFFICIENT_MEMORY; }
+      catch (...) { return LIBRAW_UNSPECIFIED_ERROR; }
+}
+
 EXPORT void sony_ycc_close(LibRaw* raw) noexcept { delete raw; }
 EXPORT void sony_ycc_free_image(void* image) noexcept {
     LibRaw::dcraw_clear_mem(static_cast<libraw_processed_image_t*>(image));
