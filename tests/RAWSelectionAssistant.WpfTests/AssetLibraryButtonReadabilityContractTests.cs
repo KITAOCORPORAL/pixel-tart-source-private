@@ -19,13 +19,19 @@ public sealed class AssetLibraryButtonReadabilityContractTests
         var picker = XDocument.Load(Path.Combine(Path.GetDirectoryName(PagePath)!, "AssetInspectorTagPicker.xaml"));
         var buttons = document.Descendants(Presentation + "Button").Concat(picker.Descendants(Presentation + "Button")).ToArray();
 
-        Assert.HasCount(102, buttons, "Includes the stable-identity Studio quick action; this inventory is not runtime acceptance.");
+        Assert.HasCount(104, buttons, "Includes the RC7 relocation control and RC8 project proofing action.");
+        foreach (var action in new[] {"Studio", "Relocate", "ClientSelection"})
+        {
+            var button = buttons.Single(b => Attribute(b, "CommandParameter") == action);
+            Assert.AreEqual("{Binding SelectionToolCommand}", Attribute(button, "Command"));
+            Assert.AreEqual("{DynamicResource PixelTart.Button.Ghost}", Attribute(button, "Style"));
+        }
         Assert.IsTrue(buttons.All(button =>
             Attribute(button, "Style") is "{DynamicResource PixelTart.Button.Ghost}"
                 or "{DynamicResource PixelTart.Button.Primary}"
                 or "{DynamicResource PixelTart.Button.Secondary}"));
         // Publishing export is a primary quick action; source metadata contains no export button.
-        Assert.AreEqual(75, buttons.Count(button => Attribute(button, "Style") == "{DynamicResource PixelTart.Button.Ghost}"));
+        Assert.AreEqual(77, buttons.Count(button => Attribute(button, "Style") == "{DynamicResource PixelTart.Button.Ghost}"));
         Assert.AreEqual(22, buttons.Count(button => Attribute(button, "Style") == "{DynamicResource PixelTart.Button.Secondary}"));
         Assert.AreEqual(5, buttons.Count(button => Attribute(button, "Style") == "{DynamicResource PixelTart.Button.Primary}"));
         Assert.IsFalse(buttons.Any(button => Attribute(button, "Style").Contains("AssetLibrary", StringComparison.Ordinal)),
