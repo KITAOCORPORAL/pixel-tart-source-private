@@ -106,6 +106,8 @@ public sealed partial class PlanningCenterViewModel : ObservableObject
     public IReadOnlyList<ShotReferenceKindOption> ReferenceKinds=>ShotReferenceKindOption.All;
     public ShotReferenceKindOption SelectedReferenceKind{get=>_selectedReferenceKind;set=>SetProperty(ref _selectedReferenceKind,value);}
     public string ShotTitle{get=>_shotTitle;set{if(SetProperty(ref _shotTitle,value))QueueShotAutosave();}}
+    private string _shotCaptureLookName = "";
+    public string ShotCaptureLookName { get => _shotCaptureLookName; set { if(SetProperty(ref _shotCaptureLookName,value)) QueueShotAutosave(); } }
     public string ShotScene{get=>_shotScene;set{if(SetProperty(ref _shotScene,value))QueueShotAutosave();}}
     public string ShotNotes{get=>_shotNotes;set{if(SetProperty(ref _shotNotes,value))QueueShotAutosave();}}
     public int ShotEstimatedMinutes{get=>_shotEstimatedMinutes;set{if(SetProperty(ref _shotEstimatedMinutes,Math.Clamp(value,0,1440)))QueueShotAutosave();}}
@@ -217,7 +219,7 @@ public sealed partial class PlanningCenterViewModel : ObservableObject
         var references=shot.References.ToList();var index=references.FindIndex(item=>item.ReferenceId==reference.ReferenceId);var target=index+delta;if(index<0||target<0||target>=references.Count)return;
         (references[index],references[target])=(references[target],references[index]);var updated=shot with{References=references,UpdatedAt=DateTimeOffset.UtcNow};await _shots.SaveAsync(updated);ReplaceShot(updated);SelectedReference=References.First(item=>item.ReferenceId==reference.ReferenceId);
     }
-    private void LoadShotEditor(ProjectShot? shot){_shotTitle=shot?.Name??"";_shotScene=shot?.Scene??"";_shotNotes=shot?.Notes??"";_shotEstimatedMinutes=shot?.EstimatedMinutes??0;foreach(var name in new[]{nameof(ShotTitle),nameof(ShotScene),nameof(ShotNotes),nameof(ShotEstimatedMinutes)})OnPropertyChanged(name);}
+    private void LoadShotEditor(ProjectShot? shot){_shotTitle=shot?.Name??"";_shotCaptureLookName=shot?.CaptureLookName??"";_shotScene=shot?.Scene??"";_shotNotes=shot?.Notes??"";_shotEstimatedMinutes=shot?.EstimatedMinutes??0;foreach(var name in new[]{nameof(ShotTitle),nameof(ShotCaptureLookName),nameof(ShotScene),nameof(ShotNotes),nameof(ShotEstimatedMinutes)})OnPropertyChanged(name);}
     private void QueueShotAutosave() => CaptureShotSave();
     private void QueueReferenceAutosave(){if(SelectedShot is not{} shot||SelectedReference is not{} reference)return;var basis=_pendingShots.GetValueOrDefault(shot.ShotId,shot);_pendingShots[shot.ShotId]=basis with{References=basis.References.Select(item=>item.ReferenceId==reference.ReferenceId?item with{Note=_referenceNote}:item).ToArray(),UpdatedAt=DateTimeOffset.UtcNow};QueueDocumentSave();}
     private async Task EnterTetherAsync(){if(ProjectId is not Guid project || !await FlushAsync())return;await SetCurrentShotAsync();var context=await new PlanningExecutionContextService(_shots,_planning,_visuals,_looks).BuildAsync(project);EnterTetherRequested?.Invoke(this,context);}

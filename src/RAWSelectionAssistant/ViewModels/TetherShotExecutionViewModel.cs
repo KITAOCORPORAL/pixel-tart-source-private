@@ -7,6 +7,8 @@ using RAWSelectionAssistant.Utilities;
 
 namespace RAWSelectionAssistant.ViewModels;
 
+public sealed record TetherShootingLook(Guid? Id, string Name);
+
 public sealed class TetherShotExecutionViewModel : ObservableObject
 {
     private readonly ProjectShotStore _store;
@@ -18,6 +20,16 @@ public sealed class TetherShotExecutionViewModel : ObservableObject
     internal ShootExecutionContext? DiscoveryContext => _captureContext;
     internal ShootExecutionContext? CaptureContext => _captureContext is { CurrentShotId: not null } active ? active : null;
     private Guid? _projectId;
+    private IReadOnlyDictionary<Guid,Guid?> _captureAssignments = new Dictionary<Guid,Guid?>();
+    private TetherShootingLook? _selectedLook;
+    public ObservableCollection<TetherShootingLook> ShootingLooks { get; } = [];
+    public TetherShootingLook? SelectedLook { get => _selectedLook; set {
+        if(SetProperty(ref _selectedLook,value) && value is not null && Current?.CaptureLookId != value.Id && Shots.FirstOrDefault(s=>s.CaptureLookId==value.Id) is {} shot)
+            _ = SelectAsync(shot.ShotId);
+    } }
+    public string CaptureCountText => $"本镜已确认 {_captureAssignments.Count(x=>x.Value==Current?.ShotId && x.Value.HasValue)} 张 · 本造型已确认 {_captureAssignments.Count(x=>x.Value.HasValue && Shots.Any(s=>s.ShotId==x.Value && s.CaptureLookId==Current?.CaptureLookId))} 张 · 待确认 {_captureAssignments.Count(x=>!x.Value.HasValue)} 张";
+    public void SetCaptureAssignments(IReadOnlyDictionary<Guid,Guid?> assignments) { _captureAssignments=assignments; OnPropertyChanged(nameof(CaptureCountText)); }
+
     private ProjectShot? _current;
     private ShotReferenceKind _selectedKind = ShotReferenceKind.Lighting;
     private ProjectShotReference? _selectedReference;
@@ -48,7 +60,7 @@ public sealed class TetherShotExecutionViewModel : ObservableObject
     public ObservableCollection<ProjectShot> Shots { get; } = [];
     public ObservableCollection<ProjectShotReference> VisibleReferences { get; } = [];
     public IReadOnlyList<ShotReferenceKind> ReferenceKinds { get; } = [ShotReferenceKind.Lighting, ShotReferenceKind.Pose, ShotReferenceKind.Storyboard, ShotReferenceKind.Styling];
-    public ProjectShot? Current { get => _current; private set { if (SetProperty(ref _current, value)) { OnPropertyChanged(nameof(ShotPositionText)); OnPropertyChanged(nameof(Notes)); RefreshReferences(); RaiseCommands(); } } }
+    public ProjectShot? Current { get => _current; private set { if (SetProperty(ref _current, value)) { OnPropertyChanged(nameof(ShotPositionText)); OnPropertyChanged(nameof(Notes)); RefreshReferences(); OnPropertyChanged(nameof(CaptureCountText)); RaiseCommands(); } } }
     public ProjectShotReference? SelectedReference { get => _selectedReference; set { if(SetProperty(ref _selectedReference,value)) _=LoadSelectedPinnedAsync(); } }
     public ShotReferenceKind SelectedKind { get => _selectedKind; set { if (SetProperty(ref _selectedKind, value)) RefreshReferences(); } }
     public string ShotPositionText => Current is null ? "无拍摄 Shot" : $"Shot {CurrentIndex + 1:00} / {Shots.Count:00} · {Current.Name}";
@@ -105,7 +117,11 @@ public sealed class TetherShotExecutionViewModel : ObservableObject
         _captureContext = context;
         Shots.Clear();
         foreach (var shot in shots) Shots.Add(shot);
+        ShootingLooks.Clear();
+        foreach(var group in shots.GroupBy(s=>s.CaptureLookId)) ShootingLooks.Add(new(group.Key,group.First().CaptureLookName??"未指定造型"));
         Current = _execution.Current;
+        _selectedLook = ShootingLooks.FirstOrDefault(x=>x.Id==Current?.CaptureLookId);
+        OnPropertyChanged(nameof(SelectedLook));
         StatusText = project is null ? "当前文件夹监看没有关联项目，拍摄参考不可用。"
             : Current is null ? "当前项目还没有可执行的拍摄参考。"
             : context?.CurrentShotId is null ? "仅预览参考，未指定当前分镜。新照片暂不关联分镜。"

@@ -301,6 +301,9 @@ public sealed class Version230WatchFolderSessionTests
             Assert.AreEqual(booking, receipt.BookingId);
             Assert.AreEqual(library, receipt.DiscoveryLibraryId);
             Assert.AreEqual(i + 1, receipt.Revision);
+            Assert.IsTrue(receipt.AttributionRequiresConfirmation);
+            Assert.AreEqual("Created",receipt.DiscoveryEventKind);
+            Assert.AreEqual(photo.FirstSeenAtUtc,receipt.DiscoveryObservedAtUtc);
         }
     }
 
@@ -381,7 +384,16 @@ public sealed class Version230WatchFolderSessionTests
             Assert.IsFalse(after.CanRecheckWrite);
             Assert.AreEqual(2L, after.Receipt.FileSize);
             Assert.AreEqual("CAPTURE_STALE", await service.RecheckWriteAsync(project.Id, receipt));
-            Assert.AreEqual(a, (await plans.LoadAsync(project.Id)).CapturedAssets!.Single().ShotId);
+            Assert.IsTrue(after.AttributionPending);
+            Assert.IsNull(after.EffectiveShot);
+            Assert.HasCount(0,(await plans.LoadAsync(project.Id)).CapturedAssets!);
+            var now=DateTimeOffset.UtcNow;
+            await new ProjectShotStore(setup.Temp.Combine("shots")).SaveAsync(new(a,project.Id,0,"A",ProjectShotStatus.NotStarted,null,null,[],now,now));
+            await service.AssignAsync(project.Id,after,a);
+            var confirmed=(await service.ReadAsync(project.Id)).Photos.Single();
+            Assert.IsFalse(confirmed.AttributionPending);
+            Assert.AreEqual(a,confirmed.EffectiveShot);
+            Assert.AreEqual(a,(await plans.LoadAsync(project.Id)).CaptureCorrections.Single().ShotId);
         }
     }
 
@@ -407,7 +419,9 @@ public sealed class Version230WatchFolderSessionTests
         using var setup = await SetupAsync();
         var probe = new DelayedProbe();
         var (adapter, _) = setup.Adapter(probe);
-        var session = await adapter.StartAsync(new(setup.WatchDirectory));
+        // This lifecycle test deliberately invokes a manual scan, not a Created event.
+        // Opt into existing files so coarse filesystem timestamps cannot skip the probe.
+        var session = await adapter.StartAsync(new(setup.WatchDirectory, ImportExisting: true));
         var path = setup.Temp.CreateFile("watch/inflight.jpg", [1, 2, 3]);
         var scan = session.ReconcileAsync();
         await probe.Entered.Task.WaitAsync(TimeSpan.FromSeconds(5));
@@ -589,6 +603,24 @@ public sealed class Version230WatchFolderSessionTests
         Assert.IsFalse(defaultSession.Session.CopyToProject);
         Assert.IsFalse(defaultSession.Session.CopyToBackup);
         await defaultSession.DisposeAsync();
+    }
+
+    [TestMethod]
+    public async Task ExportMarkersExcludeDerivedImagesFromDiscoveryAndReconciliation()
+    {
+        using var setup=await SetupAsync();var (adapter,source)=setup.Adapter(new StableProbe());
+        await using var session=await adapter.StartAsync(new(setup.WatchDirectory,ImportExisting:true));
+        var ready=setup.Temp.CreateFile("watch/final.jpg",[1,2,3]);
+        setup.Temp.CreateFile("watch/final.jpg.kitao-export.json",[1]);
+        var pending=setup.Temp.CreateFile("watch/pending.tif",[3,2,1]);
+        setup.Temp.CreateFile("watch/pending.tif.kitao-export.pending.json",[1]);
+        source.Publish(WatchFolderEventKind.Created,ready);source.Publish(WatchFolderEventKind.Created,pending);
+        await session.ReconcileAsync();await session.ReconcileAsync();
+        Assert.IsFalse(WatchFolderPathPolicy.IsCandidate(setup.WatchDirectory,ready));
+        Assert.IsFalse(WatchFolderPathPolicy.IsCandidate(setup.WatchDirectory,pending));
+        Assert.HasCount(0,await setup.Assets.ListBySessionAsync(session.Session.Id));
+        CollectionAssert.AreEqual(new byte[]{1,2,3},File.ReadAllBytes(ready));
+        CollectionAssert.AreEqual(new byte[]{3,2,1},File.ReadAllBytes(pending));
     }
 
     private static Task<TetherSessionSnapshot> SnapshotWhen(ICameraSession session, Func<TetherSessionSnapshot, bool> predicate)

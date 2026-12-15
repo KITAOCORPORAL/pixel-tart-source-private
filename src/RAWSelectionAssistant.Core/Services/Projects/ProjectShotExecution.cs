@@ -56,6 +56,9 @@ public sealed record ProjectShot(
     DateTimeOffset? CapturedAt = null,
     bool IsArchived = false)
 {
+    // Shooting wardrobe/look is separate from ReferenceLookId (a color reference).
+    public Guid? CaptureLookId { get; init; }
+    public string? CaptureLookName { get; init; }
     public int PlanningFieldsVersion { get; init; }
     public string ShotSize { get; init; } = "";
     public string CameraAndLens { get; init; } = "";
@@ -72,6 +75,8 @@ public sealed record ProjectShot(
             throw new ArgumentException("Shot identity, project, order and name must be valid.");
         if (PlanningFieldsVersion is < 0 or > 1 || CustomValues is null || References is null || !Enum.IsDefined(Status))
             throw new ArgumentException("Unsupported planning fields or invalid shot collections.");
+        if (CaptureLookId == Guid.Empty || (CaptureLookId.HasValue != !string.IsNullOrWhiteSpace(CaptureLookName)))
+            throw new ArgumentException("Shooting look requires both a stable identity and name.");
         var references = References.Select(reference => reference.Normalize()).ToArray();
         if (references.Select(reference => reference.ReferenceId).Distinct().Count() != references.Length)
             throw new ArgumentException("Shot reference identities must be unique.");

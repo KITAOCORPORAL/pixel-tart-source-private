@@ -53,8 +53,8 @@ public sealed record ReviewItem(CapturePhoto Photo, string State, string Initial
     public string Time => Photo.Receipt.FirstSeenAtUtc.ToLocalTime().ToString("MM-dd HH:mm:ss");
     public string Source => Photo.Receipt.SourcePath;
     public string Saved => Photo.Receipt.ProjectCopyPath ?? "沿用原片位置";
-    public string History => $"拍摄时 {Initial}　 · 　当前归属 {Effective}" + (Photo.CorrectionRevision > 0 ? "（已手动调整）" : "");
-    public string Trace => $"收片 {Photo.Receipt.Id:D}\n会话 {Photo.Receipt.SessionId:D}\n图库 {Photo.LibraryId?.ToString("D") ?? "未关联"}\n素材 {Photo.AssetId?.ToString("D") ?? "待入库"}";
+    public string History => $"到达时参考 {Initial}　 · 　当前归属 {Effective}" + (Photo.CorrectionRevision > 0 ? "（已手动调整）" : "");
+    public string Trace => $"{Photo.DiscoveryEvidence}\n收片 {Photo.Receipt.Id:D}\n会话 {Photo.Receipt.SessionId:D}\n图库 {Photo.LibraryId?.ToString("D") ?? "未关联"}\n素材 {Photo.AssetId?.ToString("D") ?? "待入库"}";
 }
 
 public sealed class CaptureReviewViewModel : ObservableObject, IAsyncDisposable
@@ -73,6 +73,13 @@ public sealed class CaptureReviewViewModel : ObservableObject, IAsyncDisposable
     private bool _visible, _busy, _exceptions, _stopped, _dirty;
     private string _message = "";
     private IReadOnlyList<ReviewItem> _all = [];
+    private IReadOnlyList<ReviewItem> _batchSelection = [];
+    private sealed record AssignmentEdit(Guid Project, IReadOnlyDictionary<Guid,Guid?> Before, IReadOnlyDictionary<Guid,Guid?> After);
+    private readonly Stack<AssignmentEdit> _undoAssignments = new(), _redoAssignments = new();
+    public void SetSelectedPhotos(IReadOnlyList<ReviewItem> rows) { _batchSelection=rows; Commands(); }
+    public AsyncRelayCommand UndoAssignment { get; }
+    public AsyncRelayCommand RedoAssignment { get; }
+
     private int _epoch;
 
     public CaptureReviewViewModel(CaptureReviewService service, Func<Guid?> suggest, Func<Guid, Task> afterEdit,
@@ -84,7 +91,9 @@ public sealed class CaptureReviewViewModel : ObservableObject, IAsyncDisposable
         Open = new(_ => RunAsync(OpenAsync), _ => !_stopped && !Busy);
         Close = new(_ => Dismiss());
         Refresh = new(_ => RunAsync(LoadAsync), _ => Available);
-        Assign = new(_ => RunAsync(AssignAsync), _ => Editable && Shot is not null && Selected!.Photo.EffectiveShot != Shot.Id);
+        Assign = new(_ => RunAsync(AssignAsync), _ => Editable && Shot is not null && (_batchSelection.Count>1 || Selected!.Photo.EffectiveShot != Shot.Id));
+        UndoAssignment = new(_=>RunAsync(e=>RestoreAssignmentAsync(false,e)), _=>Available && _undoAssignments.TryPeek(out var x) && x.Project==Project!.Id);
+        RedoAssignment = new(_=>RunAsync(e=>RestoreAssignmentAsync(true,e)), _=>Available && _redoAssignments.TryPeek(out var x) && x.Project==Project!.Id);
         Recheck = new(_ => RunAsync(RecheckAsync), _ => Available && Selected?.Photo.CanRecheckWrite == true);
         Retry = new(_ => RunAsync(RetryAsync), _ => Editable && _snapshot!.LibraryId.HasValue &&
             (Selected!.Photo.LibraryId is null || Selected.Photo.LibraryId == _snapshot.LibraryId) &&
@@ -138,12 +147,13 @@ public sealed class CaptureReviewViewModel : ObservableObject, IAsyncDisposable
         item.Photo.Reason != "CAPTURE_CONTEXT_CONFLICT";
     private void Commands()
     {
-        OpenStudio.RaiseCanExecuteChanged(); Open.RaiseCanExecuteChanged(); Refresh.RaiseCanExecuteChanged(); Assign.RaiseCanExecuteChanged(); Retry.RaiseCanExecuteChanged(); Recheck.RaiseCanExecuteChanged();
+        UndoAssignment.RaiseCanExecuteChanged(); RedoAssignment.RaiseCanExecuteChanged(); OpenStudio.RaiseCanExecuteChanged(); Open.RaiseCanExecuteChanged(); Refresh.RaiseCanExecuteChanged(); Assign.RaiseCanExecuteChanged(); Retry.RaiseCanExecuteChanged(); Recheck.RaiseCanExecuteChanged();
     }
     private string ShotName(Guid? id) => id is null ? "未分配" : Shots.FirstOrDefault(x => x.Id == id)?.Label ??
         _snapshot?.Shots.FirstOrDefault(x => x.ShotId == id)?.Name + "（历史分镜）";
     private static string Explain(string? error) => error switch
     {
+        "DERIVED_EXPORT_NOT_CAPTURE" => "这是已有导出成片，不作为新拍摄原片入库。",
         null => "", "LIBRARY_OFFLINE" => "收片时未开库或图库离线。请先打开目标图库，再重试此张。",
         "LIBRARY_CHANGED" => "当前图库与收片目标不一致。请重新打开原图库。",
         "HANDOFF_INTERRUPTED" => "上次入库被中断，可重试此张。", "HANDOFF_RUNNING" => "入库核验中，请稍后刷新。",
@@ -164,7 +174,7 @@ public sealed class CaptureReviewViewModel : ObservableObject, IAsyncDisposable
     }
     private void ClearSelection()
     {
-        _snapshot = null; _all = []; Shots = []; Selected = null; Shot = null;
+        _snapshot = null; _all = []; _batchSelection=[]; Shots = []; Selected = null; Shot = null;
         Filter(null); NotifySummary();
     }
     private void NotifySummary()
@@ -222,8 +232,8 @@ public sealed class CaptureReviewViewModel : ObservableObject, IAsyncDisposable
         string Name(Guid? id) => !id.HasValue ? "未分配" : names.GetValueOrDefault(id.Value) ?? ShotName(id);
         _all = result.Photos.Select(p => new ReviewItem(p, p.Progress switch
         {
-            CaptureProgress.Filed => "已入库", CaptureProgress.Waiting => "待入库", CaptureProgress.Processing => "处理中", _ => "失败"
-        }, Name(p.OriginalShot), Name(p.EffectiveShot), p.CanRecheckWrite
+            CaptureProgress.Filed => p.AttributionPending ? "已入库 · 待确认分镜" : "已入库", CaptureProgress.Waiting => "待入库", CaptureProgress.Processing => "处理中", _ => "失败"
+        }, Name(p.OriginalShot), Name(p.EffectiveShot), p.AttributionPending ? "目录监看无法确定快门时刻。请选择正确分镜并保存归属，原始观察证据保留。" : p.CanRecheckWrite
             ? "上次未确认写入完成。请先确认相机已传完此文件，再重新核对写入。" : Explain(p.Reason))).ToArray();
         NotifySummary(); Filter(keep);
         Shot = Shots.FirstOrDefault(x => x.Id == Selected?.Photo.EffectiveShot);
@@ -250,13 +260,29 @@ public sealed class CaptureReviewViewModel : ObservableObject, IAsyncDisposable
 
     private async Task AssignAsync(int epoch)
     {
-        var project = Project!.Id; var selected = Selected!.Photo; var shot = Shot!.Id;
-        await Task.Run(() => _service.AssignAsync(project, selected, shot, _lifetime.Token));
+        var project=Project!.Id;var shot=Shot!.Id;
+        var selected=(_batchSelection.Count>1?_batchSelection:[Selected!]).Select(x=>x.Photo).ToArray();
+        var before=selected.ToDictionary(x=>x.Receipt.Id,x=>x.EffectiveShot);
+        await Task.Run(()=>_service.AssignBatchAsync(project,selected.Select(x=>(x,(Guid?)shot)).ToArray(),_lifetime.Token));
+        _undoAssignments.Push(new(project,before,selected.ToDictionary(x=>x.Receipt.Id,x=>(Guid?)shot)));_redoAssignments.Clear();
         if (_stopped) return;
         await _afterEdit(project);
         await LoadAsync(epoch);
         if (epoch == _epoch) Message = "已保存归属，原始收片记录保持不变。";
     }
+    private async Task RestoreAssignmentAsync(bool redo,int epoch)
+    {
+        var from=redo?_redoAssignments:_undoAssignments;var to=redo?_undoAssignments:_redoAssignments;
+        if(!from.TryPeek(out var edit) || Project?.Id!=edit.Project)return;
+        var current=await Task.Run(()=>_service.ReadAsync(edit.Project,_lifetime.Token));
+        var expected=redo?edit.Before:edit.After;var desired=redo?edit.After:edit.Before;
+        var rows=desired.Select(x=>(current.Photos.Single(p=>p.Receipt.Id==x.Key),x.Value)).ToArray();
+        if(rows.Any(x=>x.Item1.EffectiveShot!=expected[x.Item1.Receipt.Id]))throw new InvalidDataException("照片已由其他操作调整，请刷新后核对。");
+        await Task.Run(()=>_service.AssignBatchAsync(edit.Project,rows,_lifetime.Token));
+        from.Pop();to.Push(edit);await _afterEdit(edit.Project);await LoadAsync(epoch);
+        Message=redo?"已重做归属，历史记录保留。":"已撤销归属，历史记录保留。";
+    }
+
     private async Task RecheckAsync(int epoch)
     {
         var project = Project!.Id; var selected = Selected!.Photo;

@@ -23,6 +23,9 @@ public static class WatchFolderPathPolicy
         if (!IsTopLevelFile(root, path)) return false;
         var name = Path.GetFileName(path);
         if (string.IsNullOrWhiteSpace(name) || name.StartsWith('.') || name.StartsWith('~')) return false;
+        // The exporter persists its pending marker before publication. Output files
+        // remain derived artifacts even if placed inside a watched capture directory.
+        if (IsManagedExport(path)) return false;
         var extension = Path.GetExtension(path);
         if (TemporaryExtensions.Contains(extension) || MediaKind(path) == TetherMediaKind.Unsupported) return false;
         try
@@ -32,6 +35,9 @@ public static class WatchFolderPathPolicy
         catch (IOException) { return true; }
         catch (UnauthorizedAccessException) { return true; }
     }
+
+    public static bool IsManagedExport(string path) =>
+        File.Exists(path + ".kitao-export.pending.json") || File.Exists(path + ".kitao-export.json");
 
     public static TetherMediaKind MediaKind(string path)
     {

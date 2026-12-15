@@ -513,6 +513,11 @@ public sealed class TetherCaptureViewModel : ObservableObject, IAsyncDisposable
             ProjectOptions.Add(option);
         }
         SelectedProject = option;
+        if (!IsRunning && string.IsNullOrWhiteSpace(WatchDirectory))
+        {
+            var folder=await Task.Run(()=>PhotographyFolders.ProjectRoot(context.ProjectId),cancellationToken);
+            if(folder is not null && Directory.Exists(folder)) WatchDirectory=folder;
+        }
         await PrepareCaptureContextAsync(context.ProjectId, cancellationToken);
         // The planning command already committed the selection. Never reapply a stale request.
         if (context.CurrentShotId != CaptureContext?.CurrentShotId)
@@ -826,7 +831,20 @@ public sealed class TetherCaptureViewModel : ObservableObject, IAsyncDisposable
             if (_assetIndex.TryGetValue(row.Id, out var item) && row.UpdatedAtUtc > item.Record.UpdatedAtUtc)
                 item.Update(row, _proxyCache.ResolvePath(row.ProxyCacheKey));
         AssetsView.Refresh();
+        await RefreshShotCaptureCountsAsync();
         NotifyCounts();
+    }
+
+    private async Task RefreshShotCaptureCountsAsync()
+    {
+        var project = _activeSession?.Session.ProjectId;
+        var rows = _assetIndex.Values.Select(x=>x.Record).ToArray();
+        if(project is not Guid id) { ShotExecution.SetCaptureAssignments(new Dictionary<Guid,Guid?>()); return; }
+        var plan=await _planningStore.ReadForCaptureAsync(id,_lifetime.Token);
+        if(_activeSession?.Session.ProjectId!=id)return;
+        var changed=plan.CaptureCorrections.GroupBy(x=>x.TetherAssetId).ToDictionary(g=>g.Key,g=>g.Last().ShotId);
+        var original=(plan.CapturedAssets??[]).Where(x=>x.SourceKind=="Tether").GroupBy(x=>x.AssetId).ToDictionary(g=>g.Key,g=>(Guid?)g.First().ShotId);
+        ShotExecution.SetCaptureAssignments(rows.ToDictionary(x=>x.Id,x=>changed.TryGetValue(x.Id,out var shot)?shot:original.GetValueOrDefault(x.Id)));
     }
 
     private void ApplySnapshot(TetherSessionSnapshot snapshot)
@@ -877,8 +895,9 @@ public sealed class TetherCaptureViewModel : ObservableObject, IAsyncDisposable
         try
         {
             var context = await _captureContextStore.LoadAsync(asset.Id, _lifetime.Token);
-            if (context?.CurrentShotId is not null && context.ProjectId == asset.ProjectId)
+            if (context?.CurrentShotId is not null && context.ProjectId == asset.ProjectId && !context.AttributionRequiresConfirmation)
                 await _planningStore.AddCaptureRelationAsync(context.BindTetherCapture(asset.Id, asset.ReadyAtUtc ?? asset.FirstSeenAtUtc), _lifetime.Token);
+            await RefreshShotCaptureCountsAsync();
         }
         catch (OperationCanceledException) { }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException)

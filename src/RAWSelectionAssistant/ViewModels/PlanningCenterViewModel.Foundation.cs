@@ -48,7 +48,7 @@ public sealed partial class PlanningCenterViewModel
             var tether = captures.Where(c => c.SourceKind == "Tether" && c.LibraryId is null)
                 .Select(c => c.AssetId).ToHashSet();
             // A manual first assignment adds a photographed item even when discovery had no shot.
-            tether.UnionWith(state.CaptureCorrections.Select(row => row.TetherAssetId));
+            tether.UnionWith(state.CaptureCorrections.GroupBy(row=>row.TetherAssetId).Where(g=>g.Last().ShotId.HasValue).Select(g=>g.Key));
             var library = captures.Where(c => c.SourceKind == "Library" && c.LibraryId.HasValue)
                 .Select(c => (c.LibraryId!.Value, c.AssetId)).ToHashSet();
             var uncertain = captures.Any(c => c.SourceKind switch

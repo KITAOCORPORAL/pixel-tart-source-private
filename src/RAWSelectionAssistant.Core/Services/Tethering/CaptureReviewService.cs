@@ -7,7 +7,8 @@ namespace RAWSelectionAssistant.Core.Services.Tethering;
 
 public enum CaptureProgress { Processing, Waiting, Filed, Failed }
 public sealed record CapturePhoto(TetherAssetRecord Receipt, Guid? OriginalShot, Guid? EffectiveShot,
-    long CorrectionRevision, Guid? LibraryId, Guid? AssetId, CaptureProgress Progress, string? Reason, bool CanRecheckWrite = false);
+    long CorrectionRevision, Guid? LibraryId, Guid? AssetId, CaptureProgress Progress, string? Reason, bool CanRecheckWrite = false,
+    bool AttributionPending = false, string? DiscoveryEvidence = null, Guid? CaptureLookId = null);
 public sealed record CaptureReview(Guid ProjectId, bool Archived, Guid? BookingId, string? Booking,
     Guid? CurrentShot, IReadOnlyList<ProjectShot> Shots, Guid? LibraryId, string? LibraryName,
     IReadOnlyList<CapturePhoto> Photos)
@@ -46,13 +47,14 @@ public sealed class CaptureReviewService(IdentityBridgeRepository bridge, ITethe
             var change = changes.GetValueOrDefault(asset.Id);
             var (progress, reason) = Status(row);
             bool recoverable = false;
+            ShootExecutionContext? frozenReceipt = null;
             // Legacy and interrupted captures can lack a planning relation. A missing
             // receipt never inherits today's current shot/booking.
-            if (initial is null || destination is null || asset.StabilityState != TetherStabilityState.Stable)
+            // Always read arrival evidence, including already-filed photos.
             {
                 try
                 {
-                    var frozen = await contexts.LoadAsync(asset.Id, token).ConfigureAwait(false);
+                    var frozen = frozenReceipt = await contexts.LoadAsync(asset.Id, token).ConfigureAwait(false);
                     if (frozen is not null)
                     {
                         if (frozen.ProjectId != project || (initial.HasValue && initial != frozen.CurrentShotId))
@@ -71,7 +73,13 @@ public sealed class CaptureReviewService(IdentityBridgeRepository bridge, ITethe
             if (ids is { Length: > 1 }) (progress, reason) = (CaptureProgress.Failed, "CAPTURE_CONTEXT_CONFLICT");
             if (progress == CaptureProgress.Waiting && destination.HasValue && destination != library?.LibraryId)
                 reason = library is null ? "LIBRARY_OFFLINE" : "LIBRARY_CHANGED";
-            photos.Add(new(asset, initial, change?.ShotId ?? initial, change?.Revision ?? 0, destination, row.AssetId, progress, reason, recoverable && reason != "CAPTURE_CONTEXT_CONFLICT"));
+            var pending = frozenReceipt?.AttributionRequiresConfirmation == true && (change is null || change.ShotId is null);
+            var effective = change is not null ? change.ShotId : pending ? null : initial;
+            var look = effective.HasValue ? catalog.Shots.FirstOrDefault(s => s.ShotId == effective)?.CaptureLookId : null;
+            var evidence = frozenReceipt?.DiscoveryEventKind is string kind
+                ? $"目录事件 {kind} · {frozenReceipt.DiscoveryObservedAtUtc:O} · 到达时分镜仅供核对，不代表快门时刻" : null;
+            photos.Add(new(asset, initial, effective, change?.Revision ?? 0, destination, row.AssetId, progress, reason,
+                recoverable && reason != "CAPTURE_CONTEXT_CONFLICT", pending, evidence, look));
         }
         return new(project, archived, plan.BookingId, booking, plan.CurrentShotId, catalog.Shots, library?.LibraryId,
             library?.DisplayName, photos);
@@ -126,7 +134,7 @@ public sealed class CaptureReviewService(IdentityBridgeRepository bridge, ITethe
         token.ThrowIfCancellationRequested();
         var ready = DateTimeOffset.UtcNow;
         if (!await bridge.FinishInterruptedProbeAsync(photo, stable, ready, token).ConfigureAwait(false)) return "CAPTURE_STALE";
-        if (frozen.CurrentShotId.HasValue)
+        if (frozen.CurrentShotId.HasValue && !frozen.AttributionRequiresConfirmation)
             await planning.AddCaptureRelationAsync(frozen.BindTetherCapture(photo.Id, ready), CancellationToken.None).ConfigureAwait(false);
         return null;
     }
@@ -173,8 +181,24 @@ public sealed class CaptureReviewService(IdentityBridgeRepository bridge, ITethe
         if (receipt.Reason == "CAPTURE_CONTEXT_CONFLICT" || receipt.Receipt.ProjectId != project ||
             (frozen is not null && (frozen.ProjectId != project || frozen.CurrentShotId != receipt.OriginalShot)))
             throw new InvalidDataException("原始收片记录不一致，请核对后再调整。");
-        await planning.CorrectCaptureAsync(shots, project, photo.Id, receipt.OriginalShot,
+        await planning.CorrectCaptureAsync(shots, project, photo.Id, frozen?.AttributionRequiresConfirmation == true ? null : receipt.OriginalShot,
             receipt.EffectiveShot, receipt.CorrectionRevision, shot, token).ConfigureAwait(false);
+    }
+
+    public async Task AssignBatchAsync(Guid project, IReadOnlyList<(CapturePhoto Photo, Guid? Shot)> edits, CancellationToken token=default)
+    {
+        var changes=new List<CaptureAssignmentChange>();
+        foreach(var (receipt,shot) in edits)
+        {
+            var photo=await CheckedAssetAsync(project,receipt.Receipt.Id,token).ConfigureAwait(false);
+            var frozen=await contexts.LoadAsync(photo.Id,token).ConfigureAwait(false);
+            if(receipt.Reason=="CAPTURE_CONTEXT_CONFLICT" || receipt.Receipt.ProjectId!=project ||
+                (frozen is not null && (frozen.ProjectId!=project || frozen.CurrentShotId!=receipt.OriginalShot)))
+                throw new InvalidDataException("原始收片记录不一致，请核对后再调整。");
+            changes.Add(new(photo.Id,frozen?.AttributionRequiresConfirmation==true?null:receipt.OriginalShot,
+                receipt.EffectiveShot,receipt.CorrectionRevision,shot));
+        }
+        await planning.CorrectCaptureBatchAsync(shots,project,changes,token).ConfigureAwait(false);
     }
 
     public async Task<string?> RetryAsync(Guid project, Guid id, Guid library, CancellationToken token = default)

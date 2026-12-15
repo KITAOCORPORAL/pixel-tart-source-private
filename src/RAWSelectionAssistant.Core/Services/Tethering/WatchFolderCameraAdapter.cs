@@ -113,7 +113,7 @@ internal sealed class WatchFolderCameraSession : ICameraSession
     private readonly Func<TetherAssetRecord, CancellationToken, Task>? _captureDiscovered;
     private readonly Func<Guid?, ShootExecutionContext?>? _discoverySnapshot;
     private readonly TetherCaptureContextStore? _captureStore;
-    private sealed record Observation(ShootExecutionContext? Context, DateTimeOffset Seen);
+    private sealed record Observation(ShootExecutionContext? Context, DateTimeOffset Seen, WatchFolderEventKind Kind);
     private readonly ConcurrentDictionary<string, Observation> _observations = new(StringComparer.OrdinalIgnoreCase);
     private readonly ITetherSessionRepository _sessionRepository;
     private readonly ITetherAssetRepository _assetRepository;
@@ -282,7 +282,7 @@ internal sealed class WatchFolderCameraSession : ICameraSession
         // Stamp the first observation before queueing. A later Changed event, backlog or
         // overflow reconciliation must not borrow a newer shot from the UI.
         if (_captureStore is not null && !_startupBaseline.Contains(normalized))
-            _observations.GetOrAdd(normalized, _ => new(_discoverySnapshot?.Invoke(Session.ProjectId), value.ObservedAtUtc));
+            _observations.GetOrAdd(normalized, _ => new(_discoverySnapshot?.Invoke(Session.ProjectId), value.ObservedAtUtc, value.Kind));
         var now = Environment.TickCount64;
         if (_lastQueued.TryGetValue(normalized, out var previous) && previous.Kind == value.Kind && now - previous.Ticks < 200) return;
         _lastQueued[normalized] = (now, value.Kind);
@@ -356,11 +356,12 @@ internal sealed class WatchFolderCameraSession : ICameraSession
         var normalized = WatchFolderPathPolicy.NormalizePath(path);
         if (_startupBaseline.Contains(normalized)) return;
         var observation = _captureStore is null ? null : _observations.GetOrAdd(normalized,
-            _ => new(_discoverySnapshot?.Invoke(Session.ProjectId), DateTimeOffset.UtcNow));
+            _ => new(_discoverySnapshot?.Invoke(Session.ProjectId), DateTimeOffset.UtcNow, eventKind));
         var gate = _pathGates.GetOrAdd(normalized, _ => new SemaphoreSlim(1, 1));
         await gate.WaitAsync(cancellationToken).ConfigureAwait(false);
         try
         {
+            if (WatchFolderPathPolicy.IsManagedExport(path)) return;
             var existing = await _assetRepository.GetByPathAsync(Session.Id, normalized, cancellationToken).ConfigureAwait(false);
             if (existing is null && !Session.ImportExisting && eventKind == WatchFolderEventKind.Reconcile &&
                 !_lastQueued.ContainsKey(normalized) && IsOlderThanCutoff(path)) return;
@@ -372,7 +373,10 @@ internal sealed class WatchFolderCameraSession : ICameraSession
             if (existing is null && observation?.Context is { } frozen && frozen.ProjectId == asset.ProjectId)
                 await _captureStore!.FreezeAsync(asset.Id, frozen with
                 {
-                    DiscoveryFileId = CaptureFileIdentity.TryRead(path)
+                    DiscoveryFileId = CaptureFileIdentity.TryRead(path),
+                    AttributionRequiresConfirmation = true,
+                    DiscoveryEventKind = observation.Kind.ToString(),
+                    DiscoveryObservedAtUtc = observation.Seen
                 }, cancellationToken).ConfigureAwait(false);
             if (existing is null && _captureDiscovered is not null) await _captureDiscovered(asset, cancellationToken).ConfigureAwait(false);
             if (existing is null) asset = await _assetRepository.UpsertDiscoveredAsync(asset, cancellationToken).ConfigureAwait(false);
@@ -398,6 +402,12 @@ internal sealed class WatchFolderCameraSession : ICameraSession
                 return;
             }
 
+            if (WatchFolderPathPolicy.IsManagedExport(path))
+            {
+                await _assetRepository.UpdateAsync(asset with { ProcessingState=TetherProcessingState.NeedsAttention,
+                    LastErrorCode="DERIVED_EXPORT_NOT_CAPTURE",UpdatedAtUtc=DateTimeOffset.UtcNow },cancellationToken).ConfigureAwait(false);
+                return;
+            }
             asset = asset with { FileSize = stability.Length, ModifiedAtUtc = stability.ModifiedAtUtc, ReadyAtUtc = DateTimeOffset.UtcNow,
                 StabilityState = TetherStabilityState.Stable, ProcessingState = TetherProcessingState.Ready,
                 PreviewState = TetherPreviewState.Pending,

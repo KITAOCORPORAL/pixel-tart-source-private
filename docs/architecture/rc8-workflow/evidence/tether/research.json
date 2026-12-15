@@ -1,0 +1,48 @@
+{
+  "references": [
+    {
+      "project": "Capture One Sessions",
+      "url": "https://support.captureone.com/hc/en-us/articles/360003115137",
+      "license": "Proprietary documentation; no source or camera configuration copied",
+      "entry": "Official support API article 360003115137",
+      "application": "Session is project-oriented, references files and local settings; reuse stable project identity rather than folder-name joins."
+    },
+    {
+      "project": "Capture One Next Capture Location",
+      "url": "https://support.captureone.com/hc/en-us/articles/360002554598",
+      "license": "Proprietary documentation; no source copied",
+      "entry": "Official support API article 360002554598",
+      "application": "Capture destination choices stay within the capture workflow; new destination affects future captures, old folder remains retrievable."
+    },
+    {
+      "project": "Capture One Multiple Capture Folders",
+      "url": "https://support.captureone.com/hc/en-us/articles/360002554578",
+      "license": "Proprietary documentation; no source copied",
+      "entry": "Official support API article 360002554578",
+      "application": "Separate physical capture folders and virtual collections. Folder names are not cross-module identities."
+    },
+    {
+      "project": "darktable tethering",
+      "url": "https://docs.darktable.org/usermanual/development/en/tethering/",
+      "license": "GPL-3.0-or-later code reference only",
+      "entry": "src/views/tethering.c; src/common/camera_control.c at 4a845aeaa02773fa82b837038907f84ea1d2d4d7",
+      "application": "Camera capture/download events have an explicit session unlike a filesystem watcher. Preserve observed context and require confirmation when shutter-time is not known."
+    }
+  ],
+  "darktableCommit": "4a845aeaa02773fa82b837038907f84ea1d2d4d7",
+  "downloadSha256": {
+    "c1-next.txt": "b5622c14677bf4dc735415c7468c3e3a8b5978182b18249ac1a25f9e10aaca98",
+    "c1-session.txt": "d78c735c8d23bd9e001bf1edfe4b7c53152fc80689bc3bff387e93a0ef9b4a49",
+    "capture-folders.json": "7e6ec89290ddb84e2e0e6fdeb5fbb60e68c742f00539f7063fb971c50957e8ca",
+    "capture-location.json": "39d5bffc53b97cf22ef8b32defab5407e13440ecebbdc0140bd429de1f3d2681",
+    "creating-a-new-session.json": "ca3cb025210e5b7636891a0f30aaf7b993293127ce49bd2507a9ab9967de7e7c",
+    "darktable-head.txt": "ca371ed35dc63e2cb65c3b43cc52d7fb7c28da87bc12276462147927c25c4577",
+    "darktable-LICENSE": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+    "darktable-src-common-camera_control.c": "b3f652bee9f9e20ee352153ff68cb1ea970044b87665dccfad7e3315e6310df5",
+    "darktable-src-views-tethering.c": "2633b02ba066ec997e7b1c6dbc21b33ed8f75838f93fa154e5815467659a3a61",
+    "darktable.txt": "4df6acc1a3eae3efa1bfdb94c89032bc9218155bdf842dd7ecc42fcd295fb393",
+    "next-capture-location.json": "f7fcfb8623a5d2000c4c00c3e281282f725922d20ad37789710abc6741965df5",
+    "sessions.json": "c7a44e52001c4f312bacdbac161bb0ce55dccec39e899b4bf9993b7cf6cecb43"
+  },
+  "limitations": "Capture One ordinary support pages returned 403; official Help Center API provided article bodies. No external program was executed, no GPL code transplanted."
+}

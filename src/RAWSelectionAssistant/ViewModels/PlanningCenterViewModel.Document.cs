@@ -200,7 +200,10 @@ public sealed partial class PlanningCenterViewModel
     private void CaptureShotSave()
     {
         if (SelectedShot is not { } shot) return;
-        _pendingShots[shot.ShotId] = _pendingShots.GetValueOrDefault(shot.ShotId, shot) with { Name = _shotTitle, Scene = _shotScene, Notes = _shotNotes, Action = _shotNotes != shot.Notes ? _shotNotes : _pendingShots.GetValueOrDefault(shot.ShotId, shot).Action, PlanningFieldsVersion = 1, EstimatedMinutes = _shotEstimatedMinutes, UpdatedAt = DateTimeOffset.UtcNow };
+        var lookName = _shotCaptureLookName.Trim();
+        var lookId = lookName.Length == 0 ? (Guid?)null : Shots.Select(s => _pendingShots.GetValueOrDefault(s.ShotId,s))
+            .FirstOrDefault(s => string.Equals(s.CaptureLookName,lookName,StringComparison.OrdinalIgnoreCase))?.CaptureLookId ?? Guid.NewGuid();
+        _pendingShots[shot.ShotId] = _pendingShots.GetValueOrDefault(shot.ShotId, shot) with { CaptureLookId = lookId, CaptureLookName = lookName.Length == 0 ? null : lookName, Name = _shotTitle, Scene = _shotScene, Notes = _shotNotes, Action = _shotNotes != shot.Notes ? _shotNotes : _pendingShots.GetValueOrDefault(shot.ShotId, shot).Action, PlanningFieldsVersion = 1, EstimatedMinutes = _shotEstimatedMinutes, UpdatedAt = DateTimeOffset.UtcNow };
         if (_state is not null) _pendingDocuments[_state.ProjectId] = (_document, _state.Summary ?? new());
         ScheduleSave();
     }

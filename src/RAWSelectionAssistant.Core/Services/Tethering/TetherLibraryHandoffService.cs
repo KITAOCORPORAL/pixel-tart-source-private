@@ -57,6 +57,7 @@ public sealed class TetherLibraryHandoffService(IdentityBridgeRepository bridge,
 
     private async Task<string?> TransferAsync(TetherAssetRecord asset, Guid? retryLibrary, CancellationToken token)
     {
+        if (WatchFolderPathPolicy.IsManagedExport(asset.SourcePath)) return "DERIVED_EXPORT_NOT_CAPTURE";
         if (asset.StabilityState != TetherStabilityState.Stable) return "SOURCE_NOT_STABLE";
         var library = await currentLibrary(token);
         if (library is null) return "LIBRARY_OFFLINE";
@@ -124,7 +125,7 @@ public sealed class TetherLibraryHandoffService(IdentityBridgeRepository bridge,
                 await repository.SaveProjectAssetLinkAsync(new(projectId, result.AssetId, "TetherCapture", asset.ReadyAtUtc ?? asset.FirstSeenAtUtc), token);
             if (frozen is not null)
             {
-                if (planning is not null && frozen.CurrentShotId.HasValue)
+                if (planning is not null && frozen.CurrentShotId.HasValue && !frozen.AttributionRequiresConfirmation)
                     await planning.AddCaptureRelationAsync(frozen.BindCapture(library.LibraryId, result.AssetId, asset.ReadyAtUtc ?? asset.FirstSeenAtUtc), token);
                 if (frozen.BookingId is Guid booking) await repository.SaveBookingAssetLinkAsync(new(booking, result.AssetId, asset.ReadyAtUtc ?? asset.FirstSeenAtUtc), token);
             }

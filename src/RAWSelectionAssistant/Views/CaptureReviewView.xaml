@@ -33,7 +33,7 @@
             </DockPanel>
             <Grid Grid.Row="3">
                 <Grid.ColumnDefinitions><ColumnDefinition Width="43*"/><ColumnDefinition Width="20"/><ColumnDefinition Width="57*"/></Grid.ColumnDefinitions>
-                <ListBox ItemsSource="{Binding Items}" SelectedItem="{Binding Selected}" AutomationProperties.AutomationId="CaptureReviewPhotoList"
+                <ListBox ItemsSource="{Binding Items}" SelectedItem="{Binding Selected}" SelectionMode="Extended" SelectionChanged="Photos_SelectionChanged" AutomationProperties.AutomationId="CaptureReviewPhotoList"
                          IsEnabled="{Binding CanChoose}" ScrollViewer.HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch"
                          VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling" Background="{DynamicResource SurfacePrimaryBrush}">
                     <ListBox.ItemTemplate>
@@ -57,6 +57,7 @@
                             <ComboBox ItemsSource="{Binding Shots}" SelectedItem="{Binding Shot}" DisplayMemberPath="Label" IsEnabled="{Binding CanChoose}"
                                       AutomationProperties.AutomationId="CaptureReviewShot" AutomationProperties.Name="指定照片分镜"/>
                         </DockPanel>
+                        <WrapPanel Margin="0,8,0,0"><Button Content="撤销归属" Command="{Binding UndoAssignment}" Style="{StaticResource GhostButton}" AutomationProperties.Name="撤销收片归属"/><Button Content="重做归属" Command="{Binding RedoAssignment}" Style="{StaticResource GhostButton}" AutomationProperties.Name="重做收片归属"/></WrapPanel>
                         <TextBlock Text="原片位置" Margin="0,16,0,4" Foreground="{DynamicResource TextSecondaryBrush}"/>
                         <TextBox Text="{Binding Selected.Source, Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap" Background="Transparent" BorderThickness="0" Padding="0,2"/>
                         <TextBlock Text="项目副本" Margin="0,8,0,4" Foreground="{DynamicResource TextSecondaryBrush}"/>

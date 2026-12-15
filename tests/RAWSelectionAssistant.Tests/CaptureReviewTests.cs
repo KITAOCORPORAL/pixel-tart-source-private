@@ -204,4 +204,53 @@ public sealed class CaptureReviewTests
         Assert.AreEqual(1, (await s.Read()).Failed);
         Assert.AreEqual(ready.Photos.Single().AssetId, (await s.Read()).Photos.Single().AssetId);
     }
+    [TestMethod]
+    public async Task ArrivalCandidateIsNotConfirmedByFileCompletionOrAutomaticLibraryImport()
+    {
+        using var s=new Scene();await s.Initialize();
+        s.Library=await new AssetLibraryContainerService().CreateAsync(s.Files.Combine("live.ptlibrary"),"Live");
+        var now=DateTimeOffset.UtcNow;var file=s.Files.CreateFile("arrival.jpg",[1,2,3]);
+        var asset=await s.Assets.UpsertDiscoveredAsync(new(Guid.NewGuid(),s.Session,s.Project.Id,file,file.ToUpperInvariant(),"arrival.jpg",".jpg",TetherMediaKind.PreviewImage,
+            3,File.GetLastWriteTimeUtc(file),now,TetherStabilityState.Stable,TetherProcessingState.Ready,TetherPreviewState.Ready,now,now));
+        var context=new ShootExecutionContext(s.Project.Id,null,s.A,[s.A,s.B],[],null,null,null,[],null,1)
+            {AttributionRequiresConfirmation=true,DiscoveryEventKind="Created",DiscoveryObservedAtUtc=now,DiscoveryLibraryId=s.Library.LibraryId};
+        await s.Contexts.FreezeAsync(asset.Id,context);
+        Assert.Throws<InvalidOperationException>(()=>context.BindTetherCapture(asset.Id,now));
+        Assert.IsNull(await s.Handoff.HandoffAsync(asset));
+        var row=(await s.Read()).Photos.Single();
+        Assert.AreEqual(CaptureProgress.Filed,row.Progress);Assert.IsTrue(row.AttributionPending);
+        Assert.AreEqual(s.A,row.OriginalShot);Assert.IsNull(row.EffectiveShot);
+        StringAssert.Contains(row.DiscoveryEvidence!,"Created");
+        Assert.HasCount(0,(await s.Plans.LoadAsync(s.Project.Id)).CapturedAssets!);
+        await s.Review.AssignBatchAsync(s.Project.Id,[(row,s.B)]);
+        row=(await s.Read()).Photos.Single();Assert.AreEqual(s.B,row.EffectiveShot);Assert.IsFalse(row.AttributionPending);
+        await s.Review.AssignBatchAsync(s.Project.Id,[(row,null)]);
+        row=(await s.Read()).Photos.Single();Assert.IsNull(row.EffectiveShot);Assert.IsTrue(row.AttributionPending);
+        await s.Review.AssignBatchAsync(s.Project.Id,[(row,s.B)]);
+        Assert.AreEqual(s.B,(await s.Read()).Photos.Single().EffectiveShot);
+        Assert.AreEqual(System.Text.Json.JsonSerializer.Serialize(context),System.Text.Json.JsonSerializer.Serialize(await s.Contexts.LoadAsync(asset.Id)));
+        Assert.HasCount(3,(await s.Plans.LoadAsync(s.Project.Id)).CaptureCorrections);
+    }
+
+    [TestMethod]
+    public async Task BatchCorrectionIsAtomicAndStaleRowsCannotPartiallyReassignSameNamedFiles()
+    {
+        using var s=new Scene();await s.Initialize();
+        var one=await s.Add("one/FRAME.jpg",s.A);var two=await s.Add("two/FRAME.jpg");
+        var rows=(await s.Read()).Photos.ToDictionary(x=>x.Receipt.Id);
+        await s.Review.AssignBatchAsync(s.Project.Id,[(rows[one.Id],s.B),(rows[two.Id],s.A)]);
+        var after=(await s.Read()).Photos.ToDictionary(x=>x.Receipt.Id);
+        await Assert.ThrowsAsync<InvalidDataException>(()=>s.Review.AssignBatchAsync(s.Project.Id,[(after[one.Id],s.A),(rows[two.Id],s.B)]));
+        var unchanged=(await s.Read()).Photos.ToDictionary(x=>x.Receipt.Id);
+        Assert.AreEqual(s.B,unchanged[one.Id].EffectiveShot);Assert.AreEqual(s.A,unchanged[two.Id].EffectiveShot);
+        await s.Review.AssignBatchAsync(s.Project.Id,[(after[one.Id],s.A),(after[two.Id],null)]);
+        var undo=(await s.Read()).Photos.ToDictionary(x=>x.Receipt.Id);
+        Assert.AreEqual(s.A,undo[one.Id].EffectiveShot);Assert.IsNull(undo[two.Id].EffectiveShot);
+        await s.Review.AssignBatchAsync(s.Project.Id,[(undo[one.Id],s.B),(undo[two.Id],s.A)]);
+        Assert.HasCount(6,(await s.Plans.LoadAsync(s.Project.Id)).CaptureCorrections);
+        Assert.AreEqual(one.Id,(await s.Read()).Photos.Single(x=>x.Receipt.SourcePath==one.SourcePath).Receipt.Id);
+        CollectionAssert.AreEqual(new byte[]{1,2,3},File.ReadAllBytes(one.SourcePath));
+        CollectionAssert.AreEqual(new byte[]{1,2,3},File.ReadAllBytes(two.SourcePath));
+    }
+
 }

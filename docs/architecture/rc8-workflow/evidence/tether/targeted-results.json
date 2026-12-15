@@ -1,0 +1,1338 @@
+{
+  "scope": "Targeted Release tests, originals retained, no full-suite replacement",
+  "runs": [
+    {
+      "round": "initial",
+      "sha256": "cb20db7a845eaba5b109159faf2ffbd611053929c1b8ad8f0b341e8ecc3d99af",
+      "counters": {
+        "total": "39",
+        "executed": "39",
+        "passed": "38",
+        "failed": "1",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "rows": [
+        {
+          "name": "RawCandidate_UsesPlaceholderAndKeepsRawFile",
+          "outcome": "Passed",
+          "duration": "00:00:01.6731942"
+        },
+        {
+          "name": "RecheckInterruptedWriteUsesFrozenSourceAndOriginalReceipt (\"archive\")",
+          "outcome": "Passed",
+          "duration": "00:00:02.7318102"
+        },
+        {
+          "name": "RecheckInterruptedWriteUsesFrozenSourceAndOriginalReceipt (\"finish\")",
+          "outcome": "Failed",
+          "duration": "00:00:02.6738623"
+        },
+        {
+          "name": "RestoredWatchDirectory_ReconcileReturnsSessionToRunningWithoutDuplicateAssets",
+          "outcome": "Passed",
+          "duration": "00:00:00.6502967"
+        },
+        {
+          "name": "ReconciliationRetriesOnlyThisSessionAndMountedLibraryOnce",
+          "outcome": "Passed",
+          "duration": "00:00:01.3480786"
+        },
+        {
+          "name": "ReassignmentAndFirstAssignmentPreserveOriginalShotAndRejectStaleOrForeignEdits",
+          "outcome": "Passed",
+          "duration": "00:00:01.2117596"
+        },
+        {
+          "name": "RecoveryWaitsForCaptureContextBeforeDiscoveringExistingFiles",
+          "outcome": "Passed",
+          "duration": "00:00:00.7776855"
+        },
+        {
+          "name": "BatchOfOneThousandSyntheticFiles_CompletesWithoutDuplicatesOrSourceChanges",
+          "outcome": "Passed",
+          "duration": "00:00:06.5348865"
+        },
+        {
+          "name": "ConcurrentStopAndDisposeWaitForManualScanEvenIfFirstWaiterCancels",
+          "outcome": "Passed",
+          "duration": "00:00:01.2743680"
+        },
+        {
+          "name": "DiscoveryFreezesBackloggedShotLibraryAndUnassignedBeforeAnyProbeCompletes",
+          "outcome": "Passed",
+          "duration": "00:00:01.8344547"
+        },
+        {
+          "name": "PermissionFailure_UsesNeedsAttentionAndKeepsCandidate",
+          "outcome": "Passed",
+          "duration": "00:00:00.6183015"
+        },
+        {
+          "name": "RecoveredCopiedAsset_DoesNotCopyAgain",
+          "outcome": "Passed",
+          "duration": "00:00:00.6923615"
+        },
+        {
+          "name": "HundredFileBurst_IsRecoveredWithoutDuplicates",
+          "outcome": "Passed",
+          "duration": "00:00:03.8293725"
+        },
+        {
+          "name": "CreatedEvent_WaitsForStableAndPublishesReadySnapshot",
+          "outcome": "Passed",
+          "duration": "00:00:01.2739410"
+        },
+        {
+          "name": "TwoProjectsShareOneSourceAndRemovingLinkDoesNotDeleteIt",
+          "outcome": "Passed",
+          "duration": "00:00:00.5767612"
+        },
+        {
+          "name": "RecheckInterruptedWriteUsesFrozenSourceAndOriginalReceipt (\"cancel\")",
+          "outcome": "Passed",
+          "duration": "00:00:01.7286007"
+        },
+        {
+          "name": "OneBadCandidate_DoesNotTerminateSessionWorker",
+          "outcome": "Passed",
+          "duration": "00:00:01.6549574"
+        },
+        {
+          "name": "DefaultStart_DoesNotImportExistingTopLevelFile",
+          "outcome": "Passed",
+          "duration": "00:00:01.1532374"
+        },
+        {
+          "name": "QueuedCreatedEvents_WithCoarseOlderCreationTime_AreNotDroppedByReconciliation",
+          "outcome": "Passed",
+          "duration": "00:00:02.8228006"
+        },
+        {
+          "name": "StudioHandoffRequiresTheSameProjectMountedLibraryAssetAndOriginalBytes",
+          "outcome": "Passed",
+          "duration": "00:00:01.8025194"
+        },
+        {
+          "name": "CaptureContextIsFrozenBeforeRestart",
+          "outcome": "Passed",
+          "duration": "00:00:00.0985218"
+        },
+        {
+          "name": "ProductionStablePipelineImportsPairedFilesAndReconcilesWithoutDuplicateAssets",
+          "outcome": "Passed",
+          "duration": "00:00:01.7761376"
+        },
+        {
+          "name": "WatcherError_TriggersRestrictedTopLevelReconciliation",
+          "outcome": "Passed",
+          "duration": "00:00:01.0600074"
+        },
+        {
+          "name": "RecoverLatest_RestartsPersistedRunningSession",
+          "outcome": "Passed",
+          "duration": "00:00:00.7193700"
+        },
+        {
+          "name": "ImportExisting_ProcessesOnlyTopLevelCandidates",
+          "outcome": "Passed",
+          "duration": "00:00:01.1354266"
+        },
+        {
+          "name": "DuplicateCreatedAndChangedEvents_CreateOneAsset",
+          "outcome": "Passed",
+          "duration": "00:00:01.1900706"
+        },
+        {
+          "name": "RecoveredReadyAsset_DoesNotRegenerateProxy",
+          "outcome": "Passed",
+          "duration": "00:00:00.6761682"
+        },
+        {
+          "name": "ChineseSpacesAndLongTopLevelName_AreHandled",
+          "outcome": "Passed",
+          "duration": "00:00:00.5764201"
+        },
+        {
+          "name": "TimedOutCandidate_RetriesDuringReconciliationWithoutDeletingFile",
+          "outcome": "Passed",
+          "duration": "00:00:01.6949073"
+        },
+        {
+          "name": "TemporaryFile_RenamedToSupportedName_IsDiscoveredOnce",
+          "outcome": "Passed",
+          "duration": "00:00:01.0772301"
+        },
+        {
+          "name": "OfflineBeforeStartRequiresAnExplicitTargetAndRetrySurvivesReopening",
+          "outcome": "Passed",
+          "duration": "00:00:01.5496762"
+        },
+        {
+          "name": "Stop_PersistsTerminalStateAndNeverDeletesDiscoveredFile",
+          "outcome": "Passed",
+          "duration": "00:00:01.1973228"
+        },
+        {
+          "name": "AnnotationConflictNeverMergesCustomerIntoPhotographerNote",
+          "outcome": "Passed",
+          "duration": "00:00:00.0071221"
+        },
+        {
+          "name": "RecheckInterruptedWriteUsesFrozenSourceAndOriginalReceipt (\"replace\")",
+          "outcome": "Passed",
+          "duration": "00:00:02.7286402"
+        },
+        {
+          "name": "OptionalProjectAndBackupCopies_AreIndependentAndDefaultOff",
+          "outcome": "Passed",
+          "duration": "00:00:00.5361915"
+        },
+        {
+          "name": "MixedBurstEvents_DeduplicateToOneHundredReadyAssets",
+          "outcome": "Passed",
+          "duration": "00:00:15.0387299"
+        },
+        {
+          "name": "DeletedWatchDirectory_EntersNeedsAttentionWithoutTouchingFilesElsewhere",
+          "outcome": "Passed",
+          "duration": "00:00:00.6617163"
+        },
+        {
+          "name": "ChangedEvent_RetriesTimedOutAsset",
+          "outcome": "Passed",
+          "duration": "00:00:01.1072112"
+        },
+        {
+          "name": "WrongLibraryDuringProbeAndAnInterruptedClaimCannotRedirectTheReceipt",
+          "outcome": "Passed",
+          "duration": "00:00:01.5823223"
+        }
+      ]
+    },
+    {
+      "round": "core02",
+      "sha256": "90b18c57ff3d2af13c4c4e5989ff0a62c3d815d6f953fec70d258a2059561036",
+      "counters": {
+        "total": "41",
+        "executed": "41",
+        "passed": "40",
+        "failed": "1",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "rows": [
+        {
+          "name": "TemporaryFile_RenamedToSupportedName_IsDiscoveredOnce",
+          "outcome": "Passed",
+          "duration": "00:00:01.2833513"
+        },
+        {
+          "name": "HundredFileBurst_IsRecoveredWithoutDuplicates",
+          "outcome": "Passed",
+          "duration": "00:00:02.7013207"
+        },
+        {
+          "name": "BatchCorrectionIsAtomicAndStaleRowsCannotPartiallyReassignSameNamedFiles",
+          "outcome": "Passed",
+          "duration": "00:00:01.4364734"
+        },
+        {
+          "name": "RecheckInterruptedWriteUsesFrozenSourceAndOriginalReceipt (\"replace\")",
+          "outcome": "Passed",
+          "duration": "00:00:02.4251856"
+        },
+        {
+          "name": "TwoProjectsShareOneSourceAndRemovingLinkDoesNotDeleteIt",
+          "outcome": "Passed",
+          "duration": "00:00:00.5485245"
+        },
+        {
+          "name": "QueuedCreatedEvents_WithCoarseOlderCreationTime_AreNotDroppedByReconciliation",
+          "outcome": "Passed",
+          "duration": "00:00:03.1110430"
+        },
+        {
+          "name": "ConcurrentStopAndDisposeWaitForManualScanEvenIfFirstWaiterCancels",
+          "outcome": "Passed",
+          "duration": "00:00:00.6540662"
+        },
+        {
+          "name": "RecoverLatest_RestartsPersistedRunningSession",
+          "outcome": "Passed",
+          "duration": "00:00:00.6076466"
+        },
+        {
+          "name": "DefaultStart_DoesNotImportExistingTopLevelFile",
+          "outcome": "Passed",
+          "duration": "00:00:01.1411703"
+        },
+        {
+          "name": "RestoredWatchDirectory_ReconcileReturnsSessionToRunningWithoutDuplicateAssets",
+          "outcome": "Passed",
+          "duration": "00:00:00.4402370"
+        },
+        {
+          "name": "TimedOutCandidate_RetriesDuringReconciliationWithoutDeletingFile",
+          "outcome": "Passed",
+          "duration": "00:00:01.5320305"
+        },
+        {
+          "name": "WrongLibraryDuringProbeAndAnInterruptedClaimCannotRedirectTheReceipt",
+          "outcome": "Passed",
+          "duration": "00:00:01.7940975"
+        },
+        {
+          "name": "ProductionStablePipelineImportsPairedFilesAndReconcilesWithoutDuplicateAssets",
+          "outcome": "Passed",
+          "duration": "00:00:01.8342112"
+        },
+        {
+          "name": "RecheckInterruptedWriteUsesFrozenSourceAndOriginalReceipt (\"finish\")",
+          "outcome": "Passed",
+          "duration": "00:00:02.4631802"
+        },
+        {
+          "name": "RawCandidate_UsesPlaceholderAndKeepsRawFile",
+          "outcome": "Passed",
+          "duration": "00:00:01.4957903"
+        },
+        {
+          "name": "MixedBurstEvents_DeduplicateToOneHundredReadyAssets",
+          "outcome": "Passed",
+          "duration": "00:00:02.2080875"
+        },
+        {
+          "name": "ArrivalCandidateIsNotConfirmedByFileCompletionOrAutomaticLibraryImport",
+          "outcome": "Failed",
+          "duration": "00:00:01.6335015"
+        },
+        {
+          "name": "RecheckInterruptedWriteUsesFrozenSourceAndOriginalReceipt (\"cancel\")",
+          "outcome": "Passed",
+          "duration": "00:00:01.1575631"
+        },
+        {
+          "name": "DuplicateCreatedAndChangedEvents_CreateOneAsset",
+          "outcome": "Passed",
+          "duration": "00:00:01.2257148"
+        },
+        {
+          "name": "StudioHandoffRequiresTheSameProjectMountedLibraryAssetAndOriginalBytes",
+          "outcome": "Passed",
+          "duration": "00:00:01.8421902"
+        },
+        {
+          "name": "ChineseSpacesAndLongTopLevelName_AreHandled",
+          "outcome": "Passed",
+          "duration": "00:00:00.3643179"
+        },
+        {
+          "name": "Stop_PersistsTerminalStateAndNeverDeletesDiscoveredFile",
+          "outcome": "Passed",
+          "duration": "00:00:00.6320692"
+        },
+        {
+          "name": "PermissionFailure_UsesNeedsAttentionAndKeepsCandidate",
+          "outcome": "Passed",
+          "duration": "00:00:00.3796226"
+        },
+        {
+          "name": "ImportExisting_ProcessesOnlyTopLevelCandidates",
+          "outcome": "Passed",
+          "duration": "00:00:01.1834310"
+        },
+        {
+          "name": "OfflineBeforeStartRequiresAnExplicitTargetAndRetrySurvivesReopening",
+          "outcome": "Passed",
+          "duration": "00:00:01.7297985"
+        },
+        {
+          "name": "RecoveredCopiedAsset_DoesNotCopyAgain",
+          "outcome": "Passed",
+          "duration": "00:00:00.5853829"
+        },
+        {
+          "name": "AnnotationConflictNeverMergesCustomerIntoPhotographerNote",
+          "outcome": "Passed",
+          "duration": "00:00:00.0071893"
+        },
+        {
+          "name": "OptionalProjectAndBackupCopies_AreIndependentAndDefaultOff",
+          "outcome": "Passed",
+          "duration": "00:00:00.3581152"
+        },
+        {
+          "name": "CaptureContextIsFrozenBeforeRestart",
+          "outcome": "Passed",
+          "duration": "00:00:00.0987394"
+        },
+        {
+          "name": "RecheckInterruptedWriteUsesFrozenSourceAndOriginalReceipt (\"archive\")",
+          "outcome": "Passed",
+          "duration": "00:00:02.1332064"
+        },
+        {
+          "name": "OneBadCandidate_DoesNotTerminateSessionWorker",
+          "outcome": "Passed",
+          "duration": "00:00:01.4654481"
+        },
+        {
+          "name": "RecoveryWaitsForCaptureContextBeforeDiscoveringExistingFiles",
+          "outcome": "Passed",
+          "duration": "00:00:00.6400921"
+        },
+        {
+          "name": "CreatedEvent_WaitsForStableAndPublishesReadySnapshot",
+          "outcome": "Passed",
+          "duration": "00:00:01.1669735"
+        },
+        {
+          "name": "RecoveredReadyAsset_DoesNotRegenerateProxy",
+          "outcome": "Passed",
+          "duration": "00:00:00.5961721"
+        },
+        {
+          "name": "WatcherError_TriggersRestrictedTopLevelReconciliation",
+          "outcome": "Passed",
+          "duration": "00:00:01.4535043"
+        },
+        {
+          "name": "BatchOfOneThousandSyntheticFiles_CompletesWithoutDuplicatesOrSourceChanges",
+          "outcome": "Passed",
+          "duration": "00:00:06.7347426"
+        },
+        {
+          "name": "DeletedWatchDirectory_EntersNeedsAttentionWithoutTouchingFilesElsewhere",
+          "outcome": "Passed",
+          "duration": "00:00:00.5191012"
+        },
+        {
+          "name": "ReconciliationRetriesOnlyThisSessionAndMountedLibraryOnce",
+          "outcome": "Passed",
+          "duration": "00:00:01.5207795"
+        },
+        {
+          "name": "DiscoveryFreezesBackloggedShotLibraryAndUnassignedBeforeAnyProbeCompletes",
+          "outcome": "Passed",
+          "duration": "00:00:02.1796465"
+        },
+        {
+          "name": "ChangedEvent_RetriesTimedOutAsset",
+          "outcome": "Passed",
+          "duration": "00:00:01.2002507"
+        },
+        {
+          "name": "ReassignmentAndFirstAssignmentPreserveOriginalShotAndRejectStaleOrForeignEdits",
+          "outcome": "Passed",
+          "duration": "00:00:01.3724131"
+        }
+      ]
+    },
+    {
+      "round": "core03",
+      "sha256": "545adb34108775b595c50e010fdf6990c095eaad4a62ec119d13b80144673720",
+      "counters": {
+        "total": "41",
+        "executed": "41",
+        "passed": "40",
+        "failed": "1",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "rows": [
+        {
+          "name": "RecoveredReadyAsset_DoesNotRegenerateProxy",
+          "outcome": "Passed",
+          "duration": "00:00:00.6310298"
+        },
+        {
+          "name": "ProductionStablePipelineImportsPairedFilesAndReconcilesWithoutDuplicateAssets",
+          "outcome": "Passed",
+          "duration": "00:00:01.8281410"
+        },
+        {
+          "name": "RecoverLatest_RestartsPersistedRunningSession",
+          "outcome": "Passed",
+          "duration": "00:00:00.6637608"
+        },
+        {
+          "name": "DiscoveryFreezesBackloggedShotLibraryAndUnassignedBeforeAnyProbeCompletes",
+          "outcome": "Passed",
+          "duration": "00:00:01.6093484"
+        },
+        {
+          "name": "MixedBurstEvents_DeduplicateToOneHundredReadyAssets",
+          "outcome": "Passed",
+          "duration": "00:00:13.9083505"
+        },
+        {
+          "name": "ChineseSpacesAndLongTopLevelName_AreHandled",
+          "outcome": "Passed",
+          "duration": "00:00:00.4422832"
+        },
+        {
+          "name": "StudioHandoffRequiresTheSameProjectMountedLibraryAssetAndOriginalBytes",
+          "outcome": "Passed",
+          "duration": "00:00:01.8337313"
+        },
+        {
+          "name": "OptionalProjectAndBackupCopies_AreIndependentAndDefaultOff",
+          "outcome": "Passed",
+          "duration": "00:00:00.4036181"
+        },
+        {
+          "name": "RecheckInterruptedWriteUsesFrozenSourceAndOriginalReceipt (\"archive\")",
+          "outcome": "Passed",
+          "duration": "00:00:02.3230985"
+        },
+        {
+          "name": "RecoveryWaitsForCaptureContextBeforeDiscoveringExistingFiles",
+          "outcome": "Passed",
+          "duration": "00:00:00.6722790"
+        },
+        {
+          "name": "ArrivalCandidateIsNotConfirmedByFileCompletionOrAutomaticLibraryImport",
+          "outcome": "Passed",
+          "duration": "00:00:01.6297159"
+        },
+        {
+          "name": "ImportExisting_ProcessesOnlyTopLevelCandidates",
+          "outcome": "Passed",
+          "duration": "00:00:01.1505733"
+        },
+        {
+          "name": "CreatedEvent_WaitsForStableAndPublishesReadySnapshot",
+          "outcome": "Passed",
+          "duration": "00:00:01.1118720"
+        },
+        {
+          "name": "RecoveredCopiedAsset_DoesNotCopyAgain",
+          "outcome": "Passed",
+          "duration": "00:00:00.6124669"
+        },
+        {
+          "name": "QueuedCreatedEvents_WithCoarseOlderCreationTime_AreNotDroppedByReconciliation",
+          "outcome": "Passed",
+          "duration": "00:00:02.9715760"
+        },
+        {
+          "name": "RecheckInterruptedWriteUsesFrozenSourceAndOriginalReceipt (\"finish\")",
+          "outcome": "Passed",
+          "duration": "00:00:02.5125126"
+        },
+        {
+          "name": "TimedOutCandidate_RetriesDuringReconciliationWithoutDeletingFile",
+          "outcome": "Passed",
+          "duration": "00:00:01.4834129"
+        },
+        {
+          "name": "WatcherError_TriggersRestrictedTopLevelReconciliation",
+          "outcome": "Passed",
+          "duration": "00:00:01.3636445"
+        },
+        {
+          "name": "PermissionFailure_UsesNeedsAttentionAndKeepsCandidate",
+          "outcome": "Passed",
+          "duration": "00:00:00.4805485"
+        },
+        {
+          "name": "WrongLibraryDuringProbeAndAnInterruptedClaimCannotRedirectTheReceipt",
+          "outcome": "Passed",
+          "duration": "00:00:01.7120627"
+        },
+        {
+          "name": "HundredFileBurst_IsRecoveredWithoutDuplicates",
+          "outcome": "Passed",
+          "duration": "00:00:03.3526102"
+        },
+        {
+          "name": "BatchCorrectionIsAtomicAndStaleRowsCannotPartiallyReassignSameNamedFiles",
+          "outcome": "Passed",
+          "duration": "00:00:01.3199180"
+        },
+        {
+          "name": "ChangedEvent_RetriesTimedOutAsset",
+          "outcome": "Passed",
+          "duration": "00:00:01.1765564"
+        },
+        {
+          "name": "DefaultStart_DoesNotImportExistingTopLevelFile",
+          "outcome": "Passed",
+          "duration": "00:00:01.1303608"
+        },
+        {
+          "name": "TemporaryFile_RenamedToSupportedName_IsDiscoveredOnce",
+          "outcome": "Passed",
+          "duration": "00:00:01.2020219"
+        },
+        {
+          "name": "AnnotationConflictNeverMergesCustomerIntoPhotographerNote",
+          "outcome": "Passed",
+          "duration": "00:00:00.0056872"
+        },
+        {
+          "name": "RecheckInterruptedWriteUsesFrozenSourceAndOriginalReceipt (\"cancel\")",
+          "outcome": "Passed",
+          "duration": "00:00:01.1694547"
+        },
+        {
+          "name": "TwoProjectsShareOneSourceAndRemovingLinkDoesNotDeleteIt",
+          "outcome": "Passed",
+          "duration": "00:00:00.5065170"
+        },
+        {
+          "name": "RecheckInterruptedWriteUsesFrozenSourceAndOriginalReceipt (\"replace\")",
+          "outcome": "Passed",
+          "duration": "00:00:02.1547747"
+        },
+        {
+          "name": "CaptureContextIsFrozenBeforeRestart",
+          "outcome": "Passed",
+          "duration": "00:00:00.0868804"
+        },
+        {
+          "name": "Stop_PersistsTerminalStateAndNeverDeletesDiscoveredFile",
+          "outcome": "Passed",
+          "duration": "00:00:00.6375734"
+        },
+        {
+          "name": "BatchOfOneThousandSyntheticFiles_CompletesWithoutDuplicatesOrSourceChanges",
+          "outcome": "Passed",
+          "duration": "00:00:06.7008505"
+        },
+        {
+          "name": "DuplicateCreatedAndChangedEvents_CreateOneAsset",
+          "outcome": "Passed",
+          "duration": "00:00:01.0990794"
+        },
+        {
+          "name": "ReconciliationRetriesOnlyThisSessionAndMountedLibraryOnce",
+          "outcome": "Passed",
+          "duration": "00:00:01.4529929"
+        },
+        {
+          "name": "OneBadCandidate_DoesNotTerminateSessionWorker",
+          "outcome": "Passed",
+          "duration": "00:00:01.4672973"
+        },
+        {
+          "name": "RestoredWatchDirectory_ReconcileReturnsSessionToRunningWithoutDuplicateAssets",
+          "outcome": "Passed",
+          "duration": "00:00:00.5257711"
+        },
+        {
+          "name": "ReassignmentAndFirstAssignmentPreserveOriginalShotAndRejectStaleOrForeignEdits",
+          "outcome": "Passed",
+          "duration": "00:00:01.2837324"
+        },
+        {
+          "name": "ConcurrentStopAndDisposeWaitForManualScanEvenIfFirstWaiterCancels",
+          "outcome": "Failed",
+          "duration": "00:00:05.6970954"
+        },
+        {
+          "name": "RawCandidate_UsesPlaceholderAndKeepsRawFile",
+          "outcome": "Passed",
+          "duration": "00:00:01.4064783"
+        },
+        {
+          "name": "DeletedWatchDirectory_EntersNeedsAttentionWithoutTouchingFilesElsewhere",
+          "outcome": "Passed",
+          "duration": "00:00:00.5929483"
+        },
+        {
+          "name": "OfflineBeforeStartRequiresAnExplicitTargetAndRetrySurvivesReopening",
+          "outcome": "Passed",
+          "duration": "00:00:01.5936912"
+        }
+      ]
+    },
+    {
+      "round": "core04",
+      "sha256": "8d9c11a5b1771743d5773a34af89991792a7f4426fb4671741622b4979550bd3",
+      "counters": {
+        "total": "41",
+        "executed": "41",
+        "passed": "40",
+        "failed": "1",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "rows": [
+        {
+          "name": "AnnotationConflictNeverMergesCustomerIntoPhotographerNote",
+          "outcome": "Passed",
+          "duration": "00:00:00.0063348"
+        },
+        {
+          "name": "BatchCorrectionIsAtomicAndStaleRowsCannotPartiallyReassignSameNamedFiles",
+          "outcome": "Passed",
+          "duration": "00:00:01.5265603"
+        },
+        {
+          "name": "DeletedWatchDirectory_EntersNeedsAttentionWithoutTouchingFilesElsewhere",
+          "outcome": "Passed",
+          "duration": "00:00:00.2321257"
+        },
+        {
+          "name": "ImportExisting_ProcessesOnlyTopLevelCandidates",
+          "outcome": "Passed",
+          "duration": "00:00:01.4793887"
+        },
+        {
+          "name": "RecoveredReadyAsset_DoesNotRegenerateProxy",
+          "outcome": "Passed",
+          "duration": "00:00:00.3744469"
+        },
+        {
+          "name": "ChangedEvent_RetriesTimedOutAsset",
+          "outcome": "Passed",
+          "duration": "00:00:01.4413360"
+        },
+        {
+          "name": "ConcurrentStopAndDisposeWaitForManualScanEvenIfFirstWaiterCancels",
+          "outcome": "Failed",
+          "duration": "00:00:05.3984861"
+        },
+        {
+          "name": "StudioHandoffRequiresTheSameProjectMountedLibraryAssetAndOriginalBytes",
+          "outcome": "Passed",
+          "duration": "00:00:01.6575356"
+        },
+        {
+          "name": "WatcherError_TriggersRestrictedTopLevelReconciliation",
+          "outcome": "Passed",
+          "duration": "00:00:01.3450982"
+        },
+        {
+          "name": "CreatedEvent_WaitsForStableAndPublishesReadySnapshot",
+          "outcome": "Passed",
+          "duration": "00:00:01.3983384"
+        },
+        {
+          "name": "RecheckInterruptedWriteUsesFrozenSourceAndOriginalReceipt (\"finish\")",
+          "outcome": "Passed",
+          "duration": "00:00:01.8541964"
+        },
+        {
+          "name": "DiscoveryFreezesBackloggedShotLibraryAndUnassignedBeforeAnyProbeCompletes",
+          "outcome": "Passed",
+          "duration": "00:00:01.0425087"
+        },
+        {
+          "name": "TwoProjectsShareOneSourceAndRemovingLinkDoesNotDeleteIt",
+          "outcome": "Passed",
+          "duration": "00:00:00.5147187"
+        },
+        {
+          "name": "HundredFileBurst_IsRecoveredWithoutDuplicates",
+          "outcome": "Passed",
+          "duration": "00:00:03.9931393"
+        },
+        {
+          "name": "OptionalProjectAndBackupCopies_AreIndependentAndDefaultOff",
+          "outcome": "Passed",
+          "duration": "00:00:00.0880124"
+        },
+        {
+          "name": "RecheckInterruptedWriteUsesFrozenSourceAndOriginalReceipt (\"replace\")",
+          "outcome": "Passed",
+          "duration": "00:00:01.8281702"
+        },
+        {
+          "name": "OneBadCandidate_DoesNotTerminateSessionWorker",
+          "outcome": "Passed",
+          "duration": "00:00:00.6719535"
+        },
+        {
+          "name": "RawCandidate_UsesPlaceholderAndKeepsRawFile",
+          "outcome": "Passed",
+          "duration": "00:00:01.2422786"
+        },
+        {
+          "name": "RestoredWatchDirectory_ReconcileReturnsSessionToRunningWithoutDuplicateAssets",
+          "outcome": "Passed",
+          "duration": "00:00:00.2658210"
+        },
+        {
+          "name": "TimedOutCandidate_RetriesDuringReconciliationWithoutDeletingFile",
+          "outcome": "Passed",
+          "duration": "00:00:00.8117573"
+        },
+        {
+          "name": "RecoveryWaitsForCaptureContextBeforeDiscoveringExistingFiles",
+          "outcome": "Passed",
+          "duration": "00:00:00.4046299"
+        },
+        {
+          "name": "WrongLibraryDuringProbeAndAnInterruptedClaimCannotRedirectTheReceipt",
+          "outcome": "Passed",
+          "duration": "00:00:01.6441722"
+        },
+        {
+          "name": "PermissionFailure_UsesNeedsAttentionAndKeepsCandidate",
+          "outcome": "Passed",
+          "duration": "00:00:00.1815297"
+        },
+        {
+          "name": "ReassignmentAndFirstAssignmentPreserveOriginalShotAndRejectStaleOrForeignEdits",
+          "outcome": "Passed",
+          "duration": "00:00:01.5276518"
+        },
+        {
+          "name": "DefaultStart_DoesNotImportExistingTopLevelFile",
+          "outcome": "Passed",
+          "duration": "00:00:01.4070226"
+        },
+        {
+          "name": "ReconciliationRetriesOnlyThisSessionAndMountedLibraryOnce",
+          "outcome": "Passed",
+          "duration": "00:00:01.5752783"
+        },
+        {
+          "name": "MixedBurstEvents_DeduplicateToOneHundredReadyAssets",
+          "outcome": "Passed",
+          "duration": "00:00:02.5229597"
+        },
+        {
+          "name": "RecheckInterruptedWriteUsesFrozenSourceAndOriginalReceipt (\"archive\")",
+          "outcome": "Passed",
+          "duration": "00:00:02.0457300"
+        },
+        {
+          "name": "TemporaryFile_RenamedToSupportedName_IsDiscoveredOnce",
+          "outcome": "Passed",
+          "duration": "00:00:01.4270484"
+        },
+        {
+          "name": "DuplicateCreatedAndChangedEvents_CreateOneAsset",
+          "outcome": "Passed",
+          "duration": "00:00:01.3827706"
+        },
+        {
+          "name": "CaptureContextIsFrozenBeforeRestart",
+          "outcome": "Passed",
+          "duration": "00:00:00.4143078"
+        },
+        {
+          "name": "Stop_PersistsTerminalStateAndNeverDeletesDiscoveredFile",
+          "outcome": "Passed",
+          "duration": "00:00:00.3735722"
+        },
+        {
+          "name": "RecheckInterruptedWriteUsesFrozenSourceAndOriginalReceipt (\"cancel\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.5349293"
+        },
+        {
+          "name": "QueuedCreatedEvents_WithCoarseOlderCreationTime_AreNotDroppedByReconciliation",
+          "outcome": "Passed",
+          "duration": "00:00:02.7215308"
+        },
+        {
+          "name": "BatchOfOneThousandSyntheticFiles_CompletesWithoutDuplicatesOrSourceChanges",
+          "outcome": "Passed",
+          "duration": "00:00:10.0125359"
+        },
+        {
+          "name": "ProductionStablePipelineImportsPairedFilesAndReconcilesWithoutDuplicateAssets",
+          "outcome": "Passed",
+          "duration": "00:00:01.6848073"
+        },
+        {
+          "name": "OfflineBeforeStartRequiresAnExplicitTargetAndRetrySurvivesReopening",
+          "outcome": "Passed",
+          "duration": "00:00:01.6043941"
+        },
+        {
+          "name": "RecoverLatest_RestartsPersistedRunningSession",
+          "outcome": "Passed",
+          "duration": "00:00:00.3827468"
+        },
+        {
+          "name": "ArrivalCandidateIsNotConfirmedByFileCompletionOrAutomaticLibraryImport",
+          "outcome": "Passed",
+          "duration": "00:00:01.6094534"
+        },
+        {
+          "name": "ChineseSpacesAndLongTopLevelName_AreHandled",
+          "outcome": "Passed",
+          "duration": "00:00:00.1674601"
+        },
+        {
+          "name": "RecoveredCopiedAsset_DoesNotCopyAgain",
+          "outcome": "Passed",
+          "duration": "00:00:00.3871828"
+        }
+      ]
+    },
+    {
+      "round": "core05",
+      "sha256": "fd51ac2c47c49b6582479711f687c25c83ed40142c38ab5f4f308b767abc060a",
+      "counters": {
+        "total": "42",
+        "executed": "42",
+        "passed": "42",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "rows": [
+        {
+          "name": "Stop_PersistsTerminalStateAndNeverDeletesDiscoveredFile",
+          "outcome": "Passed",
+          "duration": "00:00:00.7420069"
+        },
+        {
+          "name": "WatcherError_TriggersRestrictedTopLevelReconciliation",
+          "outcome": "Passed",
+          "duration": "00:00:02.1849314"
+        },
+        {
+          "name": "RecoveryWaitsForCaptureContextBeforeDiscoveringExistingFiles",
+          "outcome": "Passed",
+          "duration": "00:00:00.7545065"
+        },
+        {
+          "name": "StudioHandoffRequiresTheSameProjectMountedLibraryAssetAndOriginalBytes",
+          "outcome": "Passed",
+          "duration": "00:00:02.4745245"
+        },
+        {
+          "name": "AnnotationConflictNeverMergesCustomerIntoPhotographerNote",
+          "outcome": "Passed",
+          "duration": "00:00:00.0288474"
+        },
+        {
+          "name": "ReassignmentAndFirstAssignmentPreserveOriginalShotAndRejectStaleOrForeignEdits",
+          "outcome": "Passed",
+          "duration": "00:00:02.3506197"
+        },
+        {
+          "name": "MixedBurstEvents_DeduplicateToOneHundredReadyAssets",
+          "outcome": "Passed",
+          "duration": "00:00:09.8978415"
+        },
+        {
+          "name": "OfflineBeforeStartRequiresAnExplicitTargetAndRetrySurvivesReopening",
+          "outcome": "Passed",
+          "duration": "00:00:02.4317612"
+        },
+        {
+          "name": "DuplicateCreatedAndChangedEvents_CreateOneAsset",
+          "outcome": "Passed",
+          "duration": "00:00:01.5778077"
+        },
+        {
+          "name": "CaptureContextIsFrozenBeforeRestart",
+          "outcome": "Passed",
+          "duration": "00:00:00.4619088"
+        },
+        {
+          "name": "ChangedEvent_RetriesTimedOutAsset",
+          "outcome": "Passed",
+          "duration": "00:00:01.6601228"
+        },
+        {
+          "name": "ImportExisting_ProcessesOnlyTopLevelCandidates",
+          "outcome": "Passed",
+          "duration": "00:00:01.7834855"
+        },
+        {
+          "name": "ArrivalCandidateIsNotConfirmedByFileCompletionOrAutomaticLibraryImport",
+          "outcome": "Passed",
+          "duration": "00:00:02.4062991"
+        },
+        {
+          "name": "BatchCorrectionIsAtomicAndStaleRowsCannotPartiallyReassignSameNamedFiles",
+          "outcome": "Passed",
+          "duration": "00:00:02.3370569"
+        },
+        {
+          "name": "TimedOutCandidate_RetriesDuringReconciliationWithoutDeletingFile",
+          "outcome": "Passed",
+          "duration": "00:00:00.9583209"
+        },
+        {
+          "name": "CreatedEvent_WaitsForStableAndPublishesReadySnapshot",
+          "outcome": "Passed",
+          "duration": "00:00:01.7133357"
+        },
+        {
+          "name": "WrongLibraryDuringProbeAndAnInterruptedClaimCannotRedirectTheReceipt",
+          "outcome": "Passed",
+          "duration": "00:00:02.4649947"
+        },
+        {
+          "name": "OneBadCandidate_DoesNotTerminateSessionWorker",
+          "outcome": "Passed",
+          "duration": "00:00:00.9774228"
+        },
+        {
+          "name": "ExportMarkersExcludeDerivedImagesFromDiscoveryAndReconciliation",
+          "outcome": "Passed",
+          "duration": "00:00:00.5277000"
+        },
+        {
+          "name": "PermissionFailure_UsesNeedsAttentionAndKeepsCandidate",
+          "outcome": "Passed",
+          "duration": "00:00:00.5760957"
+        },
+        {
+          "name": "DiscoveryFreezesBackloggedShotLibraryAndUnassignedBeforeAnyProbeCompletes",
+          "outcome": "Passed",
+          "duration": "00:00:01.5133837"
+        },
+        {
+          "name": "ConcurrentStopAndDisposeWaitForManualScanEvenIfFirstWaiterCancels",
+          "outcome": "Passed",
+          "duration": "00:00:00.7901955"
+        },
+        {
+          "name": "RecheckInterruptedWriteUsesFrozenSourceAndOriginalReceipt (\"replace\")",
+          "outcome": "Passed",
+          "duration": "00:00:02.3516162"
+        },
+        {
+          "name": "RecheckInterruptedWriteUsesFrozenSourceAndOriginalReceipt (\"finish\")",
+          "outcome": "Passed",
+          "duration": "00:00:02.4385775"
+        },
+        {
+          "name": "DeletedWatchDirectory_EntersNeedsAttentionWithoutTouchingFilesElsewhere",
+          "outcome": "Passed",
+          "duration": "00:00:00.5795446"
+        },
+        {
+          "name": "RecoveredCopiedAsset_DoesNotCopyAgain",
+          "outcome": "Passed",
+          "duration": "00:00:00.5796170"
+        },
+        {
+          "name": "DefaultStart_DoesNotImportExistingTopLevelFile",
+          "outcome": "Passed",
+          "duration": "00:00:01.7591723"
+        },
+        {
+          "name": "HundredFileBurst_IsRecoveredWithoutDuplicates",
+          "outcome": "Passed",
+          "duration": "00:00:03.6369607"
+        },
+        {
+          "name": "TemporaryFile_RenamedToSupportedName_IsDiscoveredOnce",
+          "outcome": "Passed",
+          "duration": "00:00:02.2207783"
+        },
+        {
+          "name": "ChineseSpacesAndLongTopLevelName_AreHandled",
+          "outcome": "Passed",
+          "duration": "00:00:00.5329535"
+        },
+        {
+          "name": "BatchOfOneThousandSyntheticFiles_CompletesWithoutDuplicatesOrSourceChanges",
+          "outcome": "Passed",
+          "duration": "00:00:10.3596042"
+        },
+        {
+          "name": "OptionalProjectAndBackupCopies_AreIndependentAndDefaultOff",
+          "outcome": "Passed",
+          "duration": "00:00:00.5737041"
+        },
+        {
+          "name": "RawCandidate_UsesPlaceholderAndKeepsRawFile",
+          "outcome": "Passed",
+          "duration": "00:00:01.6760994"
+        },
+        {
+          "name": "RecoverLatest_RestartsPersistedRunningSession",
+          "outcome": "Passed",
+          "duration": "00:00:00.6478978"
+        },
+        {
+          "name": "QueuedCreatedEvents_WithCoarseOlderCreationTime_AreNotDroppedByReconciliation",
+          "outcome": "Passed",
+          "duration": "00:00:04.7659800"
+        },
+        {
+          "name": "RestoredWatchDirectory_ReconcileReturnsSessionToRunningWithoutDuplicateAssets",
+          "outcome": "Passed",
+          "duration": "00:00:00.5778861"
+        },
+        {
+          "name": "TwoProjectsShareOneSourceAndRemovingLinkDoesNotDeleteIt",
+          "outcome": "Passed",
+          "duration": "00:00:00.8255020"
+        },
+        {
+          "name": "RecheckInterruptedWriteUsesFrozenSourceAndOriginalReceipt (\"cancel\")",
+          "outcome": "Passed",
+          "duration": "00:00:01.3422802"
+        },
+        {
+          "name": "RecoveredReadyAsset_DoesNotRegenerateProxy",
+          "outcome": "Passed",
+          "duration": "00:00:00.7217856"
+        },
+        {
+          "name": "ReconciliationRetriesOnlyThisSessionAndMountedLibraryOnce",
+          "outcome": "Passed",
+          "duration": "00:00:02.3622862"
+        },
+        {
+          "name": "RecheckInterruptedWriteUsesFrozenSourceAndOriginalReceipt (\"archive\")",
+          "outcome": "Passed",
+          "duration": "00:00:02.6902401"
+        },
+        {
+          "name": "ProductionStablePipelineImportsPairedFilesAndReconcilesWithoutDuplicateAssets",
+          "outcome": "Passed",
+          "duration": "00:00:02.7118894"
+        }
+      ]
+    },
+    {
+      "round": "wpf01",
+      "sha256": "97a9da1871ad724b40679f7f779acbe7843ee8c3ef5d4243dfaba687dc45e185",
+      "counters": {
+        "total": "14",
+        "executed": "14",
+        "passed": "14",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "rows": [
+        {
+          "name": "EditableRowsCancelAndRoundTripReorderCopyArchiveAndColumns",
+          "outcome": "Passed",
+          "duration": "00:00:00.7733741"
+        },
+        {
+          "name": "ReferenceOverlayAndBatchReviewNativeControlsKeepKeyboardAndExtendedSelection",
+          "outcome": "Passed",
+          "duration": "00:00:00.0193511"
+        },
+        {
+          "name": "LockedPlanDoesNotFreezeStaleShotAndTheSameButtonCanRetry",
+          "outcome": "Passed",
+          "duration": "00:00:00.0201744"
+        },
+        {
+          "name": "SwitchingPublishesNewShotAndReferencesWithoutChangingFrozenAssets",
+          "outcome": "Passed",
+          "duration": "00:00:00.0376747"
+        },
+        {
+          "name": "DocxConfirmDiffRecoveryUndoAndRepeatedImportAreReal",
+          "outcome": "Passed",
+          "duration": "00:00:00.2112097"
+        },
+        {
+          "name": "ResourcesRoundTripUndoArchiveDuplicateAndReadOnlyLedger",
+          "outcome": "Passed",
+          "duration": "00:00:00.1070792"
+        },
+        {
+          "name": "ModesKeepIdentityContentAndSourcesWithSingleUndoAndFailureGate",
+          "outcome": "Passed",
+          "duration": "00:00:00.0830583"
+        },
+        {
+          "name": "StartingWatchPreservesExplicitShotAndExcludesArchivedShots",
+          "outcome": "Passed",
+          "duration": "00:00:00.0314983"
+        },
+        {
+          "name": "NestedListDocxUsesRealLevelsAndPreservesHierarchy",
+          "outcome": "Passed",
+          "duration": "00:00:00.0383961"
+        },
+        {
+          "name": "ShellFlushCapturesUncommittedRowAndInvalidTextRemainsRecoverable",
+          "outcome": "Passed",
+          "duration": "00:00:00.0335045"
+        },
+        {
+          "name": "MissingArchivedOrUnassignedShotNeverBorrowsTheFirstDisplayedReference",
+          "outcome": "Passed",
+          "duration": "00:00:00.0207788"
+        },
+        {
+          "name": "FiveShootingLooksAndTenShotsRoundTripIntoExecutionWithoutColorLookConfusion",
+          "outcome": "Passed",
+          "duration": "00:00:00.2107764"
+        },
+        {
+          "name": "AllFifteenSectionsAndModesConstructAtNarrowWidthsWithoutDesktop",
+          "outcome": "Passed",
+          "duration": "00:00:00.6557713"
+        },
+        {
+          "name": "InvalidDraftAndIoFailureBlockSwitchAndRecoverAcrossNewWorkspace",
+          "outcome": "Passed",
+          "duration": "00:00:00.0932186"
+        }
+      ]
+    },
+    {
+      "round": "wpf02",
+      "sha256": "f3da2572362e754e295082b9c626df5d8e3191c3726c715eb0290d11abdbc23f",
+      "counters": {
+        "total": "15",
+        "executed": "15",
+        "passed": "15",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "rows": [
+        {
+          "name": "FiveShootingLooksAndTenShotsRoundTripIntoExecutionWithoutColorLookConfusion",
+          "outcome": "Passed",
+          "duration": "00:00:00.2362616"
+        },
+        {
+          "name": "AllFifteenSectionsAndModesConstructAtNarrowWidthsWithoutDesktop",
+          "outcome": "Passed",
+          "duration": "00:00:01.9942719"
+        },
+        {
+          "name": "EditableRowsCancelAndRoundTripReorderCopyArchiveAndColumns",
+          "outcome": "Passed",
+          "duration": "00:00:01.3898362"
+        },
+        {
+          "name": "ShellFlushCapturesUncommittedRowAndInvalidTextRemainsRecoverable",
+          "outcome": "Passed",
+          "duration": "00:00:00.0681428"
+        },
+        {
+          "name": "ModesKeepIdentityContentAndSourcesWithSingleUndoAndFailureGate",
+          "outcome": "Passed",
+          "duration": "00:00:00.1127355"
+        },
+        {
+          "name": "BatchReviewNativeControlsKeepVirtualizationAndExtendedSelection",
+          "outcome": "Passed",
+          "duration": "00:00:00.0270883"
+        },
+        {
+          "name": "LockedPlanDoesNotFreezeStaleShotAndTheSameButtonCanRetry",
+          "outcome": "Passed",
+          "duration": "00:00:00.0230010"
+        },
+        {
+          "name": "NestedListDocxUsesRealLevelsAndPreservesHierarchy",
+          "outcome": "Passed",
+          "duration": "00:00:00.0794545"
+        },
+        {
+          "name": "SwitchingPublishesNewShotAndReferencesWithoutChangingFrozenAssets",
+          "outcome": "Passed",
+          "duration": "00:00:00.0249410"
+        },
+        {
+          "name": "DocxConfirmDiffRecoveryUndoAndRepeatedImportAreReal",
+          "outcome": "Passed",
+          "duration": "00:00:00.4011821"
+        },
+        {
+          "name": "StartingWatchPreservesExplicitShotAndExcludesArchivedShots",
+          "outcome": "Passed",
+          "duration": "00:00:00.0191758"
+        },
+        {
+          "name": "MissingArchivedOrUnassignedShotNeverBorrowsTheFirstDisplayedReference",
+          "outcome": "Passed",
+          "duration": "00:00:00.0240060"
+        },
+        {
+          "name": "InvalidDraftAndIoFailureBlockSwitchAndRecoverAcrossNewWorkspace",
+          "outcome": "Passed",
+          "duration": "00:00:00.1763283"
+        },
+        {
+          "name": "NativeReviewBatchConfirmationUndoAndRedoPreserveSameNamedReceipts",
+          "outcome": "Passed",
+          "duration": "00:00:00.1125418"
+        },
+        {
+          "name": "ResourcesRoundTripUndoArchiveDuplicateAndReadOnlyLedger",
+          "outcome": "Passed",
+          "duration": "00:00:00.2361845"
+        }
+      ]
+    }
+  ]
+}

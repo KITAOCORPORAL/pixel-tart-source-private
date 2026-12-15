@@ -496,7 +496,7 @@ public partial class PlanningCenterView : UserControl
         if (!_vm.IsShotDrawerOpen) return;
         DrawerContent.Children.Clear();
         DrawerContent.Children.Add(Action("关闭", () => _vm.IsShotDrawerOpen = false)); Heading(DrawerContent, "镜头详情");
-        foreach (var field in new[] { ("构图 / 镜头名称", nameof(_vm.ShotTitle), 1), ("人物动作与备注", nameof(_vm.ShotNotes), 4), ("场景", nameof(_vm.ShotScene), 1), ("预计分钟", nameof(_vm.ShotEstimatedMinutes), 1) })
+        foreach (var field in new[] { ("构图 / 镜头名称", nameof(_vm.ShotTitle), 1), ("拍摄造型（同项目同名共用）", nameof(_vm.ShotCaptureLookName), 1), ("人物动作与备注", nameof(_vm.ShotNotes), 4), ("场景", nameof(_vm.ShotScene), 1), ("预计分钟", nameof(_vm.ShotEstimatedMinutes), 1) })
         { DrawerContent.Children.Add(Text(field.Item1, 12)); DrawerContent.Children.Add(Editor(field.Item2, field.Item3)); }
         var kind = new ComboBox { ItemsSource = _vm.ReferenceKinds, DisplayMemberPath = "Label", Margin = new Thickness(0, 12, 0, 8) };
         kind.SetBinding(Selector.SelectedItemProperty, new Binding(nameof(_vm.SelectedReferenceKind))); AutomationProperties.SetName(kind, "镜头参考类别"); DrawerContent.Children.Add(kind);

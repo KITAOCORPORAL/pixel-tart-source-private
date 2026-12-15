@@ -199,6 +199,13 @@ public sealed record ShootExecutionContext(Guid ProjectId, Guid? BookingId, Guid
 {
     // Optional on RC4 receipts. An explicitly empty destination requires an operator retry.
     public Guid? DiscoveryLibraryId { get; init; }
+    public Guid? CaptureLookId { get; init; }
+    public string? CaptureLookName { get; init; }
+    // A folder event is evidence of arrival, never proof of shutter-time grouping.
+    // Absent on legacy receipts; historical assignments keep their original interpretation.
+    public bool AttributionRequiresConfirmation { get; init; }
+    public string? DiscoveryEventKind { get; init; }
+    public DateTimeOffset? DiscoveryObservedAtUtc { get; init; }
     public bool DiscoveredWithoutLibrary { get; init; }
     // Optional source guard for explicit recovery of an interrupted first write.
     public string? DiscoveryFileId { get; init; }
@@ -206,11 +213,13 @@ public sealed record ShootExecutionContext(Guid ProjectId, Guid? BookingId, Guid
     public ShotCaptureRelation BindCapture(Guid libraryId, Guid assetId, DateTimeOffset capturedAt)
     {
         if (CurrentShotId is not Guid shotId) throw new InvalidOperationException("No current shot was frozen for this capture.");
+        if (AttributionRequiresConfirmation) throw new InvalidOperationException("Folder arrival requires an explicit shot assignment.");
         return new ShotCaptureRelation(libraryId, assetId, shotId, ProjectId, BookingId, capturedAt, Revision).Validate();
     }
     public ShotCaptureRelation BindTetherCapture(Guid tetherAssetId, DateTimeOffset capturedAt)
     {
         if (CurrentShotId is not Guid shotId) throw new InvalidOperationException("No current shot was frozen for this capture.");
+        if (AttributionRequiresConfirmation) throw new InvalidOperationException("Folder arrival requires an explicit shot assignment.");
         return new ShotCaptureRelation(null, tetherAssetId, shotId, ProjectId, BookingId, capturedAt, Revision, "Tether").Validate();
     }
 }
@@ -260,6 +269,7 @@ public sealed class PlanningExecutionContextService(ProjectShotStore shots, Plan
         lookCatalog.ProjectDefaults.TryGetValue(projectId, out var projectDefaultLookId);
         var effective = ReferenceLookResolver.Resolve(current?.ReferenceLookId, projectDefaultLookId == Guid.Empty ? null : projectDefaultLookId, sessionLookId);
         return new(projectId, state.BookingId, current?.ShotId, active.Select(shot => shot.ShotId).ToArray(), current?.References ?? [], effective,
-            visual.DefaultPalette, visual.DefaultToneTarget, current?.References.Where(reference => reference.IsPinned).Select(reference => reference.ReferenceId).ToArray() ?? [], current?.Notes, state.Revision);
+            visual.DefaultPalette, visual.DefaultToneTarget, current?.References.Where(reference => reference.IsPinned).Select(reference => reference.ReferenceId).ToArray() ?? [], current?.Notes, state.Revision)
+            { CaptureLookId = current?.CaptureLookId, CaptureLookName = current?.CaptureLookName };
     }
 }
