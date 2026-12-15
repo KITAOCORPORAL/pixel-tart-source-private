@@ -1,0 +1,440 @@
+{
+  "scope": "Ordinary Release target suites during development; not a frozen full RC8 candidate. Build01/02 were blocked by incomplete concurrent integration, build03 and build04 succeed. wpf01 launcher rejected vstest before starting tests; wpf02 uses dotnet test. No result replaced.",
+  "receipts": [
+    {
+      "label": "Core development 27 cases",
+      "scope": "product changes present; build Core only",
+      "trxSha256": "3c6a7fcc85f681d405d4bf3264f448aef574e7daa0a561fe05d8ae4cec38c1d8",
+      "counts": {
+        "Passed": 27,
+        "Failed": 0,
+        "NotExecuted": 0
+      },
+      "tests": [
+        {
+          "name": "IdentityConversionIsExactAndRejectsNonFiniteInputs",
+          "outcome": "Passed",
+          "duration": "00:00:00.0086832"
+        },
+        {
+          "name": "ExtendedValuesSurviveSerializationAndSingleApplicationOfExposure (\"LinearProPhotoD50V2\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0839108"
+        },
+        {
+          "name": "TwoPortMathUsesExtendedLinearRgb (Normal,0.8)",
+          "outcome": "Passed",
+          "duration": "00:00:00.0214564"
+        },
+        {
+          "name": "AllSupportedToneControlsAreLiveAndSingleGainMaintainsChannelRatios",
+          "outcome": "Passed",
+          "duration": "00:00:00.0236970"
+        },
+        {
+          "name": "ReusedPreviewRowsMatchAreaIntegralOfFullLinearDag (53,91,17)",
+          "outcome": "Passed",
+          "duration": "00:00:00.0612060"
+        },
+        {
+          "name": "UnsupportedIdentityCannotBypassTheWorkingDomainContract",
+          "outcome": "Passed",
+          "duration": "00:00:00.0064530"
+        },
+        {
+          "name": "IndependentMaskHueAndLinearYIntersectBeforeMix",
+          "outcome": "Passed",
+          "duration": "00:00:00.0214699"
+        },
+        {
+          "name": "KnownWhitePointsMapInTheDeclaredDirectionAndRoundTripAgainstLcms",
+          "outcome": "Passed",
+          "duration": "00:00:00.0122846"
+        },
+        {
+          "name": "MixedColorsReallyUseSpacePrimariesAndBradford",
+          "outcome": "Passed",
+          "duration": "00:00:00.0215307"
+        },
+        {
+          "name": "TwoPortMathUsesExtendedLinearRgb (Lighten,0.8)",
+          "outcome": "Passed",
+          "duration": "00:00:00.0208212"
+        },
+        {
+          "name": "BundledCiede2000MatchesAll34PublishedPairsInBothDirections",
+          "outcome": "Passed",
+          "duration": "00:00:00.0133270"
+        },
+        {
+          "name": "ExtendedValuesSurviveSerializationAndSingleApplicationOfExposure (\"LinearSRgbD65\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0811026"
+        },
+        {
+          "name": "TwoPortMathUsesExtendedLinearRgb (Darken,0.2)",
+          "outcome": "Passed",
+          "duration": "00:00:00.0208189"
+        },
+        {
+          "name": "ReadsAllSevenChannelCombinationsBeforeRoundingOrClamping",
+          "outcome": "Passed",
+          "duration": "00:00:00.0086745"
+        },
+        {
+          "name": "ProxyReusesOnlyUnchangedParentsAndMatchesFrozenFullBands",
+          "outcome": "Passed",
+          "duration": "00:00:00.1545672"
+        },
+        {
+          "name": "ProPhotoAndAcesCgRoundTripPreservesWideGamutLinearSamples",
+          "outcome": "Passed",
+          "duration": "00:00:00.0086777"
+        },
+        {
+          "name": "SupportedSpacesDeclareWhitePointPrimariesAndLinearTransfer",
+          "outcome": "Passed",
+          "duration": "00:00:00.0084861"
+        },
+        {
+          "name": "TwoPortMathUsesExtendedLinearRgb (Screen,0.84)",
+          "outcome": "Passed",
+          "duration": "00:00:00.0214283"
+        },
+        {
+          "name": "ReusedPreviewRowsMatchAreaIntegralOfFullLinearDag (91,53,17)",
+          "outcome": "Passed",
+          "duration": "00:00:00.0518795"
+        },
+        {
+          "name": "ReusedPreviewRowsMatchAreaIntegralOfFullLinearDag (63,31,63)",
+          "outcome": "Passed",
+          "duration": "00:00:00.0593424"
+        },
+        {
+          "name": "RejectsWrongDomainsVersionsNonfiniteAndLegacyCallbacks",
+          "outcome": "Passed",
+          "duration": "00:00:00.0308106"
+        },
+        {
+          "name": "ExtendedValuesSurviveSerializationAndSingleApplicationOfExposure (\"ACEScgAP1D60\")",
+          "outcome": "Passed",
+          "duration": "00:00:00.0839156"
+        },
+        {
+          "name": "ReusedPreviewRowsMatchAreaIntegralOfFullLinearDag (71,43,1)",
+          "outcome": "Passed",
+          "duration": "00:00:00.0491338"
+        },
+        {
+          "name": "ShowsShadowChannelsAndBothEndsInTheSamePixel",
+          "outcome": "Passed",
+          "duration": "00:00:00.0065025"
+        },
+        {
+          "name": "BradfordAdaptationKeepsNeutralAxisNeutralAcrossD50D60D65",
+          "outcome": "Passed",
+          "duration": "00:00:00.0087257"
+        },
+        {
+          "name": "TwoPortMathUsesExtendedLinearRgb (Multiply,0.16)",
+          "outcome": "Passed",
+          "duration": "00:00:00.0238640"
+        },
+        {
+          "name": "ConversionDoesNotClipOutOfRangeWorkingValues",
+          "outcome": "Passed",
+          "duration": "00:00:00.0056556"
+        }
+      ]
+    },
+    {
+      "label": "WPF development 9 cases",
+      "scope": "product changes present",
+      "trxSha256": "263332c098a277c9bab77ae12eee5d3427da08dd33ff53cbfa76def1fecba6a3",
+      "counts": {
+        "Passed": 9,
+        "Failed": 0,
+        "NotExecuted": 0
+      },
+      "tests": [
+        {
+          "name": "GraphRouteUsesSharedUndoLockAndOffscreenLayout",
+          "outcome": "Passed",
+          "duration": "00:00:01.6571943"
+        },
+        {
+          "name": "OrdinarySrgbCompositeEditsApplyButUnsupportedDomainsAndLocksStayProtected",
+          "outcome": "Passed",
+          "duration": "00:00:00.0048912"
+        },
+        {
+          "name": "RangeMaskReadsPrefixWhileHistogramImageAndExportRemainProcessed",
+          "outcome": "Passed",
+          "duration": "00:00:00.5757713"
+        },
+        {
+          "name": "SkinSampleReadsTheNodeInputAndChangesTargetsInOneUndoStep",
+          "outcome": "Passed",
+          "duration": "00:00:00.0387793"
+        },
+        {
+          "name": "RawRangeMaskUsesFloatMasterAndTargetChangeCancelsOldMask",
+          "outcome": "Passed",
+          "duration": "00:00:00.2705507"
+        },
+        {
+          "name": "ActualAutoArrangeUsesSharedUndoAndKeepsComplexGraphAcrossModes",
+          "outcome": "Passed",
+          "duration": "00:00:00.0056353"
+        },
+        {
+          "name": "GraphZoomPreservesThePointerAnchorIncludingTheDevelopedStageLane",
+          "outcome": "Passed",
+          "duration": "00:00:00.0010792"
+        },
+        {
+          "name": "LongNodeNamesKeepBlendAndStrengthOnTheirOwnRows",
+          "outcome": "Passed",
+          "duration": "00:00:00.0061103"
+        },
+        {
+          "name": "PendingSkinSampleCannotModifyEscapedLockedReadOnlyOrDifferentTargets",
+          "outcome": "Passed",
+          "duration": "00:00:00.0043878"
+        }
+      ]
+    },
+    {
+      "label": "WPF new page first attempt",
+      "scope": "test missing dispatcher wait; original failure preserved",
+      "trxSha256": "c55044923f2b37d004c4c88c83fccb967fe584a2b2d25ee4c91bc98bffaaab1e",
+      "counts": {
+        "Passed": 9,
+        "Failed": 1,
+        "NotExecuted": 0
+      },
+      "tests": [
+        {
+          "name": "GraphRouteUsesSharedUndoLockAndOffscreenLayout",
+          "outcome": "Passed",
+          "duration": "00:00:03.8621031"
+        },
+        {
+          "name": "OrdinarySrgbCompositeEditsApplyButUnsupportedDomainsAndLocksStayProtected",
+          "outcome": "Passed",
+          "duration": "00:00:00.0107725"
+        },
+        {
+          "name": "RawRangeMaskUsesFloatMasterAndTargetChangeCancelsOldMask",
+          "outcome": "Passed",
+          "duration": "00:00:00.2731861"
+        },
+        {
+          "name": "RangeMaskReadsPrefixWhileHistogramImageAndExportRemainProcessed",
+          "outcome": "Passed",
+          "duration": "00:00:00.6861437"
+        },
+        {
+          "name": "ActualSkinButtonAndPhotoPickPersistThroughProjectReopenAndRender",
+          "outcome": "Failed",
+          "duration": "00:00:01.3520253"
+        },
+        {
+          "name": "PendingSkinSampleCannotModifyEscapedLockedReadOnlyOrDifferentTargets",
+          "outcome": "Passed",
+          "duration": "00:00:00.0092380"
+        },
+        {
+          "name": "ActualAutoArrangeUsesSharedUndoAndKeepsComplexGraphAcrossModes",
+          "outcome": "Passed",
+          "duration": "00:00:00.0104019"
+        },
+        {
+          "name": "SkinSampleReadsTheNodeInputAndChangesTargetsInOneUndoStep",
+          "outcome": "Passed",
+          "duration": "00:00:00.0793484"
+        },
+        {
+          "name": "GraphZoomPreservesThePointerAnchorIncludingTheDevelopedStageLane",
+          "outcome": "Passed",
+          "duration": "00:00:00.0016931"
+        },
+        {
+          "name": "LongNodeNamesKeepBlendAndStrengthOnTheirOwnRows",
+          "outcome": "Passed",
+          "duration": "00:00:00.0114508"
+        }
+      ]
+    },
+    {
+      "label": "WPF page and existing regressions",
+      "scope": "test adds ApplicationIdle wait before sampling assertion",
+      "trxSha256": "b7c1fd088785cc5b1a0a676f9c89ccfa774281953109faf2a548c6eb3c27ecd5",
+      "counts": {
+        "Passed": 10,
+        "Failed": 0,
+        "NotExecuted": 0
+      },
+      "tests": [
+        {
+          "name": "ActualSkinButtonAndPhotoPickPersistThroughProjectReopenAndRender",
+          "outcome": "Passed",
+          "duration": "00:00:02.6168470"
+        },
+        {
+          "name": "OrdinarySrgbCompositeEditsApplyButUnsupportedDomainsAndLocksStayProtected",
+          "outcome": "Passed",
+          "duration": "00:00:00.0218762"
+        },
+        {
+          "name": "GraphRouteUsesSharedUndoLockAndOffscreenLayout",
+          "outcome": "Passed",
+          "duration": "00:00:03.9255006"
+        },
+        {
+          "name": "ActualAutoArrangeUsesSharedUndoAndKeepsComplexGraphAcrossModes",
+          "outcome": "Passed",
+          "duration": "00:00:00.0113638"
+        },
+        {
+          "name": "LongNodeNamesKeepBlendAndStrengthOnTheirOwnRows",
+          "outcome": "Passed",
+          "duration": "00:00:00.0124343"
+        },
+        {
+          "name": "RawRangeMaskUsesFloatMasterAndTargetChangeCancelsOldMask",
+          "outcome": "Passed",
+          "duration": "00:00:00.2804789"
+        },
+        {
+          "name": "SkinSampleReadsTheNodeInputAndChangesTargetsInOneUndoStep",
+          "outcome": "Passed",
+          "duration": "00:00:00.0678053"
+        },
+        {
+          "name": "RangeMaskReadsPrefixWhileHistogramImageAndExportRemainProcessed",
+          "outcome": "Passed",
+          "duration": "00:00:00.6750939"
+        },
+        {
+          "name": "PendingSkinSampleCannotModifyEscapedLockedReadOnlyOrDifferentTargets",
+          "outcome": "Passed",
+          "duration": "00:00:00.0099047"
+        },
+        {
+          "name": "GraphZoomPreservesThePointerAnchorIncludingTheDevelopedStageLane",
+          "outcome": "Passed",
+          "duration": "00:00:00.0018714"
+        }
+      ]
+    },
+    {
+      "label": "Real A550 PV8 graph and 16-bit detail regression",
+      "scope": "Two original RC7 tests pass; screenshot originally taken before background thumbnails complete",
+      "trxSha256": "65728a66e94f2ce308771f9664ccda50c9cdc55f4ec98d244ae67974eb5e5858",
+      "counts": {
+        "Passed": 2,
+        "Failed": 0,
+        "NotExecuted": 0
+      },
+      "tests": [
+        {
+          "name": "LocalExposureHasDifferentBeforeAndAfterInPhotoPageTilesAfterReopening",
+          "outcome": "Passed",
+          "duration": "00:00:04.4862055"
+        },
+        {
+          "name": "PhotographerCanCreateParallelLinearGraphAndRecoverItFromLockedGroup",
+          "outcome": "Passed",
+          "duration": "00:00:15.8510139"
+        }
+      ]
+    },
+    {
+      "label": "Graph early thumbnail investigation attempt 1",
+      "scope": "Original graph test unchanged; intended source replacement did not match; not proof of new thumbnail checks",
+      "trxSha256": "6a3a874d5c42e4385ac4eb6af5d48854327a04775469ce715b76a96935574628",
+      "counts": {
+        "Passed": 1,
+        "Failed": 0,
+        "NotExecuted": 0
+      },
+      "tests": [
+        {
+          "name": "PhotographerCanCreateParallelLinearGraphAndRecoverItFromLockedGroup",
+          "outcome": "Passed",
+          "duration": "00:00:16.8821311"
+        }
+      ]
+    },
+    {
+      "label": "Graph early thumbnail investigation attempt 2",
+      "scope": "Original graph test unchanged; intended source replacement did not match; not proof of new thumbnail checks",
+      "trxSha256": "e69da2c191d9af0c63d3c84332ed564b284b7e6cf932ed4e674fdeae2aaf7bba",
+      "counts": {
+        "Passed": 1,
+        "Failed": 0,
+        "NotExecuted": 0
+      },
+      "tests": [
+        {
+          "name": "PhotographerCanCreateParallelLinearGraphAndRecoverItFromLockedGroup",
+          "outcome": "Passed",
+          "duration": "00:00:17.9604288"
+        }
+      ]
+    },
+    {
+      "label": "Graph early thumbnail investigation attempt 3",
+      "scope": "Original graph test unchanged; intended source replacement did not match; not proof of new thumbnail checks",
+      "trxSha256": "fb30fcae48d7b6038c5cfeee5daca35676b8e17ce97b08a021e1f33bdfdc0d88",
+      "counts": {
+        "Passed": 1,
+        "Failed": 0,
+        "NotExecuted": 0
+      },
+      "tests": [
+        {
+          "name": "PhotographerCanCreateParallelLinearGraphAndRecoverItFromLockedGroup",
+          "outcome": "Passed",
+          "duration": "00:00:17.0679173"
+        }
+      ]
+    },
+    {
+      "label": "Actual thumbnail assertion before raw fine queue finishes",
+      "scope": "Expected diagnostic fail, wait on thumbnail queue alone is premature while raw fine preview queues its work later",
+      "trxSha256": "03228440f7c044f51995732b08abf0fb8350de546fc96f6d3446bb755a8e33cb",
+      "counts": {
+        "Passed": 0,
+        "Failed": 1,
+        "NotExecuted": 0
+      },
+      "tests": [
+        {
+          "name": "PhotographerCanCreateParallelLinearGraphAndRecoverItFromLockedGroup",
+          "outcome": "Failed",
+          "duration": "00:00:12.2174014"
+        }
+      ]
+    },
+    {
+      "label": "Actual thumbnail assertion after raw fine queue finishes",
+      "scope": "New bindings/real outputs checked, all four node thumbnails rendered and visibly reviewed",
+      "trxSha256": "a8d2644958084584f31ada015be6dad4701d6bdd5512c4c14683affdd9350671",
+      "counts": {
+        "Passed": 1,
+        "Failed": 0,
+        "NotExecuted": 0
+      },
+      "tests": [
+        {
+          "name": "PhotographerCanCreateParallelLinearGraphAndRecoverItFromLockedGroup",
+          "outcome": "Passed",
+          "duration": "00:00:18.8261899"
+        }
+      ]
+    }
+  ]
+}

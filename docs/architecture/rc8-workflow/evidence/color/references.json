@@ -1,0 +1,62 @@
+[
+  {
+    "project": "DaVinci Resolve 20 Beginner Guide",
+    "commit": null,
+    "path": "PDF pages 232-233,237",
+    "license": "Proprietary public documentation; no copying of implementation",
+    "url": "https://documents.blackmagicdesign.com/UserManuals/DaVinci-Resolve-20-Beginners-Guide.pdf",
+    "bytes": 43183120,
+    "sha256": "6d0431447846c58b608c1e8e39190668e56ea1e5e40019c268b4566ceb1be208",
+    "decision": "Serial nodes, selection before editing, per-node bypass Ctrl+D and explicit node creation. Only interaction reference."
+  },
+  {
+    "project": "RawTherapee",
+    "commit": "ed85e6628fdc7a7ef305cb8c32c7075f70111abf",
+    "path": "rtgui/batchqueue.cc",
+    "license": "GPL-3.0",
+    "url": "https://raw.githubusercontent.com/Beep6581/RawTherapee/ed85e6628fdc7a7ef305cb8c32c7075f70111abf/rtgui/batchqueue.cc",
+    "bytes": 39598,
+    "sha256": "8596ea707c73c2cfc586579dea70575aeb5c21c8e584cd022884e57c2398fab3",
+    "decision": "saveBatchQueue retains source and parameter file; cancelItems and queue ordering. Snapshot recipe and queue ownership; no source copied."
+  },
+  {
+    "project": "RawTherapee",
+    "commit": "ed85e6628fdc7a7ef305cb8c32c7075f70111abf",
+    "path": "LICENSE",
+    "license": "GPL-3.0",
+    "url": "https://raw.githubusercontent.com/Beep6581/RawTherapee/ed85e6628fdc7a7ef305cb8c32c7075f70111abf/LICENSE",
+    "bytes": 32473,
+    "sha256": "8c75a9231db8906865e29706ed63aad18fd918c92c15dbefbb13c25fe42850b4",
+    "decision": "Read license; research only."
+  },
+  {
+    "project": "Little CMS",
+    "commit": "924a020d09bfe468c665467caf24aadeb41ff77c",
+    "path": "src/cmspcs.c / cmsCIE2000DeltaE",
+    "license": "MIT",
+    "url": "https://raw.githubusercontent.com/mm2/Little-CMS/924a020d09bfe468c665467caf24aadeb41ff77c/src/cmspcs.c",
+    "bytes": 25494,
+    "sha256": "fabaf690bad7702205166a1021aaf640842d5a52e22c341e3f3b728de127da29",
+    "decision": "Reuse already bundled 2.12 and declared SHA, expose diagnostic only; no new renderer math/binary."
+  },
+  {
+    "project": "Colour Science",
+    "commit": "0c6f868c4b5c5ae861f868ba8015be3abf0f92f0",
+    "path": "colour/difference/delta_e.py / delta_E_CIE2000",
+    "license": "BSD-3-Clause",
+    "url": "https://raw.githubusercontent.com/colour-science/colour/0c6f868c4b5c5ae861f868ba8015be3abf0f92f0/colour/difference/delta_e.py",
+    "bytes": 18165,
+    "sha256": "51322a12650b1a48f977ed061c6927910d85e276399e2512194ebbc42a22487d",
+    "decision": "0.4.6 run locally as numerical comparison; not shipped."
+  },
+  {
+    "project": "Sharma, Wu, Dalal supplementary CIEDE2000 table",
+    "commit": null,
+    "path": "34 published Lab pairs",
+    "license": "Published reference data; cite origin, not imported into product",
+    "url": "https://hajim.rochester.edu/ece/sites/gsharma/ciede2000/dataNprograms/ciede2000testdata.txt",
+    "bytes": 1830,
+    "sha256": "44aebb39107128328add54fbef5ac8ee89909e50508f448a1580adea2058a4b8",
+    "decision": "34 mathematical cases; not camera calibration or color-chart measurements."
+  }
+]

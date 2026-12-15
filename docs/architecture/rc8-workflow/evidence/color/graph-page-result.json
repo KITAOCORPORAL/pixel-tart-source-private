@@ -1,0 +1,99 @@
+{
+  "frontend": "WPF product page hosted in test window",
+  "sourceSha256": "5F1F9B5B7899D983042CA038E7718B4EF6BB9D0F54CE05C15B66BF86316C02DD",
+  "WorkingSpace": "LinearProPhotoD50V2",
+  "ProcessingVersion": 8,
+  "interaction": "WPF automation peers",
+  "groupDips": 38,
+  "meanSrgbCodeBefore": 52.40726628397376,
+  "meanSrgbCodeAfter": 64.57782958450484,
+  "branchExposureEv": 1,
+  "connectedSourceMenu": true,
+  "undoRedo": true,
+  "sessionReload": true,
+  "route": {
+    "Version": 2,
+    "Positions": [
+      {
+        "NodeId": "00000000-0000-0000-0000-000000000000",
+        "X": 24,
+        "Y": 64
+      },
+      {
+        "NodeId": "04811219-ad17-40c7-a1b6-b6b5150022b7",
+        "X": 174,
+        "Y": 64
+      },
+      {
+        "NodeId": "ff755187-4734-4c36-a515-78a5586a4f3e",
+        "X": 324,
+        "Y": 64
+      },
+      {
+        "NodeId": "ffffffff-ffff-ffff-ffff-ffffffffffff",
+        "X": 774,
+        "Y": 64
+      },
+      {
+        "NodeId": "2563df0d-4f7b-4ca9-a496-8f156b66f4c6",
+        "X": 324,
+        "Y": 174
+      },
+      {
+        "NodeId": "f49fc104-c4c7-4c16-9e1d-abc41f75d35a",
+        "X": 484,
+        "Y": 116
+      }
+    ],
+    "Edges": [
+      {
+        "From": "00000000-0000-0000-0000-000000000000",
+        "Output": "rgb",
+        "To": "04811219-ad17-40c7-a1b6-b6b5150022b7",
+        "Input": "rgb"
+      },
+      {
+        "From": "04811219-ad17-40c7-a1b6-b6b5150022b7",
+        "Output": "rgb",
+        "To": "ff755187-4734-4c36-a515-78a5586a4f3e",
+        "Input": "rgb"
+      },
+      {
+        "From": "ff755187-4734-4c36-a515-78a5586a4f3e",
+        "Output": "rgb",
+        "To": "f49fc104-c4c7-4c16-9e1d-abc41f75d35a",
+        "Input": "base"
+      },
+      {
+        "From": "2563df0d-4f7b-4ca9-a496-8f156b66f4c6",
+        "Output": "rgb",
+        "To": "f49fc104-c4c7-4c16-9e1d-abc41f75d35a",
+        "Input": "layer"
+      },
+      {
+        "From": "f49fc104-c4c7-4c16-9e1d-abc41f75d35a",
+        "Output": "rgb",
+        "To": "ffffffff-ffff-ffff-ffff-ffffffffffff",
+        "Input": "rgb"
+      },
+      {
+        "From": "00000000-0000-0000-0000-000000000000",
+        "Output": "rgb",
+        "To": "2563df0d-4f7b-4ca9-a496-8f156b66f4c6",
+        "Input": "rgb"
+      }
+    ],
+    "GroupEnabled": true,
+    "GroupAmount": 1,
+    "HasMix": true
+  },
+  "stableAfterSwitch": true,
+  "scope": "Ordinary Release WPF test host, actual product controls and source file. Development run; not a frozen RC8 self-contained candidate",
+  "thumbnailChecks": {
+    "rawFineCompleted": true,
+    "thumbnailQueueCompleted": true,
+    "outputsForAllFourNodes": true,
+    "visibleSurfaceCallbackNonNull": true,
+    "visualReview": true
+  }
+}
