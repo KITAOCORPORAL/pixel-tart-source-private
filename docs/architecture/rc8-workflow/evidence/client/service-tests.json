@@ -1,0 +1,18 @@
+{
+  "scope": "Real isolated server repository and filesystem, not HTTP or WPF UI",
+  "trxSha256": "61480a3d9b908ab9b87eefec10706010802affb55e8c5fec480fa68ae8495428",
+  "tests": [
+    {
+      "name": "ChoiceOperationCannotBeReusedForDifferentAssetOrComment",
+      "outcome": "Passed"
+    },
+    {
+      "name": "OwnerAuthorizesAnotherVersionAndBothConfirmedReceiptsSurviveRestart",
+      "outcome": "Passed"
+    },
+    {
+      "name": "CommentsAreBoundedVersionedIdempotentAndCannotCrossAlbums",
+      "outcome": "Passed"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "scope": "Official product and platform pages read via curl before implementation; no third-party implementation copied, no new runtime packages",
+  "references": [
+    {
+      "url": "https://pixieset.com/client-gallery/",
+      "status": 200,
+      "rawSHA256": "1239cbb48e0cede2a3d3b8e4d5016b2fd3846b0e8b756cf6f48ec3e0e96d923f",
+      "decodedSHA256": "1239cbb48e0cede2a3d3b8e4d5016b2fd3846b0e8b756cf6f48ec3e0e96d923f",
+      "application": "Client favorite lists, image-specific notes, review activity and export; proprietary published product design only, no source/license granted."
+    },
+    {
+      "url": "https://www.pic-time.com/client-galleries",
+      "status": 200,
+      "rawSHA256": "a24e6d65e22b5606dae4dff434c302936ff3e0b3fe8d06f3cddd4c689984439b",
+      "decodedSHA256": "a24e6d65e22b5606dae4dff434c302936ff3e0b3fe8d06f3cddd4c689984439b",
+      "application": "Client selection and collections, mobile sharing/delivery; proprietary published product design only, no implementation copied."
+    },
+    {
+      "url": "https://developers.weixin.qq.com/miniprogram/dev/framework/ability/network.html",
+      "status": 200,
+      "rawSHA256": "0faadbd0a7b077d15ee2212ac7222da5f060ecd24acd6cc2c60f302bbbf55717",
+      "decodedSHA256": "dde03f72bf79a7491481e606d2d719516651d5e33e91345d92166ca558330a06",
+      "application": "Configured request and downloadFile domains, HTTPS and platform network restrictions."
+    },
+    {
+      "url": "https://developers.weixin.qq.com/miniprogram/dev/api/network/request/wx.request.html",
+      "status": 200,
+      "rawSHA256": "3d54bb5dab6e9df4aeec37fe0e6144d0f772b2e712ab9aa61a36158e8d03f73e",
+      "decodedSHA256": "50f6cd9292ed5429279fa7c905a3e4f6926f2e8bede3d4470cca7bb3deb2dd0d",
+      "application": "wx.request header/status and asynchronous success/fail contract."
+    },
+    {
+      "url": "https://developers.weixin.qq.com/miniprogram/dev/api/media/image/wx.previewImage.html",
+      "status": 200,
+      "rawSHA256": "29085a1f0590f3b8e3a843f4b19b3e25791164527c1f5d03f4d31bad6a7c170b",
+      "decodedSHA256": "6871fc6d483a52d10e4ddc9dd09152f55b005df464264115cb21aee3136ba3b0",
+      "application": "Native image preview; use authenticated downloadFile to local temporary JPEG before preview."
+    }
+  ],
+  "unavailable": [
+    {
+      "url": "https://help.pixieset.com/hc/en-us/articles/360007247252-How-does-my-client-select-photos",
+      "httpStatus": 403
+    },
+    {
+      "url": "https://help.pic-time.com/en/articles/7904032-how-can-clients-create-a-selection",
+      "httpStatus": 404
+    }
+  ],
+  "license": "Pixieset/Pic-Time documentation gives no implementation reuse license. WeChat platform API is called under the publisher account/platform terms. All added client/protocol implementation is original."
+}

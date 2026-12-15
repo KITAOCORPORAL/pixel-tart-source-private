@@ -1,0 +1,23 @@
+{
+  "scope": "Real HTTP service and desktop component acceptance on private desktop; not native-menu or phone acceptance",
+  "testSha256": "50C43C55A9CA6E3C9AA67CC1CC917F9B24A90D97DAB4B460C358CD8FA68632A5",
+  "serverSha256": "2042AF1925EAFF3F812511A7936CC7FD570F8102398AF64D392FE65B239BC5CE",
+  "trxSha256": "A3010CA87899BEBAF3E749BA670111E37582B2FCFBADC398141CF06F80BCAD28",
+  "result": {
+    "scope": "Real desktop view models, isolated loopback SelectionApi.Server, generated or explicitly supplied fixture photos; no camera/WeChat/native menu claims",
+    "sourceCount": 100,
+    "distinctSourceHashes": 100,
+    "workflowProjectId": "4d86e701-6dcd-46b0-896d-cb8ac9bf1ccb",
+    "albumId": "d38fd2b3-e4f3-4cf2-9150-ccb175ed18c9",
+    "firstSelected": 20,
+    "secondSelected": 19,
+    "comments": 3,
+    "confirmations": 2,
+    "persistedNotifications": 1,
+    "sourcesIntact": true,
+    "normalProviderAccessOnly": true
+  },
+  "checkoutAtReplay": "4d53a4293df45a618c9d1ec737ba001bed633c53",
+  "productOrTestsDirty": true,
+  "sourceBinding": "Development artifact hashes; frozen Release validation must be repeated after source freeze"
+}
