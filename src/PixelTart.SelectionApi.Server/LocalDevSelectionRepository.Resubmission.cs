@@ -25,8 +25,8 @@ public sealed partial class LocalDevSelectionRepository
         var fingerprint = Hash(JsonSerializer.Serialize(new { kind = "comment", asset, note, request.ExpectedSelectionVersion }, Json));
         if (project.Operations.Contains(request.OperationId))
         {
-            if (!project.MutationFingerprints.TryGetValue(request.OperationId, out var prior) || prior != fingerprint)
-                throw Fail(409, "IdempotencyConflict", "Comment retry changed.");
+            if (!project.MutationFingerprints.TryGetValue(request.OperationId, out var prior) || prior != fingerprint || (item.CustomerNote ?? string.Empty) != note)
+                throw Fail(409, "IdempotencyConflict", "Comment retry changed or a newer comment is already stored.");
             return Task.FromResult(Mutation(project, asset));
         }
         if (request.ExpectedSelectionVersion != project.Version || request.ExpectedRevision != project.Revision)

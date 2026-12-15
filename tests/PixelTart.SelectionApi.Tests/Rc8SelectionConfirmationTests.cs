@@ -81,6 +81,24 @@ public sealed class Rc8SelectionConfirmationTests
     }
 
     [TestMethod]
+    public async Task AcknowledgedOperationCannotPretendToRestoreAnOvertakenValue()
+    {
+        var root=NewRoot();try
+        {
+            using var repo=new LocalDevSelectionRepository(root);var album=await Album(repo,root);var pub=album.Link.PublicId;var token=Token(album.Link);
+            var original=new SelectionChoiceRequest(true,false){ExpectedRevision=album.Link.Revision,OperationId="old"};
+            var first=await repo.Choose(pub,album.Asset,token,original,Ct);
+            var latest=await repo.Choose(pub,album.Asset,token,new(false,false){ExpectedRevision=first.Revision,OperationId="new"},Ct);
+            var choice=await Assert.ThrowsAsync<SelectionApiException>(()=>repo.Choose(pub,album.Asset,token,original,Ct));Assert.AreEqual("IdempotencyConflict",choice.Code);
+            var note=new SelectionCommentRequest("first"){ExpectedRevision=latest.Revision,OperationId="note-old"};
+            var initial=await repo.Comment(pub,album.Asset,token,note,Ct);
+            await repo.Comment(pub,album.Asset,token,new("last"){ExpectedRevision=initial.Revision,OperationId="note-new"},Ct);
+            var comment=await Assert.ThrowsAsync<SelectionApiException>(()=>repo.Comment(pub,album.Asset,token,note,Ct));Assert.AreEqual("IdempotencyConflict",comment.Code);
+            var page=await repo.Assets(pub,token,Ct);Assert.IsFalse(page.Items.Single().Selected);Assert.AreEqual("last",page.Items.Single().CustomerNote);
+        }finally{Directory.Delete(root,true);}
+    }
+
+    [TestMethod]
     public async Task ChoiceOperationCannotBeReusedForDifferentAssetOrComment()
     {
         var root = NewRoot();
