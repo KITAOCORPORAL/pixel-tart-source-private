@@ -327,6 +327,12 @@ public sealed partial class OnlineSelectionProjectViewModel : ObservableObject
         SelectionProxyResult result;
         try
         {
+            // Keep the content authority stable across the separate renderer open. This also
+            // makes a stale source digest fail before any replacement proxy can be accepted.
+            await using var sourceLease = new FileStream(item.LocalSourcePath, FileMode.Open, FileAccess.Read, FileShare.Read, 131072, FileOptions.Asynchronous | FileOptions.SequentialScan);
+            var digest = Convert.ToHexString(await System.Security.Cryptography.SHA256.HashDataAsync(sourceLease, cancellationToken));
+            if (item.ToModel().SourceContentSha256 is string expected && !digest.Equals(expected, StringComparison.OrdinalIgnoreCase))
+                throw new InvalidDataException("送选源文件内容已变化，请重新明确导入。");
             var outputDirectory = Path.Combine(_proxyRootDirectory, Project.Id.ToString("N"));
             result = await _proxyService.GenerateAsync(item.LocalSourcePath, outputDirectory,
                 SelectionProxyOptions.OnlineDefault, cancellationToken).ConfigureAwait(true);

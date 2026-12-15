@@ -66,6 +66,7 @@ public static class SelectionOrganizeService
             ManagedExportFiles.RejectLinks(output);
             if (File.Exists(output))
             {
+                if (!(await HashAsync(item.SourcePath, ct).ConfigureAwait(false)).Equals(item.SourceSha256, StringComparison.OrdinalIgnoreCase)) throw new IOException("来源内容已变化，未接纳已有副本。");
                 if (!(await HashAsync(output, ct).ConfigureAwait(false)).Equals(item.SourceSha256, StringComparison.OrdinalIgnoreCase)) throw new IOException("目标内容已变化，未覆盖。");
             }
             else
