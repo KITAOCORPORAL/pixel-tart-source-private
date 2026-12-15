@@ -13,6 +13,11 @@ internal static class Stress
 // running either historic entry point. Every run owns a new disposable QA root.
 internal static partial class Driver
 {
+    private const int UoiIo = 6;
+
+    [System.Runtime.InteropServices.DllImport("user32.dll", EntryPoint = "GetUserObjectInformationW")]
+    private static extern bool GetDesktopInputState(nint desktopHandle, int index, out int receivesInput, int size, out int needed);
+
     static string Digest(string file) => Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(file))).ToLowerInvariant();
     public static int StressPass(string[] args)
     {
@@ -25,9 +30,11 @@ internal static partial class Driver
         if (stage is not ("fresh" or "switch" or "burst" or "clicks" or "keys" or "arrows" or "arrows-paced" or "verify1" or "verify2")) return 2;
 #endif
         desktop=GetThreadDesktop(GetCurrentThreadId());
-        var name=DesktopName(desktop); var input=OpenInputDesktop(0,false,1);
-        var allowed=input!=0 && DesktopName(input)!=name && name.StartsWith("KitaoQA_") && name==Environment.GetEnvironmentVariable("KITAO_QA_CREATED_DESKTOP");
-        if (input!=0) CloseDesktop(input);
+        var name = DesktopName(desktop);
+        var allowed = name.StartsWith("KitaoQA_", StringComparison.Ordinal)
+            && name == Environment.GetEnvironmentVariable("KITAO_QA_CREATED_DESKTOP")
+            && GetDesktopInputState(desktop, UoiIo, out var receivesInput, sizeof(int), out _)
+            && receivesInput == 0;
         if (!allowed || !File.Exists(P("isolated-test.json")) || File.Exists(P(stage+"-launch.json"))) return 4;
         var start=new ProcessStartInfo(executable){UseShellExecute=false,WorkingDirectory=Path.GetDirectoryName(executable)!};
         foreach(var k in start.Environment.Keys.Where(k=>k.StartsWith("PIXELTART_")||k.StartsWith("PIXEL_TART_")||k.StartsWith("SONY_")||k.StartsWith("KITAO_")).ToArray())start.Environment.Remove(k);
