@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Collections.Concurrent;
 using RAWSelectionAssistant.Core.Models;
 
 namespace RAWSelectionAssistant.Core.Services.OnlineSelection;
@@ -30,12 +31,14 @@ public sealed class JsonSelectionWorkspaceStore : ISelectionWorkspaceStore
         WriteIndented = true,
         PropertyNameCaseInsensitive = true
     };
-    private readonly SemaphoreSlim _gate = new(1, 1);
+    private static readonly ConcurrentDictionary<string, SemaphoreSlim> PathGates = new(StringComparer.OrdinalIgnoreCase);
+    private readonly SemaphoreSlim _gate;
 
     public JsonSelectionWorkspaceStore(string filePath)
     {
         if (string.IsNullOrWhiteSpace(filePath)) throw new ArgumentException("需要指定本地工作区文件。", nameof(filePath));
         FilePath = Path.GetFullPath(filePath);
+        _gate = PathGates.GetOrAdd(FilePath, static _ => new SemaphoreSlim(1, 1));
     }
 
     public string FilePath { get; }
@@ -46,7 +49,7 @@ public sealed class JsonSelectionWorkspaceStore : ISelectionWorkspaceStore
         try
         {
             if (!File.Exists(FilePath)) return SelectionWorkspaceSnapshot.Empty;
-            await using var stream = new FileStream(FilePath, FileMode.Open, FileAccess.Read, FileShare.Read, 32 * 1024, FileOptions.Asynchronous | FileOptions.SequentialScan);
+            await using var stream = new FileStream(FilePath, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete, 32 * 1024, FileOptions.Asynchronous | FileOptions.SequentialScan);
             var snapshot = await JsonSerializer.DeserializeAsync<SelectionWorkspaceSnapshot>(stream, SerializerOptions, cancellationToken).ConfigureAwait(false);
             if (snapshot is null || snapshot.Projects is null || snapshot.Assets is null || snapshot.Rules is null || snapshot.FinalResults is null)
                 throw new InvalidDataException("在线选片工作区数据损坏，原文件已保留且未写入。");
@@ -58,6 +61,33 @@ public sealed class JsonSelectionWorkspaceStore : ISelectionWorkspaceStore
         }
         finally { _gate.Release(); }
     }
+
+    // A reader may still hold the previous snapshot, and external scanners can briefly
+    // deny deletion on Windows. Retry only the atomic publication, never directory
+    // creation, serialization or durable staging, and leave the old file untouched.
+    private static readonly int[] PublicationRetryDelaysMs = [25, 50, 75, 100, 125, 150, 150];
+
+    private async Task PublishSnapshotAsync(string temporaryPath, CancellationToken cancellationToken)
+    {
+        for (var attempt = 0; ; attempt++)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            try
+            {
+                File.Move(temporaryPath, FilePath, overwrite: true);
+                return;
+            }
+            catch (Exception error) when (attempt < PublicationRetryDelaysMs.Length &&
+                IsRetryablePublicationFailure(error))
+            {
+                await Task.Delay(PublicationRetryDelaysMs[attempt], cancellationToken).ConfigureAwait(false);
+            }
+        }
+    }
+
+    private static bool IsRetryablePublicationFailure(Exception error) =>
+        OperatingSystem.IsWindows() && (error is IOException or UnauthorizedAccessException) &&
+        ((error.HResult & 0xFFFF) is 5 or 32 or 33);
 
     public async Task SaveAsync(SelectionWorkspaceSnapshot snapshot, CancellationToken cancellationToken = default)
     {
@@ -77,7 +107,7 @@ public sealed class JsonSelectionWorkspaceStore : ISelectionWorkspaceStore
                 stream.Flush(flushToDisk: true);
             }
             cancellationToken.ThrowIfCancellationRequested();
-            File.Move(temporaryPath, FilePath, overwrite: true);
+            await PublishSnapshotAsync(temporaryPath, cancellationToken).ConfigureAwait(false);
             ownsTemporaryFile = false;
         }
         finally
