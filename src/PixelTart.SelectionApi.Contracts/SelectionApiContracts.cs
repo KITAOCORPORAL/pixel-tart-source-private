@@ -45,7 +45,7 @@ public sealed record FinalSelectionItemResponse(Guid SelectionProjectId, Guid Im
 public sealed record FinalSelectionSnapshotResponse(Guid ProjectId, int SelectionVersion, long Revision, IReadOnlyList<FinalSelectionItemResponse> Items, DateTimeOffset ConfirmedAtUtc, bool IsLocked);
 public sealed record SelectionProgressResponse(Guid ProjectId, int Total, int Ready, int Selected, int Favorites, int Comments, DateTimeOffset? LastActivityUtc);
 public sealed record SelectionAssetPageResponse(IReadOnlyList<SelectionAssetResponse> Items, string? NextCursor, int Limit);
-public sealed record SelectionAssetResponse(Guid SelectionAssetId, Guid? SourceAssetId, string OriginalFileName, string? ThumbUrl, string? PreviewUrl, string Status, int SortOrder){ public bool Selected {get;init;} public bool Favorite {get;init;} }
+public sealed record SelectionAssetResponse(Guid SelectionAssetId, Guid? SourceAssetId, string OriginalFileName, string? ThumbUrl, string? PreviewUrl, string Status, int SortOrder){ public bool Selected {get;init;} public bool Favorite {get;init;} public string? CustomerNote {get;init;} }
 public sealed record LocalDevCreateProjectResponse(SelectionProjectResponse Project, string DevAccessToken);
 public sealed record LocalDevPublishResponse(Guid ProjectId, string PublicId, string DevAccessToken, int SelectionVersion, long Revision, bool IsLocked);
 public sealed record LocalDevPublicProjectResponse(SelectionProjectResponse Project, SelectionRuleResponse Rule, SelectionProgressResponse Progress, bool IsLocked)
@@ -91,3 +91,5 @@ public static class SelectionApiRouteNames
 // LocalDev HTTP v1 extensions; append-only contract surface for the integrated desktop/mobile slice.
 public sealed record PublishWithRuleRequest(UpsertSelectionRuleRequest Rule, DateTimeOffset? AccessExpiresAtUtc);
 public sealed record PublishedLinkResponse(Guid ProjectId,string PublicId,string ProtectedUrl,int SelectionVersion,long Revision,DateTimeOffset ExpiresAtUtc);
+
+public sealed record ReopenSelectionRequest(int ExpectedSelectionVersion, long ExpectedRevision, string OperationId);

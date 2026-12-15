@@ -26,7 +26,7 @@
         return value;
     }
     function state(message) {
-        document.querySelectorAll("input[type=checkbox]").forEach(e => e.disabled = busy || !project || project.isLocked);
+        document.querySelectorAll("input[type=checkbox], textarea, .save-note").forEach(e => e.disabled = busy || !project || project.isLocked);
         $("status").textContent = message;
         $("confirm").disabled = busy || !project || project.isLocked;
         $("count").textContent = "已选 " + items.filter(x => x.selected).length + " / " + (project?.rule.targetCount || 0) + " 张";
@@ -44,7 +44,7 @@
         }
         const result = new Map(receipt.items.map(item => [item.imageId, item]));
         items.forEach(item => item.selected = result.get(item.selectionAssetId).selected);
-        document.querySelectorAll("input[type=checkbox]").forEach(input => input.checked = result.get(input.dataset.assetId).selected);
+        document.querySelectorAll("input[type=checkbox], textarea, .save-note").forEach(input => input.checked = result.get(input.dataset.assetId).selected);
         project.project.revision = receipt.revision;
         project.isLocked = true;
         project.confirmation = receipt;
@@ -87,6 +87,31 @@
             if (!project?.isLocked) state(error.message);
         } finally { busy = false; state($("status").textContent); }
     }
+    async function comment(item, field) {
+        if (busy || project.isLocked) return;
+        busy = true; state("正在保存备注…");
+        const note = field.value.trim();
+        let operation;
+        try {
+            const storageKey = key + "/comment/" + item.selectionAssetId;
+            try { operation = JSON.parse(sessionStorage.getItem(storageKey)); } catch {}
+            if (!operation || operation.note !== note) {
+                operation = { id: operationId(), note };
+                try { sessionStorage.setItem(storageKey, JSON.stringify(operation)); } catch {}
+            }
+            const result = await api(base + "/comments/" + item.selectionAssetId, "PUT", {
+                customerNote: note, expectedSelectionVersion: project.project.selectionVersion,
+                expectedRevision: project.project.revision, operationId: operation.id
+            });
+            if (result.projectId !== project.project.id || result.selectionAssetId !== item.selectionAssetId
+                || result.selectionVersion !== project.project.selectionVersion || !Number.isSafeInteger(result.revision)
+                || result.revision < project.project.revision) throw new Error("备注回执身份无效，请刷新。");
+            item.customerNote = note; project.project.revision = result.revision;
+            try { sessionStorage.removeItem(storageKey); } catch {}
+            state("备注已保存");
+        } catch (error) { await load(); if (!project?.isLocked) state(error.message); }
+        finally { busy = false; state($("status").textContent); }
+    }
     async function load() {
         busy = true;
         state("正在读取相册…");
@@ -112,7 +137,15 @@
                 check.checked = item.selected; check.disabled = true; check.setAttribute("aria-label", "选择 " + item.originalFileName);
                 const text = document.createElement("span"); text.className = "name"; text.textContent = item.originalFileName;
                 check.onchange = () => choose(item, check);
-                label.append(check, text); card.append(img, label); $("gallery").append(card);
+                label.append(check, text); card.append(img, label);
+                img.onclick = () => { const dialog = $("photo-dialog"); $("large-photo").src = url; dialog.showModal(); };
+                if (project.rule.allowComments) {
+                    const note = document.createElement("textarea"); note.maxLength = 2000; note.value = item.customerNote || "";
+                    note.setAttribute("aria-label", "照片备注 " + item.originalFileName);
+                    const save = document.createElement("button"); save.type = "button"; save.className = "save-note";
+                    save.textContent = "保存备注"; save.onclick = () => comment(item, note); card.append(note, save);
+                }
+                $("gallery").append(card);
             }
             if (view.isLocked) applyReceipt(view.confirmation);
             else state("请勾选照片，再确认选择。");
@@ -136,6 +169,7 @@
             if (!project?.isLocked) state(error.message);
         } finally { busy = false; state($("status").textContent); }
     };
+    $("photo-dialog").onclick = event => { if (event.target === $("photo-dialog") || event.target === $("close-photo")) $("photo-dialog").close(); };
     $("refresh").onclick = () => { if (!busy) return load(); };
     if (!/^[a-f0-9]{36}$/.test(pub || "") || !token) { state("受保护链接不完整。"); $("title").textContent = "无法打开相册"; }
     else load();
