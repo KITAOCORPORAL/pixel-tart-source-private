@@ -39,7 +39,14 @@ internal static class EntrySmoke8
         {
             Check(PrintWindow(window,memory,2),"Native PrintWindow did not succeed");
             var image=System.Windows.Interop.Imaging.CreateBitmapSourceFromHBitmap(bitmap,0,System.Windows.Int32Rect.Empty,System.Windows.Media.Imaging.BitmapSizeOptions.FromEmptyOptions());
-            image.Freeze();var encoder=new System.Windows.Media.Imaging.PngBitmapEncoder();encoder.Frames.Add(System.Windows.Media.Imaging.BitmapFrame.Create(image));using(var stream=File.Create(file))encoder.Save(stream);
+            image.Freeze();
+            // Accelerated windows may acknowledge PrintWindow while returning an empty surface.
+            var pixels=new System.Windows.Media.Imaging.FormatConvertedBitmap(image,System.Windows.Media.PixelFormats.Bgra32,null,0);
+            var bytes=new byte[checked(width*height*4)];pixels.CopyPixels(bytes,width*4,0);
+            var colors=new HashSet<int>();int nonDark=0;int step=Math.Max(1,bytes.Length/4/40000);
+            for(int pixel=0;pixel<bytes.Length/4;pixel+=step){int i=pixel*4;colors.Add(bytes[i]|(bytes[i+1]<<8)|(bytes[i+2]<<16));if(bytes[i]+bytes[i+1]+bytes[i+2]>90)nonDark++;}
+            Check(colors.Count>24&&nonDark>100,"Native capture has no verifiable workbench content");
+            var encoder=new System.Windows.Media.Imaging.PngBitmapEncoder();encoder.Frames.Add(System.Windows.Media.Imaging.BitmapFrame.Create(image));using(var stream=File.Create(file))encoder.Save(stream);
             return(width,height,Hash(file));
         }
         finally{SelectObject(memory,old);DeleteObject(bitmap);DeleteDC(memory);ReleaseDC(window,dc);}
