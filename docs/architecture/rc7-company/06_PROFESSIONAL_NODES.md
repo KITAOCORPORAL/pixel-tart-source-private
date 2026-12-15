@@ -17,6 +17,12 @@
 
 同一轮还执行了 128×96 嵌入 ICC 的 TIFF16 原生细节瓦片回归。该用例重开 ACEScg 变体，验证可见页面绑定的调整前后瓦片与各自完整渲染的 RGB24 一致，并分别写出 TIFF 与 JPEG、复核尺寸。两项通过。另一次带 ICC 的 JPEG 重复了整套控件路径。早先在隔离桌面投递的鼠标消息未取得端口捕获，因此物理鼠标拖线仍待现场验收。该次未取得捕获的情况发生在鼠标输入阶段。菜单改线的六条边和历史恢复均有回执。[冻结结果及程序集身份](evidence/nodes/frozen-results.json) · [瓦片用例](../../../tests/RAWSelectionAssistant.WpfTests/Rc7LinearDetailTests.cs)
 
+### `8fab76ce` 冻结树复测
+
+使用 `8fab76ce0dab490726ebb7486934324cb5897b10` 干净冻结树重新构建 Release WPF 测试程序集，在独立非输入 Windows 桌面运行现有 `Rc7LinearGraphControlsTests`。A550 的输入 SHA-256 与上述回放相同。通过正常页面控件创建 ProPhoto D50 PV8 变体、建立六条边、用菜单将并行支路改接到源图，并通过撤销和重做复核完整图。+1 EV 时预览平均 sRGB 码值由 52.4073 升到 64.5778。简易模式显示 38 DIP 锁定专业组，切回专业及在同一测试进程从菜单保存重开后，活动变体和图路由按用例断言恢复。
+
+本次 1 项通过，耗时 18.34 秒。WPF 测试宿主私有内存峰值 1201.61 MiB，工作集高水位 1229.44 MiB，两个 2 GiB 门槛均通过，退出码 0。回执分别记录本次测试程序集及其相邻依赖的 SHA-256，以及同源码自包含 Windows x64 包的 EXE、主 DLL 与 Core SHA-256。本次回放覆盖测试宿主中的产品控件，实体指针拖线留待现场验收。[复测回执](evidence/nodes/frozen-results-8fab76ce.json)
+
 ## 当前线性节点的输入与输出
 
 每条边承载同一工作域中的扩展线性 float32 RGB。可选 sRGB D65、ProPhoto D50、ACEScg AP1 D60。文档在图边界做 Bradford 白点适应。工作域矩阵的 Y 行产生本域亮度。负值和高于参考白的 RGB 能穿过节点。蒙版、选区和强度各自形成权重。[运行时实现](../../../src/RAWSelectionAssistant.Core/Services/Projects/LinearGraphV8.cs) · [独立数值和许可证](evidence/linear/NODE_COMPARISON.md)
