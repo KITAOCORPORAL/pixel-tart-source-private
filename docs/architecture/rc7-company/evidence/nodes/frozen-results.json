@@ -1,0 +1,156 @@
+{
+  "sourceCommit": "180a6c13060473bb6b33f9f81b41b64b9f79e306",
+  "wpf": {
+    "assemblyHashes": {
+      "RAWSelectionAssistant.WpfTests.dll": "7d3d1ec5d95eccb50800c97d22e6ba6c066cf4ae33dc1d055761c7fbc81c4ce0",
+      "RAWSelectionAssistant.Core.dll": "1fd66182a1cac59e041325f1dcee21b5edab0db611e24f8e85facda368e96c8b",
+      "KitaoPhotoSelector.dll": "6245995a8b979ae8e6d4be4034d8dfca1ec050d3d043b7efc80cacc71d97089c"
+    },
+    "scope": "Release WPF test-host window with production controls",
+    "outcomes": [
+      {
+        "name": "LocalExposureHasDifferentBeforeAndAfterInPhotoPageTilesAfterReopening",
+        "outcome": "Passed",
+        "duration": "00:00:03.6782183"
+      },
+      {
+        "name": "PhotographerCanCreateParallelLinearGraphAndRecoverItFromLockedGroup",
+        "outcome": "Passed",
+        "duration": "00:00:24.0867473"
+      }
+    ],
+    "receipt": {
+      "frontend": "WPF product page hosted in test window",
+      "sourceSha256": "5F1F9B5B7899D983042CA038E7718B4EF6BB9D0F54CE05C15B66BF86316C02DD",
+      "WorkingSpace": "LinearProPhotoD50V2",
+      "ProcessingVersion": 8,
+      "interaction": "WPF automation peers",
+      "groupDips": 38,
+      "meanSrgbCodeBefore": 52.40726628397376,
+      "meanSrgbCodeAfter": 64.57782958450484,
+      "branchExposureEv": 1,
+      "connectedSourceMenu": true,
+      "undoRedo": true,
+      "sessionReload": true,
+      "route": {
+        "Version": 2,
+        "Positions": [
+          {
+            "NodeId": "00000000-0000-0000-0000-000000000000",
+            "X": 24,
+            "Y": 64
+          },
+          {
+            "NodeId": "91288d28-6f7f-42ff-9fb0-78db61439c32",
+            "X": 174,
+            "Y": 64
+          },
+          {
+            "NodeId": "923570cd-2ccc-4b13-9790-8b5a7c93de0e",
+            "X": 324,
+            "Y": 64
+          },
+          {
+            "NodeId": "ffffffff-ffff-ffff-ffff-ffffffffffff",
+            "X": 774,
+            "Y": 64
+          },
+          {
+            "NodeId": "970dd185-57b6-4838-9062-088949ad96fa",
+            "X": 324,
+            "Y": 174
+          },
+          {
+            "NodeId": "1db6f349-8ae4-4186-b106-dc9ed1bb7297",
+            "X": 484,
+            "Y": 116
+          }
+        ],
+        "Edges": [
+          {
+            "From": "00000000-0000-0000-0000-000000000000",
+            "Output": "rgb",
+            "To": "91288d28-6f7f-42ff-9fb0-78db61439c32",
+            "Input": "rgb"
+          },
+          {
+            "From": "91288d28-6f7f-42ff-9fb0-78db61439c32",
+            "Output": "rgb",
+            "To": "923570cd-2ccc-4b13-9790-8b5a7c93de0e",
+            "Input": "rgb"
+          },
+          {
+            "From": "923570cd-2ccc-4b13-9790-8b5a7c93de0e",
+            "Output": "rgb",
+            "To": "1db6f349-8ae4-4186-b106-dc9ed1bb7297",
+            "Input": "base"
+          },
+          {
+            "From": "970dd185-57b6-4838-9062-088949ad96fa",
+            "Output": "rgb",
+            "To": "1db6f349-8ae4-4186-b106-dc9ed1bb7297",
+            "Input": "layer"
+          },
+          {
+            "From": "1db6f349-8ae4-4186-b106-dc9ed1bb7297",
+            "Output": "rgb",
+            "To": "ffffffff-ffff-ffff-ffff-ffffffffffff",
+            "Input": "rgb"
+          },
+          {
+            "From": "00000000-0000-0000-0000-000000000000",
+            "Output": "rgb",
+            "To": "970dd185-57b6-4838-9062-088949ad96fa",
+            "Input": "rgb"
+          }
+        ],
+        "GroupEnabled": true,
+        "GroupAmount": 1,
+        "HasMix": true
+      },
+      "stableAfterSwitch": true
+    }
+  },
+  "fullResolutionRegion": {
+    "scope": "Independent CPU region probe using published product components and saved WPF recipe",
+    "componentHashes": {
+      "RAWSelectionAssistant.Core.dll": "78d6acdc444e6ee753289a91f3a56513ab20a6001c5351ce3fa5f78df12b7ce9",
+      "raw_r.dll": "f500c0732feb21b188d5b52cea05fd824d5b3c8016eb2ca68d8312acc9f914b9",
+      "lcms2.dll": "87bf94f27f345384420383f247178f825c0101928fedd3a4887ff60e9d4a76eb",
+      "Sdcb.LibRaw.dll": "6df698647c79df05e754072ed393a02315d780af7287c455d765a767df93d4a3",
+      "MetadataExtractor.dll": "2d4d43f4f10b0655fafc3a145dbd4dcc79d81459335bb4d8a324ce2aed2f9ec8",
+      "XmpCore.dll": "e88feb22528a78b294b6cfd9390b8ce8a5b27db025ff976799df2322bde51b58"
+    },
+    "measurement": {
+      "width": 4608,
+      "height": 3072,
+      "x": 2048,
+      "y": 1280,
+      "cropWidth": 512,
+      "cropHeight": 512,
+      "nativePixelScale": 1,
+      "rows": [
+        {
+          "name": "detail-before-100pct",
+          "meanSrgbCode": 79.01829783121745,
+          "pixelSha256": "AE15D817D9AB77FBF37903F1F29541A060185100FEC9A65095CB3F8EC33471AD"
+        },
+        {
+          "name": "detail-after-100pct",
+          "meanSrgbCode": 96.09458287556966,
+          "pixelSha256": "201518EC7284ECC20DCB0A16CE8BF8172694E7B9FC5A24227BB39392843EB4DE"
+        }
+      ]
+    },
+    "guard": {
+      "limitBytes": 2147483648,
+      "samples": 179,
+      "peakPrivate": 436408320,
+      "peakWorkingSet": 466800640,
+      "exitCode": 0,
+      "stop": null
+    },
+    "imagesVerifiedByIndependentPngDecode": true,
+    "localComparisonFile": "comparison-100pct.png"
+  }
+}
