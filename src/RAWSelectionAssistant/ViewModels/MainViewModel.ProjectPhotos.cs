@@ -50,6 +50,18 @@ public sealed partial class MainViewModel
         WorkCalendarPage_AssetLibraryRequested(this,new(null,project));
     }
 
+    internal async Task SendStudioOutputsAsync()
+    {
+        try
+        {
+            var project=ReferenceColorPage.WorkflowProjectId;
+            var paths=await ReferenceColorPage.VerifiedOutputsAsync();
+            if (project==ReferenceColorPage.WorkflowProjectId && IsReferenceColorPage)AcceptCompressionBatch(project,paths);
+        }
+        catch(Exception ex) when(ex is IOException or InvalidOperationException or InvalidDataException or UnauthorizedAccessException or ArgumentException or NotSupportedException or System.Text.Json.JsonException)
+        { _dialogService.ShowInfo(ex.Message); }
+    }
+
     private void AcceptCompressionBatch(Guid? project,IReadOnlyList<string> paths)
     {
         if (IsBusy || BatchCompressionPage is null) throw new InvalidOperationException("请等待当前任务完成。");

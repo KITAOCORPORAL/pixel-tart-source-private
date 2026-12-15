@@ -35,6 +35,10 @@ public partial class PhotoGradePageView
                 var photos=new MenuItem{Header="浏览当前摄影项目的素材"}; photos.Click+=(_,_)=>main.ShowProjectPhotos(); imports.Items.Add(photos);
                 imports.Items.Add(new MenuItem { Header="从当前归片索引打开", Command=main.EditIndexedProjectCommand });
                 imports.Items.Add(new MenuItem { Header="项目目录与模板…", Command=main.ChooseProjectFolderCommand });
+                var retry=new MenuItem{Header="重试登记所选成片",IsEnabled=!studio.IsExporting};
+                retry.Click+=async (_,_)=> await studio.RegisterOutputsAsync(studio.SelectedTargets.ToArray()); imports.Items.Add(retry);
+                var deliver=new MenuItem{Header="最近导出的所选成片 → 压缩与交付…"};
+                deliver.Click+=async (_,_)=> await main.SendStudioOutputsAsync(); imports.Items.Add(deliver);
             }
             var confirmed = new MenuItem { Header="选择已同步的客户照片" };
             confirmed.Click += async (_,_)=> await studio.SelectConfirmedPhotosAsync(); imports.Items.Add(confirmed);

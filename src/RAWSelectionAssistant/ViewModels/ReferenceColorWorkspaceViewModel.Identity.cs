@@ -92,8 +92,15 @@ public sealed partial class ReferenceColorWorkspaceViewModel
                         "Legacy",Path.GetDirectoryName(repository.DatabasePath)!,repository.DatabasePath,DateTimeOffset.UnixEpoch,DateTimeOffset.UnixEpoch,"","","Reference");
                 var result = await new AssetLibraryIdentityResolver(library, repository).ResolveAsync(new(libraryId, assetId, target.SourceHash), token);
                 if (result.Status != AssetResolutionStatus.Available) { target.Error = result.Message ?? result.Status.ToString(); return false; }
+                if (result.ActualContentHash is not {Length:64} verified || result.ResolvedPath is null ||
+                    result.AssetId != assetId || result.LibraryId != libraryId || target.LibraryId!=libraryId || target.AssetId!=assetId ||
+                    (target.SourceHash is not null && !string.Equals(target.SourceHash.Trim(),verified,StringComparison.OrdinalIgnoreCase)))
+                { target.Error="素材身份在核验期间发生变化"; return false; }
                 if (!string.Equals(Path.GetFullPath(target.Path), result.ResolvedPath, StringComparison.OrdinalIgnoreCase))
-                { target.Path = result.ResolvedPath!; target.RawMaster = null; target.SourceThumbnail = null; target.Thumbnail = null; }
+                { target.Path = result.ResolvedPath; target.LinearRawMaster=null;target.RawMaster = null; target.SourceThumbnail = null; target.Thumbnail = null; }
+                // The resolver already streamed this exact library object; a second immediate full read adds no identity evidence.
+                target.ObservedSourceHash=verified.ToLowerInvariant();
+                return true;
             }
             catch (Exception error) when (error is IOException or UnauthorizedAccessException or InvalidDataException)
             { target.Error = "素材库离线或身份清单无效"; return false; }

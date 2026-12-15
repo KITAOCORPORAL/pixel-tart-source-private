@@ -57,7 +57,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel
             if (!await LoadTargetAsync(active.Path,active.AssetId,active.LibraryId,active.SourceHash)) throw new IOException(StatusText);
             if (!current() || !ReferenceEquals(active,ActiveTarget) || !SelectedTargets.ToHashSet().SetEquals(staged))
                 throw new InvalidOperationException("照片选择已改变，未送选。");
-            _ = LoadProjectThumbnailsAsync(staged.Where(x=>!ReferenceEquals(x,active)).ToArray());
+            ProjectThumbnailWork = LoadProjectThumbnailsAsync(staged.Where(x=>!ReferenceEquals(x,active)).ToArray());
         }
         finally { _acceptingProjectPhotos=false; }
     }
@@ -76,6 +76,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel
         finally { _refreshingFilmstrip=false; RefreshFilmstrip(); }
     }
 
+    internal Task ProjectThumbnailWork { get; private set; } = Task.CompletedTask;
     private CancellationTokenSource? _projectThumbnails;
     private async Task LoadProjectThumbnailsAsync(ReferenceTargetItem[] items)
     {
@@ -109,7 +110,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel
             var existing=Targets.ToDictionary(t=>t.Path,StringComparer.OrdinalIgnoreCase);
             var items=files.Select(p=>existing.GetValueOrDefault(p)??new ReferenceTargetItem(p)).ToArray();
             SelectProjectBatch(items);
-            if (await LoadTargetAsync(items[0].Path)) _ = LoadProjectThumbnailsAsync(items[1..]);
+            if (await LoadTargetAsync(items[0].Path)) ProjectThumbnailWork = LoadProjectThumbnailsAsync(items[1..]);
         }
         catch(Exception ex) when (ex is IOException or InvalidOperationException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
         { StatusText="文件夹导入未完成。"+ex.Message;_dialogs.ShowError(StatusText); }

@@ -45,12 +45,12 @@ public sealed class Rc8ProjectPhotoWpfTests
                 var subset=batch with { Photos=[batch.Photos[2]],CurrentAssetId=selected[2].AssetId };
                 await vm.OpenProjectPhotosAsync(subset,()=>true);
                 Assert.AreEqual(selected[2].AssetId,vm.SelectedTargets.Single().AssetId);Assert.HasCount(3,vm.Targets);
-                await vm.FlushMetadataAsync();
+                await vm.ProjectThumbnailWork;await vm.FlushMetadataAsync();
             }
             using var reopened=Open();await reopened.OpenProjectPhotosAsync(batch,()=>true);
             Assert.IsNotNull(changed);Assert.AreEqual(changed,reopened.ActiveTarget?.ActiveEditVersionId);
             Assert.AreEqual(selected[1].AssetId,reopened.ActiveTarget?.AssetId);
-            await reopened.FlushMetadataAsync();
+            await reopened.ProjectThumbnailWork;await reopened.FlushMetadataAsync();
         }
         finally { Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();root.Delete(true); }
     });

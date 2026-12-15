@@ -20,6 +20,41 @@ public static class ExportRecovery
         async Task Visit(string directory){ManagedExportFiles.RejectLinks(directory);foreach(var file in Directory.EnumerateFiles(directory)){if(!file.EndsWith(".kitao-export.pending.json",StringComparison.OrdinalIgnoreCase)&&Path.GetFileName(file)!="task.json")continue;ManagedExportFiles.RejectLinks(file);if(Path.GetFileName(file)=="task.json" && Path.GetFileName(Path.GetDirectoryName(Path.GetDirectoryName(file)))!=".kitao-export-tasks")continue;var value=await ReadAsync(file,token);if(value.ManagedTaskId is not null)ManagedExportFiles.Validate(value,value.OutputPath);if(value.CompletionState is not ("Completed" or "Cancelled"))results[value.ExportId]=value;}foreach(var child in Directory.EnumerateDirectories(directory)){token.ThrowIfCancellationRequested();await Visit(child);}}
         if(Directory.Exists(root))await Visit(Path.GetFullPath(root));return results.Values.ToArray();
     }
+    // A quick export can only own siblings in this exact directory. Never traverse unrelated project folders.
+    public static async Task<IReadOnlyDictionary<string,StudioExportReceipt>> PendingForBatchAsync(IEnumerable<string> outputs,CancellationToken token)
+    {
+        var paths=outputs.Select(Path.GetFullPath).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var results=new Dictionary<string,StudioExportReceipt>(StringComparer.OrdinalIgnoreCase);
+        async Task Inspect(string path,string? expected)
+        {
+            token.ThrowIfCancellationRequested();
+            ManagedExportFiles.RejectLinks(path);
+            var receipt=await ReadAsync(path,token).ConfigureAwait(false);
+            if(expected is not null && !string.Equals(expected,receipt.OutputPath,StringComparison.OrdinalIgnoreCase)) throw new InvalidDataException("待恢复清单路径冲突。");
+            if(receipt.CompletionState is "Completed" or "Cancelled" || !paths.Contains(receipt.OutputPath))return;
+            if(receipt.ManagedTaskId is not null)ManagedExportFiles.Validate(receipt,receipt.OutputPath);
+            if(results.TryGetValue(receipt.OutputPath,out var previous) && previous.ExportId!=receipt.ExportId) throw new IOException("多个未完成任务指向同一成片。");
+            results.TryAdd(receipt.OutputPath,receipt);
+        }
+        foreach(var output in paths)
+        {
+            token.ThrowIfCancellationRequested();
+            var file=output+".kitao-export.pending.json";
+            if(File.Exists(file))await Inspect(file,output).ConfigureAwait(false);
+        }
+        foreach(var root in paths.Select(x=>Path.Combine(Path.GetDirectoryName(x)!,".kitao-export-tasks")).Distinct(StringComparer.OrdinalIgnoreCase))
+        {
+            if(!Directory.Exists(root))continue;
+            ManagedExportFiles.RejectLinks(root);
+            foreach(var dir in Directory.EnumerateDirectories(root))
+            {
+                token.ThrowIfCancellationRequested();
+                var path=Path.Combine(dir,"task.json");
+                if(Guid.TryParseExact(Path.GetFileName(dir),"N",out _) && File.Exists(path))await Inspect(path,null).ConfigureAwait(false);
+            }
+        }
+        return results;
+    }
     public static async Task<string> HashAsync(string path,CancellationToken token=default)
     {await using var stream=new FileStream(path,FileMode.Open,FileAccess.Read,FileShare.Read);return Convert.ToHexString(await SHA256.HashDataAsync(stream,token));}
     public static async Task<ExportRecoveryResult> RecoverAsync(string output,Guid versionId,string? sourceHash,CancellationToken token=default)

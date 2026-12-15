@@ -708,12 +708,21 @@ public sealed partial class ReferenceColorWorkspaceViewModel : ObservableObject,
                 item.Status = ReferenceTargetStatus.Pending;
                 return;
             }
-            await Task.Run(() =>
+            var path = item.Path;
+            var thumbnail = await Task.Run(() =>
             {
+                using var input = new FileStream(path,FileMode.Open,FileAccess.Read,FileShare.Read|FileShare.Delete);
                 var decoded = new BitmapImage();
-                decoded.BeginInit(); decoded.CacheOption = BitmapCacheOption.OnLoad; decoded.DecodePixelWidth = 320; decoded.UriSource = new Uri(item.Path); decoded.EndInit(); decoded.Freeze();
-                item.SourceThumbnail = decoded; item.Thumbnail = decoded; item.PixelWidth = decoded.PixelWidth; item.PixelHeight = decoded.PixelHeight; item.Status = ReferenceTargetStatus.Pending;
+                decoded.BeginInit(); decoded.CacheOption = BitmapCacheOption.OnLoad; decoded.DecodePixelWidth = 320; decoded.StreamSource = input; decoded.EndInit(); decoded.Freeze();
+                return decoded;
             }, token);
+            if (_disposed || token.IsCancellationRequested || item.Path != path) return;
+            item.SourceThumbnail = thumbnail; item.Thumbnail = thumbnail;
+            if (!ReferenceEquals(item, ActiveTarget))
+            {
+                item.PixelWidth = thumbnail.PixelWidth; item.PixelHeight = thumbnail.PixelHeight;
+                if (item.Status != ReferenceTargetStatus.Exported) item.Status = ReferenceTargetStatus.Pending;
+            }
             ScheduleTargetThumbnail(item);
         }
         catch (OperationCanceledException) { }
@@ -895,6 +904,8 @@ public sealed partial class ReferenceColorWorkspaceViewModel : ObservableObject,
         if (confirmed is not null && !await ValidateConfirmedExportAsync(items, confirmed, confirmedAlbum)) return;
         if (confirmed is not null && (IsLoading || IsExporting || IsInstantGenerating))
         { RejectCustomerExport("暗室正在处理其他操作，请完成后重新导出客户所选照片。"); return; }
+        var exportProject=WorkflowProjectId;
+        if(retryDirectory is null)_exportNames=OutputNames(items,format);
         _lastCustomerExport = confirmed;
         _lastCustomerExportAlbum = confirmedAlbum;
         _lastExportDirectory = directory;
@@ -904,20 +915,24 @@ public sealed partial class ReferenceColorWorkspaceViewModel : ObservableObject,
         var failed = new List<string>();
         try
         {
+            var pending=await Task.Run(()=>ExportRecovery.PendingForBatchAsync(frozen.Select(x=>Path.Combine(directory,_exportNames[x.Item.Id])),_exportCancellation.Token),_exportCancellation.Token);
             foreach (var frozenItem in frozen)
             {
                 var item = frozenItem.Item; _exportCancellation.Token.ThrowIfCancellationRequested(); item.Status = ReferenceTargetStatus.Processing; ExportStatus = $"{ExportCompleted} / {ExportTotal} · {item.FileName}";
                 var fingerprint = confirmed is null ? ProcessingFingerprint(frozenItem.Look,frozenItem.Stack,frozenItem.Film,frozenItem.RawDefinition) : ConfirmedFingerprint(confirmed[item.Id].Version);
                 var isRaw = RawMatchTiff16ProductPipeline.IsRaw(item.Path);
-                var output = Path.Combine(directory, Path.GetFileNameWithoutExtension(item.FileName) + ("_仿色" + StudioQuickExport.Extension(item.Path,format))); var temp = Path.Combine(directory,".kitao-stage-"+Guid.NewGuid().ToString("N")+".tmp");
+                var output = Path.Combine(directory,_exportNames[item.Id]); var temp = Path.Combine(directory,".kitao-stage-"+Guid.NewGuid().ToString("N")+".tmp");
                 try
                 {
-                    var pendingReceipt=(await ExportRecovery.FindRecoverableAsync(directory,_exportCancellation.Token)).FirstOrDefault(x=>string.Equals(x.OutputPath,Path.GetFullPath(output),StringComparison.OrdinalIgnoreCase));
+                    var pendingReceipt=pending.GetValueOrDefault(Path.GetFullPath(output));
                     if(File.Exists(output)||pendingReceipt is not null)
                     {
-                        if(pendingReceipt?.RecipeSnapshot?.AdjustmentFingerprint!=fingerprint)throw new IOException("调整参数已变化，不能恢复旧成片清单。");
+                        if(pendingReceipt is null || pendingReceipt.RecipeSnapshot?.AdjustmentFingerprint!=fingerprint ||
+                            pendingReceipt.LibraryId!=frozenItem.LibraryId || pendingReceipt.AssetId!=frozenItem.AssetId ||
+                            pendingReceipt.ExportProjectId!=exportProject || pendingReceipt.ConfirmedAlbumId!=confirmedAlbum ||
+                            (pendingReceipt.StudioTargetId is Guid owner && owner!=item.Id))throw new IOException("调整参数已变化，不能恢复旧成片清单。");
                         var recovery=await ExportRecovery.RecoverAsync(output,frozenItem.VersionId,frozenItem.SourceHash,_exportCancellation.Token);
-                        if(recovery.State=="Completed"){item.OutputPath=output;item.ExportStatus=ReferenceExportStatus.Succeeded;item.Status=ReferenceTargetStatus.Exported;ExportCompleted++;continue;}
+                        if(recovery.State=="Completed"){item.LastExportId=pendingReceipt.ExportId;item.LastExportVersion=frozenItem.VersionId;item.OutputPath=output;item.ExportStatus=ReferenceExportStatus.Succeeded;item.Status=ReferenceTargetStatus.Exported;ExportCompleted++;continue;}
                         throw new IOException("输出/清单冲突："+recovery.Error);
                     }
                     if (!await ValidateTargetIdentityAsync(item, _exportCancellation.Token)) throw new IOException(item.Error);
@@ -959,8 +974,9 @@ public sealed partial class ReferenceColorWorkspaceViewModel : ObservableObject,
                     }
                     var encoded=frozenItem.RawDefinition is null ? StudioQuickExport.ReadEncodedInfo(temp) : ((int PixelWidth,int PixelHeight,int BitsPerPixel)?)null;
                     var actual=frozenItem.RawDefinition is null?null:item.LastProfessionalOutput;
-                    var versionId = frozenItem.VersionId;
-                    await StudioExportReceiptStore.CommitOutputAsync(temp,output,new(Guid.NewGuid(),frozenItem.LibraryId,frozenItem.AssetId,frozenItem.SourceHash,versionId,frozenItem.ProcessingVersion,format.ToString(),output,"",DateTimeOffset.UtcNow, new ExportRecipeSnapshot(1,Path.GetExtension(output),actual?.BitDepth ?? (encoded!.Value.BitsPerPixel>32?16:8),"Original",actual?.Width ?? encoded!.Value.PixelWidth,actual?.Height ?? encoded!.Value.PixelHeight,null,Path.GetExtension(output)==".jpg"?95:null,Path.GetExtension(output)==".tif"?(isRaw?"None":"Zip"):actual is not null && Path.GetExtension(output)==".jpg"?"JPEG 4:4:4":"Codec default",frozenItem.RawDefinition?.ColorState?.Output.Label??"sRGB",(isRaw && Path.GetExtension(output)==".tif" ? "TIFF source orientation preserved; other metadata discarded" : "Orientation normalized; source metadata discarded"),"Not applied",AdjustmentFingerprint:fingerprint,RawDefinition:frozenItem.RawDefinition,RawInput:frozenItem.RawInput,OutputValidation:actual is null?null:System.Text.Json.JsonSerializer.Serialize(actual))){StudioTargetId=confirmed is null?null:item.Id},_exportCancellation.Token);
+                    var versionId = frozenItem.VersionId;var exportId=Guid.NewGuid();
+                    await StudioExportReceiptStore.CommitOutputAsync(temp,output,new(exportId,frozenItem.LibraryId,frozenItem.AssetId,frozenItem.SourceHash,versionId,frozenItem.ProcessingVersion,format.ToString(),output,"",DateTimeOffset.UtcNow, new ExportRecipeSnapshot(1,Path.GetExtension(output),actual?.BitDepth ?? (encoded!.Value.BitsPerPixel>32?16:8),"Original",actual?.Width ?? encoded!.Value.PixelWidth,actual?.Height ?? encoded!.Value.PixelHeight,null,Path.GetExtension(output)==".jpg"?95:null,Path.GetExtension(output)==".tif"?(isRaw?"None":"Zip"):actual is not null && Path.GetExtension(output)==".jpg"?"JPEG 4:4:4":"Codec default",frozenItem.RawDefinition?.ColorState?.Output.Label??"sRGB",(isRaw && Path.GetExtension(output)==".tif" ? "TIFF source orientation preserved; other metadata discarded" : "Orientation normalized; source metadata discarded"),"Not applied",AdjustmentFingerprint:fingerprint,RawDefinition:frozenItem.RawDefinition,RawInput:frozenItem.RawInput,OutputValidation:actual is null?null:System.Text.Json.JsonSerializer.Serialize(actual))){StudioTargetId=item.Id,ExportProjectId=exportProject,ConfirmedAlbumId=confirmedAlbum},_exportCancellation.Token);
+                    item.LastExportId=exportId;item.LastExportVersion=versionId;
                     item.OutputPath = output; item.ExportStatus = ReferenceExportStatus.Succeeded; item.Status = ReferenceTargetStatus.Exported;
                 }
                 catch (OperationCanceledException) { TryDelete(temp); item.ExportStatus = ReferenceExportStatus.Cancelled; item.Status = ReferenceTargetStatus.Pending; throw; }
@@ -970,13 +986,16 @@ public sealed partial class ReferenceColorWorkspaceViewModel : ObservableObject,
             }
             ExportFailureSummary = failed.Count == 0 ? "" : StudioLocalizationService.Current.Format("ExportFailures", failed.Count, string.Join(", ", frozen.Where(entry => entry.Item.ExportStatus is ReferenceExportStatus.Failed or ReferenceExportStatus.Partial).Select(entry => entry.Item.FileName + " (" + StudioLocalizationService.Current[entry.Item.Error ?? ""] + ")")));
             SetStatus("ExportFinished", ExportCompleted - failed.Count, failed.Count);
+            if(exportProject==WorkflowProjectId)await RegisterOutputsAsync(items,_exportCancellation.Token);
         }
+        catch(Exception error) when(error is IOException or UnauthorizedAccessException or InvalidDataException or ArgumentException or System.Text.Json.JsonException)
+        { StatusText="无法核验此批导出任务，已有文件保持不变。"+error.Message; }
         catch (OperationCanceledException) { SetExportStatus("ExportStopped", ExportCompleted, ExportTotal); StatusText = "已停止导出；已完成文件保留，未完成文件已清理。"; }
         finally { _exportCancellation.Dispose(); _exportCancellation = null; RaiseExportCommands(); }
     }
     private async Task RetryFailedExportsAsync()
     {
-        var failed = Targets.Where(item => item.ExportStatus is ReferenceExportStatus.Failed or ReferenceExportStatus.Partial).ToArray();
+        var failed = Targets.Where(item => _exportNames.ContainsKey(item.Id) && item.ExportStatus is ReferenceExportStatus.Failed or ReferenceExportStatus.Partial).ToArray();
         if (failed.Length == 0 || string.IsNullOrWhiteSpace(_lastExportDirectory)) return;
         if (_lastCustomerExport is not null) failed = failed.Where(t => _lastCustomerExport.ContainsKey(t.Id)).ToArray();
         await ExportAsync(failed, _lastExportDirectory, _lastCustomerExport, _lastCustomerExportAlbum);
@@ -1132,6 +1151,8 @@ public sealed class ReferenceTargetItem : ObservableObject
     public ColorAdjustmentStack? ColorAdjustmentStackSnapshot { get => _colorAdjustmentStackSnapshot; set => SetProperty(ref _colorAdjustmentStackSnapshot, value); }
     public ColorStudioMatchEngine EngineSnapshot { get => _engineSnapshot; set => SetProperty(ref _engineSnapshot, value); }
     public MatchV4ExecutionMode ExecutionModeSnapshot { get => _executionModeSnapshot; set => SetProperty(ref _executionModeSnapshot, value); }
+    public Guid? LastExportVersion { get; internal set; }
+    public Guid? LastExportId { get; internal set; }
     public string? OutputPath { get; set; }
     /// <summary>Session-owned RAW master shared by thumbnail, preview, Match and TIFF export.</summary>
     public ProfessionalOutputInspection? LastProfessionalOutput {get;set;}

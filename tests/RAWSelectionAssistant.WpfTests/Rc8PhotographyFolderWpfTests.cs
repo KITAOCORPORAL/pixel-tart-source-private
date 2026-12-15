@@ -27,7 +27,7 @@ public sealed class Rc8PhotographyFolderWpfTests
             Assert.AreEqual(2, list.Items.Count);
             ((TextBox)view.FindName("Search")).Text="02";
             Assert.AreEqual(1, list.Items.Count); Assert.AreEqual("造型 02", list.Items[0]);
-            Assert.AreEqual(0, root.GetFiles().Length);
+            Assert.IsEmpty(root.GetFiles());
             if (Environment.GetEnvironmentVariable("KITAO_RC8_PICKER_IMAGE") is { Length: >0 } path)
             {
                 view.UpdateLayout(); var grid = (FrameworkElement)view.Content;
