@@ -43,7 +43,7 @@ public sealed class Rc7LinearGraphControlsTests
             using var stream=File.Create(photo);
             writer.Save(stream);
         }
-        using var vm = new ReferenceColorWorkspaceViewModel(new Dialogs(photo));
+        using var vm = new ReferenceColorWorkspaceViewModel(new Dialogs(photo,Path.Combine(root,"candidate.ptstudio.json")));
         var page = new PhotoGradePageView { DataContext = vm };
         var window = new Window { Content = page, Width = 1550, Height = 920, ShowInTaskbar = false, ShowActivated = false };
         window.Show();
@@ -54,8 +54,7 @@ public sealed class Rc7LinearGraphControlsTests
             await Press(fileButton);
             var files = Menu(fileButton);
             var import = files.Items.OfType<MenuItem>().Single(x => Equals(x.Header,"导入照片…"));
-            var importPeer = new MenuItemAutomationPeer(import);
-            ((IInvokeProvider)importPeer.GetPattern(PatternInterface.Invoke)!).Invoke();
+            Invoke(import);
             await Until(() => vm.ActiveTarget?.Path == photo && !vm.IsLoading, () => "Import: " + vm.StatusText+" / "+vm.FailedTarget?.Error);
             files.IsOpen=false;
             var originalId = vm.ActiveTarget!.ActiveEditVersionId;
@@ -63,8 +62,7 @@ public sealed class Rc7LinearGraphControlsTests
             await Press(more);
             var editMenu=Menu(more);
             var open=editMenu.Items.OfType<MenuItem>().Single(x=>Equals(x.Header,"新建线性变体 · PV8…"));
-            var openPeer=new MenuItemAutomationPeer(open);
-            ((IInvokeProvider)openPeer.GetPattern(PatternInterface.Invoke)!).Invoke();
+            Invoke(open);
             await Until(()=>window.OwnedWindows.Cast<Window>().Any(x=>x.IsVisible),()=>"Color dialog did not open");
             var dialog=window.OwnedWindows.Cast<Window>().Single(x=>x.IsVisible);
             await Press(Find<Button>(dialog).Single(x=>x.Name=="CreateLinearGraphVariant"));
@@ -99,7 +97,27 @@ public sealed class Rc7LinearGraphControlsTests
             Assert.IsTrue(surface.IsVisible);
             Assert.IsTrue(route.Edges.Any(e=>e.To==mix && e.Input=="base"));
             Assert.AreEqual(6,route.Edges.Count);
+            await vm.RawLocalPreviewWork;
+            var before=DisplayMean(vm.Editor.MatchedImage!);
+            var exposure=Find<Slider>(page).Single(x=>x.IsVisible && System.Windows.Automation.AutomationProperties.GetAutomationId(x)=="CompactStudioSlider-BasicTone-exposure");
+            var exposureControl=(IRangeValueProvider)new SliderAutomationPeer(exposure).GetPattern(PatternInterface.RangeValue)!;
+            exposureControl.SetValue(1);
+            await vm.RawLocalPreviewWork;
+            Assert.AreEqual(1d,vm.Editor.AdjustmentNodes.Single(x=>x.Id==branch).NumericParameters["exposure"]);
+            var after=DisplayMean(vm.Editor.MatchedImage!);
+            Assert.IsGreaterThan(before+1,after,"A positive EV in the half-strength branch must brighten the rendered photo.");
+            var routeBeforeRewire=JsonSerializer.Serialize(vm.Editor.GraphView);
+            var connect=(Button)page.FindName("R7ConnectInput");
+            await Press(connect);
+            var chooseParent=Menu(connect);
+            var sourceItem=chooseParent.Items.OfType<MenuItem>().Single(x=>Equals(x.Header,"源图"));
+            Invoke(sourceItem);
+            await Until(()=>vm.Editor.GraphView.Edges.Any(e=>e.To==branch&&e.From==StudioNodeGraph.Source),()=>vm.Editor.StatusText);
             var serialized=JsonSerializer.Serialize(vm.Editor.GraphView);
+            await Press((Button)page.FindName("PhotoUndo"));
+            Assert.AreEqual(routeBeforeRewire,JsonSerializer.Serialize(vm.Editor.GraphView),"Undo connection");
+            await Press((Button)page.FindName("PhotoRedo"));
+            Assert.AreEqual(serialized,JsonSerializer.Serialize(vm.Editor.GraphView),"Redo connection");
             Capture(page,root,"professional");
             await Press((Button)page.FindName("R53SimpleMode"));
             var group=Find<TextBlock>(page).Single(x=>x.IsVisible&&x.Text=="▣ 专业组 🔒");
@@ -112,7 +130,17 @@ public sealed class Rc7LinearGraphControlsTests
             Assert.AreEqual(serialized,JsonSerializer.Serialize(vm.Editor.GraphView));
             Assert.IsTrue(surface.IsVisible);
             Assert.AreEqual(8,vm.Editor.AdjustmentStack.ProcessingVersion);
-            File.WriteAllText(Path.Combine(root,"receipt.json"),JsonSerializer.Serialize(new{frontend="WPF product page hosted in test window",sourceSha256=Convert.ToHexString(HashFile(photo)),vm.Editor.AdjustmentStack.WorkingSpace,vm.Editor.AdjustmentStack.ProcessingVersion,interaction="WPF automation peers",groupDips,route=vm.Editor.GraphView,stableAfterSwitch=true}));
+            await Press(fileButton);
+            Invoke(Menu(fileButton).Items.OfType<MenuItem>().Single(x=>Equals(x.Header,"保存项目 / 重试保存")));
+            await Until(()=>vm.SessionPath!=null && File.Exists(vm.SessionPath),()=>vm.StatusText);
+            var savedId=vm.ActiveTarget.ActiveEditVersionId;
+            var priorTarget=vm.ActiveTarget;
+            await Press(fileButton);
+            Invoke(Menu(fileButton).Items.OfType<MenuItem>().Single(x=>Equals(x.Header,"打开项目…")));
+            await Until(()=>vm.ActiveTarget!=null && !ReferenceEquals(vm.ActiveTarget,priorTarget) && !vm.IsLoading,()=>vm.StatusText);
+            Assert.AreEqual(savedId,vm.ActiveTarget!.ActiveEditVersionId);
+            Assert.AreEqual(serialized,JsonSerializer.Serialize(vm.Editor.GraphView),"Reload connection");
+            File.WriteAllText(Path.Combine(root,"receipt.json"),JsonSerializer.Serialize(new{frontend="WPF product page hosted in test window",sourceSha256=Convert.ToHexString(HashFile(photo)),vm.Editor.AdjustmentStack.WorkingSpace,vm.Editor.AdjustmentStack.ProcessingVersion,interaction="WPF automation peers",groupDips,meanSrgbCodeBefore=before,meanSrgbCodeAfter=after,branchExposureEv=1,connectedSourceMenu=true,undoRedo=true,sessionReload=true,route=vm.Editor.GraphView,stableAfterSwitch=true}));
         }
         finally { foreach(Window child in window.OwnedWindows.Cast<Window>().ToArray()) child.Close(); window.Close(); page.DataContext=null; }
     });
@@ -125,8 +153,15 @@ public sealed class Rc7LinearGraphControlsTests
     }
     static ContextMenu Menu(FrameworkElement owner) => PresentationSource.CurrentSources.OfType<HwndSource>()
         .Where(x=>x.RootVisual!=null).SelectMany(x=>Find<ContextMenu>(x.RootVisual))
-        .Single(x=>x.IsOpen && ReferenceEquals(x.PlacementTarget,owner));
+        .Where(x=>x.IsOpen && ReferenceEquals(x.PlacementTarget,owner))
+        .OrderByDescending(x=>x.Items.Count)
+        .First();
     static async Task Idle()=>await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+    static void Invoke(MenuItem item)
+    {
+        Assert.IsTrue(item.IsEnabled,item.Header?.ToString());
+        ((IInvokeProvider)new MenuItemAutomationPeer(item).GetPattern(PatternInterface.Invoke)!).Invoke();
+    }
     static async Task Press(Button button)
     {
         Assert.IsTrue(button.IsVisible && button.IsEnabled,"Button unavailable: "+button.Content+" / "+button.ToolTip);
@@ -139,6 +174,14 @@ public sealed class Rc7LinearGraphControlsTests
         while(!ready() && watch.Elapsed<TimeSpan.FromSeconds(25)) await Task.Delay(50);
         Assert.IsTrue(ready(),error());
     }
+    static double DisplayMean(BitmapSource image)
+    {
+        var rgb=new FormatConvertedBitmap(image,PixelFormats.Rgb24,null,0);
+        var codes=new byte[rgb.PixelWidth*rgb.PixelHeight*3];
+        rgb.CopyPixels(codes,rgb.PixelWidth*3,0);
+        return codes.Average(x=>(double)x);
+    }
+
     static byte[] HashFile(string path)
     {
         using var file=File.OpenRead(path);
@@ -153,14 +196,14 @@ public sealed class Rc7LinearGraphControlsTests
         var writer=new PngBitmapEncoder();writer.Frames.Add(BitmapFrame.Create(target));
         using var stream=File.Create(Path.Combine(directory,name+".png"));writer.Save(stream);
     }
-    sealed class Dialogs(string input):IDialogService
+    sealed class Dialogs(string input,string session):IDialogService
     {
-        public IReadOnlyList<string> ChooseFiles(string t,string f,bool m)=>[input];
+        public IReadOnlyList<string> ChooseFiles(string t,string f,bool m)=>[f.Contains("*.ptstudio.json")?session:input];
         public string? ChooseFolder(string t,string? initialDirectory=null)=>null;
-        public string? ChooseSaveFile(string t,string f,string e,string? suggestedFileName=null)=>null;
+        public string? ChooseSaveFile(string t,string f,string e,string? suggestedFileName=null)=>session;
         public IReadOnlyList<string>? ManageQuickTools(IReadOnlyList<string> ids)=>ids;
         public void ShowInfo(string message){} public void ShowError(string message){}
-        public bool Confirm(string message,string title)=>false;
+        public bool Confirm(string message,string title)=>File.Exists(session) && title==StudioLocalizationService.Current["SessionOpenTitle"];
         public HelpAction ShowHelp()=>HelpAction.None; public void ShowFeedback(){}
         public RawFileEntry? ChooseRawCandidate(IReadOnlyList<RawFileEntry> c)=>null;
         public bool ShowMediaDetails(MediaSelectionItem i,bool b)=>false; public void RevealFile(string path){}
