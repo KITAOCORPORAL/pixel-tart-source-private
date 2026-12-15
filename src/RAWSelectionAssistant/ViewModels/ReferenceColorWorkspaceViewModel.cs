@@ -1037,9 +1037,11 @@ public sealed class ReferenceTargetItem : ObservableObject
         {
             if (ConfirmedCustomerVersion?.Version is not { } version) return null;
             var lines = new List<string> { "客户交付 · 送选时的快照", Path, $"确认变体 · {version.Name}" };
-            if (version.RawDefinition is null && version.Stack is { } stack)
+            if (version.RawDefinition is { } raw && LinearGraphV8.IsActive(raw))
+                lines.Add($"PV8 · {ReferenceColorWorkspaceViewModel.LinearSpaceName(raw.LocalEdits!.Stack.WorkingSpace)} · 输出 {raw.ColorState!.Output.Label}");
+            if ((version.RawDefinition?.LocalEdits?.Stack ?? version.Stack) is { } stack && stack.Graph?.GroupEnabled!=false)
             {
-                foreach (var node in stack.Nodes.Where(n => n.Enabled && n.Type == ColorStudioNodeType.BasicTone))
+                foreach (var node in StudioGraphRouting.Nodes(stack).Where(n => n.Enabled && n.Type == ColorStudioNodeType.BasicTone))
                     if (node.NumericParameters.TryGetValue("exposure", out var ev))
                         lines.Add($"{node.Name} · 曝光 {ev:+0.00;-0.00;0.00} EV");
             }
