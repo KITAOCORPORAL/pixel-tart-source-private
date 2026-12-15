@@ -1,0 +1,39 @@
+    static void Folder(string path)
+    {
+        Until(()=>Find(e=>e.Current.AutomationId=="PhotographyFolderAccept") is not null || Windows().Any(h=>Cls(h)=="#32770"),"folder UI opened");
+        if (Find(e=>e.Current.AutomationId=="PhotographyFolderAccept") is not null)
+        {
+            var address=Wait(e=>(e.Current.AutomationId=="Address"||e.Current.Name=="完整磁盘路径") && e.Current.ControlType==ControlType.Edit,"native folder address");
+            var button=Wait(e=>e.Current.AutomationId=="PhotographyFolderAccept","native folder ready");
+            ((ValuePattern)address.GetCurrentPattern(ValuePattern.Pattern)).SetValue(path);
+            // First confirm browses a changed address; second confirms the validated current directory.
+            ((InvokePattern)button.GetCurrentPattern(InvokePattern.Pattern)).Invoke();
+            Until(()=>Find(e=>e.Current.AutomationId=="PhotographyFolderAccept") is not null &&
+                ((ValuePattern)Wait(e=>e.Current.AutomationId=="Address","native path").GetCurrentPattern(ValuePattern.Pattern)).Current.Value==path,"native folder browsed");
+            Thread.Sleep(250);
+            ((InvokePattern)Wait(e=>e.Current.AutomationId=="PhotographyFolderAccept","native confirmation").GetCurrentPattern(InvokePattern.Pattern)).Invoke();
+            Until(()=>Find(e=>e.Current.AutomationId=="PhotographyFolderAccept") is null,"native folder closed");
+            Log("verified native folder accepted: "+Path.GetFileName(path));return;
+        }
+        nint dlg = 0, edit = 0, ok = 0;
+        Until(() => {
+            dlg = Windows().FirstOrDefault(h => Cls(h) == "#32770");
+            if (dlg == 0) return false;
+            EnumChildWindows(dlg, (h, _) => {
+                if (Cls(h) == "Edit") for (var at = h; at != 0 && at != dlg; at = GetParent(at)) if (GetDlgCtrlID(at) == 1152) { edit = h; break; }
+                if (Cls(h) == "Button" && GetDlgCtrlID(h) == 1) ok = h;
+                return true;
+            }, 0);
+            return edit != 0 && ok != 0;
+        }, "Owned folder picker");
+        Thread.Sleep(425);
+        if (SendMessageTimeout(edit, 12, 0, path, 2, 2000, out _) == 0) throw new InvalidOperationException("Folder path timeout");
+        var b = new StringBuilder(4096);
+        ReadText(edit, 13, b.Capacity, b, 2, 1000, out _);
+        if (b.ToString() != path) throw new InvalidOperationException("Folder field mismatch");
+        if (!PostMessage(dlg, 0x111, 1, ok)) throw new InvalidOperationException("Folder submit failed");
+        Thread.Sleep(1600);
+        if (IsWindow(dlg) && Windows().Contains(dlg)) PostMessage(dlg, 0x111, 1, ok);
+        Until(() => !Windows().Contains(dlg), "Folder dialog did not close", 10);
+        Log("verified path accepted: " + Path.GetFileName(path));
+    }

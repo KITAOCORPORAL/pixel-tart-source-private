@@ -1,0 +1,29 @@
+{
+  "source": "2.3.0+311c220b0759be854390d9c27ddaf1a89dfbf982",
+  "status": "FAIL",
+  "scope": "Initial independent highlights run; third gesture after-frame request file replacement failed in driver. Does not replace complete highlights02.",
+  "errorType": "UnauthorizedAccessException",
+  "stage": "Driver.Snapshot atomic replace of frame-request.txt after third gesture",
+  "completedNativeChecks": 2,
+  "checks": [
+    {
+      "gesture": 0,
+      "dragOk": true,
+      "pixelsChanged": true
+    },
+    {
+      "gesture": 1,
+      "dragOk": true,
+      "pixelsChanged": true
+    }
+  ],
+  "guard": {
+    "Id": 42740,
+    "ExitCode": -1,
+    "stop": false,
+    "samples": 421,
+    "peakPrivateBytes": 1544040448,
+    "osPeakWorkingSetBytes": 1470832640
+  },
+  "originalLogSha256": "880a39d219cc49cdee81cac2c4ab758724322784c0a5063dcbb428078d47858a"
+}

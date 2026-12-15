@@ -1,0 +1,197 @@
+[
+  {
+    "tool": "temperature",
+    "source": "2.3.0+894aef8a29b983bef6a182fa30e0b476027dbc85",
+    "productPid": 24352,
+    "nativeGestureChecks": [
+      {
+        "gesture": 0,
+        "before": 0,
+        "final": 52.97297297297273,
+        "dragOk": true,
+        "pixelsChanged": true,
+        "observedDuringDrag": 12,
+        "samePhoto": true,
+        "beforePixelHash": "EDDA3CD41C843AA49B486D833DDDD9DA7284807D913A5FC93DCA36FC5189C4B0",
+        "afterPixelHash": "85554BC4E571CB6C6D27985FFF3962428FFAE36310E37FE6DFEF098727021DF0"
+      },
+      {
+        "gesture": 1,
+        "before": 52.97297297297273,
+        "final": -3.668176873361517e-13,
+        "dragOk": true,
+        "pixelsChanged": true,
+        "observedDuringDrag": 13,
+        "samePhoto": true,
+        "beforePixelHash": "85554BC4E571CB6C6D27985FFF3962428FFAE36310E37FE6DFEF098727021DF0",
+        "afterPixelHash": "EDDA3CD41C843AA49B486D833DDDD9DA7284807D913A5FC93DCA36FC5189C4B0"
+      },
+      {
+        "gesture": 2,
+        "before": -3.668176873361517e-13,
+        "final": 52.97297297297273,
+        "dragOk": true,
+        "pixelsChanged": true,
+        "observedDuringDrag": 14,
+        "samePhoto": true,
+        "beforePixelHash": "EDDA3CD41C843AA49B486D833DDDD9DA7284807D913A5FC93DCA36FC5189C4B0",
+        "afterPixelHash": "85554BC4E571CB6C6D27985FFF3962428FFAE36310E37FE6DFEF098727021DF0"
+      }
+    ],
+    "reopen": {
+      "expected": 52.97297297297273,
+      "actual": 52.97297297297273,
+      "slider": "CompactStudioSlider-WhiteBalance-temperature",
+      "frame": {
+        "id": "90d0ed5fee1d4d468bf434df06da5426",
+        "width": 1600,
+        "height": 1067,
+        "pixelHash": "85554BC4E571CB6C6D27985FFF3962428FFAE36310E37FE6DFEF098727021DF0",
+        "value": 52.97297297297273,
+        "target": "80cdb1d9-19f5-4334-bab2-9df9b8de94b5",
+        "variant": "1e0d64aa-34df-d4f8-3211-2b5cb8a08d94",
+        "matched": true
+      },
+      "passed": true
+    },
+    "guard": {
+      "Id": 24352,
+      "ExitCode": 0,
+      "stop": false,
+      "samples": 530,
+      "peakPrivateBytes": 1519095808,
+      "osPeakWorkingSetBytes": 1460686848
+    },
+    "originalChecksSHA256": "f3f645e28608f8e017331baabdee3deb0849875d74ee3c228c8af92256929755"
+  },
+  {
+    "tool": "highlights",
+    "source": "2.3.0+894aef8a29b983bef6a182fa30e0b476027dbc85",
+    "productPid": 44304,
+    "nativeGestureChecks": [
+      {
+        "gesture": 0,
+        "before": 0,
+        "final": 50.51546391752798,
+        "dragOk": true,
+        "pixelsChanged": true,
+        "observedDuringDrag": 8,
+        "samePhoto": true,
+        "beforePixelHash": "EDDA3CD41C843AA49B486D833DDDD9DA7284807D913A5FC93DCA36FC5189C4B0",
+        "afterPixelHash": "2E68BDF9C07A9AF5F98984B3AC898DD5256151024698E736930E52FC20F9887F"
+      },
+      {
+        "gesture": 1,
+        "before": 50.51546391752798,
+        "final": -3.0927835051539567,
+        "dragOk": true,
+        "pixelsChanged": true,
+        "observedDuringDrag": 12,
+        "samePhoto": true,
+        "beforePixelHash": "2E68BDF9C07A9AF5F98984B3AC898DD5256151024698E736930E52FC20F9887F",
+        "afterPixelHash": "CD6D87759C5DD7A64C3458473232192CA8910CE3B2039CCE0D7B311C6A3E410D"
+      },
+      {
+        "gesture": 2,
+        "before": -3.0927835051539567,
+        "final": 47.422680412374746,
+        "dragOk": true,
+        "pixelsChanged": true,
+        "observedDuringDrag": 14,
+        "samePhoto": true,
+        "beforePixelHash": "CD6D87759C5DD7A64C3458473232192CA8910CE3B2039CCE0D7B311C6A3E410D",
+        "afterPixelHash": "88AC9C8B4E99C71D25D1C2508D38475D14E0397570F07E67D734EF98CE0D7503"
+      }
+    ],
+    "reopen": {
+      "expected": 47.422680412374746,
+      "actual": 47.422680412374746,
+      "slider": "CompactStudioSlider-BasicTone-highlights",
+      "frame": {
+        "id": "901c28112bc948f3adc51bb52c385d4c",
+        "width": 1600,
+        "height": 1067,
+        "pixelHash": "88AC9C8B4E99C71D25D1C2508D38475D14E0397570F07E67D734EF98CE0D7503",
+        "value": 47.422680412374746,
+        "target": "80cdb1d9-19f5-4334-bab2-9df9b8de94b5",
+        "variant": "1e0d64aa-34df-d4f8-3211-2b5cb8a08d94",
+        "matched": true
+      },
+      "passed": true
+    },
+    "guard": {
+      "Id": 44304,
+      "ExitCode": 0,
+      "stop": false,
+      "samples": 456,
+      "peakPrivateBytes": 1556910080,
+      "osPeakWorkingSetBytes": 1473998848
+    },
+    "originalChecksSHA256": "3d661bc9f8bc0e4de0423cffdcec66d917ed1f4ed0f0ca80385268611a9cb631"
+  },
+  {
+    "tool": "shadows",
+    "source": "2.3.0+894aef8a29b983bef6a182fa30e0b476027dbc85",
+    "productPid": 39460,
+    "nativeGestureChecks": [
+      {
+        "gesture": 0,
+        "before": 0,
+        "final": 50.515463917528706,
+        "dragOk": true,
+        "pixelsChanged": true,
+        "observedDuringDrag": 10,
+        "samePhoto": true,
+        "beforePixelHash": "EDDA3CD41C843AA49B486D833DDDD9DA7284807D913A5FC93DCA36FC5189C4B0",
+        "afterPixelHash": "069DF4376F095FD48FE4D83572A6AACABB9991ADA294118EC3F089B7BBF83E77"
+      },
+      {
+        "gesture": 1,
+        "before": 50.515463917528706,
+        "final": 1.4068746168049984e-12,
+        "dragOk": true,
+        "pixelsChanged": true,
+        "observedDuringDrag": 14,
+        "samePhoto": true,
+        "beforePixelHash": "069DF4376F095FD48FE4D83572A6AACABB9991ADA294118EC3F089B7BBF83E77",
+        "afterPixelHash": "EDDA3CD41C843AA49B486D833DDDD9DA7284807D913A5FC93DCA36FC5189C4B0"
+      },
+      {
+        "gesture": 2,
+        "before": 1.4068746168049984e-12,
+        "final": 50.51546391753011,
+        "dragOk": true,
+        "pixelsChanged": true,
+        "observedDuringDrag": 14,
+        "samePhoto": true,
+        "beforePixelHash": "EDDA3CD41C843AA49B486D833DDDD9DA7284807D913A5FC93DCA36FC5189C4B0",
+        "afterPixelHash": "069DF4376F095FD48FE4D83572A6AACABB9991ADA294118EC3F089B7BBF83E77"
+      }
+    ],
+    "reopen": {
+      "expected": 50.51546391753011,
+      "actual": 50.51546391753011,
+      "slider": "CompactStudioSlider-BasicTone-shadows",
+      "frame": {
+        "id": "85f31b704afb42039872c18875262f20",
+        "width": 1600,
+        "height": 1067,
+        "pixelHash": "069DF4376F095FD48FE4D83572A6AACABB9991ADA294118EC3F089B7BBF83E77",
+        "value": 50.51546391753011,
+        "target": "80cdb1d9-19f5-4334-bab2-9df9b8de94b5",
+        "variant": "1e0d64aa-34df-d4f8-3211-2b5cb8a08d94",
+        "matched": true
+      },
+      "passed": true
+    },
+    "guard": {
+      "Id": 39460,
+      "ExitCode": 0,
+      "stop": false,
+      "samples": 462,
+      "peakPrivateBytes": 1645330432,
+      "osPeakWorkingSetBytes": 1579839488
+    },
+    "originalChecksSHA256": "f56f468ed35c0e2c41b6e8423551b228f88f66456ba2b29883c5482348562b59"
+  }
+]

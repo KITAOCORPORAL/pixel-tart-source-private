@@ -1,0 +1,33 @@
+{
+  "sourceCommit": "894aef8a29b983bef6a182fa30e0b476027dbc85",
+  "manifestSha256": "86e2592f6a85c3d411ab0d63224a2da27d23bf5c0d3d318b5d3d5f6ca9dc1773",
+  "binarySha256": {
+    "KitaoPhotoSelector.exe": "7f784f0927d89391108669797f1ac1670191f7d3a7987e23caa091c48a20b318",
+    "KitaoPhotoSelector.dll": "f077af40093b3f6eb1f3889a2cc17d2fcf55e52b72d0f66ca432a57362826c8c",
+    "RAWSelectionAssistant.Core.dll": "a1d8abad021d963cec7ddc555534d3641ed0d584276e6b2236d09115c6b88676",
+    "PixelTart.Modules.AssetLibrary.dll": "ee8820c84ed67120fa456475ec947f016ece1a0eddf4241485a9cfc7a6022097"
+  },
+  "externalToolsSha256": {
+    "WindowDriver.RC8.cs": "09949a47ef915b79099a86b2bcbfc9c3f330d8e2278387b1028ad5431f8cf359",
+    "Stress.RC8.csproj": "0668da248f02c23fc9382d134d5c4e334b4d7761d3d03ba0addd13b413a03fc7",
+    "run-final.ps1": "1fa17aa41d7ba20b70a157e7380d401e54de297133e15d87e9c8d72a6f8edc73",
+    "run-preview.RC8.ps1": "aa9d288d9ac81241189d163b4e48aba589e7229324b54b2081f3a4df29e09c64",
+    "Driver/Driver.exe": "ba437fd165f553a4c77295e5bd577d509fc23a0e5528057a3b74920652ecfbb3",
+    "Driver/Driver.dll": "bba3b19eb0b5b1bd6c8e8278236db80be3818c411496f36d462c04be77fbe662",
+    "Observer/Observer.dll": "99f180373c1a7b2c4a7a05ab1eff59fc1e302db19a2829ffb3de8e83138821c5"
+  },
+  "folderDriverDiffScope": "Only Folder(string path) adapted, plus final newline. Input clock/count/cadence/source/post-input checks/2GiB guard retained. Startup time excluded from input-to-drawing clocks.",
+  "replayToolsSource": "RC6 stress with RC7 private desktop and real thumb verification",
+  "failuresPreserved": [
+    "perf-final02: fresh startup could not recognize RC8 native folder dialog; no navigation inputs posted",
+    "perf-final03: external Stress.RC8 assembly name did not produce expected Stress.exe; no product launched",
+    "perf-final04: native folder UI not yet visible when driver chose legacy dialog path; no navigation inputs posted",
+    "perf-final05: external helper C# syntax error; no product launched"
+  ],
+  "successfulSuiteCase": "perf-final06",
+  "originalStrictArrowOutcomes": [
+    "FAIL: ambiguous frame attribution, 31 correct windows of 32",
+    "PASS: 32 correct windows of 32"
+  ],
+  "privacy": "Complete source paths, observer JSONL, raw fixtures and images remain in local QA roots only"
+}
