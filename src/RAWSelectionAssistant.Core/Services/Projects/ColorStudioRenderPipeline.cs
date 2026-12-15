@@ -16,6 +16,7 @@ public sealed class ColorStudioRenderPipeline
     {
         ArgumentNullException.ThrowIfNull(source);
         var normalized = stack.Normalize();
+        if (normalized.ProcessingVersion==LinearGraphV8.Version) throw new NotSupportedException("PV8 必须通过带 ICC 的线性文档渲染。");
         if (normalized.Graph?.Version != 2)
             return RenderOwnedSerial(source.Clone(), analysis, reference, normalized, token, captureNodeDiagnostics, alpha, tile, compiledMasks);
 
@@ -137,6 +138,7 @@ public sealed class ColorStudioRenderPipeline
     public ColorStudioRenderResult Render(VisualPixelBuffer source, AssetVisualAnalysisResult analysis, ReferenceLook? reference, ColorAdjustmentStack stack, CancellationToken token = default, bool captureNodeDiagnostics = true)
     {
         var normalized = stack.Normalize();
+        if (normalized.ProcessingVersion==LinearGraphV8.Version) throw new NotSupportedException("PV8 必须通过带 ICC 的线性文档渲染。");
         if (normalized.Graph?.Version==2 || normalized.Nodes.Any(n=>StudioLayerComposite.Active(n)) || normalized.ProcessingVersion == 2 || normalized.Nodes.Any(node => ColorStudioToolCatalog.IsTool(node.Type) || Parameter(node, "range_version", 1) >= 2))
         {
             // Graph routing borrows its master. The serial renderer, however, can

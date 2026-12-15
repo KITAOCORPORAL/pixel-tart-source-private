@@ -18,6 +18,7 @@ public static class StudioGraphRenderer
     {
         using var allocation=GraphPixelAllocation.EnterIfNeeded();
         stack=stack.Normalize();var graph=stack.Graph??throw new ArgumentException("Graph missing");
+        if(stack.ProcessingVersion==LinearGraphV8.Version)throw new NotSupportedException("请通过线性文档渲染 PV8，不能调用显示域效果回调。");
         if(source.WorkingColorSpace!="sRGB")throw new NotSupportedException("并行图仅接受既有显示sRGB；线性宽域不隐式变换。");
         var route=graph.RoutedIds(stack.Nodes);long bytes=checked((long)source.Rgb32.Length*sizeof(float));
         HighBitDepthImageBuffer Copy(HighBitDepthImageBuffer input){token.ThrowIfCancellationRequested();return input.Clone();}

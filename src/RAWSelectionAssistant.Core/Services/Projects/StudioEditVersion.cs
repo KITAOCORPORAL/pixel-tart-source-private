@@ -15,7 +15,8 @@ public sealed record StudioEditVersion(Guid Id,string Name,DateTimeOffset Create
     public int Rating {get;init;}
     public string? ColorLabel {get;init;}
 
-    public int ProcessingVersion => RawDefinition?.ProcessingVersion ?? Stack?.ProcessingVersion ?? 1;
+    public int ProcessingVersion => RawDefinition?.LocalEdits?.Stack.ProcessingVersion == LinearGraphV8.Version
+        ? LinearGraphV8.Version : RawDefinition?.ProcessingVersion ?? Stack?.ProcessingVersion ?? 1;
 }
 public sealed record StudioExportReceipt(Guid ExportId,Guid? LibraryId,Guid? AssetId,string? SourceHash,Guid EditVersionId,int ProcessingVersion,
     string Recipe,string OutputPath,string OutputHash,DateTimeOffset CompletedAt, ExportRecipeSnapshot? RecipeSnapshot=null,int ManifestVersion=2,string CompletionState="Completed",Guid? ManagedTaskId=null,string? ManagedArtifactPath=null)

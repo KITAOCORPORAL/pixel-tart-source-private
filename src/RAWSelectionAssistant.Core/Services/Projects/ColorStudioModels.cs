@@ -39,7 +39,7 @@ public sealed record ColorAdjustmentStackNode(
         if (NumericParameters.Any(item => string.IsNullOrWhiteSpace(item.Key) || !double.IsFinite(item.Value))) throw new ArgumentException("Color Studio node parameters must be finite.");
         if(WideToolVersion is not(0 or 1 or 2))throw new InvalidDataException("Unknown linear tool version");
         if(CompositeVersion is not(0 or 1 or 2)||!double.IsFinite(Opacity)||Opacity<0||Opacity>1||!Enum.IsDefined(Blend)||CompositeVersion<2&&(int)Blend>=3||CompositeVersion==0&&(Opacity!=1||Blend!=StudioLayerBlend.Normal||LocalMask is not null))throw new InvalidDataException("未知图层合成版本/参数，未降级渲染。");
-        if(Type==ColorStudioNodeType.GraphMix&&(CompositeVersion==0||WideToolVersion!=0||Blend is not(StudioLayerBlend.Normal or StudioLayerBlend.Multiply or StudioLayerBlend.Screen or StudioLayerBlend.Darken or StudioLayerBlend.Lighten)))throw new InvalidDataException("混合节点需显式sRGB合成版本，不能作为宽域节点。");
+        if(Type==ColorStudioNodeType.GraphMix&&(CompositeVersion==0||WideToolVersion!=0||Blend is not(StudioLayerBlend.Normal or StudioLayerBlend.Multiply or StudioLayerBlend.Screen or StudioLayerBlend.Darken or StudioLayerBlend.Lighten)))throw new InvalidDataException("混合节点需显式合成版本与受支持的模式。");
         if(GraphLabel is <0 or >5)throw new InvalidDataException("节点标签超出范围。");
         FilmSettings?.Validate();
         return this with { Name = Name.Trim(), LocalMask=LocalMask?.Freeze(), NumericParameters = new Dictionary<string, double>(NumericParameters), Samples = Samples.ToArray(), NegativeSamples = NegativeSamples.ToArray() };
@@ -67,10 +67,12 @@ public sealed record ColorAdjustmentStack(IReadOnlyList<ColorAdjustmentStackNode
     [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] public StudioNodeGraph? Graph {get;init;}
     public ColorAdjustmentStack Normalize()
     {
-        if (Version is not(2 or 3) || Version==3&&Graph is null || !string.Equals(WorkingSpace, "OKLabD65", StringComparison.Ordinal)) throw new ArgumentException("Unsupported Color Studio stack version.");
-        if (ProcessingVersion is not (1 or 2)) throw new ArgumentException("Unsupported Color Studio processing version.");
+        if (Version is not(2 or 3) || Version==3&&Graph is null || (ProcessingVersion==LinearGraphV8.Version ? !LinearGraphV8.IsSpace(WorkingSpace) : WorkingSpace!="OKLabD65")) throw new ArgumentException("Unsupported Color Studio stack version.");
+        if (ProcessingVersion is not (1 or 2 or LinearGraphV8.Version)) throw new ArgumentException("Unsupported Color Studio processing version.");
         var nodes = (Nodes ?? Array.Empty<ColorAdjustmentStackNode>()).Select(node => node.Normalize()).ToArray();
         if (nodes.Length == 0 || nodes.Select(node => node.Id).Distinct().Count() != nodes.Length) throw new ArgumentException("Color Studio stack must contain unique nodes.");
+        if (ProcessingVersion==LinearGraphV8.Version && (nodes.Length>64 || nodes.Any(n=>!LinearGraphV8.Supported(n))))
+            throw new InvalidDataException("线性图仅支持基础影调、相对白平衡、范围限定与线性混合，最多 64 个节点。");
         if(nodes.Any(n=>n.Type==ColorStudioNodeType.GraphMix)&&Graph?.Version!=2)throw new InvalidDataException("混合节点必须由版本2节点图解释。");
         return this with { Version=Graph is null?2:3, Nodes = nodes, Graph=Graph?.Freeze(nodes) };
     }
@@ -81,6 +83,7 @@ public sealed record ColorAdjustmentStack(IReadOnlyList<ColorAdjustmentStackNode
     public ColorAdjustmentStack SyncSelectedFrom(ColorAdjustmentStack source, IReadOnlySet<Guid> selectedIds)
     {
         var target = Normalize(); var incoming = source.Normalize();
+        if (!LinearGraphV8.Compatible(target,incoming)) throw new NotSupportedException("不能跨线性工作空间同步节点。");
         if(target.Graph?.Version==2||incoming.Graph?.Version==2)throw new NotSupportedException("复杂专业路由请整体应用方案，未按类别压平同步。");
         var selected = incoming.Nodes.Where(node => selectedIds.Contains(node.Id)).Select(node => node.Normalize()).ToArray();
         var replacements = selected.ToDictionary(node => node.Id);
@@ -94,6 +97,7 @@ public sealed record ColorAdjustmentStack(IReadOnlyList<ColorAdjustmentStackNode
     public ColorAdjustmentStack SyncSelectedByTypeFrom(ColorAdjustmentStack source, IReadOnlySet<ColorStudioNodeType> selectedTypes)
     {
         var target = Normalize(); var incoming = source.Normalize();
+        if (!LinearGraphV8.Compatible(target,incoming)) throw new NotSupportedException("不能跨线性工作空间同步节点。");
         if(target.Graph?.Version==2||incoming.Graph?.Version==2)throw new NotSupportedException("复杂专业路由请整体应用方案，未按类别压平同步。");
         var selected = incoming.Nodes.Where(node => selectedTypes.Contains(node.Type)).Select(node => node.Normalize()).ToArray();
         if (selected.Length == 0) return target;
