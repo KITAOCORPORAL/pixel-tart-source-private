@@ -5,6 +5,7 @@ using RAWSelectionAssistant.Core.Models;
 using RAWSelectionAssistant.Core.Services.AssetLibrary;
 using RAWSelectionAssistant.Core.Services.Bookings;
 using RAWSelectionAssistant.Core.Services.Database;
+using RAWSelectionAssistant.Core.Services.OnlineSelection;
 using RAWSelectionAssistant.Core.Services.Tasks;
 using RAWSelectionAssistant.ViewModels;
 
@@ -231,6 +232,72 @@ public sealed class AssetLibraryProductRelationEndToEndTests
             productDatabasePath: productDatabasePath,
             onlineSelectionWorkspaceFile: onlineWorkspacePath,
             inspirationTrayDatabasePath: trayDatabasePath);
+    }
+
+    [TestMethod]
+    public async Task InspectorUsesLinkedIdsAfterRenameAndClearsPriorClientWhenSwitchingPhotos()
+    {
+        var root = Directory.CreateTempSubdirectory("rc8-inspector-");
+        var product = new PixelTartDatabase(Path.Combine(root.FullName, "product.db"));
+        var library = Path.Combine(root.FullName, "assets.db");
+        var workspace = Path.Combine(root.FullName, "selection.json");
+        var first = new PhotoProjectRecord { Name = "同名拍摄" };
+        var second = new PhotoProjectRecord { Name = first.Name };
+        try
+        {
+            var migration = await new DatabaseMigrator(product,
+                new DatabaseBackupService(product, Path.Combine(root.FullName, "backups"))).MigrateAsync();
+            Assert.IsTrue(migration.Success, migration.ErrorMessage);
+            var projects = new SqliteProjectRepository(product);
+            await projects.UpsertAsync(first);
+            await projects.UpsertAsync(second);
+            var store = new JsonSelectionWorkspaceStore(workspace);
+            await store.SaveAsync(SelectionWorkspaceSnapshot.Empty with
+            {
+                Projects = [
+                    SelectionProjectFactory.CreateDraft("已改名的相册", "测试甲", 1) with { WorkflowProjectId = first.Id },
+                    SelectionProjectFactory.CreateDraft(first.Name, "测试乙", 1) with { WorkflowProjectId = second.Id },
+                    SelectionProjectFactory.CreateDraft(first.Name, "旧相册未关联", 1)
+                ]
+            });
+            var paths = new List<string>();
+            await using (var assets = new SqliteAssetLibraryRepository(library))
+            {
+                await assets.InitializeAsync();
+                foreach (var project in new[] { first, second })
+                {
+                    var folder = root.CreateSubdirectory(project.Id.ToString("N"));
+                    var path = Path.Combine(folder.FullName, "same.jpg");
+                    await File.WriteAllTextAsync(path, project.Id.ToString());
+                    paths.Add(path);
+                    var imported = await assets.ImportWithIdentitiesAsync([new(path, ComputeContentHash: true)]);
+                    await assets.SaveProjectAssetLinkAsync(new(project.Id, imported.Items.Single().AssetId, "Capture", DateTimeOffset.UtcNow));
+                }
+            }
+            await RunSta(async () =>
+            {
+                await using var vm = new AssetLibraryViewModel(library, new TaskOperationBridge(), productDatabasePath: product.DatabasePath,
+                    onlineSelectionWorkspaceFile: workspace, inspirationTrayDatabasePath: Path.Combine(root.FullName, "tray.db"));
+                await vm.InitializeAsync();
+                var photos = paths.Select(path => vm.AssetCards.Single(card => card.Asset.SourcePath == path).Asset).ToArray();
+                vm.SyncSelection([photos[0]]);
+                await WaitUntilAsync(() => vm.InspectorClient == "测试甲");
+                Assert.AreEqual(first.Id, vm.InspectorProjectLinks.Single().Id);
+                vm.SyncSelection([photos[1]]);
+                Assert.AreNotEqual("测试甲", vm.InspectorClient);
+                await WaitUntilAsync(() => vm.InspectorClient == "测试乙");
+                Assert.AreEqual(second.Id, vm.InspectorProjectLinks.Single().Id);
+                vm.SyncSelection([photos[0]]);
+                vm.SyncSelection([]);
+                Assert.IsEmpty(vm.InspectorProjectLinks);
+                Assert.AreEqual("未关联", vm.InspectorClient);
+            });
+        }
+        finally
+        {
+            Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
+            root.Delete(true);
+        }
     }
 
     private static async Task WaitUntilAsync(Func<bool> condition)

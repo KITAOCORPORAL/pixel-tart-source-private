@@ -1325,6 +1325,12 @@ public sealed partial class AssetLibraryViewModel
         OnPropertyChanged(nameof(IsSingleInspectorVisible));
         OnPropertyChanged(nameof(IsMultipleInspectorVisible));
         var generation = Interlocked.Increment(ref _inspectorGeneration);
+        // Clear the previous photo's actions before any asynchronous metadata reads.
+        InspectorProjectLinks.Clear();
+        InspectorBookingLinks.Clear();
+        InspectorProject = InspectorBooking = InspectorClient = "未关联";
+        InspectorAssetOrigin = "未指定";
+        InspectorWorkflowStatus = WorkflowDisplayName(AssetWorkflowStatus.Unprocessed);
         var count = SelectionCount;
         _p2InspectorTask = RunTrackedP3OperationAsync(() => RefreshP2InspectorAsync(selected, count, generation));
     }
@@ -1363,7 +1369,6 @@ public sealed partial class AssetLibraryViewModel
                 var projectLinks = await _repository.ListProjectAssetLinksAsync(assetId: id, cancellationToken: _lifetimeCancellation.Token);
                 var bookingLinks = await _repository.ListBookingAssetLinksAsync(assetId: id, cancellationToken: _lifetimeCancellation.Token);
                 if (generation != Volatile.Read(ref _inspectorGeneration)) return;
-                InspectorProjectLinks.Clear(); InspectorBookingLinks.Clear();
                 var mainDatabase = new PixelTartDatabase(_productDatabasePath);
                 var projects = await new SqliteProjectRepository(mainDatabase).ListAsync(_lifetimeCancellation.Token);
                 var bookingRepository = new SqliteShootBookingRepository(mainDatabase);
@@ -1382,13 +1387,14 @@ public sealed partial class AssetLibraryViewModel
                 {
                     _logService?.Error("在线选片客户显示信息暂不可用。", exception);
                 }
-                var linkedProjectNames = projectLinks
-                    .Select(link => projects.FirstOrDefault(project => project.Id == link.ProjectId)?.Name)
-                    .Where(name => !string.IsNullOrWhiteSpace(name))
-                    .ToHashSet(StringComparer.OrdinalIgnoreCase);
+                // A gallery title can be edited, reused for another project, or absent in a legacy album.
+                // Only an explicit link to an existing project can supply a client for this photo.
+                if (generation != Volatile.Read(ref _inspectorGeneration) || _lifetimeCancellation.IsCancellationRequested) return;
+                var linkedProjectIds = projectLinks.Select(link => link.ProjectId)
+                    .Where(projectId => projectId != Guid.Empty).Intersect(projects.Select(project => project.Id)).ToHashSet();
                 var projectClientNames = onlineProjects
-                    .Where(project => linkedProjectNames.Contains(project.Name))
-                    .Select(project => project.ClientDisplayName);
+                    .Where(album => album.WorkflowProjectId is Guid projectId && linkedProjectIds.Contains(projectId))
+                    .Select(album => album.ClientDisplayName);
                 foreach (var link in projectLinks)
                 {
                     var project = projects.FirstOrDefault(item => item.Id == link.ProjectId);
