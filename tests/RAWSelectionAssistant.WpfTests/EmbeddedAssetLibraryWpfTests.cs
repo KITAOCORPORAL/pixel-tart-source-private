@@ -844,6 +844,9 @@ public sealed class EmbeddedAssetLibraryWpfTests
                     new TaskOperationBridge(),
                     [],
                     workspaceSettings: state);
+                // Apply the same constrained inspector defaults as the application theme, even
+                // when this regression runs by itself without the suite's WPF Application.
+                page.Resources["Size.Inspector.MaxWidth"] = 360d;
                 // Complete initialization before Loaded can start asynchronous work while
                 // synthetic keys are dispatched to IsReady-bound controls.
                 page.InitializeForSessionAsync().CompleteOnDispatcher();
@@ -874,6 +877,7 @@ public sealed class EmbeddedAssetLibraryWpfTests
                 Assert.IsNotNull(AdornerLayer.GetAdornerLayer(organizationSplitter));
                 Assert.AreEqual(286d, organizationColumn.ActualWidth, 1d);
                 Assert.AreEqual(414d, inspectorColumn.ActualWidth, 1d);
+                Assert.AreEqual(414d, FindVisualByAutomationId<Border>(page, "AssetInspectorPane").ActualWidth, 1d);
                 RaiseSplitterDrag(organizationSplitter, horizontalChange: 36);
                 Assert.IsTrue(PumpDispatcherUntil(
                     () => state.OrganizationPaneWidth > 286 && BindingOperations.IsDataBound(organizationColumn, ColumnDefinition.WidthProperty),

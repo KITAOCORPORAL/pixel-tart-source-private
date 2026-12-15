@@ -504,7 +504,7 @@
                 <ColumnDefinition x:Name="AssetInspectorColumn"
                                   Width="{Binding InspectorPaneColumnWidth}"
                                   MinWidth="{Binding InspectorPaneMinimumWidth}"
-                                  MaxWidth="{DynamicResource Size.Inspector.MaxWidth}" />
+                                  MaxWidth="{Binding InspectorPaneMaximumWidth}" />
             </Grid.ColumnDefinitions>
 
             <Border Style="{DynamicResource PixelTart.Surface.Panel}" Background="{DynamicResource InspectorBackgroundBrush}"
@@ -886,6 +886,7 @@
                           Focusable="True" IsTabStop="True" />
 
             <Border Grid.Column="4" Style="{DynamicResource PixelTart.Surface.Inspector}"
+                    MinWidth="{Binding InspectorPaneMinimumWidth}" MaxWidth="{Binding InspectorPaneMaximumWidth}"
                     Visibility="{Binding IsInspectorPaneVisible, Converter={StaticResource BooleanToVisibilityConverter}}"
                     AutomationProperties.AutomationId="AssetInspectorPane">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" AutomationProperties.AutomationId="AssetInspectorScroll">
