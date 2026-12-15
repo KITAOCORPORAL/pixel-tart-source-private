@@ -905,7 +905,12 @@ public sealed partial class ReferenceColorWorkspaceViewModel : ObservableObject,
         if (confirmed is not null && (IsLoading || IsExporting || IsInstantGenerating))
         { RejectCustomerExport("暗室正在处理其他操作，请完成后重新导出客户所选照片。"); return; }
         var exportProject=WorkflowProjectId;
-        if(retryDirectory is null)_exportNames=OutputNames(items,format);
+        if (retryDirectory is null)
+        {
+            try { _exportNames=OutputNames(items,format); }
+            catch (Exception ex) when (ex is InvalidDataException or ArgumentException or NotSupportedException)
+            { StatusText="无法规划导出路径。"+ex.Message;return; }
+        }
         _lastCustomerExport = confirmed;
         _lastCustomerExportAlbum = confirmedAlbum;
         _lastExportDirectory = directory;
@@ -932,7 +937,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel : ObservableObject,
                             pendingReceipt.ExportProjectId!=exportProject || pendingReceipt.ConfirmedAlbumId!=confirmedAlbum ||
                             (pendingReceipt.StudioTargetId is Guid owner && owner!=item.Id))throw new IOException("调整参数已变化，不能恢复旧成片清单。");
                         var recovery=await ExportRecovery.RecoverAsync(output,frozenItem.VersionId,frozenItem.SourceHash,_exportCancellation.Token);
-                        if(recovery.State=="Completed"){item.LastExportId=pendingReceipt.ExportId;item.LastExportVersion=frozenItem.VersionId;item.OutputPath=output;item.ExportStatus=ReferenceExportStatus.Succeeded;item.Status=ReferenceTargetStatus.Exported;ExportCompleted++;continue;}
+                        if(recovery.State=="Completed" && recovery.Receipt?.ExportId==pendingReceipt.ExportId){item.LastExportId=pendingReceipt.ExportId;item.LastExportVersion=frozenItem.VersionId;item.OutputPath=output;item.ExportStatus=ReferenceExportStatus.Succeeded;item.Status=ReferenceTargetStatus.Exported;ExportCompleted++;continue;}
                         throw new IOException("输出/清单冲突："+recovery.Error);
                     }
                     if (!await ValidateTargetIdentityAsync(item, _exportCancellation.Token)) throw new IOException(item.Error);

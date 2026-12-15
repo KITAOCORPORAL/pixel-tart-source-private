@@ -559,7 +559,8 @@ public sealed partial class MainViewModel : ObservableObject, IShellEscapeServic
             if (IsPlanningPage && PlanningPage is not null) _ = PlanningPage.EnterWorkspaceAsync(Settings.LastPlanningProjectId, Settings.LastPlanningShotId);
             if (IsWorkbenchPage && WorkbenchSchedule is not null) _ = WorkbenchSchedule.RefreshAsync();
             if (IsPublishingPage && PublishingPage is not null) _ = PublishingPage.ActivateProjectAsync(_currentProject.Id);
-            if (IsReferenceColorPage) _ = ReferenceColorPage.InitializeAsync();
+            if (previousPage=="ReferenceColor") ReferenceColorPage.PauseProjectThumbnails();
+            if (IsReferenceColorPage) { _ = ReferenceColorPage.InitializeAsync(); ReferenceColorPage.ResumeProjectThumbnails(); }
             if (_initialized && !IsOnboardingActive && PrimaryNavigationPolicy.IsPrimaryPage(value))
                 Settings.LastPrimaryPage = value;
             PageChanged?.Invoke(this, new(previousPage, value));
