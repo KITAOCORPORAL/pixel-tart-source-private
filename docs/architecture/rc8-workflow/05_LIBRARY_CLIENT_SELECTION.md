@@ -2,7 +2,7 @@
 
 ## 实际实现
 
-本轮沿用 `OnlineSelectionViewModel`、`HttpOnlineSelectionProvider`、`SelectionApi.Server` 和既有工作区。选片相册 ID 与摄影 ProjectId 分开，通过 `WorkflowProjectId` 关联，照片使用相册内稳定 GUID，不用文件名匹配。素材库到送选的入口由主线统一接入；本专项没有创建第二份照片库。
+本轮沿用 `OnlineSelectionViewModel`、`HttpOnlineSelectionProvider`、`SelectionApi.Server` 和既有工作区。选片相册 ID 与摄影 ProjectId 分开，通过 `WorkflowProjectId` 关联，照片使用相册内稳定 GUID，不用文件名匹配。素材库到送选复用原有图库和批次交接入口。
 
 - 服务支持最多2000字符的逐图备注；备注、选中和收藏均核对相册、照片、选择版本、revision与操作身份。重复请求同payload幂等，跨照片/不同payload复用操作ID拒绝。默认锁定客户确认。
 - 摄影师可在桌面点击「授权重新提交」，服务先保留旧确认，再开启下一个选择版本。客户刷新原授权链接后修改，旧确认和旧归片文件不删除。旧服务器JSON通过新增可缺省字段兼容，无覆盖式迁移。
@@ -29,4 +29,16 @@
 
 先将 WPF 测试与 SelectionApi.Server Release 编译到同一个外置 `--artifacts-path`，运行[私有桌面组件脚本](evidence/client/run-http.ps1)。可传 `InputManifest`，内容仅为 `projectId` 和隔离照片 `paths`。脚本新建服务、临时授权和工作区，不读取用户既有access、DPAPI凭据或真实客户数据。新生成的私有授权与完整日志只留测试输出目录，仓库仅保留脱敏摘要。
 
-完整商业链仍需对应主线[端到端验收](11_END_TO_END_ACCEPTANCE.md)：本组件回放未代替从素材库普通菜单发起、实体拍摄、跨盘和客户手机验收。
+[同项目回放](11_END_TO_END_ACCEPTANCE.md)标明了各个受控交接点。从素材库普通菜单发起的全流程、实体拍摄、跨盘和客户手机验收仍未完成。
+
+## 冻结版补验
+
+素材库支持同一明确项目的多选批次进入正式暗室准备送选命令，复用现有代理和冻结记录。客户选择页可以送已选源文件去压缩、打开已选照片进暗室。对内容变化、项目歧义和错相册拒绝。首候选在只提供结果的旧适配器中触发多余的版本读取，导致 10 个 HTTP 结果校验用例回归。`0c6d6ed7` 将该读取限定为真实 HTTP 适配器，旧适配器仍须通过原有严格回执校验。
+
+[第二候选回放](evidence/tests/894aef8a/project.json)使用真实 Release 服务。另以压缩包内的独立服务对同一 100 张输入做[四次新目录复验](evidence/client/packaged-service.json)。第一次桌面端 `JsonSelectionWorkspaceStore.SaveAsync` 原子替换时报 `UnauthorizedAccessException`，之后三次通过。第一次失败无法从现有堆栈确定持有者。同实例的读写共用信号量并关闭文件流，图库另一实例读取未允许共享删除，存在跨实例并发风险，但该次测试未挂图库，不能断言这就是根因。保留首次 FAIL。后续 `15bd998a` 针对跨实例并发和短暂占用[修正工作区保存](WORKSPACE_SAVE.md)，长期权限不足仍会报错。测试目录、凭据及工作区只留本机。
+
+## 最终候选与服务复验
+
+素材详情读取只接受明确的 `WorkflowProjectId`，切片后立即清空旧客户操作并检查返回结果代次。持续切片、取消选择、关闭时等待任务完成，关闭后以独占句柄打开 SQLite 成功。见[最终补验](evidence/tests/isolated-final05.json)和[全仓比较](10_PERFORMANCE_AND_REGRESSION.md)。
+
+工作区修复后，另以解压后的[第三包](evidence/client/packaged-service03.json)、[第四包](evidence/client/packaged-service04.json)、[第五包](evidence/client/packaged-service05.json)独立运行，分别 4/4、3/3、3/3。第五包的独立脚本新增 `-Release` 参数，传发布输出根时先检查源码、版本、校验清单和服务程序摘要。三次均使用同一摄影项目与 100 张相片，每次重建服务数据和相册，以真实桌面视图模型和 HTTP 协议重做选择、备注、确认、归片和授权重提。小程序 5 项 Node 测试单列于[构建记录](evidence/tests/checks05.json)。
