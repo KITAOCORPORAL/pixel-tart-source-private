@@ -188,7 +188,7 @@ public sealed class StudioNodeGraphView:FrameworkElement
     private void OpenMenu(Point p,StudioGraphEdge? edge)
     {
         var menu=new ContextMenu();void Add(string title,Action run,bool enabled=true,string? why=null){var i=new MenuItem{Header=title,IsEnabled=enabled,ToolTip=why};i.Click+=(_,_)=>run();menu.Items.Add(i);}
-        var addNode=new MenuItem{Header="添加节点"};foreach(var (group,items) in NodeLibrary){var category=new MenuItem{Header=group};foreach(var (name,id) in items){var item=new MenuItem{Header=name,IsEnabled=!id.StartsWith("disabled:")};item.ToolTip=id.StartsWith("disabled:")?id[9..]:name;item.Click+=(_,_)=>ExecuteLibraryItem(id);category.Items.Add(item);}addNode.Items.Add(category);}menu.Items.Add(addNode);
+        var addNode=new MenuItem{Header="添加节点"};foreach(var (group,items) in NodeLibrary){var category=new MenuItem{Header=group};foreach(var (name,id) in items){var item=new MenuItem{Header=name,IsEnabled=Available(id)};item.ToolTip=LibraryHint(name,id);item.Click+=(_,_)=>ExecuteLibraryItem(id);category.Items.Add(item);}addNode.Items.Add(category);}menu.Items.Add(addNode);
         Add("自动排列节点",()=>editor.AutoArrangeGraph());
         Add("添加串行节点 · 基础",()=>editor.AddGraphSerialNode("BasicTone"));
         Add("添加并行节点",()=>editor.AddParallelGraphBranch(),editor.SelectedNodeEditable);
@@ -213,12 +213,16 @@ public sealed class StudioNodeGraphView:FrameworkElement
         return true;
     }
     private static readonly (string Group,(string Name,string Id)[] Items)[] NodeLibrary = new[]{("◐ 调色",new[]{("基础 / 曝光","BasicTone"),("白平衡","WhiteBalance"),("RGB 曲线","Curve"),("色轮","ColorBalance"),("取样颜色编辑（旧版）","ColorRange"),("色阶","Levels"),("肤色","SkinTone"),("细节","Details")}), ("▦ 透明图层",new[]{("画笔 / 修复 / 仿制","disabled:尚未接透明图层引擎")}), ("■ 填充",new[]{("纯色 / 渐变","disabled:填充节点尚未准入")}), ("⊕ 混合",new[]{("并行 / 图层混合","parallel")}), ("◌ 外部",new[]{("反向蒙版","disabled:尚未实现")}), ("▣ 即时胶片",new[]{("显影结果","disabled:请在即时胶片页显影，保留系统锁定配方")})};
+    private bool Available(string id)=>!id.StartsWith("disabled:",StringComparison.Ordinal) &&
+        (!editor.IsLinearGraph || id is "BasicTone" or "WhiteBalance" or "parallel");
+    private string LibraryHint(string name,string id)=>id.StartsWith("disabled:",StringComparison.Ordinal)?id[9..]:
+        Available(id)?name:"此工具尚未适配所选线性工作空间";
     private void ExecuteLibraryItem(string id){if(id.StartsWith("disabled:"))return;if(id=="parallel")editor.AddParallelGraphBranch();else editor.AddGraphSerialNode(id);}
     public event Action? RequestMask;
     public void OpenLibrary(FrameworkElement anchor)
     {
         var menu=new ContextMenu{PlacementTarget=anchor,StaysOpen=true};var panel=new StackPanel{Width=242};var search=new TextBox{Margin=new Thickness(4),ToolTip="搜索节点"};panel.Children.Add(search);var list=new StackPanel();panel.Children.Add(list);
-        void Populate(){list.Children.Clear();foreach(var (group,items) in NodeLibrary){var matched=items.Where(x=>(group+x.Item1).Contains(search.Text,StringComparison.CurrentCultureIgnoreCase)).ToArray();if(matched.Length==0)continue;list.Children.Add(new TextBlock{Text=group,Foreground=Color("#9CC4BA"),Margin=new Thickness(6)});foreach(var (name,id) in matched){var b=new Button{Content=name,IsEnabled=!id.StartsWith("disabled:"),ToolTip=id.StartsWith("disabled:")?id[9..]:name,HorizontalContentAlignment=HorizontalAlignment.Left};b.Click+=(_,_)=>{ExecuteLibraryItem(id);menu.IsOpen=false;};list.Children.Add(b);}}}
+        void Populate(){list.Children.Clear();foreach(var (group,items) in NodeLibrary){var matched=items.Where(x=>(group+x.Item1).Contains(search.Text,StringComparison.CurrentCultureIgnoreCase)).ToArray();if(matched.Length==0)continue;list.Children.Add(new TextBlock{Text=group,Foreground=Color("#9CC4BA"),Margin=new Thickness(6)});foreach(var (name,id) in matched){var b=new Button{Content=name,IsEnabled=Available(id),ToolTip=LibraryHint(name,id),HorizontalContentAlignment=HorizontalAlignment.Left};b.Click+=(_,_)=>{ExecuteLibraryItem(id);menu.IsOpen=false;};list.Children.Add(b);}}}
         search.TextChanged+=(_,_)=>Populate();Populate();menu.Items.Add(new MenuItem{Header=panel,StaysOpenOnClick=true});menu.IsOpen=true;search.Focus();
     }
 }

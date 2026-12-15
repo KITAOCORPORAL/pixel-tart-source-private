@@ -34,6 +34,48 @@ public partial class PhotoGradePageView
         panel.Children.Add(new Border{BorderBrush=new SolidColorBrush(Color.FromRgb(65,111,101)),BorderThickness=new(1),CornerRadius=new(5),Child=block,Margin=new(0,12,0,8)});
     }
 
+    // A keyboard-accessible alternative to dragging small port targets. Only explicit fan-out graphs can
+    // replace an incoming edge without disconnecting the chosen source from its other consumers.
+    private void ConnectGraphInput(object sender,RoutedEventArgs args)
+    {
+        if(model?.Editor is not {HasProfessionalRouting:true,ReadOnlyTarget:false,SelectedAdjustmentNode:{IsLocked:false} selected} editor) return;
+        var graph=editor.GraphView;
+        var menu=new ContextMenu{PlacementTarget=(Button)sender,Placement=PlacementMode.Bottom};
+        void Fill(ItemCollection items,string port)
+        {
+            var current=graph.Edges.SingleOrDefault(e=>e.To==selected.Id&&e.Input==port);
+            void Add(Guid from,string label)
+            {
+                var item=new MenuItem{Header=label,IsChecked=current?.From==from};
+                var next=graph.Connect(from,selected.Id,port);
+                try { next.Freeze(editor.AdjustmentNodes); }
+                catch(System.IO.InvalidDataException){return;} // a downstream node would create a cycle
+                item.IsEnabled=current?.From!=from && !editor.AdjustmentNodes.Any(n=>n.IsLocked && (n.Id==from || n.Id==current?.From));
+                item.Click+=(_,_)=>
+                {
+                    if(ReferenceEquals(model?.Editor,editor) && ReferenceEquals(editor.GraphView,graph) && editor.SelectedAdjustmentNode?.Id==selected.Id)
+                        editor.CommitGraph(next);
+                };
+                items.Add(item);
+            }
+            Add(StudioNodeGraph.Source,"源图");
+            int i=0;
+            foreach(var node in editor.AdjustmentNodes)
+            {
+                i++; if(node.Id!=selected.Id) Add(node.Id,$"{i:00}  {node.Name}");
+            }
+        }
+        if(selected.Type==ColorStudioNodeType.GraphMix)
+        {
+            foreach(var (label,port) in new[]{("底图","base"),("图层","layer")})
+            {
+                var sub=new MenuItem{Header=label};Fill(sub.Items,port);menu.Items.Add(sub);
+            }
+        }
+        else Fill(menu.Items,"rgb");
+        menu.IsOpen=true;
+    }
+
     private void ShowLinearRange()
     {
         if(model?.Editor is not {IsLinearGraph:true,SelectedAdjustmentNode:{IsLocked:false} n,ReadOnlyTarget:false} editor)return;

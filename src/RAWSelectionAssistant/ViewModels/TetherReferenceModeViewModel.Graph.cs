@@ -95,10 +95,13 @@ public sealed partial class TetherReferenceModeViewModel
         var next=AdjustmentStack with{Nodes=AdjustmentNodes.Append(node).ToArray(),Graph=graph with{Positions=graph.Positions.Append(new(node.Id,p.X+150,p.Y+92)).ToArray(),Edges=graph.Edges.Where(e=>e!=edge).Concat(new[]{new StudioGraphEdge(selected.Id,"rgb",node.Id,"rgb"),new StudioGraphEdge(node.Id,"rgb",edge.To,edge.Input)}).ToArray()}};return CommitGraphStack(next);
     }
 
-    public void ResetGraphNode(){if(SelectedAdjustmentNode is{Type:ColorStudioNodeType.GraphMix,IsLocked:false} node)ChangeStack(nodes=>nodes.Select(n=>n.Id==node.Id?n with{Opacity=.5,Blend=StudioLayerBlend.Normal,LocalMask=null}:n).ToArray());else ResetAdjustmentNodeCommand.Execute(null);}
-    private ColorAdjustmentStackNode? graphSettingsClipboard;
-    public void CopyGraphSettings(){if(SelectedAdjustmentNode is{} n)graphSettingsClipboard=n.Normalize();}
-    public void PasteGraphSettings(){if(graphSettingsClipboard is not{} copied||SelectedAdjustmentNode is not{IsLocked:false} selected||copied.Type!=selected.Type){StatusText="请选择相同类型的可编辑节点。";return;}ChangeStack(nodes=>nodes.Select(n=>n.Id==selected.Id?copied with{Id=selected.Id,Name=selected.Name,UserLocked=selected.UserLocked,SystemLocked=selected.SystemLocked}:n).ToArray());}
+    public void ResetGraphNode(){if(SelectedAdjustmentNode is{Type:ColorStudioNodeType.GraphMix,IsLocked:false} node)ChangeStack(nodes=>nodes.Select(n=>n.Id==node.Id?n with{Opacity=.5,Blend=StudioLayerBlend.Normal,LocalMask=null,NumericParameters=IsLinearGraph?new Dictionary<string,double>():n.NumericParameters}:n).ToArray());else ResetAdjustmentNodeCommand.Execute(null);}
+    private (ColorAdjustmentStackNode Node, string Domain, bool Linear)? graphSettingsClipboard;
+    public void CopyGraphSettings()
+    {
+        if(SelectedAdjustmentNode is{} n) graphSettingsClipboard=(n.Normalize(),AdjustmentStack.WorkingSpace,LinearDocumentEditing);
+    }
+    public void PasteGraphSettings(){if(graphSettingsClipboard is not{} clipboard || clipboard.Domain!=AdjustmentStack.WorkingSpace || clipboard.Linear!=LinearDocumentEditing || SelectedAdjustmentNode is not{IsLocked:false} selected||clipboard.Node.Type!=selected.Type){StatusText="请选择相同工作空间和类型的可编辑节点。";return;}var copied=clipboard.Node;ChangeStack(nodes=>nodes.Select(n=>n.Id==selected.Id?copied with{Id=selected.Id,Name=selected.Name,UserLocked=selected.UserLocked,SystemLocked=selected.SystemLocked}:n).ToArray());}
 
     public void SetGraphLabel(int label){if(label is <0 or >5||SelectedAdjustmentNode is not{IsLocked:false} selected)return;ChangeStack(nodes=>nodes.Select(n=>n.Id==selected.Id?n with{GraphLabel=label}:n).ToArray(),render:false);}
 
