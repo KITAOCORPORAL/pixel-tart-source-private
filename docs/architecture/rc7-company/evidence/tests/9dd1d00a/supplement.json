@@ -1,0 +1,76 @@
+{
+  "sourceCommit": "9dd1d00a40b2ee4a6f9215174c320ad06b995873",
+  "inputs": [
+    "5f1f9b5b7899d983042ca038e7718b4ef6bb9d0f54ce05c15b66bf86316c02dd",
+    "73c79fd9fbd73dff89548b611aaedc3c5a7e3412ec190c23881ea8434ff2214c",
+    "142d6b48607724aea500ac64929e9df1ac7de0178065f0e09d6030155ff60eb8",
+    "6f596bb234ee5de206c66594bc84205349c363fd6a89ae188ff76dab7c5e53b9"
+  ],
+  "limitBytesPerProcess": 2147483648,
+  "cases": {
+    "core": {
+      "exitCode": 0,
+      "guardHit": false,
+      "peakPrivate": 651284480,
+      "peakWorkingSet": 697962496,
+      "samples": 429,
+      "testAssemblySha256": "5ee26f24792dcab507a4d674f86742cf4e5fb31b10aaad99f7e4b176ac063170",
+      "expected": 6,
+      "counts": {
+        "Passed": 6,
+        "Failed": 0,
+        "NotExecuted": 0
+      },
+      "trxSha256": "c3bde0be0975803d60d53c520728f29a8d8c66c06e81d44c0fb5ce0a0c017cc0",
+      "passed": true
+    },
+    "camera": {
+      "exitCode": 0,
+      "guardHit": false,
+      "peakPrivate": 87031808,
+      "peakWorkingSet": 146485248,
+      "samples": 286,
+      "testAssemblySha256": "ced1231bdd28d5817c53ef3952591e3bc90f6998c1136609ead11ad095d487ed",
+      "expected": 4,
+      "counts": {
+        "Passed": 4,
+        "Failed": 0,
+        "NotExecuted": 0
+      },
+      "trxSha256": "d883b2fc8e20c8ac6f7939eb551bcf4dd7b25fe4cbd18281a8e1fd9f8b624fef",
+      "passed": true
+    },
+    "graph": {
+      "exitCode": 0,
+      "guardHit": false,
+      "peakPrivate": 1343176704,
+      "peakWorkingSet": 1350762496,
+      "samples": 1344,
+      "testAssemblySha256": "ced1231bdd28d5817c53ef3952591e3bc90f6998c1136609ead11ad095d487ed",
+      "expected": 2,
+      "counts": {
+        "Passed": 2,
+        "Failed": 0,
+        "NotExecuted": 0
+      },
+      "trxSha256": "1435af05e0a6657d94cc35d47e484a3e2b74a649a520332c5a8cae9f72de5ca2",
+      "passed": true
+    },
+    "tools": {
+      "exitCode": 0,
+      "guardHit": false,
+      "peakPrivate": 143265792,
+      "peakWorkingSet": 258740224,
+      "samples": 328,
+      "testAssemblySha256": "ced1231bdd28d5817c53ef3952591e3bc90f6998c1136609ead11ad095d487ed",
+      "expected": 4,
+      "counts": {
+        "Passed": 4,
+        "Failed": 0,
+        "NotExecuted": 0
+      },
+      "trxSha256": "6dd76cd00e8fa59294fa283824f61e5fff05b8f2009bb123d95a0e2fd795bbfc",
+      "passed": true
+    }
+  }
+}

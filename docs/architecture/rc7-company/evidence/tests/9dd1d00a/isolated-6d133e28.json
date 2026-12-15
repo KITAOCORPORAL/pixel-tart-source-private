@@ -1,0 +1,274 @@
+{
+  "sourceCommit": "6d133e2822490decfa6683c59e8288187ea2ae15",
+  "assemblySha256": "daf808a54c9e5b007925b14171ea3bd51eacc9b981eea9c24aa8cc9c888dc9fb",
+  "runs": [
+    {
+      "exitCode": 1,
+      "guardHit": false,
+      "peakPrivate": 273690624,
+      "peakWorkingSet": 378114048,
+      "samples": 230,
+      "group": "cms",
+      "testClass": "R53CmsClosureTests",
+      "trxSha256": "3f965615850377c58bb4444a3a6b70c4a7dc821041b015f1fc2d2486d83fd7dd",
+      "results": [
+        {
+          "method": "PublishingServiceCarriesActualProfileReceiptAndSecondPublishingPass",
+          "outcome": "Failed"
+        },
+        {
+          "method": "IccEditInstantVariantReopenPublishResizeWatermarkAndExport",
+          "outcome": "Failed"
+        },
+        {
+          "method": "ExportUsesFrozenManagedVariantAcrossSwitchAndDisposal",
+          "outcome": "Passed"
+        },
+        {
+          "method": "R3ManagedCurrentInputAndSeedControlsProduceOffscreenProductEvidence",
+          "outcome": "Failed"
+        },
+        {
+          "method": "NewBlendsPreserveTransparentEdgesAndDoNotMultiplySourceAlphaTwice",
+          "outcome": "Passed"
+        },
+        {
+          "method": "ManagedJpegLosslessAlphaWorkingV2AndFailureRecovery",
+          "outcome": "Passed"
+        },
+        {
+          "method": "JpegCodecRootCauseProbe",
+          "outcome": "Passed"
+        },
+        {
+          "method": "MidExportCancellationEncoderAndDiskFullFaultsKeepOriginalAndNoSuccess",
+          "outcome": "Passed"
+        },
+        {
+          "method": "AdmittedBlendsMaskOpacityReopenAndLosslessParity",
+          "outcome": "Failed"
+        },
+        {
+          "method": "PublishingManagedResampleAndTransparentWatermarkHaveNumericalColorContract",
+          "outcome": "Passed"
+        },
+        {
+          "method": "R3ManagedOriginalCurrentPreviewCancelSeedAndFrozenRecipe",
+          "outcome": "Failed"
+        },
+        {
+          "method": "WideGamutBoundaryRoundtripAndUnsupportedToolDoesNotMutate",
+          "outcome": "Failed"
+        }
+      ]
+    },
+    {
+      "exitCode": 0,
+      "guardHit": false,
+      "peakPrivate": 33738752,
+      "peakWorkingSet": 96026624,
+      "samples": 47,
+      "group": "cms",
+      "testClass": "R53CmsClosureTests",
+      "trxSha256": "a670608d6d3f1f4f74ea1a47266997df42f15d16efda200d82c2855b3bc1f3c2",
+      "results": [
+        {
+          "method": "ManagedFilmPersistentSampleReopensInIndependentTestProcess",
+          "outcome": "NotExecuted"
+        }
+      ]
+    },
+    {
+      "exitCode": 0,
+      "guardHit": false,
+      "peakPrivate": 618229760,
+      "peakWorkingSet": 423047168,
+      "samples": 655,
+      "group": "planning",
+      "testClass": "PlanningCanvasHostedTests",
+      "trxSha256": "27e2be53034358a5aa739e9bc028dc62759392c827ae000be3663da83156122d",
+      "results": [
+        {
+          "method": "CompleteHostActualCaptureButtonAndFreeCanvasLayout",
+          "outcome": "Passed"
+        }
+      ]
+    },
+    {
+      "exitCode": 0,
+      "guardHit": false,
+      "peakPrivate": 576847872,
+      "peakWorkingSet": 493805568,
+      "samples": 527,
+      "group": "company",
+      "testClass": "CompanyCanvasWorkflowTests",
+      "trxSha256": "afdf07340e4ccb634860c6623aa0d9f9125c3986a1fcf1e054f787fdf1226d67",
+      "results": [
+        {
+          "method": "CompleteAppCreateMixedCanvasSaveAndInsertFixedSnapshot",
+          "outcome": "Passed"
+        }
+      ]
+    },
+    {
+      "exitCode": 0,
+      "guardHit": false,
+      "peakPrivate": 698933248,
+      "peakWorkingSet": 465457152,
+      "samples": 443,
+      "group": "company",
+      "testClass": "CompanyCanvasWorkflowTests",
+      "trxSha256": "84fc3bfc556bf3ce905c857ae38fa0bf668f5ffeb781f291b8fa8befdd316c46",
+      "results": [
+        {
+          "method": "IndependentCompleteAppReopenEditAndManuallyUpdateSnapshot",
+          "outcome": "Passed"
+        }
+      ]
+    },
+    {
+      "exitCode": 0,
+      "guardHit": false,
+      "peakPrivate": 556597248,
+      "peakWorkingSet": 404033536,
+      "samples": 343,
+      "group": "company",
+      "testClass": "CompanyCanvasWorkflowTests",
+      "trxSha256": "b8f6be910c17b5d1b638b8a1e9a80de9a018079cc3d8f8bbbfd4c69020f655ce",
+      "results": [
+        {
+          "method": "ThirdCompleteAppReopenKeepsBothSnapshotIdentitiesAndLayerStates",
+          "outcome": "Passed"
+        }
+      ]
+    },
+    {
+      "exitCode": 0,
+      "guardHit": false,
+      "peakPrivate": 490557440,
+      "peakWorkingSet": 356986880,
+      "samples": 287,
+      "group": "company",
+      "testClass": "CompanyCanvasWorkflowTests",
+      "trxSha256": "e780796208909e49d60f9afcb2ac5b583ebb8ae04c0f910a10dc72dc54a069ee",
+      "results": [
+        {
+          "method": "BusyLibraryReportsInlineAndPreservesCurrentCanvas",
+          "outcome": "Passed"
+        }
+      ]
+    },
+    {
+      "exitCode": 0,
+      "guardHit": false,
+      "peakPrivate": 393138176,
+      "peakWorkingSet": 382595072,
+      "samples": 363,
+      "group": "company",
+      "testClass": "CompanyCanvasWorkflowTests",
+      "trxSha256": "210da341bbc0f4890a3d67204c4a5e7d5885df57864a5fed4bdf97729985db00",
+      "results": [
+        {
+          "method": "LinkedBookingContinuePlanningClosesSavedOverlayAndKeepsProjectIdentity",
+          "outcome": "Passed"
+        }
+      ]
+    },
+    {
+      "exitCode": 0,
+      "guardHit": false,
+      "peakPrivate": 459255808,
+      "peakWorkingSet": 410152960,
+      "samples": 577,
+      "group": "favorite",
+      "testClass": "CanvasFavoriteAppAcceptanceTests",
+      "trxSha256": "c02e126d32a9a91483ef4f5492addee3ad484c8a28ef9054a5af97851988892a",
+      "results": [
+        {
+          "method": "Phase1FavoriteViaVisibleMaterialShelf",
+          "outcome": "Passed"
+        }
+      ]
+    },
+    {
+      "exitCode": 0,
+      "guardHit": false,
+      "peakPrivate": 403230720,
+      "peakWorkingSet": 401838080,
+      "samples": 1001,
+      "group": "favorite",
+      "testClass": "CanvasFavoriteAppAcceptanceTests",
+      "trxSha256": "74734e19e45f5c3ae4e499829cc18ca95b1f4b13f8842b3ad920d7d619113dce",
+      "results": [
+        {
+          "method": "Phase2RestartFilterFavoriteAddAndSave",
+          "outcome": "Passed"
+        }
+      ]
+    },
+    {
+      "exitCode": 1,
+      "guardHit": false,
+      "peakPrivate": 440233984,
+      "peakWorkingSet": 410959872,
+      "samples": 847,
+      "group": "favorite",
+      "testClass": "CanvasFavoriteAppAcceptanceTests",
+      "trxSha256": "40b3da0ffeba79b4a6d74c9ed36529911f56d52c6f71289c21fea2558ec38c31",
+      "results": [
+        {
+          "method": "Phase3ReopenProjectExportAlphaAndUnfavorite",
+          "outcome": "Failed"
+        }
+      ]
+    },
+    {
+      "exitCode": 0,
+      "guardHit": false,
+      "peakPrivate": 432685056,
+      "peakWorkingSet": 424017920,
+      "samples": 2615,
+      "group": "usage",
+      "testClass": "CanvasFavoriteAppAcceptanceTests",
+      "trxSha256": "f5035929a4da0be9dbd5b231c2949839bb69b1c458b2f31636e5585aa357b1f0",
+      "results": [
+        {
+          "method": "UsedPhase1AddRemoveMultiplicityUndoRedoAndSave",
+          "outcome": "Passed"
+        }
+      ]
+    },
+    {
+      "exitCode": 0,
+      "guardHit": false,
+      "peakPrivate": 455618560,
+      "peakWorkingSet": 435609600,
+      "samples": 1903,
+      "group": "usage",
+      "testClass": "CanvasFavoriteAppAcceptanceTests",
+      "trxSha256": "f499997189b1c2a2806b1fa249d8a35e1daf31d1b74a7905e7605bdf73ee7840",
+      "results": [
+        {
+          "method": "UsedPhase2RestartSwitchCanvasAndUnfavoriteKeepsUsage",
+          "outcome": "Passed"
+        }
+      ]
+    },
+    {
+      "exitCode": 1,
+      "guardHit": false,
+      "peakPrivate": 423202816,
+      "peakWorkingSet": 438321152,
+      "samples": 2053,
+      "group": "usage",
+      "testClass": "CanvasFavoriteAppAcceptanceTests",
+      "trxSha256": "e717ceb2bc43adf899344a53c8c4f8755c5d27df5385bbf01dd2d459c272516c",
+      "results": [
+        {
+          "method": "UsedPhase3SwitchLibraryRestoreOriginalAndExport",
+          "outcome": "Failed"
+        }
+      ]
+    }
+  ]
+}
