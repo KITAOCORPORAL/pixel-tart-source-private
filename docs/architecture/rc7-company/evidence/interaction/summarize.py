@@ -85,4 +85,3 @@ if __name__ == '__main__':
         changes = [g['firstChangeMs'] for g in gs if g['firstChangeMs'] is not None]
         print(row['source'][:8], row['slider'], round(median(changes),2) if changes else None,
               round(median(g['releaseToFinalMs'] for g in gs),2), [g['heldChanges'] for g in gs], row['guardPeakMiB'])
-

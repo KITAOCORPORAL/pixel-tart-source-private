@@ -28,9 +28,9 @@
 
 ```powershell
 python docs/architecture/rc7-company/evidence/legacy-color-range/run.py `
-  E:\Kitao-IsolatedRuns\guangjing-rc7-company-20261215\final `
-  'D:\AI AGENT\.dotnet\dotnet.exe' `
-  E:\Kitao-IsolatedRuns\guangjing-rc7-company-20261215\research\legacy-range-rerun
+  $ReleaseRoot `
+  $DotnetExe `
+  $NewOutput
 ```
 
 脚本会重新绑定产品包中的 `KitaoPhotoSelector.dll` 和 `RAWSelectionAssistant.Core.dll`，在非输入桌面执行编辑和独立重开。原始运行目录保留在本机，提交内容仅包含合成输入的摘要、参数和像素哈希。`Program.cs` 是普通 Release 测试窗口，不修改产品。
@@ -38,3 +38,7 @@ python docs/architecture/rc7-company/evidence/legacy-color-range/run.py `
 ## 限制
 
 回归范围为 PV2。取样由测试向页面的取样处理提交视口坐标。滑杆使用 WPF AutomationPeer 与定向的 Thumb 事件，实体鼠标手感、屏幕显示延迟和每种 DPI 的物理命中仍待现场验收。
+
+## 最终包复测
+
+以 9dd1d00a 的发布组件重跑同一 PV2 流程。最终目标色块为 (252,221,188)，蓝色控制块为 (38,84,165)，两次进程正常退出。完整 RGB 摘要仍为上表的 77AE8972…7063E。撤销、重做和独立重开通过。命令中三个变量分别表示带 package.json 的发行目录、SDK 的 dotnet.exe 和尚未创建的运行目录。[最终包结果](results-9dd1d00a.json)

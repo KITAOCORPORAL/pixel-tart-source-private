@@ -1,0 +1,168 @@
+{
+  "sourceCommit": "9dd1d00a40b2ee4a6f9215174c320ad06b995873",
+  "curve": {
+    "gestures": [
+      {
+        "generation": 1,
+        "afterGeneration": 13,
+        "postedAfter": 6329306710604,
+        "expectedX": 0.5,
+        "expectedY": 0.67,
+        "actualX": 0.501190476190476,
+        "actualY": 0.6696202531645574,
+        "passed": true
+      },
+      {
+        "generation": 13,
+        "afterGeneration": 28,
+        "postedAfter": 6329323473158,
+        "expectedX": 0.501190476190476,
+        "expectedY": 0.4996202531645574,
+        "actualX": 0.5034722222222222,
+        "actualY": 0.49746835443038,
+        "passed": true
+      },
+      {
+        "generation": 28,
+        "afterGeneration": 41,
+        "postedAfter": 6329337027945,
+        "expectedX": 0.5034722222222222,
+        "expectedY": 0.66746835443038,
+        "actualX": 0.5057870370370365,
+        "actualY": 0.6670886075949368,
+        "passed": true
+      }
+    ],
+    "saved": {
+      "points": [
+        {
+          "X": 0,
+          "Y": 0
+        },
+        {
+          "X": 0.25,
+          "Y": 0.25
+        },
+        {
+          "X": 0.5057870370370365,
+          "Y": 0.6670886075949368
+        },
+        {
+          "X": 0.75,
+          "Y": 0.75
+        },
+        {
+          "X": 1,
+          "Y": 1
+        }
+      ],
+      "passed": true
+    },
+    "reopened": {
+      "passed": true,
+      "points": [
+        {
+          "X": 0,
+          "Y": 0
+        },
+        {
+          "X": 0.25,
+          "Y": 0.25
+        },
+        {
+          "X": 0.5057870370370365,
+          "Y": 0.6670886075949368
+        },
+        {
+          "X": 0.75,
+          "Y": 0.75
+        },
+        {
+          "X": 1,
+          "Y": 1
+        }
+      ]
+    },
+    "guard": [
+      {
+        "ExitCode": 0,
+        "stop": false,
+        "samples": 435,
+        "peakPrivateBytes": 1722683392,
+        "osPeakWorkingSetBytes": 1702055936
+      },
+      {
+        "ExitCode": 0,
+        "stop": false,
+        "samples": 288,
+        "peakPrivateBytes": 1425485824,
+        "osPeakWorkingSetBytes": 1373720576
+      }
+    ]
+  },
+  "skin": {
+    "slider": "CompactStudioSlider-SkinTone-hue_uniformity",
+    "inputs": [
+      "142d6b48607724aea500ac64929e9df1ac7de0178065f0e09d6030155ff60eb8",
+      "73c79fd9fbd73dff89548b611aaedc3c5a7e3412ec190c23881ea8434ff2214c"
+    ],
+    "guard": [
+      {
+        "ExitCode": 0,
+        "stop": false,
+        "samples": 707,
+        "peakPrivateBytes": 1600065536,
+        "osPeakWorkingSetBytes": 1603158016
+      },
+      {
+        "ExitCode": 0,
+        "stop": false,
+        "samples": 373,
+        "peakPrivateBytes": 1464029184,
+        "osPeakWorkingSetBytes": 1399091200
+      }
+    ],
+    "gestures": [
+      {
+        "before": 0,
+        "final": 25.499999999999318,
+        "dragOk": true,
+        "pixelsChanged": true,
+        "observedDuringDrag": 1,
+        "onExpectedThumb": true,
+        "beforeHash": "1394C85D6B97757850D38FAE1D17C12F54E35EF8BF0895F4A98424E49E3F427C",
+        "afterHash": "ED8CF4C4DC54DF0DED86DCAFCD0F2B28FCF353A2126C64417D2BFAB9448C3D9F"
+      },
+      {
+        "before": 25.499999999999318,
+        "final": 0,
+        "dragOk": true,
+        "pixelsChanged": true,
+        "observedDuringDrag": 2,
+        "onExpectedThumb": true,
+        "beforeHash": "ED8CF4C4DC54DF0DED86DCAFCD0F2B28FCF353A2126C64417D2BFAB9448C3D9F",
+        "afterHash": "1394C85D6B97757850D38FAE1D17C12F54E35EF8BF0895F4A98424E49E3F427C"
+      },
+      {
+        "before": 0,
+        "final": 25.499999999998977,
+        "dragOk": true,
+        "pixelsChanged": true,
+        "observedDuringDrag": 3,
+        "onExpectedThumb": true,
+        "beforeHash": "1394C85D6B97757850D38FAE1D17C12F54E35EF8BF0895F4A98424E49E3F427C",
+        "afterHash": "ED8CF4C4DC54DF0DED86DCAFCD0F2B28FCF353A2126C64417D2BFAB9448C3D9F"
+      }
+    ],
+    "reopen": {
+      "expected": 25.499999999998977,
+      "actual": 25.499999999998977,
+      "passed": true,
+      "width": 1067,
+      "height": 1600,
+      "pixelHash": "ED8CF4C4DC54DF0DED86DCAFCD0F2B28FCF353A2126C64417D2BFAB9448C3D9F",
+      "matched": true,
+      "sameTargetAndVariant": true
+    }
+  }
+}

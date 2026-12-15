@@ -1,0 +1,118 @@
+{
+  "sourceCommit": "9dd1d00a40b2ee4a6f9215174c320ad06b995873",
+  "binarySha256": {
+    "KitaoPhotoSelector.exe": "4eb2ce18f0c62a0b9c00a4b598dfcf7960a84b4cce5c1a466f2e229e3e9ce024",
+    "KitaoPhotoSelector.dll": "3eb0f7f7e295145db7467d43c719b8256c310658721bd7f3c56302d35b16638d",
+    "RAWSelectionAssistant.Core.dll": "6229a887b59b037738ac8e5f486215a5c8e3cfd555ce48a09a0471102704f30c",
+    "PixelTart.Modules.AssetLibrary.dll": "84e809d1326c7267d6fbd1930cbfcdfca15bbb289656b758f72655641d18b7a4"
+  },
+  "guards": {
+    "fresh": {
+      "ExitCode": 0,
+      "stop": false,
+      "samples": 941,
+      "peakPrivateBytes": 1411461120,
+      "osPeakWorkingSetBytes": 1438216192
+    },
+    "arrows-paced": {
+      "ExitCode": 0,
+      "stop": false,
+      "samples": 644,
+      "peakPrivateBytes": 1492873216,
+      "osPeakWorkingSetBytes": 1504137216
+    },
+    "arrows": {
+      "ExitCode": 0,
+      "stop": false,
+      "samples": 618,
+      "peakPrivateBytes": 1465569280,
+      "osPeakWorkingSetBytes": 1468092416
+    }
+  },
+  "stages": {
+    "arrows-paced": {
+      "switches": 32,
+      "postedMs": 6459.3926,
+      "sameLastFrame": true,
+      "firstSize": [
+        1067,
+        1600
+      ],
+      "lastSize": [
+        1067,
+        1600
+      ],
+      "starsA": 4,
+      "starsB": 5,
+      "active": "B",
+      "EV_A": 0,
+      "EV_B": 0,
+      "drawsAfterInput": 32,
+      "observedRoleOrder": "BABABABABABABABABABABABABABABABAB",
+      "drawingSha256": "ff54c29c71ef94ee5c6573723ee2d7be8f427e1bde61244af9850ea4a7c4489f",
+      "medianMs": 126.0885,
+      "p95NearestRankMs": 156.0722,
+      "maximumMs": 179.9855,
+      "acknowledgementsMs": [
+        179.9855,
+        156.0722,
+        135.7546,
+        146.8194,
+        141.1891,
+        122.9817,
+        122.9051,
+        126.0941,
+        123.2585,
+        130.0652,
+        126.1024,
+        125.4446,
+        122.097,
+        131.7349,
+        118.9578,
+        116.23,
+        120.0053,
+        126.0815,
+        127.1518,
+        128.7946,
+        124.1716,
+        116.0784,
+        143.6107,
+        117.7354,
+        130.1922,
+        119.0058,
+        126.9108,
+        126.0829,
+        127.3239,
+        138.5295,
+        120.2119,
+        118.0108
+      ]
+    },
+    "arrows": {
+      "switches": 32,
+      "postedMs": 4127.7634,
+      "sameLastFrame": true,
+      "firstSize": [
+        1067,
+        1600
+      ],
+      "lastSize": [
+        1067,
+        1600
+      ],
+      "starsA": 4,
+      "starsB": 5,
+      "active": "B",
+      "EV_A": 0,
+      "EV_B": 0,
+      "drawsAfterInput": 28,
+      "observedRoleOrder": "BABABABABABABABABABABABABABAB",
+      "drawingSha256": "97199c3ca8b0bf251a26e21ad69b43cbf88b8d8a4069c8cb9ead960adf915fb9"
+    }
+  },
+  "inputs": [
+    "73c79fd9fbd73dff89548b611aaedc3c5a7e3412ec190c23881ea8434ff2214c",
+    "142d6b48607724aea500ac64929e9df1ac7de0178065f0e09d6030155ff60eb8"
+  ],
+  "allObservedFramesMatchTwoDistinctFivePointReferences": true
+}

@@ -1,0 +1,86 @@
+{
+  "sourceCommit": "9dd1d00a40b2ee4a6f9215174c320ad06b995873",
+  "assemblySha256": "5ee26f24792dcab507a4d674f86742cf4e5fb31b10aaad99f7e4b176ac063170",
+  "test": "ContinuousComplexMaskWorkerPublishesBeforePenStops",
+  "fullSuite": "Failed: first frame budget",
+  "isolatedRuns": [
+    {
+      "sourceWidth": 6000,
+      "sourceHeight": 4000,
+      "strokes": 20,
+      "points": 20000,
+      "firstFrameMs": 355.2057,
+      "duringFrames": 43,
+      "total": 45,
+      "last": 99,
+      "maxConcurrency": 1,
+      "scope": "Actual compiled mask sampler under continuous inputs; not physical pointer",
+      "trxSha256": "74869f2c3fe334fe7fa5c59aaa1588df1363c66d72f472d857de6c0a115d7619"
+    },
+    {
+      "sourceWidth": 6000,
+      "sourceHeight": 4000,
+      "strokes": 20,
+      "points": 20000,
+      "firstFrameMs": 334.3542,
+      "duringFrames": 45,
+      "total": 46,
+      "last": 99,
+      "maxConcurrency": 1,
+      "scope": "Actual compiled mask sampler under continuous inputs; not physical pointer",
+      "trxSha256": "e940de122c3da714bf69669834b64fd8f0e10ea559640fdebd6685e44a765562"
+    },
+    {
+      "sourceWidth": 6000,
+      "sourceHeight": 4000,
+      "strokes": 20,
+      "points": 20000,
+      "firstFrameMs": 312.8894,
+      "duringFrames": 44,
+      "total": 45,
+      "last": 99,
+      "maxConcurrency": 1,
+      "scope": "Actual compiled mask sampler under continuous inputs; not physical pointer",
+      "trxSha256": "a4caa4635544dff8e3126ebcbc8e3705b315a72238740abbe37802c785fddd7c"
+    },
+    {
+      "sourceWidth": 6000,
+      "sourceHeight": 4000,
+      "strokes": 20,
+      "points": 20000,
+      "firstFrameMs": 344.5384,
+      "duringFrames": 40,
+      "total": 42,
+      "last": 99,
+      "maxConcurrency": 1,
+      "scope": "Actual compiled mask sampler under continuous inputs; not physical pointer",
+      "trxSha256": "34fe3bcd16f3412cf15b9b513bb9943f943e9a181b1af2a481d92420b39376d2"
+    },
+    {
+      "sourceWidth": 6000,
+      "sourceHeight": 4000,
+      "strokes": 20,
+      "points": 20000,
+      "firstFrameMs": 327.4304,
+      "duringFrames": 44,
+      "total": 45,
+      "last": 99,
+      "maxConcurrency": 1,
+      "scope": "Actual compiled mask sampler under continuous inputs; not physical pointer",
+      "trxSha256": "7c6456c405d5563aabb86a1aa1b27154b67bef58bdeb7ef0031bbda688ebd536"
+    },
+    {
+      "sourceWidth": 6000,
+      "sourceHeight": 4000,
+      "strokes": 20,
+      "points": 20000,
+      "firstFrameMs": 332.9973,
+      "duringFrames": 44,
+      "total": 45,
+      "last": 99,
+      "maxConcurrency": 1,
+      "scope": "Actual compiled mask sampler under continuous inputs; not physical pointer",
+      "trxSha256": "7a9dd8b26004a321cb698b12abd525387d07354a8ff7750b4013859bcd7c13a8"
+    }
+  ]
+}

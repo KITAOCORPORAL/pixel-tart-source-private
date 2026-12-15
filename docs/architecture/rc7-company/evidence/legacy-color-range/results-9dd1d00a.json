@@ -1,0 +1,174 @@
+{
+  "sourceCommit": "9dd1d00a40b2ee4a6f9215174c320ad06b995873",
+  "isolation": {
+    "interactiveStation": false,
+    "inputInjected": false,
+    "switchedInputDesktop": false
+  },
+  "edit": {
+    "fingerprint": {
+      "main": "3eb0f7f7e295145db7467d43c719b8256c310658721bd7f3c56302d35b16638d",
+      "core": "6229a887b59b037738ac8e5f486215a5c8e3cfd555ce48a09a0471102704f30c",
+      "input": "ae40fb2bdbf642718a82ab01b1781e2dd931794e3931a395e7e3aca3d04377fe"
+    },
+    "baseline": {
+      "Hash": "E03B7A5533EB0DD6EB8295F547921D7F6DCDB1F47F2BC2270F691BDBD8E15395",
+      "Target": [
+        171,
+        88,
+        61
+      ],
+      "Control": [
+        38,
+        84,
+        165
+      ]
+    },
+    "sampled": {
+      "R": 171,
+      "G": 88,
+      "B": 61
+    },
+    "gestures": [
+      {
+        "key": "hue",
+        "values": [
+          12,
+          25,
+          39,
+          51,
+          30
+        ],
+        "publishedAtRelease": 0,
+        "published": 1,
+        "releaseMs": 554.2506,
+        "frame": {
+          "Hash": "A9210505335312B821F09D7908EA92B124DB5645A045374A12044A4AF0461772",
+          "Target": [
+            158,
+            100,
+            16
+          ],
+          "Control": [
+            38,
+            84,
+            165
+          ]
+        }
+      },
+      {
+        "key": "saturation",
+        "values": [
+          -9,
+          -17,
+          -29,
+          -41,
+          -52
+        ],
+        "publishedAtRelease": 0,
+        "published": 1,
+        "releaseMs": 576.1443999999999,
+        "frame": {
+          "Hash": "EBA00ED40A0795BCE29107488700C525B9F3BCF4F0BA1F6F4252AE789977AAF3",
+          "Target": [
+            137,
+            109,
+            79
+          ],
+          "Control": [
+            38,
+            84,
+            165
+          ]
+        }
+      },
+      {
+        "key": "lightness",
+        "values": [
+          6,
+          12,
+          20,
+          28,
+          36
+        ],
+        "publishedAtRelease": 1,
+        "published": 2,
+        "releaseMs": 566.5600000000001,
+        "frame": {
+          "Hash": "77AE89725F9A730741B0AFAEA7A05AF63D74B7E8A5B76235F1644659E707063E",
+          "Target": [
+            252,
+            221,
+            188
+          ],
+          "Control": [
+            38,
+            84,
+            165
+          ]
+        }
+      }
+    ],
+    "final": {
+      "Hash": "77AE89725F9A730741B0AFAEA7A05AF63D74B7E8A5B76235F1644659E707063E",
+      "Target": [
+        252,
+        221,
+        188
+      ],
+      "Control": [
+        38,
+        84,
+        165
+      ]
+    },
+    "version": 2,
+    "WorkingSpace": "OKLabD65",
+    "undoRedoExact": true,
+    "stableAfterRedo": true,
+    "parameters": {
+      "range_version": 2,
+      "hue": 30,
+      "saturation": -52,
+      "lightness": 36
+    }
+  },
+  "reopen": {
+    "fingerprint": {
+      "main": "3eb0f7f7e295145db7467d43c719b8256c310658721bd7f3c56302d35b16638d",
+      "core": "6229a887b59b037738ac8e5f486215a5c8e3cfd555ce48a09a0471102704f30c",
+      "input": "ae40fb2bdbf642718a82ab01b1781e2dd931794e3931a395e7e3aca3d04377fe"
+    },
+    "frame": {
+      "Hash": "77AE89725F9A730741B0AFAEA7A05AF63D74B7E8A5B76235F1644659E707063E",
+      "Target": [
+        252,
+        221,
+        188
+      ],
+      "Control": [
+        38,
+        84,
+        165
+      ]
+    },
+    "version": 2,
+    "exact": true
+  },
+  "guards": {
+    "edit": {
+      "exitCode": 0,
+      "stopped": false,
+      "limitBytes": 2147483648,
+      "privateBytes": 201781248,
+      "workingSetBytes": 258764800
+    },
+    "reopen": {
+      "exitCode": 0,
+      "stopped": false,
+      "limitBytes": 2147483648,
+      "privateBytes": 155045888,
+      "workingSetBytes": 198586368
+    }
+  }
+}
