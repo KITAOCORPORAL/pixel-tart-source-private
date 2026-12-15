@@ -1,0 +1,30 @@
+{
+  "scope": "Development input snapshot, frozen now after the listed tests. This receipt is not a final package binding; full source provenance is carried by commits b11f3030 and 45c9fb7a. Builds were ordinary Release and no custom flags.",
+  "commits": [
+    "b11f3030",
+    "45c9fb7a"
+  ],
+  "sourceSha256": {
+    "src/RAWSelectionAssistant.Core/Services/Color/ControlledIcc/LcmsRgbEngine.cs": "3002843bf8780224f90d226add0b6032bd3f4c757a5dd2d0b5144e85d22606a1",
+    "src/RAWSelectionAssistant.Core/Services/Color/LinearRgbColorScience.cs": "6525098ac096b1a4b3fe3eee4ec6b260a8e1a231ba87304751a77b187b9f6a04",
+    "tests/RAWSelectionAssistant.Tests/Rc8ColorDiagnosticsTests.cs": "88f3d73e15e85601e7e4dcce19db6c8d3dbe9f464ef2f595e7ad90917d4de79f",
+    "src/RAWSelectionAssistant/ViewModels/TetherReferenceModeViewModel.SkinSampling.cs": "efa9bea4bafc5c025bb03f7d802817aeaff922ffad3d95879e9d167a816491ea",
+    "src/RAWSelectionAssistant/ViewModels/TetherReferenceModeViewModel.cs": "41d1ff9875de773f01085c1ee3a4b3c642cbad08b7db67cf5900375ef7c7b0d5",
+    "src/RAWSelectionAssistant/ViewModels/ReferenceColorWorkspaceViewModel.RangeSelection.cs": "493b7f59c0d5b98a0b3d55808561fb6bb0036df3fcc721d1eb3b631d18b5d81c",
+    "src/RAWSelectionAssistant/Views/PhotoGradePageView.R54.cs": "f78d75c21eaf9613f8052a21a7723a822d42b5d2f9f639c3320ee7d5b6bdf333",
+    "src/RAWSelectionAssistant/Views/StudioToolPanel.cs": "ab5477f3f10861c8366767f0a7f62aecbd4aa4f8cb76f80ff2b114c7c226f85f",
+    "src/RAWSelectionAssistant/Views/StudioNodeGraphView.cs": "9e633c1bff97cf50ceac104dd7eb675ab581b950510013d4e3f50a514bbb2b62",
+    "tests/RAWSelectionAssistant.WpfTests/Rc8SkinSamplingAndGraphTests.cs": "f238f8d0085f4a362d051a2caaf2d0f07b62e33e129ca05bc03e8d85e3d316cd",
+    "tests/RAWSelectionAssistant.WpfTests/Rc7LinearGraphControlsTests.cs": "cb8c104b9b82f932de5876ccccbcd3b0c913d99f7058bc4ded7d7a5b597bea27"
+  },
+  "binaries": {
+    "KitaoPhotoSelector.dll": "0add654c940edee334e7964c1840ec6f4db5f40c4aab30067abfeabffa32a05e",
+    "RAWSelectionAssistant.Core.dll": "824d06efc1f219e7e049bf9435dac4e9e952d102b299e0cd5ba1ded6d4076601",
+    "RAWSelectionAssistant.WpfTests.dll": "7de179016e8ab5c9d68262dc874a56b9f200f8e107a254ce1c5eb247b9914f75"
+  },
+  "captureSha256": {
+    "skin-page": "f10da69a2b67b0bb673ac8e669030d550ca65c59c10769dda5b5207162c0d65a",
+    "professional": "390068429ccf4748e436c93ac30078f306fa1ccbb192c640a16fe6af1a822ae0",
+    "simple": "df93cfcd9c1a39560fb113f39cc30e6dac365237475dd8ab3a2f1c961656d905"
+  }
+}
