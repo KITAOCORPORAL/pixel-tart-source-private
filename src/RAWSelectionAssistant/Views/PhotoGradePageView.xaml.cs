@@ -51,7 +51,7 @@ public partial class PhotoGradePageView:UserControl
  {
   DetachClippingWindow();
   EndPhotoPointerDrag();
-  ExitViewingTable();developedRecipeWindow?.Close();var presets=r53PresetCancellation;r53PresetCancellation=null;presets?.Cancel();StopMaskOverlay();CancelMaskStroke();r53MultiWindow?.Close();r53ResourceWindow?.Close();
+  ExitViewingTable();var presets=r53PresetCancellation;r53PresetCancellation=null;presets?.Cancel();StopMaskOverlay();CancelMaskStroke();r53MultiWindow?.Close();r53ResourceWindow?.Close();
   if(model is not null){PropertyChangedEventManager.RemoveHandler(model.Editor,MaskEditorChanged,string.Empty);PropertyChangedEventManager.RemoveHandler(model.Editor,R54EditorChanged,string.Empty);}
   ReleaseR53Compare();closeR53Inspection?.Invoke();
   if(model is not null){PropertyChangedEventManager.RemoveHandler(model,Changed,string.Empty);if(cancel){model.CancelFramePhotoPreviews();model.ExitInstantPresentationForLifecycle();}}
@@ -171,7 +171,7 @@ public partial class PhotoGradePageView:UserControl
  {
   if(e.PropertyName==nameof(ReferenceColorWorkspaceViewModel.RawPreviewQuality) && model?.RawPreviewQuality=="精细" && model.IsProfessionalRaw) RequestVisiblePhotoDetail();
   if(e.PropertyName==nameof(ReferenceColorWorkspaceViewModel.ActiveTarget) || model?.IsLoading==true || model?.IsExporting==true) EndClippingPreview();
-  if(e.PropertyName is nameof(ReferenceColorWorkspaceViewModel.ActiveTarget) or nameof(ReferenceColorWorkspaceViewModel.IsLoading) or nameof(ReferenceColorWorkspaceViewModel.IsLightPrintLocked)){developedRecipeWindow?.Close();if(developedSummary is not null){RightPanel.Children.Remove(developedSummary);developedSummary=null;}r54Graph?.RefreshDevelopedStage();}
+  if(e.PropertyName is nameof(ReferenceColorWorkspaceViewModel.ActiveTarget) or nameof(ReferenceColorWorkspaceViewModel.IsLoading) or nameof(ReferenceColorWorkspaceViewModel.IsLightPrintLocked)){if(developedSummary is not null){RightPanel.Children.Remove(developedSummary);developedSummary=null;}r54Graph?.RefreshDevelopedStage();}
   if(draggingPhotoSplit&&(e.PropertyName==nameof(ReferenceColorWorkspaceViewModel.ActiveTarget)||!CanDragPhotoSplit))EndPhotoPointerDrag();
   if(e.PropertyName==nameof(ReferenceColorWorkspaceViewModel.Layout)&&!savingPanelLayout){RestorePanelLayout();ApplyR53Layout();}
   if(e.PropertyName==nameof(ReferenceColorWorkspaceViewModel.R53Professional))ApplyR53Layout();

@@ -45,10 +45,9 @@ public partial class PhotoGradePageView
         r54Graph.LayoutChanged+=()=>{R54GraphZoomLabel.Text=$"{r54Graph.Zoom:P0}";SaveR54GraphLayout();};
         r54Graph.RequestMask+=()=>{R53Brush(this,new());OpenR53Panel();};
     }
-    private Window? developedRecipeWindow;
     private void ShowDevelopedStage(RAWSelectionAssistant.Core.Services.Projects.DevelopedStageProjection stage)
     {
-        developedRecipeWindow?.Close();EditModes.SelectedIndex=0;OpenR53Panel();
+        EditModes.SelectedIndex=0;OpenR53Panel();
         var body=new StackPanel{Margin=new Thickness(8)};body.Children.Add(new TextBlock{Text="配方摘要 · 已冻结",FontSize=12,Margin=new Thickness(0,6,0,10)});body.Children.Add(new TextBlock{Text="来源："+(stage.SourceVariantId is null?"原图":"固定变体"),TextWrapping=TextWrapping.Wrap});body.Children.Add(new TextBlock{Text="相纸 / 相框："+stage.FrameId,TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,6,0,6)});body.Children.Add(new TextBlock{Text="效果：即时胶片响应 → 照片窗口调整 → 独立纸框",TextWrapping=TextWrapping.Wrap});var advanced=new Expander{Header="高级详情",IsExpanded=false,Margin=new Thickness(0,12,0,0)};var stack=new StackPanel();stack.Children.Add(new TextBlock{Text=$"版本 {stage.RecipeVersion} / {stage.RecipeSha256}",TextWrapping=TextWrapping.Wrap});var copy=new Button{Content="复制 JSON"};copy.Click+=(_,_)=>Clipboard.SetText(stage.FrozenRecipeJson);stack.Children.Add(copy);stack.Children.Add(new TextBox{Text=stage.FrozenRecipeJson,IsReadOnly=true,TextWrapping=TextWrapping.Wrap,MaxHeight=240,VerticalScrollBarVisibility=ScrollBarVisibility.Auto});advanced.Content=stack;body.Children.Add(advanced);var close=new Button{Content="返回参数",Margin=new Thickness(0,12,0,0)};close.Click+=(_,_)=>{if(developedSummary is not null){RightPanel.Children.Remove(developedSummary);developedSummary=null;}};body.Children.Add(close);if(developedSummary is not null)RightPanel.Children.Remove(developedSummary);developedSummary=new Border{Child=new ScrollViewer{Content=body},Background=RightPanel.Background};Grid.SetRow(developedSummary,1);Grid.SetRowSpan(developedSummary,3);Panel.SetZIndex(developedSummary,40);RightPanel.Children.Add(developedSummary);
     }
     private Border? developedSummary;
