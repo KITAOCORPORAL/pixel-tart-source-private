@@ -11,7 +11,7 @@ Page({
     async load(){await this.client.refresh();this.thumbs={};this.update();for(const item of this.client.items){if(!this.alive)return;try{this.thumbs[item.selectionAssetId]=await this.client.download(item.selectionAssetId);this.update();}catch(e){if(this.alive)this.setData({status:e.message});}}},
     choose(e){return this.run(async()=>{const item=this.client.items.find(x=>x.selectionAssetId===e.currentTarget.dataset.id);try{await this.client.mutate(item.selectionAssetId,"choices",!item.selected);this.update();}catch(e){await this.client.refresh();this.update();throw e;}});},
     noteInput(e){this.notes=this.notes||{};this.notes[e.currentTarget.dataset.id]=e.detail.value;},
-    saveNote(e){return this.run(async()=>{const id=e.currentTarget.dataset.id;await this.client.mutate(id,"comments",this.notes?.[id]||"");this.update();});},
+    saveNote(e){return this.run(async()=>{const id=e.currentTarget.dataset.id;await this.client.mutate(id,"comments",this.notes?.[id] ?? this.client.items.find(x=>x.selectionAssetId===id).customerNote ?? "");this.update();});},
     preview(e){return this.run(async()=>{const path=await this.client.download(e.currentTarget.dataset.id,"preview");if(this.alive)wx.previewImage({current:path,urls:[path]});});},
     submit(){return this.run(async()=>{const answer=await new Promise(resolve=>wx.showModal({title:"确认客户选择",content:"确认后锁定。摄影师授权后才可再次提交。",success:resolve}));if(!answer.confirm)return;try{await this.client.confirm();this.update();}catch(e){await this.client.refresh();this.update();if(!this.client.view.isLocked)throw e;}});}
 });

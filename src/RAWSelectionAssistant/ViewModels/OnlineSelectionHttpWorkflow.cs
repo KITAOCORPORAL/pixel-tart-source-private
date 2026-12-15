@@ -73,8 +73,13 @@ public sealed partial class OnlineSelectionProjectViewModel
    if(Project?.Id!=album.Id||!ReferenceEquals(FinalResult,previous))return;
    if(!result.Success){StatusText=result.Message;return;}
    // Save the old immutable receipt before clearing only the active view. Existing RAW copies stay intact.
-   await SaveAsync(ct);Project=album with{Status=SelectionProjectStatus.Published};FinalResult=null;
-   await SaveAsync(ct);StatusText="已授权客户重新提交；上次确认及归片结果保留。请让客户刷新原链接。";
+   await SaveAsync(ct);
+   var gate=GetStoreWriteGate(_store);await gate.WaitAsync(ct);
+   try{var snapshot=await _store.LoadAsync(ct);await _store.SaveAsync(snapshot with{
+     Projects=snapshot.Projects.Select(p=>p.Id==album.Id?p with{Status=SelectionProjectStatus.Published}:p).ToArray(),
+     FinalResults=snapshot.FinalResults.Where(r=>r.SelectionProjectId!=album.Id).ToArray()},ct);}
+   finally{gate.Release();}
+   Project=album with{Status=SelectionProjectStatus.Published};FinalResult=null;StatusText="已授权客户重新提交；上次确认及归片结果保留。请让客户刷新原链接。";
   }finally{IsBusy=false;}
  }
 

@@ -63,7 +63,7 @@ public sealed partial class OnlineSelectionViewModel
                 try
                 {
                     var current = await _store.LoadAsync(ct).ConfigureAwait(false);
-                    if (!current.Projects.Any(p => p.Id == album.Id)) continue;
+                    if (!current.Projects.Any(p => p.Id == album.Id) || (_provider as IHttpOnlineSelectionWorkflow)?.ExpectedSelectionVersion(album.Id) != result.SelectionVersion) continue;
                     var prior = current.FinalResults.FirstOrDefault(r => r.SelectionProjectId == album.Id);
                     if (prior is not null && (prior.SelectionVersion > result.SelectionVersion || prior.SelectionVersion == result.SelectionVersion && prior.Revision > result.Revision)) continue;
                     var history = current.ConfirmationHistory.ToList();
