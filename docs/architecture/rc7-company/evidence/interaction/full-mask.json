@@ -4,7 +4,7 @@
   "sourceBuild": "2.3.0+6a8228a4a1ea8d49c395579d4e8356a6ee23011f",
   "exeSha256": "f9ee77444731b9894d31b8f99af42d2b976aa687fd61a8afe96e920a7f9484f4",
   "dllSha256": "74a8b222946c5de123eaa47b94fa2ba15fcbafdd3bfe17fc92cb5f5ec5862763",
-  "coreSha256": "2b7bc6d53061b75379e2ca775176f5d1db098e3799a5af721e356f8fc2f8cff8",
+  "coreSha256": "0bbfdb2b34cb25bbcb8c534fdfe36026f3675d13f804bcc40fe81640fa077e56",
   "imageSize": [
     960,
     640
@@ -18,5 +18,6 @@
   },
   "maxChannelDifferenceFromZeroBeyondMargin": 0,
   "reopenRgbMaxAbsDiff": 0,
-  "guardBytesEach": 2147483648
+  "guardBytesEach": 2147483648,
+  "coreIdentityEvidence": "Release directory SHA256 matched package manifest and replay launcher preflight. The historical verifier emitted a fixed Core hash, corrected here. Process observation recorded the EXE and main DLL."
 }
