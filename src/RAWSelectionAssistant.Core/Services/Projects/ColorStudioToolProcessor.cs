@@ -14,10 +14,12 @@ public static class ColorStudioToolProcessor
         if (!ColorStudioToolCatalog.IsTool(node.Type)) throw new ArgumentException("Unsupported photographic tool.");
         Validate(node);
         token.ThrowIfCancellationRequested();
-        for (var i = 0; i < source.Rgb32.Length; i++)
-        { if ((i & 8191) == 0) token.ThrowIfCancellationRequested(); if (!float.IsFinite(source.Rgb32.Span[i])) throw new ArgumentException("图像含无效浮点像素。"); }
+        var samples = source.Rgb32.Span;
+        for (var i = 0; i < samples.Length; i++)
+        { if ((i & 8191) == 0) token.ThrowIfCancellationRequested(); if (!float.IsFinite(samples[i])) throw new ArgumentException("图像含无效浮点像素。"); }
         if (IsIdentity(node)) return source.Clone();
         if (node.Type == ColorStudioNodeType.Details) return ApplyDetails(source, node, token);
+        if (node.Type == ColorStudioNodeType.BasicTone) return ApplyBasicTone(source, parameters, token);
         var input = source.Rgb32.Span; var output = GraphPixelAllocation.Allocate(input.Length);
         var curves = node.Type == ColorStudioNodeType.Curve ? new[] { "rgb", "r", "g", "b" }.Select(c => ReadCurve(node, c)).ToArray() : [];
         const int tableSize = 4096;
@@ -36,7 +38,6 @@ public static class ColorStudioToolProcessor
         var levels = node.Type == ColorStudioNodeType.Levels ? new[] { "rgb", "r", "g", "b" }.Select(channel => new LevelTransform(P(channel + "_black"), P(channel + "_white"), P(channel + "_gamma"), P(channel + "_out_black"), P(channel + "_out_white"))).ToArray() : [];
         var warm = P("temperature") / 100 * .35; var tint = P("tint") / 100 * .25;
         var whiteGains = (R: Math.Exp(warm + tint * .5), G: Math.Exp(-tint), B: Math.Exp(-warm + tint * .5));
-        var exposure = Math.Pow(2, P("exposure"));
         var balance = new[] { "master", "shadows", "midtones", "highlights" }.Select(name =>
         { var angle = P(name + "_hue") * Math.PI / 180; var amount = P(name + "_amount") / 100 * .12; return (A: Math.Cos(angle) * amount, B: Math.Sin(angle) * amount); }).ToArray();
         for (var offset = 0; offset < input.Length; offset += 3)
@@ -49,29 +50,6 @@ public static class ColorStudioToolProcessor
                 // Relative adaptation of an already decoded sRGB image; not camera Kelvin.
                 r = Decode(r) * whiteGains.R; g = Decode(g) * whiteGains.G; b = Decode(b) * whiteGains.B;
                 (r, g, b) = EncodeGamut(r, g, b);
-            }
-            else if (node.Type == ColorStudioNodeType.BasicTone)
-            {
-                r = Decode(r); g = Decode(g); b = Decode(b);
-                var y = Luma(r, g, b);
-                // Rational shoulder supplies continuous display-referred headroom. At EV=0 it is identity.
-                var adjusted = y * exposure / (1 + y * Math.Max(0, exposure - 1));
-                adjusted = Bend(adjusted, P("brightness") / 100 * .65);
-                var shadow = 1 - Smooth(.02, .5, y); var highlight = Smooth(.35, .95, y);
-                adjusted = Bend(adjusted, (P("shadows") * shadow + P("highlights") * highlight) / 100 * .65);
-                var contrast = P("contrast") / 100;
-                adjusted = Bend(adjusted, contrast * (adjusted - .5) * 1.5);
-                adjusted = Bend(adjusted, (P("whites") * Smooth(.6, 1, y) + P("blacks") * (1 - Smooth(0, .2, y))) / 100 * .5);
-                if (y > 1e-12) { var ratio = adjusted / y; r *= ratio; g *= ratio; b *= ratio; }
-                (r, g, b) = EncodeGamut(r, g, b);
-                if (P("saturation") != 0 || P("vibrance") != 0)
-                {
-                    var lab = OklabColorSpace.FromSrgb((float)r, (float)g, (float)b);
-                    var saturation = P("saturation") / 100;
-                    var vibrance = P("vibrance") / 100 * (1 - Smooth(.03, .24, lab.Chroma));
-                    var scale = Math.Max(0, 1 + saturation + vibrance);
-                    (r, g, b) = OklabColorSpace.ToSrgbGamutMappedFloat(lab with { A = lab.A * scale, B = lab.B * scale });
-                }
             }
             else if (node.Type == ColorStudioNodeType.ColorBalance)
             {
@@ -102,6 +80,67 @@ public static class ColorStudioToolProcessor
             }
             output[offset] = (float)r; output[offset + 1] = (float)g; output[offset + 2] = (float)b;
         }
+        return Copy(source, output);
+    }
+
+    private static HighBitDepthImageBuffer ApplyBasicTone(HighBitDepthImageBuffer source,
+        IReadOnlyDictionary<string, double> parameters, CancellationToken token)
+    {
+        var exposure = Math.Pow(2, parameters["exposure"]);
+        var brightness = parameters["brightness"] / 100 * .65;
+        var contrast = parameters["contrast"] / 100;
+        var shadows = parameters["shadows"];
+        var highlights = parameters["highlights"];
+        var whites = parameters["whites"];
+        var blacks = parameters["blacks"];
+        var saturation = parameters["saturation"] / 100;
+        var vibrance = parameters["vibrance"] / 100;
+        var sourcePixels = source.Rgb32;
+        var output = GraphPixelAllocation.Allocate(sourcePixels.Length);
+        const int rowsPerBand = 16;
+        int bandCount = (source.Height - 1) / rowsPerBand + 1;
+
+        void RenderBand(int band)
+        {
+            var input = sourcePixels.Span;
+            int start = band * rowsPerBand * source.Width * 3;
+            int end = start + Math.Min(rowsPerBand, source.Height - band * rowsPerBand) * source.Width * 3;
+            token.ThrowIfCancellationRequested();
+            for (int offset = start; offset < end; offset += 3)
+            {
+                if ((offset & 2047) == 0) token.ThrowIfCancellationRequested();
+                var r = Decode(input[offset]);
+                var g = Decode(input[offset + 1]);
+                var b = Decode(input[offset + 2]);
+                var y = Luma(r, g, b);
+                // Rational shoulder supplies continuous display-referred headroom. At EV=0 it is identity.
+                var adjusted = y * exposure / (1 + y * Math.Max(0, exposure - 1));
+                adjusted = Bend(adjusted, brightness);
+                var shadow = 1 - Smooth(.02, .5, y); var highlight = Smooth(.35, .95, y);
+                adjusted = Bend(adjusted, (shadows * shadow + highlights * highlight) / 100 * .65);
+                adjusted = Bend(adjusted, contrast * (adjusted - .5) * 1.5);
+                adjusted = Bend(adjusted, (whites * Smooth(.6, 1, y) + blacks * (1 - Smooth(0, .2, y))) / 100 * .5);
+                if (y > 1e-12) { var ratio = adjusted / y; r *= ratio; g *= ratio; b *= ratio; }
+                (r, g, b) = EncodeGamut(r, g, b);
+                if (saturation != 0 || vibrance != 0)
+                {
+                    var lab = OklabColorSpace.FromSrgb((float)r, (float)g, (float)b);
+                    var localVibrance = vibrance * (1 - Smooth(.03, .24, lab.Chroma));
+                    var scale = Math.Max(0, 1 + saturation + localVibrance);
+                    (r, g, b) = OklabColorSpace.ToSrgbGamutMappedFloat(lab with { A = lab.A * scale, B = lab.B * scale });
+                }
+                output[offset] = (float)r;
+                output[offset + 1] = (float)g;
+                output[offset + 2] = (float)b;
+            }
+        }
+
+        // The TIFF writer already distributes short strips. Keep those serial and
+        // only share independent bands of a larger frame; the output is allocated once.
+        if (bandCount > 1 && source.PixelCount >= 128 * 1024 && Environment.ProcessorCount > 1)
+            Parallel.For(0, bandCount, new ParallelOptions { CancellationToken = token, MaxDegreeOfParallelism = 4 }, RenderBand);
+        else
+            for (int band = 0; band < bandCount; band++) RenderBand(band);
         return Copy(source, output);
     }
 
