@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "case": "collar",
+  "sourceBuild": "2.3.0+6a8228a4a1ea8d49c395579d4e8356a6ee23011f",
+  "exeSha256": "f9ee77444731b9894d31b8f99af42d2b976aa687fd61a8afe96e920a7f9484f4",
+  "dllSha256": "74a8b222946c5de123eaa47b94fa2ba15fcbafdd3bfe17fc92cb5f5ec5862763",
+  "coreSha256": "2b7bc6d53061b75379e2ca775176f5d1db098e3799a5af721e356f8fc2f8cff8",
+  "imageSize": [
+    960,
+    640
+  ],
+  "undoRestoresPreStrokeState": true,
+  "redoAndOrdinaryReopenRestoreAllPointsAndSettings": true,
+  "wholeFrameRgb8ErrorAgainstTwoControlMix": {
+    "max": 1.5,
+    "mean": 0.029517308437520713,
+    "tolerance": 2.0
+  },
+  "maxChannelDifferenceFromZeroBeyondMargin": 0,
+  "reopenRgbMaxAbsDiff": 0,
+  "guardBytesEach": 2147483648
+}

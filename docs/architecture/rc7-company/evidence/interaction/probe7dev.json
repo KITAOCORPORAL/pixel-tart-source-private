@@ -1,0 +1,86 @@
+{
+  "sourceSha256": "5097B02ABDAF090633EEFCC3044C43D0404699F729CE459A5B2C43ADD5ABE3F2",
+  "Width": 534,
+  "Height": 800,
+  "coreSha256": "4C4630EFA135E191DE43D259DECCC8A80A4C150567304F8C0FD835BF3DF30ECA",
+  "checks": [
+    {
+      "type": "BasicTone",
+      "key": "exposure",
+      "amount": 1.25,
+      "valuesMs": [
+        21.6196,
+        22.7794,
+        23.1814,
+        25.3205,
+        22.3971
+      ],
+      "sha256": "FD102AD6B806F51341FD9926CF282FA506952690E8A31B43687C823ADDE9FB7F"
+    },
+    {
+      "type": "BasicTone",
+      "key": "highlights",
+      "amount": 60,
+      "valuesMs": [
+        24.0828,
+        22.5825,
+        24.6062,
+        23.2628,
+        22.2055
+      ],
+      "sha256": "9D92938E1B605E948ED0972FDB216179C41385C92470A7026B435BB0ADD2C339"
+    },
+    {
+      "type": "BasicTone",
+      "key": "shadows",
+      "amount": 60,
+      "valuesMs": [
+        25.0079,
+        23.8673,
+        24.5005,
+        23.8282,
+        22.2312
+      ],
+      "sha256": "6F071421AACD0B3C055EAFA0EE2DCF1F800E818367477C005800F0A3E5C358B4"
+    },
+    {
+      "type": "WhiteBalance",
+      "key": "temperature",
+      "amount": 30,
+      "valuesMs": [
+        66.3057,
+        58.8804,
+        59.1195,
+        59.9625,
+        60.0978
+      ],
+      "sha256": "A2B02D3223384C1232C526032ECF88350BB349C78677BAB454EECBB2B03682E1"
+    },
+    {
+      "type": "Curve",
+      "key": "rgb_y2",
+      "amount": 0.67,
+      "valuesMs": [
+        20.5722,
+        19.6696,
+        20.3757,
+        19.7114,
+        18.7668
+      ],
+      "sha256": "791A8FEA4731ECADAF8BB9CD472329A8F19317A6C97062084982534F39292C7B"
+    },
+    {
+      "type": "SkinTone",
+      "key": "hue_uniformity",
+      "amount": 35,
+      "valuesMs": [
+        177.1467,
+        125.2419,
+        134.4271,
+        119.0958,
+        123.6609
+      ],
+      "sha256": "B5B5D4498801216832089C27DA1EBAB0F63DE835BE9452ADCA38794CB5FC1067"
+    }
+  ]
+}

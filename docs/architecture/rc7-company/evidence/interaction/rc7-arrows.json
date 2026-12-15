@@ -1,0 +1,42 @@
+[
+  {
+    "case": "rc7-full-arrows01",
+    "status": "INCOMPLETE_DRAWINGS",
+    "source": "2.3.0+6a8228a4a1ea8d49c395579d4e8356a6ee23011f",
+    "posted": 32,
+    "observed": "AB",
+    "observedCount": 2,
+    "sameLastFrame": true,
+    "inputGapMedianMs": 139.9059,
+    "bothSourceHashesUnchanged": true,
+    "guard": {
+      "Id": 20312,
+      "ExitCode": 0,
+      "stop": false,
+      "samples": 797,
+      "peakPrivateBytes": 1489567744,
+      "osPeakWorkingSetBytes": 1494974464
+    },
+    "drawingSHA256": "395ed0652c28029e5ea9c0c6b85e1ef356826c60f87ecc39aa9f0016f4ba2536"
+  },
+  {
+    "case": "rc7-full-arrows02",
+    "status": "INCOMPLETE_DRAWINGS",
+    "source": "2.3.0+6a8228a4a1ea8d49c395579d4e8356a6ee23011f",
+    "posted": 32,
+    "observed": "ABABABABABABABABAB",
+    "observedCount": 18,
+    "sameLastFrame": true,
+    "inputGapMedianMs": 124.3564,
+    "bothSourceHashesUnchanged": true,
+    "guard": {
+      "Id": 36656,
+      "ExitCode": 0,
+      "stop": false,
+      "samples": 665,
+      "peakPrivateBytes": 1814188032,
+      "osPeakWorkingSetBytes": 1776189440
+    },
+    "drawingSHA256": "b0995c806cecfa32153d16a574cf180a028cddf1df7566a1b7a5664b85d67ce2"
+  }
+]
