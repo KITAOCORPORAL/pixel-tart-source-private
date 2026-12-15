@@ -384,7 +384,8 @@ internal sealed class WatchFolderCameraSession : ICameraSession
                 return;
             }
 
-            asset = asset with { StabilityState = TetherStabilityState.Probing, ProcessingState = TetherProcessingState.Pending, LastErrorCode = null, UpdatedAtUtc = now };
+            asset = asset with { StabilityState = TetherStabilityState.Probing, ProcessingState = TetherProcessingState.Pending,
+                PreviewState = TetherPreviewState.Pending, ProxyCacheKey = null, LastErrorCode = null, UpdatedAtUtc = now };
             await _assetRepository.UpdateAsync(asset, cancellationToken).ConfigureAwait(false);
             if (_captureStore is not null) await PublishSnapshotAsync(force: false, cancellationToken).ConfigureAwait(false);
             var stability = await _stabilityProbe.WaitForStableAsync(path, cancellationToken).ConfigureAwait(false);
@@ -399,7 +400,7 @@ internal sealed class WatchFolderCameraSession : ICameraSession
 
             asset = asset with { FileSize = stability.Length, ModifiedAtUtc = stability.ModifiedAtUtc, ReadyAtUtc = DateTimeOffset.UtcNow,
                 StabilityState = TetherStabilityState.Stable, ProcessingState = TetherProcessingState.Ready,
-                PreviewState = asset.MediaKind == TetherMediaKind.Raw ? TetherPreviewState.Placeholder : TetherPreviewState.Pending,
+                PreviewState = TetherPreviewState.Pending,
                 LastErrorCode = null, UpdatedAtUtc = DateTimeOffset.UtcNow };
             await _assetRepository.UpdateAsync(asset, cancellationToken).ConfigureAwait(false);
             await CompleteStableAssetAsync(asset, cancellationToken).ConfigureAwait(false);
@@ -409,12 +410,15 @@ internal sealed class WatchFolderCameraSession : ICameraSession
 
     private async Task CompleteStableAssetAsync(TetherAssetRecord asset, CancellationToken cancellationToken)
     {
-        if (asset.MediaKind == TetherMediaKind.PreviewImage && asset.PreviewState != TetherPreviewState.Ready)
+        var raw = asset.MediaKind == TetherMediaKind.Raw;
+        if ((asset.MediaKind == TetherMediaKind.PreviewImage || raw) &&
+            asset.PreviewState != TetherPreviewState.Ready && !(raw && asset.PreviewState == TetherPreviewState.Placeholder))
         {
             try
             {
                 var cacheKey = await _proxyCache.GetOrCreateAsync(asset, cancellationToken).ConfigureAwait(false);
-                asset = asset with { ProxyCacheKey = cacheKey, PreviewState = cacheKey is null ? TetherPreviewState.Failed : TetherPreviewState.Ready, UpdatedAtUtc = DateTimeOffset.UtcNow };
+                var state = cacheKey is not null ? TetherPreviewState.Ready : raw ? TetherPreviewState.Placeholder : TetherPreviewState.Failed;
+                asset = asset with { ProxyCacheKey = cacheKey, PreviewState = state, UpdatedAtUtc = DateTimeOffset.UtcNow };
                 await _assetRepository.UpdateAsync(asset, cancellationToken).ConfigureAwait(false);
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or NotSupportedException)
@@ -422,11 +426,6 @@ internal sealed class WatchFolderCameraSession : ICameraSession
                 asset = asset with { PreviewState = TetherPreviewState.Failed, LastErrorCode = ErrorCodeCatalog.UnsupportedFormat, UpdatedAtUtc = DateTimeOffset.UtcNow };
                 await _assetRepository.UpdateAsync(asset, cancellationToken).ConfigureAwait(false);
             }
-        }
-        else if (asset.MediaKind == TetherMediaKind.Raw && asset.PreviewState != TetherPreviewState.Placeholder)
-        {
-            asset = asset with { PreviewState = TetherPreviewState.Placeholder, UpdatedAtUtc = DateTimeOffset.UtcNow };
-            await _assetRepository.UpdateAsync(asset, cancellationToken).ConfigureAwait(false);
         }
 
         await _pairingService.PairAsync(asset, cancellationToken).ConfigureAwait(false);

@@ -904,7 +904,7 @@ public sealed class TetherCaptureViewModel : ObservableObject, IAsyncDisposable
             await ReferenceMode.SetSourceAsync(item.Record.Id, result.Image, request.Token);
             PreviewMode = TetherPreviewMode.Fit; Zoom = 1; PanX = PanY = 0;
             PreviewProgress = 65;
-            PreviewStatus = result.Image is null ? result.Message ?? "预览不可用。" : result.UsedPairedPreview ? "RAW使用配对JPG进行监看。" : "监看代理图 · 最长边2048";
+            PreviewStatus = result.Image is null ? result.Message ?? "预览不可用。" : result.UsedPairedPreview ? "RAW使用配对JPG进行监看。" : result.Message ?? "监看代理图 · 最长边2048";
             ExifInfo = await exifTask;
             try
             {

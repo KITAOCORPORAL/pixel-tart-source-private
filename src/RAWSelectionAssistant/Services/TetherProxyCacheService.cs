@@ -25,7 +25,7 @@ public sealed class TetherProxyCacheService : ITetherProxyCache
 
     public async Task<string?> GetOrCreateAsync(TetherAssetRecord asset, CancellationToken cancellationToken = default)
     {
-        if (asset.MediaKind != TetherMediaKind.PreviewImage || !File.Exists(asset.SourcePath)) return null;
+        if (asset.MediaKind is not (TetherMediaKind.PreviewImage or TetherMediaKind.Raw) || !File.Exists(asset.SourcePath)) return null;
         var key = CreateOpaqueKey(asset);
         var destination = Path.Combine(_cacheRoot, key + ".jpg");
         await _gate.WaitAsync(cancellationToken).ConfigureAwait(false);
@@ -49,7 +49,15 @@ public sealed class TetherProxyCacheService : ITetherProxyCache
             var temporary = Path.Combine(_cacheRoot, key + ".tmp-" + Guid.NewGuid().ToString("N"));
             try
             {
-                await Task.Run(() => RenderProxy(asset.SourcePath, temporary), cancellationToken).ConfigureAwait(false);
+                if (asset.MediaKind == TetherMediaKind.Raw)
+                {
+                    var cameraPreview = await Task.Run(() => PixelTart.Modules.AssetLibrary.RawCameraPreview.Load(
+                        asset.SourcePath, LongestEdge, cancellationToken), cancellationToken).ConfigureAwait(false);
+                    if (cameraPreview is null) return null;
+                    SaveProxy(cameraPreview, temporary);
+                }
+                else
+                    await Task.Run(() => RenderProxy(asset.SourcePath, temporary), cancellationToken).ConfigureAwait(false);
                 cancellationToken.ThrowIfCancellationRequested();
                 try { File.Move(temporary, destination); }
                 catch (IOException) when (File.Exists(destination)) { TryDeleteCacheFile(temporary); }
@@ -117,6 +125,11 @@ public sealed class TetherProxyCacheService : ITetherProxyCache
             transformed.Freeze();
             bitmap = transformed;
         }
+        SaveProxy(bitmap, destinationPath);
+    }
+
+    private static void SaveProxy(BitmapSource bitmap, string destinationPath)
+    {
         var encoder = new JpegBitmapEncoder { QualityLevel = 90 };
         encoder.Frames.Add(BitmapFrame.Create(bitmap));
         using var output = new FileStream(destinationPath, FileMode.CreateNew, FileAccess.Write, FileShare.None);

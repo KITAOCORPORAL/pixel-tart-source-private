@@ -158,7 +158,8 @@ public sealed class PreviewImageLoader(ITetherProxyCache proxyCache, ITetherAsse
         try
         {
             var (previewAsset, paired) = await ResolvePreviewAssetAsync(asset, assetRepository, cancellationToken).ConfigureAwait(false);
-            if (previewAsset is null) return new(asset.Id, null, true, false, ErrorCodeCatalog.RawPreviewUnavailable, "RAW尚无可用的配对JPG预览。");
+            previewAsset ??= asset.MediaKind == TetherMediaKind.Raw ? asset : null;
+            if (previewAsset is null) return new(asset.Id, null, true, false, ErrorCodeCatalog.DecodeFailed, "监看代理图不可用。");
             var key = previewAsset.ProxyCacheKey;
             var proxyPath = proxyCache.ResolvePath(key);
             if (proxyPath is null)
@@ -166,9 +167,11 @@ public sealed class PreviewImageLoader(ITetherProxyCache proxyCache, ITetherAsse
                 key = await proxyCache.GetOrCreateAsync(previewAsset, cancellationToken).ConfigureAwait(false);
                 proxyPath = proxyCache.ResolvePath(key);
             }
+            if (proxyPath is null && previewAsset.MediaKind == TetherMediaKind.Raw)
+                return new(asset.Id, null, true, false, ErrorCodeCatalog.RawPreviewUnavailable, "未找到可读的相机内嵌 JPEG 或配对 JPEG。可在暗室打开原片。");
             if (proxyPath is null) return new(asset.Id, null, true, paired, ErrorCodeCatalog.DecodeFailed, "监看代理图不可用。");
             var image = await BitmapFileLoader.LoadAsync(proxyPath, Math.Clamp(decodePixelWidth, 64, 2048), cancellationToken).ConfigureAwait(false);
-            return new(asset.Id, image, false, paired);
+            return new(asset.Id, image, false, paired, Message: previewAsset.MediaKind == TetherMediaKind.Raw ? "RAW 使用相机内嵌 JPEG 监看。" : null);
         }
         catch (OperationCanceledException) { throw; }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or NotSupportedException or FileFormatException)

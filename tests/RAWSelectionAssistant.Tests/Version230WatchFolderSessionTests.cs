@@ -658,7 +658,7 @@ public sealed class Version230WatchFolderSessionTests
 
     private sealed class FakeProxyCache : ITetherProxyCache
     {
-        public Task<string?> GetOrCreateAsync(TetherAssetRecord asset, CancellationToken cancellationToken = default) => Task.FromResult<string?>("proxy-key");
+        public Task<string?> GetOrCreateAsync(TetherAssetRecord asset, CancellationToken cancellationToken = default) => Task.FromResult<string?>(asset.MediaKind == TetherMediaKind.Raw ? null : "proxy-key");
         public string? ResolvePath(string? cacheKey) => null;
         public Task ClearAsync(CancellationToken cancellationToken = default) => Task.CompletedTask;
     }

@@ -168,7 +168,9 @@ public sealed class WpfAssetThumbnailProvider : IAssetPreviewProvider, IAssetThu
                 request.Quality,
                 PlaceholderMessage: request.KnownState == AssetThumbnailState.Offline ? "素材库离线。" : "图片不可用：文件不存在。");
 
-        var bitmap = Decode(path, width, cancellationToken);
+        var bitmap = request.Purpose == AssetPreviewPurpose.GalleryThumbnail
+            ? RawCameraPreview.Load(path, width, cancellationToken) : null;
+        bitmap ??= Decode(path, width, cancellationToken);
         if (request.Purpose != AssetPreviewPurpose.Original) WriteDisk(cacheDirectory, key, bitmap);
         return new(AssetThumbnailState.Available, request.Purpose, request.Quality, AddCache(key, bitmap));
     }
@@ -190,7 +192,9 @@ public sealed class WpfAssetThumbnailProvider : IAssetPreviewProvider, IAssetThu
         var modified = request.SourceModifiedUtc?.UtcTicks ?? (string.IsNullOrWhiteSpace(request.ContentHash) ? info?.LastWriteTimeUtc.Ticks ?? 0 : 0);
         var length = string.IsNullOrWhiteSpace(request.ContentHash) ? info?.Length ?? 0 : 0;
         var durableIdentity = !string.IsNullOrWhiteSpace(request.ContentHash) ? $"{request.AssetId:D}|{request.ContentHash}" : path;
-        var text = $"{durableIdentity}|{length}|{modified}|{request.Purpose}|{request.Quality}|{width}|{request.Orientation}|preview-v1";
+        var revision = request.Purpose == AssetPreviewPurpose.GalleryThumbnail && path is not null &&
+            RAWSelectionAssistant.Core.Services.RawToJpeg.RawFileInspection.SupportsExtension(path) ? "camera-thumbnail-v2" : "preview-v1";
+        var text = $"{durableIdentity}|{length}|{modified}|{request.Purpose}|{request.Quality}|{width}|{request.Orientation}|{revision}";
         return Convert.ToHexString(SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(text)));
     }
 

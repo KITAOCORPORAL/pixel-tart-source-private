@@ -95,6 +95,36 @@ public sealed class Version230TetherUiTests
     });
 
     [TestMethod]
+    [DataRow("A", 300, 200)]
+    [DataRow("B", 200, 300)]
+    [DataRow("YCC", 225, 300)]
+    public Task RawOnlyCameraPreviewUsesUprightEmbeddedFrameInGalleryAndMonitor(string role, int width, int height) => RunSta(async () =>
+    {
+        var root = Environment.GetEnvironmentVariable("KITAO_SONY_UPRIGHT_RAW_FIXTURES");
+        var path = role == "YCC" ? Environment.GetEnvironmentVariable("KITAO_A7M4_YCC_RAW") :
+            root is null ? null : Path.Combine(root, role, "FRAME.ARW");
+        if (path is null) Assert.Inconclusive("Supply the authorized external Sony fixtures.");
+        using var temp = new TempDirectory();
+        var camera = PixelTart.Modules.AssetLibrary.RawCameraPreview.Load(path, 300, CancellationToken.None);
+        Assert.IsNotNull(camera);
+        Assert.AreEqual((width, height), (camera.PixelWidth, camera.PixelHeight));
+        var cache = new TetherProxyCacheService(temp.Combine("raw-camera-cache"));
+        var raw = Asset(path) with { MediaKind = TetherMediaKind.Raw };
+        var loader = new PreviewImageLoader(cache, null!); // An unpaired RAW never queries a companion record.
+        var preview = await loader.LoadAsync(raw, width);
+        Assert.IsFalse(preview.IsPlaceholder);
+        Assert.IsFalse(preview.UsedPairedPreview);
+        Assert.IsNotNull(preview.Image);
+        Assert.AreEqual(width, preview.Image.PixelWidth);
+        Assert.IsTrue(Math.Abs(preview.Image.PixelHeight - height) <= 1);
+        StringAssert.Contains(preview.Message!, "内嵌 JPEG");
+        await cache.ClearAsync();
+        var regenerated = await loader.LoadAsync(raw, width);
+        Assert.IsNotNull(regenerated.Image);
+        Assert.AreEqual(preview.Image.PixelHeight, regenerated.Image.PixelHeight);
+    });
+
+    [TestMethod]
     public Task ProxyCache_CorruptEntryIsRebuilt() => RunSta(async () =>
     {
         using var temp = new TempDirectory(); var source = CreateImage(temp, "source.jpg", "jpg", 64, 48); var cache = new TetherProxyCacheService(temp.Combine("cache")); var asset = Asset(source);
