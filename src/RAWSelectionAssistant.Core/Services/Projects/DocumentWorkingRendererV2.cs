@@ -31,8 +31,18 @@ public static class DocumentWorkingRendererV2
  }
  public static HighBitDepthImageBuffer Region(ProfessionalRawMaster m,ProfessionalRawDefinition d,int left,int top,int w,int h,CancellationToken token,Prepared? prepared=null,LinearGraphV8.Proxy? proxy=null)
  {
-  prepared??=Prepare(m,d,token);d=prepared.Definition;var size=ProfessionalRawLocalRenderer.Size(m,d);if(left<0||top<0||w<=0||h<=0||left+w>size.Width||top+h>size.Height)throw new ArgumentOutOfRangeException();
-  var oriented=ProfessionalRawPipeline.OrientedSize(m);var g=d.Geometry??new();var data=new float[w*h*3];var input=m.Image.Rgb32.Span;
+  prepared??=Prepare(m,d,token);
+  var size=ProfessionalRawLocalRenderer.Size(m,prepared.Definition);
+  if(left<0||top<0||w<=0||h<=0||w>size.Width-left||h>size.Height-top)throw new ArgumentOutOfRangeException();
+  var data=new float[checked(w*h*3)];
+  FillRegion(m,prepared,left,top,w,h,data,token,proxy);
+  return new(w,h,data,"32f",Space,1);
+ }
+ private static void FillRegion(ProfessionalRawMaster m,Prepared prepared,int left,int top,int w,int h,
+   Span<float> data,CancellationToken token,LinearGraphV8.Proxy? proxy)
+ {
+  var d=prepared.Definition;var size=ProfessionalRawLocalRenderer.Size(m,d);
+  var oriented=ProfessionalRawPipeline.OrientedSize(m);var g=d.Geometry??new();
   Span<Vector3> scratch=stackalloc Vector3[prepared.Graph?.Slots??0];
   var nodes=prepared.Nodes;bool legacy=prepared.Graph is null && nodes.All(n=>n.Node.WideToolVersion==0);
   for(int y=0;y<h;y++){token.ThrowIfCancellationRequested();for(int x=0;x<w;x++){
@@ -48,11 +58,11 @@ public static class DocumentWorkingRendererV2
    int i=(y*w+x)*3;
    if(prepared.Graph is {} graph)
    {
-    graph.Evaluate(new(data[i],data[i+1],data[i+2]),p.X,p.Y,scratch,proxy,(top+y)*size.Width+left+x).CopyTo(data.AsSpan(i,3));
+    graph.Evaluate(new(data[i],data[i+1],data[i+2]),p.X,p.Y,scratch,proxy,(top+y)*size.Width+left+x).CopyTo(data.Slice(i,3));
     continue;
    }
-   var valueRgb=new ColorVector3(data[i],data[i+1],data[i+2]);foreach(var item in nodes.Where(_=>!legacy)){double amount=item.Node.Opacity*(item.Mask?.Invoke(p.X,p.Y)??1);var effect=item.Tool.Apply(valueRgb);valueRgb=new(valueRgb.X+(effect.X-valueRgb.X)*amount,valueRgb.Y+(effect.Y-valueRgb.Y)*amount,valueRgb.Z+(effect.Z-valueRgb.Z)*amount);}data[i]=(float)valueRgb.X;data[i+1]=(float)valueRgb.Y;data[i+2]=(float)valueRgb.Z;
-  }}return new(w,h,data,"32f",Space,1);
+   var valueRgb=new ColorVector3(data[i],data[i+1],data[i+2]);if(!legacy)foreach(var item in nodes){double amount=item.Node.Opacity*(item.Mask?.Invoke(p.X,p.Y)??1);var effect=item.Tool.Apply(valueRgb);valueRgb=new(valueRgb.X+(effect.X-valueRgb.X)*amount,valueRgb.Y+(effect.Y-valueRgb.Y)*amount,valueRgb.Z+(effect.Z-valueRgb.Z)*amount);}data[i]=(float)valueRgb.X;data[i+1]=(float)valueRgb.Y;data[i+2]=(float)valueRgb.Z;
+  }}
  }
  public static HighBitDepthImageBuffer ProxyMaster(ProfessionalRawMaster m,int edge,CancellationToken token)
  {
@@ -69,8 +79,34 @@ public static class DocumentWorkingRendererV2
  {
   var prepared=Prepare(m,d,token);var size=ProfessionalRawLocalRenderer.Size(m,d);double scale=edge>0?Math.Min(1,edge/(double)Math.Max(size.Width,size.Height)):1;int w=Math.Max(1,(int)Math.Round(size.Width*scale)),h=Math.Max(1,(int)Math.Round(size.Height*scale));var averaged=new float[w*h*3];double rx=size.Width/(double)w,ry=size.Height/(double)h;
   using var proxy=prepared.Graph?.BeginProxy(m,d,cache,size.Width,size.Height);
-  // Bounded full-resolution bands, same linear exposure/mask/geometry first; average in the declared linear working domain.
-  Parallel.For(0,h,new ParallelOptions{CancellationToken=token,MaxDegreeOfParallelism=4},py=>{token.ThrowIfCancellationRequested();double ya=py*ry,yb=(py+1)*ry;int top=(int)ya,bottom=Math.Min(size.Height,(int)Math.Ceiling(yb));using var band=Region(m,d,0,top,size.Width,bottom-top,token,prepared,proxy);var sums=new double[w*3];for(int y=0;y<band.Height;y++){int sy=top+y;double wy=Math.Max(0,Math.Min(sy+1,yb)-Math.Max(sy,ya));for(int sx=0;sx<size.Width;sx++)for(int px=(int)(sx/rx);px<=Math.Min(w-1,(int)((sx+1)/rx));px++){double wx=Math.Max(0,Math.Min(sx+1,(px+1)*rx)-Math.Max(sx,px*rx));if(wx<=0)continue;for(int c=0;c<3;c++)sums[px*3+c]+=band.Rgb32.Span[(y*size.Width+sx)*3+c]*wx*wy;}}for(int i=0;i<sums.Length;i++)averaged[py*w*3+i]=(float)(sums[i]/(rx*ry));});
+  // Every worker owns one source row and one accumulator. A whole downsample band
+  // can be as large as the original frame for tiny previews. Keep scratch O(width).
+  int workers=Math.Min(h,4);
+  Parallel.For(0,workers,new ParallelOptions{CancellationToken=token,MaxDegreeOfParallelism=workers},worker=>
+  {
+   var row=new float[checked(size.Width*3)];
+   var sums=new double[w*3];
+   for(int py=worker;py<h;py+=workers)
+   {
+    token.ThrowIfCancellationRequested();
+    Array.Clear(sums);
+    double ya=py*ry,yb=(py+1)*ry;
+    int top=(int)ya,bottom=Math.Min(size.Height,(int)Math.Ceiling(yb));
+    for(int sy=top;sy<bottom;sy++)
+    {
+     FillRegion(m,prepared,0,sy,size.Width,1,row,token,proxy);
+     double wy=Math.Max(0,Math.Min(sy+1,yb)-Math.Max(sy,ya));
+     for(int sx=0;sx<size.Width;sx++)
+      for(int px=(int)(sx/rx);px<=Math.Min(w-1,(int)((sx+1)/rx));px++)
+      {
+       double wx=Math.Max(0,Math.Min(sx+1,(px+1)*rx)-Math.Max(sx,px*rx));
+       if(wx<=0)continue;
+       for(int c=0;c<3;c++)sums[px*3+c]+=row[sx*3+c]*wx*wy;
+      }
+    }
+    for(int i=0;i<sums.Length;i++)averaged[py*w*3+i]=(float)(sums[i]/(rx*ry));
+   }
+  });
   proxy?.Publish(token);
   using var cms=new LcmsRgbEngine();using var t=cms.CreateTransform(d.ColorState!.Working,cms.StandardProfile("sRGB"));return new(w,h,t.Convert(averaged,token),"32f","sRGB",1);
 

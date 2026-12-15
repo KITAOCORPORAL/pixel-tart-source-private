@@ -1,4 +1,5 @@
 using System.Numerics;
+using RAWSelectionAssistant.Core.Services.Color.ControlledIcc;
 using System.Text.Json;
 using RAWSelectionAssistant.Core.Services.Color;
 using RAWSelectionAssistant.Core.Services.Projects;
@@ -123,5 +124,32 @@ public sealed class LinearGraphV8Tests
         using var roi=DocumentWorkingRendererV2.Region(m,d,1,2,3,2,default);
         using var all=DocumentWorkingRendererV2.Region(m,d,0,0,12,8,default);
         CollectionAssert.AreEqual(roi.Rgb32.Span[..9].ToArray(),all.Rgb32.Span.Slice(75,9).ToArray());
+    }
+    [TestMethod,DataRow(91,53,17),DataRow(53,91,17),DataRow(71,43,1),DataRow(63,31,63)]
+    public void ReusedPreviewRowsMatchAreaIntegralOfFullLinearDag(int width,int height,int edge)
+    {
+        var d=RawWideOutputTests.Definition() with{LocalEdits=new(Pair(LinearGraphV8.Ap1,StudioLayerBlend.Screen)),Geometry=new(FlipHorizontal:true)};
+        var raw=RawWideOutputTests.Master(RawWideOutputV1.BaseDefinition(d),width,height);using var input=raw.Image;
+        var m=RawWideOutputV1.ConvertMaster(raw,d);using var owner=m.Image;
+        using var all=DocumentWorkingRendererV2.Region(m,d,0,0,width,height,default);
+        using var preview=DocumentWorkingRendererV2.Preview(m,d,edge,default);
+        int w=preview.Width,h=preview.Height;
+        double rx=(double)width/w,ry=(double)height/h;
+        var expected=new float[w*h*3];
+        for(int y=0;y<h;y++)for(int x=0;x<w;x++)for(int c=0;c<3;c++)
+        {
+            double sum=0;
+            for(int sy=(int)(y*ry);sy<Math.Min(height,Math.Ceiling((y+1)*ry));sy++)
+            for(int sx=(int)(x*rx);sx<Math.Min(width,Math.Ceiling((x+1)*rx));sx++)
+            {
+                double wx=Math.Min(sx+1,(x+1)*rx)-Math.Max(sx,x*rx);
+                double wy=Math.Min(sy+1,(y+1)*ry)-Math.Max(sy,y*ry);
+                sum+=all.Rgb32.Span[(sy*width+sx)*3+c]*wx*wy;
+            }
+            expected[(y*w+x)*3+c]=(float)(sum/(rx*ry));
+        }
+        using var cms=new LcmsRgbEngine();using var display=cms.CreateTransform(d.ColorState!.Working,cms.StandardProfile("sRGB"));
+        CollectionAssert.AreEqual(display.Convert(expected),preview.Rgb32.ToArray());
+        Assert.Throws<OperationCanceledException>(()=>DocumentWorkingRendererV2.Preview(m,d,edge,new(true)));
     }
 }
