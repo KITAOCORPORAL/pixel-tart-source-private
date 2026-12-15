@@ -114,6 +114,23 @@ public sealed class Rc8SkinSamplingAndGraphTests
         }
         finally{window.Close();page.DataContext=null;}
     });
+    [TestMethod]
+    public Task OrdinaryExposureNodeMaskLockUndoVariantReopenAndThumbnailRemainAvailable()=>RunSta(async()=>
+    {
+        EnsureTestApplication();var root=Path.Combine(Path.GetTempPath(),"rc8-node-mask-"+Guid.NewGuid().ToString("N"));Directory.CreateDirectory(root);
+        var input=Path.Combine(root,"input.png");var frame=Image(170,110,80);var encoder=new PngBitmapEncoder();encoder.Frames.Add(BitmapFrame.Create(frame));using(var stream=File.Create(input))encoder.Save(stream);
+        var hash=SHA256.HashData(File.ReadAllBytes(input));
+        using var vm=new ReferenceColorWorkspaceViewModel(new Dialogs(input));await vm.ChooseTargetCommand.ExecuteAsync(null);
+        var parameter=ColorStudioToolCatalog.GetParameters(ColorStudioNodeType.BasicTone).Single(p=>p.Key=="exposure");vm.Editor.SetToolParameter(parameter,.3);
+        vm.Editor.AddMaskStroke(new([new(.25,.5)],.2,.5,.8,1));var target=vm.ActiveTarget!;
+        Assert.IsNotNull(vm.Editor.SelectedAdjustmentNode!.LocalMask);Assert.HasCount(1,vm.Editor.SelectedAdjustmentNode.LocalMask.Strokes);
+        var before=JsonSerializer.Serialize(vm.Editor.AdjustmentStack);
+        vm.Editor.SelectedNodeLocked=true;var locked=JsonSerializer.Serialize(vm.Editor.AdjustmentStack);vm.Editor.SetToolParameter(parameter,2);vm.Editor.AddMaskStroke(new([new(.7,.5)],.2,.5,.8,1));Assert.AreEqual(locked,JsonSerializer.Serialize(vm.Editor.AdjustmentStack));vm.Editor.SelectedNodeLocked=false;
+        vm.Editor.InvertLocalMask();Assert.AreNotEqual(before,JsonSerializer.Serialize(vm.Editor.AdjustmentStack));await vm.PhotoGradeUndoCommand.ExecuteAsync(null);Assert.AreEqual(before,JsonSerializer.Serialize(vm.Editor.AdjustmentStack));await vm.PhotoGradeRedoCommand.ExecuteAsync(null);
+        var frozen=JsonSerializer.Serialize(vm.Editor.AdjustmentStack);await vm.LayerThumbnailWork;Assert.IsNotNull(vm.LayerThumbnailContext,vm.LayerThumbnailFailure);Assert.IsTrue(vm.LayerThumbnailContext.Outputs.ContainsKey(vm.Editor.SelectedAdjustmentNode.Id));Assert.IsTrue(vm.LayerThumbnailContext.Masks.ContainsKey(vm.Editor.SelectedAdjustmentNode.Id));
+        var original=target.ActiveEditVersionId!.Value;await vm.CreateR53VariantAsync(false);vm.Editor.SetToolParameter(parameter,-.5);await vm.SwitchEditVersionAsync(original);Assert.AreEqual(frozen,JsonSerializer.Serialize(vm.Editor.AdjustmentStack));
+        var project=Path.Combine(root,"project.ptstudio.json");await vm.SaveSessionAsync(project);using var reopened=new ReferenceColorWorkspaceViewModel(new Dialogs(input));await reopened.LoadSessionAsync(project);Assert.AreEqual(original,reopened.ActiveTarget!.ActiveEditVersionId);Assert.AreEqual(frozen,JsonSerializer.Serialize(reopened.Editor.AdjustmentStack));CollectionAssert.AreEqual(hash,SHA256.HashData(File.ReadAllBytes(input)));
+    });
     static IEnumerable<T> Find<T>(DependencyObject root)where T:DependencyObject{if(root is T t)yield return t;for(int i=0;i<VisualTreeHelper.GetChildrenCount(root);i++)foreach(var child in Find<T>(VisualTreeHelper.GetChild(root,i)))yield return child;}
     sealed class Dialogs(string? input=null):IDialogService
     {
