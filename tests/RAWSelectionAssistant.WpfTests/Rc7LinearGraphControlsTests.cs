@@ -152,7 +152,9 @@ public sealed class Rc7LinearGraphControlsTests
             foreach(var child in Find<T>(VisualTreeHelper.GetChild(root,i))) yield return child;
     }
     static ContextMenu Menu(FrameworkElement owner) => PresentationSource.CurrentSources.OfType<HwndSource>()
-        .Where(x=>x.RootVisual!=null).SelectMany(x=>Find<ContextMenu>(x.RootVisual))
+        // CurrentSources also includes HWNDs owned by other STA fixtures in a full test run.
+        .Where(x=>x.Dispatcher==owner.Dispatcher && !x.IsDisposed && x.RootVisual!=null)
+        .SelectMany(x=>Find<ContextMenu>(x.RootVisual))
         .Where(x=>x.IsOpen && ReferenceEquals(x.PlacementTarget,owner))
         .OrderByDescending(x=>x.Items.Count)
         .First();
