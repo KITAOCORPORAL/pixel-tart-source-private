@@ -1,0 +1,33 @@
+{
+  "sourceCommit": "9dd1d00a40b2ee4a6f9215174c320ad06b995873",
+  "binarySha256": {
+    "KitaoPhotoSelector.exe": "4eb2ce18f0c62a0b9c00a4b598dfcf7960a84b4cce5c1a466f2e229e3e9ce024",
+    "KitaoPhotoSelector.dll": "3eb0f7f7e295145db7467d43c719b8256c310658721bd7f3c56302d35b16638d",
+    "RAWSelectionAssistant.Core.dll": "6229a887b59b037738ac8e5f486215a5c8e3cfd555ce48a09a0471102704f30c",
+    "PixelTart.Modules.AssetLibrary.dll": "84e809d1326c7267d6fbd1930cbfcdfca15bbb289656b758f72655641d18b7a4"
+  },
+  "serviceSha256": "a1b76f1d5add88f23e06862b4f869c1307fa16c9159277e4da3b26c2e3cae1b5",
+  "publish": [
+    {
+      "component": "GuangJing-x64",
+      "productVersion": "2.3.0+9dd1d00a40b2ee4a6f9215174c320ad06b995873",
+      "seconds": 15.37,
+      "warningLines": 6
+    },
+    {
+      "component": "service",
+      "productVersion": "2.3.0+9dd1d00a40b2ee4a6f9215174c320ad06b995873",
+      "seconds": 8.696,
+      "warningLines": 0
+    }
+  ],
+  "configuration": "Release win-x64 self-contained",
+  "entry": "GuangJing-x64/KitaoPhotoSelector.exe",
+  "service": "service/PixelTart.SelectionApi.Server.exe",
+  "archive": "GuangJing-RC7-9dd1d00a-win-x64.zip",
+  "sha256": "bcd13b13b808515eb5194c82f70ad3f9d43e7b507621a4e05ae672faab517af9",
+  "archiveBytes": 161085030,
+  "extractedFiles": 853,
+  "extractedBytes": 393915086,
+  "verifiedEveryFile": true
+}
