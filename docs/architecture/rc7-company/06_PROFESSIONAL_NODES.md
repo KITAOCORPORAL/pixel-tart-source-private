@@ -43,3 +43,11 @@
 从上述 WPF 项目实际保存的 A550 变体重新解码，使用冻结 Windows 包内的 Core、LibRaw 和 Little CMS。取原尺寸中心 x=2048、y=1280，宽高均为 512 像素。保留相机解码、ICC 和几何，对照同一位置的无局部节点版本及重接线后的 +1 EV 支路。输出按相同 sRGB 变换量化。两张 PNG 另行解码，尺寸与 RGB 字节摘要均相符。调色前后区域均值为 79.0183 和 96.0946。冻结测试程序集及发布 DLL 的各自 SHA 单独登记。照片及派生图只存公司机。[区域坐标、像素摘要与组件身份](evidence/nodes/frozen-results.json)
 
 本机运行目录内的 professional.png 与 simple.png 来自 WPF 页面，detail-before-100pct.png 和 detail-after-100pct.png 是按一个源像素对应一个文件像素保存的同位置局部。comparison-100pct.png 将二者左右并排。
+
+## 9dd1d00a 最终包与测试窗口的交叉核对
+
+同一源码的 Release WPF 测试使用真实 A550 ARW，控件回放和重开后的全尺寸局部验证均通过。测试窗口载入产品页面，通过按钮、菜单与 AutomationPeer 操作。保存的 PV8 图包含源、输出、三个基础节点和一个混合器，6 个位置、6 条边，混合器两个端口分别是 base 和 layer。重新选择源图、撤销、重做、切换模式和打开项目后路由均符合断言。简易视图显示 38 DIP 锁定组。支路曝光 +1 EV，混合器不透明度 0.5，预览 sRGB 平均码值从 52.4073 变为 64.5778。
+
+随后从该项目重读活动变体，用自包含包的 Core 和原生依赖从原片生成中心 512×512 局部。独立 PNG 读回结果与上一冻结版的两个 RGB 摘要逐一相同。无局部节点时为 79.0183，有支路时为 96.0946。两份局部文件均为 1:1，颜色变换与几何保持一致。首次探针部署漏带 jpeg8.dll 和 zlib1.dll，未完成解码。补齐随包依赖且逐个核对 SHA-256 后复跑通过。测试窗口和自包含包有各自独立的二进制指纹。[组件与结果](evidence/nodes/release-9dd1d00a.json) · [区域探针](evidence/nodes/roi/run.py)
+
+复跑先按 [09 的专项步骤](09_TEST_RESULTS.md) 生成 graph 目录，再给 run.py 依次传入含 package.json 的发行目录、新的 graph 目录和 SDK 的 dotnet.exe。要求 Python 有 Pillow、psutil。完整页面和局部图均只保留在本机。上述结果验证了这条真实路由。逐节点的每一种蒙版、输出配置和鼠标拖线组合仍需分别验收。
