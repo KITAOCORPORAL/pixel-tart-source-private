@@ -34,9 +34,15 @@ public sealed partial class OnlineSelectionProjectViewModel
      IsBusy = true;
      try
      {
-         var state = await _provider.GetProjectAsync(album.Id, ct);
-         if (!IsCurrent()) return;
-         if (!state.Success || state.Value?.Id != album.Id) { StatusText = state.Message; return; }
+         // Only the concrete HTTP adapter needs to refresh its persisted version cursor.
+         // The base workflow contract also permits result-only providers; do not make
+         // unrelated metadata availability a prerequisite for validating their receipt.
+         if (_provider is RAWSelectionAssistant.Services.OnlineSelection.HttpOnlineSelectionProvider)
+         {
+             var state = await _provider.GetProjectAsync(album.Id, ct);
+             if (!IsCurrent()) return;
+             if (!state.Success || state.Value?.Id != album.Id) { StatusText = state.Message; return; }
+         }
          var result = await _provider.GetFinalSelectionAsync(album.Id, ct);
          if (!IsCurrent()) return;
          if (!result.Success || result.Value is null) { StatusText = result.Message; return; }

@@ -102,6 +102,19 @@ public sealed class OnlineHttpResultGuardTests
      finally { root.Delete(recursive: true); }
  });
 
+ [TestMethod]
+ public Task ReceiptOnlyWorkflowDoesNotRequireIndependentMetadataSupport() => RunSta(async () =>
+ {
+     var project=SelectionProjectFactory.CreateDraft("result-only", "synthetic", 1);
+     var now=DateTimeOffset.UtcNow;var asset=new SelectionAsset(Guid.NewGuid(),project.Id,"same.jpg","",null,SelectionAssetStatus.Ready,0,false,now,now);
+     var receipt=new SelectionFinalResult(project.Id,now,[new(project.Id,asset.Id,"remote.jpg",true,false,"note",false)]){Revision=4,IsLocked=true};
+     var provider=new GuardOnlyProvider(receipt);var metadata=await provider.GetProjectAsync(project.Id);Assert.IsFalse(metadata.Success);
+     var store=new InMemorySelectionWorkspaceStore();var page=new OnlineSelectionProjectViewModel(provider,store,new SelectionResultSyncService(new FileNameNormalizer()));
+     await page.OpenProjectAsync(project,assets:[asset]);await page.RefreshCustomerResultsAsync();
+     Assert.AreEqual(4L,page.FinalResult!.Revision);Assert.AreEqual("same.jpg",page.FinalResult.Items.Single().OriginalFileName);Assert.AreEqual("note",page.Assets.Single().CustomerNote);
+     Assert.AreEqual(4L,(await store.LoadAsync()).FinalResults.Single().Revision);
+ });
+
  // This fake is only for malformed-response guards; real HTTP acceptance uses the running service separately.
  private sealed class GuardOnlyProvider(SelectionFinalResult result):IHttpOnlineSelectionWorkflow
  {
