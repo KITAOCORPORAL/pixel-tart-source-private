@@ -64,39 +64,20 @@ public sealed class ProfessionalRawDecoder(Action<string>? stage = null) : IProf
         var failureStage="OpenFile";
         try
         {
-            using var context = RawContext.OpenFile(path); var unpackParameters=ProfessionalLibRawAdapter.ConfigureUnpack(context); failureStage="Unpack";context.Unpack();stage?.Invoke("Unpacked");Kitao.InstantFilm.Research.CandidateProcessingEvidence.Enter("RawUnpacked",token); token.ThrowIfCancellationRequested();
-            if(checked((long)context.RawWidth*context.RawHeight*28)>1024L*1024*1024)throw new NotSupportedException("RAW解码工作集估计超过1GiB准入预算，未降低尺寸或位深。");
-            var color = ProfessionalLibRawAdapter.ReadColor(context);
-            var identity = context.ImageParams;
-            // First production contract is three-color Bayer; non-mosaic/sRAW and X-Trans require separate validation.
-            if (identity.Colors != 3 || identity.Filters <= 1000 || identity.IsFoveon != 0)
-                throw new NotSupportedException("首期专业 RAW 仅支持三通道 Bayer，相机类型未适配；未回退旧路径。");
-            var camera = context.CameraMultipler.Select(x => (double)x).ToArray();
-            var applied = ResolveWhiteBalance(camera, color.AsShotWbApplied != 0, definition);
-            if(!ProfessionalLibRawAdapter.CameraMatrixWillBeApplied(context))throw new InvalidDataException("LibRaw 未解析可应用的相机颜色配置，拒绝把相机 RGB 冒充工作空间。");
-            var matrix = color.RgbCam.Select(x => (double)x).ToArray();
-            if (matrix.Any(x => !double.IsFinite(x)) || matrix.Sum(Math.Abs) < .01 || color.Maximum <= color.Black)
-                throw new InvalidDataException("缺少可用相机颜色矩阵或黑白电平，未回退旧处理。");
-            failureStage="DcrawProcess";context.DcrawProcess(output => Configure(output, applied));stage?.Invoke("DemosaicWBMatrix"); token.ThrowIfCancellationRequested();
-            var actual = OutputParams.FromLibRaw(context.UnsafeGetHandle());
-            if (actual.UseCameraWb || actual.UseAutoWb || !actual.NoAutoBright || actual.OutputColor != LibRawColorSpace.ProPhotoRgb ||
-                actual.OutputBps != 16 || actual.Gamma[0] != 1 || actual.Gamma[1] != 1 || actual.HighlightMode != 0 ||
-                actual.UserMultipliers.Where((v, i) => v != (float)applied[i]).Any())
-                throw new InvalidDataException("LibRaw 输出参数与专业配置不一致。");
-            var warnings = MarshalWarnings(context);
-            if(warnings.Contains("BadCameraWb") || warnings.Contains("NoMetadata") || warnings.Contains("NoInputProfile"))throw new InvalidDataException("LibRaw 缺少可信相机配置："+warnings);
-            var after = ProfessionalLibRawAdapter.ReadColor(context);
-            var minimum=applied.Min();
-            if(Enumerable.Range(0,4).Any(i=>Math.Abs(after.PreMul[i]-applied[i]/minimum)>1e-5*Math.Max(1,applied[i]/minimum)))
-                throw new InvalidDataException("实际白平衡与已选增益不一致，拒绝重复或隐式变换。");
-            using var processed = context.MakeDcrawMemoryImage();stage?.Invoke("NativeRGB16");
+            // MakeDcrawMemoryImage owns an independent LibRaw allocation. Close the decoder and
+            // its Bayer/demosaic planes before allocating the RGB32F master, as in LibRawDecoder.
+            var wide=definition.RawWideOutput is null ? null : definition;
+            if(wide is not null) definition=RawWideOutputV1.BaseDefinition(wide).Validate();
+            using var processed = Develop(out var contract);
+            stage?.Invoke("NativeRGB16");
+            token.ThrowIfCancellationRequested();
             if (processed.Bits != 16 || processed.Channels != 3 || processed.ImageType != ProcessedImageType.Bitmap)
                 throw new InvalidDataException("LibRaw 未返回线性 RGB16。");
             var count = checked(processed.Width * processed.Height * 3);
             if (processed.DataSize < checked(count * 2)) throw new InvalidDataException("RAW 输出不完整。");
             if((long)count*sizeof(float)>ProfessionalRawResourcePolicy.MasterBudgetBytes)throw new NotSupportedException("RAW master超过512MiB缓存预算；未降低尺寸或位深，当前专业版本拒绝此文件。");
             var samples = processed.AsSpan<ushort>()[..count]; var pixels = new float[count]; var clipped = 0; var zeros = 0;
-            for (var i = 0; i < count; i++) { pixels[i] = samples[i] / 65535f; if (samples[i] == 65535) clipped++; if (samples[i] == 0) zeros++; }
+            for (var i = 0; i < count; i++) { if((i&65535)==0)token.ThrowIfCancellationRequested(); pixels[i] = samples[i] / 65535f; if (samples[i] == 65535) clipped++; if (samples[i] == 0) zeros++; }
             stage?.Invoke("FloatMaster");
             ushort orientation = 1;
             try
@@ -105,16 +86,49 @@ public sealed class ProfessionalRawDecoder(Action<string>? stage = null) : IProf
                 if (metadata?.TryGetInt32(MetadataExtractor.Formats.Exif.ExifDirectoryBase.TagOrientation, out var value) == true && value is >= 1 and <= 8) orientation = (ushort)value;
             }
             catch (ImageProcessingException) { }
-            var contract = new ProfessionalRawContract(RawContext.Version, identity.Make.Trim(), identity.Model.Trim(), hash, definition.DecodeKey,
-                camera, applied, matrix, checked((int)color.Maximum), SaturatedChannelSamples: clipped)
+            contract=contract with{SaturatedChannelSamples=clipped,ZeroChannelSamples=zeros};
+            if(wide is not null)
+                return RawWideOutputV1.ConvertDecodedPixels(pixels,processed.Width,processed.Height,orientation,contract,wide,token);
+            return new(new HighBitDepthImageBuffer(processed.Width,processed.Height,pixels,"16",ProfessionalRawPipeline.WorkingSpace,orientation),contract);
+
+            ProcessedImage Develop(out ProfessionalRawContract contract)
             {
-                OutputParametersJson = System.Text.Json.JsonSerializer.Serialize(actual), UnpackParametersJson=unpackParameters,
-                BlackLevel = color.Black, ChannelBlackLevels = color.CBlack.Take(4).ToArray(), BlackPatternRows = color.CBlack[4],
-                BlackPatternColumns = color.CBlack[5], BlackPatternSha256 = Convert.ToHexString(SHA256.HashData(System.Runtime.InteropServices.MemoryMarshal.AsBytes(color.CBlack.AsSpan()))),
-                NormalizedWhiteBalance = after.PreMul.Select(x => (double)x).ToArray(), ZeroChannelSamples = zeros,
-                DecoderWarnings = warnings
-            };
-            return new(new HighBitDepthImageBuffer(processed.Width, processed.Height, pixels, "16", ProfessionalRawPipeline.WorkingSpace, orientation), contract);
+                using var context = RawContext.OpenFile(path); var unpackParameters=ProfessionalLibRawAdapter.ConfigureUnpack(context); failureStage="Unpack";context.Unpack();stage?.Invoke("Unpacked");Kitao.InstantFilm.Research.CandidateProcessingEvidence.Enter("RawUnpacked",token); token.ThrowIfCancellationRequested();
+                if(checked((long)context.RawWidth*context.RawHeight*28)>1024L*1024*1024)throw new NotSupportedException("RAW解码工作集估计超过1GiB准入预算，未降低尺寸或位深。");
+                var color = ProfessionalLibRawAdapter.ReadColor(context);
+                var identity = context.ImageParams;
+                // First production contract is three-color Bayer; non-mosaic/sRAW and X-Trans require separate validation.
+                if (identity.Colors != 3 || identity.Filters <= 1000 || identity.IsFoveon != 0)
+                    throw new NotSupportedException("首期专业 RAW 仅支持三通道 Bayer，相机类型未适配；未回退旧路径。");
+                var camera = context.CameraMultipler.Select(x => (double)x).ToArray();
+                var applied = ResolveWhiteBalance(camera, color.AsShotWbApplied != 0, definition);
+                if(!ProfessionalLibRawAdapter.CameraMatrixWillBeApplied(context))throw new InvalidDataException("LibRaw 未解析可应用的相机颜色配置，拒绝把相机 RGB 冒充工作空间。");
+                var matrix = color.RgbCam.Select(x => (double)x).ToArray();
+                if (matrix.Any(x => !double.IsFinite(x)) || matrix.Sum(Math.Abs) < .01 || color.Maximum <= color.Black)
+                    throw new InvalidDataException("缺少可用相机颜色矩阵或黑白电平，未回退旧处理。");
+                failureStage="DcrawProcess";context.DcrawProcess(output => Configure(output, applied));stage?.Invoke("DemosaicWBMatrix"); token.ThrowIfCancellationRequested();
+                var actual = OutputParams.FromLibRaw(context.UnsafeGetHandle());
+                if (actual.UseCameraWb || actual.UseAutoWb || !actual.NoAutoBright || actual.OutputColor != LibRawColorSpace.ProPhotoRgb ||
+                    actual.OutputBps != 16 || actual.Gamma[0] != 1 || actual.Gamma[1] != 1 || actual.HighlightMode != 0 ||
+                    actual.UserMultipliers.Where((v, i) => v != (float)applied[i]).Any())
+                    throw new InvalidDataException("LibRaw 输出参数与专业配置不一致。");
+                var warnings = MarshalWarnings(context);
+                if(warnings.Contains("BadCameraWb") || warnings.Contains("NoMetadata") || warnings.Contains("NoInputProfile"))throw new InvalidDataException("LibRaw 缺少可信相机配置："+warnings);
+                var after = ProfessionalLibRawAdapter.ReadColor(context);
+                var minimum=applied.Min();
+                if(Enumerable.Range(0,4).Any(i=>Math.Abs(after.PreMul[i]-applied[i]/minimum)>1e-5*Math.Max(1,applied[i]/minimum)))
+                    throw new InvalidDataException("实际白平衡与已选增益不一致，拒绝重复或隐式变换。");
+                contract = new ProfessionalRawContract(RawContext.Version, identity.Make.Trim(), identity.Model.Trim(), hash, definition.DecodeKey,
+                    camera, applied, matrix, checked((int)color.Maximum))
+                {
+                    OutputParametersJson = System.Text.Json.JsonSerializer.Serialize(actual), UnpackParametersJson=unpackParameters,
+                    BlackLevel = color.Black, ChannelBlackLevels = color.CBlack.Take(4).ToArray(), BlackPatternRows = color.CBlack[4],
+                    BlackPatternColumns = color.CBlack[5], BlackPatternSha256 = Convert.ToHexString(SHA256.HashData(System.Runtime.InteropServices.MemoryMarshal.AsBytes(color.CBlack.AsSpan()))),
+                    NormalizedWhiteBalance = after.PreMul.Select(x => (double)x).ToArray(),
+                    DecoderWarnings = warnings
+                };
+                return context.MakeDcrawMemoryImage();
+            }
         }
         catch (LibRawException ex) { throw StudioFailureException.Domain(new(ex.ErrorCode.ToString()=="FileUnsupported"?"RAW_NATIVE_FILE_UNSUPPORTED":"DecodeFailed",failureStage,"LibRaw 不支持或无法解码此相机文件，未回退旧处理。",NativeCode:(int)ex.ErrorCode,NativeName:ex.ErrorCode.ToString()),ex); }
     }

@@ -22,6 +22,8 @@ public sealed partial class ReferenceColorWorkspaceViewModel
     private async Task<ProfessionalRawMaster> DecodeProfessionalInputAsync(string path,ProfessionalRawDefinition definition,CancellationToken token=default)
     {
         using var decodeMeasurement=StudioPreviewDiagnostics.Measure("DecodeMaster");
+        if(definition.RawWideOutput is not null && _professionalDecoder is ProfessionalRawDecoder native)
+            return await native.DecodeAsync(path,definition,token);
         if(definition.RawWideOutput is not null){var original=RawWideOutputV1.BaseDefinition(definition);var decoded=await _professionalDecoder.DecodeAsync(path,original,token);try{return RawWideOutputV1.ConvertMaster(decoded,definition,token);}finally{decoded.Image.Dispose();}}
         if(definition.SrgbExposure is not null||definition.RenderedInputVersion==2)return await RenderedSrgbInput.ReadAsync(path,definition,token);
         if(definition.InputConfiguration=="LegacyRawEditsSrgbFloatV1")return await RebuildLegacyRawInputAsync(path,definition,null,token);

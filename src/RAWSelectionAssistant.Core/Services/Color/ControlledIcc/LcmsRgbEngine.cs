@@ -28,7 +28,35 @@ public sealed class LcmsRgbEngine:IDisposable
  private IntPtr OpenProfile(byte[] b){RgbIccIdentityV1.FromBytes(b,"Validate native input");var p=Fn<Open>("cmsOpenProfileFromMem")(b,(uint)b.Length);if(p==IntPtr.Zero)throw new InvalidDataException("LCMS refused ICC");if(Fn<Sig>("cmsGetColorSpace")(p)!=0x52474220||Fn<Sig>("cmsGetDeviceClass")(p) is not(0x6D6E7472 or 0x73636E72)){Fn<Close>("cmsCloseProfile")(p);throw new NotSupportedException("RGB profiles only");}return p;}
  public void Validate(RgbIccIdentityV1 profile){Borrow();try{var p=OpenProfile(profile.Bytes());Fn<Close>("cmsCloseProfile")(p);}finally{Return();}}
  public sealed class Transform:IDisposable{private readonly LcmsRgbEngine engine;private readonly IntPtr a,b;private IntPtr t;internal Transform(LcmsRgbEngine engine,RgbIccIdentityV1 from,RgbIccIdentityV1 to){this.engine=engine;a=engine.OpenProfile(from.Bytes());try{b=engine.OpenProfile(to.Bytes());const uint rgbFloat=(1u<<22)|(4u<<16)|(3u<<3)|4;t=engine.Fn<Create>("cmsCreateTransform")(a,rgbFloat,b,rgbFloat,1,0x140);if(t==IntPtr.Zero)throw new InvalidDataException("ICC exact transform refused");}catch{if(b!=0)engine.Fn<Close>("cmsCloseProfile")(b);engine.Fn<Close>("cmsCloseProfile")(a);throw;}}
- public float[] Convert(ReadOnlySpan<float> values,CancellationToken token=default){ObjectDisposedException.ThrowIf(t==0,this);if(values.Length%3!=0||values.Length==0)throw new ArgumentException("RGB triples required");foreach(float x in values)if(!float.IsFinite(x))throw new InvalidDataException("Nonfinite color value");var result=new float[values.Length];for(int offset=0;offset<values.Length;offset+=12288){token.ThrowIfCancellationRequested();var input=values.Slice(offset,Math.Min(12288,values.Length-offset)).ToArray();var output=new float[input.Length];engine.Fn<Do>("cmsDoTransform")(t,input,output,(uint)(input.Length/3));for(int i=0;i<output.Length;i++){if(!float.IsFinite(output[i]))throw new InvalidDataException("ICC nonfinite output");result[offset+i]=output[i];}}return result;}
+ public float[] Convert(ReadOnlySpan<float> values,CancellationToken token=default)
+ {
+  ObjectDisposedException.ThrowIf(t==0,this);
+  if(values.Length%3!=0||values.Length==0)throw new ArgumentException("RGB triples required");
+  token.ThrowIfCancellationRequested();
+  var result=new float[values.Length];
+  ConvertInto(values,result,token);
+  return result;
+ }
+ // Only the native decoder may overwrite its own unpublished float image. Each block is copied
+ // before it is written, so Little CMS still receives distinct input and output buffers.
+ internal void ConvertOwned(float[] pixels,CancellationToken token)=>ConvertInto(pixels,pixels,token);
+ private void ConvertInto(ReadOnlySpan<float> values,Span<float> result,CancellationToken token)
+ {
+  const int block=12288;
+  var input=new float[Math.Min(block,values.Length)];
+  var output=new float[input.Length];
+  var apply=engine.Fn<Do>("cmsDoTransform");
+  for(int offset=0;offset<values.Length;offset+=block)
+  {
+   token.ThrowIfCancellationRequested();
+   int length=Math.Min(block,values.Length-offset);
+   values.Slice(offset,length).CopyTo(input);
+   for(int i=0;i<length;i++)if(!float.IsFinite(input[i]))throw new InvalidDataException("Nonfinite color value");
+   apply(t,input,output,(uint)(length/3));
+   for(int i=0;i<length;i++)if(!float.IsFinite(output[i]))throw new InvalidDataException("ICC nonfinite output");
+   output.AsSpan(0,length).CopyTo(result[offset..]);
+  }
+ }
  public void Dispose(){if(t==0)return;engine.Fn<Delete>("cmsDeleteTransform")(t);t=0;engine.Fn<Close>("cmsCloseProfile")(b);engine.Fn<Close>("cmsCloseProfile")(a);engine.Return();}}
  public Transform CreateTransform(RgbIccIdentityV1 from,RgbIccIdentityV1 to){Borrow();try{return new(this,from,to);}catch{Return();throw;}}
  [StructLayout(LayoutKind.Sequential)]private struct Xyz{public double X,Y,Z;public Xyz(double x,double y,double z){X=x;Y=y;Z=z;}}

@@ -8,9 +8,31 @@ public sealed record RawWideOutputV1(int Version=1,string InputDomain="LibRaw021
  public static ProfessionalRawDefinition BaseDefinition(ProfessionalRawDefinition d)=>d with{RawWideOutput=null,ColorState=null,LocalEdits=null,Geometry=null};
  public static ProfessionalRawMaster ConvertMaster(ProfessionalRawMaster master,ProfessionalRawDefinition definition,CancellationToken token=default)
  {
-  definition.RawWideOutput?.Validate();if(definition.RawWideOutput is null||definition.ColorState?.Version!=2)throw new InvalidDataException("Explicit RAW wide state required");var original=BaseDefinition(definition);ProfessionalRawPipeline.ValidateMaster(master,original);using var cms=new LcmsRgbEngine();var source=cms.StandardProfile("LibRawProPhotoD65LinearV1");if(definition.ColorState.Input.Sha256!=source.Sha256)throw new InvalidDataException("RAW source profile does not match frozen LibRaw matrix");using var transform=cms.CreateTransform(source,definition.ColorState.Working);float[] rgb;
-  if(definition.ExposureEv==0) rgb=transform.Convert(master.Image.Rgb32.Span,token);
-  else {var input=master.Image.Rgb32.ToArray();var gain=Math.Pow(2,definition.ExposureEv);for(int i=0;i<input.Length;i++)input[i]=(float)(input[i]*gain);rgb=transform.Convert(input,token);}
-  return new(new HighBitDepthImageBuffer(master.Image.Width,master.Image.Height,rgb,"32f",DocumentWorkingRendererV2.Space,master.Image.Orientation,master.Image.Metadata),master.Contract with{DecodeKey=definition.DecodeKey,OutputSpace=DocumentWorkingRendererV2.Space,Gamma="linear gamma1 D50",Characterization="RawWideOutputV1: existing LibRaw RGB16 -> exact derived D65 matrix ICC -> LCMS D50 linear working; frontend clipping retained, no C1 profile"});
+  ProfessionalRawPipeline.ValidateMaster(master,BaseDefinition(definition));
+  token.ThrowIfCancellationRequested();
+  // Public callers can be editing another variant backed by this same immutable master.
+  return ConvertDecodedPixels(master.Image.Rgb32.ToArray(),master.Image.Width,master.Image.Height,
+   master.Image.Orientation,master.Contract,definition,token,master.Image.Metadata);
+ }
+
+ internal static ProfessionalRawMaster ConvertDecodedPixels(float[] pixels,int width,int height,ushort orientation,
+  ProfessionalRawContract contract,ProfessionalRawDefinition definition,CancellationToken token,
+  RAWSelectionAssistant.Core.Models.RawImageMetadata? metadata=null)
+ {
+  definition.Validate();
+  if(definition.RawWideOutput is null || definition.ColorState?.Version!=2 || contract.DecodeKey!=BaseDefinition(definition).DecodeKey ||
+   pixels.Length!=checked(width*height*3)) throw new InvalidDataException("Explicit RAW wide state required");
+  using var cms=new LcmsRgbEngine();
+  var source=cms.StandardProfile("LibRawProPhotoD65LinearV1");
+  if(definition.ColorState.Input.Sha256!=source.Sha256)throw new InvalidDataException("RAW source profile does not match frozen LibRaw matrix");
+  using var transform=cms.CreateTransform(source,definition.ColorState.Working);
+  if(definition.ExposureEv!=0)
+  {
+   var gain=Math.Pow(2,definition.ExposureEv);
+   for(int i=0;i<pixels.Length;i++){if((i&65535)==0)token.ThrowIfCancellationRequested();pixels[i]=(float)(pixels[i]*gain);}
+  }
+  transform.ConvertOwned(pixels,token);
+  return new(new HighBitDepthImageBuffer(width,height,pixels,"32f",DocumentWorkingRendererV2.Space,orientation,metadata),
+   contract with{DecodeKey=definition.DecodeKey,OutputSpace=DocumentWorkingRendererV2.Space,Gamma="linear gamma1 D50",Characterization="RawWideOutputV1: existing LibRaw RGB16 -> exact derived D65 matrix ICC -> LCMS D50 linear working; frontend clipping retained, no C1 profile"});
  }
 }

@@ -15,4 +15,41 @@ namespace RAWSelectionAssistant.Tests;
  {
   using var cms=new LcmsRgbEngine();var source=cms.StandardProfile("LibRawProPhotoD65LinearV1");var working=cms.StandardProfile("LinearProPhotoD50V2");using var transform=cms.CreateTransform(source,working);var values=new float[]{.18f,.18f,.18f,1,1,1,-.1f,.3f,1.2f,.9f,.02f,.05f};var converted=transform.Convert(values);for(int i=0;i<6;i++)Assert.AreEqual(values[i],converted[i],.0005);using var toSrgb=cms.CreateTransform(working,cms.StandardProfile("sRGB"));using var fromSrgb=cms.CreateTransform(cms.StandardProfile("sRGB"),working);var through=fromSrgb.Convert(toSrgb.Convert(converted));Assert.IsTrue(converted.All(float.IsFinite));var output=Environment.GetEnvironmentVariable("KITAO_RAW_WIDE_EVIDENCE");if(output is not null){Directory.CreateDirectory(output);File.WriteAllText(Path.Combine(output,"PROFILE_NUMERICS.json"),JsonSerializer.Serialize(new{input=values,linearD50=converted,viaSrgb=through,inputProfile=source.Sha256,workingProfile=working.Sha256,CalibrationEligible=false},new JsonSerializerOptions{WriteIndented=true}));}
  }
+ [TestMethod]
+ public void WideTransformReusesScratchAcrossBlocksPreservesBorrowedSourceAndLastPixel()
+ {
+  var d=Definition() with{ExposureEv=.75};
+  var raw=Master(RawWideOutputV1.BaseDefinition(d),137,83);using var owner=raw.Image;
+  var original=raw.Image.Rgb32.ToArray();
+  using var cms=new LcmsRgbEngine();
+  using var transform=cms.CreateTransform(d.ColorState!.Input,d.ColorState.Working);
+  var gain=Math.Pow(2,d.ExposureEv);
+  // Four distinct triples repeat. This single native call is shorter than one block.
+  var one=transform.Convert(original.Take(12).Select(v=>(float)(v*gain)).ToArray());
+  var wide=RawWideOutputV1.ConvertMaster(raw,d); using var image=wide.Image;
+  CollectionAssert.AreEqual(original,raw.Image.Rgb32.ToArray());
+  for(int i=0;i<original.Length;i++)Assert.AreEqual(one[i%12],image.Rgb32.Span[i]);
+  Assert.Throws<OperationCanceledException>(()=>RawWideOutputV1.ConvertMaster(raw,d,new(true)));
+  var invalid=original.ToArray();invalid[^1]=float.NaN;
+  Assert.Throws<InvalidDataException>(()=>transform.Convert(invalid));
+ }
+
+ [TestMethod]
+ public async Task BayerWideDecodeMatchesSeparateNativeAndIccStagesOnAuthorizedInput()
+ {
+  var path=Environment.GetEnvironmentVariable("KITAO_RC7_GRAPH_PHOTO");
+  if(string.IsNullOrEmpty(path)){Assert.Inconclusive("Explicit authorized Bayer ARW required");return;}
+  var definition=Definition() with{WhiteBalance="CameraGains",RedGain=1.03};
+  var decoder=new RAWSelectionAssistant.Core.Services.RawToJpeg.ProfessionalRawDecoder();
+  var separate=await decoder.DecodeAsync(path,RawWideOutputV1.BaseDefinition(definition));
+  using var source=separate.Image;
+  var reference=RawWideOutputV1.ConvertMaster(separate,definition);using var old=reference.Image;
+  var expected=System.Security.Cryptography.SHA256.HashData(System.Runtime.InteropServices.MemoryMarshal.AsBytes(old.Rgb32.Span));
+  var orientation=old.Orientation;old.Dispose();source.Dispose();
+  var actual=await decoder.DecodeAsync(path,definition);using var image=actual.Image;
+  ProfessionalRawPipeline.ValidateMaster(actual,definition);
+  CollectionAssert.AreEqual(expected,System.Security.Cryptography.SHA256.HashData(System.Runtime.InteropServices.MemoryMarshal.AsBytes(image.Rgb32.Span)));
+  Assert.AreEqual(orientation,image.Orientation);
+  Assert.AreEqual(JsonSerializer.Serialize(reference.Contract),JsonSerializer.Serialize(actual.Contract));
+ }
 }
