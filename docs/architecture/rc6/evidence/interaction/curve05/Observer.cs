@@ -76,6 +76,26 @@ public static class StartupHook
             journal.WriteLine(JsonSerializer.Serialize(new { kind, ticks = ticks ?? Stopwatch.GetTimestamp(), data }));
 
         Write("observer", new { pid = Environment.ProcessId, frequency = Stopwatch.Frequency });
+        // A reader may still hold the previous snapshot when Windows tries to replace it.
+        // Leave the last complete file in place, then publish fresh state on the next tick.
+        var denied = new Dictionary<string, int>();
+        bool Publish(string file, string json)
+        {
+            var temp = file + ".tmp";
+            File.WriteAllText(temp, json);
+            try
+            {
+                File.Move(temp, file, true);
+                denied.Remove(file);
+                return true;
+            }
+            catch (UnauthorizedAccessException) when (File.Exists(file) && denied.GetValueOrDefault(file) < 10)
+            {
+                denied[file] = denied.GetValueOrDefault(file) + 1;
+                Write("replace-retry", new { name = Path.GetFileName(file), attempt = denied[file] });
+                return false;
+            }
+        }
         var timer = new DispatcherTimer(DispatcherPriority.ContextIdle) { Interval = TimeSpan.FromMilliseconds(12) };
         timer.Tick += (_, _) =>
         {
@@ -178,7 +198,7 @@ public static class StartupHook
                     var hit=window.InputHitTest(middle) as DependencyObject;
                     bool belongs=hit is not null && (ReferenceEquals(hit,curve)||curve.IsAncestorOf(hit));
                     var json = JsonSerializer.Serialize(new { left=top.X,top=top.Y,right=bottom.X,bottom=bottom.Y,hwnd=curveSource.Handle.ToInt64(),points,settled,ticks=Stopwatch.GetTimestamp(),generation=pointGeneration,lastDrawTicks=latestDrawTicks,lastDrawWidth=latestDrawWidth,lastDrawHeight=latestDrawHeight,isVisible=curve.IsVisible,descendant=window.IsAncestorOf(curve),hit=hit?.GetType().Name,hitMatches=belongs,prepared=curvePrepared });
-                    var curveFile = Path.Combine(directory,"curve.json"); File.WriteAllText(curveFile+".tmp",json); File.Move(curveFile+".tmp",curveFile,true);
+                    Publish(Path.Combine(directory,"curve.json"), json);
                 }
                 if (slider?.Template?.FindName("PART_Track", slider) is not Track { Thumb: { } thumb }
                     || !thumb.IsVisible || thumb.ActualWidth <= 0 || thumb.ActualHeight <= 0
@@ -207,10 +227,7 @@ public static class StartupHook
                     settled, captured = slider.IsMouseCaptureWithin
                 });
                 if (next == publishedAnchor) return;
-                publishedAnchor = next;
-                var file = Path.Combine(directory, "thumb.json");
-                File.WriteAllText(file + ".tmp", next);
-                File.Move(file + ".tmp", file, true);
+                if (Publish(Path.Combine(directory, "thumb.json"), next)) publishedAnchor = next;
             }
             catch (IOException) { }
             catch (Exception error) { Write("error", new { error = error.ToString() }); timer.Stop(); }

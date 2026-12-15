@@ -84,12 +84,13 @@ internal static partial class Driver
         Wait(e => Name(e,"PhotoExport"), "loaded photo workspace", 150);
         Mark("show normal curve tool"); Click("文件与编辑操作"); Click("所有现有调整工具");
         Click("曲线");
-        Until(()=>File.Exists(P("curve.json")) && Read(P("curve.json")).GetProperty("settled").ValueKind==JsonValueKind.True,"visible settled curve",35);
+        var requestTime=Stopwatch.GetTimestamp();
+        Until(()=>File.Exists(P("curve.json")) && Read(P("curve.json")).GetProperty("ticks").GetInt64()>requestTime && Read(P("curve.json")).GetProperty("settled").ValueKind==JsonValueKind.True,"visible settled curve",35);
         var anchor=Read(P("curve.json"));
         if(Environment.GetEnvironmentVariable("GUANGJING_CURVE_VERIFY")=="1")
         {
-            var expected=Read(P("curve-saved.json")).GetProperty("points").GetRawText();
-            if(anchor.GetProperty("points").GetRawText()!=expected)throw new InvalidDataException("Reopened curve differs");
+            var expected=Read(P("curve-saved.json")).GetProperty("points");
+            if(!JsonElement.DeepEquals(anchor.GetProperty("points"),expected))throw new InvalidDataException("Reopened curve differs");
             Write("curve-reopened.json",new { passed=true,points=anchor.GetProperty("points") }); return;
         }
         var window=(nint)anchor.GetProperty("hwnd").GetInt64();var thread=GetWindowThreadProcessId(window,out var process);

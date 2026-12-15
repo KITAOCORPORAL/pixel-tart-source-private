@@ -24,4 +24,13 @@ $repo=(git rev-parse --show-toplevel).Trim()
 $env:GUANGJING_PREVIEW_TRACE="$Root/trace"
 [Environment]::SetEnvironmentVariable('GUANGJING_CURVE_VERIFY',$null)
 & $Python -B "$repo/docs/architecture/20261213/evidence/workbench/desktop.py" -- "$Root/tools/Driver/Driver.exe" $Root $product "$Root/tools/Observer/Observer.dll" 3 *> "$Root/replay.log"
-if($LASTEXITCODE -ne 0){throw 'Curve replay failed; preserve logs. Accurate point movement under changing layout remains unresolved; do not loop for a passing score.'}
+if($LASTEXITCODE -ne 0){throw 'Curve replay failed. Preserve the logs and inspect the first coordinate discrepancy.'}
+New-Item -ItemType Directory -Path "$Root/first" | Out-Null
+foreach($item in 'drawing.jsonl','exposure-exit.json','input.jsonl','launch.json','curve.json','project.ptstudio.json'){
+ Copy-Item -LiteralPath "$Root/$item" -Destination "$Root/first/$item"
+}
+$env:GUANGJING_CURVE_VERIFY='1'
+try {
+ & $Python -B "$repo/docs/architecture/20261213/evidence/workbench/desktop.py" -- "$Root/tools/Driver/Driver.exe" $Root $product "$Root/tools/Observer/Observer.dll" 3 *> "$Root/reopen.log"
+ if($LASTEXITCODE -ne 0){throw 'Saved curve differs after restart or the second process failed.'}
+} finally { [Environment]::SetEnvironmentVariable('GUANGJING_CURVE_VERIFY',$null) }
