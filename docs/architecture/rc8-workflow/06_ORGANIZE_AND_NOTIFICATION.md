@@ -30,6 +30,8 @@
 
 [Core文件专项](evidence/client/organize-core.json)2/2通过。此结果不声称TaskEngine硬退出恢复和系统通知已完成，也不代表普通菜单、相机、手机或跨盘验收。送选源选择/复制与冻结RAW复制是两种明确路径，尚未统一成RAW+JPEG组合交付。
 
+送选代理生成现在在整个解码窗口保有拒绝外部写入/替换的只读源句柄，并核对预先捕获的来源摘要。避免源文件在hash与代理生成之间变化后被接受。同一[PSYLOS1再回归](evidence/client/http-psylos03.json)继续通过100份、20复制、冲突保留、离线拒绝及双版确认。
+
 ## 复验与回滚
 
 使用[HTTP回放脚本](evidence/client/run-http.ps1)，或在已配置服务的普通App中发布隔离相册并由客户确认，等待下一轮同步。不得将生成的受保护链接、JSON状态、密钥或数据库放进Git。

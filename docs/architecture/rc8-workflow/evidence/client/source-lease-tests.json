@@ -1,0 +1,50 @@
+{
+  "scope": "Development WPF actual-file source lease and unchanged proxy regressions",
+  "trxSHA256": "a4d2e369e2dfc953b51c356b6ae3448e355187fb00be8b660fe1b1e47bd14055",
+  "tests": [
+    {
+      "name": "OpenProject_ConvertsInterruptedProxyQueueToPersistedRetryableFailure",
+      "outcome": "Passed"
+    },
+    {
+      "name": "ImportAssets_PersistsReadyAndFailedItemsAndRestoresAfterRestart",
+      "outcome": "Passed"
+    },
+    {
+      "name": "JpegProxy_Is2560SrgbMetadataFreeAndLeavesSourceUnchanged",
+      "outcome": "Passed"
+    },
+    {
+      "name": "SyncResultsCommand_WithoutParameterChoosesArchiveDirectory",
+      "outcome": "Passed"
+    },
+    {
+      "name": "CreateAndImportCommand_ValidatesBeforePickerAndCancelCreatesDraft",
+      "outcome": "Passed"
+    },
+    {
+      "name": "AddAssetsCommand_WithoutParameterUsesSupportedMultiSelectDialog",
+      "outcome": "Passed"
+    },
+    {
+      "name": "ImportAssets_PersistsQueuedBeforeRenderingAndReadyAfterCommit",
+      "outcome": "Passed"
+    },
+    {
+      "name": "RawProxy_UsesExistingDecoderWithPrivateOnlineDefaults",
+      "outcome": "Passed"
+    },
+    {
+      "name": "ProxyRenderingDeniesConcurrentSourceReplacement",
+      "outcome": "Passed"
+    },
+    {
+      "name": "PublicRawSamples_WhenPresentGeneratePrivateProxiesWithoutChangingSources",
+      "outcome": "Passed"
+    },
+    {
+      "name": "ProxyDirectoryFailure_MarksEveryItemFailedAndContinuesBatch",
+      "outcome": "Passed"
+    }
+  ]
+}
