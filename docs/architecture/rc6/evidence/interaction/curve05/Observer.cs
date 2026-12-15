@@ -67,7 +67,7 @@ public static class StartupHook
         bool? previousSettled = null;
         string? publishedAnchor = null;
         var hooked = false;
-        bool curvePrepared=false; long pointGeneration=0; string? priorPoints=null;
+        FrameworkElement? observedCurve=null; bool curvePrepared=false; long pointGeneration=0; string? priorPoints=null;
         Task? previousFrameCards = null;
         bool previousFrameCardsCompleted = false;
         long latestDrawTicks=0;int latestDrawWidth=0,latestDrawHeight=0;
@@ -138,6 +138,36 @@ public static class StartupHook
                 var curve = Find<FrameworkElement>(window, e => e.IsVisible && e.GetType().Name == "CurveSurface");
                 if (curve is not null && PresentationSource.FromVisual(window) is HwndSource curveSource)
                 {
+                    if (!ReferenceEquals(observedCurve,curve))
+                    {
+                        observedCurve=curve;
+                        var page=Find<FrameworkElement>(window,x=>x.GetType().Name=="PhotoGradePageView");
+                        var scroll=page?.FindName("AdjustmentScroll") as ScrollViewer;
+                        var flags2=System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+                        void Layout(string change)
+                        {
+                            var selection=Property(editor,"SelectedAdjustmentNode");
+                            Write("curve-layout",new{change, tab=page?.GetType().GetField("r53ParameterTab",flags2)?.GetValue(page),
+                                node=Property(selection,"Type")?.ToString(), curve.IsVisible, curve.IsMouseCaptured,
+                                offset=scroll?.VerticalOffset, extent=scroll?.ExtentHeight, width=scroll?.ViewportWidth});
+                        }
+                        if(scroll!=null) scroll.ScrollChanged+=(_,e)=>{if(e.OriginalSource==scroll) Layout("scroll");};
+                        curve.IsVisibleChanged+=(_,_)=>Layout("visibility");
+                        if(editor is System.ComponentModel.INotifyPropertyChanged changes)
+                            changes.PropertyChanged+=(_,e)=>{if(e.PropertyName is "SelectedAdjustmentNode" or "AdjustmentStack") Layout(e.PropertyName);};
+                        Layout("start");
+                        void Pointer(object sender,MouseEventArgs e)
+                        {
+                            var c=(FrameworkElement)sender;
+                            var p=e.GetPosition(c); var screen=c.PointToScreen(p);
+                            Write("curve-pointer", new { action=e.RoutedEvent.Name, p.X,p.Y,screenX=screen.X,screenY=screen.Y,
+                                c.ActualWidth,c.ActualHeight,c.IsMouseCaptured,pressed=e.LeftButton==MouseButtonState.Pressed });
+                        }
+                        curve.AddHandler(Mouse.PreviewMouseDownEvent,new MouseButtonEventHandler(Pointer),true);
+                        curve.AddHandler(Mouse.PreviewMouseUpEvent,new MouseButtonEventHandler(Pointer),true);
+                        curve.AddHandler(Mouse.PreviewMouseMoveEvent,new MouseEventHandler(Pointer),true);
+                        curve.AddHandler(Mouse.LostMouseCaptureEvent,new MouseEventHandler(Pointer),true);
+                    }
                     if(File.Exists(Path.Combine(directory,"curve-prepare.request")) && !curvePrepared){curve.BringIntoView();curve.Focus();curvePrepared=true;return;}
                     var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
                     var plot = (Rect)curve.GetType().GetProperty("Plot", flags)!.GetValue(curve)!;

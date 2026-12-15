@@ -16,6 +16,46 @@ public class NodeToolsAndStillsTests
 {
  static async Task Settle(TetherReferenceModeViewModel e){var until=DateTime.UtcNow.AddSeconds(15);while(!e.IsSettled&&DateTime.UtcNow<until)await Task.Delay(15);Assert.IsTrue(e.IsSettled,e.StatusText);}
  static string Synthetic(string root){var p=Path.Combine(root,"photo.png");var bytes=new byte[128*80*3];for(int i=0;i<bytes.Length;i++)bytes[i]=(byte)(i%239);var image=BitmapSource.Create(128,80,96,96,PixelFormats.Rgb24,null,bytes,128*3);var png=new PngBitmapEncoder();png.Frames.Add(BitmapFrame.Create(image));using var f=File.Create(p);png.Save(f);return p;}
+ [TestMethod]
+ public Task ParameterUpdatesDoNotHideTheActiveCurveOrCollapseTheAllToolsPanel()=>RunSta(async()=>
+ {
+  EnsureTestApplication();
+  var root=Directory.CreateTempSubdirectory("rc7-tab-").FullName;
+  using var vm=new ReferenceColorWorkspaceViewModel(new Dialogs());
+  await vm.LoadTargetAsync(Synthetic(root));
+  await vm.CreateR53VariantAsync(true);
+  var page=new PhotoGradePageView{DataContext=vm};
+  try
+  {
+   void Layout(){page.ApplyR53Layout();page.Measure(new Size(1550,920));page.Arrange(new Rect(0,0,1550,920));page.UpdateLayout();}
+   var sections=((StackPanel)((ScrollViewer)page.FindName("AdjustmentScroll")).Content).Children.OfType<Expander>();
+   Expander Section(string id)=>sections.Single(x=>Equals(x.Tag,"AdjustmentScroll."+id));
+   foreach(var tab in new[]{"全部","曲线"})
+   {
+    page.SelectClosureNodeTool(tab); Layout();
+    Assert.AreEqual(Visibility.Visible,Section("4").Visibility);
+    var selected=vm.Editor.SelectedAdjustmentNode?.Id;
+    vm.Editor.BeginEditTransaction();
+    try
+    {
+     foreach(var y in new[]{.51,.59,.67})
+     {
+      vm.Editor.SetCurvePoints("rgb",[new(0,0),new(.5,y),new(1,1)]); Layout();
+      Assert.AreEqual(selected,vm.Editor.SelectedAdjustmentNode?.Id);
+      Assert.AreEqual(Visibility.Visible,Section("4").Visibility,"Curve hidden during "+tab);
+      Assert.AreEqual(tab=="全部"?Visibility.Visible:Visibility.Collapsed,Section("8").Visibility);
+     }
+    }
+    finally { vm.Editor.CommitEditTransaction(); }
+    await Settle(vm.Editor);
+   }
+   vm.Editor.AddAdjustmentNodeCommand.Execute("BasicTone"); Layout();
+   Assert.AreEqual(Visibility.Collapsed,Section("4").Visibility,"Explicit selection still switches tools");
+   Assert.AreEqual(Visibility.Visible,Section("1").Visibility);
+  }
+  finally { page.DataContext=null; }
+ });
+
  [TestMethod]public Task TabsNeverMutateSelectionHistoryRecipeOrDirtyAndExplicitAddOnce()=>RunSta(async()=>
  {
   EnsureTestApplication();var root=Path.Combine(Path.GetTempPath(),"tab-test-"+Guid.NewGuid().ToString("N"));Directory.CreateDirectory(root);try{using var vm=new ReferenceColorWorkspaceViewModel(new Dialogs());await vm.LoadTargetAsync(Synthetic(root));await vm.CreateR53VariantAsync(true);vm.Editor.AddAdjustmentNodeCommand.Execute("Curve");var first=vm.Editor.SelectedAdjustmentNode!.Id;vm.Editor.AddAdjustmentNodeCommand.Execute("Curve");var second=vm.Editor.SelectedAdjustmentNode!.Id;await Settle(vm.Editor);var page=new PhotoGradePageView{DataContext=vm};page.Measure(new Size(1366,768));page.Arrange(new Rect(0,0,1366,768));vm.R53Professional=true;page.ApplyR53Layout();await vm.SaveSessionAsync(Path.Combine(root,"project.ptstudio.json"));var stack=JsonSerializer.Serialize(vm.Editor.AdjustmentStack);var undo=vm.Editor.NativeUndoCount;var dirty=vm.R53SaveStatus;foreach(var tab in new[]{"基础","曲线","色轮","HSL","范围","曲线"}){page.SelectClosureNodeTool(tab);page.ApplyR53Layout();Assert.AreEqual(second,vm.Editor.SelectedAdjustmentNode!.Id);Assert.AreEqual(stack,JsonSerializer.Serialize(vm.Editor.AdjustmentStack));Assert.AreEqual(undo,vm.Editor.NativeUndoCount);Assert.AreEqual(dirty,vm.R53SaveStatus);}page.SelectClosureNodeTool("基础");page.ApplyR53Layout();page.AddRequestedToolNode();Assert.AreEqual(undo+1,vm.Editor.NativeUndoCount);Assert.AreEqual(3,vm.Editor.AdjustmentNodes.Count);vm.Editor.UndoAdjustmentCommand.Execute(null);Assert.AreEqual(stack,JsonSerializer.Serialize(vm.Editor.AdjustmentStack));page.DataContext=null;}finally{await Task.Delay(200);try{Directory.Delete(root,true);}catch(IOException){/* Keep isolated decoder fixture for diagnostics, never touch source data. */}}

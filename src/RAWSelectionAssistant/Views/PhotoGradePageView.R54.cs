@@ -7,7 +7,30 @@ public partial class PhotoGradePageView
     private StudioNodeGraphView? r54Graph;
     private double r54GraphHeight=216;private bool r54DefaultSized;
     private bool r54SavingLayout;
-    private void R54EditorChanged(object? sender,System.ComponentModel.PropertyChangedEventArgs e){if(draggingPhotoSplit&&!CanDragPhotoSplit)EndPhotoPointerDrag();if(e.PropertyName=="SelectedAdjustmentNode")r53ParameterTab=model?.Editor.SelectedAdjustmentNode?.Type switch{RAWSelectionAssistant.Core.Services.Projects.ColorStudioNodeType.Curve=>"曲线",RAWSelectionAssistant.Core.Services.Projects.ColorStudioNodeType.ColorBalance=>"色轮",RAWSelectionAssistant.Core.Services.Projects.ColorStudioNodeType.ColorRange=>"HSL",_=>"基础"};if(e.PropertyName is "AdjustmentStack" or "SelectedAdjustmentNode")ApplyR53Layout();r54Graph?.InvalidateVisual();}
+    private Guid? parameterNodeId;
+    private void R54EditorChanged(object? sender,System.ComponentModel.PropertyChangedEventArgs e)
+    {
+        if(draggingPhotoSplit&&!CanDragPhotoSplit)EndPhotoPointerDrag();
+        if(e.PropertyName=="SelectedAdjustmentNode")
+        {
+            // Every immutable parameter update also notifies SelectedAdjustmentNode. Changing tabs on
+            // those notifications collapses a captured curve/slider and resets its scroll origin.
+            var selected=model?.Editor.SelectedAdjustmentNode;
+            if(selected?.Id!=parameterNodeId)
+            {
+                parameterNodeId=selected?.Id;
+                r53ParameterTab=selected?.Type switch
+                {
+                    RAWSelectionAssistant.Core.Services.Projects.ColorStudioNodeType.Curve=>"曲线",
+                    RAWSelectionAssistant.Core.Services.Projects.ColorStudioNodeType.ColorBalance=>"色轮",
+                    RAWSelectionAssistant.Core.Services.Projects.ColorStudioNodeType.ColorRange=>"HSL",
+                    _=>"基础"
+                };
+            }
+        }
+        if(e.PropertyName is "AdjustmentStack" or "SelectedAdjustmentNode")ApplyR53Layout();
+        r54Graph?.InvalidateVisual();
+    }
     private void AttachR54Graph()
     {
         if(model is null)return;

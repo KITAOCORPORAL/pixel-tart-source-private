@@ -38,6 +38,7 @@ public partial class PhotoGradePageView:UserControl
  private void Attach()
  {
   Detach(cancel:false);model=DataContext as ReferenceColorWorkspaceViewModel;
+  parameterNodeId=model?.Editor.SelectedAdjustmentNode?.Id;
   AttachClippingWindow();
   model?.SetLightPrintPreviewVisible(EditModes.SelectedIndex==1);model?.EnableLightPrintWorkspace();
   // Weak subscription also covers controls constructed but never attached/unloaded.
