@@ -287,10 +287,20 @@ public sealed class AssetLibraryProductRelationEndToEndTests
                 Assert.AreNotEqual("测试甲", vm.InspectorClient);
                 await WaitUntilAsync(() => vm.InspectorClient == "测试乙");
                 Assert.AreEqual(second.Id, vm.InspectorProjectLinks.Single().Id);
-                vm.SyncSelection([photos[0]]);
-                vm.SyncSelection([]);
+                for (int n = 0; n < 8; n++)
+                {
+                    vm.SyncSelection([photos[n % 2]]);
+                    vm.SyncSelection([]);
+                    Assert.IsEmpty(vm.InspectorProjectLinks);
+                    Assert.AreEqual("未关联", vm.InspectorClient);
+                }
+                await vm.DisposeAsync();
+                Assert.AreEqual(0, vm.P3PendingOperationCount);
+                Assert.IsFalse(vm.IsAnalyzing);
                 Assert.IsEmpty(vm.InspectorProjectLinks);
                 Assert.AreEqual("未关联", vm.InspectorClient);
+                using var handle = new FileStream(library, FileMode.Open, FileAccess.Read, FileShare.None);
+                Assert.IsTrue(handle.CanRead);
             });
         }
         finally

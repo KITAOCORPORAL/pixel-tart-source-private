@@ -1000,28 +1000,37 @@ public sealed partial class AssetLibraryViewModel : ObservableObject, IAsyncDisp
         if (singleMaterialized is not null && IsInspectorPaneCollapsed)
             IsInspectorPaneCollapsed = false;
         NotifyWorkspaceLayout();
-        _selectionSummaryTask = RunTrackedP3OperationAsync(RefreshSelectionSummaryAsync); if (singleMaterialized is not null) { _ = RefreshSelectedFeaturesAsync(singleMaterialized); _ = AnalyzeSelectionCanonicalAsync(); }
+        _selectionSummaryTask = RunTrackedP3OperationAsync(RefreshSelectionSummaryAsync);
+        if (singleMaterialized is not null)
+        {
+            _ = RefreshSelectedFeaturesAsync(singleMaterialized);
+            _ = AnalyzeSelectionCanonicalAsync();
+        }
         OnP2SelectionChanged(materialized);
         OnP3SelectionChanged(materialized);
         RaiseActions(); RaiseVisualActions();
         CopySelectedPathCommand.RaiseCanExecuteChanged();
         ExportSelectedOriginalCommand.RaiseCanExecuteChanged();
-        if (singleMaterialized is not null) _ = LoadInspectorMetadataAsync(singleMaterialized);
+        if (singleMaterialized is not null)
+            _ = RunTrackedP3OperationAsync(() => LoadInspectorMetadataAsync(singleMaterialized, Volatile.Read(ref _inspectorGeneration)));
     }
 
-    private async Task LoadInspectorMetadataAsync(AssetItem asset)
+    private async Task LoadInspectorMetadataAsync(AssetItem asset, long generation)
     {
-        var path = asset.SourcePath;
-        if (!File.Exists(path)) return;
-        var metadata = await Task.Run(() => new JpegMetadataService(_logService).Read(path), _lifetimeCancellation.Token).ConfigureAwait(false);
-        await Application.Current.Dispatcher.InvokeAsync(() =>
+        var token = _lifetimeCancellation.Token;
+        try
         {
-            if (SelectedAsset?.AssetId != asset.AssetId) return;
+            // Return to the owning selection context. Application.Current may belong to another window.
+            var metadata = await Task.Run(() => new JpegMetadataService(_logService).Read(asset.SourcePath), token);
+            if (token.IsCancellationRequested || generation != Volatile.Read(ref _inspectorGeneration) ||
+                SelectedAsset?.AssetId != asset.AssetId) return;
             _inspectorMetadata = metadata;
             OnPropertyChanged(nameof(InspectorCamera)); OnPropertyChanged(nameof(InspectorLens)); OnPropertyChanged(nameof(InspectorIso));
             OnPropertyChanged(nameof(InspectorShutter)); OnPropertyChanged(nameof(InspectorAperture)); OnPropertyChanged(nameof(InspectorFocalLength));
             OnPropertyChanged(nameof(InspectorExposure));
-        });
+        }
+        catch (OperationCanceledException) when (token.IsCancellationRequested) { }
+        catch (Exception exception) { _logService?.Error("读取照片元数据失败。", exception); }
     }
 
     private static string ValueOrMissing(string? value) => string.IsNullOrWhiteSpace(value) ? "未记录" : value;
@@ -1444,11 +1453,15 @@ public sealed partial class AssetLibraryViewModel : ObservableObject, IAsyncDisp
 
     private async Task RelinkAsync() { var dialog = new OpenFolderDialog { Title = "选择素材新的根目录", Multiselect = false }; if (dialog.ShowDialog() != true) return; var result = await _repository.RelinkMissingAssetsAsync(new(dialog.FolderName)); Status = $"已重新连接 {result.RelinkedCount} 项，仍缺失 {result.StillMissingCount} 项"; await RefreshAsync(); }
 
-    private async Task AnalyzeSelectionCanonicalAsync()
+    private Task AnalyzeSelectionCanonicalAsync() => RunTrackedP3OperationAsync(AnalyzeCurrentSelectionAsync);
+
+    private async Task AnalyzeCurrentSelectionAsync()
     {
         var asset = SelectedAssets.Count == 1 ? SelectedAssets[0] : null; if (asset is null) return;
         var generation = Interlocked.Increment(ref _analysisGeneration);
-        _analysisCancellation?.Cancel(); _analysisCancellation?.Dispose(); _analysisCancellation = new(); var token = _analysisCancellation.Token;
+        using var owner = CancellationTokenSource.CreateLinkedTokenSource(_lifetimeCancellation.Token);
+        var token = owner.Token;
+        Interlocked.Exchange(ref _analysisCancellation, owner)?.Cancel();
         IsAnalyzing = true;
         try
         {
@@ -1461,8 +1474,15 @@ public sealed partial class AssetLibraryViewModel : ObservableObject, IAsyncDisp
             Status = "已重新分析当前照片的视觉特征";
         }
         catch (OperationCanceledException) when (token.IsCancellationRequested) { }
-        catch (Exception exception) when (IsCurrentAnalysis(asset, generation)) { Status = $"视觉分析失败：{exception.Message}"; }
-        finally { if (IsCurrentAnalysis(asset, generation)) { IsAnalyzing = false; RaiseVisualActions(); } }
+        catch (Exception exception)
+        {
+            if (IsCurrentAnalysis(asset, generation)) Status = $"视觉分析失败：{exception.Message}";
+        }
+        finally
+        {
+            Interlocked.CompareExchange(ref _analysisCancellation, null, owner);
+            if (IsCurrentAnalysis(asset, generation)) { IsAnalyzing = false; RaiseVisualActions(); }
+        }
     }
 
     private async Task ApplyVisualChipAsync(string? chip)
@@ -1921,7 +1941,7 @@ public sealed partial class AssetLibraryViewModel : ObservableObject, IAsyncDisp
     }
 
     private bool IsCurrentAnalysis(AssetItem asset, long generation) =>
-        generation == Volatile.Read(ref _analysisGeneration) &&
+        !P3ShutdownStarted && generation == Volatile.Read(ref _analysisGeneration) &&
         SelectedAssets.Count == 1 &&
         SelectedAssets[0].AssetId == asset.AssetId;
 
@@ -1970,11 +1990,23 @@ public sealed partial class AssetLibraryViewModel : ObservableObject, IAsyncDisp
         }
         catch (OperationCanceledException) when (_lifetimeCancellation.IsCancellationRequested) { }
     }
-    private async Task RefreshSelectedFeaturesAsync(AssetItem asset)
+    private Task RefreshSelectedFeaturesAsync(AssetItem asset) => RunTrackedP3OperationAsync(async () =>
     {
-        try { var features = await _featureStore.GetFeaturesAsync(asset.AssetId); if (SelectedAssets.Count == 1 && SelectedAssets[0].AssetId == asset.AssetId) SelectedFeatures = features.Summary; }
-        catch (KeyNotFoundException) { if (SelectedAssets.Count == 1 && SelectedAssets[0].AssetId == asset.AssetId) SelectedFeatures = null; }
-    }
+        var token = _lifetimeCancellation.Token;
+        var generation = Volatile.Read(ref _analysisGeneration);
+        try
+        {
+            var features = await _featureStore.GetFeaturesAsync(asset.AssetId, token);
+            if (IsCurrentAnalysis(asset, generation)) SelectedFeatures = features.Summary;
+        }
+        catch (OperationCanceledException) when (token.IsCancellationRequested) { }
+        catch (KeyNotFoundException) { if (IsCurrentAnalysis(asset, generation)) SelectedFeatures = null; }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or Microsoft.Data.Sqlite.SqliteException)
+        {
+            if (IsCurrentAnalysis(asset, generation)) SelectedFeatures = null;
+            _logService?.Error("无法读取已保存的照片特征。", exception);
+        }
+    });
     private async Task RefreshFilterListsAsync(
         CancellationToken cancellationToken = default,
         bool refreshTagSummaryCache = true)
@@ -2123,7 +2155,7 @@ public sealed partial class AssetLibraryViewModel : ObservableObject, IAsyncDisp
         DisposeP3QueryComposer();
         DisposeP3SmartFolderEditor();
         DisposeP3TagManager();
-        _analysisCancellation?.Cancel();
+        IsAnalyzing = false;
         CancelLoadMoreRequest();
         _queryCancellation?.Cancel();
         _batchCancellation?.Cancel();
@@ -2135,7 +2167,6 @@ public sealed partial class AssetLibraryViewModel : ObservableObject, IAsyncDisp
         {
             IsReady = false;
             IsLoading = false;
-            _analysisCancellation?.Dispose();
             _queryCancellation?.Dispose();
             _batchCancellation?.Dispose();
             Volatile.Write(ref _p3RepositoryDisposeStarted, 1);
