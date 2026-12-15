@@ -168,6 +168,7 @@ public partial class PhotoGradePageView:UserControl
  private async void OpenExport(object sender,RoutedEventArgs e){if(model is null)return;await model.PrepareR53MainExportAsync();var window=new DarkroomExportDialog(model){Owner=Window.GetWindow(this)};window.ShowDialog();}
  private void Changed(object? sender,PropertyChangedEventArgs e)
  {
+  if(e.PropertyName==nameof(ReferenceColorWorkspaceViewModel.RawPreviewQuality) && model?.RawPreviewQuality=="精细" && model.IsProfessionalRaw) RequestVisiblePhotoDetail();
   if(e.PropertyName==nameof(ReferenceColorWorkspaceViewModel.ActiveTarget) || model?.IsLoading==true || model?.IsExporting==true) EndClippingPreview();
   if(e.PropertyName is nameof(ReferenceColorWorkspaceViewModel.ActiveTarget) or nameof(ReferenceColorWorkspaceViewModel.IsLoading) or nameof(ReferenceColorWorkspaceViewModel.IsLightPrintLocked)){developedRecipeWindow?.Close();if(developedSummary is not null){RightPanel.Children.Remove(developedSummary);developedSummary=null;}r54Graph?.RefreshDevelopedStage();}
   if(draggingPhotoSplit&&(e.PropertyName==nameof(ReferenceColorWorkspaceViewModel.ActiveTarget)||!CanDragPhotoSplit))EndPhotoPointerDrag();

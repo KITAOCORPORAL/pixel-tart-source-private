@@ -44,6 +44,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel
  private void QueueRawLocalPreview()
  {
   rawLocalCancellation?.Cancel();var revision=++rawLocalRevision;if(ActiveTarget is not{} target||target.RawDefinition is not{} definition||target.LinearRawMaster is not{} master)return;
+  InvalidateProfessionalPreview();
   nodePreviewPending=true;layerThumbnailQueue?.Invalidate();_analysisCancellation?.Cancel();using var freezeTiming=StudioPreviewDiagnostics.Measure("NodeFreezePrepare");
   NotifySceneExposure();NotifyColorState();var version=target.ActiveEditVersionId;definition=definition with{LocalEdits=definition.LocalEdits?.Freeze(),SceneExposure=definition.SceneExposure?.Validate()};var sourceKey=FastBaseKey(master,definition);bool safe=NodeProxySafety.CanApproximate(definition,out var reason);if(safe){if(!nodeSourceRisk.TryGetValue(sourceKey,out var risky)){risky=NodeProxySafety.SourceHasHighFrequencyBoundary(master.Image);nodeSourceRisk.Clear();nodeSourceRisk[sourceKey]=risky;}if(risky){safe=false;reason="高频边界";}}
   LastNodeResponse=new(revision,null,0,safe,reason);var snapshot=new RawPreviewSnapshot(target,version,master,definition,revision,Stopwatch.StartNew(),safe,reason);
