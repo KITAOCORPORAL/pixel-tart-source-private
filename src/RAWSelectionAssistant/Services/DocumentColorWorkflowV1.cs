@@ -67,6 +67,22 @@ public static class DocumentColorWorkflowV1
  public static ProfessionalOutputInspection InspectStructure(string file,ProfessionalRawDefinition definition,int width,int height,StudioExportFormat format,CancellationToken token=default)
  {
   token.ThrowIfCancellationRequested();var state=definition.ColorState!.Validate();
+  // These two export modes always use our uncompressed single-strip RGB48 writer.
+  // AtomicTiffWriter already compares the encoded pixels with the input row hash.
+  // Reopen the committed temporary file after the Encoded callback and check its actual
+  // tags and readable extent, without WIC OnLoad materializing a second 188 MiB frame.
+  if(format is StudioExportFormat.Tiff or StudioExportFormat.Source)
+  {
+   using var streamTiff=File.OpenRead(file);
+   var verified=TiffStreamValidator.Validate(streamTiff,token);
+   if(verified.Width!=width||verified.Height!=height||verified.BitsPerSample!=16||verified.Orientation!=1)
+    throw new InvalidDataException("CMS TIFF dimensions, depth or orientation differ");
+   if(!verified.IccProfile.AsSpan().SequenceEqual(state.Output.Bytes()))
+    throw new InvalidDataException("CMS ICC identity differs");
+   using var tiffCms=new LcmsRgbEngine();
+   return new(width,height,16,verified.Orientation,state.Output.Sha256==tiffCms.StandardProfile("sRGB").Sha256,null,0,0,0)
+    {PixelComparisonPerformed=false,EncoderConfiguration="DocumentColorV1-StructureOnly-"+state.Output.Sha256};
+  }
   using var input=File.OpenRead(file);var frame=BitmapDecoder.Create(input,BitmapCreateOptions.PreservePixelFormat|BitmapCreateOptions.IgnoreColorProfile,BitmapCacheOption.OnLoad).Frames[0];
   bool jpeg=format==StudioExportFormat.Jpeg;int bits=jpeg?8:16;
   if(frame.PixelWidth!=width||frame.PixelHeight!=height||frame.ColorContexts is not{Count:1}||!jpeg&&frame.Format.BitsPerPixel<48)throw new InvalidDataException("CMS dimensions/depth/profile missing");
