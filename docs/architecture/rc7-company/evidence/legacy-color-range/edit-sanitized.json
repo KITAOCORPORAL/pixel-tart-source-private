@@ -1,0 +1,125 @@
+{
+  "pid": 0,
+  "fingerprint": {
+    "main": "5b16c84e990de95f445e1ca38b54d18a2cd2d399b01bbd1bace97f73f106153e",
+    "core": "78d6acdc444e6ee753289a91f3a56513ab20a6001c5351ce3fa5f78df12b7ce9",
+    "input": "redacted-local-test-input"
+  },
+  "baseline": {
+    "Hash": "E03B7A5533EB0DD6EB8295F547921D7F6DCDB1F47F2BC2270F691BDBD8E15395",
+    "Target": [
+      171,
+      88,
+      61
+    ],
+    "Control": [
+      38,
+      84,
+      165
+    ]
+  },
+  "sampled": {
+    "R": 171,
+    "G": 88,
+    "B": 61
+  },
+  "gestures": [
+    {
+      "key": "hue",
+      "values": [
+        12,
+        25,
+        39,
+        51,
+        30
+      ],
+      "publishedAtRelease": 0,
+      "published": 1,
+      "releaseMs": 584.8794,
+      "frame": {
+        "Hash": "A9210505335312B821F09D7908EA92B124DB5645A045374A12044A4AF0461772",
+        "Target": [
+          158,
+          100,
+          16
+        ],
+        "Control": [
+          38,
+          84,
+          165
+        ]
+      }
+    },
+    {
+      "key": "saturation",
+      "values": [
+        -9,
+        -17,
+        -29,
+        -41,
+        -52
+      ],
+      "publishedAtRelease": 0,
+      "published": 1,
+      "releaseMs": 627.5926999999999,
+      "frame": {
+        "Hash": "EBA00ED40A0795BCE29107488700C525B9F3BCF4F0BA1F6F4252AE789977AAF3",
+        "Target": [
+          137,
+          109,
+          79
+        ],
+        "Control": [
+          38,
+          84,
+          165
+        ]
+      }
+    },
+    {
+      "key": "lightness",
+      "values": [
+        6,
+        12,
+        20,
+        28,
+        36
+      ],
+      "publishedAtRelease": 1,
+      "published": 2,
+      "releaseMs": 581.7494,
+      "frame": {
+        "Hash": "77AE89725F9A730741B0AFAEA7A05AF63D74B7E8A5B76235F1644659E707063E",
+        "Target": [
+          252,
+          221,
+          188
+        ],
+        "Control": [
+          38,
+          84,
+          165
+        ]
+      }
+    }
+  ],
+  "final": {
+    "Hash": "77AE89725F9A730741B0AFAEA7A05AF63D74B7E8A5B76235F1644659E707063E",
+    "Target": [
+      252,
+      221,
+      188
+    ],
+    "Control": [
+      38,
+      84,
+      165
+    ]
+  },
+  "version": 2,
+  "WorkingSpace": "OKLabD65",
+  "variant": "2474ebda-2eaf-4204-ab32-82c1a15e72ed",
+  "range": "{\"Id\":\"38d70f8c-7037-46ad-a5bc-22dcc93c6c95\",\"Type\":1,\"Name\":\"\\u989C\\u8272\\u8303\\u56F4\",\"Enabled\":true,\"FilmSettings\":null,\"Opacity\":1,\"Blend\":0,\"LocalMask\":null,\"UserLocked\":false,\"SystemLocked\":false,\"NumericParameters\":{\"range_version\":2,\"hue\":30,\"saturation\":-52,\"lightness\":36},\"Samples\":[{\"R\":171,\"G\":88,\"B\":61}],\"NegativeSamples\":[]}",
+  "undoRedoExact": true,
+  "stableAfterRedo": true
+}
