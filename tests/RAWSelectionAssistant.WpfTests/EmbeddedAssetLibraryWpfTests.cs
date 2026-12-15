@@ -852,6 +852,12 @@ public sealed class EmbeddedAssetLibraryWpfTests
                 // three-pane acceptance viewport as the keyboard test below.
                 using var presentation = AttachToPresentationSource(page, 2400, 1230);
                 ArrangePage(page, 1600, 820);
+                // The VM is initialized before attachment. WPF still queues the host's first
+                // Loaded/layout pass, which must settle before a preview adorner can be dragged.
+                page.Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.ApplicationIdle);
+                ArrangePage(page, 1600, 820);
+                Assert.IsTrue(page.IsLoaded && page.ViewModel.IsReady);
+                Assert.IsTrue(page.ViewModel.IsOrganizationPaneVisible && page.ViewModel.IsInspectorPaneVisible);
 
                 var workspace = FindVisualByAutomationId<Grid>(page, "AssetLibraryThreePaneWorkspace");
                 var organizationColumn = workspace.ColumnDefinitions[0];
@@ -865,6 +871,9 @@ public sealed class EmbeddedAssetLibraryWpfTests
                 Assert.IsTrue(BindingOperations.IsDataBound(inspectorColumn, ColumnDefinition.WidthProperty));
                 Assert.IsTrue(collectionColumn.Width.IsStar);
 
+                Assert.IsNotNull(AdornerLayer.GetAdornerLayer(organizationSplitter));
+                Assert.AreEqual(286d, organizationColumn.ActualWidth, 1d);
+                Assert.AreEqual(414d, inspectorColumn.ActualWidth, 1d);
                 RaiseSplitterDrag(organizationSplitter, horizontalChange: 36);
                 Assert.IsTrue(PumpDispatcherUntil(
                     () => state.OrganizationPaneWidth > 286 && BindingOperations.IsDataBound(organizationColumn, ColumnDefinition.WidthProperty),
