@@ -47,7 +47,7 @@ public sealed class Rc8ColorDiagnosticsTests
     public void BundledCiede2000MatchesAll34PublishedPairsInBothDirections()
     {
         using var cms = new LcmsRgbEngine();
-        Assert.AreEqual(34, Pairs.Length);
+        Assert.HasCount(34, Pairs);
         foreach (var p in Pairs)
         {
             var a = new ColorVector3(p[0],p[1],p[2]); var b = new ColorVector3(p[3],p[4],p[5]);

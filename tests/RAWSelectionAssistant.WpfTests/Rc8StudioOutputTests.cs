@@ -19,6 +19,10 @@ public sealed class Rc8StudioOutputTests
     [TestMethod]
     public Task ExportRegistersDistinctDerivativesAndDeliversOnlyVerifiedOutputs()=>RunSta(async()=>
     {
+        var runtime=Environment.GetEnvironmentVariable("PIXEL_TART_ISOLATED_RUNTIME_ROOT");
+        if (Environment.GetEnvironmentVariable("PIXEL_TART_ISOLATED_RUNTIME")!="1" || string.IsNullOrEmpty(runtime) ||
+            !Path.GetFullPath(runtime).Equals(RAWSelectionAssistant.Core.Utilities.AppDataPaths.Root,StringComparison.OrdinalIgnoreCase))
+            Assert.Inconclusive("生产任务测试需要独立的运行数据目录。");
         EnsureTestApplication();
         var external=Environment.GetEnvironmentVariable("KITAO_RC8_STUDIO_CASE");
         var root=external is null ? Directory.CreateTempSubdirectory("rc8-outputs-").FullName : Path.GetFullPath(external);

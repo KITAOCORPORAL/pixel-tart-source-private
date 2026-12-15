@@ -17,6 +17,10 @@ public sealed class Rc8PhotographyDeliveryTests
     [TestMethod]
     public Task RealCompressionOutputReceiptsCreateOnlyVerifiedZipAndUnsentDraft() => RunSta(async()=>
     {
+        var runtime=Environment.GetEnvironmentVariable("PIXEL_TART_ISOLATED_RUNTIME_ROOT");
+        if (Environment.GetEnvironmentVariable("PIXEL_TART_ISOLATED_RUNTIME")!="1" || string.IsNullOrEmpty(runtime) ||
+            !Path.GetFullPath(runtime).Equals(RAWSelectionAssistant.Core.Utilities.AppDataPaths.Root,StringComparison.OrdinalIgnoreCase))
+            Assert.Inconclusive("生产任务测试需要独立的运行数据目录。");
         var root=Directory.CreateTempSubdirectory("rc8-delivery-").FullName;
         var app=await ApplicationCompositionRoot.CreateAsync();
         try

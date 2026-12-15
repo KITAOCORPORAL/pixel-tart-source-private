@@ -2,6 +2,8 @@ using System.Text.Json;
 using PixelTart.SelectionApi.Contracts;
 using PixelTart.SelectionApi.Server;
 
+[assembly: DoNotParallelize]
+
 namespace PixelTart.SelectionApi.Tests;
 
 [TestClass]
@@ -71,7 +73,7 @@ public sealed class Rc8SelectionConfirmationTests
             using (var restored = new LocalDevSelectionRepository(root))
             {
                 var history = await restored.History(id, ownerToken, Ct);
-                Assert.AreEqual(2, history.Count); Assert.AreEqual(first, history[0] with { Items = first.Items });
+                Assert.HasCount(2, history); Assert.AreEqual(first, history[0] with { Items = first.Items });
                 Assert.IsTrue(history[0].Items.Single().Selected); Assert.IsFalse(history[1].Items.Single().Selected);
                 Assert.AreEqual(2, (await restored.Final(id, ownerToken, Ct)).SelectionVersion);
                 Assert.IsTrue(history.All(x => x.IsLocked));
