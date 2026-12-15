@@ -117,3 +117,17 @@ EXPORT int sony_ycc_develop(LibRaw* raw, int bits, int autoRotate, int cameraWb,
     } catch (const std::bad_alloc&) { return LIBRAW_UNSUFFICIENT_MEMORY; }
       catch (...) { return LIBRAW_UNSPECIFIED_ERROR; }
 }
+EXPORT int x3f_visible_size(const wchar_t* path, int* width, int* height) noexcept
+{
+    *width = *height = 0;
+    try {
+        auto raw = std::make_unique<LibRaw>();
+        int result = raw->open_file(path);
+        if (result != LIBRAW_SUCCESS) return result;
+        if (!raw->imgdata.idata.is_foveon) return LIBRAW_FILE_UNSUPPORTED;
+        *width = raw->imgdata.sizes.width;
+        *height = raw->imgdata.sizes.height;
+        return *width > 0 && *height > 0 ? LIBRAW_SUCCESS : LIBRAW_DATA_ERROR;
+    } catch (const std::bad_alloc&) { return LIBRAW_UNSUFFICIENT_MEMORY; }
+      catch (...) { return LIBRAW_UNSPECIFIED_ERROR; }
+}

@@ -6,4 +6,6 @@ LibRaw-0.22.2-source.zip is the exact upstream archive, including third-party so
 
 A normal .NET build or publish copies the checked-in x64 binary and these files, including its source, without fetching or compiling third-party code. To rebuild it from this directory, start an x64 Native Tools prompt for Visual Studio 2022 and run rebuild.cmd with a new absolute build directory as its only argument. The binary in this release was built with MSVC 14.44.35207, Windows SDK 10.0.26100.0 and deterministic compiler/linker flags. No local camera files are used by the build.
 
+The x3f_visible_size export enables the upstream USE_X3FTOOLS option (BSD-style notices in THIRD-PARTY.txt). Asset indexing calls this header-only operation for X3F on x64 Windows. It verifies the Foveon identity through LibRaw. Full rendering, color processing and camera JPEG extraction do not use this export.
+
 The optional sony_ycc_visible_size and sony_ycc_thumbnail exports read the pre-rotation visible dimensions and the camera-provided compressed JPEG respectively. These operations do not unpack the sensor raster or alter the existing decode ABI. The JPEG caller releases the returned allocation with sony_ycc_free_image.

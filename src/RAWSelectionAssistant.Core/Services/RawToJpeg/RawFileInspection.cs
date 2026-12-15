@@ -1,3 +1,4 @@
+using System.Runtime.InteropServices;
 using RAWSelectionAssistant.Core.Models;
 using Sdcb.LibRaw;
 
@@ -17,11 +18,19 @@ public static class RawFileInspection
             extension.ToUpperInvariant() is ".SR2" or ".SRF" or ".CRW" or ".RAW" or ".MEF" or ".MOS";
     }
 
+    [DllImport("KitaoSonyYcc0222", EntryPoint = "x3f_visible_size", ExactSpelling = true,
+        CallingConvention = CallingConvention.Cdecl, CharSet = CharSet.Unicode)]
+    [DefaultDllImportSearchPaths(DllImportSearchPath.AssemblyDirectory | DllImportSearchPath.System32)]
+    private static extern int ReadX3fVisibleSize(string path, out int width, out int height);
+
     /// <summary>Returns LibRaw's pre-rotation visible dimensions, excluding sensor borders.</summary>
-    internal static (int Width, int Height)? TryGetVisibleSize(string path)
+    public static (int Width, int Height)? TryGetVisibleSize(string path)
     {
         try
         {
+            if (OperatingSystem.IsWindows() && Environment.Is64BitProcess &&
+                Path.GetExtension(path).Equals(".x3f", StringComparison.OrdinalIgnoreCase))
+                return ReadX3fVisibleSize(path, out var width, out var height) == 0 ? (width, height) : null;
             using var context = RawContext.OpenFile(path);
             return context.Width > 0 && context.Height > 0 ? (context.Width, context.Height) : null;
         }
@@ -58,7 +67,7 @@ public static class RawFileInspection
                 return null;
             // Sdcb.AsSpan<T>() accepts Bitmap only. The JPEG's byte count is already checked above.
             var jpeg = new byte[thumbnail.DataSize];
-            System.Runtime.InteropServices.Marshal.Copy(thumbnail.DataPointer, jpeg, 0, jpeg.Length);
+            Marshal.Copy(thumbnail.DataPointer, jpeg, 0, jpeg.Length);
             return jpeg;
         }
         catch (LibRawException ex) when (CanTrySonySidecar(path, ex)) { return SonyYccRawDecoder.TryGetCameraJpeg(path); }
