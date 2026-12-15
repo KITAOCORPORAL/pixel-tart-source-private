@@ -166,36 +166,49 @@ public sealed class AssetLibraryDatabase
 
     public async Task<Microsoft.Data.Sqlite.SqliteConnection> OpenConnectionAsync(bool write = false, CancellationToken cancellationToken = default)
     {
+        cancellationToken.ThrowIfCancellationRequested();
         var directory = Path.GetDirectoryName(DatabasePath);
         if (write && !string.IsNullOrWhiteSpace(directory)) Directory.CreateDirectory(directory);
         var connection = new Microsoft.Data.Sqlite.SqliteConnection(CreateConnectionString(write));
-        await connection.OpenAsync(cancellationToken).ConfigureAwait(false);
-        connection.CreateFunction<string, string, bool>("regexp", (pattern, input) =>
+        try
         {
-            if (string.IsNullOrEmpty(pattern) || input is null) return false;
-            try
+            await connection.OpenAsync(cancellationToken).ConfigureAwait(false);
+            connection.CreateFunction<string, string, bool>("regexp", (pattern, input) =>
             {
-                return System.Text.RegularExpressions.Regex.IsMatch(
-                    input,
-                    pattern,
-                    System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.CultureInvariant,
-                    TimeSpan.FromSeconds(1));
-            }
-            catch (ArgumentException)
+                if (string.IsNullOrEmpty(pattern) || input is null) return false;
+                try
+                {
+                    return System.Text.RegularExpressions.Regex.IsMatch(
+                        input,
+                        pattern,
+                        System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.CultureInvariant,
+                        TimeSpan.FromSeconds(1));
+                }
+                catch (ArgumentException)
+                {
+                    return false;
+                }
+            });
+            connection.CreateFunction<string, string, bool>("regexp_cs", (pattern, input) =>
             {
-                return false;
-            }
-        });
-        connection.CreateFunction<string, string, bool>("regexp_cs", (pattern, input) =>
+                if (string.IsNullOrEmpty(pattern) || input is null) return false;
+                try { return System.Text.RegularExpressions.Regex.IsMatch(input, pattern, System.Text.RegularExpressions.RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1)); }
+                catch (ArgumentException) { return false; }
+            });
+            await using var pragma = connection.CreateCommand();
+            pragma.CommandText = "PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000; PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL;";
+            await pragma.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
+            // The provider can finish a synchronous PRAGMA after cancellation was requested.
+            cancellationToken.ThrowIfCancellationRequested();
+            return connection;
+        }
+        catch
         {
-            if (string.IsNullOrEmpty(pattern) || input is null) return false;
-            try { return System.Text.RegularExpressions.Regex.IsMatch(input, pattern, System.Text.RegularExpressions.RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1)); }
-            catch (ArgumentException) { return false; }
-        });
-        await using var pragma = connection.CreateCommand();
-        pragma.CommandText = "PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000; PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL;";
-        await pragma.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
-        return connection;
+            // Ownership transfers only after initialization succeeds. The caller cannot
+            // dispose a handle that never made it out of this method.
+            await connection.DisposeAsync().ConfigureAwait(false);
+            throw;
+        }
     }
 
     private string CreateConnectionString(bool write)

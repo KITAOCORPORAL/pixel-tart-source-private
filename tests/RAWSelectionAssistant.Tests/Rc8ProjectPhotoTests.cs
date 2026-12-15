@@ -6,6 +6,42 @@ namespace RAWSelectionAssistant.Tests;
 public sealed class Rc8ProjectPhotoTests
 {
     [TestMethod]
+    public async Task RejectedLibraryInitializationReleasesItsHandleWithoutWaitingForFinalization()
+    {
+        var root = Directory.CreateTempSubdirectory("rc8-invalid-library-");
+        var file = Path.Combine(root.FullName, "busy.db");
+        var database = new AssetLibraryDatabase(file);
+        try
+        {
+            await Assert.ThrowsAsync<OperationCanceledException>(async () =>
+            {
+                await using var unexpected = await database.OpenConnectionAsync(write: true, cancellationToken: new CancellationToken(true));
+            });
+            Assert.IsFalse(File.Exists(file));
+            // Hold the real database in rollback journal mode while the other connection tries to enable WAL.
+            var settings = new Microsoft.Data.Sqlite.SqliteConnectionStringBuilder { DataSource = file, Pooling = false };
+            using (var block = new Microsoft.Data.Sqlite.SqliteConnection(settings.ToString()))
+            {
+                await block.OpenAsync();
+                using var owner = block.BeginTransaction();
+                using var stop = new CancellationTokenSource(100);
+                await Assert.ThrowsAsync<OperationCanceledException>(async () =>
+                {
+                    await using var unexpected = await database.OpenConnectionAsync(cancellationToken: stop.Token);
+                });
+            }
+            database.ClearConnectionPool();
+            using var exclusive = new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.None);
+            Assert.IsTrue(exclusive.CanRead);
+        }
+        finally
+        {
+            database.ClearConnectionPool();
+            root.Delete(true);
+        }
+    }
+
+    [TestMethod]
     public void MembershipRequiresOneCommonProjectOrExplicitVerifiedProject()
     {
         var a=Guid.NewGuid();var b=Guid.NewGuid();var photo=Guid.NewGuid();var other=Guid.NewGuid();
