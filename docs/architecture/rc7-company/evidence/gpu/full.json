@@ -1,0 +1,110 @@
+{
+  "date": "2026-12-15",
+  "status": "PASS",
+  "scope": "GTX 1650 RC6 published component probe; frozen WPF bitmap in preview; full mode uses independent real TIFF16 decode and consecutive row comparisons.",
+  "capability": {
+    "AdapterName": "NVIDIA GeForce GTX 1650",
+    "DedicatedMemoryBytes": 4126146560,
+    "SharedMemoryBytes": 17094553600,
+    "DriverVersion": "",
+    "FeatureLevel": "DX12",
+    "BackendType": "ComputeSharp-DX12",
+    "BackendAvailable": true,
+    "DeviceCreated": true,
+    "SmokeTestPassed": true,
+    "FailureReason": null,
+    "MemoryBudget": {
+      "DedicatedBytes": 4126146560,
+      "SharedBytes": 17094553600,
+      "Tier": "LOW",
+      "RepresentativeSampleBudget": 256,
+      "TileSize": 384,
+      "ParallelTiles": 1
+    }
+  },
+  "deviceMs": 241.7409,
+  "decodeMs": 760.8835,
+  "analysisMs": 39.7326,
+  "source": {
+    "SourceSha256": "5F1F9B5B7899D983042CA038E7718B4EF6BB9D0F54CE05C15B66BF86316C02DD",
+    "Width": 4608,
+    "Height": 3072,
+    "Orientation": 1,
+    "WorkingColorSpace": "sRGB"
+  },
+  "referenceHash": "E5737FC8DEBB5DDEA8D557DE050565F3516635E093D246450EA2B3D1A27947A3",
+  "settings": {
+    "MaximumRepresentativeSamples": 256,
+    "SinkhornIterations": 24,
+    "Regularization": 0.035,
+    "MaximumLuminanceDisplacement": 0.12,
+    "MaximumChromaDisplacement": 0.08,
+    "ResidualIterations": 2,
+    "ResidualStopThreshold": 0.002,
+    "AnalysisResolution": 1024,
+    "TileSize": 512,
+    "TileOverlap": 8,
+    "ComputeQuality": 0,
+    "NeutralProtection": 0.82,
+    "SkinProtection": 0.28,
+    "HighlightProtection": 0.62,
+    "ShadowProtection": 0.5,
+    "BackendSemanticsVersion": "cpu-gpu-semantic-v1"
+  },
+  "fullRows": [
+    {
+      "repeat": 0,
+      "cpuMs": 4533.1503,
+      "gpuMs": 1363.7297,
+      "metrics": {
+        "Pass": true,
+        "Mean": 9.021024837596309e-08,
+        "P95": 3.2782554626464844e-07,
+        "P99": 4.76837158203125e-07,
+        "Max": 1.0110437870025635e-05,
+        "Counts": [
+          2067,
+          1,
+          0,
+          0,
+          0
+        ],
+        "MaxX": 1472,
+        "MaxY": 2884,
+        "NonFinite": 0
+      },
+      "tiff": {
+        "cpuEncodeMs": 875.1472,
+        "gpuEncodeMs": 893.6621,
+        "readback": {
+          "pass": true,
+          "gate": "max code delta <= 1; orientation and ICC identical",
+          "exactPixelRatio": 0.9823793481897425,
+          "withinOneCodeRatio": 1,
+          "maxCodeDelta": 1,
+          "meanRgbCodeDelta": 0.005917513812029803,
+          "meanOklabDeltaE": 1.3717000249723808e-07,
+          "maxOklabDeltaE": 3.0116093342145022e-05,
+          "orientationEqual": true,
+          "iccEqual": true,
+          "BitsPerSample": 16,
+          "SamplesPerPixel": 3,
+          "scope": "Streamed full rows; same RGB16 error gate; no full-image readback buffers"
+        },
+        "cpuHash": "1D93D0F1059AC9F62DFCB8641BB57A2DA78BE425C14695E3AD10B886EDE4E000",
+        "gpuHash": "C11766B6E9892FC6EE8789D5B58E62F463BBDFADAD9DD6A29F9304F217E2154A"
+      },
+      "cpuHash": "A05D74D008CF8A450E6D1FEDE87EC9A28EB2D9FDD178ABB56648CF9A6C4DE855",
+      "gpuHash": "B77A1B7391CE7ECE0C924D4871EC8DDD0DF22DC6432EED57C43935A07CA1C262",
+      "TransformHash": "10CDF904D5B1C540EED818FE5FD834C91349AEB65631064E5349AFCD5C557837",
+      "ProcessingGenerationId": "6c1076f2-b7a3-44a1-9778-61b7157a66e1"
+    }
+  ],
+  "resources": {
+    "peakPrivateBytes": 1156952064,
+    "peakWorkingSetBytes": 1141493760,
+    "PeakWorkingSet64": 1141497856,
+    "cpuSeconds": 27.203125,
+    "twoGiBGuardRespected": true
+  }
+}

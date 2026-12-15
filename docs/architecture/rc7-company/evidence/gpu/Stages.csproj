@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <PlatformTarget>x64</PlatformTarget>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="RAWSelectionAssistant.Core" HintPath="$(ProductDir)/RAWSelectionAssistant.Core.dll" />
+    <Reference Include="KitaoPhotoSelector" HintPath="$(ProductDir)/KitaoPhotoSelector.dll" />
+    <Reference Include="PixelTart.MatchV4.Dx12" HintPath="$(ProductDir)/PixelTart.MatchV4.Dx12.dll" />
+    <Reference Include="ComputeSharp" HintPath="$(ProductDir)/ComputeSharp.dll" />
+    <Reference Include="ComputeSharp.Core" HintPath="$(ProductDir)/ComputeSharp.Core.dll" />
+    <Reference Include="Sdcb.LibRaw" HintPath="$(ProductDir)/Sdcb.LibRaw.dll" />
+    <Reference Include="MetadataExtractor" HintPath="$(ProductDir)/MetadataExtractor.dll" />
+    <None Include="$(ProductDir)/raw_r.dll;$(ProductDir)/lcms2.dll;$(ProductDir)/zlib1.dll;$(ProductDir)/jpeg8.dll;$(ProductDir)/XmpCore.dll" CopyToOutputDirectory="PreserveNewest" Link="%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>
