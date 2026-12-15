@@ -628,6 +628,7 @@ public sealed partial class TetherReferenceModeViewModel : ObservableObject, IDi
     }
     public void CompleteDisplayedSample(VisualRgb24 sample)
     {
+        if (SelectedAdjustmentNode?.Type == ColorStudioNodeType.SkinTone) { TryCompleteSkinSample(sample); return; }
         AddDisplayedSample(sample);
         IsSampling = SampleMode != "普通取样";
         StatusText = "取样已加入当前颜色范围节点。";

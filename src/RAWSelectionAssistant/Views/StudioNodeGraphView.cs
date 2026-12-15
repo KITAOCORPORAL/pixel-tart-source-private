@@ -34,7 +34,20 @@ public sealed class StudioNodeGraphView:FrameworkElement
         MouseDown+=Down;MouseMove+=Move;MouseUp+=Up;MouseWheel+=Wheel;KeyDown+=Keys;
         LostMouseCapture+=(_,_)=>{moving=null;wire=null;panning=false;InvalidateVisual();};
     }
-    public void Restore(Point p,double z){pan=p;zoom=Math.Clamp(z,.25,2);InvalidateVisual();}
+    public void Restore(Point p,double z)
+    {
+        if(!double.IsFinite(p.X)||!double.IsFinite(p.Y)||!double.IsFinite(z))return;
+        pan=p;zoom=Math.Clamp(z,.25,2);InvalidateVisual();
+    }
+    internal void ZoomAt(Point screenPoint,int direction)
+    {
+        if(!double.IsFinite(screenPoint.X)||!double.IsFinite(screenPoint.Y)||direction==0)return;
+        // Pan includes the entire world, including the read-only developed-stage lane.
+        var world=RawWorld(screenPoint);
+        zoom=Math.Clamp(zoom*(direction>0?1.12:1/1.12),.25,2);
+        pan=new(screenPoint.X-world.X*zoom,screenPoint.Y-world.Y*zoom);
+        LayoutChanged?.Invoke();InvalidateVisual();
+    }
     public void Fit()
     {
         if(Stage is not null){zoom=Math.Clamp(Math.Min(Math.Max(1,ActualWidth)/920,Math.Max(1,ActualHeight)/210),.5,1.4);pan=new(8,8);LayoutChanged?.Invoke();InvalidateVisual();return;}
@@ -162,7 +175,7 @@ public sealed class StudioNodeGraphView:FrameworkElement
         else if(panning)LayoutChanged?.Invoke();
         moving=null;wire=null;panning=false;dragGraph=null;ReleaseMouseCapture();InvalidateVisual();e.Handled=true;
     }
-    private void Wheel(object sender,MouseWheelEventArgs e){var p=e.GetPosition(this);var w=World(p);zoom=Math.Clamp(zoom*(e.Delta>0?1.12:1/1.12),.25,2);pan=new(p.X-w.X*zoom,p.Y-w.Y*zoom);LayoutChanged?.Invoke();InvalidateVisual();e.Handled=true;}
+    private void Wheel(object sender,MouseWheelEventArgs e){ZoomAt(e.GetPosition(this),e.Delta);e.Handled=true;}
     private void Keys(object sender,KeyEventArgs e)
     {
         if(Keyboard.FocusedElement is System.Windows.Controls.Primitives.TextBoxBase or PasswordBox)return;

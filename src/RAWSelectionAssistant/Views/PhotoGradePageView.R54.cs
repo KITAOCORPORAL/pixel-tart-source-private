@@ -96,7 +96,7 @@ public partial class PhotoGradePageView
     {
         if(model is not{} workspace)return;
         var editor=workspace.Editor;
-        if(editor.SelectedAdjustmentNode is not{Type:RAWSelectionAssistant.Core.Services.Projects.ColorStudioNodeType.ColorRange,IsLocked:false}){editor.CancelSamplingCommand.Execute(null);return;}
+        if(editor.SelectedAdjustmentNode is not{Type:RAWSelectionAssistant.Core.Services.Projects.ColorStudioNodeType.ColorRange or RAWSelectionAssistant.Core.Services.Projects.ColorStudioNodeType.SkinTone,IsLocked:false}){editor.CancelSamplingCommand.Execute(null);return;}
         var mapped=ColorStudioSampleMapping.Map(point,PhotoViewport.RenderSize,editor.EffectiveViewMode,editor.SplitPosition,editor.SourceImage,editor.MatchedImage,PhotoViewport.State);
         if(mapped is not{} sample)return;
         var (image,x,y)=sample;

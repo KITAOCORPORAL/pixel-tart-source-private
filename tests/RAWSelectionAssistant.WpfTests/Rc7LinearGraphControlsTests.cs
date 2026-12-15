@@ -118,6 +118,13 @@ public sealed class Rc7LinearGraphControlsTests
             Assert.AreEqual(routeBeforeRewire,JsonSerializer.Serialize(vm.Editor.GraphView),"Undo connection");
             await Press((Button)page.FindName("PhotoRedo"));
             Assert.AreEqual(serialized,JsonSerializer.Serialize(vm.Editor.GraphView),"Redo connection");
+            await vm.RawLocalPreviewWork;
+            await vm.LayerThumbnailWork;
+            Assert.IsNotNull(vm.LayerThumbnailContext, vm.LayerThumbnailFailure);
+            Assert.IsTrue(vm.Editor.AdjustmentNodes.All(n=>vm.LayerThumbnailContext.Outputs.ContainsKey(n.Id)), vm.LayerThumbnailFailure);
+            var boundSurface=Find<StudioNodeGraphView>(page).Single();
+            Assert.IsTrue(vm.Editor.AdjustmentNodes.All(n=>boundSurface.Thumbnail?.Invoke(n.Id) is not null), "Visible graph must bind actual thumbnail output");
+            await Idle();window.UpdateLayout();boundSurface.InvalidateVisual();await Dispatcher.Yield(DispatcherPriority.Render);await Idle();
             Capture(page,root,"professional");
             await Press((Button)page.FindName("R53SimpleMode"));
             var group=Find<TextBlock>(page).Single(x=>x.IsVisible&&x.Text=="▣ 专业组 🔒");

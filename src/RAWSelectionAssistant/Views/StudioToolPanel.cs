@@ -74,6 +74,20 @@ public sealed class StudioToolPanel : StackPanel
             enabled.Unchecked += (_, _) => { if (!_refreshing) _editor?.SetToolEnabled(type, false); };
             _toggles.Add((type, enabled));
             var nodeBody = new StackPanel();
+            if (type == ColorStudioNodeType.SkinTone)
+            {
+                var sample = new Button { Content = "从照片取样肤色目标", Margin = new Thickness(2, 2, 2, 4),
+                    ToolTip = "读取当前肤色节点之前的 sRGB 颜色，设置范围中心与目标。三轴均匀度保持不变。" };
+                System.Windows.Automation.AutomationProperties.SetAutomationId(sample, "SampleSkinToneTarget");
+                sample.Click += (_, _) =>
+                {
+                    if (_editor is { ReadOnlyTarget: false, LinearDocumentEditing: false,
+                        SelectedAdjustmentNode: { Type: ColorStudioNodeType.SkinTone, IsLocked: false } })
+                        _editor.StartSamplingCommand.Execute("肤色目标");
+                };
+                sample.SetBinding(IsEnabledProperty, new Binding("SelectedNodeEditable") { Source = _editor });
+                nodeBody.Children.Add(sample);
+            }
             var nodeSection = Section(type.ToString(), heading, nodeBody, true); Children.Add(nodeSection);
             var parameters = ColorStudioToolCatalog.GetParameters(type).Where(p=>string.IsNullOrEmpty(ParameterKeys)||ParameterKeys.Split(',').Contains(p.Key));
             if(CompactRows&&!string.IsNullOrEmpty(ParameterKeys)) parameters=parameters.OrderBy(p=>Array.IndexOf(ParameterKeys.Split(','),p.Key));

@@ -107,8 +107,10 @@ public sealed partial class ReferenceColorWorkspaceViewModel
     {
         var sampleRevision = Interlocked.Increment(ref _rangeSampleRevision);
         if (!double.IsFinite(normalizedX) || !double.IsFinite(normalizedY) || Editor.SourceImage is not { } source
-            || Editor.SelectedAdjustmentNode is not { Type: ColorStudioNodeType.ColorRange } node) return false;
+            || Editor.ReadOnlyTarget || Editor.SelectedAdjustmentNode is not { Type: ColorStudioNodeType.ColorRange or ColorStudioNodeType.SkinTone, IsLocked: false } node
+            || node.Type == ColorStudioNodeType.SkinTone && Editor.LinearDocumentEditing) return false;
         var currentStack = Editor.AdjustmentStack; var stack = currentStack.DeepClone(); var look = Editor.SelectedLook;
+        var sampleMode = Editor.SampleMode; var targetIdentity = Editor.EditTargetIdentity;
         var frozen = source.IsFrozen ? source : source.CloneCurrentValue(); if (!frozen.IsFrozen) frozen.Freeze();
         var rawInput = Editor.RangeSelectionRawInput;
         var scale = Math.Min(1, 768d / Math.Max(source.PixelWidth, source.PixelHeight));
@@ -119,14 +121,19 @@ public sealed partial class ReferenceColorWorkspaceViewModel
             if (sampleRevision != Volatile.Read(ref _rangeSampleRevision)) return false;
             var sample = await Task.Run<VisualRgb24?>(() =>
             {
-                var input = RangeNodeInput(frozen, rawInput, stack, look, node.Id, width, height, token).Pixels;
+                var result = RangeNodeInput(frozen, rawInput, stack, look, node.Id, width, height, token);
+                using var owner = result.Processing;
+                var input = result.Pixels;
                 var x = Math.Clamp((int)(normalizedX * input.Width), 0, input.Width - 1);
                 var y = Math.Clamp((int)(normalizedY * input.Height), 0, input.Height - 1); var p = y * input.Width + x;
                 if (!input.Alpha.IsEmpty && input.Alpha.Span[p] == 0) return null;
                 return new(input.Rgb24.Span[p * 3], input.Rgb24.Span[p * 3 + 1], input.Rgb24.Span[p * 3 + 2]);
             }, token);
             if (_disposed || token.IsCancellationRequested || sampleRevision != Volatile.Read(ref _rangeSampleRevision) || !ReferenceEquals(source, Editor.SourceImage)
-                || !ReferenceEquals(currentStack, Editor.AdjustmentStack) || Editor.SelectedAdjustmentNode?.Id != node.Id || sample is null) return false;
+                || !ReferenceEquals(currentStack, Editor.AdjustmentStack) || Editor.SelectedAdjustmentNode?.Id != node.Id
+                || Editor.SelectedAdjustmentNode.IsLocked || Editor.ReadOnlyTarget || Editor.SampleMode != sampleMode
+                || Editor.EditTargetIdentity != targetIdentity || sample is null) return false;
+            if (node.Type == ColorStudioNodeType.SkinTone) return Editor.TryCompleteSkinSample(sample.Value);
             Editor.CompleteDisplayedSample(sample.Value);
             return true;
         }
