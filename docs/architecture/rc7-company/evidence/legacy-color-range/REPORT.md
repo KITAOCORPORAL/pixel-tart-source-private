@@ -9,8 +9,8 @@
 
 1. 通过真实 `PhotoGradePageView` 的导入菜单载入合成照片，从 F2 原片新建可编辑变体。
 2. 在专业模式节点库选择“取样颜色编辑（旧版）”，通过现有取样按钮和页面取样处理，以左半色块为取样目标。取样结果为 `(171,88,61)`，普通取样动作完成后 `IsSampling=false`。
-3. 依次对同一颜色范围节点连续调整色相、饱和度、明度。每一项输入 5 个连续值，先通过真实滑杆绑定写入值，再触发真实拖动开始/结束事件以提交一个编辑事务。每一项都改变左半实际像素，右半未选中的蓝色块保持 `(38,84,165)`。
-4. 使用产品“撤销”和“重做”恢复最后明度编辑。重做后等待 300 ms，最终图像哈希保持稳定，旧结果没有覆盖新结果。
+3. 在同一个颜色范围节点上，分别向色相、饱和度和明度的滑杆写入 5 个值。测试先在 WPF Thumb 上投递 `DragStarted`，再通过滑杆 AutomationPeer 写入各值，最后投递 `DragCompleted` 并等待渲染稳定。三项调整都改变左半色块的中心像素，右半蓝色控制块的中心保持 `(38,84,165)`。
+4. 使用产品“撤销”和“重做”验证单步历史。撤销使明度 `36 → 28`，重做使明度 `28 → 36`，完整 RGB 哈希与各阶段的记录一致。重做后再等待 300 ms，最终哈希保持稳定。
 5. 通过真实“保存项目”菜单写入项目，在第二个独立 WPF 进程使用“打开项目”菜单重开。重开后的 PV2、节点参数、完整 RGB 像素哈希与编辑进程一致。
 
 ## 结果
@@ -22,7 +22,7 @@
 | 饱和度最终 -52 | 137,109,79 | 38,84,165 | `EBA00ED40A0795BCE29107488700C525B9F3BCF4F0BA1F6F4252AE789977AAF3` |
 | 明度最终 36 | 252,221,188 | 38,84,165 | `77AE89725F9A730741B0AFAEA7A05AF63D74B7E8A5B76235F1644659E707063E` |
 
-三项编辑在释放拖动时都只发布一次最终快照，随后最终帧与 Core `ColorStudioBitmapRenderer` 的同一栈渲染一致。编辑进程私有峰 183.41 MiB，重开进程 160.62 MiB，均低于 2 GiB 守卫，退出码均为 0。
+三项编辑的最终预览均与 `ColorStudioBitmapRenderer` 调用 Core 处理同一节点栈所得的 RGB 字节一致。释放事件前的 `MatchedImage` 通知数分别为 `0 / 0 / 1`。测试特意等待明度第四个值的中间帧，以便核对撤销。释放事件后各收到一次最终图像通知，等待至稳定分别为 584.88、627.59 和 581.75 ms。编辑和重开进程私有峰分别为 183.41 和 160.58 MiB，工作集高水位分别为 226.27 和 202.20 MiB，两进程通过双 2 GiB 门槛并退出 0。
 
 ## 重跑
 
@@ -30,11 +30,11 @@
 python docs/architecture/rc7-company/evidence/legacy-color-range/run.py `
   E:\Kitao-IsolatedRuns\guangjing-rc7-company-20261215\final `
   'D:\AI AGENT\.dotnet\dotnet.exe' `
-  E:\Kitao-IsolatedRuns\guangjing-rc7-company-20261215\research\legacy-range-02
+  E:\Kitao-IsolatedRuns\guangjing-rc7-company-20261215\research\legacy-range-rerun
 ```
 
 脚本会重新绑定产品包中的 `KitaoPhotoSelector.dll` 和 `RAWSelectionAssistant.Core.dll`，在非输入桌面执行编辑和独立重开。原始运行目录保留在本机，提交内容仅包含合成输入的摘要、参数和像素哈希。`Program.cs` 是普通 Release 测试窗口，不修改产品。
 
 ## 限制
 
-该回归覆盖真实 WPF 控件事件、Core 处理、取样、连续参数修改、撤销/重做、保存重开和像素对照。它不宣称 PV8 线性节点支持旧版 ColorRange，也没有注入实体鼠标、DPI 或显示器光子测量。`publishedAtRelease=0` 对应色相和饱和度，说明按住期间没有额外发布快照。
+回归范围为 PV2。取样由测试向页面的取样处理提交视口坐标。滑杆使用 WPF AutomationPeer 与定向的 Thumb 事件，实体鼠标手感、屏幕显示延迟和每种 DPI 的物理命中仍待现场验收。
