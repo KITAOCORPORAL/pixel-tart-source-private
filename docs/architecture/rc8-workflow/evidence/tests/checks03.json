@@ -1,0 +1,133 @@
+{
+  "source": "95197d45c389fa1646640fc3bdf62864ac3637ac",
+  "sdk": "10.0.401",
+  "solution": "RAWSelectionAssistant.sln",
+  "configuration": "Release",
+  "msbuildSeconds": 18.1,
+  "warnings": 487,
+  "errors": 0,
+  "byWarning": {
+    "CS9113": 2,
+    "MSTEST0032": 2,
+    "MSTEST0037": 440,
+    "MSTEST0025": 2,
+    "CS0067": 2,
+    "CS0649": 9,
+    "MSTEST0044": 8,
+    "MSTEST0040": 18,
+    "MSTEST0017": 4
+  },
+  "solutionLogSha256": "37bbb0e802ac64db1862874070691d522a35cbd5a48138056792c9fb6ab8a27a",
+  "node": {
+    "passed": 5,
+    "failed": 0,
+    "logSha256": "b730bed696d02d0dbd541952c9ff8421cead8b2fc0561f052e0d4cde45a3a3a5"
+  },
+  "priorRun": "tests03 aborted at clean source check before running Core. Never combined with complete rerun in a new directory. No source diff seen afterwards.",
+  "preFreeze": [
+    {
+      "run": "relation03",
+      "trxSha256": "dd764717db6c1979b8dd499b19409f7c29f350174b07bc41233fa0ceabc55622",
+      "tests": [
+        {
+          "name": "GalleryOpensCurrentPhotoAndExactSelectionWithSavedVersionAndNoCrossProjectLeak",
+          "outcome": "Passed"
+        },
+        {
+          "name": "ContextMenuGroupsLowFrequencyActionsAndHasNoPermanentDelete",
+          "outcome": "Passed"
+        },
+        {
+          "name": "ProjectBookingAndClientPersistAcrossRestartAndBookingOpensInCalendar",
+          "outcome": "Passed"
+        },
+        {
+          "name": "ExportRegistersDistinctDerivativesAndDeliversOnlyVerifiedOutputs",
+          "outcome": "Passed"
+        },
+        {
+          "name": "InspirationCollectionProjectUsesPickerAndPersistsSelectionAndRemoval",
+          "outcome": "Passed"
+        },
+        {
+          "name": "RealSplitterDragKeepsSideWidthBindingsAndCollapseRestoresTheDraggedWidths",
+          "outcome": "Passed"
+        },
+        {
+          "name": "InspectorAndPickersExposeCurrentRelationProductFlow",
+          "outcome": "Passed"
+        },
+        {
+          "name": "InspectorUsesLinkedIdsAfterRenameAndClearsPriorClientWhenSwitchingPhotos",
+          "outcome": "Passed"
+        },
+        {
+          "name": "DesktopAndRealHttpPersistNotesTwentySelectionsNotificationsAndNewConfirmation",
+          "outcome": "NotExecuted"
+        },
+        {
+          "name": "InspirationUiConnectsGalleryTrayAndCollectionDragDrop",
+          "outcome": "Passed"
+        }
+      ]
+    },
+    {
+      "run": "relation04",
+      "trxSha256": "f1fe1da9beb2f2369c056b6ca980402c9026acd85648bff34fd605fd55fd105b",
+      "tests": [
+        {
+          "name": "GalleryOpensCurrentPhotoAndExactSelectionWithSavedVersionAndNoCrossProjectLeak",
+          "outcome": "Passed"
+        },
+        {
+          "name": "InspirationCollectionProjectUsesPickerAndPersistsSelectionAndRemoval",
+          "outcome": "Passed"
+        },
+        {
+          "name": "InspirationUiConnectsGalleryTrayAndCollectionDragDrop",
+          "outcome": "Passed"
+        },
+        {
+          "name": "InspectorAndPickersExposeCurrentRelationProductFlow",
+          "outcome": "Passed"
+        },
+        {
+          "name": "ProjectBookingAndClientPersistAcrossRestartAndBookingOpensInCalendar",
+          "outcome": "Passed"
+        },
+        {
+          "name": "ContextMenuGroupsLowFrequencyActionsAndHasNoPermanentDelete",
+          "outcome": "Passed"
+        },
+        {
+          "name": "InspectorUsesLinkedIdsAfterRenameAndClearsPriorClientWhenSwitchingPhotos",
+          "outcome": "Passed"
+        },
+        {
+          "name": "StageSelectionAndRecipeWindowRetireOnVariantSwitch",
+          "outcome": "Passed"
+        },
+        {
+          "name": "RealSplitterDragKeepsSideWidthBindingsAndCollapseRestoresTheDraggedWidths",
+          "outcome": "Passed"
+        },
+        {
+          "name": "WheelsAndScopesUseSelectedNodeAndRememberPresentation",
+          "outcome": "Passed"
+        },
+        {
+          "name": "ExportRegistersDistinctDerivativesAndDeliversOnlyVerifiedOutputs",
+          "outcome": "Passed"
+        },
+        {
+          "name": "FrozenStageIdentitySurvivesSelectionWindowAndReshoot",
+          "outcome": "Passed"
+        },
+        {
+          "name": "ScopeLatestSourceAndCancellationAreBounded",
+          "outcome": "Passed"
+        }
+      ]
+    }
+  ]
+}

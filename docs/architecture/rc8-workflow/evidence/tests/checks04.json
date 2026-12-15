@@ -1,0 +1,175 @@
+{
+  "source": "dc96b27c1fdcc46e85fe0760115880e63cee28fe",
+  "sdk": "10.0.401",
+  "solution": "RAWSelectionAssistant.sln",
+  "configuration": "Release",
+  "msbuildSeconds": 19.77,
+  "warnings": 487,
+  "errors": 0,
+  "byWarning": {
+    "CS9113": 2,
+    "MSTEST0032": 2,
+    "MSTEST0037": 440,
+    "MSTEST0025": 2,
+    "CS0067": 2,
+    "CS0649": 9,
+    "MSTEST0044": 8,
+    "MSTEST0040": 18,
+    "MSTEST0017": 4
+  },
+  "solutionLogSha256": "34c29ae6464540a9089a91f46905fef166ca5118d2e4129cff5f48477fc420df",
+  "node": {
+    "passed": 5,
+    "failed": 0,
+    "logSha256": "3bfee601250029cdb9693642da9076886bbc0624b800e45bea34a4291ed5ba3b"
+  },
+  "widthScope": "Third candidate with full application theme followed by two independent runs with the fourth candidate source changes before commit",
+  "preFreeze": [
+    {
+      "run": "splitter-theme03",
+      "trxSha256": "64569daa07bce4e3fe1cd5e1e4465d2b0d2ed8a18ecdb87ad6a34e2d62ac12c3",
+      "tests": [
+        {
+          "method": "RealSplitterDragKeepsSideWidthBindingsAndCollapseRestoresTheDraggedWidths",
+          "outcome": "Failed"
+        },
+        {
+          "method": "ThemeImportBrowseAndResolutionMatrix",
+          "outcome": "Passed"
+        }
+      ]
+    },
+    {
+      "run": "width04a",
+      "trxSha256": "e9105c01e6939786c5a7ddb3be013025eafb0d72c84509d9b46baef4346999bc",
+      "tests": [
+        {
+          "method": "StandardButtonFocusRingAndDarkTokensAreDefined",
+          "outcome": "Passed"
+        },
+        {
+          "method": "ThemeImportBrowseAndResolutionMatrix",
+          "outcome": "Passed"
+        },
+        {
+          "method": "ProjectBookingAndClientPersistAcrossRestartAndBookingOpensInCalendar",
+          "outcome": "Passed"
+        },
+        {
+          "method": "EveryAssetLibraryButtonUsesOneExplicitCanonicalRole",
+          "outcome": "Passed"
+        },
+        {
+          "method": "InspirationCollectionProjectUsesPickerAndPersistsSelectionAndRemoval",
+          "outcome": "Passed"
+        },
+        {
+          "method": "RealSplitterDragKeepsSideWidthBindingsAndCollapseRestoresTheDraggedWidths",
+          "outcome": "Passed"
+        },
+        {
+          "method": "ContextMenuGroupsLowFrequencyActionsAndHasNoPermanentDelete",
+          "outcome": "Passed"
+        },
+        {
+          "method": "ProductionControlsExposeCurrentProjectBookingCollectionAndWorkflowActions",
+          "outcome": "Passed"
+        },
+        {
+          "method": "RoleColorsMeetDeterministicWcagContrastThresholds",
+          "outcome": "Passed"
+        },
+        {
+          "method": "MaximumPersistedPaneWidthsAndPinnedNarrowLayoutKeepTheCollectionInsideTheWorkspace",
+          "outcome": "Passed"
+        },
+        {
+          "method": "InspirationUiConnectsGalleryTrayAndCollectionDragDrop",
+          "outcome": "Passed"
+        },
+        {
+          "method": "UserFacingActionsHaveStableAutomationNamesOrVisibleLabels",
+          "outcome": "Passed"
+        },
+        {
+          "method": "InspectorUsesLinkedIdsAfterRenameAndClearsPriorClientWhenSwitchingPhotos",
+          "outcome": "Passed"
+        },
+        {
+          "method": "InspectorAndPickersExposeCurrentRelationProductFlow",
+          "outcome": "Passed"
+        },
+        {
+          "method": "LocalRoleStylesDeclareHoverPressedAndExplicitDisabledStates",
+          "outcome": "Passed"
+        }
+      ]
+    },
+    {
+      "run": "width04b",
+      "trxSha256": "6ec7e466bf34ee0f2b434519b1452ab14262cef27146d9f32fc7b2290ccb7f7c",
+      "tests": [
+        {
+          "method": "InspirationCollectionProjectUsesPickerAndPersistsSelectionAndRemoval",
+          "outcome": "Passed"
+        },
+        {
+          "method": "LocalRoleStylesDeclareHoverPressedAndExplicitDisabledStates",
+          "outcome": "Passed"
+        },
+        {
+          "method": "MaximumPersistedPaneWidthsAndPinnedNarrowLayoutKeepTheCollectionInsideTheWorkspace",
+          "outcome": "Passed"
+        },
+        {
+          "method": "ProjectBookingAndClientPersistAcrossRestartAndBookingOpensInCalendar",
+          "outcome": "Passed"
+        },
+        {
+          "method": "ContextMenuGroupsLowFrequencyActionsAndHasNoPermanentDelete",
+          "outcome": "Passed"
+        },
+        {
+          "method": "RoleColorsMeetDeterministicWcagContrastThresholds",
+          "outcome": "Passed"
+        },
+        {
+          "method": "InspectorUsesLinkedIdsAfterRenameAndClearsPriorClientWhenSwitchingPhotos",
+          "outcome": "Passed"
+        },
+        {
+          "method": "UserFacingActionsHaveStableAutomationNamesOrVisibleLabels",
+          "outcome": "Passed"
+        },
+        {
+          "method": "RealSplitterDragKeepsSideWidthBindingsAndCollapseRestoresTheDraggedWidths",
+          "outcome": "Passed"
+        },
+        {
+          "method": "InspirationUiConnectsGalleryTrayAndCollectionDragDrop",
+          "outcome": "Passed"
+        },
+        {
+          "method": "EveryAssetLibraryButtonUsesOneExplicitCanonicalRole",
+          "outcome": "Passed"
+        },
+        {
+          "method": "ThemeImportBrowseAndResolutionMatrix",
+          "outcome": "Passed"
+        },
+        {
+          "method": "StandardButtonFocusRingAndDarkTokensAreDefined",
+          "outcome": "Passed"
+        },
+        {
+          "method": "InspectorAndPickersExposeCurrentRelationProductFlow",
+          "outcome": "Passed"
+        },
+        {
+          "method": "ProductionControlsExposeCurrentProjectBookingCollectionAndWorkflowActions",
+          "outcome": "Passed"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "sourceCommit": "311c220b0759be854390d9c27ddaf1a89dfbf982",
+  "scope": "Fifth RC8 ordinary self-contained components on home RTX5060Ti, concurrent full regression/DPI load; functional execution and numerical consistency. Not exclusive throughput or monitor timing.",
+  "rows": [
+    {
+      "edge": 320,
+      "cpuMs": 11.6277,
+      "gpuMs": 5.6216,
+      "classificationMs": 2.4761,
+      "uploadMs": 1.7714,
+      "computeMs": 0.194,
+      "readbackMs": 0.5297,
+      "cpuThroughBitmapMs": 24.27935,
+      "autoThroughBitmapMs": 17.1263
+    },
+    {
+      "edge": 800,
+      "cpuMs": 73.0337,
+      "gpuMs": 20.5706,
+      "classificationMs": 6.3091,
+      "uploadMs": 7.8363,
+      "computeMs": 0.7205,
+      "readbackMs": 2.7229,
+      "cpuThroughBitmapMs": 79.74234999999999,
+      "autoThroughBitmapMs": 33.417950000000005
+    },
+    {
+      "edge": 1600,
+      "cpuMs": 276.8299,
+      "gpuMs": 84.43,
+      "classificationMs": 23.1831,
+      "uploadMs": 30.7609,
+      "computeMs": 2.3988,
+      "readbackMs": 9.8023,
+      "cpuThroughBitmapMs": 282.87760000000003,
+      "autoThroughBitmapMs": 107.85740000000001
+    }
+  ],
+  "probeDateNote": "Legacy probe date field remains fixed at 2026-12-14; source binding identifies fifth candidate verification."
+}

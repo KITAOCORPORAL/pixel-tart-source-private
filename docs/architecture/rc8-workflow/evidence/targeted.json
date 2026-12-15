@@ -1,0 +1,273 @@
+{
+  "scope": "Development and pre-freeze component results. Overlap between runs. Independent of complete solution results.",
+  "runs": [
+    {
+      "run": "folders01",
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "trxSha256": "c91732246ee6d8becbe12f3e3f7ec6724562890ef42a4556ccc8b9a082240cee",
+      "tests": [
+        "TemplateValidatesEverySegmentBeforeWritingAndNeverReplacesFiles",
+        "TwoProjectIdsRoundTripIndependentlyAndOfflineRootsAreNeverRecreated"
+      ]
+    },
+    {
+      "run": "picker02",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "trxSha256": "b68e64cbef0921a25fb56fd7fc2a1438b2281a9d4cd26ad7e32da771aa256a50",
+      "tests": [
+        "FolderWindowShowsPhysicalChildrenAndCanFilterWithoutWriting"
+      ]
+    },
+    {
+      "run": "identity01",
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "trxSha256": "d432b67f0aaf11c1d7efff58428ed9ccd5c31ad40442d8311bc421a508bb6bbb",
+      "tests": [
+        "MembershipRequiresOneCommonProjectOrExplicitVerifiedProject",
+        "RealPortableLibraryStopsWholeSelectionOnReplacementOrCancellation"
+      ]
+    },
+    {
+      "run": "gallery01",
+      "total": 5,
+      "passed": 5,
+      "failed": 0,
+      "trxSha256": "a4bcd1a2bb65e85b1afc7b673198b6ed70ae0484e67a946cbcca5ca3b8439fb3",
+      "tests": [
+        "CustomerExportRejectsMissingConfirmedPhotoAndDoesNotUseManualSelectionForEmptyResult",
+        "CustomerSeesActiveEditAndReceivesThosePixelsAfterSameIdEditAndReopen",
+        "FailedCustomerExportRetriesOriginalConfirmationButRejectsChangedSnapshotWithSameId",
+        "FilmstripAndPhotoDetailsIdentifyTheFrozenEditIndependentlyOfManualChecks",
+        "GalleryOpensCurrentPhotoAndExactSelectionWithSavedVersionAndNoCrossProjectLeak"
+      ]
+    },
+    {
+      "run": "output01",
+      "total": 17,
+      "passed": 16,
+      "failed": 1,
+      "trxSha256": "a37e59e4d7a332c297a76235da7f1619a807d52935d999e32ab8c8f6e683f382",
+      "tests": [
+        "AttachLibraryIdentityPreservesAllPathEditsAndDeleteUndoOnPortableReopen",
+        "ChosenEncodersPreservePrecisionAlphaAndEmbedSrgb",
+        "CustomerExportRejectsMissingConfirmedPhotoAndDoesNotUseManualSelectionForEmptyResult",
+        "CustomerSeesActiveEditAndReceivesThosePixelsAfterSameIdEditAndReopen",
+        "ExportRegistersDistinctDerivativesAndDeliversOnlyVerifiedOutputs",
+        "FailedCustomerExportRetriesOriginalConfirmationButRejectsChangedSnapshotWithSameId",
+        "FilmstripAndPhotoDetailsIdentifyTheFrozenEditIndependentlyOfManualChecks",
+        "GalleryOpensCurrentPhotoAndExactSelectionWithSavedVersionAndNoCrossProjectLeak",
+        "InactiveSameNameAssetCannotOverwriteAnotherWorkspacesSharedVersion (\"direct-reopen\")",
+        "InactiveSameNameAssetCannotOverwriteAnotherWorkspacesSharedVersion (\"legacy-missing-revision\")",
+        "InactiveSameNameAssetCannotOverwriteAnotherWorkspacesSharedVersion (\"save-while-inactive\")",
+        "JpegAndTiffExifDirectionsAreNormalizedOnceWithoutLosingPrecisionOrAlpha",
+        "KeepingLocalRestoresTheSelectedEditEvenWhenItIsNotTheLastVariant (False)",
+        "KeepingLocalRestoresTheSelectedEditEvenWhenItIsNotTheLastVariant (True)",
+        "OccupiedLibraryCatalogLeavesPathWorkspaceEditableAndBothCatalogsIntact",
+        "RawToPngAndJpegReuseOneFrozenMasterAndCleanupIntermediates",
+        "SubclassSelectorsUseTheActualDarkComboBoxTemplate"
+      ]
+    },
+    {
+      "run": "output02",
+      "total": 48,
+      "passed": 48,
+      "failed": 0,
+      "trxSha256": "f77334280c0c5c2d9a473b025c6f52d57d2dd0ddb8bf293be7fb5c0a9780ee03",
+      "tests": [
+        "ActivatingUnsyncedTargetClearsPreviousPreviewLookAndFilm",
+        "ActiveTargetCurrentEditsFreezeWhenExportStarts",
+        "AsyncCommandStillRejectsReentryByDefault",
+        "AttachLibraryIdentityPreservesAllPathEditsAndDeleteUndoOnPortableReopen",
+        "BatchSyncSelectionToastAndIsolationTests",
+        "CachedCurrentFrameDoesNotStayBusyWhileCancelledRenderUnwinds",
+        "CancelBatchKeepsCompletedFileAndCleansUnfinishedFile",
+        "ChosenEncodersPreservePrecisionAlphaAndEmbedSrgb",
+        "ClearingAdjustmentsRemovesOldFrozenLookWithoutChangingMetadata",
+        "ColorInspectionOnlyChangesPreviewAndClearsOnTargetSwitch",
+        "ColorStudioInactiveTargetUsesFrozenStackAndSamePreviewRenderer",
+        "ColorStudioThirtyHighResolutionTargetsRecordProcessedExportBaseline",
+        "ConsecutiveArrowRequestsAdvanceBeforeAnySourceHasCommitted",
+        "CopiedAdjustmentsRemainFrozenAndProtectFilmstripMetadata",
+        "CopyApplyAdjustmentsUsesSelectedCategoriesAndProtectsAssetFields",
+        "CorruptTargetAndFailedExportKeepFrameAndRecoverTests",
+        "CustomerExportRejectsMissingConfirmedPhotoAndDoesNotUseManualSelectionForEmptyResult",
+        "CustomerSeesActiveEditAndReceivesThosePixelsAfterSameIdEditAndReopen",
+        "ExportRegistersDistinctDerivativesAndDeliversOnlyVerifiedOutputs",
+        "FailedCustomerExportRetriesOriginalConfirmationButRejectsChangedSnapshotWithSameId",
+        "FilmstripAndPhotoDetailsIdentifyTheFrozenEditIndependentlyOfManualChecks",
+        "FilmstripClickModifiersKeepAnchorSelectionAndActiveIndependent",
+        "FilmstripRapidActivationKeepsLatestClickAndReusesUnchangedPreview",
+        "FilmstripSelectionDoesNotRequireActiveState",
+        "FolderWindowShowsPhysicalChildrenAndCanFilterWithoutWriting",
+        "FullResolutionPreviewAndExportProduceTheSamePixels",
+        "GalleryOpensCurrentPhotoAndExactSelectionWithSavedVersionAndNoCrossProjectLeak",
+        "HundredTargetBatchExportMeasuresCompletionAndPeakManagedMemory",
+        "ImportHundredThenFiveHundredTargetsMeasuresFreshSource",
+        "InactiveSameNameAssetCannotOverwriteAnotherWorkspacesSharedVersion (\"direct-reopen\")",
+        "InactiveSameNameAssetCannotOverwriteAnotherWorkspacesSharedVersion (\"legacy-missing-revision\")",
+        "InactiveSameNameAssetCannotOverwriteAnotherWorkspacesSharedVersion (\"save-while-inactive\")",
+        "InactiveTargetsExportTheirFrozenProcessedPixelsNotActiveEditorPixels",
+        "JpegAndTiffExifDirectionsAreNormalizedOnceWithoutLosingPrecisionOrAlpha",
+        "KeepingLocalRestoresTheSelectedEditEvenWhenItIsNotTheLastVariant (False)",
+        "KeepingLocalRestoresTheSelectedEditEvenWhenItIsNotTheLastVariant (True)",
+        "MissingReferenceImportKeepsValidFrameTests",
+        "OccupiedLibraryCatalogLeavesPathWorkspaceEditableAndBothCatalogsIntact",
+        "PreviewCacheInvalidatesWhenReferenceFileChanges",
+        "PreviewExportParityMatrixRecordsJpegTiff16HighPrecisionAndIdentity",
+        "PublishingReceivesProcessedFrozenTargetsInsteadOfOriginalFiles",
+        "PublishingSettingsAreNotSilentlyOverriddenByAnUnselectedRecipe",
+        "RapidThirtyTargetActivationsKeepLastPreviewAndActiveState",
+        "RawNavigationProxySurvivesASelectionCancellationAndReusesExactPixels",
+        "RawToPngAndJpegReuseOneFrozenMasterAndCleanupIntermediates",
+        "RealCpuRendererProcessesActiveAndTwoNeverActivatedTargets",
+        "ReferenceAnalysisCacheSharesSameFileAcrossTargetsAndInvalidatesChangedFile",
+        "SubclassSelectorsUseTheActualDarkComboBoxTemplate"
+      ]
+    },
+    {
+      "run": "studio01",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "trxSha256": "53fc3cbedb66f70f791b519924f98c765ffcf38aad4d31b4adb1996bb23f23d6",
+      "tests": [
+        "ExportRegistersDistinctDerivativesAndDeliversOnlyVerifiedOutputs"
+      ]
+    },
+    {
+      "run": "customerFinal01",
+      "total": 21,
+      "passed": 21,
+      "failed": 0,
+      "trxSha256": "4fc1da1b3ee59eb4e45235734f224bef642c0812b7d9dfe519d9159d92fe0c28",
+      "tests": [
+        "AmbiguousLocalIdentityCannotReplaceLockedReceipt",
+        "DeliveryHistoryRequiresBothProjectLinksLockedRevisionAndExactImageSet",
+        "DesktopAndRealHttpPersistNotesTwentySelectionsNotificationsAndNewConfirmation",
+        "DistinctNamesStillSelectOnlyBAndDirectImportsUseTheExactSource",
+        "ExportRegistersDistinctDerivativesAndDeliversOnlyVerifiedOutputs",
+        "FailedWriteDoesNotPublishUnpersistedResultAndSamePageCanRetry",
+        "InvalidRemoteResultDoesNotReplaceSavedConfirmation (\"asset\")",
+        "InvalidRemoteResultDoesNotReplaceSavedConfirmation (\"lock\")",
+        "InvalidRemoteResultDoesNotReplaceSavedConfirmation (\"project\")",
+        "InvalidRemoteResultDoesNotReplaceSavedConfirmation (\"revision\")",
+        "InvalidRemoteResultDoesNotReplaceSavedConfirmation (\"time\")",
+        "InvalidRemoteResultDoesNotReplaceSavedConfirmation (\"version\")",
+        "PublicLocateSaveReopenCopy_RehashesAfterPathReplacement",
+        "RealSplitterDragKeepsSideWidthBindingsAndCollapseRestoresTheDraggedWidths",
+        "ReceiptOnlyWorkflowDoesNotRequireIndependentMetadataSupport",
+        "RejectedPreparedHandoffIsAtomicForMissingSnapshotsWrongProjectsAndChangedPixels",
+        "ReverseOrderSameNameAndDuplicateRemoteItemsKeepTheirIdentity",
+        "SameNamedPublishedTargetsSurviveNewBatchesAndReturnOneCustomerChoice",
+        "SyncedOldWorkFileInspectsItsExactAlbumBeforePermittingUntypedExport",
+        "ValidConfirmedKnownIdsPersistAfterValidation",
+        "WorkFilePreservesSeparateConfirmedSnapshotAndRejectsCrossProjectOrSourceBindings"
+      ]
+    },
+    {
+      "run": "splitter01",
+      "total": 14,
+      "passed": 14,
+      "failed": 0,
+      "trxSha256": "59fa751de4b81500869d1583443a9644c8872df2f3f7989a2e9143288e5bbe90",
+      "tests": [
+        "EveryAssetLibraryButtonUsesOneExplicitCanonicalRole",
+        "FolderWindowShowsPhysicalChildrenAndCanFilterWithoutWriting",
+        "FormalButtons_HaveClassifiedStudioStyle",
+        "FormalDataGrids_UseStudioContract",
+        "FormalViewTypography_UsesNamedTokens",
+        "FormalViews_NoUnclassifiedUnicodeActionIcons",
+        "LocalRoleStylesDeclareHoverPressedAndExplicitDisabledStates",
+        "NewRolloutResources_KeepEmeraldAndCloseBaselineUntouched",
+        "PopupAndScrollResources_RemainDarkAndTemplated",
+        "ProductionControlsExposeCurrentProjectBookingCollectionAndWorkflowActions",
+        "RealSplitterDragKeepsSideWidthBindingsAndCollapseRestoresTheDraggedWidths",
+        "RoleColorsMeetDeterministicWcagContrastThresholds",
+        "StandardButtonFocusRingAndDarkTokensAreDefined",
+        "UserFacingActionsHaveStableAutomationNamesOrVisibleLabels"
+      ]
+    },
+    {
+      "run": "finalCore01",
+      "total": 10,
+      "passed": 10,
+      "failed": 0,
+      "trxSha256": "f8827567e09413581e0ab17d409c1e8a26365b2a6490b9c6baab7cbc65508b19",
+      "tests": [
+        "BundledCiede2000MatchesAll34PublishedPairsInBothDirections",
+        "KnownWhitePointsMapInTheDeclaredDirectionAndRoundTripAgainstLcms",
+        "MembershipRequiresOneCommonProjectOrExplicitVerifiedProject",
+        "MimeBudgetKeepsZipWithoutWritingOversizedDraftAndRejectsChangedOutput",
+        "OldOrOfflineSourcesCannotAcquireCopyAuthorityAndCollectionsDoNotCopy",
+        "RealPortableLibraryStopsWholeSelectionOnReplacementOrCancellation",
+        "SameNamesUseStableIdsAndCopyRetryPreservesForeignOutputs",
+        "TemplateValidatesEverySegmentBeforeWritingAndNeverReplacesFiles",
+        "TwoProjectIdsRoundTripIndependentlyAndOfflineRootsAreNeverRecreated",
+        "UnsupportedIdentityCannotBypassTheWorkingDomainContract"
+      ]
+    },
+    {
+      "run": "finalWPF01",
+      "total": 24,
+      "passed": 24,
+      "failed": 0,
+      "trxSha256": "ea939e12392931eeb831e9207991d6fc34eec584dbea28ce8f949ed62af9cfe1",
+      "tests": [
+        "ActualSkinButtonAndPhotoPickPersistThroughProjectReopenAndRender",
+        "AttachLibraryIdentityPreservesAllPathEditsAndDeleteUndoOnPortableReopen",
+        "BatchReviewNativeControlsKeepVirtualizationAndExtendedSelection",
+        "CustomerExportRejectsMissingConfirmedPhotoAndDoesNotUseManualSelectionForEmptyResult",
+        "CustomerSeesActiveEditAndReceivesThosePixelsAfterSameIdEditAndReopen",
+        "DesktopAndRealHttpPersistNotesTwentySelectionsNotificationsAndNewConfirmation",
+        "ExportRegistersDistinctDerivativesAndDeliversOnlyVerifiedOutputs",
+        "FailedCustomerExportRetriesOriginalConfirmationButRejectsChangedSnapshotWithSameId",
+        "FilmstripAndPhotoDetailsIdentifyTheFrozenEditIndependentlyOfManualChecks",
+        "FiveShootingLooksAndTenShotsRoundTripIntoExecutionWithoutColorLookConfusion",
+        "FolderWindowShowsPhysicalChildrenAndCanFilterWithoutWriting",
+        "GalleryOpensCurrentPhotoAndExactSelectionWithSavedVersionAndNoCrossProjectLeak",
+        "GraphZoomPreservesThePointerAnchorIncludingTheDevelopedStageLane",
+        "InactiveSameNameAssetCannotOverwriteAnotherWorkspacesSharedVersion (\"direct-reopen\")",
+        "InactiveSameNameAssetCannotOverwriteAnotherWorkspacesSharedVersion (\"legacy-missing-revision\")",
+        "InactiveSameNameAssetCannotOverwriteAnotherWorkspacesSharedVersion (\"save-while-inactive\")",
+        "KeepingLocalRestoresTheSelectedEditEvenWhenItIsNotTheLastVariant (False)",
+        "KeepingLocalRestoresTheSelectedEditEvenWhenItIsNotTheLastVariant (True)",
+        "NativeReviewBatchConfirmationUndoAndRedoPreserveSameNamedReceipts",
+        "OccupiedLibraryCatalogLeavesPathWorkspaceEditableAndBothCatalogsIntact",
+        "PendingSkinSampleCannotModifyEscapedLockedReadOnlyOrDifferentTargets",
+        "ProxyRenderingDeniesConcurrentSourceReplacement",
+        "RealCompressionOutputReceiptsCreateOnlyVerifiedZipAndUnsentDraft",
+        "SkinSampleReadsTheNodeInputAndChangesTargetsInOneUndoStep"
+      ]
+    },
+    {
+      "run": "finalDelivery01",
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "trxSha256": "c31bb1cbb8a988446c4b8202ae03ca292a02207bda28c4891809ea7c2db46f04",
+      "tests": [
+        "ExportRegistersDistinctDerivativesAndDeliversOnlyVerifiedOutputs",
+        "RealCompressionOutputReceiptsCreateOnlyVerifiedZipAndUnsentDraft"
+      ]
+    },
+    {
+      "run": "finalService01",
+      "total": 4,
+      "passed": 4,
+      "failed": 0,
+      "trxSha256": "f866ad05685acde082eb42e47acb2114e1c29aa98de080b64d20bd86e95b1c35",
+      "tests": [
+        "AcknowledgedOperationCannotPretendToRestoreAnOvertakenValue",
+        "ChoiceOperationCannotBeReusedForDifferentAssetOrComment",
+        "CommentsAreBoundedVersionedIdempotentAndCannotCrossAlbums",
+        "OwnerAuthorizesAnotherVersionAndBothConfirmedReceiptsSurviveRestart"
+      ]
+    }
+  ]
+}

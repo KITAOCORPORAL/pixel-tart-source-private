@@ -1,0 +1,33 @@
+{
+  "sourceCommit": "95197d45c389fa1646640fc3bdf62864ac3637ac",
+  "scope": "Separate Release test hosts. Company and Favorite run the WPF App in distinct processes. Does not replace the full run or prove the complete PSYLOS1 menu path.",
+  "results": [
+    {
+      "group": "favorite",
+      "method": "Phase1FavoriteViaVisibleMaterialShelf",
+      "exitCode": 0,
+      "passed": 1,
+      "failed": 0,
+      "total": 1,
+      "trxSha256": "37BA8CBB72C6A10FFB9E9E375581F2A60D933174839B61FE1F3239AC6EF38BE6"
+    },
+    {
+      "group": "favorite",
+      "method": "Phase2RestartFilterFavoriteAddAndSave",
+      "exitCode": 0,
+      "passed": 1,
+      "failed": 0,
+      "total": 1,
+      "trxSha256": "3C24E75594F837AA137697827CC790F1AC45D8928F4627CD1154EF0246DA8C60"
+    },
+    {
+      "group": "favorite",
+      "method": "Phase3ReopenProjectExportAlphaAndUnfavorite",
+      "exitCode": 1,
+      "passed": 0,
+      "failed": 1,
+      "total": 1,
+      "trxSha256": "EC49661D6D907015A5DDB0783A0B3A056B13A7E755EAEEF1A4EB90ABE0160B95"
+    }
+  ]
+}

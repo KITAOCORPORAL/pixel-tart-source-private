@@ -1,0 +1,164 @@
+{
+  "sourceCommit": "95197d45c389fa1646640fc3bdf62864ac3637ac",
+  "trxSha256": "f3d2b7f150041bf8234aaa4a1900e33fec03cdeb95cebd284a42eab499e17df6",
+  "tests": {
+    "FilePublicationSafetyTests": [
+      {
+        "test": "CancelDuringVerificationNeverExposesTheFinalNameAndLeavesNoTemporaryFile",
+        "outcome": "Passed"
+      },
+      {
+        "test": "UnsupportedAdsCapability_LiveHandlePublicationStillWorksWithoutClaimingRecoveryOwnership",
+        "outcome": "Passed"
+      },
+      {
+        "test": "MutationAfterFinalPathHash_NeverPublishesOrCreatesUndo (\"different-foreign\")",
+        "outcome": "Passed"
+      },
+      {
+        "test": "RemovedRequiredOwnershipStamp_AfterHashFailsClosed",
+        "outcome": "Passed"
+      },
+      {
+        "test": "MalformedOwnedUndoJson_IsRejectedAndOtherEntriesStillUndo",
+        "outcome": "Passed"
+      },
+      {
+        "test": "DiskFullDuringVerifiedCopy_KeepsSourcesAndDoesNotPublish",
+        "outcome": "Passed"
+      },
+      {
+        "test": "MutationAfterFinalPathHash_NeverPublishesOrCreatesUndo (\"in-place\")",
+        "outcome": "Passed"
+      },
+      {
+        "test": "JournalFailureLeavesBothVerifiedCopiesAndNeverDeletesOriginal",
+        "outcome": "Passed"
+      },
+      {
+        "test": "ReplacedTemporaryPath_IsNeverDeletedByOwnedCleanup",
+        "outcome": "Passed"
+      },
+      {
+        "test": "CancellationDuringJournalPreservesCommittedFileAndStopsBeforeNext (Copy)",
+        "outcome": "Passed"
+      },
+      {
+        "test": "CancellationDuringJournalPreservesCommittedFileAndStopsBeforeNext (Move)",
+        "outcome": "Passed"
+      },
+      {
+        "test": "MutationAfterFinalPathHash_NeverPublishesOrCreatesUndo (\"same-bytes-in-place\")",
+        "outcome": "Passed"
+      },
+      {
+        "test": "CompetingDestinationCreatedDuringVerificationIsNotRemovedOrOverwritten",
+        "outcome": "Passed"
+      },
+      {
+        "test": "CancelRestoringMoveCanRetryWithoutAConflictOrPartialOriginal",
+        "outcome": "Passed"
+      },
+      {
+        "test": "MutationAfterFinalPathHash_NeverPublishesOrCreatesUndo (\"identical-foreign\")",
+        "outcome": "Passed"
+      }
+    ],
+    "MatchedCopyRecoveryTests": [
+      {
+        "test": "Retry_RejectsConflictsBeforeAnyAdditionalWrite (\"escape\")",
+        "outcome": "Passed"
+      },
+      {
+        "test": "SameSession_RetryUsesOriginalNumberingAndNeverInvokesCancelledCallback",
+        "outcome": "Passed"
+      },
+      {
+        "test": "Retry_RejectsConflictsBeforeAnyAdditionalWrite (\"completed\")",
+        "outcome": "Passed"
+      },
+      {
+        "test": "Retry_RejectsConflictsBeforeAnyAdditionalWrite (\"foreign\")",
+        "outcome": "Passed"
+      },
+      {
+        "test": "MissingOwnershipOrReplacedIdentity_RequiresManualReview (\"stamp\")",
+        "outcome": "Passed"
+      },
+      {
+        "test": "IdenticalForeignFile_NeverAdoptedOrDeleted (True)",
+        "outcome": "Passed"
+      },
+      {
+        "test": "Retry_RejectsConflictsBeforeAnyAdditionalWrite (\"move\")",
+        "outcome": "Passed"
+      },
+      {
+        "test": "PublishedBeforeCompletion_RepairsJournalAndContinuesIdempotently (False)",
+        "outcome": "Passed"
+      },
+      {
+        "test": "Retry_RejectsConflictsBeforeAnyAdditionalWrite (\"broken\")",
+        "outcome": "Passed"
+      },
+      {
+        "test": "Retry_RejectsConflictsBeforeAnyAdditionalWrite (\"source\")",
+        "outcome": "Passed"
+      },
+      {
+        "test": "Reopen_OnlyFillsMissingFiles_WithoutOriginalDelegate (3,False)",
+        "outcome": "Passed"
+      },
+      {
+        "test": "IdenticalForeignFile_NeverAdoptedOrDeleted (False)",
+        "outcome": "Passed"
+      },
+      {
+        "test": "MissingOwnershipOrReplacedIdentity_RequiresManualReview (\"source-replaced\")",
+        "outcome": "Passed"
+      },
+      {
+        "test": "Reopen_OnlyFillsMissingFiles_WithoutOriginalDelegate (1,False)",
+        "outcome": "Passed"
+      },
+      {
+        "test": "MalformedPublicationEvidence_StopsBeforeAdditionalWrite",
+        "outcome": "Passed"
+      },
+      {
+        "test": "PublishedBeforeCompletion_RepairsJournalAndContinuesIdempotently (True)",
+        "outcome": "Passed"
+      },
+      {
+        "test": "Reopen_OnlyFillsMissingFiles_WithoutOriginalDelegate (1,True)",
+        "outcome": "Passed"
+      },
+      {
+        "test": "MissingOwnershipOrReplacedIdentity_RequiresManualReview (\"completed-replaced\")",
+        "outcome": "Passed"
+      }
+    ],
+    "Rc8SelectionWorkspaceAtomicTests": [
+      {
+        "test": "CancellationInterruptsPublicationBackoffWithoutChangingTheOriginal",
+        "outcome": "Passed"
+      },
+      {
+        "test": "PublicationRetriesAfterAReadHandleReleasesItsDeleteDenial",
+        "outcome": "Passed"
+      },
+      {
+        "test": "ExternalDeleteSharingReaderMayBlockButCannotCauseAnUnsafeReplacementFallback",
+        "outcome": "Passed"
+      },
+      {
+        "test": "TwoStoreInstancesConcurrentReadsAndAtomicWritesNeverObservePartialJson",
+        "outcome": "Passed"
+      },
+      {
+        "test": "ExhaustedPublicationRetriesPreserveTheOriginalBytesAndRemoveOnlyOwnStaging",
+        "outcome": "Passed"
+      }
+    ]
+  }
+}

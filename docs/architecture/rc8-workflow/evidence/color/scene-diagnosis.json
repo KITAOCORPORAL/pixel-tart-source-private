@@ -1,0 +1,16 @@
+{
+  "scope": "Ordinary Release independent diagnostics. Legacy scene assertions unchanged, diagnostic-only production guard retained. Does not replace full results.",
+  "trxSha256": "df27b32d2d9b22643182f0f9058843b24d2c61eb7a589b179a20eb3cab59862b",
+  "tests": [
+    {
+      "name": "SceneMaskSnapshotLockUndoVariantReopenAndThumbnails",
+      "outcome": "Failed",
+      "duration": "00:00:00.6391370"
+    },
+    {
+      "name": "OrdinaryExposureNodeMaskLockUndoVariantReopenAndThumbnailRemainAvailable",
+      "outcome": "Passed",
+      "duration": "00:00:00.4678031"
+    }
+  ]
+}

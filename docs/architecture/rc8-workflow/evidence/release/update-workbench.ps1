@@ -15,10 +15,17 @@ if((Get-FileHash (Join-Path $entry 'launch_workbench.py')).Hash -ne (Get-FileHas
 $prior=@(Get-ChildItem -LiteralPath $desktop -Filter '*.lnk' -File|Where-Object {$_.FullName -ne $shortcut}|ForEach-Object {[ordered]@{name=$_.Name;sha256=(Get-FileHash $_.FullName).Hash.ToLowerInvariant()}})
 New-Item -ItemType Directory -Path $Output,(Join-Path $Output 'backup')|Out-Null;Copy-Item -LiteralPath $shortcut,$profile -Destination (Join-Path $Output 'backup');$prior|ConvertTo-Json -Depth 3|Set-Content (Join-Path $Output 'previous-shortcuts.json') -Encoding utf8NoBOM
 & dotnet build (Join-Path $tools 'EntrySmoke.csproj') -c Release --artifacts-path (Join-Path $Output 'build') -o (Join-Path $Output 'bin') -p:NuGetAudit=false --nologo *> (Join-Path $Output 'build.log');if($LASTEXITCODE){throw 'Smoke tool build failed'}
+$linkBefore=(New-Object -ComObject WScript.Shell).CreateShortcut($shortcut)
+$priorLink=[ordered]@{target=$linkBefore.TargetPath;arguments=$linkBefore.Arguments;workingDirectory=$linkBefore.WorkingDirectory;description=$linkBefore.Description}
+$priorLink|ConvertTo-Json|Set-Content (Join-Path $Output 'link-before.json') -Encoding utf8NoBOM
 $current.productDirectory=$product;$current.sourceCommit=$next.sourceCommit;$current.productVersion='2.3.0+'+$next.sourceCommit;$current.sha256=$next.binarySha256
 if((Test-Path (Join-Path $entry 'active.json')) -or (Get-FileHash $shortcut).Hash.ToLowerInvariant() -ne $smoke.shortcutSha256 -or (Get-FileHash $profile).Hash -ne (Get-FileHash (Join-Path $Output 'backup/profile.json')).Hash){throw 'Entry changed while preparing smoke tool'}
-$temp=Join-Path $entry ('profile-'+[guid]::NewGuid().ToString('N')+'.tmp');[IO.File]::WriteAllText($temp,($current|ConvertTo-Json -Depth 5),[Text.UTF8Encoding]::new($false));[IO.File]::Replace($temp,$profile,(Join-Path $Output 'backup/profile-replaced.json'))
+$temp=Join-Path $entry ('profile-'+[guid]::NewGuid().ToString('N')+'.tmp');[IO.File]::WriteAllText($temp,($current|ConvertTo-Json -Depth 5),[Text.UTF8Encoding]::new($false));$py=@(Get-Command $Python -CommandType Application)[0].Source
+& $py -B (Join-Path $PSScriptRoot 'publish-profile.py') $entry $temp (Join-Path $Output 'backup/profile.json') (Join-Path $PreviousRelease 'package.json') (Join-Path $Release 'package.json')
+if($LASTEXITCODE){throw 'Atomic profile publication refused; original backup retained'}
 $shell=New-Object -ComObject WScript.Shell;$link=$shell.CreateShortcut($shortcut);$link.IconLocation=(Join-Path $product 'KitaoPhotoSelector.exe')+',0';$link.Save()
+$linkAfter=(New-Object -ComObject WScript.Shell).CreateShortcut($shortcut)
+if($linkAfter.TargetPath -ne $priorLink.target -or $linkAfter.Arguments -cne $priorLink.arguments -or $linkAfter.WorkingDirectory -ne $priorLink.workingDirectory -or $linkAfter.Description -ne $priorLink.description){throw 'Shortcut command changed unexpectedly'}
 $py=@(Get-Command $Python -CommandType Application)[0].Source
 & $py -B (Join-Path $tools '../workbench/desktop.py') -- (Join-Path $Output 'bin/EntrySmoke.exe') $shortcut $entry (Join-Path $product 'KitaoPhotoSelector.exe') (Join-Path $Output 'entry-smoke.json') *> (Join-Path $Output 'smoke-launcher.log');if($LASTEXITCODE){throw 'Entry update smoke failed; backups preserved'}
 foreach($item in $prior){if((Get-FileHash (Join-Path $desktop $item.name)).Hash.ToLowerInvariant() -ne $item.sha256){throw 'Other shortcut changed'}}

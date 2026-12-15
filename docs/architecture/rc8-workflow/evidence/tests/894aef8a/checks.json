@@ -1,0 +1,32 @@
+{
+  "source": "894aef8a29b983bef6a182fa30e0b476027dbc85",
+  "sdk": "10.0.401",
+  "solution": "RAWSelectionAssistant.sln",
+  "configuration": "Release",
+  "msbuildSeconds": 29.64,
+  "warnings": 489,
+  "errors": 0,
+  "byWarning": {
+    "CS9113": 2,
+    "MSTEST0032": 2,
+    "MSTEST0037": 440,
+    "MSTEST0025": 2,
+    "CS0067": 2,
+    "CS0649": 11,
+    "MSTEST0040": 18,
+    "MSTEST0044": 8,
+    "MSTEST0017": 4
+  },
+  "solutionLogSha256": "8e021f27409dfaa09838703acf4c9d079e78ceffeb6b298dafa81ab6bfcbe2d1",
+  "node": {
+    "passed": 5,
+    "failed": 0,
+    "logSha256": "db8582d769ba36a288c579d3397cf31b0143b415adb3e29cca92ff3de586ad0a"
+  },
+  "splitterStandalone": {
+    "test": "RealSplitterDragKeepsSideWidthBindingsAndCollapseRestoresTheDraggedWidths",
+    "passed": 1,
+    "trxSha256": "c82a16ff7abbad1e0a0072ca2b62f6d3a0485f5bfc3d6f1d1489dbb861b27be7",
+    "fullSuiteStillFailed": true
+  }
+}

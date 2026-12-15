@@ -1,0 +1,39 @@
+{
+  "sourceCommit": "95197d45c389fa1646640fc3bdf62864ac3637ac",
+  "scope": "Third RC8 ordinary self-contained components on home RTX5060Ti, concurrent full regression/DPI load; functional execution and numerical consistency. Not exclusive throughput or monitor timing.",
+  "rows": [
+    {
+      "edge": 320,
+      "cpuMs": 13.7719,
+      "gpuMs": 5.7129,
+      "classificationMs": 2.2899,
+      "uploadMs": 1.9789,
+      "computeMs": 0.2258,
+      "readbackMs": 0.6049,
+      "cpuThroughBitmapMs": 22.5261,
+      "autoThroughBitmapMs": 17.39875
+    },
+    {
+      "edge": 800,
+      "cpuMs": 66.8775,
+      "gpuMs": 21.5116,
+      "classificationMs": 5.9934,
+      "uploadMs": 8.3416,
+      "computeMs": 0.9664,
+      "readbackMs": 2.5168,
+      "cpuThroughBitmapMs": 79.6979,
+      "autoThroughBitmapMs": 35.4838
+    },
+    {
+      "edge": 1600,
+      "cpuMs": 286.7572,
+      "gpuMs": 76.3877,
+      "classificationMs": 22.2044,
+      "uploadMs": 25.8435,
+      "computeMs": 2.4011,
+      "readbackMs": 8.2962,
+      "cpuThroughBitmapMs": 288.87765,
+      "autoThroughBitmapMs": 90.8738
+    }
+  ]
+}

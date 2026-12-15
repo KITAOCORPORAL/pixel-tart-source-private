@@ -1,0 +1,380 @@
+{
+  "sourceCommit": "311c220b0759be854390d9c27ddaf1a89dfbf982",
+  "scope": "Subset from the full Release TRX, counted only once. Additional input-bound runs listed separately.",
+  "suites": {
+    "RAWSelectionAssistant.Tests": {
+      "sha256": "b6f06990d5f853f469108ff54fa53d52cf59ace796e7b37ef689ca774637ab47",
+      "classes": {
+        "LinearGraphV8Tests": [
+          [
+            "ReusedPreviewRowsMatchAreaIntegralOfFullLinearDag (63,31,63)",
+            "Passed"
+          ],
+          [
+            "ProxyReusesOnlyUnchangedParentsAndMatchesFrozenFullBands",
+            "Passed"
+          ],
+          [
+            "ExtendedValuesSurviveSerializationAndSingleApplicationOfExposure (\"LinearProPhotoD50V2\")",
+            "Passed"
+          ],
+          [
+            "TwoPortMathUsesExtendedLinearRgb (Multiply,0.16)",
+            "Passed"
+          ],
+          [
+            "AllSupportedToneControlsAreLiveAndSingleGainMaintainsChannelRatios",
+            "Passed"
+          ],
+          [
+            "RejectsWrongDomainsVersionsNonfiniteAndLegacyCallbacks",
+            "Passed"
+          ],
+          [
+            "IndependentMaskHueAndLinearYIntersectBeforeMix",
+            "Passed"
+          ],
+          [
+            "ReusedPreviewRowsMatchAreaIntegralOfFullLinearDag (91,53,17)",
+            "Passed"
+          ],
+          [
+            "ReusedPreviewRowsMatchAreaIntegralOfFullLinearDag (53,91,17)",
+            "Passed"
+          ],
+          [
+            "TwoPortMathUsesExtendedLinearRgb (Darken,0.2)",
+            "Passed"
+          ],
+          [
+            "TwoPortMathUsesExtendedLinearRgb (Normal,0.8)",
+            "Passed"
+          ],
+          [
+            "TwoPortMathUsesExtendedLinearRgb (Screen,0.84)",
+            "Passed"
+          ],
+          [
+            "ExtendedValuesSurviveSerializationAndSingleApplicationOfExposure (\"ACEScgAP1D60\")",
+            "Passed"
+          ],
+          [
+            "ExtendedValuesSurviveSerializationAndSingleApplicationOfExposure (\"LinearSRgbD65\")",
+            "Passed"
+          ],
+          [
+            "MixedColorsReallyUseSpacePrimariesAndBradford",
+            "Passed"
+          ],
+          [
+            "ReusedPreviewRowsMatchAreaIntegralOfFullLinearDag (71,43,1)",
+            "Passed"
+          ],
+          [
+            "TwoPortMathUsesExtendedLinearRgb (Lighten,0.8)",
+            "Passed"
+          ]
+        ],
+        "Rc6GraphIncrementalTests": [
+          [
+            "AutoArrangementPreservesParallelRouteLocksPixelsAndSerializedReopen",
+            "Passed"
+          ],
+          [
+            "LabelsNamesLocksAndParameterInsertionOrderDoNotInvalidatePixelKey",
+            "Passed"
+          ],
+          [
+            "EditingMiddleBranchKeepsSharedAndSiblingPixelsAndInvalidatesOnlyDownstream",
+            "Passed"
+          ],
+          [
+            "UnknownCompiledMaskOrCoordinateDelegatesCannotReusePixels",
+            "Passed"
+          ],
+          [
+            "LruRetainsRecentlyViewedSourceAndBorrowerSurvivesEvictionAndClear",
+            "Passed"
+          ],
+          [
+            "ProcessingVersionInvalidatesOtherwiseIdenticalDependencies",
+            "Passed"
+          ]
+        ],
+        "R54GraphTests": [
+          [
+            "DisconnectMeansIdentityAndDetachedNodesPersist",
+            "Passed"
+          ],
+          [
+            "LayoutDoesNotChangeHistoricalSerialPixelsOrOrder",
+            "Passed"
+          ],
+          [
+            "InsertDeleteAndSerializationAreExplicit",
+            "Passed"
+          ],
+          [
+            "InvalidPortsCycleAndBranchesRejected",
+            "Passed"
+          ],
+          [
+            "ConnectionsDriveActualPixelsNotListOrder",
+            "Passed"
+          ],
+          [
+            "LayoutPersistenceClampsInvalidViewport",
+            "Passed"
+          ]
+        ],
+        "Rc8ColorDiagnosticsTests": [
+          [
+            "UnsupportedIdentityCannotBypassTheWorkingDomainContract",
+            "Passed"
+          ],
+          [
+            "KnownWhitePointsMapInTheDeclaredDirectionAndRoundTripAgainstLcms",
+            "Passed"
+          ],
+          [
+            "BundledCiede2000MatchesAll34PublishedPairsInBothDirections",
+            "Passed"
+          ]
+        ],
+        "R54ParallelTests": [
+          [
+            "EmitFixedBlendCorpusForTwoIndependentImplementations",
+            "NotExecuted"
+          ],
+          [
+            "BoundedAndSpatialRoutesPreserveSameGraphBlendOnce",
+            "Passed"
+          ],
+          [
+            "ParallelMixMatchesExistingOrderedCompositeWithMaskAndBypass",
+            "Passed"
+          ],
+          [
+            "MissingMixInputIdentityAndCycleRejected",
+            "Passed"
+          ],
+          [
+            "ProfessionalGroupZeroIdentityAndOneFullRoute",
+            "Passed"
+          ]
+        ],
+        "StudioResourceBudgetTests": [
+          [
+            "RecentLeaseWinsOverColdDetailAndClassPressureDoesNotDiscardMaster",
+            "Passed"
+          ],
+          [
+            "SoftRetentionRespondsToHardwareAndPressureWithoutChangingHardGuard",
+            "Passed"
+          ]
+        ]
+      }
+    },
+    "RAWSelectionAssistant.WpfTests": {
+      "sha256": "c3dbebf8b84bef8176bcfdec5d4c40783de8e12b3283c676ee274b5420f3ad62",
+      "classes": {
+        "Rc8SkinSamplingAndGraphTests": [
+          [
+            "OrdinaryExposureNodeMaskLockUndoVariantReopenAndThumbnailRemainAvailable",
+            "Passed"
+          ],
+          [
+            "ActualSkinButtonAndPhotoPickPersistThroughProjectReopenAndRender",
+            "Passed"
+          ],
+          [
+            "GraphZoomPreservesThePointerAnchorIncludingTheDevelopedStageLane",
+            "Passed"
+          ],
+          [
+            "SkinSampleReadsTheNodeInputAndChangesTargetsInOneUndoStep",
+            "Passed"
+          ],
+          [
+            "PendingSkinSampleCannotModifyEscapedLockedReadOnlyOrDifferentTargets",
+            "Passed"
+          ]
+        ],
+        "StudioColorBalanceWheelTests": [
+          [
+            "PointerMapsToExistingHueAndAmountContract",
+            "Passed"
+          ],
+          [
+            "LevelsMidpointUsesExistingGammaExponentAndFiniteLimits",
+            "Passed"
+          ],
+          [
+            "ExportParentReusesTheActualExistingPipelineCommands",
+            "Passed"
+          ]
+        ],
+        "R54DevelopedStageTests": [
+          [
+            "StageSelectionAndRecipeWindowRetireOnVariantSwitch",
+            "Passed"
+          ],
+          [
+            "FrozenStageIdentitySurvivesSelectionWindowAndReshoot",
+            "Passed"
+          ],
+          [
+            "IndependentStageReopen",
+            "Failed"
+          ]
+        ],
+        "R53HomeSceneWorkspaceTests": [
+          [
+            "RepeatedSceneGeometryUndoSwitchAndCloseMemoryTrendIsBounded",
+            "Passed"
+          ],
+          [
+            "InstantPaperGalleryCanUseDecodedRawWithoutChangingSceneOrVariants",
+            "Passed"
+          ],
+          [
+            "HomeRealRawSceneEvDragWhiteBalanceAndReleaseLifecycle",
+            "NotExecuted"
+          ],
+          [
+            "SceneMaskSnapshotLockUndoVariantReopenAndThumbnails",
+            "Failed"
+          ],
+          [
+            "ThumbnailOutputsAreStackPrefixesNotSingleNodeAndRemovedNodeCannotPublish",
+            "Passed"
+          ],
+          [
+            "RasterGeometryV2LosslessEncodingAgreesForAllCropTransformStates",
+            "Passed"
+          ],
+          [
+            "RasterCropStraightenUndoReopenExportAndPrefixPixels",
+            "Failed"
+          ]
+        ],
+        "R54HomeDesignFixTests": [
+          [
+            "IndependentReopenRetainsSelectedToolsGraphAndPixels",
+            "Failed"
+          ],
+          [
+            "ExistingColorToolsGroupAndMaskUseSelectedNode",
+            "Passed"
+          ]
+        ],
+        "R54GraphWpfTests": [
+          [
+            "GraphRouteUsesSharedUndoLockAndOffscreenLayout",
+            "Passed"
+          ]
+        ],
+        "StudioInteractiveSchedulingTests": [
+          [
+            "InteractiveCacheWeakKeysAndDetachedProxyKeepExactExistingPixels",
+            "Passed"
+          ],
+          [
+            "ActualToolSliderDragPublishesBeforeReleaseAndCreatesOneUndo (\"BasicTone\",\"shadows\")",
+            "Passed"
+          ],
+          [
+            "NewSourceCommitRejectsAnOlderAsynchronousPreparationWithoutCallerCancellation",
+            "Passed"
+          ],
+          [
+            "ActualToolSliderDragPublishesBeforeReleaseAndCreatesOneUndo (\"BasicTone\",\"highlights\")",
+            "Passed"
+          ],
+          [
+            "SmallSourceAliasesAreWeakAndStillCountAgainstTheBudget",
+            "Passed"
+          ],
+          [
+            "ContinuousCurveGesturePublishesProxyFramesBeforeReleaseAndSettlesAtLatestFullFrame",
+            "Passed"
+          ],
+          [
+            "InteractiveCacheRetainedOutputsRespectTwentyFourMiBWithoutDisposingCallers",
+            "Passed"
+          ],
+          [
+            "InteractiveCachePrunesRetiredRawKeysAndCoalescesConcurrentInsertions",
+            "Passed"
+          ],
+          [
+            "ActualToolSliderDragPublishesBeforeReleaseAndCreatesOneUndo (\"WhiteBalance\",\"temperature\")",
+            "Passed"
+          ]
+        ],
+        "Rc7LinearGraphControlsTests": [
+          [
+            "PhotographerCanCreateParallelLinearGraphAndRecoverItFromLockedGroup",
+            "Passed"
+          ]
+        ],
+        "R54WorkflowWpfTests": [
+          [
+            "EveryOriginalFramePreviewDevelopAndPngExportUsesFrozenArtwork",
+            "Passed"
+          ],
+          [
+            "GraphPreviewSaveReopenExportAndStillsUseActualRoute",
+            "Passed"
+          ],
+          [
+            "ActualProductionControlFourStatesOffscreen",
+            "NotExecuted"
+          ],
+          [
+            "IndependentGraphReopenAndExport",
+            "NotExecuted"
+          ],
+          [
+            "IndependentGraphCreate",
+            "NotExecuted"
+          ],
+          [
+            "OriginalFrameRealPreviewDevelopReopenAndHistogram",
+            "Passed"
+          ]
+        ],
+        "Rc7LinearDetailTests": [
+          [
+            "LocalExposureHasDifferentBeforeAndAfterInPhotoPageTilesAfterReopening",
+            "Passed"
+          ]
+        ],
+        "R54StageLayoutTests": [
+          [
+            "WheelsAndScopesUseSelectedNodeAndRememberPresentation",
+            "Passed"
+          ],
+          [
+            "ScopeLatestSourceAndCancellationAreBounded",
+            "Passed"
+          ]
+        ],
+        "Rc6GraphCommandsTests": [
+          [
+            "OrdinarySrgbCompositeEditsApplyButUnsupportedDomainsAndLocksStayProtected",
+            "Passed"
+          ],
+          [
+            "LongNodeNamesKeepBlendAndStrengthOnTheirOwnRows",
+            "Passed"
+          ],
+          [
+            "ActualAutoArrangeUsesSharedUndoAndKeepsComplexGraphAcrossModes",
+            "Passed"
+          ]
+        ]
+      }
+    }
+  }
+}

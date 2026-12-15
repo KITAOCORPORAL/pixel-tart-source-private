@@ -1,0 +1,227 @@
+{
+  "sourceCommit": "311c220b0759be854390d9c27ddaf1a89dfbf982",
+  "status": "PASS",
+  "scope": "Ordinary Release WPF test host with actual product controls; not standalone final EXE mouse interaction",
+  "noBuild": true,
+  "customBuildConstants": false,
+  "nonInputDesktop": true,
+  "exitCode": 0,
+  "candidateManifestSha256": "a0e5de8c91f15a61a95ed92536ce6a2f965da88a3a568f40ab665db8bd39c463",
+  "verifiedTestBuildImages": [
+    {
+      "path": "build\\bin\\PixelTart.DocumentPrototype.Tests\\release\\PixelTart.DocumentPrototype.Tests.dll",
+      "sha256": "3c444d4d2d76714f84f855af8441aa6bd2e7b0dc4b1558dbc5249cb38148f6a0"
+    },
+    {
+      "path": "build\\bin\\PixelTart.MatchV4.Dx12\\release\\RAWSelectionAssistant.Core.dll",
+      "sha256": "2143a2e437e08b0f3bb5a476a296902a88d9efc727f05a72fc32b335b21cc790"
+    },
+    {
+      "path": "build\\bin\\PixelTart.ModularHarness.Tests\\release\\PixelTart.ModularHarness.Tests.dll",
+      "sha256": "1aa648798f96b37188e7e961afe46f17b7af3560e23c9e9520518c6afb487b1f"
+    },
+    {
+      "path": "build\\bin\\PixelTart.ModularHarness.Tests\\release\\PixelTart.Modules.AssetLibrary.dll",
+      "sha256": "3eab7d3c24d90180e783b94740c63ffeaf20bcfb6522852a13518668248e193c"
+    },
+    {
+      "path": "build\\bin\\PixelTart.ModularHarness.Tests\\release\\RAWSelectionAssistant.Core.dll",
+      "sha256": "2143a2e437e08b0f3bb5a476a296902a88d9efc727f05a72fc32b335b21cc790"
+    },
+    {
+      "path": "build\\bin\\PixelTart.Modules.AssetLibrary\\release\\PixelTart.Modules.AssetLibrary.dll",
+      "sha256": "3eab7d3c24d90180e783b94740c63ffeaf20bcfb6522852a13518668248e193c"
+    },
+    {
+      "path": "build\\bin\\PixelTart.Modules.AssetLibrary\\release\\RAWSelectionAssistant.Core.dll",
+      "sha256": "2143a2e437e08b0f3bb5a476a296902a88d9efc727f05a72fc32b335b21cc790"
+    },
+    {
+      "path": "build\\bin\\PixelTart.Modules.RawTool\\release\\RAWSelectionAssistant.Core.dll",
+      "sha256": "2143a2e437e08b0f3bb5a476a296902a88d9efc727f05a72fc32b335b21cc790"
+    },
+    {
+      "path": "build\\bin\\PixelTart.NativeAcceptance\\release\\PixelTart.NativeAcceptance.dll",
+      "sha256": "51f0fa4ad99c5d29edfb490ed3a3002651d0186b53341141684f7d792c552eb3"
+    },
+    {
+      "path": "build\\bin\\PixelTart.NativeAcceptance\\release\\RAWSelectionAssistant.Core.dll",
+      "sha256": "2143a2e437e08b0f3bb5a476a296902a88d9efc727f05a72fc32b335b21cc790"
+    },
+    {
+      "path": "build\\bin\\RAWSelectionAssistant\\release_win-x64\\KitaoPhotoSelector.dll",
+      "sha256": "8aacf9483cfaf96e0a80a215f842a06ac227aaca20f8826b438697bbac6143d8"
+    },
+    {
+      "path": "build\\bin\\RAWSelectionAssistant\\release_win-x64\\PixelTart.Modules.AssetLibrary.dll",
+      "sha256": "3eab7d3c24d90180e783b94740c63ffeaf20bcfb6522852a13518668248e193c"
+    },
+    {
+      "path": "build\\bin\\RAWSelectionAssistant\\release_win-x64\\RAWSelectionAssistant.Core.dll",
+      "sha256": "2143a2e437e08b0f3bb5a476a296902a88d9efc727f05a72fc32b335b21cc790"
+    },
+    {
+      "path": "build\\bin\\RAWSelectionAssistant.Core\\release\\RAWSelectionAssistant.Core.dll",
+      "sha256": "2143a2e437e08b0f3bb5a476a296902a88d9efc727f05a72fc32b335b21cc790"
+    },
+    {
+      "path": "build\\bin\\RAWSelectionAssistant.DpiTests\\release\\RAWSelectionAssistant.DpiTests.dll",
+      "sha256": "5c1916682a97aa02511a4f57d0a1a6b2bd71bb8f9fb0f2a29e987051f542e095"
+    },
+    {
+      "path": "build\\bin\\RAWSelectionAssistant.Tests\\release\\RAWSelectionAssistant.Core.dll",
+      "sha256": "2143a2e437e08b0f3bb5a476a296902a88d9efc727f05a72fc32b335b21cc790"
+    },
+    {
+      "path": "build\\bin\\RAWSelectionAssistant.Tests\\release\\RAWSelectionAssistant.Tests.dll",
+      "sha256": "0649005a0fb67fb7782e91db20f95d95080edbc716c9a6ff9db457772dc9a490"
+    },
+    {
+      "path": "build\\bin\\RAWSelectionAssistant.WpfTests\\release\\KitaoPhotoSelector.dll",
+      "sha256": "8aacf9483cfaf96e0a80a215f842a06ac227aaca20f8826b438697bbac6143d8"
+    },
+    {
+      "path": "build\\bin\\RAWSelectionAssistant.WpfTests\\release\\PixelTart.Modules.AssetLibrary.dll",
+      "sha256": "3eab7d3c24d90180e783b94740c63ffeaf20bcfb6522852a13518668248e193c"
+    },
+    {
+      "path": "build\\bin\\RAWSelectionAssistant.WpfTests\\release\\RAWSelectionAssistant.Core.dll",
+      "sha256": "2143a2e437e08b0f3bb5a476a296902a88d9efc727f05a72fc32b335b21cc790"
+    },
+    {
+      "path": "build\\bin\\RAWSelectionAssistant.WpfTests\\release\\RAWSelectionAssistant.WpfTests.dll",
+      "sha256": "3097f4d8536de0483ed2bfb9643ffb925190169e80a9f67666ec81099ec78e95"
+    }
+  ],
+  "releasePackageComponents": {
+    "KitaoPhotoSelector.exe": "5de85c8b1e27e58b3f8ecf8fe84c691c2d6aff7df920e63a69ac633d236bfc3b",
+    "KitaoPhotoSelector.dll": "df9366e5554f7906c1823a46df8dd6fbd98bb21f26cb147a0d5361bf80ce45d0",
+    "RAWSelectionAssistant.Core.dll": "d2b341773bd1ae5acf38deb5d65c97af187ddda20ab466b249c906525c2ec57b",
+    "PixelTart.Modules.AssetLibrary.dll": "3eab7d3c24d90180e783b94740c63ffeaf20bcfb6522852a13518668248e193c"
+  },
+  "buildScope": "Test and self-contained package binaries are separate builds of the same source, not identical images",
+  "trxSha256": "433552ce0124ebd983a04b7601d9e3bd61c1340a766813d77eae7f38db4bb941",
+  "tests": [
+    {
+      "name": "PhotographerCanCreateParallelLinearGraphAndRecoverItFromLockedGroup",
+      "outcome": "Passed",
+      "duration": "00:00:15.6370346"
+    },
+    {
+      "name": "LocalExposureHasDifferentBeforeAndAfterInPhotoPageTilesAfterReopening",
+      "outcome": "Passed",
+      "duration": "00:00:03.6820342"
+    }
+  ],
+  "sourceUnchanged": true,
+  "sourceSha256": "5f1f9b5b7899d983042ca038e7718b4ef6bb9d0f54ce05c15b66bf86316c02dd",
+  "receipt": {
+    "frontend": "WPF product page hosted in test window",
+    "sourceSha256": "5F1F9B5B7899D983042CA038E7718B4EF6BB9D0F54CE05C15B66BF86316C02DD",
+    "WorkingSpace": "LinearProPhotoD50V2",
+    "ProcessingVersion": 8,
+    "interaction": "WPF automation peers",
+    "groupDips": 38,
+    "meanSrgbCodeBefore": 52.40726628397376,
+    "meanSrgbCodeAfter": 64.57782958450484,
+    "branchExposureEv": 1,
+    "connectedSourceMenu": true,
+    "undoRedo": true,
+    "sessionReload": true,
+    "route": {
+      "Version": 2,
+      "Positions": [
+        {
+          "NodeId": "00000000-0000-0000-0000-000000000000",
+          "X": 24,
+          "Y": 64
+        },
+        {
+          "NodeId": "82a95141-1ece-402b-90e1-57575ac2389f",
+          "X": 174,
+          "Y": 64
+        },
+        {
+          "NodeId": "b4a18a19-23db-4b4e-ae0e-4bcf1955b0df",
+          "X": 324,
+          "Y": 64
+        },
+        {
+          "NodeId": "ffffffff-ffff-ffff-ffff-ffffffffffff",
+          "X": 774,
+          "Y": 64
+        },
+        {
+          "NodeId": "53f79c39-9cb6-440c-a4a8-4bde61e34f38",
+          "X": 324,
+          "Y": 174
+        },
+        {
+          "NodeId": "25a082bb-ebaa-40c2-8ee7-b5e7164b1b2e",
+          "X": 484,
+          "Y": 116
+        }
+      ],
+      "Edges": [
+        {
+          "From": "00000000-0000-0000-0000-000000000000",
+          "Output": "rgb",
+          "To": "82a95141-1ece-402b-90e1-57575ac2389f",
+          "Input": "rgb"
+        },
+        {
+          "From": "82a95141-1ece-402b-90e1-57575ac2389f",
+          "Output": "rgb",
+          "To": "b4a18a19-23db-4b4e-ae0e-4bcf1955b0df",
+          "Input": "rgb"
+        },
+        {
+          "From": "b4a18a19-23db-4b4e-ae0e-4bcf1955b0df",
+          "Output": "rgb",
+          "To": "25a082bb-ebaa-40c2-8ee7-b5e7164b1b2e",
+          "Input": "base"
+        },
+        {
+          "From": "53f79c39-9cb6-440c-a4a8-4bde61e34f38",
+          "Output": "rgb",
+          "To": "25a082bb-ebaa-40c2-8ee7-b5e7164b1b2e",
+          "Input": "layer"
+        },
+        {
+          "From": "25a082bb-ebaa-40c2-8ee7-b5e7164b1b2e",
+          "Output": "rgb",
+          "To": "ffffffff-ffff-ffff-ffff-ffffffffffff",
+          "Input": "rgb"
+        },
+        {
+          "From": "00000000-0000-0000-0000-000000000000",
+          "Output": "rgb",
+          "To": "53f79c39-9cb6-440c-a4a8-4bde61e34f38",
+          "Input": "rgb"
+        }
+      ],
+      "GroupEnabled": true,
+      "GroupAmount": 1,
+      "HasMix": true
+    },
+    "stableAfterSwitch": true
+  },
+  "images": [
+    {
+      "name": "professional.png",
+      "sha256": "ec432fa21b4828569683525a0f991f4fc3b60def4e7455a96f108f5c03591605",
+      "width": 1535,
+      "height": 882,
+      "visuallyReviewed": true
+    },
+    {
+      "name": "simple.png",
+      "sha256": "61e77fa5f733ad0ab7b24d9bdea0dea100fd0c7a8b0c3c4c6afe42d0dd47614f",
+      "width": 1535,
+      "height": 882,
+      "visuallyReviewed": true
+    }
+  ],
+  "detailTestInput": "Synthetic 128x96 embedded-ICC TIFF16; ACEScg session reopen, full RGB24 versus original-pixel tiles, TIFF/JPEG dimensions",
+  "performanceScope": "Concurrent full-suite and DPI load; no exclusive latency or resource measurements"
+}

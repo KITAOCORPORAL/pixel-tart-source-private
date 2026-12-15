@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "entryName": "光镜 RC8 工作流版.lnk",
+  "shortcutSha256": "7a053da6586df22519b3f39de866dd9ffbde4e14541c68ead46de252f8006c9f",
+  "actualShortcutOpened": true,
+  "nonInputDesktop": true,
+  "workbenchVisible": true,
+  "appExitCode": 0,
+  "normalCloseMs": 2311.2692,
+  "noStartupHook": true,
+  "noRegressionMemoryStop": true,
+  "noServiceStarted": true,
+  "activeRetired": true,
+  "databaseExistedBeforeSmoke": true,
+  "binarySha256": {
+    "KitaoPhotoSelector.exe": "7f784f0927d89391108669797f1ac1670191f7d3a7987e23caa091c48a20b318",
+    "KitaoPhotoSelector.dll": "f077af40093b3f6eb1f3889a2cc17d2fcf55e52b72d0f66ca432a57362826c8c",
+    "RAWSelectionAssistant.Core.dll": "a1d8abad021d963cec7ddc555534d3641ed0d584276e6b2236d09115c6b88676",
+    "PixelTart.Modules.AssetLibrary.dll": "ee8820c84ed67120fa456475ec947f016ece1a0eddf4241485a9cfc7a6022097"
+  },
+  "sourceCommit": "894aef8a29b983bef6a182fa30e0b476027dbc85",
+  "previousShortcutCount": 55,
+  "priorShortcutsUnchanged": true,
+  "integrity": true,
+  "rowCounts": {
+    "Projects": 0,
+    "ProjectSources": 0,
+    "ShootBookings": 0,
+    "TetherSessions": 0,
+    "TetherAssets": 0,
+    "FinanceTransactions": 0
+  },
+  "backedUpPreviousRc8": true,
+  "profileReplaceFallback": "File.Replace with external backup refused before mutation. Verified unchanged previous profile and sibling candidate, then os.replace atomically with original backup retained."
+}

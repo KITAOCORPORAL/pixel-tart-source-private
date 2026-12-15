@@ -1,0 +1,207 @@
+{
+  "scope": "Initial FileShare.Delete plus finite Move publication retries; persistent external handle expectation failed",
+  "ordinaryCoreRelease": true,
+  "total": 47,
+  "counts": {
+    "Passed": 46,
+    "Failed": 1,
+    "NotExecuted": 0
+  },
+  "trxSHA256": "32b7aa3f6ec69cabced7dee2e4eaa054315b3e897eebf1b8df101e73835c7522",
+  "failures": [
+    {
+      "name": "DeleteSharingReaderKeepsItsOldCompleteSnapshotAcrossAnotherInstancePublication",
+      "messageCategory": "AccessDenied"
+    }
+  ],
+  "tests": [
+    {
+      "name": "PublishGate_RequiresProjectRuleAndReadyAsset",
+      "outcome": "Passed"
+    },
+    {
+      "name": "SameNamesUseStableIdsAndCopyRetryPreservesForeignOutputs",
+      "outcome": "Passed"
+    },
+    {
+      "name": "ProductionCoreContainsNoHttpLocalhostOrCredentials",
+      "outcome": "Passed"
+    },
+    {
+      "name": "PublicationRetriesAfterAReadHandleReleasesItsDeleteDenial",
+      "outcome": "Passed"
+    },
+    {
+      "name": "JsonWorkspaceStore_CorruptSnapshotFailsWithoutReplacingOriginal",
+      "outcome": "Passed"
+    },
+    {
+      "name": "ProjectStatus_HasChinesePresentation (Archived,\"已归档\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "DeleteSharingReaderKeepsItsOldCompleteSnapshotAcrossAnotherInstancePublication",
+      "outcome": "Failed"
+    },
+    {
+      "name": "ResultArchive_RequiresExplicitDestinationDirectory",
+      "outcome": "Passed"
+    },
+    {
+      "name": "JsonWorkspaceStore_FailedDirectoryCreationDoesNotBlockRetry",
+      "outcome": "Passed"
+    },
+    {
+      "name": "DifferentSelectionCannotOverwriteExistingWorkflowIdentity",
+      "outcome": "Passed"
+    },
+    {
+      "name": "AssetStatus_HasChinesePresentation (LocalOnly,\"仅本地\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "ProjectStatus_HasChinesePresentation (Draft,\"准备中\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "ExhaustedPublicationRetriesPreserveTheOriginalBytesAndRemoveOnlyOwnStaging",
+      "outcome": "Passed"
+    },
+    {
+      "name": "JsonWorkspaceStore_WritesAndReloadsSnapshotInTemporaryDirectory",
+      "outcome": "Passed"
+    },
+    {
+      "name": "AssetStatus_HasChinesePresentation (Failed,\"上传失败\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "ProjectFactory_GeneratesOpaquePublicIdWithoutCustomerData",
+      "outcome": "Passed"
+    },
+    {
+      "name": "FakeProvider_IsCompiledOnlyByTestProject",
+      "outcome": "Passed"
+    },
+    {
+      "name": "FinalSelection_AmbiguousRawRequiresAttentionWithoutCopyMoveDelete",
+      "outcome": "Passed"
+    },
+    {
+      "name": "CancellationInterruptsPublicationBackoffWithoutChangingTheOriginal",
+      "outcome": "Passed"
+    },
+    {
+      "name": "GenerateAsync_PassesPrivateDefaultsFlushesAndPreservesSourceIdentity",
+      "outcome": "Passed"
+    },
+    {
+      "name": "OneSelectionCannotCreateASecondWorkflowProject",
+      "outcome": "Passed"
+    },
+    {
+      "name": "ProjectStatus_HasChinesePresentation (Selecting,\"客户选择中\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "ProjectStatus_HasChinesePresentation (Uploading,\"准备中\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "ResultArchive_CreateNewAutoNumbersFlushesAndNeverOverwritesExistingArchive",
+      "outcome": "Passed"
+    },
+    {
+      "name": "CloudDeleteContract_DoesNotTouchLocalFile",
+      "outcome": "Passed"
+    },
+    {
+      "name": "AssetStatus_HasChinesePresentation (Uploading,\"上传中\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "ProxyJpeg_CreateNewAutoNumbersAndLeavesSourceUntouched",
+      "outcome": "Passed"
+    },
+    {
+      "name": "ProxyJpeg_UnsupportedNeverCreatesOutput",
+      "outcome": "Passed"
+    },
+    {
+      "name": "NoneProvider_AllOperationsReturnExplicitNotConfigured",
+      "outcome": "Passed"
+    },
+    {
+      "name": "FinalSelection_MatchesRawByStableBaseNameAndArchivesWithoutRawPath",
+      "outcome": "Passed"
+    },
+    {
+      "name": "UploadQueue_PauseAndResumeHaveExplicitState",
+      "outcome": "Passed"
+    },
+    {
+      "name": "AssetStatus_HasChinesePresentation (DeletedCloudCopy,\"云端副本已删除\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "JsonWorkspaceStore_RoundTripsMultipleProjectsAssetsRulesAndFinalResults",
+      "outcome": "Passed"
+    },
+    {
+      "name": "ProjectStatus_HasChinesePresentation (Closed,\"已关闭\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TwoStoreInstancesConcurrentReadsAndAtomicWritesNeverObservePartialJson",
+      "outcome": "Passed"
+    },
+    {
+      "name": "DefaultProvider_IsNoneAndNeverPretendsConfigured",
+      "outcome": "Passed"
+    },
+    {
+      "name": "ReverseIdentitySurvivesRepositoryReopenAndOrdinarySave",
+      "outcome": "Passed"
+    },
+    {
+      "name": "OldOrOfflineSourcesCannotAcquireCopyAuthorityAndCollectionsDoNotCopy",
+      "outcome": "Passed"
+    },
+    {
+      "name": "ProjectStatus_HasChinesePresentation (Ready,\"准备中\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "AssetStatus_HasChinesePresentation (Ready,\"已就绪\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "UploadQueue_OneFailureDoesNotBlockOtherAssets",
+      "outcome": "Passed"
+    },
+    {
+      "name": "AssetStatus_HasChinesePresentation (Queued,\"等待上传\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "FinalSelection_IgnoresSameNamedJpegAndOnlyMatchesRawExtensions",
+      "outcome": "Passed"
+    },
+    {
+      "name": "ProjectStatus_HasChinesePresentation (ClientConfirmed,\"已完成\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "ProxyJpeg_FailureCleansOnlyOwnedStagingAndPreservesCompetitorFile",
+      "outcome": "Passed"
+    },
+    {
+      "name": "ProjectStatus_HasChinesePresentation (Published,\"待客户选择\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "ClientProjection_HidesPathsCloudIdsAndOperationalState",
+      "outcome": "Passed"
+    }
+  ]
+}

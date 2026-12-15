@@ -1,0 +1,107 @@
+[
+  {
+    "trxSha256": "e8b92c64031cd3fc8e82377dfc9e392dee9408629f3d9330d20a22ee9053f78e",
+    "run": "server-final02",
+    "outcome": "Failed",
+    "observed": "UnauthorizedAccessException during desktop JsonSelectionWorkspaceStore.SaveAsync -> File.Move, importing project sources; cause unresolved. No server failure proven."
+  },
+  {
+    "trxSha256": "0ebbfdef754423253dd63cac7565487f84e770bfb6266b7f3f4a06a00b00bbbe",
+    "run": "server-final03",
+    "outcome": "Passed",
+    "replay": {
+      "scope": "Real HTTP service and desktop component acceptance on private desktop; not native-menu or phone acceptance",
+      "checkoutAtReplay": "894aef8a29b983bef6a182fa30e0b476027dbc85",
+      "productOrTestsDirty": false,
+      "sourceBinding": "Packaged win-x64 894aef8a service with frozen Release WPF tests and same project 100-photo input",
+      "testSha256": "CBB293681EC41DA17182A4427ECBE8C7C3E51A5BC6EB40C66CAC6BFE53F063F5",
+      "serverSha256": "EC95DDA4A61A863A1BD56713311C952847CA4CFF16D1B76D8239CC28089FF604",
+      "trxSha256": "0EBBFDEF754423253DD63CAC7565487F84E770BFB6266B7F3F4A06A00B00BBBE",
+      "result": {
+        "scope": "Real desktop view models, isolated loopback SelectionApi.Server, generated or explicitly supplied fixture photos; no camera/WeChat/native menu claims",
+        "sourceCount": 100,
+        "distinctSourceHashes": 100,
+        "workflowProjectId": "19f29c29-874c-493c-a58f-d8aad74ea2cf",
+        "albumId": "e4882e0d-6380-4257-999c-057cbf875ec5",
+        "firstSelected": 20,
+        "secondSelected": 19,
+        "comments": 3,
+        "confirmations": 2,
+        "persistedNotifications": 1,
+        "sourcesIntact": true,
+        "normalProviderAccessOnly": true,
+        "logicalCollections": 1,
+        "organizedFiles": 20,
+        "duplicateCopySafe": true,
+        "foreignOutputPreserved": true,
+        "offlineRejected": true
+      }
+    }
+  },
+  {
+    "trxSha256": "e8aba54438f3c8eb819c1fb7cccb2af08e4db7287638237fdbf024a0552153c4",
+    "run": "server-final04",
+    "outcome": "Passed",
+    "replay": {
+      "scope": "Real HTTP service and desktop component acceptance on private desktop; not native-menu or phone acceptance",
+      "checkoutAtReplay": "894aef8a29b983bef6a182fa30e0b476027dbc85",
+      "productOrTestsDirty": false,
+      "sourceBinding": "Packaged win-x64 894aef8a service with frozen Release WPF tests and same project 100-photo input",
+      "testSha256": "CBB293681EC41DA17182A4427ECBE8C7C3E51A5BC6EB40C66CAC6BFE53F063F5",
+      "serverSha256": "EC95DDA4A61A863A1BD56713311C952847CA4CFF16D1B76D8239CC28089FF604",
+      "trxSha256": "E8ABA54438F3C8EB819C1FB7CCCB2AF08E4DB7287638237FDBF024A0552153C4",
+      "result": {
+        "scope": "Real desktop view models, isolated loopback SelectionApi.Server, generated or explicitly supplied fixture photos; no camera/WeChat/native menu claims",
+        "sourceCount": 100,
+        "distinctSourceHashes": 100,
+        "workflowProjectId": "19f29c29-874c-493c-a58f-d8aad74ea2cf",
+        "albumId": "e5b055e1-ccd8-4146-a5cf-c90e5b33f1ff",
+        "firstSelected": 20,
+        "secondSelected": 19,
+        "comments": 3,
+        "confirmations": 2,
+        "persistedNotifications": 1,
+        "sourcesIntact": true,
+        "normalProviderAccessOnly": true,
+        "logicalCollections": 1,
+        "organizedFiles": 20,
+        "duplicateCopySafe": true,
+        "foreignOutputPreserved": true,
+        "offlineRejected": true
+      }
+    }
+  },
+  {
+    "trxSha256": "ee54377d66a10030b063f8ff429c16523339f3b797cfd373e36b01abcac7e412",
+    "run": "server-final05",
+    "outcome": "Passed",
+    "replay": {
+      "scope": "Real HTTP service and desktop component acceptance on private desktop; not native-menu or phone acceptance",
+      "checkoutAtReplay": "894aef8a29b983bef6a182fa30e0b476027dbc85",
+      "productOrTestsDirty": false,
+      "sourceBinding": "Packaged win-x64 894aef8a service with frozen Release WPF tests and same project 100-photo input",
+      "testSha256": "CBB293681EC41DA17182A4427ECBE8C7C3E51A5BC6EB40C66CAC6BFE53F063F5",
+      "serverSha256": "EC95DDA4A61A863A1BD56713311C952847CA4CFF16D1B76D8239CC28089FF604",
+      "trxSha256": "EE54377D66A10030B063F8FF429C16523339F3B797CFD373E36B01ABCAC7E412",
+      "result": {
+        "scope": "Real desktop view models, isolated loopback SelectionApi.Server, generated or explicitly supplied fixture photos; no camera/WeChat/native menu claims",
+        "sourceCount": 100,
+        "distinctSourceHashes": 100,
+        "workflowProjectId": "19f29c29-874c-493c-a58f-d8aad74ea2cf",
+        "albumId": "ec33694a-3871-4b05-9643-12a09d800211",
+        "firstSelected": 20,
+        "secondSelected": 19,
+        "comments": 3,
+        "confirmations": 2,
+        "persistedNotifications": 1,
+        "sourcesIntact": true,
+        "normalProviderAccessOnly": true,
+        "logicalCollections": 1,
+        "organizedFiles": 20,
+        "duplicateCopySafe": true,
+        "foreignOutputPreserved": true,
+        "offlineRejected": true
+      }
+    }
+  }
+]

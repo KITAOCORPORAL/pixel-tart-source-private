@@ -1,0 +1,486 @@
+{
+  "source": "311c220b0759be854390d9c27ddaf1a89dfbf982",
+  "sdk": "10.0.401",
+  "solution": "RAWSelectionAssistant.sln",
+  "configuration": "Release",
+  "msbuildSeconds": 17.45,
+  "warnings": 487,
+  "errors": 0,
+  "byWarning": {
+    "CS9113": 2,
+    "MSTEST0032": 2,
+    "MSTEST0037": 440,
+    "MSTEST0025": 2,
+    "CS0067": 2,
+    "CS0649": 9,
+    "MSTEST0044": 8,
+    "MSTEST0040": 18,
+    "MSTEST0017": 4
+  },
+  "solutionLogSha256": "0c736c8bc4fe7ef91bfd0f1e7dff5b56f403a99eb1c896a1b3de7c91c8cbff96",
+  "node": {
+    "passed": 5,
+    "failed": 0,
+    "logSha256": "a61929228bb8ea5cbade8edfb159825decfc1ea994d48fd5bcca5a5a811d3258"
+  },
+  "scope": "Pre-freeze isolation. First invalid-file probe did not raise the expected exception. Second busy WAL probe returned after cancellation. Revised implementation checked with the real busy state and pre-cancelled call. WPF groups overlap.",
+  "preFreeze": [
+    {
+      "run": "connection05-before",
+      "trxSha256": "ea4770af123dcc4a5f7da8f76f3572df40f5e454187ba9acce188780a71b1058",
+      "outcomeCounts": {
+        "Failed": 1
+      },
+      "tests": [
+        {
+          "method": "RejectedLibraryInitializationReleasesItsHandleWithoutWaitingForFinalization",
+          "outcome": "Failed"
+        }
+      ]
+    },
+    {
+      "run": "connection05-before-b",
+      "trxSha256": "c4cf952602bb5c0ff552a14a36c0ae0ed74a7437fcc4c2727f6b739957c189ee",
+      "outcomeCounts": {
+        "Failed": 1
+      },
+      "tests": [
+        {
+          "method": "RejectedLibraryInitializationReleasesItsHandleWithoutWaitingForFinalization",
+          "outcome": "Failed"
+        }
+      ]
+    },
+    {
+      "run": "connection05-after",
+      "trxSha256": "5a87deafd0bd7375ba9cc9d9978a761a2f3fb6aeb830a0df2a4016fd0f985437",
+      "outcomeCounts": {
+        "Passed": 8
+      },
+      "tests": [
+        {
+          "method": "CancellationInterruptsPublicationBackoffWithoutChangingTheOriginal",
+          "outcome": "Passed"
+        },
+        {
+          "method": "PublicationRetriesAfterAReadHandleReleasesItsDeleteDenial",
+          "outcome": "Passed"
+        },
+        {
+          "method": "ExhaustedPublicationRetriesPreserveTheOriginalBytesAndRemoveOnlyOwnStaging",
+          "outcome": "Passed"
+        },
+        {
+          "method": "RejectedLibraryInitializationReleasesItsHandleWithoutWaitingForFinalization",
+          "outcome": "Passed"
+        },
+        {
+          "method": "ExternalDeleteSharingReaderMayBlockButCannotCauseAnUnsafeReplacementFallback",
+          "outcome": "Passed"
+        },
+        {
+          "method": "TwoStoreInstancesConcurrentReadsAndAtomicWritesNeverObservePartialJson",
+          "outcome": "Passed"
+        },
+        {
+          "method": "RealPortableLibraryStopsWholeSelectionOnReplacementOrCancellation",
+          "outcome": "Passed"
+        },
+        {
+          "method": "MembershipRequiresOneCommonProjectOrExplicitVerifiedProject",
+          "outcome": "Passed"
+        }
+      ]
+    },
+    {
+      "run": "connection05-ui-a",
+      "trxSha256": "18cd31bbc9f704604a86d69fbaa0b4fb93b7dd607834cc90709424622fe6b398",
+      "outcomeCounts": {
+        "Passed": 52
+      },
+      "tests": [
+        {
+          "method": "ScopeNavigationPrunesGhostSelectionAndRefreshesSelectedMetadata",
+          "outcome": "Passed"
+        },
+        {
+          "method": "EmbeddedPageImportsReferenceWithoutChangingSourceAndPopulatesGridCollection",
+          "outcome": "Passed"
+        },
+        {
+          "method": "BackfillRunsOffDispatcherAndCannotResetNewPagesOrSelection",
+          "outcome": "Passed"
+        },
+        {
+          "method": "OffPageSelectionIsRetainedOnlyWhenItMatchesTheWholeQuery",
+          "outcome": "Passed"
+        },
+        {
+          "method": "WorkspaceKeepsTheCollectionUsableAcrossRequiredDisplayScales (1920,1080,1)",
+          "outcome": "Passed"
+        },
+        {
+          "method": "RatingAndColorPersistAcrossPageRestartAndDriveCanonicalQuery",
+          "outcome": "Passed"
+        },
+        {
+          "method": "NormalScopeBindingPublishesOnceAndCancelsPendingTextDebounce",
+          "outcome": "Passed"
+        },
+        {
+          "method": "MaximumPersistedPaneWidthsAndPinnedNarrowLayoutKeepTheCollectionInsideTheWorkspace",
+          "outcome": "Passed"
+        },
+        {
+          "method": "ReopenRestoresValidScopeAndNormalizesInvalidScope (1)",
+          "outcome": "Passed"
+        },
+        {
+          "method": "CommittedTetherImportRefreshesOnlyTheAffectedLibraryAndCoalescesWhileHidden",
+          "outcome": "Passed"
+        },
+        {
+          "method": "EmbeddedCommandsRefreshAfterAssetLoadAndVisualAnalysis",
+          "outcome": "Passed"
+        },
+        {
+          "method": "WorkspaceKeepsTheCollectionUsableAcrossRequiredDisplayScales (1366,768,1.25)",
+          "outcome": "Passed"
+        },
+        {
+          "method": "GalleryOpensCurrentPhotoAndExactSelectionWithSavedVersionAndNoCrossProjectLeak",
+          "outcome": "Passed"
+        },
+        {
+          "method": "ReopenRestoresValidScopeAndNormalizesInvalidScope (999)",
+          "outcome": "Passed"
+        },
+        {
+          "method": "InspectorAndPickersExposeCurrentRelationProductFlow",
+          "outcome": "Passed"
+        },
+        {
+          "method": "WorkspaceKeepsTheCollectionUsableAcrossRequiredDisplayScales (2560,1440,1.75)",
+          "outcome": "Passed"
+        },
+        {
+          "method": "ToolbarPopupsSeparateRatingColorAndToggleMutually",
+          "outcome": "Passed"
+        },
+        {
+          "method": "ProjectBookingAndClientPersistAcrossRestartAndBookingOpensInCalendar",
+          "outcome": "Passed"
+        },
+        {
+          "method": "ObsoleteDimensionScanCannotReplaceANewFilter",
+          "outcome": "Passed"
+        },
+        {
+          "method": "PersistedSingleAssetSelectionRestoresAndInvalidAssetFallsBackToNoSelection",
+          "outcome": "Passed"
+        },
+        {
+          "method": "WorkspaceKeepsTheCollectionUsableAcrossRequiredDisplayScales (1366,768,1)",
+          "outcome": "Passed"
+        },
+        {
+          "method": "WorkspaceKeepsTheCollectionUsableAcrossRequiredDisplayScales (2560,1440,1.5)",
+          "outcome": "Passed"
+        },
+        {
+          "method": "WorkspaceKeepsTheCollectionUsableAcrossRequiredDisplayScales (1920,1080,1.5)",
+          "outcome": "Passed"
+        },
+        {
+          "method": "WorkspaceKeepsTheCollectionUsableAcrossRequiredDisplayScales (2560,1440,1.25)",
+          "outcome": "Passed"
+        },
+        {
+          "method": "ContextualInspectorPersistsAnnotationsAndNeverUsesFirstPhotoForMultipleSelection",
+          "outcome": "Passed"
+        },
+        {
+          "method": "RealQuickPreviewLoadsHighQualityAndClosesOnDismiss",
+          "outcome": "Passed"
+        },
+        {
+          "method": "WorkspaceShowsLoadingThenFirstEmptyAndExplicitInitializationErrorStates",
+          "outcome": "Passed"
+        },
+        {
+          "method": "WorkspaceLayoutRestoresClampsCollapsesAndRespondsToNarrowWidth",
+          "outcome": "Passed"
+        },
+        {
+          "method": "SwitchingSingleSelectionClearsOldInspectorAndPublishesOnlyTheNewAsset",
+          "outcome": "Passed"
+        },
+        {
+          "method": "WorkspaceKeepsTheCollectionUsableAcrossRequiredDisplayScales (1366,768,1.75)",
+          "outcome": "Passed"
+        },
+        {
+          "method": "EmptyVisualResultClearConditionsReturnsToTheNormalCollection",
+          "outcome": "Passed"
+        },
+        {
+          "method": "CompletedDimensionScanRefreshesAnUnchangedFirstPageOnce",
+          "outcome": "Passed"
+        },
+        {
+          "method": "WorkspaceKeepsTheCollectionUsableAcrossRequiredDisplayScales (1920,1080,1.75)",
+          "outcome": "Passed"
+        },
+        {
+          "method": "RapidScopeChangesCancelOldQueriesBeforePublishingTheLatestResult",
+          "outcome": "Passed"
+        },
+        {
+          "method": "LocalPixelProviderExecutesDeterministicPixelFixture",
+          "outcome": "Passed"
+        },
+        {
+          "method": "WorkspaceKeepsTheCollectionUsableAcrossRequiredDisplayScales (2560,1440,1)",
+          "outcome": "Passed"
+        },
+        {
+          "method": "AcceptanceWorkspaceControlsAreReachableInNaturalForwardAndReverseTabOrderWithoutChangingState",
+          "outcome": "Passed"
+        },
+        {
+          "method": "RecoverableErrorRetryIsReachableByForwardKeyboardTraversalWithoutStartingAttemptTwo",
+          "outcome": "Passed"
+        },
+        {
+          "method": "BackfillReportsEachMissingSourceOnceAndDoesNotInventDimensions",
+          "outcome": "Passed"
+        },
+        {
+          "method": "IconComposedToolbarButtonsRealizeAfterInitializationAndOpenMenus",
+          "outcome": "Passed"
+        },
+        {
+          "method": "SmartFolderDraftGuardCancelsDiscardsAndSavesBeforePopupTransition",
+          "outcome": "Passed"
+        },
+        {
+          "method": "InspirationCollectionProjectUsesPickerAndPersistsSelectionAndRemoval",
+          "outcome": "Passed"
+        },
+        {
+          "method": "RealSplitterDragKeepsSideWidthBindingsAndCollapseRestoresTheDraggedWidths",
+          "outcome": "Passed"
+        },
+        {
+          "method": "InspectorUsesLinkedIdsAfterRenameAndClearsPriorClientWhenSwitchingPhotos",
+          "outcome": "Passed"
+        },
+        {
+          "method": "WorkspaceKeepsTheCollectionUsableAcrossRequiredDisplayScales (1920,1080,1.25)",
+          "outcome": "Passed"
+        },
+        {
+          "method": "InspirationUiConnectsGalleryTrayAndCollectionDragDrop",
+          "outcome": "Passed"
+        },
+        {
+          "method": "CloseWaitsForBackfillAndRejectsLateRefresh",
+          "outcome": "Passed"
+        },
+        {
+          "method": "ReopenRestoresValidScopeAndNormalizesInvalidScope (0)",
+          "outcome": "Passed"
+        },
+        {
+          "method": "EmbeddedPageExposesForegroundAndDiagnosticsAutomationSeamsWithoutStandaloneProcess",
+          "outcome": "Passed"
+        },
+        {
+          "method": "ImportDimensionsReachRepositoryQueryInspectorAndBackfill",
+          "outcome": "Passed"
+        },
+        {
+          "method": "WorkspaceKeepsTheCollectionUsableAcrossRequiredDisplayScales (1366,768,1.5)",
+          "outcome": "Passed"
+        },
+        {
+          "method": "ContextMenuGroupsLowFrequencyActionsAndHasNoPermanentDelete",
+          "outcome": "Passed"
+        }
+      ]
+    },
+    {
+      "run": "connection05-ui-b",
+      "trxSha256": "f4235773d07b262d175ab31b527f3050b86cc798ace2da739101248613239b76",
+      "outcomeCounts": {
+        "Passed": 41
+      },
+      "tests": [
+        {
+          "method": "InspirationUiConnectsGalleryTrayAndCollectionDragDrop",
+          "outcome": "Passed"
+        },
+        {
+          "method": "RuntimePageCreatesAllP3UserControlsWithSharedViewModel",
+          "outcome": "Passed"
+        },
+        {
+          "method": "InspectorAndPickersExposeCurrentRelationProductFlow",
+          "outcome": "Passed"
+        },
+        {
+          "method": "InspectorUsesLinkedIdsAfterRenameAndClearsPriorClientWhenSwitchingPhotos",
+          "outcome": "Passed"
+        },
+        {
+          "method": "NestedRuleViewRoundTripsAndClearUnlockedPreservesOnlyLockedRules",
+          "outcome": "Passed"
+        },
+        {
+          "method": "SubmittedSearchCancelsPendingSuggestionsAndKeepsThemClosed",
+          "outcome": "Passed"
+        },
+        {
+          "method": "TagManagerRefreshPreservesTheSelectedGroupForConsecutiveTagCreates",
+          "outcome": "Passed"
+        },
+        {
+          "method": "EveryP3InteractiveControlHasAnExplicitDarkStyleAndAccessibleIdentity",
+          "outcome": "Passed"
+        },
+        {
+          "method": "ExportRegistersDistinctDerivativesAndDeliversOnlyVerifiedOutputs",
+          "outcome": "Passed"
+        },
+        {
+          "method": "ComposerAndEditorSaveFailuresKeepRetryableContentAndRetrySuccessfully",
+          "outcome": "Passed"
+        },
+        {
+          "method": "RealSplitterDragKeepsSideWidthBindingsAndCollapseRestoresTheDraggedWidths",
+          "outcome": "Passed"
+        },
+        {
+          "method": "ContextMenuGroupsLowFrequencyActionsAndHasNoPermanentDelete",
+          "outcome": "Passed"
+        },
+        {
+          "method": "TagManagerButtonsRefreshWhenReadinessAndSelectionsChange",
+          "outcome": "Passed"
+        },
+        {
+          "method": "FolderAndTagReferenceEditorsRoundTripMultipleStableIdsAsTypedChips",
+          "outcome": "Passed"
+        },
+        {
+          "method": "DisposeClosesP3GateDrainsTrackedWorkAndOnlyThenDisposesRepository",
+          "outcome": "Passed"
+        },
+        {
+          "method": "PageBatchApplyCompletionSurvivesDeferredGridSelectionReconciliation",
+          "outcome": "Passed"
+        },
+        {
+          "method": "P3DarkRolesMeetTextContrastAndExposeFocusPressedDisabledStates",
+          "outcome": "Passed"
+        },
+        {
+          "method": "RuleTemplateUsesTypedEditorsAndRejectsNewFreeTextReferences",
+          "outcome": "Passed"
+        },
+        {
+          "method": "SavingCurrentFilterPreservesAllAssetsRegexAndCurrentEffectiveSystemSort",
+          "outcome": "Passed"
+        },
+        {
+          "method": "SearchSuggestionsAreViewportBoundedAndScrollable",
+          "outcome": "Passed"
+        },
+        {
+          "method": "TagManagerAndSelectionSourcesExposeRaceSafeMultiSourceAndArchivedSemantics",
+          "outcome": "Passed"
+        },
+        {
+          "method": "ExpandedTagManagerKeepsBrowserWorkspaceInsideSmallViewport",
+          "outcome": "Passed"
+        },
+        {
+          "method": "BulkCardReplacementPublishesOneResetNotification",
+          "outcome": "Passed"
+        },
+        {
+          "method": "BatchApplyPublishesSuccessOnlyAfterUiRefreshCompletes",
+          "outcome": "Passed"
+        },
+        {
+          "method": "QueryNodeRoundTripsCaseSensitivityAndUsesTheCoreOperatorMatrix",
+          "outcome": "Passed"
+        },
+        {
+          "method": "PageMountsThreeP3ControlsWithoutCreatingAnotherAssetGrid",
+          "outcome": "Passed"
+        },
+        {
+          "method": "BrowserToolbarDoesNotConsumeVerticalSpaceInExactFormalViewports",
+          "outcome": "Passed"
+        },
+        {
+          "method": "ComposerSaveThenEditorNoOpSaveAndRestartKeepsJsonHashAndResults",
+          "outcome": "Passed"
+        },
+        {
+          "method": "InspirationCollectionProjectUsesPickerAndPersistsSelectionAndRemoval",
+          "outcome": "Passed"
+        },
+        {
+          "method": "QueryNodeAutomationIdsAreStableAcrossRebuildsAndScopedPerEditor",
+          "outcome": "Passed"
+        },
+        {
+          "method": "InactiveTemporaryVisualExitDoesNotConsumeTheNarrowFourViewViewport",
+          "outcome": "Passed"
+        },
+        {
+          "method": "RearmedSearchDebounceIgnoresQueuedTickFromPriorTimer",
+          "outcome": "Passed"
+        },
+        {
+          "method": "SmartFolderEditorNoOpSavePreservesCompleteDocumentJsonHashAndResultsAcrossRestart",
+          "outcome": "Passed"
+        },
+        {
+          "method": "SavingCurrentFolderScopeMaterializesStableSourceRuleAndSameResults",
+          "outcome": "Passed"
+        },
+        {
+          "method": "ImeSeamDefersSearchDocumentUntilCompositionCompletesAndScopePersists",
+          "outcome": "Passed"
+        },
+        {
+          "method": "ProjectBookingAndClientPersistAcrossRestartAndBookingOpensInCalendar",
+          "outcome": "Passed"
+        },
+        {
+          "method": "CurrentSmartFolderKeepsLiveComposerDocumentAndArchiveRuleExpandsCandidatePool",
+          "outcome": "Passed"
+        },
+        {
+          "method": "PageConcurrentDisposeCallersAwaitTheSameViewModelCleanup",
+          "outcome": "Passed"
+        },
+        {
+          "method": "ClearUnlockedAndClearAllAlsoRemoveVisibleSearchText",
+          "outcome": "Passed"
+        },
+        {
+          "method": "BatchApplyCompletesAgainstRealRepositoryAndSameSelectionResyncPreservesStableUiState",
+          "outcome": "Passed"
+        },
+        {
+          "method": "ThemeImportBrowseAndResolutionMatrix",
+          "outcome": "Passed"
+        }
+      ]
+    }
+  ]
+}

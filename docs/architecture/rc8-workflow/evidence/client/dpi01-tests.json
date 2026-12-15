@@ -1,0 +1,375 @@
+{
+  "sourceCommit": "fa2c68c5842abdeaf9f9434e259c555b4e363504",
+  "scope": "First frozen RC8 106-image contract run; independent of ordinary package UI",
+  "total": 91,
+  "passed": 91,
+  "failed": 0,
+  "notExecuted": 0,
+  "trxSHA256": "ed06e96c80ecfd4a629e9400e151348cdc188e0d3e283d26a0031f49add2b9c7",
+  "rows": [
+    {
+      "name": "MiniCalendarBadge_UsesLogicalSizeWithoutScalingOrClipping (150)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "Rc3EvidenceManifest_ReservesApprovedLogicalViewport (\"Tether_CompactToolbar.png\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "BookingEditor_SupportedDpiUsesStableLogicalGeometry (175)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "DpiScreenshotsAndMetadataAreCompleteAndByteValid",
+      "outcome": "Passed"
+    },
+    {
+      "name": "BookingEditor_SupportedDpiUsesStableLogicalGeometry (200)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "Rc3EvidenceManifest_ReservesApprovedLogicalViewport (\"Workbench_1280.png\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TetherView_HasKeyboardReachableNamedActions",
+      "outcome": "Passed"
+    },
+    {
+      "name": "StageDViews_HaveScrollOrBoundedNotificationSurfaces",
+      "outcome": "Passed"
+    },
+    {
+      "name": "StageC_DeclaresAllRequiredLogicalDpiScales (200)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TetherView_IsIncludedInEveryApprovedLogicalDpiGate (200,\"720, 480\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "CurrentProducerUsesRealApplicationDarkThemeAndProcessIsolation",
+      "outcome": "Passed"
+    },
+    {
+      "name": "Rc3EvidenceManifest_ReservesApprovedLogicalViewport (\"LightTheme.png\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "EveryRequiredProductStatePassesAtAllFourDpis (\"AssetRecentLibraries\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "HistoricalReleaseEvidenceIsNotPartOfTheCurrentProductGate",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TetherView_DoesNotRequireScreenshotOrWindowsScaleSwitching",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TetherView_UsesRecyclingVirtualizedScrollableAssetList",
+      "outcome": "Passed"
+    },
+    {
+      "name": "BookingEditor_SupportedDpiUsesStableLogicalGeometry (150)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "StageC_UsesSharedDarkLightAndHighContrastThemes (\"Theme.Light.xaml\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "EveryRequiredProductStatePassesAtAllFourDpis (\"AssetInspirationCollection\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "ApprovedLogicalDpi_IsAnAutomatedHardGate (200)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "ClientMonitor_HighContrastKeepsTextLabels",
+      "outcome": "Passed"
+    },
+    {
+      "name": "StarsColorsAndNotesRemainThemeAwareAndComplete",
+      "outcome": "Passed"
+    },
+    {
+      "name": "StageC_UsesSharedDarkLightAndHighContrastThemes (\"Theme.HighContrast.xaml\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "ClientMonitor_FourKAnd1080pHaveIndependentBounds",
+      "outcome": "Passed"
+    },
+    {
+      "name": "Compact1280_UsesExistingInspectorDrawer",
+      "outcome": "Passed"
+    },
+    {
+      "name": "Rc3EvidenceManifest_ReservesApprovedLogicalViewport (\"DatePicker_Dark.png\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "Rc3EvidenceManifest_ReservesApprovedLogicalViewport (\"HighContrast.png\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "FullCalendar_BadgeAndLockRemainLogicalSized (200)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IsolatedSyntheticSourceImagesRemainByteIdentical",
+      "outcome": "Passed"
+    },
+    {
+      "name": "EachCurrentDpiHasEightPassingProductStates (150)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "StageDViews_UseLogicalUnitsAndThemeResources",
+      "outcome": "Passed"
+    },
+    {
+      "name": "Rc3EvidenceManifest_ReservesApprovedLogicalViewport (\"Calendar_150Dpi.png\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "Toolbox_PinKeepsAccessibleHitTargetAtDpi (200)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "Toolbox_PinKeepsAccessibleHitTargetAtDpi (150)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "EveryRequiredProductStatePassesAtAllFourDpis (\"AssetLibraryGrid\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "FullCalendar_BadgeAndLockRemainLogicalSized (150)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "Rc3EvidenceManifest_ReservesApprovedLogicalViewport (\"DatePicker_HighContrast.png\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "ClientMonitor_MixedDpiScalesBounds (100)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "EveryRequiredProductStatePassesAtAllFourDpis (\"MainWindow\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "ClientMonitor_XamlUsesStretchUniformAndNoFixedImageSize",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TetherView_IsIncludedInEveryApprovedLogicalDpiGate (150,\"854, 534\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "ApprovedLogicalDpi_IsAnAutomatedHardGate (150)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "CurrentEvidenceCaptureSetMatchesTheCurrentProducerContract",
+      "outcome": "Passed"
+    },
+    {
+      "name": "ClientMonitor_MixedDpiScalesBounds (175)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "PhysicalDpiManualTesting_RemainsAnAllowedKnownLimitation",
+      "outcome": "Passed"
+    },
+    {
+      "name": "WeatherPanels_AreIncludedInEveryLogicalDpiGate (200)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "Rc3ViewsUseDynamicResourcesForDpiAndThemeScaling",
+      "outcome": "Passed"
+    },
+    {
+      "name": "ColorControls_HaveKeyboardAccessibleNames",
+      "outcome": "Passed"
+    },
+    {
+      "name": "ApprovedLogicalDpi_IsAnAutomatedHardGate (125)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "PerMonitorV2AwarenessRemainsEnabled",
+      "outcome": "Passed"
+    },
+    {
+      "name": "ClientMonitor_MixedDpiScalesBounds (150)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "EveryRequiredProductStatePassesAtAllFourDpis (\"CalendarBookingAssets\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "Rc3EvidenceManifest_ReservesApprovedLogicalViewport (\"Calendar_200Dpi.png\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "Rc3EvidenceManifest_ReservesApprovedLogicalViewport (\"Finance_Dashboard.png\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TaskCenter_RetainsMinimumUsableHeightAcrossWindowHeights (768)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "ClientWindowManualBoundsAccountForDpi",
+      "outcome": "Passed"
+    },
+    {
+      "name": "Inspector_IsScrollableAndHistogramHasStableLogicalHeight",
+      "outcome": "Passed"
+    },
+    {
+      "name": "EachCurrentDpiHasEightPassingProductStates (125)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "Rc3EvidenceManifest_ReservesApprovedLogicalViewport (\"Documents_Images.png\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "Compact1280_CollapsesInspectorAndKeepsCentralMinimum",
+      "outcome": "Passed"
+    },
+    {
+      "name": "BookingEditor_SupportedDpiUsesStableLogicalGeometry (125)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "StageC_DeclaresAllRequiredLogicalDpiScales (100)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TetherView_IsIncludedInEveryApprovedLogicalDpiGate (125,\"1024, 640\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "EveryRequiredProductStatePassesAtAllFourDpis (\"AssetViewer\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "WeatherPanels_AreIncludedInEveryLogicalDpiGate (125)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "EachCurrentDpiHasEightPassingProductStates (100)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "StageC_DeclaresAllRequiredLogicalDpiScales (150)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MiniCalendarBadge_UsesLogicalSizeWithoutScalingOrClipping (200)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MainWorkbench_PreservesResponsiveTaskCenterAndScheduleRows",
+      "outcome": "Passed"
+    },
+    {
+      "name": "ColorControls_UseThemeResourcesNotSystemWhite",
+      "outcome": "Passed"
+    },
+    {
+      "name": "ClientMonitor_PortraitLayoutRemainsPositive",
+      "outcome": "Passed"
+    },
+    {
+      "name": "WeatherPanels_UseDynamicThemesHighContrastResourcesAndAccessibilityNames",
+      "outcome": "Passed"
+    },
+    {
+      "name": "StageC_UsesSharedDarkLightAndHighContrastThemes (\"Theme.Dark.xaml\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "ClientMonitor_MixedDpiScalesBounds (200)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "EachCurrentDpiHasEightPassingProductStates (200)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "StageC_HasRequiredAutomationNamesAndHelpText",
+      "outcome": "Passed"
+    },
+    {
+      "name": "StageC_ReleaseSafetyStillUsesWinExeNoneProviderAndNoLocalhost",
+      "outcome": "Passed"
+    },
+    {
+      "name": "BookingEditor_SupportedDpiUsesStableLogicalGeometry (100)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "EveryRequiredProductStatePassesAtAllFourDpis (\"AssetFilter\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "Full1600Workspace_UsesRecommendedColumnBounds",
+      "outcome": "Passed"
+    },
+    {
+      "name": "StageC_DeclaresAllRequiredLogicalDpiScales (125)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TaskCenter_RetainsMinimumUsableHeightAcrossWindowHeights (1080)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "FullscreenExitAndKeyboardFocusPathsAreVisible",
+      "outcome": "Passed"
+    },
+    {
+      "name": "Rc3EvidenceManifest_ReservesApprovedLogicalViewport (\"Documents_Pdf.png\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "EveryRequiredProductStatePassesAtAllFourDpis (\"AssetContextMenu\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TetherView_UsesLogicalUnitsAndNoManualDpiTransform",
+      "outcome": "Passed"
+    },
+    {
+      "name": "WeatherPanels_AreIncludedInEveryLogicalDpiGate (150)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "Rc3EvidenceManifest_ReservesApprovedLogicalViewport (\"DatePicker_Light.png\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TaskCenter_RetainsMinimumUsableHeightAcrossWindowHeights (900)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "ClientMonitor_MixedDpiScalesBounds (125)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "StageC_DeclaresAllRequiredLogicalDpiScales (175)",
+      "outcome": "Passed"
+    }
+  ]
+}

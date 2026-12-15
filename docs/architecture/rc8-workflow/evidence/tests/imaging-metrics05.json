@@ -1,0 +1,93 @@
+{
+  "sourceCommit": "311c220b0759be854390d9c27ddaf1a89dfbf982",
+  "scope": "Supplemental isolated RC8 planning canvas and fixed image tests. Concurrent load, not a browsing benchmark.",
+  "capture": {
+    "elapsedMs": 619.1809,
+    "baseWs": 134295552,
+    "peakWs": 224776192,
+    "wsDelta": 90480640,
+    "basePrivate": 49377280,
+    "peakPrivate": 174051328,
+    "privateDelta": 124674048,
+    "snapshots": 1,
+    "scope": "authorized photographic derivatives, no private pixels in Git; 5ms process sample; work budget != whole process cap"
+  },
+  "cache": {
+    "SourceDecodes": 3,
+    "NativeJpegDecodes": 3,
+    "CacheHits": 2,
+    "PeakCacheBytes": 20185344,
+    "RetainedCacheBytes": 0,
+    "LargestDecodedWidth": 1752,
+    "LargestDecodedHeight": 1168,
+    "Contract": "CanvasJpegNative1024.ArtboardCenters.v3"
+  },
+  "cancel": {
+    "requestMs": 24.5015,
+    "retirementMs": 58.8709,
+    "metrics": {
+      "SourceDecodes": 1,
+      "NativeJpegDecodes": 1,
+      "CacheHits": 14,
+      "PeakCacheBytes": 6000000,
+      "RetainedCacheBytes": 0,
+      "LargestDecodedWidth": 1500,
+      "LargestDecodedHeight": 1000,
+      "Contract": "CanvasJpegNative1024.ArtboardCenters.v3"
+    },
+    "scope": "request posted while actual worker active; WIC substage unknown, no native preemption claim"
+  },
+  "stages": [
+    {
+      "orientation": 1,
+      "sourceWidth": 6000,
+      "sourceHeight": 4000,
+      "orientedWidth": 1500,
+      "orientedHeight": 1000,
+      "profileCount": 1
+    },
+    {
+      "orientation": 6,
+      "sourceWidth": 7008,
+      "sourceHeight": 4672,
+      "orientedWidth": 1168,
+      "orientedHeight": 1752,
+      "profileCount": 1
+    },
+    {
+      "orientation": 8,
+      "sourceWidth": 6000,
+      "sourceHeight": 4000,
+      "orientedWidth": 1000,
+      "orientedHeight": 1500,
+      "profileCount": 1
+    }
+  ],
+  "fixedAb": {
+    "sourceHash": "007F405488C1BE6286EB6B75B9531484BF607CCECEA3DF7813F7C90797085C27",
+    "preview": "D765934399AD8A062DEFCF84FEA879BFCE66D6A9E3AE767F08FCAC56BCE1BD0C",
+    "records": [
+      {
+        "format": "Png",
+        "PixelWidth": 107,
+        "PixelHeight": 130,
+        "pixelHash": "782368324797647C0DBF96C27845065E023FA494EF8A74F5991AF46A9A5CD877",
+        "fileHash": "4476658E7CE123582844D6B160C205E117236C0F2AEC3C11E8EAAA6570FE106C"
+      },
+      {
+        "format": "Tiff",
+        "PixelWidth": 107,
+        "PixelHeight": 130,
+        "pixelHash": "782368324797647C0DBF96C27845065E023FA494EF8A74F5991AF46A9A5CD877",
+        "fileHash": "ED56E096276FB4D780DDD7A73186C86B23C6CA3C276159944D711D535AB9D25B"
+      },
+      {
+        "format": "Jpeg",
+        "PixelWidth": 107,
+        "PixelHeight": 130,
+        "pixelHash": "F9A82F246E5E03E7C03C5CEACE7D0884FD7475DAA63D4F9E966955317AA9A144",
+        "fileHash": "F5038F0A1BFE8A08A5F368D782D08B3381BF7BB1A27DCD41053B59078CD42329"
+      }
+    ]
+  }
+}

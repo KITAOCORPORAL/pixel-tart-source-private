@@ -1,0 +1,39 @@
+{
+  "sourceCommit": "fa2c68c5842abdeaf9f9434e259c555b4e363504",
+  "scope": "Final first RC8 ordinary self-contained components on home RTX5060Ti, concurrent development/verification load; functional execution and numerical consistency. Not exclusive throughput or monitor timing.",
+  "rows": [
+    {
+      "edge": 320,
+      "cpuMs": 11.6981,
+      "gpuMs": 6.2216,
+      "classificationMs": 2.1935,
+      "uploadMs": 2.4578,
+      "computeMs": 0.2402,
+      "readbackMs": 0.5947,
+      "cpuThroughBitmapMs": 23.567950000000003,
+      "autoThroughBitmapMs": 18.13785
+    },
+    {
+      "edge": 800,
+      "cpuMs": 74.3883,
+      "gpuMs": 27.792,
+      "classificationMs": 8.7593,
+      "uploadMs": 9.6875,
+      "computeMs": 0.9898,
+      "readbackMs": 2.6895,
+      "cpuThroughBitmapMs": 78.71799999999999,
+      "autoThroughBitmapMs": 35.2058
+    },
+    {
+      "edge": 1600,
+      "cpuMs": 271.3653,
+      "gpuMs": 77.8298,
+      "classificationMs": 20.0645,
+      "uploadMs": 28.5217,
+      "computeMs": 2.4754,
+      "readbackMs": 9.2491,
+      "cpuThroughBitmapMs": 294.2962,
+      "autoThroughBitmapMs": 99.74655000000001
+    }
+  ]
+}
