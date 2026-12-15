@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using RAWSelectionAssistant.Core.Services.Color.ControlledIcc;
 using System.IO;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
@@ -76,10 +77,31 @@ public static class StudioQuickExport
                 {
                     var rgba = new FormatConvertedBitmap(frame, PixelFormats.Rgba64, null, 0);
                     var original = new ushort[frame.PixelWidth * frame.PixelHeight * 4]; rgba.CopyPixels(original, frame.PixelWidth*8, 0);
-                    var rgbInput = new FormatConvertedBitmap(frame, PixelFormats.Rgb48, null, 0);
-                    var converted = new ColorConvertedBitmap(rgbInput, frame.ColorContexts[0], srgb, PixelFormats.Rgb48);
-                    var rgb = new ushort[frame.PixelWidth * frame.PixelHeight * 3]; converted.CopyPixels(rgb, frame.PixelWidth*6, 0);
-                    for(var pixel=0;pixel<rgb.Length/3;pixel++) for(var c=0;c<3;c++) original[pixel*4+c]=rgb[pixel*3+c];
+                    try
+                    {
+                        var rgbInput = new FormatConvertedBitmap(frame, PixelFormats.Rgb48, null, 0);
+                        var converted = new ColorConvertedBitmap(rgbInput, frame.ColorContexts[0], srgb, PixelFormats.Rgb48);
+                        var rgb = new ushort[frame.PixelWidth * frame.PixelHeight * 3]; converted.CopyPixels(rgb, frame.PixelWidth*6, 0);
+                        for(var pixel=0;pixel<rgb.Length/3;pixel++) for(var c=0;c<3;c++) original[pixel*4+c]=rgb[pixel*3+c];
+                    }
+                    catch (Exception ex) when (frame.ColorContexts.Count==1 &&
+                        (ex is NotSupportedException || ex.HResult==unchecked((int)0x88982F80)))
+                    {
+                        // Some Windows codecs refuse RGB48 even for valid, matrix based RGB profiles.
+                        // Use the very same source/destination profiles. The 16-bit alpha never enters LCMS.
+                        using var cms=new LcmsRgbEngine();
+                        using var transform=cms.CreateTransform(RgbIccIdentityV1.FromBytes(sourceBytes.ToArray(),"Embedded RGB ICC"),
+                            RgbIccIdentityV1.FromBytes(targetBytes.ToArray(),"Windows sRGB"));
+                        var row=new float[frame.PixelWidth*3];
+                        for(int y=0;y<frame.PixelHeight;y++)
+                        {
+                            int offset=y*frame.PixelWidth*4;
+                            for(int x=0;x<frame.PixelWidth;x++) for(int c=0;c<3;c++) row[3*x+c]=original[offset+4*x+c]/65535f;
+                            var converted=transform.Convert(row);
+                            for(int x=0;x<frame.PixelWidth;x++) for(int c=0;c<3;c++)
+                                original[offset+4*x+c]=(ushort)Math.Clamp(Math.Round(converted[3*x+c]*65535),0,65535);
+                        }
+                    }
                     result=BitmapSource.Create(frame.PixelWidth,frame.PixelHeight,frame.DpiX,frame.DpiY,PixelFormats.Rgba64,null,original,frame.PixelWidth*8);
                 }
                 else result = new ColorConvertedBitmap(frame,frame.ColorContexts[0],srgb,PixelFormats.Bgra32);
