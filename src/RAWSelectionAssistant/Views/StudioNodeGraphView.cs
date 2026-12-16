@@ -8,13 +8,14 @@ using RAWSelectionAssistant.ViewModels;
 namespace RAWSelectionAssistant.Views;
 
 /// <summary>Production graph surface; edges are the persisted renderer route, never decorative list connectors.</summary>
-public sealed class StudioNodeGraphView:FrameworkElement
+public sealed partial class StudioNodeGraphView:FrameworkElement
 {
     private readonly TetherReferenceModeViewModel editor;
     private Point pan=new(8,12),start,initial,screen;private double zoom=1;
     private Guid? moving,wire;private bool panning,moved,wireFromOutput;private TextBox? rename;
     private StudioNodeGraph before=null!;
     public event Action? LayoutChanged;
+    public event Action<Guid?>? NodePreviewRequested;
     public Func<Guid,ImageSource?>? Thumbnail{get;set;}
     public Func<Guid,ImageSource?>? MaskThumbnail{get;set;}
     public Func<DevelopedStageProjection?>? DevelopedStage{get;set;}
@@ -29,10 +30,10 @@ public sealed class StudioNodeGraphView:FrameworkElement
     public StudioNodeGraphView(TetherReferenceModeViewModel value)
     {
         editor=value;Focusable=true;ClipToBounds=true;MinHeight=24;
-        ToolTip="拖动空白平移 · 滚轮缩放 · 端口拖线 · 拖到连线上串行插入 · F2重命名";
-        System.ComponentModel.PropertyChangedEventManager.AddHandler(editor,(_,e)=>{if(e.PropertyName is nameof(editor.AdjustmentStack) or nameof(editor.SelectedAdjustmentNode))InvalidateVisual();},string.Empty);
+        ToolTip="Ctrl+单击多选 · Shift+拖空白框选 · 中键/空白平移 · 滚轮缩放 · Ctrl+C/V复制粘贴子图 · Del删除";
+        System.ComponentModel.PropertyChangedEventManager.AddHandler(editor,(_,e)=>{if(e.PropertyName is nameof(editor.AdjustmentStack) or nameof(editor.SelectedAdjustmentNode)){PruneSelection();InvalidateVisual();}},string.Empty);
         MouseDown+=Down;MouseMove+=Move;MouseUp+=Up;MouseWheel+=Wheel;KeyDown+=Keys;
-        LostMouseCapture+=(_,_)=>{moving=null;wire=null;panning=false;InvalidateVisual();};
+        LostMouseCapture+=(_,_)=>{moving=null;wire=null;panning=false;boxSelecting=false;dragGraph=null;InvalidateVisual();};
     }
     public void Restore(Point p,double z)
     {
@@ -83,7 +84,7 @@ public sealed class StudioNodeGraphView:FrameworkElement
         int index=0;
         foreach(var p in graph.Positions)
         {
-            var n=editor.AdjustmentNodes.FirstOrDefault(n=>n.Id==p.NodeId);bool selected=editor.SelectedAdjustmentNode?.Id==p.NodeId;
+            var n=editor.AdjustmentNodes.FirstOrDefault(n=>n.Id==p.NodeId);bool selected=selectedIds.Contains(p.NodeId)||editor.SelectedAdjustmentNode?.Id==p.NodeId;
             d.PushOpacity(n?.Enabled==false?.45:1);d.DrawRoundedRectangle(Color("#25272A"),new Pen(selected?Brushes.White:Color("#6E9B91"),selected?2:1),new Rect(p.X,p.Y,132,88),3,3);
             string[] labelColors=["#6E9B91","#9CC4BA","#4A766C","#B5D3CC","#3E5F58","#7FA89F"];
             d.DrawRectangle(Color(labelColors[n?.GraphLabel??0]),null,new Rect(p.X+1,p.Y+1,130,3));
@@ -107,6 +108,7 @@ public sealed class StudioNodeGraphView:FrameworkElement
             if(p.NodeId!=StudioNodeGraph.Output)d.DrawEllipse(Color("#9CC4BA"),new Pen(Color("#17171A"),1),Port(p,true),4,4);
             d.Pop();
         }
+        if(boxSelecting)d.DrawRectangle(new SolidColorBrush(System.Windows.Media.Color.FromArgb(35,156,196,186)),new Pen(Color("#9CC4BA"),1/zoom),new Rect(World(start),World(screen)));
         if(stageError is not null)Text(d,stageError,new(8,8),11,Brushes.OrangeRed);
         d.Pop();
     }
@@ -137,15 +139,16 @@ public sealed class StudioNodeGraphView:FrameworkElement
     private void Down(object sender,MouseButtonEventArgs e)
     {
         Focus();var w=World(e.GetPosition(this));if(stageError is not null){e.Handled=true;return;}if(Stage is not null&&SelectStageAt(RawWorld(e.GetPosition(this)))){e.Handled=true;return;}stageSelected=false;var graph=editor.GraphView;var hit=Hit(w);
-        if(e.ChangedButton==MouseButton.Right){if(hit is not null)editor.SelectedAdjustmentNode=editor.AdjustmentNodes.FirstOrDefault(n=>n.Id==hit.NodeId);OpenMenu(e.GetPosition(this),EdgeAt(w));e.Handled=true;return;}
+        if(e.ChangedButton==MouseButton.Right){if(hit is not null&&!selectedIds.Contains(hit.NodeId))SelectNode(hit.NodeId,false);OpenMenu(e.GetPosition(this),EdgeAt(w));e.Handled=true;return;}
         if(e.ChangedButton!=MouseButton.Left&&e.ChangedButton!=MouseButton.Middle)return;
         before=graph;start=e.GetPosition(this);moved=false;
+        if(e.ChangedButton==MouseButton.Left&&hit is null&&(Keyboard.Modifiers&ModifierKeys.Shift)!=0){boxSelecting=true;screen=start;if((Keyboard.Modifiers&ModifierKeys.Control)==0)selectedIds.Clear();CaptureMouse();e.Handled=true;InvalidateVisual();return;}
         foreach(var p in graph.Positions)
         {
             if(p.NodeId!=StudioNodeGraph.Output&&(Port(p,true)-w).Length<9/zoom){wire=p.NodeId;wireFromOutput=true;screen=start;CaptureMouse();e.Handled=true;return;}
             if(p.NodeId!=StudioNodeGraph.Source)foreach(var port in InputPorts(p.NodeId))if((Port(p,false,port)-w).Length<9/zoom){wire=p.NodeId;wireInput=port;wireFromOutput=false;screen=start;CaptureMouse();e.Handled=true;return;}
         }
-        if(hit is not null&&e.ChangedButton==MouseButton.Left){if(TryOpenMaskAt(w)){e.Handled=true;return;}editor.SelectedAdjustmentNode=editor.AdjustmentNodes.FirstOrDefault(n=>n.Id==hit.NodeId);if(editor.SelectedAdjustmentNode?.IsLocked!=true){moving=hit.NodeId;initial=new(hit.X,hit.Y);}}
+        if(hit is not null&&e.ChangedButton==MouseButton.Left){if((Keyboard.Modifiers&ModifierKeys.Control)!=0){SelectNode(hit.NodeId,true);e.Handled=true;return;}if(!selectedIds.Contains(hit.NodeId))SelectNode(hit.NodeId,false);else editor.SelectedAdjustmentNode=editor.AdjustmentNodes.FirstOrDefault(n=>n.Id==hit.NodeId);if(selectedIds.Count<=1&&TryOpenMaskAt(w)){e.Handled=true;return;}if(editor.SelectedAdjustmentNode?.IsLocked!=true){moving=hit.NodeId;initial=new(hit.X,hit.Y);}}
         else{panning=true;initial=pan;}
         CaptureMouse();InvalidateVisual();e.Handled=true;
     }
@@ -153,14 +156,16 @@ public sealed class StudioNodeGraphView:FrameworkElement
     private void Move(object sender,MouseEventArgs e)
     {
         screen=e.GetPosition(this);if(!IsMouseCaptured)return;var delta=screen-start;moved|=delta.Length>3;
-        if(panning){pan=initial+delta;InvalidateVisual();}
-        else if(moving is{} id&&moved){dragGraph=before.Move(id,Math.Clamp(initial.X+delta.X/zoom,-10000,10000),Math.Clamp(initial.Y+delta.Y/zoom,-10000,10000));}
+        if(boxSelecting){InvalidateVisual();}
+        else if(panning){pan=initial+delta;InvalidateVisual();}
+        else if(moving is{} id&&moved){dragGraph=StudioGraphSelection.Move(editor.AdjustmentStack with{Graph=before},selectedIds.Count>0?selectedIds:[id],delta.X/zoom,delta.Y/zoom);}
         InvalidateVisual();
     }
     private void Up(object sender,MouseButtonEventArgs e)
     {
         if(!IsMouseCaptured)return;
-        if(wire is{} id)
+        if(boxSelecting){SelectBox(new Rect(World(start),World(e.GetPosition(this))),true);}
+        else if(wire is{} id)
         {
             var w=World(e.GetPosition(this));
             if(wireFromOutput){foreach(var target in editor.GraphView.Positions.Where(p=>p.NodeId!=id&&p.NodeId!=StudioNodeGraph.Source))foreach(var port in InputPorts(target.NodeId))if((Port(target,false,port)-w).Length<12/zoom){editor.CommitGraph(before.Connect(id,target.NodeId,port));goto Connected;}}
@@ -170,27 +175,29 @@ public sealed class StudioNodeGraphView:FrameworkElement
         }
         else if(moving is{} node&&moved&&dragGraph is{} changed)
         {
-            var edge=IsMix(node)?null:EdgeAt(World(e.GetPosition(this)),node);if(edge is not null)try{changed=changed.Insert(node,edge);}catch(System.IO.InvalidDataException){edge=null;}editor.CommitGraph(changed,edge is not null);
+            var edge=IsMix(node)||selectedIds.Count>1?null:EdgeAt(World(e.GetPosition(this)),node);if(edge is not null)try{changed=changed.Insert(node,edge);}catch(System.IO.InvalidDataException){edge=null;}editor.CommitGraph(changed,edge is not null);
         }
         else if(panning)LayoutChanged?.Invoke();
-        moving=null;wire=null;panning=false;dragGraph=null;ReleaseMouseCapture();InvalidateVisual();e.Handled=true;
+        moving=null;wire=null;panning=false;boxSelecting=false;dragGraph=null;ReleaseMouseCapture();InvalidateVisual();e.Handled=true;
     }
     private void Wheel(object sender,MouseWheelEventArgs e){ZoomAt(e.GetPosition(this),e.Delta);e.Handled=true;}
     private void Keys(object sender,KeyEventArgs e)
     {
         if(Keyboard.FocusedElement is System.Windows.Controls.Primitives.TextBoxBase or PasswordBox)return;
         if(stageSelected||stageError is not null){e.Handled=true;return;}
-        if(Keyboard.Modifiers==ModifierKeys.Control&&e.Key==Key.C){editor.CopyGraphSettings();e.Handled=true;return;}
-        if(Keyboard.Modifiers==ModifierKeys.Control&&e.Key==Key.V){editor.PasteGraphSettings();e.Handled=true;return;}
+        if(e.Key==Key.Escape){NodePreviewRequested?.Invoke(null);e.Handled=true;return;}
+        if(e.Key==Key.P&&Keyboard.Modifiers==ModifierKeys.None){NodePreviewRequested?.Invoke(editor.SelectedAdjustmentNode?.Id);e.Handled=true;return;}
+        if(HandleSelectionKey(e.Key,Keyboard.Modifiers)){e.Handled=true;return;}
+
         if(Keyboard.Modifiers==ModifierKeys.Alt&&e.SystemKey==Key.O){ToolTip="外部反向蒙版节点尚未实现";e.Handled=true;return;}
         if(Keyboard.Modifiers==ModifierKeys.Alt&&e.SystemKey==Key.S){editor.AddGraphSerialNode("BasicTone");e.Handled=true;return;}
         if(Keyboard.Modifiers==ModifierKeys.Alt&&e.SystemKey is Key.P or Key.L){editor.AddParallelGraphBranch();e.Handled=true;return;}
         if(Keyboard.Modifiers==ModifierKeys.None&&e.Key==Key.F2){Rename();e.Handled=true;}
-        else if(Keyboard.Modifiers==ModifierKeys.None&&e.Key==Key.Delete){editor.DeleteGraphNode();e.Handled=true;}
+        else if(Keyboard.Modifiers==ModifierKeys.None&&e.Key==Key.Delete){DeleteSelectedNodes();e.Handled=true;}
         else if(Keyboard.Modifiers==ModifierKeys.Control&&e.Key==Key.D){editor.ToggleAdjustmentNodeCommand.Execute(null);e.Handled=true;}
     }
     public void ExecuteGraphKey(Key key,ModifierKeys modifiers)
-    {if(Stage is not null||stageSelected||stageError is not null)return;if(key==Key.F2)Rename();else if(key==Key.Delete)editor.DeleteGraphNode();else if(key==Key.D&&modifiers==ModifierKeys.Control)editor.ToggleAdjustmentNodeCommand.Execute(null);}
+    {if(Stage is not null||stageSelected||stageError is not null)return;if(HandleSelectionKey(key,modifiers))return;if(key==Key.F2)Rename();else if(key==Key.Delete)DeleteSelectedNodes();else if(key==Key.D&&modifiers==ModifierKeys.Control)editor.ToggleAdjustmentNodeCommand.Execute(null);}
     public void Rename()
     {
         if(editor.SelectedAdjustmentNode is not{IsLocked:false} node||Parent is not Panel host)return;
@@ -202,18 +209,19 @@ public sealed class StudioNodeGraphView:FrameworkElement
     {
         var menu=new ContextMenu();void Add(string title,Action run,bool enabled=true,string? why=null){var i=new MenuItem{Header=title,IsEnabled=enabled,ToolTip=why};i.Click+=(_,_)=>run();menu.Items.Add(i);}
         var addNode=new MenuItem{Header="添加节点"};foreach(var (group,items) in NodeLibrary){var category=new MenuItem{Header=group};foreach(var (name,id) in items){var item=new MenuItem{Header=name,IsEnabled=Available(id)};item.ToolTip=LibraryHint(name,id);item.Click+=(_,_)=>ExecuteLibraryItem(id);category.Items.Add(item);}addNode.Items.Add(category);}menu.Items.Add(addNode);
+        Add("临时查看本节点输出  P",()=>NodePreviewRequested?.Invoke(editor.SelectedAdjustmentNode?.Id),editor.SelectedAdjustmentNode is not null);Add("恢复最终画面  Esc",()=>NodePreviewRequested?.Invoke(null));
         Add("自动排列节点",()=>editor.AutoArrangeGraph());
         Add("添加串行节点 · 基础",()=>editor.AddGraphSerialNode("BasicTone"));
         Add("添加并行节点",()=>editor.AddParallelGraphBranch(),editor.SelectedNodeEditable);
         Add("添加图层混合节点",()=>editor.AddParallelGraphBranch(),editor.SelectedNodeEditable);Add("添加外部节点",()=>{},false,"外部反向蒙版节点尚未实现");menu.Items.Add(new Separator());
         Add("启用 / 旁路  Ctrl+D",()=>editor.ToggleAdjustmentNodeCommand.Execute(null),editor.SelectedAdjustmentNode is not null);
-        Add("重置本节点",editor.ResetGraphNode,editor.SelectedNodeEditable);Add("复制节点设置  Ctrl+C",editor.CopyGraphSettings,editor.SelectedAdjustmentNode is not null);Add("粘贴节点设置  Ctrl+V",editor.PasteGraphSettings,editor.SelectedNodeEditable);
+        Add("复制选中子图  Ctrl+C",CopySelectedNodes,selectedIds.Count>0);Add("粘贴子图  Ctrl+V",()=>PasteSelectedNodes());Add("重置本节点",editor.ResetGraphNode,editor.SelectedNodeEditable);Add("复制本节点参数",editor.CopyGraphSettings,editor.SelectedAdjustmentNode is not null);Add("粘贴本节点参数",editor.PasteGraphSettings,editor.SelectedNodeEditable);
         Add("重命名  F2",Rename,editor.SelectedNodeEditable);Add("复制节点",()=>editor.DuplicateGraphNode(),editor.SelectedNodeEditable);
         Add("锁定 / 解除锁定",()=>editor.SelectedNodeLocked=!editor.SelectedNodeLocked,editor.SelectedAdjustmentNode is{SystemLocked:false});
         Add("编辑画笔蒙版",()=>RequestMask?.Invoke(),editor.SelectedNodeEditable);Add("反相蒙版",editor.InvertLocalMask,editor.SelectedNodeEditable);Add("AI 主体 / 天空 / 皮肤",()=>{},false,"未接生产分割模型");
         if(edge is not null)Add("断开此连线 · 输出失连时保留原图",()=>editor.CommitGraph(editor.GraphView.Disconnect(edge)));
         var labels=new MenuItem{Header="节点颜色标签"};foreach(int label in Enumerable.Range(0,6)){var item=new MenuItem{Header="● 标签 "+(label+1),Foreground=Color(new[]{"#6E9B91","#9CC4BA","#4A766C","#B5D3CC","#3E5F58","#7FA89F"}[label])};item.Click+=(_,_)=>editor.SetGraphLabel(label);labels.Items.Add(item);}menu.Items.Add(labels);
-        Add("删除节点  Del",()=>editor.DeleteGraphNode(),editor.SelectedNodeEditable);menu.PlacementTarget=this;menu.IsOpen=true;
+        Add("删除选中节点  Del",()=>DeleteSelectedNodes(),selectedIds.Count>0);menu.PlacementTarget=this;menu.IsOpen=true;
     }
     internal bool TryOpenMaskAt(Point world)
     {

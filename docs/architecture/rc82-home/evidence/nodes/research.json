@@ -1,0 +1,58 @@
+{
+  "scope": "Interaction design references read before implementation; original implementation, no GPL source copied or runtime dependency added",
+  "sources": [
+    {
+      "url": "https://github.com/blender/blender/blob/db40bb4fac1e7774f3181cd4c6398c174e50bdcb/source/blender/editors/space_node/clipboard.cc",
+      "gitBlob": "e8daf25c5f779d6ec98971c6f136d9b4a8615e4f",
+      "sha256": "fe856a29535b50576b4c6e05dff19ea6879593cbe022d2801bb54dfccd1f56a1",
+      "read": true,
+      "license": "GPL-2.0-or-later"
+    },
+    {
+      "url": "https://github.com/blender/blender/blob/db40bb4fac1e7774f3181cd4c6398c174e50bdcb/source/blender/editors/space_node/node_select.cc",
+      "gitBlob": "088c8ed79bce99db9cb37aaa015885945e1ee9a8",
+      "sha256": "6275c7a6415cc14db17e24099e1394244cf1437671a9d84384af038beabe6a4a",
+      "read": true,
+      "license": "GPL-2.0-or-later"
+    },
+    {
+      "url": "https://github.com/blender/blender/blob/db40bb4fac1e7774f3181cd4c6398c174e50bdcb/COPYING",
+      "gitBlob": "3be7c91320a650eb99fc4ebda1f5fab48c7dbea2",
+      "sha256": "19e6f4b541772f9d7b98a52bdbca3ebd5ef9e404956a9a6de68bfc3c1a178387",
+      "read": true,
+      "license": "GPL license index"
+    },
+    {
+      "url": "https://github.com/NatronGitHub/Natron/blob/c53d0febc083e46e6bd50cc0a2de64e4fa8a8fc7/Gui/NodeGraph.cpp",
+      "gitBlob": "c988dd46127d7dcf44ab408de5bfce54a115c55a",
+      "sha256": "97ad81911afb6a83cf7da263582ba010d40aa29ef1a99db3953dec8de7595654",
+      "read": true,
+      "license": "GPL-2.0-or-later (Natron file header and repository license)"
+    },
+    {
+      "url": "https://github.com/NatronGitHub/Natron/blob/c53d0febc083e46e6bd50cc0a2de64e4fa8a8fc7/LICENSE.txt",
+      "gitBlob": "d159169d1050894d3ea3b98e1c965c4058208fe1",
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+      "read": true,
+      "license": "GPL-2.0-or-later (Natron file header and repository license)"
+    }
+  ],
+  "blenderCommit": "db40bb4fac1e7774f3181cd4c6398c174e50bdcb",
+  "natronCommit": "c53d0febc083e46e6bd50cc0a2de64e4fa8a8fc7",
+  "officialResolve": {
+    "url": "https://www.blackmagicdesign.com/products/davinciresolve/color",
+    "httpStatus": 200,
+    "readBytes": 308930,
+    "scope": "Partial official page received before timeout; sections on node workflow only, proprietary implementation not inspected"
+  },
+  "manual": {
+    "url": "https://documents.blackmagicdesign.com/UserManuals/DaVinci_Resolve_20_Reference_Manual.pdf",
+    "status": "Partial download timed out; not counted as complete manual read"
+  },
+  "application": [
+    "Blender clipboard copies links only between chosen nodes; preserve explicit internal routes",
+    "Blender selection supports selection bounds independently of node parameters",
+    "Natron stores a distinct selection set and graph UI identity",
+    "Resolve public color workflow separates node route from parameter editor"
+  ]
+}

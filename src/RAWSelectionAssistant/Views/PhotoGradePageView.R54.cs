@@ -31,13 +31,14 @@ public partial class PhotoGradePageView
                     };
             }
         }
-        if(e.PropertyName is "AdjustmentStack" or "SelectedAdjustmentNode")ApplyR53Layout();
+        if(e.PropertyName is "AdjustmentStack" or "SelectedAdjustmentNode"){ClearR54NodePreview();ApplyR53Layout();}
         r54Graph?.InvalidateVisual();
     }
     private void AttachR54Graph()
     {
         if(model is null)return;
         var owner=model;r54Graph=new(owner.Editor){Thumbnail=id=>owner.LayerThumbnailContext?.Outputs.GetValueOrDefault(id),MaskThumbnail=id=>owner.LayerThumbnailContext?.Masks.GetValueOrDefault(id),DevelopedStage=()=>owner.IsLightPrintLocked&&!owner.IsLoading?RAWSelectionAssistant.Core.Services.Projects.DevelopedStageProjection.FromCommitted(owner.ActiveTarget?.ActiveEditVersionId,owner.ActiveTarget?.RawDefinition):null,DevelopedThumbnail=()=>!owner.IsLoading&&!owner.IsInstantGenerating?owner.Editor.MatchedImage:null};
+        AttachR54NodePreview(owner,r54Graph);
         r54Graph.StageSelected+=stage=>ShowDevelopedStage(stage);r54Graph.RefreshDevelopedStage();
         R53NodeContent.Children.Clear();R53NodeContent.Children.Add(r54Graph);
         r54DefaultSized=false;var layout=owner.Layout.Normalize();r54GraphHeight=layout.R54GraphHeight;r53NodesCollapsed=layout.R54GraphCollapsed??(ActualWidth<=1366);

@@ -1,0 +1,33 @@
+# RC8.2 专业二维节点交互
+
+## 实际实现
+
+本批在原生正式 `StudioNodeGraphView` 和原有编辑栈中实现，无另建节点引擎、无像素公式变更：
+
+- Ctrl+单击多选/取消；Shift+空白拖动框选；Ctrl+A；选中集合整体拖动，松手只记一次撤销。锁定节点和输入/输出端点不会被移动。
+- Ctrl+C/V 复制选中子图，包含参数、画笔蒙版及选中节点之间的内部边。所有新节点生成新身份，保持端口类型；粘贴默认与正式输出断开，明确提示手动接线，避免重复叠加调色。
+- Del 批量删除，沿主输入（混合器 base）回接；不误将 layer 当主输入。锁定节点、锁定邻接关系及最后一个节点受保护。
+- Ctrl+Z/Y 复用原有撤销/重做；右侧属性跟随当前节点，集合选择独立保存于画布交互。
+- P 临时显示当前节点已有实际像素输出；Esc恢复。画面明确标注代理尺寸和“不影响配方或导出”。复用已有最大192px节点缩略输出，当前为浏览代理，尚非全分辨率单节点精绘。切照片、变体、参数、节点、隐藏页面时清除临时结果。
+- 画布保持主图下方、胶片条上方，右侧当前节点属性；简易版复杂图继续使用38 DIP专业组，不展平复杂图。
+
+## 验证
+
+| 检查 | 结果 | 本机证据（不上传照片和工程） |
+|---|---|---|
+| Core 子图身份/深拷贝/锁定/删除主路 | PASS 3/3 | nodes/core01/run.trx |
+| WPF Ctrl选择、框选、多节点移动、粘贴删除单步撤销、旧缩放 | PASS 2/2 | nodes/wpf07/run.trx |
+| 原正式服务保存复制后的蒙版子图 | PASS 1/1 | nodes/producer07/run.trx |
+| 独立进程重开，完整配方和输出像素摘要相同，临时预览不改变配方/正式像素，过期预览清理 | PASS 1/1 | nodes/reopen08/run.trx |
+| Release WPF测试工程构建 | PASS，0错误、422警告 | nodes/build08.log（共享工作树当时状态，不作为最终整包警告数） |
+| 离屏原生WPF截图目视 | PARTIAL | nodes/subgraph02/node-preview-OFFSCREEN.png，画布/属性/提示位置正确；不替代最终EXE实体鼠标拖线与DPI验收 |
+
+以上跨进程使用120×80合成图，不冒充Sony RAW验证。复制后离线节点无输出缩略图属预期；超出画布可用平移/缩放查看。
+
+旧指定失败调查：`ExistingColorToolsGroupAndMaskUseSelectedNode` → `IndependentReopenRetainsSelectedToolsGraphAndPixels` 和 `FrozenStageIdentitySurvivesSelectionWindowAndReshoot` → `IndependentStageReopen` 均在显式隔离输出根、生产与重开独立进程时分别1/1 PASS（nodes/home-producer01、home-reopen01、stage-producer01、stage-reopen01）。没有更改断言或对应产品逻辑。这是运行前提调查，不能覆盖全仓既有失败，也不能证明原失败环境已修复。
+
+## 开源依据与限制
+
+编码前读取固定提交的 Blender clipboard/selection、Natron NodeGraph 和许可证；引用与内容摘要见 evidence/nodes/research.json。只复用选中子图内部边、独立选择集合的设计原则，无GPL源码复制、无新运行依赖。Resolve官方页面仅部分读到，209MB手册下载超时，不算完整读。
+
+待后续：完整EXE实体输入/高DPI、真实授权RAW子图回放、全分辨率单节点精绘、复制粘贴后的更智能布局和分组界面。现阶段不能宣称30项节点功能全部完成。
