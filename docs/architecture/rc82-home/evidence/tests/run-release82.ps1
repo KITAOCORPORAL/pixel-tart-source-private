@@ -83,6 +83,7 @@ function Run-Test([string]$project,[string]$directory,[string]$filter=''){
  if($filter){$testArgs+=@('--filter',$filter)}
  $watch=[Diagnostics.Stopwatch]::StartNew()
  if($project -eq 'RAWSelectionAssistant.WpfTests'){
+  Set-Rc82Inputs $directory
   # Native WPF tests stay on a private non-input desktop. No browser or desktop switch.
   $encoded=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes((ConvertTo-Json -Compress -InputObject $testArgs)))
   python (Join-Path $repo 'docs/architecture/20261213/evidence/workbench/desktop.py') --cwd $repo -- @(Get-Command python.exe -CommandType Application)[0].Source (Join-Path $repo 'docs/architecture/rc5/evidence/tests/invoke_test.py') --arguments-base64 $encoded --log (Join-Path $directory 'test.log') *> (Join-Path $directory 'launcher.log')
