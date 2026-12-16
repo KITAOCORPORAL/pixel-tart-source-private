@@ -1,0 +1,11 @@
+# RC8.2 起点与同步
+
+从 `KITAOCORPORAL/pixel-tart-source-private` 执行远端核对及 `git fetch --all --no-auto-maintenance`。初查 161 个分支，最新可用的 RC8 是 `integration/guangjing-rc8-workflow` 的 `7d6bba404408616b0bef0777f3cdf3f8fa8a86a6`，含 `311c220b0759be854390d9c27ddaf1a89dfbf982` 产品源码及后续三份验收提交。已知公司分支 `color/guangjing-rc7-company` 为 `824a4e6e`。没有查到更新的公司分支、rc8-company 或公司 CURRENT_PROGRESS。独立工作树及 `integration/guangjing-rc82-home` 从 RC8 分出。未改公司分支。
+
+交接前有 54 个旧工作树。52 个可查，两个历史 TIFF 工作树因所有权保护未读取。主树有 4 个未跟踪文件，另四个旧树有本地差异，原 RC8 干净。31 个仅本地可达的历史提交包括保护线，未并入。未改权限、未清理任何旧工作树。没有发现正在运行的光镜、驱动或 dotnet 测试进程。
+
+## 设备与基线
+
+Windows 11 Pro 10.0.26300，i7-14700KF 20 核 28 线程，物理可见 66,877,292 KiB、当时可用 44,724,156 KiB。RTX 5060 Ti，驱动 610.88，显存总计 16,311 MiB、当时可用 13,412 MiB。SDK 10.0.401，Python 3.12。未检测到 GTX 1650。RC8 结果 4,210 项，4,015 通过，94 失败，101 未执行。继续用独立数据根和 2 GiB 回归保护。已授权 ARW 是 A330 和 A550，不能替代 A7M4、A7S3 或 C1 同片对照。
+
+参照仓库 AGENTS、色彩准入政策、RC8 交接和回归记录。优先核对正式编译条件、历史文档版本、输入身份和渲染入口。回滚通过旧版本独立入口或在新分支逐提交反向撤销，原工作区不迁移。
