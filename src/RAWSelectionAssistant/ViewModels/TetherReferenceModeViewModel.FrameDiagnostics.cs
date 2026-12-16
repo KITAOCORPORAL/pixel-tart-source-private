@@ -25,10 +25,10 @@ public sealed partial class TetherReferenceModeViewModel
     internal void RecordIndependentPreviewPublication(BitmapSource image, object definition, long revision, long latestRevision, Guid? target, bool interactive, long started)
         => RecordPreviewPublication(image, definition, revision, revision, target, interactive, started, false, latestRevision, "IndependentRaw");
     private void RecordPreviewPublication(BitmapSource image, object stack,
-        long renderRevision, long inputRevision, Guid? asset, bool interactive, long started, bool cacheHit, long? latestInput = null, string pipeline = "Editor")
+        long renderRevision, long inputRevision, Guid? asset, bool interactive, long started, bool cacheHit, long? latestInput = null, string pipeline = "Editor", string? serializedRecipe = null)
     {
         if (!PreviewEvidenceEnabled) return;
-        var hash = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(JsonSerializer.Serialize(stack))));
+        var hash = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(serializedRecipe ?? JsonSerializer.Serialize(stack))));
         var evidence = new PreviewFrameEvidence(++_previewPublication, renderRevision, inputRevision,
             latestInput ?? Volatile.Read(ref _scheduledEditRevision), asset, hash, interactive, started,
             Stopwatch.GetTimestamp(), Stopwatch.Frequency, cacheHit, pipeline);

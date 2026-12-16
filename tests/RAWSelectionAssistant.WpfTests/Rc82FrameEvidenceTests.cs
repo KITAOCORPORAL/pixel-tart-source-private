@@ -20,6 +20,8 @@ public sealed class Rc82FrameEvidenceTests
             e.SetToolParameter(parameter,20);await Settle(e);var first=e.FrameEvidenceFor(e.MatchedImage!);Assert.IsNotNull(first);Assert.IsFalse(first.Interactive);Assert.AreEqual(first.InputRevision,first.LatestInputAtPublication);
             e.SetToolParameter(parameter,60);await Settle(e);var second=e.FrameEvidenceFor(e.MatchedImage!);Assert.IsNotNull(second);Assert.IsGreaterThan(first.Publication,second.Publication);Assert.AreNotEqual(first.RecipeSha256,second.RecipeSha256);
             e.SetToolParameter(parameter,20);await Settle(e);var reused=e.FrameEvidenceFor(e.MatchedImage!);Assert.IsNotNull(reused);Assert.IsTrue(reused.CacheHit);Assert.AreEqual(first.RecipeSha256,reused.RecipeSha256);Assert.IsGreaterThan(second.Publication,reused.Publication);Assert.IsTrue(reused.PublishedTicks>=reused.RenderStartedTicks);
+            e.FilmProfileAmount=35;await Settle(e);var filmChanged=e.FrameEvidenceFor(e.MatchedImage!);Assert.IsNotNull(filmChanged);Assert.AreNotEqual(reused.RecipeSha256,filmChanged.RecipeSha256,"Film snapshot is part of effective recipe even when film disabled.");
+            Environment.SetEnvironmentVariable("GUANGJING_PREVIEW_TRACE",null);e.SetToolParameter(parameter,75);await Settle(e);Assert.IsNull(e.FrameEvidenceFor(e.MatchedImage!),"Disabled diagnostics must not attach evidence to a new frame.");
         }finally{Environment.SetEnvironmentVariable("GUANGJING_PREVIEW_TRACE",priorTrace);Environment.SetEnvironmentVariable("PIXEL_TART_ISOLATED_RUNTIME",priorIsolated);}
     });
     [TestMethod] public async Task AuthorizedRawHighlightProbeCoverageDiagnosis()

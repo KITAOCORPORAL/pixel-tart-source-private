@@ -12,7 +12,7 @@
 
 ## 正式产品增补
 
-`TetherReferenceModeViewModel.FrameDiagnostics.cs`以弱键表将实际发布BitmapSource与渲染代次、输入代次、配方摘要（Editor当前仅调整栈，不含look/film；IndependentRaw为完整definition）、开始/发布时间关联。Editor稳定CPU路径和RawLocal独立RAW快/精路径均接线。只在隔离运行且显式预览追踪时计算证据；普通编辑不哈希、不增加后台计时任务、不保留旧位图。Pipeline区分渲染入口，不能据此推断GPU dispatch。针对实际发布、配方变化、缓存同位图复用、时间顺序 WPF回归1/1 PASS。未修改处理公式与原版本语义。
+`TetherReferenceModeViewModel.FrameDiagnostics.cs`以弱键表将实际发布BitmapSource与渲染代次、输入代次、配方摘要（Editor在首次await前冻结stack/look/film/MatchEngine；IndependentRaw为完整definition）、开始/发布时间关联。Editor稳定CPU路径和RawLocal独立RAW快/精路径均接线。只在隔离运行且显式预览追踪时计算证据；普通编辑不哈希、不增加后台计时任务、不保留旧位图。Pipeline区分渲染入口，不能据此推断GPU dispatch。针对实际发布、配方变化、缓存同位图复用、时间顺序 WPF回归1/1 PASS。未修改处理公式与原版本语义。
 
 ## 测量工具与无损复用
 
@@ -23,8 +23,10 @@
 - `analyze-interaction.py`并列统计旧探针变化、实际不同绘图对象、全图摘要、代次顺序、render→publish→draw时段；缺少证据输出null。输入合并的较旧代次不自动判为错误回写；没有物理显示扫描和未观察帧总数证据。
 - 旧高光首次FAIL为Observer短暂读`frame-request.txt`时不允许删除，Driver原子替换遭拒。RC82仅将Observer读取改为共享读写/删除，保留请求ID匹配和原子发布。不改原旧日志。正式连续回放仍待最终包验证。
 
-本机证据：gj-rc82/nodes/rc8-highlights-analysis.json、highlight-probes02.json、frame03/run.trx、probes02/run.trx、performance-tools02/native/*.log。脱敏摘要见 evidence/performance；原照片、工程、数据库留本机。
+本机证据：gj-rc82/nodes/rc8-highlights-analysis.json、highlight-probes02.json、frame04/run.trx、probes02/run.trx、performance-tools02/native/*.log。脱敏摘要见 evidence/performance；原照片、工程、数据库留本机。
 
 ## 待最终包
 
 原32键两轮；曝光/冷暖/高光/阴影标准轮；高光增强诊断轮；保存、完全关闭、独立重开；2GiB guard；CPU/内存/GPU资源采样；最终包源码/二进制绑定。DPI与最终原生截图交主验收统一执行。尚未给出RC8.2 P50/P95、显存峰值或32/32新结论。
+
+补强回归：追踪启用时film快照变化必须改变有效配方摘要；关闭追踪后新帧无证据。frame04 1/1 PASS，build15 0错误418警告。早期stack-only摘要仅限5b15a400/2f2c1c41，后续包不得与它跨范围直接比摘要。

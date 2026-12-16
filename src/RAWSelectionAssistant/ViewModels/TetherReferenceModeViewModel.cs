@@ -1162,12 +1162,13 @@ public sealed partial class TetherReferenceModeViewModel : ObservableObject, IDi
     {
         if(IndependentRawMode)return;
         var source = interactive ? _interactiveSource ?? _source : _source; var look = SelectedLook; var asset = _assetId;
-        var frameStarted = System.Diagnostics.Stopwatch.GetTimestamp();
+        var frameStarted = PreviewEvidenceEnabled ? System.Diagnostics.Stopwatch.GetTimestamp() : 0;
         var frameInputRevision = Volatile.Read(ref _scheduledEditRevision);
         var recipe = AdjustmentStack;
         var stack = recipe.Nodes.Count > 0 ? recipe.DeepClone() : recipe;
         if (_presetPreviewNode is { } presetPreview){if(stack.Graph is not null){_presetPreviewNode=null;NotifyPresetPreview();StatusText="图路由不使用旧预设临时追加路径；原图路由保留。";}else stack = stack with { Nodes = [.. stack.Nodes, presetPreview] };}
         var film = FilmSettings with { };
+        var frameRecipe = PreviewEvidenceEnabled ? System.Text.Json.JsonSerializer.Serialize(new { stack, look, film, MatchEngine }) : null;
         _render?.Cancel();
         var revision = Interlocked.Increment(ref _revision);
         var brushInput = CaptureBrushRenderInput(revision, interactive, source, recipe, look, film);
@@ -1191,7 +1192,7 @@ public sealed partial class TetherReferenceModeViewModel : ObservableObject, IDi
         if (cached.Result is not null)
         {
             Interlocked.Exchange(ref _busyRenderRevision, 0);
-            RecordPreviewPublication(cached.Result, stack, revision, frameInputRevision, asset, interactive, frameStarted, true);
+            RecordPreviewPublication(cached.Result, stack, revision, frameInputRevision, asset, interactive, frameStarted, true, serializedRecipe: frameRecipe);
             MatchedImage = cached.Result; PublishBrushRefinedFrame(brushInput, cached.Result, outer);
             HasError = false; State = ProcessingState.Idle; StatusText = "预览已就绪。"; RaiseViewProperties(); return;
         }
@@ -1258,7 +1259,7 @@ public sealed partial class TetherReferenceModeViewModel : ObservableObject, IDi
                 NativeRenderedOrder = stack.Nodes.Select(node => node.Name).ToArray();
                 NativeRenderedNodeIds = stack.Nodes.Select(node => node.Id).ToArray();
             }
-            RecordPreviewPublication(image, stack, revision, frameInputRevision, asset, interactive, frameStarted, false);
+            RecordPreviewPublication(image, stack, revision, frameInputRevision, asset, interactive, frameStarted, false, serializedRecipe: frameRecipe);
             MatchedImage = image; PublishBrushRefinedFrame(brushInput, image, renderToken);
             StatusText = "现场监看仿色已更新；RAW/JPEG 源文件未修改。"; RaiseViewProperties();
         }
