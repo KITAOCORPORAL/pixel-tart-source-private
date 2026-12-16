@@ -1,0 +1,168 @@
+{
+  "rawHash": "5F1F9B5B7899D983042CA038E7718B4EF6BB9D0F54CE05C15B66BF86316C02DD",
+  "math": "83B41A608E438409D6520D01124F52F57409E229791C0E074E315ACE7D9F4134",
+  "decodeMs": 3176.0802,
+  "mathMs": 11.3216,
+  "baselineMs": 39.6127,
+  "icc": [
+    {
+      "space": "sRGB",
+      "Sha256": "FBFC111BD3180C49C12952B64A8B8CBBFD3233AE216042A269868FCBC504F88C",
+      "count": 1024
+    },
+    {
+      "space": "DisplayP3",
+      "Sha256": "23EBEED0B819E2D4C55737767909EBDD5C4105B144B2621C4C35962020FC03D6",
+      "count": 1024
+    },
+    {
+      "space": "AdobeRGB",
+      "Sha256": "A1C2BC44DC1235BD1C279C1F5DC4F559583443F98DBEE590A1D2CB2ED3FD0B9E",
+      "count": 1024
+    },
+    {
+      "space": "ProPhotoRGB",
+      "Sha256": "F8B29C8344C53B22F123D5F36335BCAFA38FA5941D2A731A02C5BADD1506C4B2",
+      "count": 1024
+    }
+  ],
+  "work": "865F3E10CAF6CF0D86B248B32C3910B0089F5DA7D85A4E68572875F31909E25F",
+  "pixels": 17339,
+  "xk": [
+    0,
+    0.05,
+    0.21213203435596426,
+    0.38,
+    0.5,
+    0.75,
+    1
+  ],
+  "yk": [
+    [
+      0,
+      0.063,
+      0.24,
+      0.397,
+      0.5,
+      0.69,
+      0.89
+    ],
+    [
+      0,
+      0.045,
+      0.206,
+      0.37,
+      0.49,
+      0.764,
+      1
+    ],
+    [
+      0,
+      0.042,
+      0.209,
+      0.41,
+      0.534,
+      0.754,
+      0.99
+    ],
+    [
+      0,
+      0.057,
+      0.216,
+      0.375,
+      0.5,
+      0.74,
+      0.96
+    ],
+    [
+      0,
+      0.058,
+      0.235,
+      0.39,
+      0.45,
+      0.65,
+      0.82
+    ]
+  ],
+  "names": [
+    "rgb",
+    "r",
+    "g",
+    "b",
+    "y"
+  ],
+  "luma": [
+    0.28807113,
+    0.7118432,
+    8.565e-05
+  ],
+  "runs": [
+    {
+      "space": "LinearProPhotoD50V2",
+      "ms": 30.2971
+    },
+    {
+      "space": "LinearSRgbD65",
+      "ms": 9.085
+    },
+    {
+      "space": "ACEScgAP1D60",
+      "ms": 8.3899
+    }
+  ],
+  "peak": 337129472,
+  "scipy": "1.18.1",
+  "numpy": "2.5.0",
+  "interpolatorHash": "7ebd5f5026605ac5896944e1d4261e979fce3b9dd2f864586256aebbeb201879",
+  "inputHash": "c3d3ca73992885f3a9d64c17d6485cee4b75ef0041f8283f2acf61ee70917db4",
+  "comparison": {
+    "math": {
+      "maxAbsolute": 0.0,
+      "maxScaled": 0.0,
+      "mean": 0.0,
+      "p95": 0.0,
+      "worst": 0,
+      "nonfinite": 0,
+      "threshold": 3e-06
+    },
+    "editor": {
+      "maxAbsolute": 0.0,
+      "maxScaled": 0.0,
+      "mean": 0.0,
+      "p95": 0.0,
+      "worst": 0,
+      "nonfinite": 0,
+      "threshold": 3e-06
+    },
+    "LinearProPhotoD50V2": {
+      "maxAbsolute": 1.1920928955078125e-07,
+      "maxScaled": 1.1920928955078125e-07,
+      "mean": 6.0485957295914354e-09,
+      "p95": 5.960464477539063e-08,
+      "worst": 2,
+      "nonfinite": 0,
+      "threshold": 1e-05
+    },
+    "LinearSRgbD65": {
+      "maxAbsolute": 4.76837158203125e-07,
+      "maxScaled": 4.172325134277344e-07,
+      "mean": 3.256036006149338e-08,
+      "p95": 1.1920928955078125e-07,
+      "worst": 22,
+      "nonfinite": 0,
+      "threshold": 1e-05
+    },
+    "ACEScgAP1D60": {
+      "maxAbsolute": 5.364418029785156e-07,
+      "maxScaled": 5.364418029785156e-07,
+      "mean": 3.0445274225618674e-08,
+      "p95": 1.1920928955078125e-07,
+      "worst": 26,
+      "nonfinite": 0,
+      "threshold": 1e-05
+    }
+  },
+  "scipyMs": 7.726900017587468,
+  "pythonPeak": 82710528,
+  "allWithinTolerance": true
+}

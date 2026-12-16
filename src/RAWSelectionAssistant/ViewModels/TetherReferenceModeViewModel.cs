@@ -569,6 +569,8 @@ public sealed partial class TetherReferenceModeViewModel : ObservableObject, IDi
         var name = nodeType switch { ColorStudioNodeType.BasicTone => "基础调色", ColorStudioNodeType.ReferenceMatch => "参考仿色", ColorStudioNodeType.Film => "胶片", ColorStudioNodeType.TransitionBlend => "色彩过渡", ColorStudioNodeType.ColorRange => "颜色范围", ColorStudioNodeType.Preset => "预设", ColorStudioNodeType.Develop => "基础显影", _ => ToolName(nodeType) };
         var node = new ColorAdjustmentStackNode(Guid.NewGuid(), nodeType, name, true, FilmSettings: nodeType == ColorStudioNodeType.Film ? FilmSettings : null);
         if(LinearDocumentEditing&&(nodeType is ColorStudioNodeType.WhiteBalance or ColorStudioNodeType.BasicTone))node=node with{WideToolVersion=2};
+        if (IsLinearGraph && nodeType == ColorStudioNodeType.Curve)
+            node = node with {NumericParameters=new Dictionary<string,double>{{LinearCurveV1.VersionKey,LinearCurveV1.Version}}};
         if (nodeType == ColorStudioNodeType.ColorRange) node = node with { NumericParameters = new Dictionary<string, double> { ["range_version"] = 2 } };
         ChangeStack(nodes => [.. nodes, node], processingVersion: nodeType == ColorStudioNodeType.ColorRange ? 2 : null); if(AdjustmentStack.Nodes.All(n=>n.Id!=node.Id))return;_selectedAdjustmentNodeId = node.Id; OnPropertyChanged(nameof(SelectedAdjustmentNode));
     }
@@ -601,6 +603,7 @@ public sealed partial class TetherReferenceModeViewModel : ObservableObject, IDi
     {
         if (SelectedAdjustmentNode is not { } selected) return;
         var neutral = new Dictionary<string, double>();
+        if (IsLinearGraph && selected.Type == ColorStudioNodeType.Curve) neutral[LinearCurveV1.VersionKey] = LinearCurveV1.Version;
         if (selected.Type == ColorStudioNodeType.ColorRange && selected.NumericParameters.TryGetValue("range_version", out var version))
             neutral["range_version"] = version;
         ChangeStack(nodes => nodes.Select(node => node.Id == selected.Id ? selected with

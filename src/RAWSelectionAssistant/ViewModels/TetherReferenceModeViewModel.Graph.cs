@@ -78,11 +78,14 @@ public sealed partial class TetherReferenceModeViewModel
     public double ProfessionalGroupAmount {get=>AdjustmentStack.Graph?.GroupAmount??1;set{if(AdjustmentStack.Graph is{} g&&double.IsFinite(value)&&g.GroupAmount!=Math.Clamp(value,0,1))CommitGraph(g with{GroupAmount=Math.Clamp(value,0,1)});}}
     public bool AddGraphSerialNode(string type)
     {
-        if(IsLinearGraph && type is not ("WhiteBalance" or "BasicTone")){StatusText="线性图支持基础调色与相对白平衡。范围限定可在所选节点上设置。";return false;}
+        if(IsLinearGraph && type is not ("WhiteBalance" or "BasicTone" or "Curve")){StatusText="线性图支持基础调色、相对白平衡和曲线。范围限定可在所选节点上设置。";return false;}
         if(AdjustmentStack.Graph?.Version!=2){int count=AdjustmentNodes.Count;AddAdjustmentNodeCommand.Execute(type);return AdjustmentNodes.Count>count;}
         if(!Enum.TryParse<ColorStudioNodeType>(type,out var t)||!(ColorStudioToolCatalog.IsTool(t)||t==ColorStudioNodeType.ColorRange))return false;
         var graph=GraphView;var source=SelectedAdjustmentNode?.Id??StudioNodeGraph.Source;var outgoing=graph.Edges.Where(e=>e.From==source).ToArray();if(outgoing.Length!=1){StatusText="请选择具有单一下游的节点作为串行插入点。";return false;}
-        var node=new ColorAdjustmentStackNode(Guid.NewGuid(),t,t==ColorStudioNodeType.ColorRange?"颜色范围":ToolName(t),NumericParameters:t==ColorStudioNodeType.ColorRange?new Dictionary<string,double>{{"range_version",2}}:null){WideToolVersion=IsLinearGraph?2:0};var p=graph.Positions.Single(p=>p.NodeId==source);var edge=outgoing[0];
+        var node=new ColorAdjustmentStackNode(Guid.NewGuid(),t,t==ColorStudioNodeType.ColorRange?"颜色范围":ToolName(t),NumericParameters:t==ColorStudioNodeType.ColorRange?new Dictionary<string,double>{{"range_version",2}}:null){WideToolVersion=IsLinearGraph && t!=ColorStudioNodeType.Curve?2:0};
+        if (IsLinearGraph && t==ColorStudioNodeType.Curve)
+            node=node with { NumericParameters=new Dictionary<string,double>{{LinearCurveV1.VersionKey,LinearCurveV1.Version}} };
+        var p=graph.Positions.Single(p=>p.NodeId==source);var edge=outgoing[0];
         var next=AdjustmentStack with{Nodes=AdjustmentNodes.Append(node).ToArray(),Graph=graph with{Positions=graph.Positions.Append(new(node.Id,p.X+150,p.Y+92)).ToArray(),Edges=graph.Edges.Where(e=>e!=edge).Concat(new[]{new StudioGraphEdge(source,"rgb",node.Id,"rgb"),new StudioGraphEdge(node.Id,"rgb",edge.To,edge.Input)}).ToArray()}};
         if(!CommitGraphStack(next))return false;SelectedAdjustmentNode=node;return true;
     }

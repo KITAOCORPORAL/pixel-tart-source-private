@@ -235,7 +235,7 @@ public sealed partial class StudioNodeGraphView:FrameworkElement
     }
     private static readonly (string Group,(string Name,string Id)[] Items)[] NodeLibrary = new[]{("◐ 调色",new[]{("基础 / 曝光","BasicTone"),("白平衡","WhiteBalance"),("RGB 曲线","Curve"),("色轮","ColorBalance"),("取样颜色编辑（旧版）","ColorRange"),("色阶","Levels"),("肤色","SkinTone"),("细节","Details")}), ("▦ 透明图层",new[]{("画笔 / 修复 / 仿制","disabled:尚未接透明图层引擎")}), ("■ 填充",new[]{("纯色 / 渐变","disabled:填充节点尚未准入")}), ("⊕ 混合",new[]{("并行 / 图层混合","parallel")}), ("◌ 外部",new[]{("反向蒙版","disabled:尚未实现")}), ("▣ 即时胶片",new[]{("显影结果","disabled:请在即时胶片页显影，保留系统锁定配方")})};
     private bool Available(string id)=>!id.StartsWith("disabled:",StringComparison.Ordinal) &&
-        (!editor.IsLinearGraph || id is "BasicTone" or "WhiteBalance" or "parallel");
+        (!editor.IsLinearGraph || id is "BasicTone" or "WhiteBalance" or "Curve" or "parallel");
     private string LibraryHint(string name,string id)=>id.StartsWith("disabled:",StringComparison.Ordinal)?id[9..]:
         Available(id)?name:"此工具尚未适配所选线性工作空间";
     private void ExecuteLibraryItem(string id){if(id.StartsWith("disabled:"))return;if(id=="parallel")editor.AddParallelGraphBranch();else editor.AddGraphSerialNode(id);}

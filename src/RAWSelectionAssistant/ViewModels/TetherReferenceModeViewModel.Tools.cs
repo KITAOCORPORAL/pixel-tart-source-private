@@ -66,14 +66,19 @@ public sealed partial class TetherReferenceModeViewModel
 
     public void SetCurvePoints(string channel, IReadOnlyList<ColorStudioToolProcessor.CurvePoint> points)
     {
-        if (channel is not ("rgb" or "r" or "g" or "b")) throw new ArgumentException("未知曲线通道。");
+        if (channel is not ("rgb" or "r" or "g" or "b") && !(IsLinearGraph && channel=="y")) throw new ArgumentException("未知曲线通道。");
+        if (LinearDocumentEditing && !IsLinearGraph) { StatusText="请另建 PV8 线性变体后使用曲线。"; return; }
+        if (AdjustmentStack.Graph is not null && SelectedAdjustmentNode?.Type!=ColorStudioNodeType.Curve)
+        { StatusText="请先选择曲线节点。"; return; }
         var node = ToolNode(ColorStudioNodeType.Curve) ?? new ColorAdjustmentStackNode(Guid.NewGuid(), ColorStudioNodeType.Curve, "曲线");
         if (ReadOnlyTarget || node.IsLocked) { StatusText = "原始变体或曲线图层已锁定。"; return; }
         var values = node.NumericParameters.Where(p => !p.Key.StartsWith(channel + "_", StringComparison.Ordinal)).ToDictionary(p => p.Key, p => p.Value);
+        if (IsLinearGraph) values[LinearCurveV1.VersionKey] = LinearCurveV1.Version;
         values[channel + "_count"] = points.Count;
         for (var i = 0; i < points.Count; i++) { values[$"{channel}_x{i}"] = points[i].X; values[$"{channel}_y{i}"] = points[i].Y; }
         var changed = node with { NumericParameters = values };
         _ = ColorStudioToolProcessor.ReadCurve(changed, channel);
+        if (IsLinearGraph && !LinearGraphV8.Supported(changed)) { StatusText="请检查曲线点间距与范围。"; return; }
         ColorStudioToolProcessor.Validate(changed);
         Enabled = true;
         ChangeStack(nodes => nodes.Any(n => n.Id == node.Id) ? nodes.Select(n => n.Id == node.Id ? changed : n).ToArray() : InsertToolInDefaultOrder(nodes, changed), processingVersion: 2);

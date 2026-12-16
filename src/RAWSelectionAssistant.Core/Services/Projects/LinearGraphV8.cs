@@ -17,12 +17,14 @@ public sealed partial class LinearGraphV8
 
     public static bool Supported(ColorAdjustmentStackNode n)
     {
-        if (n.Type is not (ColorStudioNodeType.BasicTone or ColorStudioNodeType.WhiteBalance or ColorStudioNodeType.GraphMix)
+        if (n.Type is not (ColorStudioNodeType.BasicTone or ColorStudioNodeType.WhiteBalance or ColorStudioNodeType.GraphMix or ColorStudioNodeType.Curve)
             || n.Blend is not (StudioLayerBlend.Normal or StudioLayerBlend.Multiply or StudioLayerBlend.Screen or StudioLayerBlend.Darken or StudioLayerBlend.Lighten)
             || n.FilmSettings is not null || n.Samples.Count != 0 || n.NegativeSamples.Count != 0) return false;
+        if (n.Type==ColorStudioNodeType.Curve && !LinearCurveV1.Valid(n)) return false;
         foreach (var (key,value) in n.NumericParameters)
         {
             if (!double.IsFinite(value)) return false;
+            if (n.Type==ColorStudioNodeType.Curve && !key.StartsWith("key",StringComparison.Ordinal)) continue;
             if (key == "exposure" && n.Type == ColorStudioNodeType.BasicTone && Math.Abs(value) <= 10) continue;
             if (n.Type == ColorStudioNodeType.WhiteBalance && key is "temperature" or "tint" && Math.Abs(value) <= 100) continue;
             if (n.Type == ColorStudioNodeType.BasicTone && key is "contrast" or "highlights" or "shadows" or "whites" or "blacks" or "saturation" && Math.Abs(value) <= 100) continue;
@@ -78,9 +80,11 @@ public sealed partial class LinearGraphV8
         private readonly float angle, radius, soft, low, high, feather;
         private readonly bool keyHue, keyY, tone;
         private readonly LinearQualifierV1? qualifier;
+        private readonly LinearCurveV1? curve;
         public Operation(ColorAdjustmentStackNode node, Space space, int input, int layer, double aspect, CancellationToken token)
         {
             Input=input; Layer=layer; Node=node;
+            if (node.Type==ColorStudioNodeType.Curve) curve=new LinearCurveV1(node);
             mask=node.LocalMask?.Compile(aspect,token);
             float P(string key, double fallback=0) => (float)node.NumericParameters.GetValueOrDefault(key,fallback);
             var xyz=space.Xyz;
@@ -125,6 +129,7 @@ public sealed partial class LinearGraphV8
             if (amount==0) return input;
             Vector3 effect;
             if (Layer>=0) effect=layer;
+            else if (curve is not null) effect=curve.Apply(input,luma);
             else if (white is {} wb) effect=wb.Apply(input);
             else
             {

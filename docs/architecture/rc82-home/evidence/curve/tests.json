@@ -1,0 +1,54 @@
+[
+  {
+    "group": "core",
+    "sha": "407412E8F80D740E0209FD9C975AAD2B1C280D8F55DA82EA9A70DAE37FF7259B",
+    "passed": "31",
+    "methods": [
+      "AllSupportedToneControlsAreLiveAndSingleGainMaintainsChannelRatios",
+      "ApprovedMiddleGrayLumaAndVersionedReopen",
+      "ConnectionsDriveActualPixelsNotListOrder",
+      "DisconnectMeansIdentityAndDetachedNodesPersist",
+      "ExtendedValuesSurviveSerializationAndSingleApplicationOfExposure (\"ACEScgAP1D60\")",
+      "ExtendedValuesSurviveSerializationAndSingleApplicationOfExposure (\"LinearProPhotoD50V2\")",
+      "ExtendedValuesSurviveSerializationAndSingleApplicationOfExposure (\"LinearSRgbD65\")",
+      "HueWrapSaturationSmoothIntersectionInvertAndVersionAreExplicit",
+      "IdentityIsExactThroughAllDomainsIncludingHdrAndNegatives",
+      "IndependentMaskHueAndLinearYIntersectBeforeMix",
+      "InsertDeleteAndSerializationAreExplicit",
+      "InvalidPortsCycleAndBranchesRejected",
+      "LayoutDoesNotChangeHistoricalSerialPixelsOrOrder",
+      "LayoutPersistenceClampsInvalidViewport",
+      "MixedColorsReallyUseSpacePrimariesAndBradford",
+      "OldQualifierKeepsHistoricalLinearFeatherNewIsOptInAndMatteMatchesEffect",
+      "ProxyReusesOnlyUnchangedParentsAndMatchesFrozenFullBands",
+      "RegistrationIsOwnedRetiredAndCancellationNeverFallsBack",
+      "RejectsWrongDomainsVersionsNonfiniteAndLegacyCallbacks",
+      "ReusedPreviewRowsMatchAreaIntegralOfFullLinearDag (53,91,17)",
+      "ReusedPreviewRowsMatchAreaIntegralOfFullLinearDag (63,31,63)",
+      "ReusedPreviewRowsMatchAreaIntegralOfFullLinearDag (71,43,1)",
+      "ReusedPreviewRowsMatchAreaIntegralOfFullLinearDag (91,53,17)",
+      "SingleChannelChangesOnlyThatChannelAndPreservesEndpointResiduals",
+      "SmoothShoulderRetainsMonotonicLuminanceAndNonFlatSpeculars",
+      "TwoPortMathUsesExtendedLinearRgb (Darken,0.2)",
+      "TwoPortMathUsesExtendedLinearRgb (Lighten,0.8)",
+      "TwoPortMathUsesExtendedLinearRgb (Multiply,0.16)",
+      "TwoPortMathUsesExtendedLinearRgb (Normal,0.8)",
+      "TwoPortMathUsesExtendedLinearRgb (Screen,0.84)",
+      "UnsupportedControlsMaskAndRangeDoNotReachBackend"
+    ]
+  },
+  {
+    "group": "wpf",
+    "sha": "C502703815EAD011AD0B41E483306228B6A738B9119FDB972AFAB39B7E89CF46",
+    "passed": "7",
+    "methods": [
+      "AuthorizedRawHighlightProbeCoverageDiagnosis",
+      "ChangedSourceOrUnapprovedAssignmentCannotCreateAColorSibling",
+      "CurveOnParallelBranchReopensAndMatchesIccTiff16",
+      "ExplicitPhotoVariantRejectsAlphaAndRetainsSource",
+      "PendingProfileImportCannotPublishToAnotherPhotoOrAlterPv8",
+      "PhotographerCanCreateParallelLinearGraphAndRecoverItFromLockedGroup",
+      "PublishedBitmapEvidenceTracksActualRecipeAndCacheReuse"
+    ]
+  }
+]

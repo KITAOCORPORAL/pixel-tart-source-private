@@ -72,7 +72,9 @@ public sealed record ColorAdjustmentStack(IReadOnlyList<ColorAdjustmentStackNode
         var nodes = (Nodes ?? Array.Empty<ColorAdjustmentStackNode>()).Select(node => node.Normalize()).ToArray();
         if (nodes.Length == 0 || nodes.Select(node => node.Id).Distinct().Count() != nodes.Length) throw new ArgumentException("Color Studio stack must contain unique nodes.");
         if (ProcessingVersion==LinearGraphV8.Version && (nodes.Length>64 || nodes.Any(n=>!LinearGraphV8.Supported(n))))
-            throw new InvalidDataException("线性图仅支持基础影调、相对白平衡、范围限定与线性混合，最多 64 个节点。");
+            throw new InvalidDataException("线性图支持基础影调、相对白平衡、曲线、范围限定与线性混合，最多 64 个节点。");
+        if(ProcessingVersion!=LinearGraphV8.Version && nodes.Any(n=>n.NumericParameters.ContainsKey(LinearCurveV1.VersionKey)))
+            throw new InvalidDataException("PV8 曲线不能在旧版工作空间中解释。");
         if(nodes.Any(n=>n.Type==ColorStudioNodeType.GraphMix)&&Graph?.Version!=2)throw new InvalidDataException("混合节点必须由版本2节点图解释。");
         return this with { Version=Graph is null?2:3, Nodes = nodes, Graph=Graph?.Freeze(nodes) };
     }
