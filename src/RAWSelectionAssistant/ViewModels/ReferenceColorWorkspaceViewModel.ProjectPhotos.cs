@@ -165,13 +165,65 @@ public sealed partial class ReferenceColorWorkspaceViewModel
         if(pending.Length>0)ProjectThumbnailWork=LoadProjectThumbnailsAsync(pending);
     }
 
+    // Bind unopened RAW files before committing the collection. Embedded JPEG is not
+    // source identity and is never substituted for a frozen editor or export master.
+    private async Task<ReferenceTargetItem[]> StagePhotoReferencesAsync(string[] files,
+        ReferenceTargetItem[] before, bool hashAll, CancellationToken token)
+    {
+        var known = before.ToDictionary(t => Path.GetFullPath(t.Path), StringComparer.OrdinalIgnoreCase);
+        var identity = before.Select(t => (t.Path, t.AssetId, t.LibraryId, t.SourceHash)).ToArray();
+        var unbound = new List<(ReferenceTargetItem Item, string Hash)>();
+        var hashes = await Task.Run(async () =>
+        {
+            var results = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var file in files)
+            {
+                token.ThrowIfCancellationRequested();
+                if (!hashAll && !RawMatchTiff16ProductPipeline.IsRaw(file)) continue;
+                await using var stream = new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.Read,
+                    1024 * 1024, FileOptions.Asynchronous | FileOptions.SequentialScan);
+                results.Add(file, Convert.ToHexString(await System.Security.Cryptography.SHA256.HashDataAsync(stream, token)));
+            }
+            return results;
+        }, token);
+        var staged = new List<ReferenceTargetItem>(files.Length);
+        foreach (var file in files)
+        {
+            token.ThrowIfCancellationRequested();
+            var hash = hashes.GetValueOrDefault(file);
+            if (known.TryGetValue(file, out var item))
+            {
+                if (hash is not null && (item.SourceHash ?? item.ObservedSourceHash) is {} prior &&
+                    !prior.Equals(hash, StringComparison.OrdinalIgnoreCase))
+                    throw new InvalidDataException("已有照片内容已改变，未复用其编辑记录。");
+                if (hash is not null && item.SourceHash is null) unbound.Add((item, hash));
+            }
+            else
+            {
+                item = new ReferenceTargetItem(file) { SourceHash = hash };
+                if (hash is not null) await LoadPersistentVersionsAsync(item, token);
+            }
+            staged.Add(item);
+        }
+        token.ThrowIfCancellationRequested();
+        if (_disposed || !before.SequenceEqual(Targets) ||
+            !identity.SequenceEqual(before.Select(t => (t.Path, t.AssetId, t.LibraryId, t.SourceHash))) ||
+            !files.SequenceEqual(staged.Select(t => Path.GetFullPath(t.Path)), StringComparer.OrdinalIgnoreCase))
+            throw new InvalidOperationException("准备照片时批次或路径已变化，请重新选择。");
+        if (unbound.Any(pair => (pair.Item.SourceHash ?? pair.Item.ObservedSourceHash) is {} prior &&
+            !prior.Equals(pair.Hash, StringComparison.OrdinalIgnoreCase)))
+            throw new InvalidDataException("准备照片时原片身份已改变，未关联旧记录。");
+        foreach (var (item, hash) in unbound) item.SourceHash ??= hash;
+        return staged.ToArray();
+    }
+
     internal async Task OpenIndexedProjectPhotosAsync(Guid project, IReadOnlyList<string> paths, Func<bool> current)
     {
         CheckProjectContext(project);
         if(project==Guid.Empty||paths.Count==0||paths.Any(p=>!SupportsPhoto(p)))throw new InvalidDataException("归片照片批次无效。");
         var files=paths.Select(Path.GetFullPath).ToArray();
         if(files.Distinct(StringComparer.OrdinalIgnoreCase).Count()!=files.Length)throw new InvalidDataException("归片批次路径重复。");
-        var before=Targets.ToArray();var prior=WorkflowProjectId;var staged=new List<ReferenceTargetItem>(files.Length);
+        var before=Targets.ToArray();var prior=WorkflowProjectId;
         void EnsureCurrent()
         {
             if(_disposed||!current()||WorkflowProjectId!=prior||!before.SequenceEqual(Targets))
@@ -180,27 +232,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel
         _acceptingProjectPhotos=true;
         try
         {
-            var identities=await Task.Run(async()=>
-            {
-                var result=new List<(string Path,string Hash)>();
-                foreach(var file in files)
-                {
-                    await using var stream=new FileStream(file,FileMode.Open,FileAccess.Read,FileShare.Read,
-                        1024*1024,FileOptions.Asynchronous|FileOptions.SequentialScan);
-                    result.Add((file,Convert.ToHexString(await System.Security.Cryptography.SHA256.HashDataAsync(stream))));
-                }
-                return result;
-            });
-            EnsureCurrent();
-            foreach(var (path,hash) in identities)
-            {
-                var existing=before.SingleOrDefault(t=>string.Equals(t.Path,path,StringComparison.OrdinalIgnoreCase));
-                if(existing?.SourceHash is{} known&&!known.Equals(hash,StringComparison.OrdinalIgnoreCase))
-                    throw new InvalidDataException("已有照片内容已改变，未复用其编辑记录。");
-                var target=existing??new ReferenceTargetItem(path){SourceHash=hash};
-                if(existing is null)await LoadPersistentVersionsAsync(target,CancellationToken.None);
-                staged.Add(target);
-            }
+            var staged = await StagePhotoReferencesAsync(files, before, true, CancellationToken.None);
             EnsureCurrent();await AcceptContextAsync(project,null,null);EnsureCurrent();
             WorkflowProjectId=project;SelectProjectBatch(staged);
             if(!await LoadTargetAsync(staged[0].Path))throw new IOException(StatusText);
@@ -221,12 +253,13 @@ public sealed partial class ReferenceColorWorkspaceViewModel
             var files = await Task.Run(()=>Directory.EnumerateFiles(folder).Where(SupportsPhoto).Order(StringComparer.OrdinalIgnoreCase).ToArray());
             if (files.Length==0) throw new IOException("这个文件夹中没有可打开的照片。");
             if (project!=WorkflowProjectId || _disposed || IsLoading || IsExporting || IsInstantGenerating) return;
-            var existing=Targets.ToDictionary(t=>t.Path,StringComparer.OrdinalIgnoreCase);
-            var items=files.Select(p=>existing.GetValueOrDefault(p)??new ReferenceTargetItem(p)).ToArray();
+            var revision = _activationRevision;
+            var items = await StagePhotoReferencesAsync(files, Targets.ToArray(), false, CancellationToken.None);
+            if (project!=WorkflowProjectId || _disposed || IsLoading || IsExporting || IsInstantGenerating || revision != _activationRevision) return;
             SelectProjectBatch(items);
             if (await LoadTargetAsync(items[0].Path)) ProjectThumbnailWork = LoadProjectThumbnailsAsync(items[1..]);
         }
-        catch(Exception ex) when (ex is IOException or InvalidOperationException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
+        catch(Exception ex) when (ex is IOException or InvalidDataException or InvalidOperationException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
         { StatusText="文件夹导入未完成。"+ex.Message;_dialogs.ShowError(StatusText); }
     }
 

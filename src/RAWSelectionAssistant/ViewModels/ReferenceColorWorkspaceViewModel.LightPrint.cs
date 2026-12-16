@@ -92,7 +92,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel
    try
    {
     if(!await ValidateTargetIdentityAsync(target,token))throw new IOException(target.Error);
-    var master=ReusableMaster(target,next)??await DecodeProfessionalInputAsync(target.Path,next,token);
+    var master=ReusableMaster(target,next)??await DecodeProfessionalInputAsync(target,next,token);
     var prepared=await PrepareProfessionalPreviewAsync(target,master,next,token);
     EnsurePreparedCurrent(target,prior,version,revision,token);target.RawDefinition=next;
     await PresentProfessionalPreviewAsync(target,prepared,revision,token);
@@ -149,7 +149,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel
     var definition=draft;
     // Quick draft uses a labelled bounded input; developing/export always use the full frozen source.
     ProfessionalRawMaster master;
-    if(RawMatchTiff16ProductPipeline.IsRaw(target.Path)||definition.InstantInput?.ColorDocument is not null)master=ReusableMaster(target,definition)??await DecodeProfessionalInputAsync(target.Path,definition,token);
+    if(RawMatchTiff16ProductPipeline.IsRaw(target.Path)||definition.InstantInput?.ColorDocument is not null)master=ReusableMaster(target,definition)??await DecodeProfessionalInputAsync(target,definition,token);
     else
     {
      BitmapSource source;
@@ -170,7 +170,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel
     Editor.IndependentRawMode=true;await Editor.SetSourceAsync(target.AssetId,null,token,render:false);Editor.PresentIndependentRaw(image);Editor.SetIndependentRawSize(new(image.PixelWidth,image.PixelHeight));LightPrintStatus="快速预览 · 正在核对原尺寸效果";
     await RefreshPreviewAnalysisAsync(token,image);
     CandidateProcessingEvidence.Enter("LightPrintQuickVisible",token);
-    var full=ReusableMaster(target,definition)??await DecodeProfessionalInputAsync(target.Path,definition,token);
+    var full=ReusableMaster(target,definition)??await DecodeProfessionalInputAsync(target,definition,token);
     using var fullOwner=ReferenceEquals(full.Image,target.LinearRawMaster?.Image)?null:full.Image;
     using var fullLease=StudioGlobalResources.RetainBuffer(full.Image,(long)full.Image.Rgb32.Length*4);
     var high=await RenderProfessionalPreviewAsync(full,definition,1600,token);BitmapSource complete;

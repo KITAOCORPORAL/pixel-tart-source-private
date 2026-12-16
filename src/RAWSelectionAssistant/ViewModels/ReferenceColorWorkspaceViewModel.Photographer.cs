@@ -71,7 +71,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel
      var film=ApplyLightPrintFrame(new InstantFilmDefinition(true,recipe.Profile.LegacyId,profile.ChemicalGeneration,AlgorithmVersion:3){V3=recipe});
      return(choice,profile,film);
     }).ToArray();
-    var master=galleryMaster??ReusableMaster(target,basis)??await DecodeProfessionalInputAsync(target.Path,basis,token);
+    var master=galleryMaster??ReusableMaster(target,basis)??await DecodeProfessionalInputAsync(target,basis,token);
     using var owner=ReferenceEquals(master.Image,target.LinearRawMaster?.Image)?null:master.Image;
     using var pin=StudioGlobalResources.RetainBuffer(master.Image,(long)master.Image.Rgb32.Length*4);
     var images=new List<(PhotographerPaper,BitmapSource)>();

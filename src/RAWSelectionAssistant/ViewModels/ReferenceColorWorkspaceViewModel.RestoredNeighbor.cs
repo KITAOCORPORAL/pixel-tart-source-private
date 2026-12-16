@@ -18,6 +18,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel
         public readonly CancellationTokenSource Stop = new();
         public Task Work = Task.CompletedTask;
         public FrozenRawMaster? Master;
+        public LegacyDecodeWitness? Witness;
         public IDisposable? Charge;
         public bool Matches(ReferenceTargetItem target) => ReferenceEquals(Target, target) &&
             target.Path == Path && target.AssetId == Asset && target.LibraryId == Library && target.RawDefinition is null &&
@@ -60,7 +61,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel
             !RawMatchTiff16ProductPipeline.IsRaw(item.Path) || item.SourceHash is not {Length:64} hash ||
             !string.Equals(hash, item.ObservedSourceHash, StringComparison.OrdinalIgnoreCase)) return;
         long held = Targets.Sum(t => (t.RawMaster?.Image.PixelCount ?? 0) * 12L);
-        if (held >= ProfessionalRawResourcePolicy.MasterBudgetBytes) return;
+        if (held >= LegacyRetentionLimit()) return;
         var request = new NeighborRequest(item,hash);
         _restoredNeighbor = request;
         NeighborPreparation = request.Work = PrepareNeighborAsync(request,held);
@@ -87,7 +88,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel
                 var budget = StudioGlobalResources.RetentionTarget(memory.TotalAvailableMemoryBytes,
                     memory.MemoryLoadBytes,memory.HighMemoryLoadThresholdBytes);
                 using var process = Process.GetCurrentProcess();
-                if (held + bytes > ProfessionalRawResourcePolicy.MasterBudgetBytes || peak > budget - StudioGlobalResources.AccountedBytes ||
+                if (held + bytes > LegacyRetentionLimit() || peak > budget - StudioGlobalResources.AccountedBytes ||
                     peak > StudioGlobalResources.TotalLimit - Math.Max(process.PrivateMemorySize64,process.WorkingSet64)) return;
                 using var timing = StudioPreviewDiagnostics.Measure("RestoredNeighborDecode");
                 using (StudioGlobalResources.ReserveWork(peak))
@@ -96,12 +97,20 @@ public sealed partial class ReferenceColorWorkspaceViewModel
                 if (!ReferenceEquals(request,_restoredNeighbor) || !request.Matches(request.Target) || _disposed ||
                     !Targets.Contains(request.Target) || request.Target.RawMaster is not null || !request.Verified(candidate) ||
                     candidate.Image.PixelCount > pixels) return;
+                using var lifetime = StudioGlobalResources.RetainBuffer(candidate.Image, candidate.Image.PixelCount * 12L);
                 // Finish reading the master before allowing cancellation to dispose it. Only
                 // this immutable source proxy can enter the existing bounded navigation LRU.
                 await LoadRawNavigationPreviewAsync(candidate, CancellationToken.None);
                 token.ThrowIfCancellationRequested();
                 if (!ReferenceEquals(request,_restoredNeighbor) || !request.Matches(request.Target) ||
                     !Targets.Contains(request.Target) || request.Target.RawMaster is not null || _disposed) return;
+                var witness = await Task.Run(() => LegacyDecodeWitness.Capture(candidate, token), token);
+                token.ThrowIfCancellationRequested();
+                if (!ReferenceEquals(request,_restoredNeighbor) || !request.Matches(request.Target) || _disposed ||
+                    !Targets.Contains(request.Target) || request.Target.RawMaster is not null ||
+                    (request.Target.LegacyWitness is {} prior && prior != witness) ||
+                    Targets.Sum(t => (t.RawMaster?.Image.PixelCount ?? 0) * 12L) + bytes > LegacyRetentionLimit()) return;
+                request.Witness = witness;
                 request.Charge = StudioGlobalResources.RetainBuffer(candidate.Image,candidate.Image.PixelCount * 12L);
                 request.Master = candidate;
                 candidate = null;
@@ -124,33 +133,29 @@ public sealed partial class ReferenceColorWorkspaceViewModel
 
     private async Task<FrozenRawMaster> ActivateLegacyMasterAsync(ReferenceTargetItem target,CancellationToken token)
     {
-        if (target.RawMaster is {} existing) return existing;
+        if (target.RawMaster is {} existing)
+        {
+            VerifyLegacySource(target, existing);
+            target.LegacyLastUse = ++_legacyUse;
+            return existing;
+        }
         if (_restoredNeighbor is {} request && request.Matches(target))
         {
             // A navigation change cancels only this waiter. Repeated A/B requests join
             // the same decode, with no late publication to the now-active editor.
             await request.Work.WaitAsync(token);
             token.ThrowIfCancellationRequested();
-            if (ReferenceEquals(request,_restoredNeighbor) && request.Matches(target) && request.Master is {} ready)
+            if (ReferenceEquals(request,_restoredNeighbor) && request.Matches(target) && !_disposed &&
+                Targets.Contains(target) && request.Master is {} ready && request.Witness is {} witness)
             {
+                RememberLegacyMaster(target, ready, witness);
                 request.Master = null;
                 RetireNeighbor();
                 StudioPreviewDiagnostics.Mark("RestoredNeighborHit");
-                return target.RawMaster = ready;
+                return ready;
             }
         }
         else if (_restoredNeighbor is not null) RetireNeighbor();
-        token.ThrowIfCancellationRequested();
-        var path = target.Path;
-        using var timing = StudioPreviewDiagnostics.Measure("ForegroundRawDecode");
-        var decoded = await DecodeStudioRawAsync(path,token);
-        if (token.IsCancellationRequested || _disposed || path != target.Path ||
-            !string.Equals(target.ObservedSourceHash,decoded.SourceSha256,StringComparison.OrdinalIgnoreCase))
-        {
-            decoded.Image.Dispose();
-            token.ThrowIfCancellationRequested();
-            throw new IOException("RAW 解码期间源文件发生变化。");
-        }
-        return target.RawMaster = decoded;
+        return await DecodeLegacyForegroundAsync(target, token);
     }
 }

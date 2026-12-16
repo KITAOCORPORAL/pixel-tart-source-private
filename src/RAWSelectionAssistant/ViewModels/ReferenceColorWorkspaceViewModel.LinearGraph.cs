@@ -63,7 +63,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel
             if (oldMaster!=null && oldMaster.Contract.DecodeKey==next.DecodeKey) preparedMaster=oldMaster;
             else if (isRaw && oldMaster!=null && oldMaster.Contract.DecodeKey==RawWideOutputV1.BaseDefinition(next).DecodeKey)
                 preparedMaster=await Task.Run(()=>RawWideOutputV1.ConvertMaster(oldMaster,next,token),token);
-            else preparedMaster=await DecodeProfessionalInputAsync(target.Path,next,token);
+            else preparedMaster=await DecodeProfessionalInputAsync(target,next,token);
             var ready=await PrepareProfessionalPreviewAsync(target,preparedMaster,next,token);
             EnsurePreparedCurrent(target,previous,previousId,revision,token);
             CancelRawLocalPreview(); CancelTargetThumbnail(target.Id); Editor.StopProcessing();

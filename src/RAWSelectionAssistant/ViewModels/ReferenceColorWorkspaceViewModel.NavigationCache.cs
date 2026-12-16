@@ -60,6 +60,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel
         var token = _navigationLifetime.Token;
         try
         {
+            using var charge = StudioGlobalResources.RetainBuffer(master.Image, master.Image.PixelCount * 12L);
             var preview = await Task.Run(() =>
             {
                 using var work = StudioPreviewDiagnostics.Measure("RawProxyAndBitmap");

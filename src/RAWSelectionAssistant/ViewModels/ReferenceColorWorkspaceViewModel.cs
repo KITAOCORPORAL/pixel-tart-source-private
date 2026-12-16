@@ -175,7 +175,9 @@ public sealed partial class ReferenceColorWorkspaceViewModel : ObservableObject,
                     if(version.RawDefinition is {} professional)await ExportProfessionalRawAsync(item.Item,professional,path,StudioExportFormat.Tiff,_exportCancellation.Token);
                     else if (raw)
                     {
-                        var master = item.Item.RawMaster ??= await DecodeStudioRawAsync(item.Item.Path, _exportCancellation.Token);
+                        var master = await ActivateLegacyMasterAsync(item.Item, _exportCancellation.Token);
+                        using var pixels = StudioGlobalResources.RetainBuffer(master.Image, master.Image.PixelCount * 12L);
+                        TrimLegacyMasters();
                         await ExportFrozenRawAsync(master, path, version.Look, version.Stack, version.Film, version.Engine, version.Mode, _exportCancellation.Token);
                     }
                     else
@@ -248,7 +250,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel : ObservableObject,
         InitializeRangeSelection();
         BuildColorSpaceModelCommand = new AsyncRelayCommand(_ => BuildColorSpaceModelAsync(), _ => Editor.SourceImage is not null);
         ChooseTargetCommand = new AsyncRelayCommand(_ => ChooseTargetAsync(), _ => !IsLoading && !IsExporting && !IsInstantGenerating);
-        StopProcessingCommand = new RelayCommand(_ => {CancelLightPrintTask(true);CancelComparison();ExitInstantPresentationForLifecycle();RetireNeighbor();_sessionPreparationCancellation?.Cancel();Editor.StopProcessing();_activationCancellation?.Cancel();Interlocked.Increment(ref _activationRevision);InvalidateProfessionalPreview();}, _ => Editor.IsBusy || IsLoading || IsInstantGenerating || IsComparisonPreparing || !LightPrintPreviewWork.IsCompleted || SelectSecondExposureCommand?.CanExecute(null)==false || !ProfessionalDetailWork.IsCompleted);
+        StopProcessingCommand = new RelayCommand(_ => {_pickerImport?.Cancel();CancelLightPrintTask(true);CancelComparison();ExitInstantPresentationForLifecycle();RetireNeighbor();_sessionPreparationCancellation?.Cancel();Editor.StopProcessing();_activationCancellation?.Cancel();Interlocked.Increment(ref _activationRevision);InvalidateProfessionalPreview();}, _ => Editor.IsBusy || IsLoading || IsInstantGenerating || IsComparisonPreparing || !LightPrintPreviewWork.IsCompleted || SelectSecondExposureCommand?.CanExecute(null)==false || !ProfessionalDetailWork.IsCompleted);
         CopyAdjustmentsCommand = new RelayCommand(_ => CopyCurrentAdjustments(), _ => ActiveTarget is not null && !IsLoading && !IsProfessionalRaw);
         ApplyAdjustmentsCommand = new RelayCommand(_ => ApplyCopiedAdjustments(), _ => HasCopiedAdjustments && SelectedTargets.Any() && !IsLoading);
         PreparePublishingCommand = new AsyncRelayCommand(_ => PreparePublishingAsync(), _ => OpenPublishing is not null && SelectedTargets.Any() && !IsExporting && !IsInstantGenerating);
@@ -324,6 +326,8 @@ public sealed partial class ReferenceColorWorkspaceViewModel : ObservableObject,
                 CancelTargetThumbnail(removed.Id);
                 if (removed.RawMaster is { } retiredMaster)
                 { for (var entry = _navigationPreviews.First; entry is not null;) { var next = entry.Next; if (entry.Value.Generation == retiredMaster.DecodeGenerationId) _navigationPreviews.Remove(entry); entry = next; } }
+                // Session transfer and rollback retain the same items until commit.
+                if (!_sessionLoading && !_skipSessionPreparation) removed.RawMaster = null;
                 _observedTargets.Remove(removed);
             }
             if (args.NewItems is not null) foreach (ReferenceTargetItem target in args.NewItems)
@@ -647,9 +651,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel : ObservableObject,
             target.AssetId = newAsset;
         }
         target.IsSelected = true;
-        // RAW thumbnail and activation must share one session-owned master.  Starting both
-        // operations concurrently would allow the ??= assignment below to race and decode
-        // the same nondeterministic source twice.
+        // The active legacy thumbnail is derived from the accepted editor master.
         if (RawMatchTiff16ProductPipeline.IsRaw(target.Path))
         {
             // Discover the selected persistent processing definition before choosing a decoder.
@@ -664,7 +666,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel : ObservableObject,
                 catch(Exception error)when(error is InvalidDataException or IOException or InvalidOperationException)
                 {FailedTarget=target;target.Status=ReferenceTargetStatus.Failed;target.Error=error.Message;StatusText=error.Message;return false;}
             }
-            if (target.Thumbnail is null)
+            if (target.RawDefinition is not null && target.Thumbnail is null)
                 await LoadThumbnailAsync(target, CancellationToken.None);
             await ActivateTargetAsync(target);
             return ReferenceEquals(ActiveTarget, target) && target.Status != ReferenceTargetStatus.Failed;
@@ -692,7 +694,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel : ObservableObject,
         {
             if(item.RawDefinition is {} definition)
             {
-                var master=item.LinearRawMaster??await DecodeProfessionalInputAsync(item.Path,definition,token);
+                var master=item.LinearRawMaster??await DecodeProfessionalInputAsync(item,definition,token);
                 if(!string.Equals(master.Contract.SourceSha256,item.SourceHash,StringComparison.OrdinalIgnoreCase))throw new IOException("RAW 缩略图源身份改变。");
                 item.LinearRawMaster=master;item.RawInput=master.Contract;
                 using var rendered=await Task.Run(()=>ProfessionalRawPipeline.RenderPreview(master,definition,320,token),token);
@@ -703,9 +705,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel : ObservableObject,
             }
             if (RawMatchTiff16ProductPipeline.IsRaw(item.Path))
             {
-                var master = item.RawMaster ??= await DecodeStudioRawAsync(item.Path, token);
-                PrepareRawThumbnail(item, master, token);
-                item.Status = ReferenceTargetStatus.Pending;
+                await LoadProjectRawThumbnailAsync(item, token);
                 return;
             }
             var path = item.Path;
@@ -770,9 +770,9 @@ public sealed partial class ReferenceColorWorkspaceViewModel : ObservableObject,
                 if(revision!=Volatile.Read(ref _activationRevision))return;
                 if(target.RawDefinition is not null){await ActivateProfessionalRawAsync(target,revision,token);return;}
             }
-            Editor.RawLocalEditing=false;Editor.IndependentRawMode=false;Editor.LinearDocumentEditing=false;
             var isRaw = RawMatchTiff16ProductPipeline.IsRaw(target.Path);
             var rawMaster = isRaw ? await ActivateLegacyMasterAsync(target, token) : null;
+            using var sourceCharge = rawMaster is null ? null : StudioGlobalResources.RetainBuffer(rawMaster.Image, rawMaster.Image.PixelCount * 12L);
             HighBitDepthImageBuffer? rawProxy = null;
             BitmapSource? image;
             if (rawMaster is null)
@@ -790,6 +790,14 @@ public sealed partial class ReferenceColorWorkspaceViewModel : ObservableObject,
             await FlushMetadataAsync();
             if (revision != Volatile.Read(ref _activationRevision)) return;
             OnPropertyChanged(nameof(IsProfessionalRaw));OnPropertyChanged(nameof(PhotoGradeRasterToolsEnabled));OnPropertyChanged(nameof(IsLegacyRaw));
+            if (rawMaster is not null)
+            {
+                if (!Targets.Contains(target) || token.IsCancellationRequested) return;
+                VerifyLegacySource(target, rawMaster);
+                target.RawMaster ??= rawMaster;
+                target.LegacyLastUse = ++_legacyUse;
+            }
+            Editor.RawLocalEditing=false;Editor.IndependentRawMode=false;Editor.LinearDocumentEditing=false;
             StudioPreviewDiagnostics.Mark("RestoreEditor:"+revision);
             Editor.RestoreTargetEngine(target.EngineSnapshot, target.ExecutionModeSnapshot);
             Editor.ApplyTargetSnapshot(target.AppliedLookSnapshot, target.FilmSettingsSnapshot, target.ColorAdjustmentStackSnapshot, render: false, targetIdentity: target.ActiveEditVersionId ?? target.Id);
@@ -805,15 +813,36 @@ public sealed partial class ReferenceColorWorkspaceViewModel : ObservableObject,
             Editor.CopyCurrentLookTo([target]);
             target.Status = target.AppliedLookSnapshot is null && target.ColorAdjustmentStackSnapshot is null ? ReferenceTargetStatus.Pending : ReferenceTargetStatus.Adjusted;
             CaptureEditVersion(target);EnsureR53Variants(target);
-            ScheduleTargetThumbnail(target);
+            if (rawMaster is not null) PrepareRawThumbnail(target, rawMaster, token);
+            else ScheduleTargetThumbnail(target);
             if (ReferenceEquals(FailedTarget, target)) FailedTarget = null;
+            TrimLegacyMasters();
             PrefetchNavigationNeighbor(target);
             PredictRestoredNeighbor(target);
         }
         catch (OperationCanceledException) { }
         catch (Exception ex) when (ex is System.Runtime.InteropServices.COMException or InvalidDataException or IOException or UnauthorizedAccessException or NotSupportedException or ArgumentException or InvalidOperationException)
-        { if(revision!=Volatile.Read(ref _activationRevision))return; target.Status = ReferenceTargetStatus.Failed; target.Error = target.RawDefinition is not null ? "专业 RAW 失败："+ex.Message : ex is RawDecodeException ? "RAW 相机文件无法进行 16 位解码" : "照片无法读取"; if (revision == Volatile.Read(ref _activationRevision)) { FailedTarget = target; StatusText = target.Error + "；现有色彩方案保持不变。请重试。"; } }
-        finally { IsLoading = Interlocked.Decrement(ref _loadingActivations) > 0; StopProcessingCommand.RaiseCanExecuteChanged(); }
+        {
+            if (revision != Volatile.Read(ref _activationRevision)) return;
+            target.Status = ReferenceTargetStatus.Failed;
+            target.Error = ex switch
+            {
+                StudioBudgetException => "处理内存不足，保留当前画面。",
+                _ when ex.Data["StudioFailure"] is StudioProcessingFailure => ex.Message,
+                _ when target.RawDefinition is not null => "专业 RAW 失败：" + ex.Message,
+                RawDecodeException => "RAW 相机文件无法进行 16 位解码",
+                _ => "照片无法读取"
+            };
+            FailedTarget = target;
+            StatusText = target.Error + "；现有色彩方案保持不变。请重试。";
+        }
+        finally
+        {
+            if (Interlocked.Decrement(ref _loadingActivations) == 0 && !_disposed && (!ReferenceEquals(ActiveTarget, target) || target.RawDefinition is not null))
+                TrimLegacyMasters();
+            IsLoading = Volatile.Read(ref _loadingActivations) > 0;
+            StopProcessingCommand.RaiseCanExecuteChanged();
+        }
     }
 
     private BitmapSource? FrozenRasterExportSource(string path, string? sourceHash)
@@ -864,9 +893,10 @@ public sealed partial class ReferenceColorWorkspaceViewModel : ObservableObject,
         _observedTargets.Clear();
         foreach (var id in _thumbnailJobs.Keys.ToArray()) CancelTargetThumbnail(id);
         // The running export owns disposal in its finally block; closing only signals cancellation.
-        _projectThumbnails?.Cancel(); _exportCancellation?.Cancel(); Editor.Dispose();TargetImage=null;foreach(var target in Targets){target.Thumbnail=null;target.SourceThumbnail=null;}
+        _pickerImport?.Cancel(); _projectThumbnails?.Cancel(); _exportCancellation?.Cancel(); Editor.Dispose();TargetImage=null;foreach(var target in Targets){target.Thumbnail=null;target.SourceThumbnail=null;}
     }
 
+    private CancellationTokenSource? _pickerImport;
     private async Task ChooseTargetAsync()
     {
         if(IsLoading || IsExporting || IsInstantGenerating)return;
@@ -876,17 +906,43 @@ public sealed partial class ReferenceColorWorkspaceViewModel : ObservableObject,
             var paths = _dialogs.ChooseFiles(StudioLocalizationService.Current["导入待调色照片（源文件只读）"], StudioLocalizationService.Current["ImagesRaw"] + "|*.jpg;*.jpeg;*.png;*.tif;*.tiff;*.bmp;*.cr2;*.cr3;*.nef;*.arw;*.raf;*.rw2;*.orf;*.dng;*.pef;*.nrw;*.ori;*.3fr;*.fff;*.iiq;*.srw;*.rwl;*.x3f", true);
             if(paths.Count==0){StatusText="已取消导入；现有照片和调整保持不变。";return;}
             IsLoading=true;
-            var items=paths.Distinct(StringComparer.OrdinalIgnoreCase).Select(GetOrCreateTarget).ToArray();
-            using var gate=new SemaphoreSlim(3,3);
-            await Task.WhenAll(items.Select(async item=>{await gate.WaitAsync();try{await LoadThumbnailAsync(item,CancellationToken.None);}finally{gate.Release();}}));
-            if(items.Length>0){items[0].IsSelected=true;await ActivateTargetAsync(items[0]);}
+            using var request = new CancellationTokenSource();
+            _pickerImport = request;
+            StopProcessingCommand.RaiseCanExecuteChanged();
+            var files = paths.Select(Path.GetFullPath).Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
+            StatusText = $"正在核对 {files.Length} 张照片的来源…";
+            var before = Targets.ToArray();
+            var project = WorkflowProjectId;
+            var revision = _activationRevision;
+            var items = await StagePhotoReferencesAsync(files, before, false, request.Token);
+            request.Token.ThrowIfCancellationRequested();
+            if (_disposed || project != WorkflowProjectId || revision != _activationRevision || !before.SequenceEqual(Targets)) return;
+            var existing = before.ToHashSet();
+            _refreshingFilmstrip = true;
+            try { foreach (var item in items) if (!existing.Contains(item)) Targets.Add(item); }
+            finally { _refreshingFilmstrip = false; RefreshFilmstrip(); }
+            using var gate = new SemaphoreSlim(3, 3);
+            var raster = items.Where(item => !RawMatchTiff16ProductPipeline.IsRaw(item.Path));
+            await Task.WhenAll(raster.Select(async item =>
+            {
+                await gate.WaitAsync(request.Token);
+                try { await LoadThumbnailAsync(item, request.Token); }
+                finally { gate.Release(); }
+            }));
+            request.Token.ThrowIfCancellationRequested();
+            if (_disposed || project != WorkflowProjectId || revision != _activationRevision || !Targets.Contains(items[0])) return;
+            items[0].IsSelected = true;
+            await ActivateTargetAsync(items[0]);
+            if (!_disposed && !_navigationPaused && !request.IsCancellationRequested && ReferenceEquals(ActiveTarget, items[0]))
+                ProjectThumbnailWork = LoadProjectThumbnailsAsync(items.Skip(1).Where(t => RawMatchTiff16ProductPipeline.IsRaw(t.Path)).ToArray());
         }
-        catch(Exception error)when(error is IOException or UnauthorizedAccessException or ArgumentException or InvalidOperationException or NotSupportedException or System.Runtime.InteropServices.COMException or System.ComponentModel.Win32Exception)
+        catch (OperationCanceledException) { if (!_disposed) StatusText = "已停止导入，原片和已有调整已保留。"; }
+        catch(Exception error)when(error is IOException or InvalidDataException or UnauthorizedAccessException or ArgumentException or InvalidOperationException or NotSupportedException or System.Runtime.InteropServices.COMException or System.ComponentModel.Win32Exception)
         {
             StatusText="导入未完成："+error.Message+"。可再次点击导入，现有照片和调整未清空。";
             _dialogs.ShowError(StatusText);
         }
-        finally{IsLoading=false;ChooseTargetCommand.RaiseCanExecuteChanged();}
+        finally{_pickerImport=null;IsLoading=false;ChooseTargetCommand.RaiseCanExecuteChanged(); StopProcessingCommand.RaiseCanExecuteChanged();}
     }
 
     private async Task ExportAsync(IReadOnlyList<ReferenceTargetItem> items, string? retryDirectory = null, IReadOnlyDictionary<Guid, StudioConfirmedVersionBinding>? confirmed = null, Guid? confirmedAlbum = null)
@@ -951,7 +1007,9 @@ public sealed partial class ReferenceColorWorkspaceViewModel : ObservableObject,
                     else if (isRaw)
                     {
                         // AtomicTiffWriter validates the temporary TIFF before the destination becomes visible.
-                        var master = item.RawMaster ??= await DecodeStudioRawAsync(item.Path, _exportCancellation.Token);
+                        var master = await ActivateLegacyMasterAsync(item, _exportCancellation.Token);
+                        using var pixels = StudioGlobalResources.RetainBuffer(master.Image, master.Image.PixelCount * 12L);
+                        TrimLegacyMasters();
                         if(StudioQuickExport.Extension(item.Path,format)==".tif")
                         {
                             await ExportFrozenRawAsync(master, temp, frozenItem.Look, frozenItem.Stack, frozenItem.Film, frozenItem.Engine, frozenItem.Mode, _exportCancellation.Token);
@@ -1173,6 +1231,21 @@ public sealed class ReferenceTargetItem : ObservableObject
         get=>_linearRawMaster;
         set{if(value is not null&&ReferenceEquals(_linearRawMaster?.Image,value.Image)){_linearRawMaster=value;return;}_linearRawMaster=value;if(value is null){StudioGlobalResources.Release(MasterResourceOwner,"Master");return;}var weak=new WeakReference<ReferenceTargetItem>(this);StudioGlobalResources.Store(MasterResourceOwner,"Master",(long)value.Image.Rgb32.Length*sizeof(float),()=>{if(weak.TryGetTarget(out var target))if(ReferenceEquals(target._linearRawMaster,value))target._linearRawMaster=null;});StudioGlobalResources.BindRetainedBuffer(value.Image,MasterResourceOwner,"Master");}
     }
-    public FrozenRawMaster? RawMaster { get; set; }
+    internal LegacyDecodeWitness? LegacyWitness { get; set; }
+    internal long LegacyLastUse { get; set; }
+    private FrozenRawMaster? _rawMaster;
+    private IDisposable? _legacyCharge;
+    public FrozenRawMaster? RawMaster
+    {
+        get => _rawMaster;
+        set
+        {
+            if (ReferenceEquals(value, _rawMaster)) return;
+            var charge = value is null ? null : StudioGlobalResources.RetainBuffer(value.Image, value.Image.PixelCount * 12L);
+            _legacyCharge?.Dispose();
+            _legacyCharge = charge;
+            _rawMaster = value;
+        }
+    }
     public ReferenceExportStatus ExportStatus { get; set; }
 }

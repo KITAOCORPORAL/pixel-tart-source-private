@@ -46,6 +46,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel
             var token = job.Cancellation.Token; var entered = false;
             try
             {
+                using var charge = master is null ? null : StudioGlobalResources.RetainBuffer(master.Image, master.Image.PixelCount * 12L);
                 await Task.Delay(250, token); await _thumbnailSlots.WaitAsync(token); entered = true;
                 BitmapSource result;
                 if (engine == ColorStudioMatchEngine.MatchV4Beta)

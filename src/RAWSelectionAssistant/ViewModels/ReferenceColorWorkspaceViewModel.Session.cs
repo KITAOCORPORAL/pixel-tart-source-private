@@ -224,6 +224,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel
                 foreach(var item in oldTargets.Concat(restored)){item.LinearRawMaster=null;item.RawMaster=null;}
                 throw;
             }
+            if (staged is null) foreach (var item in restored) item.RawMaster = null;
             _sourceCache.Clear();foreach(var cached in oldSourceCache)_sourceCache.AddLast(cached);
             Targets.Clear();foreach(var item in oldTargets)Targets.Add(item);
             FailedTarget=oldFailed;Editor.RestoreTargetEngine(oldEngine,oldMode);

@@ -162,7 +162,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel
             // Reuse the exact frozen full source used by legacy editing; never a proxy or a second native
             // decode on first conversion. After success the new rendered master replaces the old cache.
             var decodeWatch=Stopwatch.StartNew();var reusable=ReusableMaster(target,definition);var cacheHit=reusable is not null;
-            var master=reusable??(definition.InputConfiguration=="LegacyRawEditsSrgbFloatV1"?await RebuildLegacyRawInputAsync(target.Path,definition,target.RawMaster,token):await DecodeProfessionalInputAsync(target.Path,definition,token));
+            var master=reusable??(definition.InputConfiguration=="LegacyRawEditsSrgbFloatV1"?await RebuildLegacyRawInputAsync(target,definition,target.RawMaster,token):await DecodeProfessionalInputAsync(target,definition,token));
             if(!string.Equals(master.Contract.SourceSha256,target.SourceHash??target.ObservedSourceHash,StringComparison.OrdinalIgnoreCase))throw new IOException("生成期间源文件身份改变。");
             var decodeMs=decodeWatch.Elapsed.TotalMilliseconds;var pixelWatch=Stopwatch.StartNew();
             using var presentationMaster=StudioGlobalResources.RetainBuffer(master.Image,(long)master.Image.Rgb32.Length*sizeof(float));

@@ -19,14 +19,15 @@ public sealed partial class ReferenceColorWorkspaceViewModel
     public double RawBlueGain {get;set;}=1;
     public bool RawUseCameraWhiteBalance {get;set;}=true;
     public string RawPipelineStatus {get;private set;}="PV4 · 线性 ProPhoto / LibRaw，相机白平衡只在解码应用一次";
-    private async Task<ProfessionalRawMaster> DecodeProfessionalInputAsync(string path,ProfessionalRawDefinition definition,CancellationToken token=default)
+    private async Task<ProfessionalRawMaster> DecodeProfessionalInputAsync(ReferenceTargetItem target,ProfessionalRawDefinition definition,CancellationToken token=default)
     {
+        var path = target.Path;
         using var decodeMeasurement=StudioPreviewDiagnostics.Measure("DecodeMaster");
         if(definition.RawWideOutput is not null && _professionalDecoder is ProfessionalRawDecoder native)
             return await native.DecodeAsync(path,definition,token);
         if(definition.RawWideOutput is not null){var original=RawWideOutputV1.BaseDefinition(definition);var decoded=await _professionalDecoder.DecodeAsync(path,original,token);try{return RawWideOutputV1.ConvertMaster(decoded,definition,token);}finally{decoded.Image.Dispose();}}
         if(definition.SrgbExposure is not null||definition.RenderedInputVersion==2)return await RenderedSrgbInput.ReadAsync(path,definition,token);
-        if(definition.InputConfiguration=="LegacyRawEditsSrgbFloatV1")return await RebuildLegacyRawInputAsync(path,definition,null,token);
+        if(definition.InputConfiguration=="LegacyRawEditsSrgbFloatV1")return await RebuildLegacyRawInputAsync(target,definition,target.RawMaster,token);
         if(definition.InputConfiguration!="RenderedSrgbFloatV1")return await _professionalDecoder.DecodeAsync(path,definition,token);
         if(definition.InstantInput is not {Mode:"CurrentEdits"} recipe)return await InstantFilmJpegInput.ReadAsync(path,definition,token);
         using var source=System.IO.File.OpenRead(path);
@@ -36,19 +37,31 @@ public sealed partial class ReferenceColorWorkspaceViewModel
         token.ThrowIfCancellationRequested();
         return InstantFilmJpegInput.FromRendered(rendered,sourceHash,definition);
     }
-    private async Task<ProfessionalRawMaster> RebuildLegacyRawInputAsync(string path,ProfessionalRawDefinition definition,FrozenRawMaster? frozen,CancellationToken token)
+    private async Task<ProfessionalRawMaster> RebuildLegacyRawInputAsync(ReferenceTargetItem target,ProfessionalRawDefinition definition,FrozenRawMaster? frozen,CancellationToken token)
     {
+        var path = target.Path;
         definition.Validate();await ProfessionalRawResourcePolicy.HeavyWork.WaitAsync(token);
         try
         {
-            if(frozen is null)
+            if (frozen is not null)
             {
-                using var decodeWork=StudioGlobalResources.ReserveWork(StudioGlobalResources.MasterLimit);
-                frozen=await _rawPipeline.DecodeFrozenMasterAsync(path,token);
+                await frozen.ValidateSourceAsync(token);
+                return await Task.Run(() => LegacyRawInstantInput.Render(frozen, definition, _rawPipeline, token), token);
             }
-            else await frozen.ValidateSourceAsync(token);
+            // A PV6 rebuild must prove the same upright legacy pixels as the original
+            // edit. We already own HeavyWork. Do not enter the foreground queue again.
+            FrozenRawMaster input;
+            using (StudioGlobalResources.ReserveWork(StudioGlobalResources.MasterLimit))
+                input = await DecodeStudioRawAsync(path, token);
+            using var owned = input.Image;
+            using var charge = StudioGlobalResources.RetainBuffer(owned, owned.PixelCount * 12L);
+            var witness = await Task.Run(() => LegacyDecodeWitness.Capture(input, token), token);
             token.ThrowIfCancellationRequested();
-            return await Task.Run(()=>LegacyRawInstantInput.Render(frozen,definition,_rawPipeline,token),token);
+            if (_disposed || path != target.Path || !string.Equals(input.SourceSha256, definition.InstantInput!.LegacyRaw!.SourceSha256, StringComparison.OrdinalIgnoreCase))
+                throw StudioFailureException.SourceChanged("胶片重建期间原片已变化。");
+            CheckLegacyPixels(target, witness);
+            target.LegacyWitness ??= witness;
+            return await Task.Run(() => LegacyRawInstantInput.Render(input, definition, _rawPipeline, token), token);
         }
         finally{ProfessionalRawResourcePolicy.HeavyWork.Release();}
     }
@@ -83,7 +96,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel
             {
                 var previous=target.RawDefinition;var version=target.ActiveEditVersionId;var revision=Volatile.Read(ref _activationRevision);
                 var next=previous with{WhiteBalance=RawUseCameraWhiteBalance?"Camera":"CameraGains",RedGain=RawRedGain,GreenGain=RawGreenGain,BlueGain=RawBlueGain,ExposureEv=LinearGraphV8.IsActive(previous)?0:RawExposureEv};next=next.Validate();
-                var master=target.LinearRawMaster?.Contract.DecodeKey==next.DecodeKey?target.LinearRawMaster:await DecodeProfessionalInputAsync(target.Path,next);
+                var master=target.LinearRawMaster?.Contract.DecodeKey==next.DecodeKey?target.LinearRawMaster:await DecodeProfessionalInputAsync(target,next);
                 if(_disposed||!ReferenceEquals(ActiveTarget,target)||target.ActiveEditVersionId!=version||target.RawDefinition!=previous||revision!=Volatile.Read(ref _activationRevision))return;
                 if(!string.Equals(master.Contract.SourceSha256,target.SourceHash,StringComparison.OrdinalIgnoreCase))throw new IOException("RAW 源身份改变。");
                 RememberRawLocal(target,previous);target.RawDefinition=next;target.LinearRawMaster=master;target.RawInput=master.Contract;await ActivateTargetAsync(target);CaptureEditVersion(target);
@@ -107,7 +120,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel
         RawPipelineStatus="正在解码新 RAW 版本…";OnPropertyChanged(nameof(RawPipelineStatus));
         var master=target.LinearRawMaster;
         if(master is null||master.Contract.DecodeKey!=definition.DecodeKey||!string.Equals(master.Contract.SourceSha256,target.SourceHash??target.ObservedSourceHash,StringComparison.OrdinalIgnoreCase))
-        {master=await DecodeProfessionalInputAsync(target.Path,definition,token);token.ThrowIfCancellationRequested();if(revision!=Volatile.Read(ref _activationRevision)||target.RawDefinition!=definition)return;target.LinearRawMaster=master;}
+        {master=await DecodeProfessionalInputAsync(target,definition,token);token.ThrowIfCancellationRequested();if(revision!=Volatile.Read(ref _activationRevision)||target.RawDefinition!=definition)return;target.LinearRawMaster=master;}
         if(!string.Equals(master.Contract.SourceSha256,target.SourceHash,StringComparison.OrdinalIgnoreCase))throw new IOException("RAW 解码源身份改变，未呈现结果。");
         var prepared=await PrepareProfessionalPreviewAsync(target,master,definition,token);
         if(revision!=Volatile.Read(ref _activationRevision)||target.RawDefinition!=definition)return;
@@ -155,7 +168,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel
     private async Task ExportProfessionalRawAsync(ReferenceTargetItem target,ProfessionalRawDefinition definition,string temporary,StudioExportFormat format,CancellationToken token)
     {
         if(!await ValidateTargetIdentityAsync(target,token))throw new IOException(target.Error);
-        var master=target.LinearRawMaster?.Contract.DecodeKey==definition.DecodeKey?target.LinearRawMaster:await DecodeProfessionalInputAsync(target.Path,definition,token);
+        var master=target.LinearRawMaster?.Contract.DecodeKey==definition.DecodeKey?target.LinearRawMaster:await DecodeProfessionalInputAsync(target,definition,token);
         if(!string.Equals(master!.Contract.SourceSha256,target.SourceHash,StringComparison.OrdinalIgnoreCase))throw new IOException("RAW 导出源身份改变。");
         var actualFormat=format==StudioExportFormat.Source&&definition.InputConfiguration=="RenderedSrgbFloatV1"?StudioExportFormat.Jpeg:format;
         using var retainedMaster=StudioGlobalResources.Pin(target.MasterResourceOwner,"Master");
