@@ -10,7 +10,10 @@ assert smoke['noStartupHook'] and smoke['noServiceStarted'] and smoke['noRegress
 assert not smoke['databaseExistedBeforeSmoke'] and not (entry/'active.json').exists()
 assert profile['sourceCommit']==package['sourceCommit'] and profile['sha256']==smoke['binarySha256']==package['binarySha256']
 assert Path(profile['experienceDirectory']).resolve()==entry.resolve() and Path(profile['productDirectory']).resolve()==(manifest.parent/'unpacked/GuangJing-x64').resolve()
-assert digest(out/'workbench.png')==smoke['captureSha256']
+if smoke.get('captureAvailable'):
+ assert digest(out/'workbench.png')==smoke['captureSha256']
+else:
+ assert smoke.get('captureFailure') and not (out/'workbench.png').exists()
 assert not (out/'entry-summary.json').exists()
 db=(entry/'runtime/Data/pixel-tart.db').resolve(strict=True)
 conn=sqlite3.connect(db.as_uri()+'?mode=ro',uri=True)

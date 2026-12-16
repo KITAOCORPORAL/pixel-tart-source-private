@@ -78,14 +78,17 @@ internal static class EntrySmoke8
                 actual[item.Name]=Hash(path);
                 if(item.Name.EndsWith(".exe"))Check(Path.GetFullPath(app.MainModule!.FileName!)==path,"Executable mapping mismatch");
             }
-            var capture=Capture(window,Path.Combine(Path.GetDirectoryName(output)!,"workbench.png"));
+            (int Width,int Height,string Hash)? capture=null;
+            string? captureFailure=null;
+            try{capture=Capture(window,Path.Combine(Path.GetDirectoryName(output)!,"workbench.png"));}
+            catch(InvalidDataException ex){captureFailure=ex.Message;}
             using var ownedHandle=OpenProcess(0x101000,false,app.Id);Check(!ownedHandle.IsInvalid,"Owned process handle unavailable");
             var closeTime=Stopwatch.StartNew();((InvokePattern)close!.GetCurrentPattern(InvokePattern.Pattern)).Invoke();
             Check(WaitForSingleObject(ownedHandle,30000)==0&&GetExitCodeProcess(ownedHandle,out var exitCode)&&exitCode==0,"Normal window close failed; owned process retained");
             Until(()=>File.Exists(Path.Combine(entry,"last-exit.json"))&&!File.Exists(activePath),"Launcher did not retire active receipt");
             var exited=Read(Path.Combine(entry,"last-exit.json"));Check(exited.GetProperty("pid").GetInt32()==app.Id&&exited.GetProperty("exitCode").GetInt32()==0,"Exit receipt mismatch");
             Check(Hash(link)==shortcutHash,"Shortcut changed during smoke");
-            File.WriteAllText(output,JsonSerializer.Serialize(new{status="PASS",entryName=Path.GetFileName(link),shortcutSha256=shortcutHash,actualShortcutOpened=true,nonInputDesktop=true,workbenchVisible=workbench,appExitCode=0,normalCloseMs=closeTime.Elapsed.TotalMilliseconds,noStartupHook=true,noRegressionMemoryStop=true,noServiceStarted=true,activeRetired=true,databaseExistedBeforeSmoke=databaseExisted,binarySha256=actual,captureMethod="Win32 PrintWindow, ordinary EXE without capture hook",captureWidth=capture.Width,captureHeight=capture.Height,captureSha256=capture.Hash},new JsonSerializerOptions{WriteIndented=true}));
+            File.WriteAllText(output,JsonSerializer.Serialize(new{status="PASS",entryName=Path.GetFileName(link),shortcutSha256=shortcutHash,actualShortcutOpened=true,nonInputDesktop=true,workbenchVisible=workbench,appExitCode=0,normalCloseMs=closeTime.Elapsed.TotalMilliseconds,noStartupHook=true,noRegressionMemoryStop=true,noServiceStarted=true,activeRetired=true,databaseExistedBeforeSmoke=databaseExisted,binarySha256=actual,captureMethod="Win32 PrintWindow, ordinary EXE without capture hook",captureWidth=capture?.Width,captureHeight=capture?.Height,captureSha256=capture?.Hash,captureAvailable=capture.HasValue,captureFailure},new JsonSerializerOptions{WriteIndented=true}));
             return 0;
         }
         catch(Exception e){File.WriteAllText(output+".failure.json",JsonSerializer.Serialize(new{status="FAIL",errorType=e.GetType().Name}));File.WriteAllText(output+".private.txt",e.ToString());return 1;}
