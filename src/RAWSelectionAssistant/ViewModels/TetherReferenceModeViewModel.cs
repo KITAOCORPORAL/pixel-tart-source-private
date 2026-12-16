@@ -760,7 +760,7 @@ public sealed partial class TetherReferenceModeViewModel : ObservableObject, IDi
     {
         // Comparison-only completion: preserve MatchedImage, recipe, mode and undo history.
         _source=image;_rawProxySource=null;_interactiveSource=CreateInteractiveProxy(image,800);ComparisonUnavailable=false;
-        OnPropertyChanged(nameof(SourceImage));OnPropertyChanged(nameof(SourcePixelSize));RaiseViewProperties();
+        OnPropertyChanged(nameof(SourceImage));OnPropertyChanged(nameof(LayerBlendModes));OnPropertyChanged(nameof(SourcePixelSize));RaiseViewProperties();
     }
     public bool ShowOriginal => _originalHeld || !Enabled || MatchedImage is null || ViewMode == "原片";
     public bool ShowMatched => !_originalHeld && Enabled && MatchedImage is not null && (ViewMode == "仿色" || ViewMode == "仿色结果");
@@ -850,7 +850,7 @@ public sealed partial class TetherReferenceModeViewModel : ObservableObject, IDi
         ResetDetailPreview();
         _presetPreviewNode = null; NotifyPresetPreview();
         _render?.Cancel(); Interlocked.Increment(ref _revision); RetireBrushRefinedFrame();
-        _assetId = assetId; _source = source; _interactiveSource = interactiveSource; OnPropertyChanged(nameof(SourceImage)); OnPropertyChanged(nameof(SourcePixelSize)); MatchedImage = null; ApplyCommand.RaiseCanExecuteChanged(); ExportCubeCommand.RaiseCanExecuteChanged();
+        _assetId = assetId; _source = source; _interactiveSource = interactiveSource; OnPropertyChanged(nameof(SourceImage));OnPropertyChanged(nameof(LayerBlendModes)); OnPropertyChanged(nameof(SourcePixelSize)); MatchedImage = null; ApplyCommand.RaiseCanExecuteChanged(); ExportCubeCommand.RaiseCanExecuteChanged();
         RaiseViewProperties();
         if (render && (_allowReferenceManagement || ApplyToFollowing) && Enabled && source is not null) await RenderAsync(token);
     }
@@ -873,7 +873,7 @@ public sealed partial class TetherReferenceModeViewModel : ObservableObject, IDi
         _frozenRawMaster=prepared.Frozen;_matchV4Session=null;_matchV4SessionKey=null;
         IndependentRawMode=prepared.Independent;IndependentRawSize=prepared.IndependentSize;ComparisonUnavailable=prepared.ComparisonUnavailable;
         Enabled=prepared.Enabled;ViewMode=prepared.View;MatchedImage=prepared.Matched;
-        OnPropertyChanged(nameof(SourceImage));OnPropertyChanged(nameof(SourcePixelSize));
+        OnPropertyChanged(nameof(SourceImage));OnPropertyChanged(nameof(LayerBlendModes));OnPropertyChanged(nameof(SourcePixelSize));
         ApplyCommand.RaiseCanExecuteChanged();ExportCubeCommand.RaiseCanExecuteChanged();RaiseViewProperties();
     }
     internal void AdoptPreparedSource(TetherReferenceModeViewModel prepared,Guid? assetId,CancellationToken token)

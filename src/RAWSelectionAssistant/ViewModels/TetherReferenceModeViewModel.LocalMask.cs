@@ -21,7 +21,9 @@ public sealed partial class TetherReferenceModeViewModel
     {
         get
         {
-            if(!LinearDocumentEditing && !IsLinearGraph && SelectedAdjustmentNode?.Type!=ColorStudioNodeType.GraphMix)
+            // The extended modes require an actual encoded input. A detached recipe has no pixel domain yet.
+            if(SourceImage is not null && !IndependentRawMode && !LinearDocumentEditing && !IsLinearGraph
+                && SelectedAdjustmentNode is {Type:not ColorStudioNodeType.GraphMix})
                 return [StudioLayerBlend.Normal,StudioLayerBlend.Multiply,StudioLayerBlend.Screen,StudioLayerBlend.Darken,StudioLayerBlend.Lighten,
                     StudioLayerBlend.Overlay,StudioLayerBlend.SoftLight,StudioLayerBlend.Color,StudioLayerBlend.Luminosity];
             return [StudioLayerBlend.Normal,StudioLayerBlend.Multiply,StudioLayerBlend.Screen,StudioLayerBlend.Darken,StudioLayerBlend.Lighten];
