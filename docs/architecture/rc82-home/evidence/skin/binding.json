@@ -1,0 +1,26 @@
+{
+  "coreSha256": "EAEE35F7765FA7B8772513947B934E65CCF3AC081209CDAC01A659D381C7C951",
+  "unchangedFromBaseline": "7d6bba404408616b0bef0777f3cdf3f8fa8a86a6",
+  "unchangedAlgorithmSources": {
+    "src/RAWSelectionAssistant.Core/Services/Projects/ColorStudioToolProcessor.cs": "fbd47007fc4ed350adb87dc7dab06786efa22ee567b300e2d245a6181d0d8c10",
+    "src/RAWSelectionAssistant.Core/Services/Projects/ReferenceColorCoreV2.cs": "a1afc793d14f6d0a6c0a4fcbd08376207fdbf289aa3232d54921cd88920277dd"
+  },
+  "rawSha256": "5F1F9B5B7899D983042CA038E7718B4EF6BB9D0F54CE05C15B66BF86316C02DD",
+  "comparisons": [
+    {
+      "name": "synthetic-comparison.png",
+      "sha256": "c62ca157a4f8caddc29709f55fb2cdca95c5acca21492fbfc01512a637ee7070",
+      "visuallyReviewed": true
+    },
+    {
+      "name": "authorized-raw-comparison.png",
+      "sha256": "4fc275430b6be8b6f638f7517904e7c8f5a383838847d98449a55f56130d1d61",
+      "visuallyReviewed": true
+    }
+  ],
+  "notes": [
+    "Helper first build invalid numeric literal 0. corrected to 0.0; no product modification.",
+    "TIFF diagnostics from probe have no ICC; not validated customer color-managed delivery.",
+    "All images and binary stimulus data retained locally only."
+  ]
+}

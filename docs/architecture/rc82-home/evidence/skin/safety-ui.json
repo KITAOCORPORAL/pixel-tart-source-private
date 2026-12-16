@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "scope": "Actual WPF skin panel controls in ordinary Release test host on private desktop, no physical mouse",
+  "tests": [
+    {
+      "name": "ActualSkinButtonAndPhotoPickPersistThroughProjectReopenAndRender",
+      "outcome": "Passed",
+      "duration": "00:00:03.1572386"
+    },
+    {
+      "name": "OrdinaryExposureNodeMaskLockUndoVariantReopenAndThumbnailRemainAvailable",
+      "outcome": "Passed",
+      "duration": "00:00:00.3337930"
+    },
+    {
+      "name": "PendingSkinSampleCannotModifyEscapedLockedReadOnlyOrDifferentTargets",
+      "outcome": "Passed",
+      "duration": "00:00:00.0036147"
+    },
+    {
+      "name": "SkinSampleReadsTheNodeInputAndChangesTargetsInOneUndoStep",
+      "outcome": "Passed",
+      "duration": "00:00:00.0398577"
+    },
+    {
+      "name": "GraphZoomPreservesThePointerAnchorIncludingTheDevelopedStageLane",
+      "outcome": "Passed",
+      "duration": "00:00:00.0018292"
+    },
+    {
+      "name": "RiskHintChangesAtFiftyWithoutLayoutOrRecipeSideEffectsAndResetsAcrossNodes",
+      "outcome": "Passed",
+      "duration": "00:00:01.0055216"
+    }
+  ],
+  "trxSha256": "00dac266bfc6d7a29beafb4f73a08d896685925da2b26da444f22bba88e2fd8f",
+  "heightUnchanged": true,
+  "automationIdentityPreserved": true,
+  "nodeSwitchReset": true,
+  "languageSwitchReset": true,
+  "readOnlyInvokeRefused": true,
+  "parametersUnchangedByNotice": true,
+  "firstRun": {
+    "passed": 5,
+    "failed": 1,
+    "reason": "Safety test attempted Invoke on correctly disabled read-only button; corrected test to assert ElementNotEnabledException. Product guard was retained."
+  }
+}

@@ -14,7 +14,7 @@ using RAWSelectionAssistant.ViewModels;
 namespace RAWSelectionAssistant.Views;
 
 /// <summary>Editors of the Core parameter contract. Values always live in the editor's adjustment stack.</summary>
-public sealed class StudioToolPanel : StackPanel
+public sealed partial class StudioToolPanel : StackPanel
 {
     private const string CompactTemplate = """
         <ControlTemplate xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" TargetType="Expander">
@@ -40,6 +40,7 @@ public sealed class StudioToolPanel : StackPanel
     private readonly List<FrameworkElement> _graphics = [];
     public StudioToolPanel()
     {
+        InitializeSkinSafetyLanguage();
         DataContextChanged += (_, _) => BindEditor();
         Loaded += (_, _) => BindEditor();
         Unloaded += (_, _) => { if (_editor is not null) PropertyChangedEventManager.RemoveHandler(_editor,Changed,string.Empty); _editor = null; };
@@ -62,7 +63,7 @@ public sealed class StudioToolPanel : StackPanel
     }
     private void Build()
     {
-        Children.Clear(); _fields.Clear(); _toggles.Clear(); _graphics.Clear();
+        Children.Clear(); _fields.Clear(); _toggles.Clear(); _graphics.Clear(); _skinSampleButtons.Clear();
         if(CompactRows&&NodeTypes=="ColorBalance"&&string.IsNullOrEmpty(ParameterKeys)){BuildCompactColorWheels();Refresh();return;}
         foreach (var id in NodeTypes.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries))
         {
@@ -76,17 +77,7 @@ public sealed class StudioToolPanel : StackPanel
             var nodeBody = new StackPanel();
             if (type == ColorStudioNodeType.SkinTone)
             {
-                var sample = new Button { Content = "从照片取样肤色目标", Margin = new Thickness(2, 2, 2, 4),
-                    ToolTip = "读取当前肤色节点之前的 sRGB 颜色，设置范围中心与目标。三轴均匀度保持不变。" };
-                System.Windows.Automation.AutomationProperties.SetAutomationId(sample, "SampleSkinToneTarget");
-                sample.Click += (_, _) =>
-                {
-                    if (_editor is { ReadOnlyTarget: false, LinearDocumentEditing: false,
-                        SelectedAdjustmentNode: { Type: ColorStudioNodeType.SkinTone, IsLocked: false } })
-                        _editor.StartSamplingCommand.Execute("肤色目标");
-                };
-                sample.SetBinding(IsEnabledProperty, new Binding("SelectedNodeEditable") { Source = _editor });
-                nodeBody.Children.Add(sample);
+                nodeBody.Children.Add(BuildSkinSampleButton());
             }
             var nodeSection = Section(type.ToString(), heading, nodeBody, true); Children.Add(nodeSection);
             var parameters = ColorStudioToolCatalog.GetParameters(type).Where(p=>string.IsNullOrEmpty(ParameterKeys)||ParameterKeys.Split(',').Contains(p.Key));
@@ -269,6 +260,7 @@ public sealed class StudioToolPanel : StackPanel
             }
             foreach (var (type, toggle) in _toggles) toggle.IsChecked = _editor?.ToolNode(type)?.Enabled != false;
             foreach (var graphic in _graphics) graphic.InvalidateVisual();
+            RefreshSkinSafety();
         }
         finally { _refreshing = false; }
     }

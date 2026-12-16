@@ -1,0 +1,43 @@
+{
+  "scope": "Ordinary Release WPF actual controls in test host on private non-input desktop, not standalone final EXE mouse interaction",
+  "sampled": true,
+  "variantStable": true,
+  "saveReopen": true,
+  "sourceUnchanged": true,
+  "renderSha256": "AD3EDC706A41EF5200878A6A474C7DB50EDF4A484B75E139210AEAEFAFEAA66A",
+  "parameters": {
+    "center_hue": 47.10364086064425,
+    "target_hue": 47.10364086064425,
+    "target_chroma": 0.0880373945727654,
+    "target_lightness": 0.5951841337514219,
+    "hue_uniformity": 35
+  },
+  "trxSha256": "896e31507e663ba9e7ad1779f26543639928c2cc37359de0b1d6d5615eafa584",
+  "tests": [
+    {
+      "name": "PendingSkinSampleCannotModifyEscapedLockedReadOnlyOrDifferentTargets",
+      "outcome": "Passed",
+      "duration": "00:00:00.0063679"
+    },
+    {
+      "name": "SkinSampleReadsTheNodeInputAndChangesTargetsInOneUndoStep",
+      "outcome": "Passed",
+      "duration": "00:00:00.7174015"
+    },
+    {
+      "name": "GraphZoomPreservesThePointerAnchorIncludingTheDevelopedStageLane",
+      "outcome": "Passed",
+      "duration": "00:00:00.0026541"
+    },
+    {
+      "name": "ActualSkinButtonAndPhotoPickPersistThroughProjectReopenAndRender",
+      "outcome": "Passed",
+      "duration": "00:00:03.7596997"
+    },
+    {
+      "name": "OrdinaryExposureNodeMaskLockUndoVariantReopenAndThumbnailRemainAvailable",
+      "outcome": "Passed",
+      "duration": "00:00:00.3346596"
+    }
+  ]
+}
