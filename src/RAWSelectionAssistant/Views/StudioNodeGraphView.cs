@@ -191,7 +191,8 @@ public sealed partial class StudioNodeGraphView:FrameworkElement
 
         if(Keyboard.Modifiers==ModifierKeys.Alt&&e.SystemKey==Key.O){ToolTip="外部反向蒙版节点尚未实现";e.Handled=true;return;}
         if(Keyboard.Modifiers==ModifierKeys.Alt&&e.SystemKey==Key.S){editor.AddGraphSerialNode("BasicTone");e.Handled=true;return;}
-        if(Keyboard.Modifiers==ModifierKeys.Alt&&e.SystemKey is Key.P or Key.L){editor.AddParallelGraphBranch();e.Handled=true;return;}
+        if(Keyboard.Modifiers==ModifierKeys.Alt&&e.SystemKey is Key.P or Key.L)
+        { if(e.SystemKey==Key.L)editor.AddLayerGraphBranch();else editor.AddParallelGraphBranch();e.Handled=true;return; }
         if(Keyboard.Modifiers==ModifierKeys.None&&e.Key==Key.F2){Rename();e.Handled=true;}
         else if(Keyboard.Modifiers==ModifierKeys.None&&e.Key==Key.Delete){DeleteSelectedNodes();e.Handled=true;}
         else if(Keyboard.Modifiers==ModifierKeys.Control&&e.Key==Key.D){editor.ToggleAdjustmentNodeCommand.Execute(null);e.Handled=true;}
@@ -213,7 +214,14 @@ public sealed partial class StudioNodeGraphView:FrameworkElement
         Add("自动排列节点",()=>editor.AutoArrangeGraph());
         Add("添加串行节点 · 基础",()=>editor.AddGraphSerialNode("BasicTone"));
         Add("添加并行节点",()=>editor.AddParallelGraphBranch(),editor.SelectedNodeEditable);
-        Add("添加图层混合节点",()=>editor.AddParallelGraphBranch(),editor.SelectedNodeEditable);Add("添加外部节点",()=>{},false,"外部反向蒙版节点尚未实现");menu.Items.Add(new Separator());
+        var fanIn=new MenuItem{Header="多路等权并行",IsEnabled=editor.SelectedNodeEditable};
+        foreach(int count in Enumerable.Range(3,6))
+        {
+            var item=new MenuItem {Header=$"{count} 路",IsEnabled=editor.AdjustmentNodes.Count+2*(count-1)<=64};
+            item.Click+=(_,_)=>editor.AddParallelInputs(count);fanIn.Items.Add(item);
+        }
+        menu.Items.Add(fanIn);
+        Add("添加图层混合节点",()=>editor.AddLayerGraphBranch(),editor.SelectedNodeEditable);Add("添加外部节点",()=>{},false,"外部反向蒙版节点尚未实现");menu.Items.Add(new Separator());
         Add("启用 / 旁路  Ctrl+D",()=>editor.ToggleAdjustmentNodeCommand.Execute(null),editor.SelectedAdjustmentNode is not null);
         Add("复制选中子图  Ctrl+C",CopySelectedNodes,selectedIds.Count>0);Add("粘贴子图  Ctrl+V",()=>PasteSelectedNodes());Add("重置本节点",editor.ResetGraphNode,editor.SelectedNodeEditable);Add("复制本节点参数",editor.CopyGraphSettings,editor.SelectedAdjustmentNode is not null);Add("粘贴本节点参数",editor.PasteGraphSettings,editor.SelectedNodeEditable);
         Add("重命名  F2",Rename,editor.SelectedNodeEditable);Add("复制节点",()=>editor.DuplicateGraphNode(),editor.SelectedNodeEditable);
@@ -233,12 +241,12 @@ public sealed partial class StudioNodeGraphView:FrameworkElement
         else ToolTip="节点已锁定，不能编辑蒙版";
         return true;
     }
-    private static readonly (string Group,(string Name,string Id)[] Items)[] NodeLibrary = new[]{("◐ 调色",new[]{("基础 / 曝光","BasicTone"),("白平衡","WhiteBalance"),("RGB 曲线","Curve"),("色轮","ColorBalance"),("取样颜色编辑（旧版）","ColorRange"),("色阶","Levels"),("肤色","SkinTone"),("细节","Details")}), ("▦ 透明图层",new[]{("画笔 / 修复 / 仿制","disabled:尚未接透明图层引擎")}), ("■ 填充",new[]{("纯色 / 渐变","disabled:填充节点尚未准入")}), ("⊕ 混合",new[]{("并行 / 图层混合","parallel")}), ("◌ 外部",new[]{("反向蒙版","disabled:尚未实现")}), ("▣ 即时胶片",new[]{("显影结果","disabled:请在即时胶片页显影，保留系统锁定配方")})};
+    private static readonly (string Group,(string Name,string Id)[] Items)[] NodeLibrary = new[]{("◐ 调色",new[]{("基础 / 曝光","BasicTone"),("白平衡","WhiteBalance"),("RGB 曲线","Curve"),("色轮","ColorBalance"),("取样颜色编辑（旧版）","ColorRange"),("色阶","Levels"),("肤色","SkinTone"),("细节","Details")}), ("▦ 透明图层",new[]{("画笔 / 修复 / 仿制","disabled:尚未接透明图层引擎")}), ("■ 填充",new[]{("纯色 / 渐变","disabled:填充节点尚未准入")}), ("⊕ 混合",new[]{("并行 / 图层混合","parallel"),("三路等权并行","parallel3"),("叠加上层","layer")}), ("◌ 外部",new[]{("反向蒙版","disabled:尚未实现")}), ("▣ 即时胶片",new[]{("显影结果","disabled:请在即时胶片页显影，保留系统锁定配方")})};
     private bool Available(string id)=>!id.StartsWith("disabled:",StringComparison.Ordinal) &&
-        (!editor.IsLinearGraph || id is "BasicTone" or "WhiteBalance" or "Curve" or "parallel");
+        (!editor.IsLinearGraph || id is "BasicTone" or "WhiteBalance" or "Curve" or "parallel" or "parallel3" or "layer");
     private string LibraryHint(string name,string id)=>id.StartsWith("disabled:",StringComparison.Ordinal)?id[9..]:
         Available(id)?name:"此工具尚未适配所选线性工作空间";
-    private void ExecuteLibraryItem(string id){if(id.StartsWith("disabled:"))return;if(id=="parallel")editor.AddParallelGraphBranch();else editor.AddGraphSerialNode(id);}
+    private void ExecuteLibraryItem(string id){if(id.StartsWith("disabled:"))return;if(id=="parallel")editor.AddParallelGraphBranch();else if(id=="parallel3")editor.AddParallelInputs(3);else if(id=="layer")editor.AddLayerGraphBranch();else editor.AddGraphSerialNode(id);}
     public event Action? RequestMask;
     public void OpenLibrary(FrameworkElement anchor)
     {

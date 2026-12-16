@@ -43,23 +43,61 @@ public sealed partial class TetherReferenceModeViewModel
             _undoStacks.Push(old);_undoSelections.Push(_selectedAdjustmentNodeId);_redoStacks.Clear();_redoSelections.Clear();AdjustmentStack=next;_ =DebouncedRenderAsync();return true;}
         catch(Exception e)when(e is InvalidDataException or ArgumentException){StatusText=e.Message;return false;}
     }
-    public bool AddParallelGraphBranch()
+    public bool AddParallelGraphBranch() => AddParallelInputs(2);
+    public bool AddParallelInputs(int total) => AddMixInputs(total, false);
+    public bool AddLayerGraphBranch() => AddMixInputs(2, true);
+
+    // Lower an equal-share fan-in to the existing versioned base/layer DAG. At input i the
+    // previous i-1 inputs occupy (i-1)/i. No implicit routing, new pixel formula or file version.
+    private bool AddMixInputs(int total, bool layer)
     {
-        if(SelectedAdjustmentNode is not{IsLocked:false,Type:not ColorStudioNodeType.GraphMix} selected){StatusText="请选择可编辑调色节点。";return false;}
-        var graph=GraphView;var outgoing=graph.Edges.Where(e=>e.From==selected.Id).ToArray();var incoming=graph.Edges.SingleOrDefault(e=>e.To==selected.Id);
-        if(outgoing.Length!=1||incoming is null){StatusText="请选择具有单一下游的已连接调色节点。";return false;}
-        var branch=new ColorAdjustmentStackNode(Guid.NewGuid(),ColorStudioNodeType.BasicTone,"并行调色"){CompositeVersion=1,WideToolVersion=IsLinearGraph?2:0};
-        var mix=new ColorAdjustmentStackNode(Guid.NewGuid(),ColorStudioNodeType.GraphMix,"图层混合"){CompositeVersion=1,Opacity=.5};
-        var p=graph.Positions.Single(p=>p.NodeId==selected.Id);var edges=graph.Edges.Where(e=>e!=outgoing[0]).ToList();
-        edges.Add(new(incoming.From,"rgb",branch.Id,"rgb"));edges.Add(new(selected.Id,"rgb",mix.Id,"base"));edges.Add(new(branch.Id,"rgb",mix.Id,"layer"));edges.Add(new(mix.Id,"rgb",outgoing[0].To,outgoing[0].Input));
+        if (ReadOnlyTarget || SelectedAdjustmentNode is not {IsLocked:false} selected ||
+            !layer && selected.Type==ColorStudioNodeType.GraphMix)
+        { StatusText="请先选择可编辑的调色节点。"; return false; }
+        if (total is <2 or >8 || AdjustmentNodes.Count+2*(total-1)>64)
+        { StatusText="支持 2 至 8 路并行，整图最多 64 个节点。"; return false; }
+        var graph=GraphView;
+        var outgoing=graph.Edges.Where(e=>e.From==selected.Id).ToArray();
+        var incoming=graph.Edges.SingleOrDefault(e=>e.To==selected.Id && e.Input=="rgb");
+        if (outgoing.Length!=1 || !layer && incoming is null || !graph.RoutedIds(AdjustmentNodes).Contains(selected.Id))
+        { StatusText="请选择一个已连接到输出、且只有一条下游连线的节点。"; return false; }
+        var shared=layer ? selected.Id : incoming!.From;
+        var origin=graph.Positions.Single(p=>p.NodeId==selected.Id);
+        var nodes=AdjustmentNodes.ToList();
+        var edges=graph.Edges.Where(e=>e!=outgoing[0]).ToList();
         var downstream=new HashSet<Guid>();var pending=new Queue<Guid>();pending.Enqueue(outgoing[0].To);
         while(pending.TryDequeue(out var id))if(downstream.Add(id))foreach(var edge in graph.Edges.Where(e=>e.From==id))pending.Enqueue(edge.To);
         var locked=AdjustmentNodes.Where(n=>n.IsLocked).Select(n=>n.Id).ToHashSet();
-        var positions=graph.Positions.Select(pos=>downstream.Contains(pos.NodeId)&&!locked.Contains(pos.NodeId)&&pos.X>=p.X+140?pos with{X=pos.X+300}:pos).ToList();
-        void Place(Guid id,double x,double y){while(positions.Any(pos=>Math.Abs(pos.X-x)<148&&Math.Abs(pos.Y-y)<104))y+=110;positions.Add(new(id,x,y));}
-        Place(branch.Id,p.X,p.Y+110);Place(mix.Id,p.X+160,p.Y+52);
-        var next=AdjustmentStack with{Nodes=AdjustmentNodes.Concat(new[]{branch,mix}).ToArray(),ProcessingVersion=IsLinearGraph?LinearGraphV8.Version:2,Graph=graph with{Version=2,Edges=edges,Positions=positions.ToArray()}};
-        if(!CommitGraphStack(next))return false;SelectedAdjustmentNode=branch;return true;
+        var shift=160*(total-1+(layer?1:0))+140;
+        var positions=graph.Positions.Select(p=>downstream.Contains(p.NodeId)&&!locked.Contains(p.NodeId)&&p.X>=origin.X+140?p with{X=p.X+shift}:p).ToList();
+        void Place(Guid id,double x,double y)
+        {
+            while(positions.Any(pos=>Math.Abs(pos.X-x)<148&&Math.Abs(pos.Y-y)<104))y+=110;
+            positions.Add(new(id,x,y));
+        }
+        Guid aggregate=selected.Id;
+        var branchX=origin.X+(layer?160:0);
+        for(int i=2;i<=total;i++)
+        {
+            var branch=new ColorAdjustmentStackNode(Guid.NewGuid(),ColorStudioNodeType.BasicTone,layer?"上层调色":$"并行调色 {i}")
+                {CompositeVersion=1,WideToolVersion=IsLinearGraph?2:0};
+            var mix=new ColorAdjustmentStackNode(Guid.NewGuid(),ColorStudioNodeType.GraphMix,layer?"图层混合":$"并行合流 {i} 路")
+                {CompositeVersion=1,Opacity=layer?1:1d/i};
+            edges.Add(new(shared,"rgb",branch.Id,"rgb"));
+            edges.Add(new(aggregate,"rgb",mix.Id,"base"));
+            edges.Add(new(branch.Id,"rgb",mix.Id,"layer"));
+            Place(branch.Id,branchX,origin.Y+(i-1)*110);
+            Place(mix.Id,branchX+(i-1)*160,origin.Y+(i-1)*52);
+            nodes.Add(branch); nodes.Add(mix); aggregate=mix.Id;
+        }
+        edges.Add(new(aggregate,"rgb",outgoing[0].To,outgoing[0].Input));
+        var next=AdjustmentStack with {Nodes=nodes.ToArray(),ProcessingVersion=IsLinearGraph?LinearGraphV8.Version:2,
+            Graph=graph with{Version=2,Edges=edges.ToArray(),Positions=positions.ToArray()}};
+        if(!CommitGraphStack(next))return false;
+        SelectedAdjustmentNode=nodes[^2];
+        StatusText=layer?"已从当前节点输出建立上层。选择图层混合节点可设置模式与透明度。":
+            $"已建立 {total} 路共享输入，默认等权合流。各合流点均可单独设置蒙版与强度。";
+        return true;
     }
     public bool DeleteGraphNode()
     {
