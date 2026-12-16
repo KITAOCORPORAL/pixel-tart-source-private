@@ -1,0 +1,158 @@
+[
+  {
+    "round": "RC8-01",
+    "rawSha256": "5AA7B61AEE443B631BF70C2B1C6096236CD152C890AB5E313BCADE1F5DF79A07",
+    "openingSamples": [
+      {
+        "elapsed": 270.0,
+        "phase": "opening"
+      },
+      {
+        "elapsed": 396.0,
+        "phase": "opening"
+      },
+      {
+        "elapsed": 523.0,
+        "phase": "opening"
+      },
+      {
+        "elapsed": 678.0,
+        "phase": "opening"
+      }
+    ],
+    "firstShowSample": {
+      "elapsed": 836.0,
+      "phase": "show"
+    },
+    "firstPagingOrSettle": {
+      "elapsed": 1123.0,
+      "phase": "paging"
+    },
+    "limit": "Samples ~125ms apart, elapsed since diagnostic startup; bounds only, not precise constructor/init split"
+  },
+  {
+    "round": "RC8-02",
+    "rawSha256": "FC04C2E311C12135F9FA74BC3C0DF669205476555234BE7B5B0CBC9D3EBB8E27",
+    "openingSamples": [
+      {
+        "elapsed": 299.0,
+        "phase": "opening"
+      },
+      {
+        "elapsed": 427.0,
+        "phase": "opening"
+      },
+      {
+        "elapsed": 553.0,
+        "phase": "opening"
+      },
+      {
+        "elapsed": 680.0,
+        "phase": "opening"
+      }
+    ],
+    "firstShowSample": {
+      "elapsed": 807.0,
+      "phase": "show"
+    },
+    "firstPagingOrSettle": {
+      "elapsed": 1090.0,
+      "phase": "paging"
+    },
+    "limit": "Samples ~125ms apart, elapsed since diagnostic startup; bounds only, not precise constructor/init split"
+  },
+  {
+    "round": "RC82-01",
+    "rawSha256": "7F8B7A59088B832FF85D0120BD3F19874528C81A36F3718045A90B8D6F96D799",
+    "openingSamples": [
+      {
+        "elapsed": 267.0,
+        "phase": "opening"
+      },
+      {
+        "elapsed": 422.0,
+        "phase": "opening"
+      },
+      {
+        "elapsed": 550.0,
+        "phase": "opening"
+      },
+      {
+        "elapsed": 704.0,
+        "phase": "opening"
+      },
+      {
+        "elapsed": 832.0,
+        "phase": "opening"
+      },
+      {
+        "elapsed": 988.0,
+        "phase": "opening"
+      },
+      {
+        "elapsed": 1145.0,
+        "phase": "opening"
+      },
+      {
+        "elapsed": 1274.0,
+        "phase": "opening"
+      }
+    ],
+    "firstShowSample": {
+      "elapsed": 1426.0,
+      "phase": "show"
+    },
+    "firstPagingOrSettle": {
+      "elapsed": 2162.0,
+      "phase": "settle-start"
+    },
+    "limit": "Samples ~125ms apart, elapsed since diagnostic startup; bounds only, not precise constructor/init split"
+  },
+  {
+    "round": "RC82-02",
+    "rawSha256": "889A511867E2CF59C4E10F2F40E0177336D90AFD497A8EC0430BA2D8F5BDD1A1",
+    "openingSamples": [
+      {
+        "elapsed": 274.0,
+        "phase": "opening"
+      },
+      {
+        "elapsed": 401.0,
+        "phase": "opening"
+      },
+      {
+        "elapsed": 558.0,
+        "phase": "opening"
+      },
+      {
+        "elapsed": 712.0,
+        "phase": "opening"
+      },
+      {
+        "elapsed": 868.0,
+        "phase": "opening"
+      },
+      {
+        "elapsed": 1024.0,
+        "phase": "opening"
+      },
+      {
+        "elapsed": 1150.0,
+        "phase": "opening"
+      },
+      {
+        "elapsed": 1305.0,
+        "phase": "opening"
+      }
+    ],
+    "firstShowSample": {
+      "elapsed": 1433.0,
+      "phase": "show"
+    },
+    "firstPagingOrSettle": {
+      "elapsed": 2137.0,
+      "phase": "paging"
+    },
+    "limit": "Samples ~125ms apart, elapsed since diagnostic startup; bounds only, not precise constructor/init split"
+  }
+]

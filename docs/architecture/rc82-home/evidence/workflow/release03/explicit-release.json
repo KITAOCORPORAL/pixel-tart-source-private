@@ -1,0 +1,225 @@
+{
+  "sourceCommit": "d5f856a8d6bebf41e4a9148be0aac1747d397f71",
+  "checks": {
+    "defaultSolution": {
+      "logSha": "a11074c7eefefdca2d34d24b26472f0c5885c62c866b7eeec267c76a06484f30",
+      "outputConfigurations": {
+        "PixelTart.MatchV4.Dx12": [
+          "debug"
+        ],
+        "PixelTart.BrowserCapture.Contracts": [
+          "debug"
+        ]
+      }
+    },
+    "explicitSolution": {
+      "logSha": "5a73a41c4a823a709ca686b6655bb233fbfdbf6035638d137cd65af8a3d3346d",
+      "outputConfigurations": {
+        "PixelTart.MatchV4.Dx12": [
+          "release"
+        ],
+        "PixelTart.BrowserCapture.Contracts": [
+          "release"
+        ]
+      }
+    },
+    "wpfTestProject": {
+      "logSha": "4012d690ddf95927074c6bf8f981767a1e6d50f6b2aa304033baa837745321e1",
+      "outputConfigurations": {
+        "PixelTart.MatchV4.Dx12": [
+          "release"
+        ],
+        "PixelTart.BrowserCapture.Contracts": [
+          "release"
+        ]
+      }
+    },
+    "desktopPublish": {
+      "logSha": "2e664dc855c0dbf911e22015bf8ceaf4a8ea991a3285f14bc5fa24c68becab0c",
+      "outputConfigurations": {
+        "PixelTart.MatchV4.Dx12": [
+          "release"
+        ],
+        "PixelTart.BrowserCapture.Contracts": [
+          "release"
+        ]
+      }
+    }
+  },
+  "configuration": "Release",
+  "msbuildProperty": "ShouldUnsetParentConfigurationAndPlatform=false",
+  "errors": 0,
+  "warnings": 487,
+  "warningCodes": {
+    "CS0067": 2,
+    "CS0649": 9,
+    "CS9113": 2,
+    "MSTEST0017": 4,
+    "MSTEST0025": 2,
+    "MSTEST0032": 2,
+    "MSTEST0037": 440,
+    "MSTEST0040": 18,
+    "MSTEST0044": 8
+  },
+  "seconds": 21.65,
+  "explicitReleaseProjects": [
+    "PixelTart.BrowserCapture.Contracts",
+    "PixelTart.Kernel",
+    "PixelTart.MatchV4.Dx12",
+    "PixelTart.ModularHarness.Tests",
+    "PixelTart.Modules.AssetLibrary",
+    "PixelTart.Modules.OnlineSelection",
+    "PixelTart.Modules.RawTool",
+    "PixelTart.SelectionApi.Contracts",
+    "PixelTart.SelectionApi.Server",
+    "PixelTart.SelectionApi.Skeleton",
+    "PixelTart.SelectionApi.Tests",
+    "RAWSelectionAssistant",
+    "RAWSelectionAssistant.Core",
+    "RAWSelectionAssistant.DpiTests",
+    "RAWSelectionAssistant.Tests",
+    "RAWSelectionAssistant.WpfTests"
+  ],
+  "cms": {
+    "testAssembly": "6c8acc950e69601600913e6fbdf057ceb3a53a775d6beb7d271f4b612faca467",
+    "limit": 2147483648,
+    "runs": [
+      {
+        "exitCode": 0,
+        "guardHit": false,
+        "peakPrivate": 300871680,
+        "peakWorkingSet": 425693184,
+        "samples": 767,
+        "group": "cms",
+        "phase": "synthetic",
+        "trxSha256": "b6aa8a6705c76563d3b4654d8b345054b64dacf4c306770fe38bb277e7b815e7",
+        "results": [
+          {
+            "method": "NewBlendsPreserveTransparentEdgesAndDoNotMultiplySourceAlphaTwice",
+            "outcome": "Passed"
+          },
+          {
+            "method": "PublishingServiceCarriesActualProfileReceiptAndSecondPublishingPass",
+            "outcome": "Passed"
+          },
+          {
+            "method": "AdmittedBlendsMaskOpacityReopenAndLosslessParity",
+            "outcome": "Passed"
+          },
+          {
+            "method": "PublishingManagedResampleAndTransparentWatermarkHaveNumericalColorContract",
+            "outcome": "Passed"
+          },
+          {
+            "method": "IccEditInstantVariantReopenPublishResizeWatermarkAndExport",
+            "outcome": "Passed"
+          },
+          {
+            "method": "JpegCodecRootCauseProbe",
+            "outcome": "Passed"
+          },
+          {
+            "method": "WideGamutBoundaryRoundtripAndUnsupportedToolDoesNotMutate",
+            "outcome": "Passed"
+          },
+          {
+            "method": "MidExportCancellationEncoderAndDiskFullFaultsKeepOriginalAndNoSuccess",
+            "outcome": "Passed"
+          },
+          {
+            "method": "ManagedJpegLosslessAlphaWorkingV2AndFailureRecovery",
+            "outcome": "Passed"
+          },
+          {
+            "method": "R3ManagedOriginalCurrentPreviewCancelSeedAndFrozenRecipe",
+            "outcome": "Passed"
+          },
+          {
+            "method": "ExportUsesFrozenManagedVariantAcrossSwitchAndDisposal",
+            "outcome": "Passed"
+          },
+          {
+            "method": "R3ManagedCurrentInputAndSeedControlsProduceOffscreenProductEvidence",
+            "outcome": "Passed"
+          }
+        ]
+      },
+      {
+        "exitCode": 0,
+        "guardHit": false,
+        "peakPrivate": 77856768,
+        "peakWorkingSet": 158572544,
+        "samples": 136,
+        "group": "cms",
+        "phase": "reopen",
+        "trxSha256": "7f616958b50c62f9cd2d9f996cf00da7892d7f5924f848ead6ad5b2615ccf86c",
+        "results": [
+          {
+            "method": "ManagedFilmPersistentSampleReopensInIndependentTestProcess",
+            "outcome": "Passed"
+          }
+        ]
+      },
+      {
+        "exitCode": 0,
+        "guardHit": false,
+        "peakPrivate": 137220096,
+        "peakWorkingSet": 239136768,
+        "samples": 290,
+        "group": "profile",
+        "phase": "roundtrip",
+        "trxSha256": "968c1d9cefd779abb9fd9ebd4c8ec9428a04a1181ae8efd9a38b03b9d850cef2",
+        "results": [
+          {
+            "method": "NewBlendModePreviewMaskSaveReopenLosslessOutputAgrees",
+            "outcome": "Passed"
+          },
+          {
+            "method": "CmsEngineRetiresOnlyAfterInFlightTransformLease",
+            "outcome": "Passed"
+          },
+          {
+            "method": "ProfileContentIdentityAssignConvertAndCorruptionPolicies",
+            "outcome": "Passed"
+          },
+          {
+            "method": "ExplicitMonitorTransformChangesOnlyPresentationAndNeverExportRecipe",
+            "outcome": "Passed"
+          },
+          {
+            "method": "ExplicitPhotoVariantRejectsAlphaAndRetainsSource",
+            "outcome": "Passed"
+          },
+          {
+            "method": "ChangedSourceOrUnapprovedAssignmentCannotCreateAColorSibling",
+            "outcome": "Passed"
+          },
+          {
+            "method": "ColorStateAndProfilesRoundtripWithoutMigratingLegacyOrChangingAssignedCodes",
+            "outcome": "Passed"
+          },
+          {
+            "method": "RgbCmsEmbeddedImportEditDisplayOutputProfileAndIndependentWicReadback",
+            "outcome": "Passed"
+          },
+          {
+            "method": "PendingProfileImportCannotPublishToAnotherPhotoOrAlterPv8",
+            "outcome": "Passed"
+          },
+          {
+            "method": "ExplicitMissingProfileAlphaPolicyAndMonitorExportSeparationAreTraced",
+            "outcome": "Passed"
+          },
+          {
+            "method": "JpegIccActualCodesProfileAndMonitorAssociationEvidence",
+            "outcome": "Passed"
+          }
+        ]
+      }
+    ],
+    "notSupplied": [
+      "NaturalDerivativeJpegAndExportTimingRetainsIndependentSamples",
+      "ActualManagedUserExportCommandTotalsAndEncodedToolGamutBoundaries"
+    ]
+  }
+}

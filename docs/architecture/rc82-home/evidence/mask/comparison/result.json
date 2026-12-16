@@ -1,0 +1,288 @@
+{
+  "packages": [
+    {
+      "sourceCommit": "53116ee796790196144caf9aaa2bf6d52457c623",
+      "sha256": "385497131ce3f5d5d326fb0936f272ce9b62cd9f7dbba7edcd8ea7875c0903f6",
+      "measurement": {
+        "coreSha256": "42F162B39B2FBBA8E5754EACA22B36A00E29D623B8717F1CC337CDE228C6485F",
+        "rows": [
+          {
+            "name": "RC8-complex-null",
+            "w": 512,
+            "h": 342,
+            "strokes": 20,
+            "points": 20000,
+            "alphaSha": "27DBBF6D08C7FD066E13AFCA5D26EF62E02C03C4896696D5572797B5CE490200",
+            "sampleSha": "E60582B5E8AF3114B83971D00B963F9EE479FB39E73833268488CE9ED0F3E5A3",
+            "elapsed": 229.4107
+          },
+          {
+            "name": "UI-complex-identity",
+            "w": 512,
+            "h": 342,
+            "strokes": 20,
+            "points": 20000,
+            "alphaSha": "27DBBF6D08C7FD066E13AFCA5D26EF62E02C03C4896696D5572797B5CE490200",
+            "sampleSha": "E60582B5E8AF3114B83971D00B963F9EE479FB39E73833268488CE9ED0F3E5A3",
+            "elapsed": 107.0308
+          },
+          {
+            "name": "UI-complex-transform",
+            "w": 512,
+            "h": 342,
+            "strokes": 20,
+            "points": 20000,
+            "alphaSha": "06F4EFF5DF7B287323518233607E15362FCF6F30ECBA4640A1242A004ED6D02F",
+            "sampleSha": "82AE96E346E48803B6660B00737AC49CA1F690BDCB798EB92A64DEBF225107BA",
+            "elapsed": 96.6866
+          },
+          {
+            "name": "UI-sparse-excluded",
+            "w": 512,
+            "h": 342,
+            "strokes": 120,
+            "points": 1200,
+            "alphaSha": "6D4B742200A1767B3312635775037919938904C49951C11EB29667BE759D636E",
+            "sampleSha": "1588FF386B99578998152A586A8167433A5564B543CB74AFA5C4581E84CC71F9",
+            "elapsed": 7.6701
+          },
+          {
+            "name": "portrait-extreme",
+            "w": 96,
+            "h": 128,
+            "strokes": 120,
+            "points": 1200,
+            "alphaSha": "17C940E15CF2B4D21198D83CF0DA4A6DFD29402B2AC2FA97A26817D97DF667A8",
+            "sampleSha": "80E79C10571C58B733F1540672A4B2D5706EC17723B1443C2820E71D472D7E79",
+            "elapsed": 1.387
+          },
+          {
+            "name": "landscape-extreme",
+            "w": 128,
+            "h": 96,
+            "strokes": 120,
+            "points": 1200,
+            "alphaSha": "264D90CDE9A5107A59A06634A8B9B110D82AEBD153EB1B664AAE3D04DE218525",
+            "sampleSha": "1BC0003C4681FDC59B386A474ECCD78C918F797698B8E4783D9A5D706A29946A",
+            "elapsed": 1.5452
+          },
+          {
+            "name": "normal-order-erase-invert",
+            "w": 128,
+            "h": 96,
+            "strokes": 3,
+            "points": 6,
+            "alphaSha": "6234A50D417623F8AC1D0ADAC3D7C7AB4C5887AD2EABA6D45A48C789CED56599",
+            "sampleSha": "BBC3C6E6BFB2262EDF3F71D19C63FEBB99E37CB21147081753925EF5CFFB7B66",
+            "elapsed": 0.578
+          },
+          {
+            "name": "unusual-nonlinear-map",
+            "w": 96,
+            "h": 128,
+            "strokes": 120,
+            "points": 1200,
+            "alphaSha": "C4D9D4F51455048C6C3FC05E69B35932859D6C8E6AC1A094D1E63488C56E8C5B",
+            "sampleSha": "DEC89796A4C9244569BF277CE54E34D83B95460002E519E1461933A2EF58E04E",
+            "elapsed": 1.7034
+          },
+          {
+            "name": "radius-rounding-edge",
+            "w": 64,
+            "h": 64,
+            "strokes": 1,
+            "points": 1,
+            "alphaSha": "50735ED7D953D940C3EBB5EC41DFEA0FDA45ED18E4B5AC968CEB23AF90A75CE9",
+            "sampleSha": "B7B1DEDE7023930F5FFA458D802B12D3FCF657772B4D69ABAF4252C0C72FB2D8",
+            "elapsed": 0.2412
+          },
+          {
+            "name": "finite-extreme-scale",
+            "w": 32,
+            "h": 32,
+            "strokes": 120,
+            "points": 1200,
+            "alphaSha": "4A7641AFB4D5F8FF5381E435290447A4525BB74A209D41383559793B4E0AA9D8",
+            "sampleSha": "0AF583FDFF617F73E554529CB6F8DD0F62ACB040447BBA310C6B09485FFA20B7",
+            "elapsed": 0.4204
+          }
+        ],
+        "times": [
+          65.7568,
+          68.4313,
+          66.0671,
+          65.9554,
+          67.878,
+          65.424,
+          70.6508,
+          65.6615,
+          72.2886
+        ],
+        "medianMs": 66.0671,
+        "queue": {
+          "firstMs": 77.8591,
+          "during": 45,
+          "total": 46,
+          "last": 99,
+          "maximum": 1
+        },
+        "scope": "Packaged Core on synthetic V1 input, actual mapped pixel centers and serial request queue. No WPF, screen, pen or export timing."
+      },
+      "guard": {
+        "limitBytes": 2147483648,
+        "samples": 88,
+        "stopped": false,
+        "reason": null,
+        "exitCode": 0,
+        "seconds": 5.453000000008615,
+        "privatePeakBytes": 49471488,
+        "workingSetPeakBytes": 72998912,
+        "observedOwnedProcesses": 1,
+        "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+      }
+    },
+    {
+      "sourceCommit": "d5f856a8d6bebf41e4a9148be0aac1747d397f71",
+      "sha256": "53ab569daf990381f2e66d7361a1d087bb2c10aac26f3c4a2410d35ac0331eaa",
+      "measurement": {
+        "coreSha256": "247593252F7F204EB77D4A89A536CA52D8710374144D002F6C19048B340B7CA8",
+        "rows": [
+          {
+            "name": "RC8-complex-null",
+            "w": 512,
+            "h": 342,
+            "strokes": 20,
+            "points": 20000,
+            "alphaSha": "27DBBF6D08C7FD066E13AFCA5D26EF62E02C03C4896696D5572797B5CE490200",
+            "sampleSha": "E60582B5E8AF3114B83971D00B963F9EE479FB39E73833268488CE9ED0F3E5A3",
+            "elapsed": 195.8088
+          },
+          {
+            "name": "UI-complex-identity",
+            "w": 512,
+            "h": 342,
+            "strokes": 20,
+            "points": 20000,
+            "alphaSha": "27DBBF6D08C7FD066E13AFCA5D26EF62E02C03C4896696D5572797B5CE490200",
+            "sampleSha": "E60582B5E8AF3114B83971D00B963F9EE479FB39E73833268488CE9ED0F3E5A3",
+            "elapsed": 74.5715
+          },
+          {
+            "name": "UI-complex-transform",
+            "w": 512,
+            "h": 342,
+            "strokes": 20,
+            "points": 20000,
+            "alphaSha": "06F4EFF5DF7B287323518233607E15362FCF6F30ECBA4640A1242A004ED6D02F",
+            "sampleSha": "82AE96E346E48803B6660B00737AC49CA1F690BDCB798EB92A64DEBF225107BA",
+            "elapsed": 66.7567
+          },
+          {
+            "name": "UI-sparse-excluded",
+            "w": 512,
+            "h": 342,
+            "strokes": 120,
+            "points": 1200,
+            "alphaSha": "6D4B742200A1767B3312635775037919938904C49951C11EB29667BE759D636E",
+            "sampleSha": "1588FF386B99578998152A586A8167433A5564B543CB74AFA5C4581E84CC71F9",
+            "elapsed": 1.4418
+          },
+          {
+            "name": "portrait-extreme",
+            "w": 96,
+            "h": 128,
+            "strokes": 120,
+            "points": 1200,
+            "alphaSha": "17C940E15CF2B4D21198D83CF0DA4A6DFD29402B2AC2FA97A26817D97DF667A8",
+            "sampleSha": "80E79C10571C58B733F1540672A4B2D5706EC17723B1443C2820E71D472D7E79",
+            "elapsed": 0.7982
+          },
+          {
+            "name": "landscape-extreme",
+            "w": 128,
+            "h": 96,
+            "strokes": 120,
+            "points": 1200,
+            "alphaSha": "264D90CDE9A5107A59A06634A8B9B110D82AEBD153EB1B664AAE3D04DE218525",
+            "sampleSha": "1BC0003C4681FDC59B386A474ECCD78C918F797698B8E4783D9A5D706A29946A",
+            "elapsed": 0.8058
+          },
+          {
+            "name": "normal-order-erase-invert",
+            "w": 128,
+            "h": 96,
+            "strokes": 3,
+            "points": 6,
+            "alphaSha": "6234A50D417623F8AC1D0ADAC3D7C7AB4C5887AD2EABA6D45A48C789CED56599",
+            "sampleSha": "BBC3C6E6BFB2262EDF3F71D19C63FEBB99E37CB21147081753925EF5CFFB7B66",
+            "elapsed": 0.5326
+          },
+          {
+            "name": "unusual-nonlinear-map",
+            "w": 96,
+            "h": 128,
+            "strokes": 120,
+            "points": 1200,
+            "alphaSha": "C4D9D4F51455048C6C3FC05E69B35932859D6C8E6AC1A094D1E63488C56E8C5B",
+            "sampleSha": "DEC89796A4C9244569BF277CE54E34D83B95460002E519E1461933A2EF58E04E",
+            "elapsed": 0.6776
+          },
+          {
+            "name": "radius-rounding-edge",
+            "w": 64,
+            "h": 64,
+            "strokes": 1,
+            "points": 1,
+            "alphaSha": "50735ED7D953D940C3EBB5EC41DFEA0FDA45ED18E4B5AC968CEB23AF90A75CE9",
+            "sampleSha": "B7B1DEDE7023930F5FFA458D802B12D3FCF657772B4D69ABAF4252C0C72FB2D8",
+            "elapsed": 0.1492
+          },
+          {
+            "name": "finite-extreme-scale",
+            "w": 32,
+            "h": 32,
+            "strokes": 120,
+            "points": 1200,
+            "alphaSha": "4A7641AFB4D5F8FF5381E435290447A4525BB74A209D41383559793B4E0AA9D8",
+            "sampleSha": "0AF583FDFF617F73E554529CB6F8DD0F62ACB040447BBA310C6B09485FFA20B7",
+            "elapsed": 0.2285
+          }
+        ],
+        "times": [
+          38.2741,
+          37.5587,
+          38.0141,
+          37.6818,
+          39.151,
+          36.5492,
+          37.734,
+          37.1079,
+          38.64
+        ],
+        "medianMs": 37.734,
+        "queue": {
+          "firstMs": 47.9626,
+          "during": 78,
+          "total": 80,
+          "last": 99,
+          "maximum": 1
+        },
+        "scope": "Packaged Core on synthetic V1 input, actual mapped pixel centers and serial request queue. No WPF, screen, pen or export timing."
+      },
+      "guard": {
+        "limitBytes": 2147483648,
+        "samples": 82,
+        "stopped": false,
+        "reason": null,
+        "exitCode": 0,
+        "seconds": 5.0789999999979045,
+        "privatePeakBytes": 51068928,
+        "workingSetPeakBytes": 75051008,
+        "observedOwnedProcesses": 1,
+        "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+      }
+    }
+  ],
+  "matched": 10,
+  "driverSha": "8F7EA338B29283586CA464C70AF18726AA6468B3BC362F1A1467C4EB202D5F74"
+}

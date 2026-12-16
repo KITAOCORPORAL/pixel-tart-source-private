@@ -1,0 +1,25 @@
+[
+  {
+    "run": 1,
+    "status": "FAIL",
+    "scope": "helper startup",
+    "observation": "No managed result or pixel work observed; owned helper closed then terminated after ownership verification",
+    "guardStopped": false,
+    "processExit": 4294967295,
+    "productFailureProven": false
+  },
+  {
+    "run": 2,
+    "status": "FAIL",
+    "scope": "helper runtime contract",
+    "observation": "Equivalent path spellings failed direct string comparison; normalized helper path check used in later run",
+    "productFailureProven": false
+  },
+  {
+    "run": 3,
+    "status": "FAIL",
+    "scope": "helper native dependency setup",
+    "observation": "Native RAW decoder was not copied from tests03 runtimes/win-x64/native; RAW load rejected",
+    "productFailureProven": false
+  }
+]

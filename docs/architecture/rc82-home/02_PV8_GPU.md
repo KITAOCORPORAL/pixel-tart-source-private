@@ -89,3 +89,67 @@
 旧域RAW节点工具同包六组件绑定，真实4608×3072 A550，全尺寸TIFF16两次完整文件摘要均 `6776cdb9f4e919db71c63ef1e8d0d78174ad4d943386d9b973080cc743ec87ca`，与首包和历史一致；像素/方向/ICC逐字节相同，ICC仍空。800代理缓存与无缓存逐float相同，命中0/2/4/0/4、独立串行相同；原片和已有成品不改写。并发观测全幅4002.87ms、重载4102.88ms，私有峰1422.66MiB、工作集峰1442.29MiB，2GiB守卫未触发。[节点绑定](evidence/gpu/release02/nodes-binding.json) · [本轮节点数值](evidence/gpu/release02/nodes-result.json)。仍限encoded-sRGB Graph2 CPU全精度，不能换称PV8 GPU导出或客户ICC交付。
 
 第二包全部测试程序已退出，本组没有活动实例。本节与 `evidence/gpu/release02` 六份摘要只记录第二包验收。原件/工作文件/日志仅本机；结果已检查不含私有路径、邀请链接、账号或凭据。
+
+## 正式第三包 d5f856a8 复核
+
+**PASS，独立新运行。** 源码 `d5f856a8d6bebf41e4a9148be0aac1747d397f71`，ZIP SHA-256 `53ab569daf990381f2e66d7361a1d087bb2c10aac26f3c4a2410d35ac0331eaa`。新本机`gpu-release03` / `nodes-release03`直接引用本包，不复用前两包结果。9个实际加载组件逐一核发布清单与文件，原片前后摘要相同，两个辅助宿主0警告0错误。正式产品没有重编译或改动。[绑定](evidence/gpu/release03/binding.json) · [本轮完整结果](evidence/gpu/release03/result.json)
+
+三工作域×五种混合十五组、连续5节点与负值/超白CPU float比较，最大绝对差9.54×10⁻⁷、按max(1,|CPU|)缩放4.18×10⁻⁷，无NaN/Inf；重开GPU hash相同。五类强制不可用/分配/dispatch/NaN/尺寸错误各到真实Preview入口一次并回CPU，结果逐float等、原文档不变；强制取消上抛，未转CPU。物理驱动复位和显存耗尽未制造。
+
+|长边|CPU点算 ms|DX12整体 ms|上传 ms|主机dispatch ms|读回 ms|CPU含几何/ICC ms|Auto含几何/ICC ms|
+|---:|---:|---:|---:|---:|---:|---:|---:|
+|320|5.07|5.13|2.06|.32|.90|33.96|41.48|
+|800|29.81|12.05|5.39|.63|2.31|137.70|118.65|
+|1600|116.97|39.17|16.95|1.74|11.14|550.97|473.25|
+
+每项分别取三次暖运行中位，保留冷轮和逐次数据，不将分段中位相加。320完整Auto仍比CPU慢；全量、DPI及业务并行，本轮不称独占性能、版本净收益、滑杆/实际绘制或屏幕刷新时延。[汇总](evidence/gpu/release03/summary.json)
+
+预取消与在途分块取消通过，额外故障检查前冻结计时，本轮在途 **18.2213ms**，含主机设备/分配及瓦片边界等待，不等于内核抢占。1MiB低预算/2048像素上限32块、槽位峰197,092B、最大误差1.49×10⁻⁷；非GTX1650真机。进程exit0，2GiB guard未触发，私有峰1610.73MiB、工作集峰1417.60MiB，按PID专用显存40.89MiB、共享32.34MiB，采样可能漏短峰。[本轮守卫](evidence/gpu/release03/guard.json)
+
+原RC6旧域RAW节点工具绑定第三包六组件。A550 4608×3072全幅两次TIFF16完整摘要均`6776cdb9f4e919db71c63ef1e8d0d78174ad4d943386d9b973080cc743ec87ca`，与历史及前两包一致；像素/方向/ICC逐字节相同，ICC仍空。800代理缓存/无缓存逐float等、命中0/2/4/0/4、独立串行相同。并发观测全幅3069.44ms、重载3434.38ms，私有峰1422.08MiB、工作集峰1440.20MiB，2GiB guard未触发。[节点绑定](evidence/gpu/release03/nodes-binding.json) · [本轮数值](evidence/gpu/release03/nodes-result.json)。仍限encoded-sRGB Graph2 CPU全精度，不能换称PV8 GPU全幅导出或客户ICC交付。
+
+本组程序全部退出。仅本节和`evidence/gpu/release03`六份脱敏JSON更新；原片/工作文件/完整日志仅本机，不提交Git、不改产品。`verify-candidate.py`已对第三包锁与GPU/节点部分实际只读检查通过，业务/全量总自检由各对应证据完成后统一执行。
+
+## 第三包逐算子误差与位置（补充证据）
+
+**PASS，27条最小可达路径，不替换既有15组组合。** 同第三包`d5f856a8`，独立辅助宿主0警告0错误，直接引用发布包CPU float及真实DX12后端；9组件摘要再核包清单与解压文件。每条1次冷、2次暖，共81次真实DX12，均有非零瓦片。A550副本每223像素取1个，共63,479个D50线性RAW样点；另加12个明确标记的黑、近零、18%灰、白、类肤色、红衣、蓝紫、黑布、白衣、负值、超白及有符号近零数值点。后者并非实测肤色、布料、传感器数据或C1对照。[绑定](evidence/gpu/operators03/binding.json) · [完整逐路径/位置/逐轮](evidence/gpu/operators03/result.json) · [汇总](evidence/gpu/operators03/summary.json)
+
+所有路径最大绝对差4.7684×10⁻⁷，按max(1,|CPU|)缩放最大1.1921×10⁻⁷，无非有限值；每路径分别保存RAW/数值点的max、mean绝对差，最大/平均相对差、近零通道数量和绝对差，以及最坏像素/通道、CPU/GPU值。绝对差最大位于ACEScg的Normal/Lighten路径超白数值点R（并列时结果保留首个）。真实RAW最大绝对差1.1921×10⁻⁷。绝对误差为0时位置仅是并列首通道，不能解释为异常像素。
+
+相对误差只对|CPU|≥10⁻⁶计数，低于该阈值另报绝对差；最大相对差1.9125%，位于ACEScg Screen的RAW原像素(329,382) G，说明接近零的分母会放大比例；不得隐藏该比例或将其当作全图百分比误差。低于阈值通道最大绝对差2.0844×10⁻⁸。门禁仍按绝对/缩放误差与finite判断，没有降低原有精度要求。
+
+路径边界：非D50曝光、对比、WB及混合包含产品D50→工作域→D50矩阵，发布API不能剥离矩阵误差与耗时。`identity-roundtrip`是恒等节点路径，输出槽等于输入时可直接保留原文档；其零误差不能证明独立矩阵往返精度。GraphMix最小不同输入为+0.5EV分支与原输入、混合强度0.37，含曝光及矩阵，不能换称纯混合kernel。曝光单路径+0.75EV、对比40、WB温度20/色调10；五混合为Normal/Multiply/Screen/Darken/Lighten。没有新增依赖、改产品或扩展GPU支持范围。
+
+下表仅两次暖观测的分段中位；与全仓/DPI/业务并行，不作独占吞吐或版本净收益判断。主机dispatch不是GPU timestamp，分段中位不可相加为端到端，不含WPF绘制、显示器刷新或最终导出。
+
+|工作域|最小路径|RAW最大绝对差|数值点最大绝对差|暖上传 / 主机dispatch / 读回 ms|
+|---|---|---:|---:|---:|
+|LinearProPhotoD50V2|identity-roundtrip|0|0|1.928 / 0.189 / 0.636|
+|LinearProPhotoD50V2|exposure|0|0|2.994 / 0.480 / 0.914|
+|LinearProPhotoD50V2|contrast|5.96E-08|1.863E-09|4.239 / 0.589 / 2.786|
+|LinearProPhotoD50V2|wb|2.98E-08|2.384E-07|2.260 / 0.331 / 1.315|
+|LinearProPhotoD50V2|mix-Normal|5.96E-08|1.192E-07|4.335 / 0.392 / 1.479|
+|LinearProPhotoD50V2|mix-Multiply|2.98E-08|2.384E-07|2.340 / 0.306 / 1.486|
+|LinearProPhotoD50V2|mix-Screen|5.96E-08|5.96E-08|1.433 / 0.305 / 0.607|
+|LinearProPhotoD50V2|mix-Darken|2.274E-13|0|1.402 / 0.214 / 0.630|
+|LinearProPhotoD50V2|mix-Lighten|5.96E-08|1.192E-07|3.006 / 0.513 / 0.968|
+|LinearSRgbD65|identity-roundtrip|0|0|5.989 / 0.302 / 3.791|
+|LinearSRgbD65|exposure|1.192E-07|2.384E-07|2.860 / 0.246 / 0.747|
+|LinearSRgbD65|contrast|1.192E-07|2.384E-07|9.608 / 0.621 / 3.629|
+|LinearSRgbD65|wb|5.96E-08|5.96E-08|3.696 / 0.424 / 1.385|
+|LinearSRgbD65|mix-Normal|1.192E-07|2.384E-07|2.725 / 0.395 / 0.686|
+|LinearSRgbD65|mix-Multiply|8.941E-08|1.192E-07|1.481 / 0.196 / 0.654|
+|LinearSRgbD65|mix-Screen|1.192E-07|1.192E-07|1.517 / 0.194 / 0.649|
+|LinearSRgbD65|mix-Darken|1.49E-08|1.49E-08|1.685 / 0.297 / 1.373|
+|LinearSRgbD65|mix-Lighten|1.192E-07|2.384E-07|2.999 / 0.332 / 3.061|
+|ACEScgAP1D60|identity-roundtrip|0|0|3.413 / 0.311 / 0.635|
+|ACEScgAP1D60|exposure|1.192E-07|2.384E-07|1.121 / 0.161 / 0.580|
+|ACEScgAP1D60|contrast|8.941E-08|1.192E-07|5.037 / 1.141 / 1.245|
+|ACEScgAP1D60|wb|5.96E-08|2.384E-07|2.188 / 0.200 / 0.724|
+|ACEScgAP1D60|mix-Normal|8.941E-08|4.768E-07|1.308 / 0.161 / 0.654|
+|ACEScgAP1D60|mix-Multiply|5.96E-08|2.384E-07|4.267 / 0.947 / 3.245|
+|ACEScgAP1D60|mix-Screen|8.941E-08|2.384E-07|1.179 / 0.201 / 0.679|
+|ACEScgAP1D60|mix-Darken|1.49E-08|5.96E-08|1.333 / 0.178 / 0.579|
+|ACEScgAP1D60|mix-Lighten|8.941E-08|4.768E-07|1.727 / 0.673 / 0.666|
+
+本组guard exit0，2GiB停止器未触发，私有峰449.36MiB、工作集峰472.55MiB，非整机内存/显存；本组不新增显存实采，结果中的PeakDeviceBytes仅后端槽位预算。RAW摘要前后不变，辅助进程已退出，照片与中间像素仅保留本机隔离副本。[守卫](evidence/gpu/operators03/guard.json) · [复跑入口](evidence/gpu/operators03/run.ps1)。复跑仅要求已核验Release、授权RAW、新Root及既有psutil；结果/证据不包含私人路径与照片。

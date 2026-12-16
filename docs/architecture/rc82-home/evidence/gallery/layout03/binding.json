@@ -1,0 +1,23 @@
+{
+  "scope": "Read-only history plus concurrent phase-only ABBA diagnostic, no official score replacement",
+  "sourceOld": "311c220b0759be854390d9c27ddaf1a89dfbf982",
+  "sourceNew": "d5f856a8d6bebf41e4a9148be0aac1747d397f71",
+  "originalDriverSourceUnchanged": true,
+  "originalDriverSourceSha256": "D34C71DB0FC8710EE0150D0D474F6517F3E60BE0670EA52714276E8D2A749291",
+  "diagnosticDriverSourceSha256": "DE69F50730D659F013A01D169951E75073FA6D0CD1F28D099DBB3C1B0200FE12",
+  "originalSources": {
+    "RC82Driver": "5701a74ed6c5cd1cc9813553e674cc3209957eee4d6dd37f820934145fbd2620",
+    "RC8Driver": "772ff72928e7e035d1bf752eac4bdc06e13d2e517a55fd7055963e5dc07d9f8a"
+  },
+  "productAndTestsChanged": false,
+  "originalReceiptsChanged": false,
+  "sourceDbUnchanged": true,
+  "diagnosticExits": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "currentRuntime": "Both driver runtimeconfigs target Microsoft.NETCore.App10.0.0/Microsoft.WindowsDesktop.App10.0.0; actual historical selected patch not recorded",
+  "noRootCauseClaim": true
+}

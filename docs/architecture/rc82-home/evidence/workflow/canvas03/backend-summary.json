@@ -1,0 +1,31 @@
+{
+  "sourceCommit": "d5f856a8d6bebf41e4a9148be0aac1747d397f71",
+  "testAssemblySha256": "53f8bfe145e00d3f74a9116070e0e8418d9c383a9d23065840cf864d8f89dd3e",
+  "scope": "Unmodified Release tests, explicit synthetic data, no native dialog claim",
+  "runs": [
+    {
+      "method": "TransparentImportTransformGestureSaveExportAndMissingSource",
+      "status": "FAIL",
+      "exitCode": 1,
+      "pids": [
+        38112
+      ],
+      "peakPrivateBytes": 82333696,
+      "peakWorkingSetBytes": 178933760,
+      "guardHit": false,
+      "trxSha256": "755ce9d4e437b00895398071132ff6f409ff1530f564695aff7c7291800b2700"
+    },
+    {
+      "method": "IndependentProcessReopenAndExportPixelsMatch",
+      "status": "PASS",
+      "exitCode": 0,
+      "pids": [
+        42152
+      ],
+      "peakPrivateBytes": 68775936,
+      "peakWorkingSetBytes": 136916992,
+      "guardHit": false,
+      "trxSha256": "3955c1a6695320815542608377fb5a468037658a5ff4e4fe46bdff76265e79c4"
+    }
+  ]
+}

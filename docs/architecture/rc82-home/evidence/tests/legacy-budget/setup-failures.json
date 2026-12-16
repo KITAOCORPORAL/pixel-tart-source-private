@@ -1,0 +1,29 @@
+{
+  "scope": "Helper setup failures retained separately; neither proves a product regression or a crash",
+  "attempts": [
+    {
+      "attempt": "legacy-budget03",
+      "stage": "helper compilation",
+      "status": "FAIL",
+      "errors": 2,
+      "warnings": 0,
+      "productExecuted": false,
+      "cause": "Helper tried to call non-public ActivateTargetAsync directly",
+      "correction": "Use the existing public ActivateTargetCommand.ExecuteAsync"
+    },
+    {
+      "attempt": "legacy-budget03-run02",
+      "stage": "helper assertion",
+      "status": "FAIL",
+      "buildErrors": 0,
+      "buildWarnings": 0,
+      "productExecuted": true,
+      "exitCode": 1,
+      "guardStopped": false,
+      "privatePeakBytes": 320884736,
+      "workingSetPeakBytes": 359002112,
+      "cause": "Helper incorrectly required Editor.MatchedImage for unadjusted legacy RAW, while the actual product display uses TargetImage",
+      "correction": "Hash and require the actual TargetImage; preserve the failed attempt separately"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "sourceCommit": "d5f856a8d6bebf41e4a9148be0aac1747d397f71",
+  "packageManifestSha256": "8CA8EF3842337165D416980FB583007CD651BE315943A43451DC8F51913865C4",
+  "binarySha256": {
+    "KitaoPhotoSelector.exe": "be4ba10da6bb956d0b231767abffda5bc08e2742a05612f9e7e1df6e41c8304c",
+    "KitaoPhotoSelector.dll": "e209b7161c874c50001319345a64d7a3198173744d3ed7358758dc370aa99491",
+    "RAWSelectionAssistant.Core.dll": "247593252f7f204eb77d4a89a536ca52d8710374144d002f6c19048b340b7ca8",
+    "PixelTart.Modules.AssetLibrary.dll": "29fabc50aec560cf444a1b9fcfe4f6447bb69d16d767d03079d240dfe8297eb3"
+  },
+  "tools": {
+    "WindowDriver.RC8.cs": "B9578B9F8F0E3187A919F9B2A9C242CD42A4C95639EA3361C848C5D8C8CCF18B",
+    "native/Observer/Observer.dll": "2093643235BEDB84BEF36E40D8EC49327E10A1353FDCF25E184F0759E3336711",
+    "native/Driver/Driver.exe": "BA437FD165F553A4C77295E5BD577D509FC23A0E5528057A3B74920652ECFBB3",
+    "run-highlight-enhanced.ps1": "9B9C8864099D24D075E2C5D293C496B974DA095CF54DCBEB3555ACBFACF61810",
+    "run-final-two-rounds.ps1": "7F2EBA3733ACECE261946ECD9AC9A1595930D63FE51605EAE138FFEA61C92E41",
+    "Stress.RC8.csproj": "D7473144456B19ED8251E299B1ED30813AB379C214740F6AB9973659CF4B8140",
+    "run-preview.RC8.ps1": "641CDADCF55DEB3D690F8D102E7819AA0228D8C48BAD4467A61C1341D1B79723"
+  },
+  "status": "32/32 twice; exposure6 and temperature02/highlights/shadows3 complete groups + independent reopens PASS; original temperature driver atomic file replacement FAIL retained",
+  "realWindowScreenshot": "artifacts/gj-rc82/entry-capture03/run/workbench.png",
+  "realWindowCaptureReceipt": "artifacts/gj-rc82/entry-capture03/capture.json",
+  "screenshotSha256": "4464296735808CCD817129DEFBCE48FF1BB59F46DBD64233B71929AFADD35529",
+  "screenshotSource": "2.3.0+d5f856a8d6bebf41e4a9148be0aac1747d397f71",
+  "limits": "Screenshot native HWND non-input desktop, not performance screenshot; retained drawing logs do not measure display scanout"
+}

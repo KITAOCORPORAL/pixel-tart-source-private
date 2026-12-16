@@ -1,0 +1,92 @@
+{
+  "sourceCommit": "d5f856a8d6bebf41e4a9148be0aac1747d397f71",
+  "status": "PASS",
+  "scope": "Actual third packaged Core and DX12, RTX5060Ti, concurrent full regression/DPI/business; compute + geometry/ICC preview, not WPF refresh or exclusive latency",
+  "rows": [
+    {
+      "edge": 320,
+      "cpuMs": 5.072,
+      "cpuPreviewMs": 33.9556,
+      "autoPreviewMs": 41.4846,
+      "UploadMs": 2.0586,
+      "DispatchMs": 0.3206,
+      "ReadbackMs": 0.9033,
+      "TotalMs": 5.1347
+    },
+    {
+      "edge": 800,
+      "cpuMs": 29.806,
+      "cpuPreviewMs": 137.7008,
+      "autoPreviewMs": 118.645,
+      "UploadMs": 5.3887,
+      "DispatchMs": 0.6251,
+      "ReadbackMs": 2.3082,
+      "TotalMs": 12.0459
+    },
+    {
+      "edge": 1600,
+      "cpuMs": 116.9654,
+      "cpuPreviewMs": 550.9662,
+      "autoPreviewMs": 473.2474,
+      "UploadMs": 16.948,
+      "DispatchMs": 1.7409,
+      "ReadbackMs": 11.1419,
+      "TotalMs": 39.1745
+    }
+  ],
+  "maxAbs": 9.5367431640625e-07,
+  "maxScaled": 4.172325134277344e-07,
+  "nonfinite": 0,
+  "fallbacks": [
+    {
+      "kind": "unavailable",
+      "Calls": 1,
+      "cpuExact": true,
+      "inputUnchanged": true,
+      "hash": "7EEF1F6630281C41A846DD6FAD96545C22174CEE8DA3DD2EF47597C2ED988396"
+    },
+    {
+      "kind": "allocation",
+      "Calls": 1,
+      "cpuExact": true,
+      "inputUnchanged": true,
+      "hash": "7EEF1F6630281C41A846DD6FAD96545C22174CEE8DA3DD2EF47597C2ED988396"
+    },
+    {
+      "kind": "dispatch",
+      "Calls": 1,
+      "cpuExact": true,
+      "inputUnchanged": true,
+      "hash": "7EEF1F6630281C41A846DD6FAD96545C22174CEE8DA3DD2EF47597C2ED988396"
+    },
+    {
+      "kind": "nonfinite",
+      "Calls": 1,
+      "cpuExact": true,
+      "inputUnchanged": true,
+      "hash": "7EEF1F6630281C41A846DD6FAD96545C22174CEE8DA3DD2EF47597C2ED988396"
+    },
+    {
+      "kind": "size",
+      "Calls": 1,
+      "cpuExact": true,
+      "inputUnchanged": true,
+      "hash": "7EEF1F6630281C41A846DD6FAD96545C22174CEE8DA3DD2EF47597C2ED988396"
+    },
+    {
+      "kind": "cancel",
+      "Calls": 1,
+      "cancellationPropagated": true
+    }
+  ],
+  "cancelMs": 18.2213,
+  "cancelTimingScope": "Captured immediately after in-flight cancellation, before forced fallback checks; includes host device/buffer allocation and tile boundary wait, no GPU kernel preemption claim",
+  "archive": {
+    "sourceCommit": "d5f856a8d6bebf41e4a9148be0aac1747d397f71",
+    "archiveSha256": "53ab569daf990381f2e66d7361a1d087bb2c10aac26f3c4a2410d35ac0331eaa",
+    "bothArchiveAndExtractionMatched": 853,
+    "contentBytes": 394733965,
+    "sha256PerFile": true,
+    "extraOrMissingFiles": 0
+  }
+}

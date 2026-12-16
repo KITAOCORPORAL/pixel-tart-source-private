@@ -1,0 +1,120 @@
+{
+  "sourceCommit": "d5f856a8d6bebf41e4a9148be0aac1747d397f71",
+  "scope": "Actual Release WPF product controls hosted by tests, not the standalone EXE. A550 professional mode, synthetic TIFF detail.",
+  "sourceUnchanged": true,
+  "testSha": "53F8BFE145E00D3F74A9116070E0E8418D9C383A9D23065840CF864D8F89DD3E",
+  "trxSha": "175FC1843FACC155002839D05A6879C978FB66FFE173559C788FA5DBB33AEEFE",
+  "receipt": {
+    "frontend": "WPF product page hosted in test window",
+    "sourceSha256": "5F1F9B5B7899D983042CA038E7718B4EF6BB9D0F54CE05C15B66BF86316C02DD",
+    "WorkingSpace": "LinearProPhotoD50V2",
+    "ProcessingVersion": 8,
+    "interaction": "WPF automation peers",
+    "groupDips": 38,
+    "meanSrgbCodeBefore": 52.40726628397376,
+    "meanSrgbCodeAfter": 64.57782958450484,
+    "branchExposureEv": 1,
+    "connectedSourceMenu": true,
+    "undoRedo": true,
+    "sessionReload": true,
+    "route": {
+      "Version": 2,
+      "Positions": [
+        {
+          "NodeId": "00000000-0000-0000-0000-000000000000",
+          "X": 24,
+          "Y": 64
+        },
+        {
+          "NodeId": "d5f5291f-c3a7-4a66-a939-acc6ce5c5ee0",
+          "X": 174,
+          "Y": 64
+        },
+        {
+          "NodeId": "79ff1812-3cb8-443b-b3f4-d68e50357aad",
+          "X": 324,
+          "Y": 64
+        },
+        {
+          "NodeId": "ffffffff-ffff-ffff-ffff-ffffffffffff",
+          "X": 774,
+          "Y": 64
+        },
+        {
+          "NodeId": "0e6a472c-4ce2-4842-a4b3-cc5bd4b18b6c",
+          "X": 324,
+          "Y": 174
+        },
+        {
+          "NodeId": "fbe60e12-31cf-4213-8fa3-d82276be2b55",
+          "X": 484,
+          "Y": 116
+        }
+      ],
+      "Edges": [
+        {
+          "From": "00000000-0000-0000-0000-000000000000",
+          "Output": "rgb",
+          "To": "d5f5291f-c3a7-4a66-a939-acc6ce5c5ee0",
+          "Input": "rgb"
+        },
+        {
+          "From": "d5f5291f-c3a7-4a66-a939-acc6ce5c5ee0",
+          "Output": "rgb",
+          "To": "79ff1812-3cb8-443b-b3f4-d68e50357aad",
+          "Input": "rgb"
+        },
+        {
+          "From": "79ff1812-3cb8-443b-b3f4-d68e50357aad",
+          "Output": "rgb",
+          "To": "fbe60e12-31cf-4213-8fa3-d82276be2b55",
+          "Input": "base"
+        },
+        {
+          "From": "0e6a472c-4ce2-4842-a4b3-cc5bd4b18b6c",
+          "Output": "rgb",
+          "To": "fbe60e12-31cf-4213-8fa3-d82276be2b55",
+          "Input": "layer"
+        },
+        {
+          "From": "fbe60e12-31cf-4213-8fa3-d82276be2b55",
+          "Output": "rgb",
+          "To": "ffffffff-ffff-ffff-ffff-ffffffffffff",
+          "Input": "rgb"
+        },
+        {
+          "From": "00000000-0000-0000-0000-000000000000",
+          "Output": "rgb",
+          "To": "0e6a472c-4ce2-4842-a4b3-cc5bd4b18b6c",
+          "Input": "rgb"
+        }
+      ],
+      "GroupEnabled": true,
+      "GroupAmount": 1,
+      "HasMix": true
+    },
+    "stableAfterSwitch": true
+  },
+  "captures": [
+    {
+      "name": "professional.png",
+      "sha256": "625C124C0D36195393E13AE4A003D2307EE46F38C85E046A50FBEF49DD0A9BB3"
+    },
+    {
+      "name": "simple.png",
+      "sha256": "A2B116533F75C4D9B97517D73C6A95458E3D894904A7CF5F6A72ECC9B63FFB85"
+    }
+  ],
+  "guard": {
+    "limitBytes": 2147483648,
+    "samples": 2131,
+    "stopped": false,
+    "reason": null,
+    "exitCode": 0,
+    "seconds": 29.14100000000326,
+    "privatePeakBytes": 1456267264,
+    "workingSetPeakBytes": 1506283520,
+    "observedOwnedProcesses": 6,
+    "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+  }
+}

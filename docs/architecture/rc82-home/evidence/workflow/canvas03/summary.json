@@ -1,0 +1,19 @@
+{
+  "sourceCommit": "d5f856a8d6bebf41e4a9148be0aac1747d397f71",
+  "nativeProduction": "PASS",
+  "nativeIndependentReopen": "PASS",
+  "nativeOutputBytesExact": true,
+  "outputSha256": "F0655CE6425644F35EF93B563625FDA396780FDA016534D7611948BA594DC038",
+  "nativeDriverExeSha256": "B86EE40F258962EC1DC098AE4F96F76A029614966A087028098DABDDCCE5F7F1",
+  "nativeDriverSourceSha256": "4177572631160981E5618576363FCA4B06EE0E58717431BD27A209AF61CBF67F",
+  "productManifestSha256": "8CA8EF3842337165D416980FB583007CD651BE315943A43451DC8F51913865C4",
+  "testCandidateSha256": "6F86D7C2239D79771A7B41B344523956C2E8381EE2C935B884C9A4C52B14F6C3",
+  "backend": "Producer FAIL same unloaded missing-source assertion; independent saved-document export PASS",
+  "originalNativeExportUiAFailures": "Not changed or superseded; this adds owned Win32 confirmation path validation",
+  "guardBytes": 2147483648,
+  "customerFilesAccessed": false,
+  "inputDesktopUsed": false,
+  "productChanged": false,
+  "testChanged": false,
+  "gitCommitted": false
+}

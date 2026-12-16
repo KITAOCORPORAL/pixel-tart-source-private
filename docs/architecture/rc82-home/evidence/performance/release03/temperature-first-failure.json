@@ -1,0 +1,23 @@
+{
+  "sourceCommit": "d5f856a8d6bebf41e4a9148be0aac1747d397f71",
+  "status": "FAIL",
+  "group": "tools/temperature",
+  "stage": "After gesture 2, Driver.Snapshot",
+  "exception": "UnauthorizedAccessException during atomic File.Move of frame request",
+  "productExit": -1,
+  "guard": {
+    "Id": 29720,
+    "ExitCode": -1,
+    "stop": false,
+    "samples": 485,
+    "peakPrivateBytes": 1656872960,
+    "osPeakWorkingSetBytes": 1597308928
+  },
+  "replacement": "tools/temperature02 complete new 3-gesture group from original seed, then independent reopen",
+  "crossGestureSplice": false,
+  "originalFiles": {
+    "drawingSha256": "02A33C63A833C9B462627F7F6AB86601A57AD762F4C2847B545140BA152CE04C",
+    "inputSha256": "AD64CDF35B78936844E070D1EEA3BA02686CC85A90A83B682B498C65E36798D0",
+    "uiLogSha256": "D39265CB72B265991EA764CFE4548D06D4B9AA2D222E0005E8C6E66155DDC0E2"
+  }
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "label": "RC8",
+    "tables": 23,
+    "schemaSha256": "a16fcfb643ca655c547fe511376e458cf04fdf632beb5d6a0a90fc416cf609a9",
+    "identityFields": [
+      "AssetId",
+      "SourcePath",
+      "ContentHash",
+      "FileSize"
+    ],
+    "rowCount": 5000,
+    "assetIdentityRowsSha256": "8eb7163953a051ce73a02fcc78473d7e111009b8144209bc84bdb89c28b108bb",
+    "dbSha256": "845bda5cf3d687eee9ce58d06995c90790e0f599b1eb9000b06d3c70997d8c4e"
+  },
+  {
+    "label": "RC82-release03",
+    "tables": 23,
+    "schemaSha256": "a16fcfb643ca655c547fe511376e458cf04fdf632beb5d6a0a90fc416cf609a9",
+    "identityFields": [
+      "AssetId",
+      "SourcePath",
+      "ContentHash",
+      "FileSize"
+    ],
+    "rowCount": 5000,
+    "assetIdentityRowsSha256": "6207ae8076994859c2d920f7957ea7c262deb86bebdf630f45df269a9035c6d7",
+    "dbSha256": "f26ce6049827a6b8a37118fd0a51dfc09fcfce7ef7a85e9b3d299e36b8f3b5e4"
+  }
+]

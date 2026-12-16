@@ -13,6 +13,8 @@ A	src/RAWSelectionAssistant.Core/Services/Projects/LinearGraphV8.Compute.cs
 M	src/RAWSelectionAssistant.Core/Services/Projects/LinearGraphV8.cs
 A	src/RAWSelectionAssistant.Core/Services/Projects/LinearQualifierV1.cs
 A	src/RAWSelectionAssistant.Core/Services/Projects/StudioGraphSelection.cs
+M	src/RAWSelectionAssistant.Core/Services/Projects/StudioLayerComposite.cs
+M	src/RAWSelectionAssistant.Core/Services/Projects/StudioMaskRaster.cs
 M	src/RAWSelectionAssistant/App.xaml.cs
 M	src/RAWSelectionAssistant/Services/DocumentColorWorkflowV1.cs
 M	src/RAWSelectionAssistant/Services/MatchV4BackendResolver.cs
@@ -52,6 +54,7 @@ A	tests/RAWSelectionAssistant.Tests/LinearCurveTests.cs
 A	tests/RAWSelectionAssistant.Tests/LinearGraphComputeTests.cs
 A	tests/RAWSelectionAssistant.Tests/LinearQualifierTests.cs
 A	tests/RAWSelectionAssistant.Tests/Rc82GraphSelectionTests.cs
+A	tests/RAWSelectionAssistant.Tests/Rc82MaskOverlayTests.cs
 A	tests/RAWSelectionAssistant.WpfTests/IndependentReopenFixture.cs
 M	tests/RAWSelectionAssistant.WpfTests/R54DevelopedStageTests.cs
 M	tests/RAWSelectionAssistant.WpfTests/R54HomeDesignFixTests.cs

@@ -1,0 +1,3287 @@
+{
+  "status": "PASS",
+  "rawHash": "5F1F9B5B7899D983042CA038E7718B4EF6BB9D0F54CE05C15B66BF86316C02DD",
+  "Width": 4608,
+  "Height": 3072,
+  "rawSampleStride": 223,
+  "rawSampleCount": 63479,
+  "numericPointCount": 12,
+  "inputHash": "BB38502AF9513A51EF15337041A23BE77C734FD173116A0669CEBBA21FC7BF59",
+  "numericPoints": [
+    {
+      "Label": "neutral-black",
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "scope": "Uncalibrated linear D50 numeric stimulus, not measured skin/fabric or RAW sensor value"
+    },
+    {
+      "Label": "neutral-near-zero",
+      "r": 1E-08,
+      "g": 1E-08,
+      "b": 1E-08,
+      "scope": "Uncalibrated linear D50 numeric stimulus, not measured skin/fabric or RAW sensor value"
+    },
+    {
+      "Label": "neutral-18pct",
+      "r": 0.18,
+      "g": 0.18,
+      "b": 0.18,
+      "scope": "Uncalibrated linear D50 numeric stimulus, not measured skin/fabric or RAW sensor value"
+    },
+    {
+      "Label": "neutral-white",
+      "r": 1,
+      "g": 1,
+      "b": 1,
+      "scope": "Uncalibrated linear D50 numeric stimulus, not measured skin/fabric or RAW sensor value"
+    },
+    {
+      "Label": "skin-like-numeric",
+      "r": 0.45,
+      "g": 0.24,
+      "b": 0.16,
+      "scope": "Uncalibrated linear D50 numeric stimulus, not measured skin/fabric or RAW sensor value"
+    },
+    {
+      "Label": "red-clothing-like-numeric",
+      "r": 0.8,
+      "g": 0.025,
+      "b": 0.02,
+      "scope": "Uncalibrated linear D50 numeric stimulus, not measured skin/fabric or RAW sensor value"
+    },
+    {
+      "Label": "blue-purple-like-numeric",
+      "r": 0.08,
+      "g": 0.025,
+      "b": 0.65,
+      "scope": "Uncalibrated linear D50 numeric stimulus, not measured skin/fabric or RAW sensor value"
+    },
+    {
+      "Label": "black-fabric-like-numeric",
+      "r": 0.003,
+      "g": 0.005,
+      "b": 0.004,
+      "scope": "Uncalibrated linear D50 numeric stimulus, not measured skin/fabric or RAW sensor value"
+    },
+    {
+      "Label": "white-shirt-like-numeric",
+      "r": 0.95,
+      "g": 1.05,
+      "b": 0.98,
+      "scope": "Uncalibrated linear D50 numeric stimulus, not measured skin/fabric or RAW sensor value"
+    },
+    {
+      "Label": "negative-numeric",
+      "r": -0.2,
+      "g": 0.18,
+      "b": 1.3,
+      "scope": "Uncalibrated linear D50 numeric stimulus, not measured skin/fabric or RAW sensor value"
+    },
+    {
+      "Label": "superwhite-numeric",
+      "r": 4,
+      "g": 3,
+      "b": 2,
+      "scope": "Uncalibrated linear D50 numeric stimulus, not measured skin/fabric or RAW sensor value"
+    },
+    {
+      "Label": "signed-near-zero",
+      "r": -1E-08,
+      "g": 0,
+      "b": 1E-08,
+      "scope": "Uncalibrated linear D50 numeric stimulus, not measured skin/fabric or RAW sensor value"
+    }
+  ],
+  "coreSha": "247593252F7F204EB77D4A89A536CA52D8710374144D002F6C19048B340B7CA8",
+  "backendSha": "16C5A0BFCC1D37701217FFC9DDB52B067A110EC4152CC447CA0F0DA330C072C5",
+  "rows": [
+    {
+      "space": "LinearProPhotoD50V2",
+      "op": "identity-roundtrip",
+      "operations": 1,
+      "slots": 2,
+      "raw": {
+        "pixels": 63479,
+        "channels": 190437,
+        "maxAbs": 0,
+        "meanAbs": 0,
+        "maxScaled": 0,
+        "maxRelativeAboveEpsilon": 0,
+        "meanRelativeAboveEpsilon": 0,
+        "relativeEpsilon": 1E-06,
+        "relativeCount": 184692,
+        "nearZeroCount": 5745,
+        "nearZeroMaxAbs": 0,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)\u003C1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "authorized-RAW-sample",
+          "sample": 0,
+          "sourceX": 0,
+          "sourceY": 0,
+          "channel": "R"
+        },
+        "worstCpu": 0.06461041,
+        "worstGpu": 0.06461041,
+        "worstRelative": {
+          "kind": "authorized-RAW-sample",
+          "sample": 0,
+          "sourceX": 0,
+          "sourceY": 0,
+          "channel": "R"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "numeric": {
+        "pixels": 12,
+        "channels": 36,
+        "maxAbs": 0,
+        "meanAbs": 0,
+        "maxScaled": 0,
+        "maxRelativeAboveEpsilon": 0,
+        "meanRelativeAboveEpsilon": 0,
+        "relativeEpsilon": 1E-06,
+        "relativeCount": 27,
+        "nearZeroCount": 9,
+        "nearZeroMaxAbs": 0,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)\u003C1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "explicit-numeric-point:neutral-black",
+          "sample": 63479,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "R"
+        },
+        "worstCpu": 0,
+        "worstGpu": 0,
+        "worstRelative": {
+          "kind": "explicit-numeric-point:neutral-black",
+          "sample": 63479,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "R"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "cpuHash": "BB38502AF9513A51EF15337041A23BE77C734FD173116A0669CEBBA21FC7BF59",
+      "gpuHash": "BB38502AF9513A51EF15337041A23BE77C734FD173116A0669CEBBA21FC7BF59",
+      "times": [
+        {
+          "repeat": 0,
+          "cold": true,
+          "cpuMs": 9.5561,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3047732,
+            "UploadMs": 5.6609,
+            "DispatchMs": 55.1928,
+            "ReadbackMs": 1.3508,
+            "TotalMs": 570.9343
+          }
+        },
+        {
+          "repeat": 1,
+          "cold": false,
+          "cpuMs": 5.3628,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3047732,
+            "UploadMs": 2.5545,
+            "DispatchMs": 0.2383,
+            "ReadbackMs": 0.6629,
+            "TotalMs": 5.1432
+          }
+        },
+        {
+          "repeat": 2,
+          "cold": false,
+          "cpuMs": 5.4811,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3047732,
+            "UploadMs": 1.3012,
+            "DispatchMs": 0.1406,
+            "ReadbackMs": 0.6098,
+            "TotalMs": 3.5714
+          }
+        }
+      ],
+      "matrixScope": "D50 document/working identical; no enter/leave matrices",
+      "operatorScope": "One product operation, with space enter/leave as declared"
+    },
+    {
+      "space": "LinearProPhotoD50V2",
+      "op": "exposure",
+      "operations": 1,
+      "slots": 2,
+      "raw": {
+        "pixels": 63479,
+        "channels": 190437,
+        "maxAbs": 0,
+        "meanAbs": 0,
+        "maxScaled": 0,
+        "maxRelativeAboveEpsilon": 0,
+        "meanRelativeAboveEpsilon": 0,
+        "relativeEpsilon": 1E-06,
+        "relativeCount": 184872,
+        "nearZeroCount": 5565,
+        "nearZeroMaxAbs": 0,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)\u003C1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "authorized-RAW-sample",
+          "sample": 0,
+          "sourceX": 0,
+          "sourceY": 0,
+          "channel": "R"
+        },
+        "worstCpu": 0.108661324,
+        "worstGpu": 0.108661324,
+        "worstRelative": {
+          "kind": "authorized-RAW-sample",
+          "sample": 0,
+          "sourceX": 0,
+          "sourceY": 0,
+          "channel": "R"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "numeric": {
+        "pixels": 12,
+        "channels": 36,
+        "maxAbs": 0,
+        "meanAbs": 0,
+        "maxScaled": 0,
+        "maxRelativeAboveEpsilon": 0,
+        "meanRelativeAboveEpsilon": 0,
+        "relativeEpsilon": 1E-06,
+        "relativeCount": 27,
+        "nearZeroCount": 9,
+        "nearZeroMaxAbs": 0,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)\u003C1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "explicit-numeric-point:neutral-black",
+          "sample": 63479,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "R"
+        },
+        "worstCpu": 0,
+        "worstGpu": 0,
+        "worstRelative": {
+          "kind": "explicit-numeric-point:neutral-black",
+          "sample": 63479,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "R"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "cpuHash": "AD57810E47772E58A531EB61AFA7E86C24F0B259D045007EFDC7179EBB18E9F6",
+      "gpuHash": "AD57810E47772E58A531EB61AFA7E86C24F0B259D045007EFDC7179EBB18E9F6",
+      "times": [
+        {
+          "repeat": 0,
+          "cold": true,
+          "cpuMs": 6.7068,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3047732,
+            "UploadMs": 1.4638,
+            "DispatchMs": 0.3587,
+            "ReadbackMs": 3.0435,
+            "TotalMs": 13.7996
+          }
+        },
+        {
+          "repeat": 1,
+          "cold": false,
+          "cpuMs": 5.9454,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3047732,
+            "UploadMs": 4.2944,
+            "DispatchMs": 0.7524,
+            "ReadbackMs": 1.0275,
+            "TotalMs": 14.2194
+          }
+        },
+        {
+          "repeat": 2,
+          "cold": false,
+          "cpuMs": 6.0403,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3047732,
+            "UploadMs": 1.6933,
+            "DispatchMs": 0.2074,
+            "ReadbackMs": 0.8006,
+            "TotalMs": 4.1035
+          }
+        }
+      ],
+      "matrixScope": "D50 document/working identical; no enter/leave matrices",
+      "operatorScope": "One product operation, with space enter/leave as declared"
+    },
+    {
+      "space": "LinearProPhotoD50V2",
+      "op": "contrast",
+      "operations": 1,
+      "slots": 2,
+      "raw": {
+        "pixels": 63479,
+        "channels": 190437,
+        "maxAbs": 5.960464477539063E-08,
+        "meanAbs": 1.220252965508874E-09,
+        "maxScaled": 5.960464477539063E-08,
+        "maxRelativeAboveEpsilon": 2.3600321011566398E-07,
+        "meanRelativeAboveEpsilon": 2.7043378869158196E-08,
+        "relativeEpsilon": 1E-06,
+        "relativeCount": 184681,
+        "nearZeroCount": 5756,
+        "nearZeroMaxAbs": 1.1368683772161603E-13,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)\u003C1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "authorized-RAW-sample",
+          "sample": 389,
+          "sourceX": 3803,
+          "sourceY": 18,
+          "channel": "R"
+        },
+        "worstCpu": 0.28136688,
+        "worstGpu": 0.28136694,
+        "worstRelative": {
+          "kind": "authorized-RAW-sample",
+          "sample": 3657,
+          "sourceX": 4503,
+          "sourceY": 176,
+          "channel": "R"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "numeric": {
+        "pixels": 12,
+        "channels": 36,
+        "maxAbs": 1.862645149230957E-09,
+        "meanAbs": 7.761021455128987E-11,
+        "maxScaled": 1.862645149230957E-09,
+        "maxRelativeAboveEpsilon": 9.969881983515997E-08,
+        "meanRelativeAboveEpsilon": 1.2015800384965103E-08,
+        "relativeEpsilon": 1E-06,
+        "relativeCount": 27,
+        "nearZeroCount": 9,
+        "nearZeroMaxAbs": 0,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)\u003C1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "explicit-numeric-point:blue-purple-like-numeric",
+          "sample": 63485,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "G"
+        },
+        "worstCpu": 0.023478616,
+        "worstGpu": 0.023478614,
+        "worstRelative": {
+          "kind": "explicit-numeric-point:black-fabric-like-numeric",
+          "sample": 63486,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "G"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "cpuHash": "AAA71E0BCED28F85C5C291587330D786D33959AD787A9779389DEB2F321D59A6",
+      "gpuHash": "15BB876EDC47922D49AAC1698BA47CAB9C174C923E627358F9A2318906CF8DC7",
+      "times": [
+        {
+          "repeat": 0,
+          "cold": true,
+          "cpuMs": 9.4403,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3047732,
+            "UploadMs": 2.5327,
+            "DispatchMs": 0.2511,
+            "ReadbackMs": 1.4157,
+            "TotalMs": 5.7182
+          }
+        },
+        {
+          "repeat": 1,
+          "cold": false,
+          "cpuMs": 9.4864,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3047732,
+            "UploadMs": 4.9283,
+            "DispatchMs": 0.7749,
+            "ReadbackMs": 2.3781,
+            "TotalMs": 10.3779
+          }
+        },
+        {
+          "repeat": 2,
+          "cold": false,
+          "cpuMs": 10.0424,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3047732,
+            "UploadMs": 3.5494,
+            "DispatchMs": 0.4031,
+            "ReadbackMs": 3.193,
+            "TotalMs": 11.4332
+          }
+        }
+      ],
+      "matrixScope": "D50 document/working identical; no enter/leave matrices",
+      "operatorScope": "One product operation, with space enter/leave as declared"
+    },
+    {
+      "space": "LinearProPhotoD50V2",
+      "op": "wb",
+      "operations": 1,
+      "slots": 2,
+      "raw": {
+        "pixels": 63479,
+        "channels": 190437,
+        "maxAbs": 2.980232238769531E-08,
+        "meanAbs": 5.511434778147618E-10,
+        "maxScaled": 2.980232238769531E-08,
+        "maxRelativeAboveEpsilon": 6.734736393437913E-07,
+        "meanRelativeAboveEpsilon": 1.4616712017172422E-08,
+        "relativeEpsilon": 1E-06,
+        "relativeCount": 189701,
+        "nearZeroCount": 736,
+        "nearZeroMaxAbs": 8.668621376273222E-13,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)\u003C1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "authorized-RAW-sample",
+          "sample": 4889,
+          "sourceX": 2759,
+          "sourceY": 236,
+          "channel": "G"
+        },
+        "worstCpu": 0.25678015,
+        "worstGpu": 0.25678012,
+        "worstRelative": {
+          "kind": "authorized-RAW-sample",
+          "sample": 56668,
+          "sourceX": 1828,
+          "sourceY": 2742,
+          "channel": "R"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "numeric": {
+        "pixels": 12,
+        "channels": 36,
+        "maxAbs": 2.384185791015625E-07,
+        "meanAbs": 1.2055453376310274E-08,
+        "maxScaled": 9.205192391282535E-08,
+        "maxRelativeAboveEpsilon": 9.360615658924626E-08,
+        "meanRelativeAboveEpsilon": 1.604950306148946E-08,
+        "relativeEpsilon": 1E-06,
+        "relativeCount": 27,
+        "nearZeroCount": 9,
+        "nearZeroMaxAbs": 8.881784197001252E-16,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)\u003C1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "explicit-numeric-point:superwhite-numeric",
+          "sample": 63489,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "G"
+        },
+        "worstCpu": 2.9722517,
+        "worstGpu": 2.9722514,
+        "worstRelative": {
+          "kind": "explicit-numeric-point:skin-like-numeric",
+          "sample": 63483,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "B"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "cpuHash": "CE094531180337607BC41EB4FA06079A8EE75752FDF3D2816DB9A9E79198D2BE",
+      "gpuHash": "73B504D5DA1EAE29FCB88EA4311443C67FAAC837A2C2D856264EC9B4EA337FD5",
+      "times": [
+        {
+          "repeat": 0,
+          "cold": true,
+          "cpuMs": 7.4419,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3047732,
+            "UploadMs": 3.0467,
+            "DispatchMs": 0.7412,
+            "ReadbackMs": 1.1221,
+            "TotalMs": 7.3466
+          }
+        },
+        {
+          "repeat": 1,
+          "cold": false,
+          "cpuMs": 7.4939,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3047732,
+            "UploadMs": 3.2922,
+            "DispatchMs": 0.4837,
+            "ReadbackMs": 2.1797,
+            "TotalMs": 12.9546
+          }
+        },
+        {
+          "repeat": 2,
+          "cold": false,
+          "cpuMs": 7.9853,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3047732,
+            "UploadMs": 1.2277,
+            "DispatchMs": 0.1782,
+            "ReadbackMs": 0.45,
+            "TotalMs": 2.8875
+          }
+        }
+      ],
+      "matrixScope": "D50 document/working identical; no enter/leave matrices",
+      "operatorScope": "One product operation, with space enter/leave as declared"
+    },
+    {
+      "space": "LinearProPhotoD50V2",
+      "op": "mix-Normal",
+      "operations": 2,
+      "slots": 3,
+      "raw": {
+        "pixels": 63479,
+        "channels": 190437,
+        "maxAbs": 5.960464477539063E-08,
+        "meanAbs": 3.194621541086502E-10,
+        "maxScaled": 5.960464477539063E-08,
+        "maxRelativeAboveEpsilon": 1.1919792195110787E-07,
+        "meanRelativeAboveEpsilon": 5.743857998087372E-09,
+        "relativeEpsilon": 1E-06,
+        "relativeCount": 184726,
+        "nearZeroCount": 5711,
+        "nearZeroMaxAbs": 5.684341886080802E-14,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)\u003C1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "authorized-RAW-sample",
+          "sample": 19580,
+          "sourceX": 2564,
+          "sourceY": 947,
+          "channel": "R"
+        },
+        "worstCpu": 0.55316734,
+        "worstGpu": 0.5531674,
+        "worstRelative": {
+          "kind": "authorized-RAW-sample",
+          "sample": 21802,
+          "sourceX": 406,
+          "sourceY": 1055,
+          "channel": "B"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "numeric": {
+        "pixels": 12,
+        "channels": 36,
+        "maxAbs": 1.1920928955078125E-07,
+        "meanAbs": 4.967053731282552E-09,
+        "maxScaled": 7.951332754688345E-08,
+        "maxRelativeAboveEpsilon": 7.951332754688345E-08,
+        "meanRelativeAboveEpsilon": 5.889876114583959E-09,
+        "relativeEpsilon": 1E-06,
+        "relativeCount": 27,
+        "nearZeroCount": 9,
+        "nearZeroMaxAbs": 0,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)\u003C1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "explicit-numeric-point:negative-numeric",
+          "sample": 63488,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "B"
+        },
+        "worstCpu": 1.4992366,
+        "worstGpu": 1.4992367,
+        "worstRelative": {
+          "kind": "explicit-numeric-point:blue-purple-like-numeric",
+          "sample": 63485,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "B"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "cpuHash": "1EF2E735EC9DF406A958F70E33EC5FB4CE2049AC178E5BE249FBD3392A720B6C",
+      "gpuHash": "0483CC6A6789B83B02C93FDFB5C54CD341810BCD87F6A9E3A707C18B96EC7A50",
+      "times": [
+        {
+          "repeat": 0,
+          "cold": true,
+          "cpuMs": 21.041,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3809704,
+            "UploadMs": 2.785,
+            "DispatchMs": 0.8196,
+            "ReadbackMs": 1.2178,
+            "TotalMs": 8.0182
+          }
+        },
+        {
+          "repeat": 1,
+          "cold": false,
+          "cpuMs": 9.4735,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3809704,
+            "UploadMs": 3.7483,
+            "DispatchMs": 0.3402,
+            "ReadbackMs": 1.7813,
+            "TotalMs": 8.1415
+          }
+        },
+        {
+          "repeat": 2,
+          "cold": false,
+          "cpuMs": 9.5056,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3809704,
+            "UploadMs": 4.9214,
+            "DispatchMs": 0.4443,
+            "ReadbackMs": 1.1775,
+            "TotalMs": 9.0569
+          }
+        }
+      ],
+      "matrixScope": "D50 document/working identical; no enter/leave matrices",
+      "operatorScope": "Minimum reachable distinct layer: \u002B0.5EV branch then mixer opacity0.37; cannot remove exposure/enter/leave costs"
+    },
+    {
+      "space": "LinearProPhotoD50V2",
+      "op": "mix-Multiply",
+      "operations": 2,
+      "slots": 3,
+      "raw": {
+        "pixels": 63479,
+        "channels": 190437,
+        "maxAbs": 2.980232238769531E-08,
+        "meanAbs": 6.077365792067867E-10,
+        "maxScaled": 2.980232238769531E-08,
+        "maxRelativeAboveEpsilon": 1.1920056472459544E-07,
+        "meanRelativeAboveEpsilon": 1.900529012186725E-08,
+        "relativeEpsilon": 1E-06,
+        "relativeCount": 184638,
+        "nearZeroCount": 5799,
+        "nearZeroMaxAbs": 5.684341886080802E-14,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)\u003C1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "authorized-RAW-sample",
+          "sample": 18586,
+          "sourceX": 2086,
+          "sourceY": 899,
+          "channel": "R"
+        },
+        "worstCpu": 0.29338926,
+        "worstGpu": 0.2933893,
+        "worstRelative": {
+          "kind": "authorized-RAW-sample",
+          "sample": 25812,
+          "sourceX": 684,
+          "sourceY": 1249,
+          "channel": "R"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "numeric": {
+        "pixels": 12,
+        "channels": 36,
+        "maxAbs": 2.384185791015625E-07,
+        "meanAbs": 1.0373898740034804E-08,
+        "maxScaled": 9.626127002884181E-08,
+        "maxRelativeAboveEpsilon": 1.1585748324642864E-07,
+        "meanRelativeAboveEpsilon": 2.2457095919139295E-08,
+        "relativeEpsilon": 1E-06,
+        "relativeCount": 27,
+        "nearZeroCount": 9,
+        "nearZeroMaxAbs": 4.440892098500626E-16,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)\u003C1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "explicit-numeric-point:superwhite-numeric",
+          "sample": 63489,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "B"
+        },
+        "worstCpu": 3.353036,
+        "worstGpu": 3.3530362,
+        "worstRelative": {
+          "kind": "explicit-numeric-point:red-clothing-like-numeric",
+          "sample": 63484,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "G"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "cpuHash": "7FCD9469D176D8EEBD4464CAEDECC6C6AC1450806912D154A6C9709443A717F3",
+      "gpuHash": "94F308865E277B4712613A99F0D41F445ADB03EB14D1C90AC2F28FABA7371CFC",
+      "times": [
+        {
+          "repeat": 0,
+          "cold": true,
+          "cpuMs": 11.1275,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3809704,
+            "UploadMs": 4.8566,
+            "DispatchMs": 0.2691,
+            "ReadbackMs": 1.9408,
+            "TotalMs": 11.7051
+          }
+        },
+        {
+          "repeat": 1,
+          "cold": false,
+          "cpuMs": 11.0497,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3809704,
+            "UploadMs": 1.4271,
+            "DispatchMs": 0.3092,
+            "ReadbackMs": 1.3582,
+            "TotalMs": 5.1936
+          }
+        },
+        {
+          "repeat": 2,
+          "cold": false,
+          "cpuMs": 10.1975,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3809704,
+            "UploadMs": 3.2537,
+            "DispatchMs": 0.3037,
+            "ReadbackMs": 1.6133,
+            "TotalMs": 7.958
+          }
+        }
+      ],
+      "matrixScope": "D50 document/working identical; no enter/leave matrices",
+      "operatorScope": "Minimum reachable distinct layer: \u002B0.5EV branch then mixer opacity0.37; cannot remove exposure/enter/leave costs"
+    },
+    {
+      "space": "LinearProPhotoD50V2",
+      "op": "mix-Screen",
+      "operations": 2,
+      "slots": 3,
+      "raw": {
+        "pixels": 63479,
+        "channels": 190437,
+        "maxAbs": 5.960464477539063E-08,
+        "meanAbs": 5.595844515440636E-09,
+        "maxScaled": 5.960464477539063E-08,
+        "maxRelativeAboveEpsilon": 4.728921025491176E-05,
+        "meanRelativeAboveEpsilon": 4.859164282366881E-07,
+        "relativeEpsilon": 1E-06,
+        "relativeCount": 184826,
+        "nearZeroCount": 5611,
+        "nearZeroMaxAbs": 2.2737367544323206E-13,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)\u003C1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "authorized-RAW-sample",
+          "sample": 19022,
+          "sourceX": 2546,
+          "sourceY": 920,
+          "channel": "R"
+        },
+        "worstCpu": 0.5473734,
+        "worstGpu": 0.54737335,
+        "worstRelative": {
+          "kind": "authorized-RAW-sample",
+          "sample": 4442,
+          "sourceX": 4454,
+          "sourceY": 214,
+          "channel": "B"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "numeric": {
+        "pixels": 12,
+        "channels": 36,
+        "maxAbs": 5.960464477539063E-08,
+        "meanAbs": 4.540197612929514E-09,
+        "maxScaled": 5.960464477539063E-08,
+        "maxRelativeAboveEpsilon": 2.142110027339444E-06,
+        "meanRelativeAboveEpsilon": 1.7931871129331166E-07,
+        "relativeEpsilon": 1E-06,
+        "relativeCount": 27,
+        "nearZeroCount": 9,
+        "nearZeroMaxAbs": 4.440892098500626E-16,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)\u003C1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "explicit-numeric-point:superwhite-numeric",
+          "sample": 63489,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "B"
+        },
+        "worstCpu": 0.9534819,
+        "worstGpu": 0.953482,
+        "worstRelative": {
+          "kind": "explicit-numeric-point:black-fabric-like-numeric",
+          "sample": 63486,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "R"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "cpuHash": "874751D8BEFD965F7753DB14A086E42C75D3233ACFA2646F02E2A233422FC834",
+      "gpuHash": "804EBF3498A2A7CB070A95723CE4663ACDB58613BF280F0145BF78DC44F371CE",
+      "times": [
+        {
+          "repeat": 0,
+          "cold": true,
+          "cpuMs": 12.4647,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3809704,
+            "UploadMs": 2.5379,
+            "DispatchMs": 0.3598,
+            "ReadbackMs": 1.141,
+            "TotalMs": 6.7937
+          }
+        },
+        {
+          "repeat": 1,
+          "cold": false,
+          "cpuMs": 12.1567,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3809704,
+            "UploadMs": 1.2642,
+            "DispatchMs": 0.2051,
+            "ReadbackMs": 0.5003,
+            "TotalMs": 3.191
+          }
+        },
+        {
+          "repeat": 2,
+          "cold": false,
+          "cpuMs": 21.602,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3809704,
+            "UploadMs": 1.6026,
+            "DispatchMs": 0.4056,
+            "ReadbackMs": 0.7147,
+            "TotalMs": 4.4177
+          }
+        }
+      ],
+      "matrixScope": "D50 document/working identical; no enter/leave matrices",
+      "operatorScope": "Minimum reachable distinct layer: \u002B0.5EV branch then mixer opacity0.37; cannot remove exposure/enter/leave costs"
+    },
+    {
+      "space": "LinearProPhotoD50V2",
+      "op": "mix-Darken",
+      "operations": 2,
+      "slots": 3,
+      "raw": {
+        "pixels": 63479,
+        "channels": 190437,
+        "maxAbs": 2.2737367544323206E-13,
+        "meanAbs": 8.461364552367662E-18,
+        "maxScaled": 2.2737367544323206E-13,
+        "maxRelativeAboveEpsilon": 8.846925366099042E-08,
+        "meanRelativeAboveEpsilon": 2.008759842525692E-12,
+        "relativeEpsilon": 1E-06,
+        "relativeCount": 184720,
+        "nearZeroCount": 5717,
+        "nearZeroMaxAbs": 5.684341886080802E-14,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)\u003C1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "authorized-RAW-sample",
+          "sample": 48687,
+          "sourceX": 753,
+          "sourceY": 2356,
+          "channel": "R"
+        },
+        "worstCpu": -3.5918292E-06,
+        "worstGpu": -3.591829E-06,
+        "worstRelative": {
+          "kind": "authorized-RAW-sample",
+          "sample": 5973,
+          "sourceX": 267,
+          "sourceY": 289,
+          "channel": "R"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "numeric": {
+        "pixels": 12,
+        "channels": 36,
+        "maxAbs": 0,
+        "meanAbs": 0,
+        "maxScaled": 0,
+        "maxRelativeAboveEpsilon": 0,
+        "meanRelativeAboveEpsilon": 0,
+        "relativeEpsilon": 1E-06,
+        "relativeCount": 27,
+        "nearZeroCount": 9,
+        "nearZeroMaxAbs": 0,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)\u003C1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "explicit-numeric-point:neutral-black",
+          "sample": 63479,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "R"
+        },
+        "worstCpu": 0,
+        "worstGpu": 0,
+        "worstRelative": {
+          "kind": "explicit-numeric-point:neutral-black",
+          "sample": 63479,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "R"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "cpuHash": "089FA6859096013ED0999B4D81C22460A412F5E28CE3ED0CCBD5DB01AB6556C3",
+      "gpuHash": "D26D657AF73486270D0CA04808ED96BC9F88507A02A0BA1A5AED5BCDB0E65CF8",
+      "times": [
+        {
+          "repeat": 0,
+          "cold": true,
+          "cpuMs": 9.3427,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3809704,
+            "UploadMs": 1.586,
+            "DispatchMs": 0.2271,
+            "ReadbackMs": 0.6991,
+            "TotalMs": 3.7763
+          }
+        },
+        {
+          "repeat": 1,
+          "cold": false,
+          "cpuMs": 10.3738,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3809704,
+            "UploadMs": 1.5037,
+            "DispatchMs": 0.2213,
+            "ReadbackMs": 0.6709,
+            "TotalMs": 3.9787
+          }
+        },
+        {
+          "repeat": 2,
+          "cold": false,
+          "cpuMs": 9.1285,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3809704,
+            "UploadMs": 1.3004,
+            "DispatchMs": 0.2075,
+            "ReadbackMs": 0.5889,
+            "TotalMs": 3.8075
+          }
+        }
+      ],
+      "matrixScope": "D50 document/working identical; no enter/leave matrices",
+      "operatorScope": "Minimum reachable distinct layer: \u002B0.5EV branch then mixer opacity0.37; cannot remove exposure/enter/leave costs"
+    },
+    {
+      "space": "LinearProPhotoD50V2",
+      "op": "mix-Lighten",
+      "operations": 2,
+      "slots": 3,
+      "raw": {
+        "pixels": 63479,
+        "channels": 190437,
+        "maxAbs": 5.960464477539063E-08,
+        "meanAbs": 3.194621456472857E-10,
+        "maxScaled": 5.960464477539063E-08,
+        "maxRelativeAboveEpsilon": 1.1919792195110787E-07,
+        "meanRelativeAboveEpsilon": 5.742719761105029E-09,
+        "relativeEpsilon": 1E-06,
+        "relativeCount": 184698,
+        "nearZeroCount": 5739,
+        "nearZeroMaxAbs": 5.684341886080802E-14,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)\u003C1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "authorized-RAW-sample",
+          "sample": 19580,
+          "sourceX": 2564,
+          "sourceY": 947,
+          "channel": "R"
+        },
+        "worstCpu": 0.55316734,
+        "worstGpu": 0.5531674,
+        "worstRelative": {
+          "kind": "authorized-RAW-sample",
+          "sample": 21802,
+          "sourceX": 406,
+          "sourceY": 1055,
+          "channel": "B"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "numeric": {
+        "pixels": 12,
+        "channels": 36,
+        "maxAbs": 1.1920928955078125E-07,
+        "meanAbs": 4.967053731282552E-09,
+        "maxScaled": 7.951332754688345E-08,
+        "maxRelativeAboveEpsilon": 7.951332754688345E-08,
+        "meanRelativeAboveEpsilon": 5.889876114583959E-09,
+        "relativeEpsilon": 1E-06,
+        "relativeCount": 27,
+        "nearZeroCount": 9,
+        "nearZeroMaxAbs": 0,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)\u003C1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "explicit-numeric-point:negative-numeric",
+          "sample": 63488,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "B"
+        },
+        "worstCpu": 1.4992366,
+        "worstGpu": 1.4992367,
+        "worstRelative": {
+          "kind": "explicit-numeric-point:blue-purple-like-numeric",
+          "sample": 63485,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "B"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "cpuHash": "5EEED9DC4E9B0AD9E6D4BF685F5E59BA49D0DA27C4F2C7493FF2059896EBDC16",
+      "gpuHash": "952F89A8C0AB772FBB5F0C7A135FFCED4A4585676C3E92A2ED66C93B8955AE42",
+      "times": [
+        {
+          "repeat": 0,
+          "cold": true,
+          "cpuMs": 9.9293,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3809704,
+            "UploadMs": 1.275,
+            "DispatchMs": 0.2241,
+            "ReadbackMs": 0.6298,
+            "TotalMs": 3.1313
+          }
+        },
+        {
+          "repeat": 1,
+          "cold": false,
+          "cpuMs": 9.7007,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3809704,
+            "UploadMs": 1.0966,
+            "DispatchMs": 0.1851,
+            "ReadbackMs": 0.5384,
+            "TotalMs": 2.7553
+          }
+        },
+        {
+          "repeat": 2,
+          "cold": false,
+          "cpuMs": 10.2374,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3809704,
+            "UploadMs": 4.9149,
+            "DispatchMs": 0.8419,
+            "ReadbackMs": 1.3969,
+            "TotalMs": 12.6016
+          }
+        }
+      ],
+      "matrixScope": "D50 document/working identical; no enter/leave matrices",
+      "operatorScope": "Minimum reachable distinct layer: \u002B0.5EV branch then mixer opacity0.37; cannot remove exposure/enter/leave costs"
+    },
+    {
+      "space": "LinearSRgbD65",
+      "op": "identity-roundtrip",
+      "operations": 1,
+      "slots": 2,
+      "raw": {
+        "pixels": 63479,
+        "channels": 190437,
+        "maxAbs": 0,
+        "meanAbs": 0,
+        "maxScaled": 0,
+        "maxRelativeAboveEpsilon": 0,
+        "meanRelativeAboveEpsilon": 0,
+        "relativeEpsilon": 1E-06,
+        "relativeCount": 184692,
+        "nearZeroCount": 5745,
+        "nearZeroMaxAbs": 0,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)\u003C1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "authorized-RAW-sample",
+          "sample": 0,
+          "sourceX": 0,
+          "sourceY": 0,
+          "channel": "R"
+        },
+        "worstCpu": 0.06461041,
+        "worstGpu": 0.06461041,
+        "worstRelative": {
+          "kind": "authorized-RAW-sample",
+          "sample": 0,
+          "sourceX": 0,
+          "sourceY": 0,
+          "channel": "R"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "numeric": {
+        "pixels": 12,
+        "channels": 36,
+        "maxAbs": 0,
+        "meanAbs": 0,
+        "maxScaled": 0,
+        "maxRelativeAboveEpsilon": 0,
+        "meanRelativeAboveEpsilon": 0,
+        "relativeEpsilon": 1E-06,
+        "relativeCount": 27,
+        "nearZeroCount": 9,
+        "nearZeroMaxAbs": 0,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)\u003C1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "explicit-numeric-point:neutral-black",
+          "sample": 63479,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "R"
+        },
+        "worstCpu": 0,
+        "worstGpu": 0,
+        "worstRelative": {
+          "kind": "explicit-numeric-point:neutral-black",
+          "sample": 63479,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "R"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "cpuHash": "BB38502AF9513A51EF15337041A23BE77C734FD173116A0669CEBBA21FC7BF59",
+      "gpuHash": "BB38502AF9513A51EF15337041A23BE77C734FD173116A0669CEBBA21FC7BF59",
+      "times": [
+        {
+          "repeat": 0,
+          "cold": true,
+          "cpuMs": 9.379,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3047732,
+            "UploadMs": 2.3255,
+            "DispatchMs": 0.299,
+            "ReadbackMs": 1.4271,
+            "TotalMs": 12.8038
+          }
+        },
+        {
+          "repeat": 1,
+          "cold": false,
+          "cpuMs": 8.4945,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3047732,
+            "UploadMs": 7.1968,
+            "DispatchMs": 0.3222,
+            "ReadbackMs": 6.0531,
+            "TotalMs": 22.9283
+          }
+        },
+        {
+          "repeat": 2,
+          "cold": false,
+          "cpuMs": 8.5568,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3047732,
+            "UploadMs": 4.782,
+            "DispatchMs": 0.2818,
+            "ReadbackMs": 1.5296,
+            "TotalMs": 11.1737
+          }
+        }
+      ],
+      "matrixScope": "Product path includes D50-to-working and working-to-D50 matrices. Identity preserves original when output equals input slot; cannot claim isolated matrix kernel.",
+      "operatorScope": "One product operation, with space enter/leave as declared"
+    },
+    {
+      "space": "LinearSRgbD65",
+      "op": "exposure",
+      "operations": 1,
+      "slots": 2,
+      "raw": {
+        "pixels": 63479,
+        "channels": 190437,
+        "maxAbs": 1.1920928955078125E-07,
+        "meanAbs": 2.5259542675625255E-09,
+        "maxScaled": 1.1920928955078125E-07,
+        "maxRelativeAboveEpsilon": 0.0018781493931779298,
+        "meanRelativeAboveEpsilon": 3.369814858373025E-07,
+        "relativeEpsilon": 1E-06,
+        "relativeCount": 184871,
+        "nearZeroCount": 5566,
+        "nearZeroMaxAbs": 1.5176055967458524E-09,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)\u003C1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "authorized-RAW-sample",
+          "sample": 19165,
+          "sourceX": 2179,
+          "sourceY": 927,
+          "channel": "R"
+        },
+        "worstCpu": 0.6638373,
+        "worstGpu": 0.6638372,
+        "worstRelative": {
+          "kind": "authorized-RAW-sample",
+          "sample": 29535,
+          "sourceX": 1473,
+          "sourceY": 1429,
+          "channel": "B"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "numeric": {
+        "pixels": 12,
+        "channels": 36,
+        "maxAbs": 2.384185791015625E-07,
+        "meanAbs": 1.6259339950187213E-08,
+        "maxScaled": 7.088228168363565E-08,
+        "maxRelativeAboveEpsilon": 1.9689539282501375E-07,
+        "meanRelativeAboveEpsilon": 3.543429281029861E-08,
+        "relativeEpsilon": 1E-06,
+        "relativeCount": 27,
+        "nearZeroCount": 9,
+        "nearZeroMaxAbs": 6.091140978647762E-17,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)\u003C1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "explicit-numeric-point:superwhite-numeric",
+          "sample": 63489,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "B"
+        },
+        "worstCpu": 3.363585,
+        "worstGpu": 3.3635848,
+        "worstRelative": {
+          "kind": "explicit-numeric-point:negative-numeric",
+          "sample": 63488,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "G"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "cpuHash": "1D3114D617E5126C0826E37B2935B0DFC1DF28011CCCE56C2A02523A64803769",
+      "gpuHash": "0F8DC8A40A63DEFA1BDFF7870E827C9265E14036706CA456A83FDB7AFD4CA2BD",
+      "times": [
+        {
+          "repeat": 0,
+          "cold": true,
+          "cpuMs": 12.0243,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3047732,
+            "UploadMs": 3.9754,
+            "DispatchMs": 0.5472,
+            "ReadbackMs": 1.0019,
+            "TotalMs": 10.2996
+          }
+        },
+        {
+          "repeat": 1,
+          "cold": false,
+          "cpuMs": 11.9432,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3047732,
+            "UploadMs": 4.2272,
+            "DispatchMs": 0.2909,
+            "ReadbackMs": 0.8639,
+            "TotalMs": 8.9949
+          }
+        },
+        {
+          "repeat": 2,
+          "cold": false,
+          "cpuMs": 12.0638,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3047732,
+            "UploadMs": 1.4927,
+            "DispatchMs": 0.201,
+            "ReadbackMs": 0.6299,
+            "TotalMs": 5.3523
+          }
+        }
+      ],
+      "matrixScope": "Product path includes D50-to-working and working-to-D50 matrices. Identity preserves original when output equals input slot; cannot claim isolated matrix kernel.",
+      "operatorScope": "One product operation, with space enter/leave as declared"
+    },
+    {
+      "space": "LinearSRgbD65",
+      "op": "contrast",
+      "operations": 1,
+      "slots": 2,
+      "raw": {
+        "pixels": 63479,
+        "channels": 190437,
+        "maxAbs": 1.1920928955078125E-07,
+        "meanAbs": 2.2304635251550373E-09,
+        "maxScaled": 1.1920928955078125E-07,
+        "maxRelativeAboveEpsilon": 0.0011423662208564173,
+        "meanRelativeAboveEpsilon": 1.2586024847645028E-07,
+        "relativeEpsilon": 1E-06,
+        "relativeCount": 184681,
+        "nearZeroCount": 5756,
+        "nearZeroMaxAbs": 1.1044676284654997E-09,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)\u003C1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "authorized-RAW-sample",
+          "sample": 19580,
+          "sourceX": 2564,
+          "sourceY": 947,
+          "channel": "R"
+        },
+        "worstCpu": 0.5046222,
+        "worstGpu": 0.5046221,
+        "worstRelative": {
+          "kind": "authorized-RAW-sample",
+          "sample": 48771,
+          "sourceX": 1053,
+          "sourceY": 2360,
+          "channel": "B"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "numeric": {
+        "pixels": 12,
+        "channels": 36,
+        "maxAbs": 2.384185791015625E-07,
+        "meanAbs": 2.544321533706453E-08,
+        "maxScaled": 1.1765987682893454E-07,
+        "maxRelativeAboveEpsilon": 2.909149726809022E-07,
+        "meanRelativeAboveEpsilon": 7.528137911041671E-08,
+        "relativeEpsilon": 1E-06,
+        "relativeCount": 27,
+        "nearZeroCount": 9,
+        "nearZeroMaxAbs": 0,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)\u003C1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "explicit-numeric-point:superwhite-numeric",
+          "sample": 63489,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "B"
+        },
+        "worstCpu": 2.1394634,
+        "worstGpu": 2.1394637,
+        "worstRelative": {
+          "kind": "explicit-numeric-point:red-clothing-like-numeric",
+          "sample": 63484,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "G"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "cpuHash": "2B8B90968A7C24A32E224A3F23FE8AAD5205D840DFFC62C082C53BBCBCA37223",
+      "gpuHash": "B45796030F48B36F246FAE201F4219618C8264308F5287AAB3F6EC4B0A3172D5",
+      "times": [
+        {
+          "repeat": 0,
+          "cold": true,
+          "cpuMs": 20.5162,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3047732,
+            "UploadMs": 5.6826,
+            "DispatchMs": 0.3265,
+            "ReadbackMs": 2.1705,
+            "TotalMs": 13.9611
+          }
+        },
+        {
+          "repeat": 1,
+          "cold": false,
+          "cpuMs": 15.8565,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3047732,
+            "UploadMs": 9.2074,
+            "DispatchMs": 0.877,
+            "ReadbackMs": 5.7828,
+            "TotalMs": 23.1218
+          }
+        },
+        {
+          "repeat": 2,
+          "cold": false,
+          "cpuMs": 8.4574,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3047732,
+            "UploadMs": 10.0092,
+            "DispatchMs": 0.3652,
+            "ReadbackMs": 1.4755,
+            "TotalMs": 49.9793
+          }
+        }
+      ],
+      "matrixScope": "Product path includes D50-to-working and working-to-D50 matrices. Identity preserves original when output equals input slot; cannot claim isolated matrix kernel.",
+      "operatorScope": "One product operation, with space enter/leave as declared"
+    },
+    {
+      "space": "LinearSRgbD65",
+      "op": "wb",
+      "operations": 1,
+      "slots": 2,
+      "raw": {
+        "pixels": 63479,
+        "channels": 190437,
+        "maxAbs": 5.960464477539063E-08,
+        "meanAbs": 1.7311235536150043E-09,
+        "maxScaled": 5.960464477539063E-08,
+        "maxRelativeAboveEpsilon": 0.00012362084701460295,
+        "meanRelativeAboveEpsilon": 2.809640276187995E-07,
+        "relativeEpsilon": 1E-06,
+        "relativeCount": 189732,
+        "nearZeroCount": 705,
+        "nearZeroMaxAbs": 1.482547418163449E-10,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)\u003C1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "authorized-RAW-sample",
+          "sample": 11721,
+          "sourceX": 1047,
+          "sourceY": 567,
+          "channel": "R"
+        },
+        "worstCpu": 0.25113186,
+        "worstGpu": 0.25113192,
+        "worstRelative": {
+          "kind": "authorized-RAW-sample",
+          "sample": 4074,
+          "sourceX": 726,
+          "sourceY": 197,
+          "channel": "R"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "numeric": {
+        "pixels": 12,
+        "channels": 36,
+        "maxAbs": 5.960464477539063E-08,
+        "meanAbs": 7.728683917677948E-09,
+        "maxScaled": 5.960464477539063E-08,
+        "maxRelativeAboveEpsilon": 2.05251440198043E-07,
+        "meanRelativeAboveEpsilon": 4.09385678799148E-08,
+        "relativeEpsilon": 1E-06,
+        "relativeCount": 27,
+        "nearZeroCount": 9,
+        "nearZeroMaxAbs": 8.881784197001252E-16,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)\u003C1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "explicit-numeric-point:neutral-white",
+          "sample": 63482,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "G"
+        },
+        "worstCpu": 0.98923254,
+        "worstGpu": 0.9892326,
+        "worstRelative": {
+          "kind": "explicit-numeric-point:red-clothing-like-numeric",
+          "sample": 63484,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "G"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "cpuHash": "3913539508E05473909E43027676FDA31247C972FC0C63C089FD5C8EAB4862F8",
+      "gpuHash": "8FC2174A01E60F04B0305ECA501A485243C5BA0E122AF1531E6E597FE561FD75",
+      "times": [
+        {
+          "repeat": 0,
+          "cold": true,
+          "cpuMs": 4.8469,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3047732,
+            "UploadMs": 9.5423,
+            "DispatchMs": 0.7531,
+            "ReadbackMs": 2.6684,
+            "TotalMs": 18.2482
+          }
+        },
+        {
+          "repeat": 1,
+          "cold": false,
+          "cpuMs": 3.0355,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3047732,
+            "UploadMs": 1.5124,
+            "DispatchMs": 0.2297,
+            "ReadbackMs": 0.9978,
+            "TotalMs": 5.2708
+          }
+        },
+        {
+          "repeat": 2,
+          "cold": false,
+          "cpuMs": 2.8344,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3047732,
+            "UploadMs": 5.8793,
+            "DispatchMs": 0.6177,
+            "ReadbackMs": 1.773,
+            "TotalMs": 12.5846
+          }
+        }
+      ],
+      "matrixScope": "Product path includes D50-to-working and working-to-D50 matrices. Identity preserves original when output equals input slot; cannot claim isolated matrix kernel.",
+      "operatorScope": "One product operation, with space enter/leave as declared"
+    },
+    {
+      "space": "LinearSRgbD65",
+      "op": "mix-Normal",
+      "operations": 2,
+      "slots": 3,
+      "raw": {
+        "pixels": 63479,
+        "channels": 190437,
+        "maxAbs": 1.1920928955078125E-07,
+        "meanAbs": 1.9148921575396277E-09,
+        "maxScaled": 1.1920928955078125E-07,
+        "maxRelativeAboveEpsilon": 0.0013976236979166667,
+        "meanRelativeAboveEpsilon": 1.532229033615843E-07,
+        "relativeEpsilon": 1E-06,
+        "relativeCount": 184726,
+        "nearZeroCount": 5711,
+        "nearZeroMaxAbs": 1.2309442354307976E-09,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)\u003C1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "authorized-RAW-sample",
+          "sample": 20756,
+          "sourceX": 2156,
+          "sourceY": 1004,
+          "channel": "R"
+        },
+        "worstCpu": 0.5442094,
+        "worstGpu": 0.5442093,
+        "worstRelative": {
+          "kind": "authorized-RAW-sample",
+          "sample": 61825,
+          "sourceX": 4447,
+          "sourceY": 2991,
+          "channel": "B"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "numeric": {
+        "pixels": 12,
+        "channels": 36,
+        "maxAbs": 2.384185791015625E-07,
+        "meanAbs": 1.6149392197033364E-08,
+        "maxScaled": 1.088077004515302E-07,
+        "maxRelativeAboveEpsilon": 2.5841773148769667E-07,
+        "meanRelativeAboveEpsilon": 4.257167737522536E-08,
+        "relativeEpsilon": 1E-06,
+        "relativeCount": 27,
+        "nearZeroCount": 9,
+        "nearZeroMaxAbs": 8.881784197001252E-16,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)\u003C1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "explicit-numeric-point:superwhite-numeric",
+          "sample": 63489,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "B"
+        },
+        "worstCpu": 2.3065176,
+        "worstGpu": 2.3065174,
+        "worstRelative": {
+          "kind": "explicit-numeric-point:red-clothing-like-numeric",
+          "sample": 63484,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "G"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "cpuHash": "5C94F8EDC91392E2435F11C19A49B59CBFF2CAF0FB923E6E4B00A735E2EBBBD6",
+      "gpuHash": "676A173D2BBB08E494B514F949A514745CF356F6FA644CF8F179229ECE6BB99E",
+      "times": [
+        {
+          "repeat": 0,
+          "cold": true,
+          "cpuMs": 3.7539,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3809704,
+            "UploadMs": 1.2668,
+            "DispatchMs": 0.2207,
+            "ReadbackMs": 0.6397,
+            "TotalMs": 4.0584
+          }
+        },
+        {
+          "repeat": 1,
+          "cold": false,
+          "cpuMs": 3.7927,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3809704,
+            "UploadMs": 4.0064,
+            "DispatchMs": 0.5453,
+            "ReadbackMs": 0.7588,
+            "TotalMs": 7.0331
+          }
+        },
+        {
+          "repeat": 2,
+          "cold": false,
+          "cpuMs": 3.7283,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3809704,
+            "UploadMs": 1.4442,
+            "DispatchMs": 0.2451,
+            "ReadbackMs": 0.6136,
+            "TotalMs": 3.844
+          }
+        }
+      ],
+      "matrixScope": "Product path includes D50-to-working and working-to-D50 matrices. Identity preserves original when output equals input slot; cannot claim isolated matrix kernel.",
+      "operatorScope": "Minimum reachable distinct layer: \u002B0.5EV branch then mixer opacity0.37; cannot remove exposure/enter/leave costs"
+    },
+    {
+      "space": "LinearSRgbD65",
+      "op": "mix-Multiply",
+      "operations": 2,
+      "slots": 3,
+      "raw": {
+        "pixels": 63479,
+        "channels": 190437,
+        "maxAbs": 8.940696716308594E-08,
+        "meanAbs": 1.3736612386755289E-09,
+        "maxScaled": 8.940696716308594E-08,
+        "maxRelativeAboveEpsilon": 7.670028232062466E-05,
+        "meanRelativeAboveEpsilon": 2.1785140734015954E-07,
+        "relativeEpsilon": 1E-06,
+        "relativeCount": 189009,
+        "nearZeroCount": 1428,
+        "nearZeroMaxAbs": 7.190692485892214E-11,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)\u003C1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "authorized-RAW-sample",
+          "sample": 20322,
+          "sourceX": 2142,
+          "sourceY": 983,
+          "channel": "R"
+        },
+        "worstCpu": 0.48364514,
+        "worstGpu": 0.48364523,
+        "worstRelative": {
+          "kind": "authorized-RAW-sample",
+          "sample": 32301,
+          "sourceX": 819,
+          "sourceY": 1563,
+          "channel": "B"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "numeric": {
+        "pixels": 12,
+        "channels": 36,
+        "maxAbs": 1.1920928955078125E-07,
+        "meanAbs": 1.594889913124207E-08,
+        "maxScaled": 1.1086685910196957E-07,
+        "maxRelativeAboveEpsilon": 1.1431339772454609E-07,
+        "meanRelativeAboveEpsilon": 4.000157909374968E-08,
+        "relativeEpsilon": 1E-06,
+        "relativeCount": 27,
+        "nearZeroCount": 9,
+        "nearZeroMaxAbs": 4.440892098500626E-16,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)\u003C1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "explicit-numeric-point:neutral-white",
+          "sample": 63482,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "B"
+        },
+        "worstCpu": 1.1532588,
+        "worstGpu": 1.1532587,
+        "worstRelative": {
+          "kind": "explicit-numeric-point:neutral-18pct",
+          "sample": 63481,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "R"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "cpuHash": "1964C53FD09747D2A75C49EAF6FEFDEF18637F7FCEB944B7951B9B98A9FC3949",
+      "gpuHash": "8C09EA8C428D0236AAE21A12E5A2D408125B8DDF854C1802FFA1A29F69563613",
+      "times": [
+        {
+          "repeat": 0,
+          "cold": true,
+          "cpuMs": 3.714,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3809704,
+            "UploadMs": 1.6544,
+            "DispatchMs": 0.2286,
+            "ReadbackMs": 0.6851,
+            "TotalMs": 4.0035
+          }
+        },
+        {
+          "repeat": 1,
+          "cold": false,
+          "cpuMs": 3.8569,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3809704,
+            "UploadMs": 1.6185,
+            "DispatchMs": 0.2478,
+            "ReadbackMs": 0.7268,
+            "TotalMs": 4.1704
+          }
+        },
+        {
+          "repeat": 2,
+          "cold": false,
+          "cpuMs": 3.7231,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3809704,
+            "UploadMs": 1.3434,
+            "DispatchMs": 0.1443,
+            "ReadbackMs": 0.5818,
+            "TotalMs": 3.3977
+          }
+        }
+      ],
+      "matrixScope": "Product path includes D50-to-working and working-to-D50 matrices. Identity preserves original when output equals input slot; cannot claim isolated matrix kernel.",
+      "operatorScope": "Minimum reachable distinct layer: \u002B0.5EV branch then mixer opacity0.37; cannot remove exposure/enter/leave costs"
+    },
+    {
+      "space": "LinearSRgbD65",
+      "op": "mix-Screen",
+      "operations": 2,
+      "slots": 3,
+      "raw": {
+        "pixels": 63479,
+        "channels": 190437,
+        "maxAbs": 1.1920928955078125E-07,
+        "meanAbs": 6.172444759868588E-09,
+        "maxScaled": 1.1920928955078125E-07,
+        "maxRelativeAboveEpsilon": 0.01797971904734277,
+        "meanRelativeAboveEpsilon": 4.493455869649706E-05,
+        "relativeEpsilon": 1E-06,
+        "relativeCount": 189003,
+        "nearZeroCount": 1434,
+        "nearZeroMaxAbs": 1.9832725683954777E-08,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)\u003C1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "authorized-RAW-sample",
+          "sample": 20322,
+          "sourceX": 2142,
+          "sourceY": 983,
+          "channel": "R"
+        },
+        "worstCpu": 0.63736266,
+        "worstGpu": 0.6373628,
+        "worstRelative": {
+          "kind": "authorized-RAW-sample",
+          "sample": 39821,
+          "sourceX": 467,
+          "sourceY": 1927,
+          "channel": "B"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "numeric": {
+        "pixels": 12,
+        "channels": 36,
+        "maxAbs": 1.1920928955078125E-07,
+        "meanAbs": 1.2753945298880638E-08,
+        "maxScaled": 1.1920928955078125E-07,
+        "maxRelativeAboveEpsilon": 1.4286883477607046E-06,
+        "meanRelativeAboveEpsilon": 1.9525704585779423E-07,
+        "relativeEpsilon": 1E-06,
+        "relativeCount": 27,
+        "nearZeroCount": 9,
+        "nearZeroMaxAbs": 4.440892098500626E-16,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)\u003C1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "explicit-numeric-point:white-shirt-like-numeric",
+          "sample": 63487,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "R"
+        },
+        "worstCpu": 0.97034883,
+        "worstGpu": 0.9703487,
+        "worstRelative": {
+          "kind": "explicit-numeric-point:black-fabric-like-numeric",
+          "sample": 63486,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "R"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "cpuHash": "0339E79127F189B645EFCB29BA43F6AED19FAAB89A0C1938F36E4D35B80492FD",
+      "gpuHash": "474EA70706DD34C53F35199BF2BE4A7410F093BF9B3C60FFDA06AE4A627E3210",
+      "times": [
+        {
+          "repeat": 0,
+          "cold": true,
+          "cpuMs": 3.8459,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3809704,
+            "UploadMs": 1.2813,
+            "DispatchMs": 0.2213,
+            "ReadbackMs": 0.7079,
+            "TotalMs": 3.8737
+          }
+        },
+        {
+          "repeat": 1,
+          "cold": false,
+          "cpuMs": 3.7454,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3809704,
+            "UploadMs": 1.4752,
+            "DispatchMs": 0.1638,
+            "ReadbackMs": 0.6457,
+            "TotalMs": 3.6384
+          }
+        },
+        {
+          "repeat": 2,
+          "cold": false,
+          "cpuMs": 3.8155,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3809704,
+            "UploadMs": 1.559,
+            "DispatchMs": 0.224,
+            "ReadbackMs": 0.6514,
+            "TotalMs": 3.5807
+          }
+        }
+      ],
+      "matrixScope": "Product path includes D50-to-working and working-to-D50 matrices. Identity preserves original when output equals input slot; cannot claim isolated matrix kernel.",
+      "operatorScope": "Minimum reachable distinct layer: \u002B0.5EV branch then mixer opacity0.37; cannot remove exposure/enter/leave costs"
+    },
+    {
+      "space": "LinearSRgbD65",
+      "op": "mix-Darken",
+      "operations": 2,
+      "slots": 3,
+      "raw": {
+        "pixels": 63479,
+        "channels": 190437,
+        "maxAbs": 1.4901161193847656E-08,
+        "meanAbs": 3.545103241020409E-11,
+        "maxScaled": 1.4901161193847656E-08,
+        "maxRelativeAboveEpsilon": 0.00035389191513761467,
+        "meanRelativeAboveEpsilon": 2.594773684882018E-08,
+        "relativeEpsilon": 1E-06,
+        "relativeCount": 190085,
+        "nearZeroCount": 352,
+        "nearZeroMaxAbs": 3.5561242839321494E-10,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)\u003C1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "authorized-RAW-sample",
+          "sample": 60785,
+          "sourceX": 2927,
+          "sourceY": 2941,
+          "channel": "G"
+        },
+        "worstCpu": 0.12825434,
+        "worstGpu": 0.12825432,
+        "worstRelative": {
+          "kind": "authorized-RAW-sample",
+          "sample": 8199,
+          "sourceX": 3609,
+          "sourceY": 396,
+          "channel": "B"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "numeric": {
+        "pixels": 12,
+        "channels": 36,
+        "maxAbs": 1.4901161193847656E-08,
+        "meanAbs": 6.726218864290997E-10,
+        "maxScaled": 1.4901161193847656E-08,
+        "maxRelativeAboveEpsilon": 1.6166199850806184E-06,
+        "meanRelativeAboveEpsilon": 6.605570605226791E-08,
+        "relativeEpsilon": 1E-06,
+        "relativeCount": 27,
+        "nearZeroCount": 9,
+        "nearZeroMaxAbs": 8.881784197001252E-16,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)\u003C1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "explicit-numeric-point:negative-numeric",
+          "sample": 63488,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "G"
+        },
+        "worstCpu": 0.16588008,
+        "worstGpu": 0.1658801,
+        "worstRelative": {
+          "kind": "explicit-numeric-point:red-clothing-like-numeric",
+          "sample": 63484,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "G"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "cpuHash": "08D9226A2ED5BBCBCC56BC317BD2F454480EC2FFF57D61DE7350E52DF9EF1018",
+      "gpuHash": "C0500994C1A9E764EBECDA17D6A755F3D464DB160476640FECCB29414CDC9376",
+      "times": [
+        {
+          "repeat": 0,
+          "cold": true,
+          "cpuMs": 3.6758,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3809704,
+            "UploadMs": 1.2498,
+            "DispatchMs": 0.2353,
+            "ReadbackMs": 0.644,
+            "TotalMs": 3.4461
+          }
+        },
+        {
+          "repeat": 1,
+          "cold": false,
+          "cpuMs": 3.5644,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3809704,
+            "UploadMs": 2.0684,
+            "DispatchMs": 0.3787,
+            "ReadbackMs": 2.1475,
+            "TotalMs": 5.686
+          }
+        },
+        {
+          "repeat": 2,
+          "cold": false,
+          "cpuMs": 3.5535,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3809704,
+            "UploadMs": 1.302,
+            "DispatchMs": 0.2153,
+            "ReadbackMs": 0.5988,
+            "TotalMs": 3.2898
+          }
+        }
+      ],
+      "matrixScope": "Product path includes D50-to-working and working-to-D50 matrices. Identity preserves original when output equals input slot; cannot claim isolated matrix kernel.",
+      "operatorScope": "Minimum reachable distinct layer: \u002B0.5EV branch then mixer opacity0.37; cannot remove exposure/enter/leave costs"
+    },
+    {
+      "space": "LinearSRgbD65",
+      "op": "mix-Lighten",
+      "operations": 2,
+      "slots": 3,
+      "raw": {
+        "pixels": 63479,
+        "channels": 190437,
+        "maxAbs": 1.1920928955078125E-07,
+        "meanAbs": 1.9144074636943744E-09,
+        "maxScaled": 1.1920928955078125E-07,
+        "maxRelativeAboveEpsilon": 2.7069110771382202E-06,
+        "meanRelativeAboveEpsilon": 4.76532229755539E-08,
+        "relativeEpsilon": 1E-06,
+        "relativeCount": 190116,
+        "nearZeroCount": 321,
+        "nearZeroMaxAbs": 1.9895196601282805E-13,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)\u003C1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "authorized-RAW-sample",
+          "sample": 20756,
+          "sourceX": 2156,
+          "sourceY": 1004,
+          "channel": "R"
+        },
+        "worstCpu": 0.5442094,
+        "worstGpu": 0.5442093,
+        "worstRelative": {
+          "kind": "authorized-RAW-sample",
+          "sample": 28345,
+          "sourceX": 3367,
+          "sourceY": 1371,
+          "channel": "G"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "numeric": {
+        "pixels": 12,
+        "channels": 36,
+        "maxAbs": 2.384185791015625E-07,
+        "meanAbs": 1.7701596512672186E-08,
+        "maxScaled": 1.088077004515302E-07,
+        "maxRelativeAboveEpsilon": 1.9267395809148737E-07,
+        "meanRelativeAboveEpsilon": 4.079177478107242E-08,
+        "relativeEpsilon": 1E-06,
+        "relativeCount": 27,
+        "nearZeroCount": 9,
+        "nearZeroMaxAbs": 8.881784197001252E-16,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)\u003C1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "explicit-numeric-point:superwhite-numeric",
+          "sample": 63489,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "B"
+        },
+        "worstCpu": 2.3065176,
+        "worstGpu": 2.3065174,
+        "worstRelative": {
+          "kind": "explicit-numeric-point:negative-numeric",
+          "sample": 63488,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "R"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "cpuHash": "ADF442D21D95275BB26D7CBC03B5E1B182EFA6DA982FBA7643A6E3E994D388A7",
+      "gpuHash": "ECDB2B911BF82D08E19453E3F032D3660F54836922EF91A7E438120B13F63CE6",
+      "times": [
+        {
+          "repeat": 0,
+          "cold": true,
+          "cpuMs": 3.7854,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3809704,
+            "UploadMs": 1.2842,
+            "DispatchMs": 0.2234,
+            "ReadbackMs": 0.5615,
+            "TotalMs": 3.3889
+          }
+        },
+        {
+          "repeat": 1,
+          "cold": false,
+          "cpuMs": 3.7805,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3809704,
+            "UploadMs": 1.3251,
+            "DispatchMs": 0.3462,
+            "ReadbackMs": 5.4393,
+            "TotalMs": 10.9827
+          }
+        },
+        {
+          "repeat": 2,
+          "cold": false,
+          "cpuMs": 3.7886,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3809704,
+            "UploadMs": 4.6727,
+            "DispatchMs": 0.3183,
+            "ReadbackMs": 0.6817,
+            "TotalMs": 7.1165
+          }
+        }
+      ],
+      "matrixScope": "Product path includes D50-to-working and working-to-D50 matrices. Identity preserves original when output equals input slot; cannot claim isolated matrix kernel.",
+      "operatorScope": "Minimum reachable distinct layer: \u002B0.5EV branch then mixer opacity0.37; cannot remove exposure/enter/leave costs"
+    },
+    {
+      "space": "ACEScgAP1D60",
+      "op": "identity-roundtrip",
+      "operations": 1,
+      "slots": 2,
+      "raw": {
+        "pixels": 63479,
+        "channels": 190437,
+        "maxAbs": 0,
+        "meanAbs": 0,
+        "maxScaled": 0,
+        "maxRelativeAboveEpsilon": 0,
+        "meanRelativeAboveEpsilon": 0,
+        "relativeEpsilon": 1E-06,
+        "relativeCount": 184692,
+        "nearZeroCount": 5745,
+        "nearZeroMaxAbs": 0,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)\u003C1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "authorized-RAW-sample",
+          "sample": 0,
+          "sourceX": 0,
+          "sourceY": 0,
+          "channel": "R"
+        },
+        "worstCpu": 0.06461041,
+        "worstGpu": 0.06461041,
+        "worstRelative": {
+          "kind": "authorized-RAW-sample",
+          "sample": 0,
+          "sourceX": 0,
+          "sourceY": 0,
+          "channel": "R"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "numeric": {
+        "pixels": 12,
+        "channels": 36,
+        "maxAbs": 0,
+        "meanAbs": 0,
+        "maxScaled": 0,
+        "maxRelativeAboveEpsilon": 0,
+        "meanRelativeAboveEpsilon": 0,
+        "relativeEpsilon": 1E-06,
+        "relativeCount": 27,
+        "nearZeroCount": 9,
+        "nearZeroMaxAbs": 0,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)\u003C1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "explicit-numeric-point:neutral-black",
+          "sample": 63479,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "R"
+        },
+        "worstCpu": 0,
+        "worstGpu": 0,
+        "worstRelative": {
+          "kind": "explicit-numeric-point:neutral-black",
+          "sample": 63479,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "R"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "cpuHash": "BB38502AF9513A51EF15337041A23BE77C734FD173116A0669CEBBA21FC7BF59",
+      "gpuHash": "BB38502AF9513A51EF15337041A23BE77C734FD173116A0669CEBBA21FC7BF59",
+      "times": [
+        {
+          "repeat": 0,
+          "cold": true,
+          "cpuMs": 2.3284,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3047732,
+            "UploadMs": 1.5652,
+            "DispatchMs": 0.15,
+            "ReadbackMs": 0.6055,
+            "TotalMs": 6.1905
+          }
+        },
+        {
+          "repeat": 1,
+          "cold": false,
+          "cpuMs": 2.1531,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3047732,
+            "UploadMs": 5.818,
+            "DispatchMs": 0.4204,
+            "ReadbackMs": 0.7018,
+            "TotalMs": 8.4314
+          }
+        },
+        {
+          "repeat": 2,
+          "cold": false,
+          "cpuMs": 2.1363,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3047732,
+            "UploadMs": 1.008,
+            "DispatchMs": 0.2021,
+            "ReadbackMs": 0.5688,
+            "TotalMs": 2.835
+          }
+        }
+      ],
+      "matrixScope": "Product path includes D50-to-working and working-to-D50 matrices. Identity preserves original when output equals input slot; cannot claim isolated matrix kernel.",
+      "operatorScope": "One product operation, with space enter/leave as declared"
+    },
+    {
+      "space": "ACEScgAP1D60",
+      "op": "exposure",
+      "operations": 1,
+      "slots": 2,
+      "raw": {
+        "pixels": 63479,
+        "channels": 190437,
+        "maxAbs": 1.1920928955078125E-07,
+        "meanAbs": 1.794854698265757E-09,
+        "maxScaled": 1.1920928955078125E-07,
+        "maxRelativeAboveEpsilon": 0.00047633128201479794,
+        "meanRelativeAboveEpsilon": 1.1018897919582543E-07,
+        "relativeEpsilon": 1E-06,
+        "relativeCount": 184870,
+        "nearZeroCount": 5567,
+        "nearZeroMaxAbs": 6.22378593106987E-10,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)\u003C1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "authorized-RAW-sample",
+          "sample": 21128,
+          "sourceX": 2168,
+          "sourceY": 1022,
+          "channel": "G"
+        },
+        "worstCpu": 0.58036095,
+        "worstGpu": 0.58036107,
+        "worstRelative": {
+          "kind": "authorized-RAW-sample",
+          "sample": 42446,
+          "sourceX": 626,
+          "sourceY": 2054,
+          "channel": "R"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "numeric": {
+        "pixels": 12,
+        "channels": 36,
+        "maxAbs": 2.384185791015625E-07,
+        "meanAbs": 1.3775813182448234E-08,
+        "maxScaled": 1.0904964866929439E-07,
+        "maxRelativeAboveEpsilon": 1.77205788994156E-07,
+        "meanRelativeAboveEpsilon": 3.191558122163325E-08,
+        "relativeEpsilon": 1E-06,
+        "relativeCount": 27,
+        "nearZeroCount": 9,
+        "nearZeroMaxAbs": 1.7763568394002505E-15,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)\u003C1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "explicit-numeric-point:negative-numeric",
+          "sample": 63488,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "B"
+        },
+        "worstCpu": 2.1863306,
+        "worstGpu": 2.1863303,
+        "worstRelative": {
+          "kind": "explicit-numeric-point:negative-numeric",
+          "sample": 63488,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "R"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "cpuHash": "408FA9059224ECEA82BCB855D1DD1C3B468E17D8BA1A5E66FF9B7D028374F645",
+      "gpuHash": "078B94AB097710624B237BFD11E13C6759B7EB3300F9CE38E75AA672C8BDA7B7",
+      "times": [
+        {
+          "repeat": 0,
+          "cold": true,
+          "cpuMs": 2.6359,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3047732,
+            "UploadMs": 4.8384,
+            "DispatchMs": 0.5041,
+            "ReadbackMs": 2.645,
+            "TotalMs": 16.0611
+          }
+        },
+        {
+          "repeat": 1,
+          "cold": false,
+          "cpuMs": 2.7667,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3047732,
+            "UploadMs": 1.1345,
+            "DispatchMs": 0.2158,
+            "ReadbackMs": 0.6132,
+            "TotalMs": 3.2012
+          }
+        },
+        {
+          "repeat": 2,
+          "cold": false,
+          "cpuMs": 2.5387,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3047732,
+            "UploadMs": 1.1065,
+            "DispatchMs": 0.1068,
+            "ReadbackMs": 0.5473,
+            "TotalMs": 2.7813
+          }
+        }
+      ],
+      "matrixScope": "Product path includes D50-to-working and working-to-D50 matrices. Identity preserves original when output equals input slot; cannot claim isolated matrix kernel.",
+      "operatorScope": "One product operation, with space enter/leave as declared"
+    },
+    {
+      "space": "ACEScgAP1D60",
+      "op": "contrast",
+      "operations": 1,
+      "slots": 2,
+      "raw": {
+        "pixels": 63479,
+        "channels": 190437,
+        "maxAbs": 8.940696716308594E-08,
+        "meanAbs": 1.9680146643879204E-09,
+        "maxScaled": 8.940696716308594E-08,
+        "maxRelativeAboveEpsilon": 0.000210126884987621,
+        "meanRelativeAboveEpsilon": 7.253859308677122E-08,
+        "relativeEpsilon": 1E-06,
+        "relativeCount": 184681,
+        "nearZeroCount": 5756,
+        "nearZeroMaxAbs": 3.6408209780347534E-10,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)\u003C1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "authorized-RAW-sample",
+          "sample": 4334,
+          "sourceX": 3410,
+          "sourceY": 209,
+          "channel": "R"
+        },
+        "worstCpu": 0.26778343,
+        "worstGpu": 0.26778352,
+        "worstRelative": {
+          "kind": "authorized-RAW-sample",
+          "sample": 12518,
+          "sourceX": 3674,
+          "sourceY": 605,
+          "channel": "R"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "numeric": {
+        "pixels": 12,
+        "channels": 36,
+        "maxAbs": 1.1920928955078125E-07,
+        "meanAbs": 8.330163028505114E-09,
+        "maxScaled": 1.1178948698127582E-07,
+        "maxRelativeAboveEpsilon": 1.1178948698127582E-07,
+        "meanRelativeAboveEpsilon": 2.2711967137657787E-08,
+        "relativeEpsilon": 1E-06,
+        "relativeCount": 27,
+        "nearZeroCount": 9,
+        "nearZeroMaxAbs": 0,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)\u003C1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "explicit-numeric-point:neutral-white",
+          "sample": 63482,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "B"
+        },
+        "worstCpu": 1.066373,
+        "worstGpu": 1.0663729,
+        "worstRelative": {
+          "kind": "explicit-numeric-point:neutral-white",
+          "sample": 63482,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "B"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "cpuHash": "3D10492995054CCB6705D2ED062D1CFCDEB4BE7C2378F3C5460EB2ABF1895D25",
+      "gpuHash": "09EF50C1949C228B88A4E8A5C94EAF612D7F5711F01E31ED8277D1BA02FC2032",
+      "times": [
+        {
+          "repeat": 0,
+          "cold": true,
+          "cpuMs": 5.5368,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3047732,
+            "UploadMs": 5.0398,
+            "DispatchMs": 0.2887,
+            "ReadbackMs": 2.0937,
+            "TotalMs": 14.1166
+          }
+        },
+        {
+          "repeat": 1,
+          "cold": false,
+          "cpuMs": 5.7164,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3047732,
+            "UploadMs": 6.5057,
+            "DispatchMs": 1.987,
+            "ReadbackMs": 1.6878,
+            "TotalMs": 15.1462
+          }
+        },
+        {
+          "repeat": 2,
+          "cold": false,
+          "cpuMs": 5.442,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3047732,
+            "UploadMs": 3.569,
+            "DispatchMs": 0.2955,
+            "ReadbackMs": 0.8019,
+            "TotalMs": 7.6236
+          }
+        }
+      ],
+      "matrixScope": "Product path includes D50-to-working and working-to-D50 matrices. Identity preserves original when output equals input slot; cannot claim isolated matrix kernel.",
+      "operatorScope": "One product operation, with space enter/leave as declared"
+    },
+    {
+      "space": "ACEScgAP1D60",
+      "op": "wb",
+      "operations": 1,
+      "slots": 2,
+      "raw": {
+        "pixels": 63479,
+        "channels": 190437,
+        "maxAbs": 5.960464477539063E-08,
+        "meanAbs": 1.3668472021444641E-09,
+        "maxScaled": 5.960464477539063E-08,
+        "maxRelativeAboveEpsilon": 0.00015578674923488907,
+        "meanRelativeAboveEpsilon": 7.762072135943303E-08,
+        "relativeEpsilon": 1E-06,
+        "relativeCount": 189725,
+        "nearZeroCount": 712,
+        "nearZeroMaxAbs": 8.319034350279253E-11,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)\u003C1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "authorized-RAW-sample",
+          "sample": 6005,
+          "sourceX": 2795,
+          "sourceY": 290,
+          "channel": "G"
+        },
+        "worstCpu": 0.2604557,
+        "worstGpu": 0.26045576,
+        "worstRelative": {
+          "kind": "authorized-RAW-sample",
+          "sample": 36040,
+          "sourceX": 568,
+          "sourceY": 1744,
+          "channel": "R"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "numeric": {
+        "pixels": 12,
+        "channels": 36,
+        "maxAbs": 2.384185791015625E-07,
+        "meanAbs": 1.9117982902019627E-08,
+        "maxScaled": 8.023122639446885E-08,
+        "maxRelativeAboveEpsilon": 1.8693666053171703E-07,
+        "meanRelativeAboveEpsilon": 4.4396474376374936E-08,
+        "relativeEpsilon": 1E-06,
+        "relativeCount": 27,
+        "nearZeroCount": 9,
+        "nearZeroMaxAbs": 8.881784197001252E-16,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)\u003C1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "explicit-numeric-point:superwhite-numeric",
+          "sample": 63489,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "G"
+        },
+        "worstCpu": 2.9716432,
+        "worstGpu": 2.971643,
+        "worstRelative": {
+          "kind": "explicit-numeric-point:skin-like-numeric",
+          "sample": 63483,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "B"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "cpuHash": "C89CCBCF0C0A1483F09C5966F02CEA1BBF6E89D360DE18199F5A850A4246EDA5",
+      "gpuHash": "B5923B872193BD14EF168A0D1446E188F182257D166B8605DE19C6E2435B477E",
+      "times": [
+        {
+          "repeat": 0,
+          "cold": true,
+          "cpuMs": 2.7663,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3047732,
+            "UploadMs": 1.4856,
+            "DispatchMs": 0.1597,
+            "ReadbackMs": 0.6012,
+            "TotalMs": 4.151
+          }
+        },
+        {
+          "repeat": 1,
+          "cold": false,
+          "cpuMs": 2.7962,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3047732,
+            "UploadMs": 3.1736,
+            "DispatchMs": 0.2584,
+            "ReadbackMs": 0.6866,
+            "TotalMs": 8.0929
+          }
+        },
+        {
+          "repeat": 2,
+          "cold": false,
+          "cpuMs": 2.7158,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3047732,
+            "UploadMs": 1.2028,
+            "DispatchMs": 0.1422,
+            "ReadbackMs": 0.7612,
+            "TotalMs": 3.1743
+          }
+        }
+      ],
+      "matrixScope": "Product path includes D50-to-working and working-to-D50 matrices. Identity preserves original when output equals input slot; cannot claim isolated matrix kernel.",
+      "operatorScope": "One product operation, with space enter/leave as declared"
+    },
+    {
+      "space": "ACEScgAP1D60",
+      "op": "mix-Normal",
+      "operations": 2,
+      "slots": 3,
+      "raw": {
+        "pixels": 63479,
+        "channels": 190437,
+        "maxAbs": 8.940696716308594E-08,
+        "meanAbs": 1.4667345509445263E-09,
+        "maxScaled": 8.940696716308594E-08,
+        "maxRelativeAboveEpsilon": 0.00034221121668459424,
+        "meanRelativeAboveEpsilon": 7.454491248822353E-08,
+        "relativeEpsilon": 1E-06,
+        "relativeCount": 184725,
+        "nearZeroCount": 5712,
+        "nearZeroMaxAbs": 3.9693759390502237E-10,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)\u003C1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "authorized-RAW-sample",
+          "sample": 16164,
+          "sourceX": 1116,
+          "sourceY": 782,
+          "channel": "R"
+        },
+        "worstCpu": 0.28704786,
+        "worstGpu": 0.28704795,
+        "worstRelative": {
+          "kind": "authorized-RAW-sample",
+          "sample": 46000,
+          "sourceX": 592,
+          "sourceY": 2226,
+          "channel": "R"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "numeric": {
+        "pixels": 12,
+        "channels": 36,
+        "maxAbs": 4.76837158203125E-07,
+        "meanAbs": 3.3598755407640125E-08,
+        "maxScaled": 1.0880771229064716E-07,
+        "maxRelativeAboveEpsilon": 2.5841848276177517E-07,
+        "meanRelativeAboveEpsilon": 4.897445038970727E-08,
+        "relativeEpsilon": 1E-06,
+        "relativeCount": 27,
+        "nearZeroCount": 9,
+        "nearZeroMaxAbs": 8.881784197001252E-16,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)\u003C1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "explicit-numeric-point:superwhite-numeric",
+          "sample": 63489,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "R"
+        },
+        "worstCpu": 4.6130357,
+        "worstGpu": 4.613035,
+        "worstRelative": {
+          "kind": "explicit-numeric-point:negative-numeric",
+          "sample": 63488,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "R"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "cpuHash": "FF706E582EA38CD18C54DB0F790C85FFDE5F49C5AA99E031340361D9CD9BEE22",
+      "gpuHash": "55D49461039187184F2BBE30097F8B25FFD69E14EE7F4199B3273A9044B6ADEC",
+      "times": [
+        {
+          "repeat": 0,
+          "cold": true,
+          "cpuMs": 3.6929,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3809704,
+            "UploadMs": 1.7982,
+            "DispatchMs": 0.2116,
+            "ReadbackMs": 0.5931,
+            "TotalMs": 3.8779
+          }
+        },
+        {
+          "repeat": 1,
+          "cold": false,
+          "cpuMs": 3.2419,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3809704,
+            "UploadMs": 1.3861,
+            "DispatchMs": 0.1298,
+            "ReadbackMs": 0.6955,
+            "TotalMs": 3.2309
+          }
+        },
+        {
+          "repeat": 2,
+          "cold": false,
+          "cpuMs": 3.3093,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3809704,
+            "UploadMs": 1.2309,
+            "DispatchMs": 0.1918,
+            "ReadbackMs": 0.6127,
+            "TotalMs": 3.1881
+          }
+        }
+      ],
+      "matrixScope": "Product path includes D50-to-working and working-to-D50 matrices. Identity preserves original when output equals input slot; cannot claim isolated matrix kernel.",
+      "operatorScope": "Minimum reachable distinct layer: \u002B0.5EV branch then mixer opacity0.37; cannot remove exposure/enter/leave costs"
+    },
+    {
+      "space": "ACEScgAP1D60",
+      "op": "mix-Multiply",
+      "operations": 2,
+      "slots": 3,
+      "raw": {
+        "pixels": 63479,
+        "channels": 190437,
+        "maxAbs": 5.960464477539063E-08,
+        "meanAbs": 1.1617218049352347E-09,
+        "maxScaled": 5.960464477539063E-08,
+        "maxRelativeAboveEpsilon": 6.21814876316995E-05,
+        "meanRelativeAboveEpsilon": 1.0221884706350854E-07,
+        "relativeEpsilon": 1E-06,
+        "relativeCount": 186236,
+        "nearZeroCount": 4201,
+        "nearZeroMaxAbs": 1.325872744928347E-10,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)\u003C1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "authorized-RAW-sample",
+          "sample": 19392,
+          "sourceX": 2112,
+          "sourceY": 938,
+          "channel": "R"
+        },
+        "worstCpu": 0.3395243,
+        "worstGpu": 0.33952424,
+        "worstRelative": {
+          "kind": "authorized-RAW-sample",
+          "sample": 20870,
+          "sourceX": 4538,
+          "sourceY": 1009,
+          "channel": "R"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "numeric": {
+        "pixels": 12,
+        "channels": 36,
+        "maxAbs": 2.384185791015625E-07,
+        "meanAbs": 1.8348348260541953E-08,
+        "maxScaled": 1.1130722206892744E-07,
+        "maxRelativeAboveEpsilon": 1.30951414406227E-07,
+        "meanRelativeAboveEpsilon": 3.842564955886199E-08,
+        "relativeEpsilon": 1E-06,
+        "relativeCount": 27,
+        "nearZeroCount": 9,
+        "nearZeroMaxAbs": 4.440892098500626E-16,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)\u003C1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "explicit-numeric-point:superwhite-numeric",
+          "sample": 63489,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "B"
+        },
+        "worstCpu": 3.3383343,
+        "worstGpu": 3.338334,
+        "worstRelative": {
+          "kind": "explicit-numeric-point:skin-like-numeric",
+          "sample": 63483,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "B"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "cpuHash": "555BDD1731F0373CF6B434158C8689C6A3FB5B80A148A795AC64CB36B7DAC1E7",
+      "gpuHash": "548BB15BDB35ED99C53E53C0F69366281D5CE4BFDA5E89F45693E9DA0EE0CA73",
+      "times": [
+        {
+          "repeat": 0,
+          "cold": true,
+          "cpuMs": 3.2722,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3809704,
+            "UploadMs": 4.6944,
+            "DispatchMs": 0.4445,
+            "ReadbackMs": 4.0341,
+            "TotalMs": 12.6067
+          }
+        },
+        {
+          "repeat": 1,
+          "cold": false,
+          "cpuMs": 3.3223,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3809704,
+            "UploadMs": 4.3508,
+            "DispatchMs": 1.6152,
+            "ReadbackMs": 2.502,
+            "TotalMs": 13.8822
+          }
+        },
+        {
+          "repeat": 2,
+          "cold": false,
+          "cpuMs": 3.4476,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3809704,
+            "UploadMs": 4.1837,
+            "DispatchMs": 0.2778,
+            "ReadbackMs": 3.9889,
+            "TotalMs": 12.8789
+          }
+        }
+      ],
+      "matrixScope": "Product path includes D50-to-working and working-to-D50 matrices. Identity preserves original when output equals input slot; cannot claim isolated matrix kernel.",
+      "operatorScope": "Minimum reachable distinct layer: \u002B0.5EV branch then mixer opacity0.37; cannot remove exposure/enter/leave costs"
+    },
+    {
+      "space": "ACEScgAP1D60",
+      "op": "mix-Screen",
+      "operations": 2,
+      "slots": 3,
+      "raw": {
+        "pixels": 63479,
+        "channels": 190437,
+        "maxAbs": 8.940696716308594E-08,
+        "meanAbs": 6.285727166105272E-09,
+        "maxScaled": 8.940696716308594E-08,
+        "maxRelativeAboveEpsilon": 0.019125136822854345,
+        "meanRelativeAboveEpsilon": 2.849955181832904E-05,
+        "relativeEpsilon": 1E-06,
+        "relativeCount": 186343,
+        "nearZeroCount": 4094,
+        "nearZeroMaxAbs": 2.0843756942667824E-08,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)\u003C1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "authorized-RAW-sample",
+          "sample": 4582,
+          "sourceX": 3418,
+          "sourceY": 221,
+          "channel": "G"
+        },
+        "worstCpu": 0.32856774,
+        "worstGpu": 0.32856765,
+        "worstRelative": {
+          "kind": "authorized-RAW-sample",
+          "sample": 7895,
+          "sourceX": 329,
+          "sourceY": 382,
+          "channel": "G"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "numeric": {
+        "pixels": 12,
+        "channels": 36,
+        "maxAbs": 2.384185791015625E-07,
+        "meanAbs": 1.711305234560059E-08,
+        "maxScaled": 1.0842457894127952E-07,
+        "maxRelativeAboveEpsilon": 2.0401605606361222E-06,
+        "meanRelativeAboveEpsilon": 2.519863669175812E-07,
+        "relativeEpsilon": 1E-06,
+        "relativeCount": 27,
+        "nearZeroCount": 9,
+        "nearZeroMaxAbs": 4.440892098500626E-16,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)\u003C1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "explicit-numeric-point:superwhite-numeric",
+          "sample": 63489,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "R"
+        },
+        "worstCpu": -2.5758984,
+        "worstGpu": -2.5758982,
+        "worstRelative": {
+          "kind": "explicit-numeric-point:black-fabric-like-numeric",
+          "sample": 63486,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "R"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "cpuHash": "AB1C5FECC5CF3A562F4BE8367B6B8A458DF8E9B821C35D914B4CE79FD4E2C9F4",
+      "gpuHash": "C87887FC96B9559CDC7E28BAF9095343C1A5EB40C19A9B1178C40B52F5182A76",
+      "times": [
+        {
+          "repeat": 0,
+          "cold": true,
+          "cpuMs": 3.4488,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3809704,
+            "UploadMs": 1.3425,
+            "DispatchMs": 0.2078,
+            "ReadbackMs": 0.5489,
+            "TotalMs": 3.3032
+          }
+        },
+        {
+          "repeat": 1,
+          "cold": false,
+          "cpuMs": 3.3404,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3809704,
+            "UploadMs": 1.3138,
+            "DispatchMs": 0.2662,
+            "ReadbackMs": 0.8255,
+            "TotalMs": 3.5107
+          }
+        },
+        {
+          "repeat": 2,
+          "cold": false,
+          "cpuMs": 3.3507,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3809704,
+            "UploadMs": 1.0435,
+            "DispatchMs": 0.1363,
+            "ReadbackMs": 0.5326,
+            "TotalMs": 2.7764
+          }
+        }
+      ],
+      "matrixScope": "Product path includes D50-to-working and working-to-D50 matrices. Identity preserves original when output equals input slot; cannot claim isolated matrix kernel.",
+      "operatorScope": "Minimum reachable distinct layer: \u002B0.5EV branch then mixer opacity0.37; cannot remove exposure/enter/leave costs"
+    },
+    {
+      "space": "ACEScgAP1D60",
+      "op": "mix-Darken",
+      "operations": 2,
+      "slots": 3,
+      "raw": {
+        "pixels": 63479,
+        "channels": 190437,
+        "maxAbs": 1.4901161193847656E-08,
+        "meanAbs": 9.806447660365197E-12,
+        "maxScaled": 1.4901161193847656E-08,
+        "maxRelativeAboveEpsilon": 2.9302420225235074E-05,
+        "meanRelativeAboveEpsilon": 1.8249585847586974E-08,
+        "relativeEpsilon": 1E-06,
+        "relativeCount": 188558,
+        "nearZeroCount": 1879,
+        "nearZeroMaxAbs": 8.310507837450132E-11,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)\u003C1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "authorized-RAW-sample",
+          "sample": 60785,
+          "sourceX": 2927,
+          "sourceY": 2941,
+          "channel": "G"
+        },
+        "worstCpu": 0.12834388,
+        "worstGpu": 0.1283439,
+        "worstRelative": {
+          "kind": "authorized-RAW-sample",
+          "sample": 62521,
+          "sourceX": 2983,
+          "sourceY": 3025,
+          "channel": "B"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "numeric": {
+        "pixels": 12,
+        "channels": 36,
+        "maxAbs": 5.960464477539063E-08,
+        "meanAbs": 1.7074247207066184E-09,
+        "maxScaled": 5.960464477539063E-08,
+        "maxRelativeAboveEpsilon": 2.343269812756339E-07,
+        "meanRelativeAboveEpsilon": 1.2136758689881553E-08,
+        "relativeEpsilon": 1E-06,
+        "relativeCount": 27,
+        "nearZeroCount": 9,
+        "nearZeroMaxAbs": 2.0816681711721685E-17,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)\u003C1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "explicit-numeric-point:negative-numeric",
+          "sample": 63488,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "R"
+        },
+        "worstCpu": -0.25436527,
+        "worstGpu": -0.25436532,
+        "worstRelative": {
+          "kind": "explicit-numeric-point:negative-numeric",
+          "sample": 63488,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "R"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "cpuHash": "8F8AB9274BD9FAD1644AA8BCFC36C0C90506B93952DE6FB4096089DC91E05A1F",
+      "gpuHash": "BC0EAABB8820FF6CAED2AA74FC0558641EE63BF44C211777A579CE0777737779",
+      "times": [
+        {
+          "repeat": 0,
+          "cold": true,
+          "cpuMs": 2.737,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3809704,
+            "UploadMs": 1.1713,
+            "DispatchMs": 0.2057,
+            "ReadbackMs": 0.7142,
+            "TotalMs": 3.2989
+          }
+        },
+        {
+          "repeat": 1,
+          "cold": false,
+          "cpuMs": 2.8315,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3809704,
+            "UploadMs": 1.4647,
+            "DispatchMs": 0.1565,
+            "ReadbackMs": 0.6234,
+            "TotalMs": 3.8229
+          }
+        },
+        {
+          "repeat": 2,
+          "cold": false,
+          "cpuMs": 2.748,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3809704,
+            "UploadMs": 1.2014,
+            "DispatchMs": 0.2,
+            "ReadbackMs": 0.5346,
+            "TotalMs": 3.4842
+          }
+        }
+      ],
+      "matrixScope": "Product path includes D50-to-working and working-to-D50 matrices. Identity preserves original when output equals input slot; cannot claim isolated matrix kernel.",
+      "operatorScope": "Minimum reachable distinct layer: \u002B0.5EV branch then mixer opacity0.37; cannot remove exposure/enter/leave costs"
+    },
+    {
+      "space": "ACEScgAP1D60",
+      "op": "mix-Lighten",
+      "operations": 2,
+      "slots": 3,
+      "raw": {
+        "pixels": 63479,
+        "channels": 190437,
+        "maxAbs": 8.940696716308594E-08,
+        "meanAbs": 1.4666849984474605E-09,
+        "maxScaled": 8.940696716308594E-08,
+        "maxRelativeAboveEpsilon": 0.00012588410119398967,
+        "meanRelativeAboveEpsilon": 4.9582164476842954E-08,
+        "relativeEpsilon": 1E-06,
+        "relativeCount": 188607,
+        "nearZeroCount": 1830,
+        "nearZeroMaxAbs": 8.517986316292081E-11,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)\u003C1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "authorized-RAW-sample",
+          "sample": 16164,
+          "sourceX": 1116,
+          "sourceY": 782,
+          "channel": "R"
+        },
+        "worstCpu": 0.28704786,
+        "worstGpu": 0.28704795,
+        "worstRelative": {
+          "kind": "authorized-RAW-sample",
+          "sample": 39341,
+          "sourceX": 4019,
+          "sourceY": 1903,
+          "channel": "B"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "numeric": {
+        "pixels": 12,
+        "channels": 36,
+        "maxAbs": 4.76837158203125E-07,
+        "meanAbs": 3.618576253473165E-08,
+        "maxScaled": 1.0880771229064716E-07,
+        "maxRelativeAboveEpsilon": 1.6905643433438128E-07,
+        "meanRelativeAboveEpsilon": 5.282738556457967E-08,
+        "relativeEpsilon": 1E-06,
+        "relativeCount": 27,
+        "nearZeroCount": 9,
+        "nearZeroMaxAbs": 6.938893903907228E-18,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)\u003C1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "explicit-numeric-point:superwhite-numeric",
+          "sample": 63489,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "R"
+        },
+        "worstCpu": 4.6130357,
+        "worstGpu": 4.613035,
+        "worstRelative": {
+          "kind": "explicit-numeric-point:negative-numeric",
+          "sample": 63488,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "R"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "cpuHash": "2951B42B86C18E52A704FA450D7085ECCDBEBB1C4FC1E618B4B5E6FAFB1420D4",
+      "gpuHash": "532833FB7B40402CC87561CD6D0F958A8AC08F2BC8FF9BFE9A747C0CA8330B40",
+      "times": [
+        {
+          "repeat": 0,
+          "cold": true,
+          "cpuMs": 3.4846,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3809704,
+            "UploadMs": 1.3346,
+            "DispatchMs": 0.1523,
+            "ReadbackMs": 0.6295,
+            "TotalMs": 3.3362
+          }
+        },
+        {
+          "repeat": 1,
+          "cold": false,
+          "cpuMs": 3.7477,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3809704,
+            "UploadMs": 2.2975,
+            "DispatchMs": 1.1355,
+            "ReadbackMs": 0.7341,
+            "TotalMs": 7.4822
+          }
+        },
+        {
+          "repeat": 2,
+          "cold": false,
+          "cpuMs": 3.4688,
+          "timing": {
+            "Backend": "DX12-PV8",
+            "Tiles": 1,
+            "PeakDeviceBytes": 3809704,
+            "UploadMs": 1.1557,
+            "DispatchMs": 0.2096,
+            "ReadbackMs": 0.5977,
+            "TotalMs": 3.0174
+          }
+        }
+      ],
+      "matrixScope": "Product path includes D50-to-working and working-to-D50 matrices. Identity preserves original when output equals input slot; cannot claim isolated matrix kernel.",
+      "operatorScope": "Minimum reachable distinct layer: \u002B0.5EV branch then mixer opacity0.37; cannot remove exposure/enter/leave costs"
+    }
+  ],
+  "scope": "Third packaged CPU float and real DX12 backend; minimum reachable operator paths, three domains, host upload/dispatch/readback not GPU timestamps or UI draw; no new dependencies"
+}

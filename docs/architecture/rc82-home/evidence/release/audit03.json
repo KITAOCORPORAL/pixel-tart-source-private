@@ -1,0 +1,22 @@
+{
+  "evidenceStatus": "PASS",
+  "sourceCommit": "d5f856a8d6bebf41e4a9148be0aac1747d397f71",
+  "tag": "03",
+  "regression": {
+    "total": 4243,
+    "Passed": 4054,
+    "Failed": 88,
+    "NotExecuted": 101,
+    "servicePassed": 4,
+    "allDotnetTotal": 4247,
+    "allDotnetPassed": 4058
+  },
+  "notes": [
+    "All 853 ZIP entry lengths and SHA-256 values verified.",
+    "Ordinary no-hook shortcut capture unavailable; separate read-only-hook screenshot is distinguished.",
+    "Full six-project regression retains 88 failures and 101 unexecuted; service 4/4 separately.",
+    "Verified 81 DX12 executions, 10 mask pairs, full gallery ABBA, graph controls, PNG reopen, explicit Release, logical DPI.",
+    "Dense 12 gestures and four independent reopens verified; value reversals and 7 unobserved publications remain visible, not display FPS.",
+    "Scene formal PV8 RAW write/reopen/TIFF16 verified in source-bound tests03 assemblies; legacy SceneExposure failure and three helper setup failures retained."
+  ]
+}

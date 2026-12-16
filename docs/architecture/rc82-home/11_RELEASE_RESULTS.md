@@ -1,8 +1,25 @@
 # Windows x64 候选交付
 
-状态：PARTIAL，当前入口为第二候选 `53116ee796790196144caf9aaa2bf6d52457c623`。已完成自包含发布、逐文件验包、原快捷方式安全更新、普通启动关闭和独立安全截图。第一候选 `8bc42f85` 的快切18/32与WPF2GiB中断保留为历史失败。完整回归状态见 [10_REGRESSION](10_REGRESSION.md)。
+状态：PARTIAL，当前入口为第三候选 `d5f856a8d6bebf41e4a9148be0aac1747d397f71`。已完成自包含发布、逐文件验包、原快捷方式安全更新、普通启动关闭和独立安全截图。第一候选 `8bc42f85` 的快切18/32与WPF2GiB中断保留为历史失败。完整回归状态见 [10_REGRESSION](10_REGRESSION.md)。
 
-桌面双击 **光镜 RC8.2 家庭工作流版**。独立数据根 `GuangJingRC82HomeWorkbench`，默认空工作台。原 RC8 等57个旧快捷方式摘要均未改，旧工作区保留。候选程序位于本机 `artifacts/gj-rc82/release02/unpacked/GuangJing-x64/KitaoPhotoSelector.exe`；工作台独立入口用本机已有 Python 隐藏启动器，包内两程序分别自带.NET运行时。独立选片服务另行配置和启动，快捷方式不会自动启动服务。
+桌面双击 **光镜 RC8.2 家庭工作流版**。独立数据根 `GuangJingRC82HomeWorkbench`，默认空工作台。原 RC8 等57个旧快捷方式摘要均未改，旧工作区保留。候选程序位于本机 `artifacts/gj-rc82/release03/unpacked/GuangJing-x64/KitaoPhotoSelector.exe`；工作台独立入口用本机已有 Python 隐藏启动器，包内两程序分别自带.NET运行时。独立选片服务另行配置和启动，快捷方式不会自动启动服务。
+
+
+## 第三候选 d5f856a8（当前入口）
+
+冻结产品 `d5f856a8d6bebf41e4a9148be0aac1747d397f71`，普通WPF和服务版本均 `2.3.0+d5f856a8d6bebf41e4a9148be0aac1747d397f71`。Release自包含发布：桌面18.054秒、4行警告、0错误；服务4.371秒、0警告、0错误。ZIP `GuangJing-RC82-d5f856a8-win-x64.zip`，161407991字节；展开853文件、394733965字节。逐文件解压核验及独立二次验包PASS。
+
+[第三包](evidence/release/package03.json) · [二次验包](evidence/release/verified03.json) · [安全切换](evidence/release/switch03.json) · [真实普通入口](evidence/release/entry03.json) · [只读安全截图](evidence/release/capture03.json)。归档SHA-256：`53ab569daf990381f2e66d7361a1d087bb2c10aac26f3c4a2410d35ac0331eaa`。
+
+桌面“光镜 RC8.2 家庭工作流版”现在指向release03。切换前再次核验二包profile/快捷/启动器/四组件及无active归属和精确候选运行进程；entry03/backup保留二包原profile、lnk和launcher。原包release01/02、独立workspace和其他57快捷方式完整保留，切换前后workspace逐文件摘要相同。
+
+普通真实.lnk打开工作台、通过关闭按钮正常退出2307.198ms、exit0，无hook、服务或回归停止器，active正常退役。Win32捕获仍不可验证并原样记录false。相同第三包另用新runtime只读WPF捕获工作台，已实际查看原生菜单、模块导航、日历和空项目区域，正常关闭2219.4654ms、exit0；图只留本机 `entry-capture03/run/workbench.png`。第三候选完整六工程4243项：4054通过、88失败、101未执行；服务另4/4，完整WPF未触2GiB。新源106图、175八态和91DPI合同通过，仍保留17张重叠提示；详细源绑定差分及原失败见[回归](10_REGRESSION.md)。
+
+### 第三候选构建核对
+
+运行 `dotnet build RAWSelectionAssistant.sln -c Release` 时，未在解决方案列出的两个引用项目 `PixelTart.MatchV4.Dx12` 和 `PixelTart.BrowserCapture.Contracts` 输出为 Debug，源于 SDK 的父配置传播默认行为。第三轮分阶段业务回放使用这组解决方案组件。自包含发布及直接按 WPF 工程构建的全量测试依赖均为 Release。另在全新输出根显式传 `-p:ShouldUnsetParentConfigurationAndPlatform=false` 后，核实全部 16 个工程为 Release，21.65 秒，0 错误、487 条警告，含 440 条 MSTEST0037，CMS 24/24。警告总数与默认构建及 RC8 相同。
+
+[配置与逐项结果](evidence/workflow/release03/explicit-release.json) · [项目联动](08_MODULE_INTEGRATION.md) · [第三包综合证据核对](evidence/release/audit03.json)。证据核对通过不抵消测试失败。
 
 ## 第一候选历史记录
 
@@ -25,7 +42,7 @@
 
 回退使用旧版本既有入口及对应旧工作区；保留RC8.2数据副本，不让旧客户端回写唯一新版数据。此次不删除旧版本、不reset、不强推。后续文档及测试回执提交不改变已发布程序。
 
-## 第二候选切换准备（尚未执行）
+## 第二候选切换准备（历史记录）
 
 第一候选正式快切两轮仅18/32，随后定位重开后相邻照片未准备的回归，第一包及结果保留。第二候选实际发布与切换结果见下节。
 
@@ -33,7 +50,7 @@
 
 安全切换脚本以明确冻结源码的新manifest和全新entry02取证目录执行，结果见下节。回退依据entry02/backup恢复同一RC8.2配置和快捷组合前，仍必须先确认本入口无活动实例、保存数据备份；不能覆盖其他版本入口或客户资料。
 
-## 第二候选 53116ee7（当前入口）
+## 第二候选 53116ee7（历史保留）
 
 实际源码 `53116ee796790196144caf9aaa2bf6d52457c623`，自包含普通桌面和服务版本均 `2.3.0+53116ee796790196144caf9aaa2bf6d52457c623`。WPF发布15.149秒、4行警告、0错误；服务5.096秒、0警告、0错误。ZIP `GuangJing-RC82-53116ee7-win-x64.zip`，161406897字节，SHA-256 `385497131ce3f5d5d326fb0936f272ce9b62cd9f7dbba7edcd8ea7875c0903f6`。展开853文件、394731917字节，逐文件解压核对和独立二次验包PASS。
 

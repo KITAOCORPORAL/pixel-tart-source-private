@@ -1,0 +1,106 @@
+{
+  "scope": "Phase-only ABBA with same backup; concurrent full tests/DPI, not original independent performance score",
+  "sourceDbSha256": "845bda5cf3d687eee9ce58d06995c90790e0f599b1eb9000b06d3c70997d8c4e",
+  "rows": [
+    {
+      "ordinal": 1,
+      "version": "old",
+      "exitCode": 0,
+      "sourceDbUnchanged": true,
+      "result": {
+        "result": {
+          "count": 5000,
+          "firstPage": 500,
+          "firstLayoutMs": 1922.1821,
+          "constructMs": 649.9146999999999,
+          "initializeMs": 552.0097,
+          "showMs": 693.8477,
+          "layoutIdleMs": 26.40840000000003,
+          "concurrentDiagnostic": true
+        },
+        "afterClose1500msBytes": 742576128,
+        "pendingAfterClose": 2,
+        "providerAfterCloseBytes": 0,
+        "privatePeak": 764473344,
+        "workingPeak": 801935360,
+        "cpuSeconds": 8.5
+      },
+      "concurrentDiagnostic": true
+    },
+    {
+      "ordinal": 2,
+      "version": "new",
+      "exitCode": 0,
+      "sourceDbUnchanged": true,
+      "result": {
+        "result": {
+          "count": 5000,
+          "firstPage": 500,
+          "firstLayoutMs": 1917.9604,
+          "constructMs": 662.3925,
+          "initializeMs": 557.4149999999998,
+          "showMs": 674.028,
+          "layoutIdleMs": 24.119500000000016,
+          "concurrentDiagnostic": true
+        },
+        "afterClose1500msBytes": 752844800,
+        "pendingAfterClose": 3,
+        "providerAfterCloseBytes": 0,
+        "privatePeak": 824705024,
+        "workingPeak": 814268416,
+        "cpuSeconds": 8.296875
+      },
+      "concurrentDiagnostic": true
+    },
+    {
+      "ordinal": 3,
+      "version": "new",
+      "exitCode": 0,
+      "sourceDbUnchanged": true,
+      "result": {
+        "result": {
+          "count": 5000,
+          "firstPage": 500,
+          "firstLayoutMs": 1941.3569,
+          "constructMs": 675.407,
+          "initializeMs": 551.0000999999999,
+          "showMs": 697.9176000000002,
+          "layoutIdleMs": 17.023999999999887,
+          "concurrentDiagnostic": true
+        },
+        "afterClose1500msBytes": 764473344,
+        "pendingAfterClose": 2,
+        "providerAfterCloseBytes": 0,
+        "privatePeak": 821559296,
+        "workingPeak": 870072320,
+        "cpuSeconds": 8.703125
+      },
+      "concurrentDiagnostic": true
+    },
+    {
+      "ordinal": 4,
+      "version": "old",
+      "exitCode": 0,
+      "sourceDbUnchanged": true,
+      "result": {
+        "result": {
+          "count": 5000,
+          "firstPage": 500,
+          "firstLayoutMs": 1992.1566,
+          "constructMs": 702.0646,
+          "initializeMs": 551.3818000000001,
+          "showMs": 721.4460999999999,
+          "layoutIdleMs": 17.25890000000004,
+          "concurrentDiagnostic": true
+        },
+        "afterClose1500msBytes": 509636608,
+        "pendingAfterClose": 2,
+        "providerAfterCloseBytes": 0,
+        "privatePeak": 680427520,
+        "workingPeak": 712142848,
+        "cpuSeconds": 9.046875
+      },
+      "concurrentDiagnostic": true
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "backend": {
+    "size": [
+      160,
+      120
+    ],
+    "iccBytes": 3144,
+    "sourceAndViewBytesEqual": true,
+    "reopenPixelsExact": true,
+    "pngSha256": {
+      "canvas-transparent.png": "c54722fea8660ca39b0f6dcbda2a7126a481d506bfdda6d656c5883d62e86431",
+      "ui-command.png": "c54722fea8660ca39b0f6dcbda2a7126a481d506bfdda6d656c5883d62e86431",
+      "independent-export.png": "c54722fea8660ca39b0f6dcbda2a7126a481d506bfdda6d656c5883d62e86431"
+    },
+    "scope": "Readback only. Producer overall FAIL remains, missing-source assertion not bypassed."
+  },
+  "native": {
+    "size": [
+      1920,
+      1080
+    ],
+    "iccBytes": 3144,
+    "transparentPixels": 2072064,
+    "nonTransparentPixels": 1536,
+    "outputSha256": "f0655ce6425644f35ef93b563625fda396780fda016534d7611948ba594dc038"
+  },
+  "sourceCommit": "d5f856a8d6bebf41e4a9148be0aac1747d397f71"
+}

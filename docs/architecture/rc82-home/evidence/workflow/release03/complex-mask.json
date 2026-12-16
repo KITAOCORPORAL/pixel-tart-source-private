@@ -1,0 +1,76 @@
+{
+  "sourceCommit": "d5f856a8d6bebf41e4a9148be0aac1747d397f71",
+  "assembly": "5c5d99edef78649d7beefc486748b1418411c87ddb0c3d9f112a54f89febc12b",
+  "test": "ContinuousComplexMaskWorkerPublishesBeforePenStops",
+  "fullStatus": "FAIL",
+  "failedAssertion": "frames[0].Ms < 1000",
+  "fullTrxSha256": "3e3642f3b9827d7e885e4abbe104951c449b4d571b791e361c7080e91a21cfc4",
+  "timingScope": "TRX method intervals including the subject, not CPU utilization or exact first-frame latency. Original 28-worker FAIL retained. Standalone uses the same unmodified test binary.",
+  "fullComparisons": [
+    {
+      "suite": "tests05",
+      "trx": "b6f06990d5f853f469108ff54fa53d52cf59ace796e7b37ef689ca774637ab47",
+      "status": "Failed",
+      "duration": "00:00:06.2578706",
+      "overlappingResultsFirstSecond": 150,
+      "concurrentResultIntervalsAt0_500_1000_2000ms": [
+        27,
+        28,
+        28,
+        28
+      ]
+    },
+    {
+      "suite": "tests02",
+      "trx": "eadc7c637303548cea33423fcd8e715e3b003d6273c177b4873b0dae5fa393d7",
+      "status": "Failed",
+      "duration": "00:00:07.3663970",
+      "overlappingResultsFirstSecond": 178,
+      "concurrentResultIntervalsAt0_500_1000_2000ms": [
+        28,
+        26,
+        22,
+        28
+      ]
+    },
+    {
+      "suite": "tests03",
+      "trx": "3e3642f3b9827d7e885e4abbe104951c449b4d571b791e361c7080e91a21cfc4",
+      "status": "Failed",
+      "duration": "00:00:04.1606669",
+      "overlappingResultsFirstSecond": 107,
+      "concurrentResultIntervalsAt0_500_1000_2000ms": [
+        28,
+        28,
+        28,
+        28
+      ]
+    }
+  ],
+  "isolatedStatus": "Passed",
+  "isolatedTrxSha256": "b97fecef4874fbeb701fe05ef797ac29464f5784c04775eb238be11e04fa45d3",
+  "isolated": {
+    "sourceWidth": 6000,
+    "sourceHeight": 4000,
+    "strokes": 20,
+    "points": 20000,
+    "firstFrameMs": 183.3623,
+    "duringFrames": 71,
+    "total": 72,
+    "last": 99,
+    "maxConcurrency": 1,
+    "scope": "Actual compiled mask sampler under continuous inputs; not physical pointer"
+  },
+  "guard": {
+    "limitBytes": 2147483648,
+    "samples": 263,
+    "stopped": false,
+    "reason": null,
+    "exitCode": 0,
+    "seconds": 4.4689999999827705,
+    "privatePeakBytes": 48123904,
+    "workingSetPeakBytes": 97058816,
+    "observedOwnedProcesses": 4,
+    "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+  }
+}

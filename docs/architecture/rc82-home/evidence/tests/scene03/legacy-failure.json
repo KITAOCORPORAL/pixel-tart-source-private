@@ -1,0 +1,34 @@
+{
+  "sourceCommit": "d5f856a8d6bebf41e4a9148be0aac1747d397f71",
+  "test": "SceneMaskSnapshotLockUndoVariantReopenAndThumbnails",
+  "outcome": "Failed",
+  "duration": "00:00:00.3140307",
+  "exception": "NullReferenceException",
+  "firstGuaranteedNullDereference": "target.RawDefinition.SceneExposure.Mask",
+  "ordinaryReleaseDiagnosticGateDisabled": true,
+  "sourceReferences": [
+    {
+      "file": "tests/RAWSelectionAssistant.WpfTests/R53HomeSceneWorkspaceTests.cs",
+      "line": 17
+    },
+    {
+      "file": "src/RAWSelectionAssistant/ViewModels/ReferenceColorWorkspaceViewModel.RawLocal.cs",
+      "line": 74
+    },
+    {
+      "file": "src/RAWSelectionAssistant/ViewModels/ReferenceColorWorkspaceViewModel.RawLocal.cs",
+      "line": 79
+    },
+    {
+      "file": "src/RAWSelectionAssistant.Core/Services/Projects/ProfessionalRawPipeline.cs",
+      "line": 23
+    },
+    {
+      "file": "src/RAWSelectionAssistant/RAWSelectionAssistant.csproj",
+      "line": 140
+    }
+  ],
+  "trxSha256": "a848620618b7534ccf44175b2f3d9ef90ff0e89c70c58a699436d7a9090727b5",
+  "originalFailureRetained": true,
+  "substitutePassNotApplied": true
+}
