@@ -1,0 +1,142 @@
+{
+  "testAssembly": "552af92f6ac1033c7d33fc32025959a3e342c426cff41bdedd9b99f03c0126de",
+  "limit": 2147483648,
+  "runs": [
+    {
+      "exitCode": 0,
+      "guardHit": false,
+      "peakPrivate": 288604160,
+      "peakWorkingSet": 416034816,
+      "samples": 673,
+      "group": "cms",
+      "phase": "synthetic",
+      "trxSha256": "963a1622f37d435d8df4ef3ca02024f5d6cb927ddb34f661352087c38588198e",
+      "results": [
+        {
+          "method": "R3ManagedCurrentInputAndSeedControlsProduceOffscreenProductEvidence",
+          "outcome": "Passed"
+        },
+        {
+          "method": "JpegCodecRootCauseProbe",
+          "outcome": "Passed"
+        },
+        {
+          "method": "ManagedJpegLosslessAlphaWorkingV2AndFailureRecovery",
+          "outcome": "Passed"
+        },
+        {
+          "method": "MidExportCancellationEncoderAndDiskFullFaultsKeepOriginalAndNoSuccess",
+          "outcome": "Passed"
+        },
+        {
+          "method": "NewBlendsPreserveTransparentEdgesAndDoNotMultiplySourceAlphaTwice",
+          "outcome": "Passed"
+        },
+        {
+          "method": "WideGamutBoundaryRoundtripAndUnsupportedToolDoesNotMutate",
+          "outcome": "Passed"
+        },
+        {
+          "method": "IccEditInstantVariantReopenPublishResizeWatermarkAndExport",
+          "outcome": "Passed"
+        },
+        {
+          "method": "ExportUsesFrozenManagedVariantAcrossSwitchAndDisposal",
+          "outcome": "Passed"
+        },
+        {
+          "method": "R3ManagedOriginalCurrentPreviewCancelSeedAndFrozenRecipe",
+          "outcome": "Passed"
+        },
+        {
+          "method": "AdmittedBlendsMaskOpacityReopenAndLosslessParity",
+          "outcome": "Passed"
+        },
+        {
+          "method": "PublishingManagedResampleAndTransparentWatermarkHaveNumericalColorContract",
+          "outcome": "Passed"
+        },
+        {
+          "method": "PublishingServiceCarriesActualProfileReceiptAndSecondPublishingPass",
+          "outcome": "Passed"
+        }
+      ]
+    },
+    {
+      "exitCode": 0,
+      "guardHit": false,
+      "peakPrivate": 76431360,
+      "peakWorkingSet": 155820032,
+      "samples": 119,
+      "group": "cms",
+      "phase": "reopen",
+      "trxSha256": "2d0a33e64d23c027557e845e4cc2ff7c964df83f39869336148fba4c9e4cc04a",
+      "results": [
+        {
+          "method": "ManagedFilmPersistentSampleReopensInIndependentTestProcess",
+          "outcome": "Passed"
+        }
+      ]
+    },
+    {
+      "exitCode": 0,
+      "guardHit": false,
+      "peakPrivate": 160833536,
+      "peakWorkingSet": 249421824,
+      "samples": 271,
+      "group": "profile",
+      "phase": "roundtrip",
+      "trxSha256": "2c1076beb72861705a5464148ee30954f5c29711a943ec3b4ac329d00d8f8542",
+      "results": [
+        {
+          "method": "ChangedSourceOrUnapprovedAssignmentCannotCreateAColorSibling",
+          "outcome": "Passed"
+        },
+        {
+          "method": "ExplicitPhotoVariantRejectsAlphaAndRetainsSource",
+          "outcome": "Passed"
+        },
+        {
+          "method": "ColorStateAndProfilesRoundtripWithoutMigratingLegacyOrChangingAssignedCodes",
+          "outcome": "Passed"
+        },
+        {
+          "method": "CmsEngineRetiresOnlyAfterInFlightTransformLease",
+          "outcome": "Passed"
+        },
+        {
+          "method": "JpegIccActualCodesProfileAndMonitorAssociationEvidence",
+          "outcome": "Passed"
+        },
+        {
+          "method": "PendingProfileImportCannotPublishToAnotherPhotoOrAlterPv8",
+          "outcome": "Passed"
+        },
+        {
+          "method": "ProfileContentIdentityAssignConvertAndCorruptionPolicies",
+          "outcome": "Passed"
+        },
+        {
+          "method": "RgbCmsEmbeddedImportEditDisplayOutputProfileAndIndependentWicReadback",
+          "outcome": "Passed"
+        },
+        {
+          "method": "ExplicitMissingProfileAlphaPolicyAndMonitorExportSeparationAreTraced",
+          "outcome": "Passed"
+        },
+        {
+          "method": "NewBlendModePreviewMaskSaveReopenLosslessOutputAgrees",
+          "outcome": "Passed"
+        },
+        {
+          "method": "ExplicitMonitorTransformChangesOnlyPresentationAndNeverExportRecipe",
+          "outcome": "Passed"
+        }
+      ]
+    }
+  ],
+  "notSupplied": [
+    "NaturalDerivativeJpegAndExportTimingRetainsIndependentSamples",
+    "ActualManagedUserExportCommandTotalsAndEncodedToolGamutBoundaries"
+  ]
+}

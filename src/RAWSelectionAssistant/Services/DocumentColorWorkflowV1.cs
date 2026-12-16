@@ -12,20 +12,20 @@ public static class DocumentColorWorkflowV1
 {
  public static (RgbIccIdentityV1 Profile,string Policy) InspectInput(string file,LcmsRgbEngine cms)
  {
-  using var stream=File.OpenRead(file);var frame=BitmapDecoder.Create(stream,BitmapCreateOptions.PreservePixelFormat,BitmapCacheOption.OnLoad).Frames[0];
+  using var stream=File.OpenRead(file);var frame=BitmapDecoder.Create(stream,BitmapCreateOptions.PreservePixelFormat,BitmapCacheOption.OnDemand).Frames[0];
   if(frame.ColorContexts is not{Count:>0})return(cms.StandardProfile("sRGB"),"UntaggedExplicitSrgb");
   if(frame.ColorContexts.Count!=1)throw new InvalidDataException("Ambiguous multiple input profiles; assign explicitly in a new variant");
   using var profile=frame.ColorContexts[0].OpenProfileStream();using var bytes=new MemoryStream();profile.CopyTo(bytes);var result=RgbIccIdentityV1.FromBytes(bytes.ToArray(),"Embedded RGB ICC");cms.Validate(result);return(result,"Embedded");
  }
- public static async Task<ProfessionalRawMaster> ReadAsync(string file,ProfessionalRawDefinition definition,CancellationToken token)
+ public static async Task<ProfessionalRawMaster> ReadAsync(string file,ProfessionalRawDefinition definition,CancellationToken token,bool requireOpaque=false)
  {
-  var state=definition.ColorState!.Validate();definition.Validate();return await Task.Run(()=>{
-   token.ThrowIfCancellationRequested();using var stream=new FileStream(file,FileMode.Open,FileAccess.Read,FileShare.Read);var hash=Convert.ToHexString(SHA256.HashData(stream));stream.Position=0;var frame=BitmapDecoder.Create(stream,BitmapCreateOptions.PreservePixelFormat|BitmapCreateOptions.IgnoreColorProfile,BitmapCacheOption.OnDemand).Frames[0];
+  var state=definition.ColorState!.Validate();definition.Validate();return await Task.Run(async()=>{
+   token.ThrowIfCancellationRequested();using var stream=new FileStream(file,FileMode.Open,FileAccess.Read,FileShare.Read);var hash=Convert.ToHexString(await SHA256.HashDataAsync(stream,token));stream.Position=0;var frame=BitmapDecoder.Create(stream,BitmapCreateOptions.PreservePixelFormat|BitmapCreateOptions.IgnoreColorProfile,BitmapCacheOption.OnDemand).Frames[0];
    using var cms=new LcmsRgbEngine();
    if(state.InputPolicy=="Embedded"){var actual=InspectInput(file,cms);if(actual.Policy!="Embedded"||actual.Profile.Sha256!=state.Input.Sha256)throw new IOException("Embedded ICC identity changed");}
    ushort orientation=1;try{if(frame.Metadata is BitmapMetadata md){var raw=md.GetQuery("/app1/ifd/{ushort=274}")??md.GetQuery("/ifd/{ushort=274}");if(raw is ushort o)orientation=o;}}catch(NotSupportedException){}
-   int w=frame.PixelWidth,h=frame.PixelHeight;using var reservation=StudioGlobalResources.ReserveWork(checked((long)w*h*40));var rawPixels=new FormatConvertedBitmap(frame,PixelFormats.Rgba64,null,0);var row=new ushort[w*4];var data=new float[w*h*3];using var transform=cms.CreateTransform(state.Input,state.Working);
-   for(int y=0;y<h;y++){token.ThrowIfCancellationRequested();rawPixels.CopyPixels(new System.Windows.Int32Rect(0,y,w,1),row,w*8,0);var rgb=new float[w*3];for(int x=0;x<w;x++)for(int c=0;c<3;c++)rgb[x*3+c]=row[x*4+c]/65535f;var converted=transform.Convert(rgb,token);for(int x=0;x<w;x++){double alpha=row[x*4+3]/65535d;if(state.Version==2&&alpha<1)throw new NotSupportedException("V2照片编辑需要不透明输入；透明素材使用独立Alpha合同，未静默压白。");for(int c=0;c<3;c++)data[(y*w+x)*3+c]=(float)(converted[x*3+c]*alpha+1-alpha);}}
+   int w=frame.PixelWidth,h=frame.PixelHeight;using var reservation=StudioGlobalResources.ReserveWork(checked((long)w*h*40));var rawPixels=new FormatConvertedBitmap(frame,PixelFormats.Rgba64,null,0);var row=new ushort[w*4];var data=new float[checked(w*h*3)];var rgb=new float[w*3];using var transform=cms.CreateTransform(state.Input,state.Working);
+   for(int y=0;y<h;y++){token.ThrowIfCancellationRequested();rawPixels.CopyPixels(new System.Windows.Int32Rect(0,y,w,1),row,w*8,0);for(int x=0;x<w;x++)for(int c=0;c<3;c++)rgb[x*3+c]=row[x*4+c]/65535f;var converted=transform.Convert(rgb,token);for(int x=0;x<w;x++){double alpha=row[x*4+3]/65535d;if((requireOpaque||state.Version==2)&&alpha<1)throw new NotSupportedException("照片变体需要不透明输入。请先为透明素材指定背景。");for(int c=0;c<3;c++)data[(y*w+x)*3+c]=(float)(converted[x*3+c]*alpha+1-alpha);}}
    // RGB V1 explicitly flattens alpha over white in working encoding, as prior rendered input did.
    var image=new HighBitDepthImageBuffer(w,h,data,"16",state.Version==2?DocumentWorkingRendererV2.Space:"sRGB",orientation);var contract=new ProfessionalRawContract("DocumentColorLcms212V1","Rendered","Raster",hash,definition.DecodeKey,[],[],[],65535,OutputSpace:state.Version==2?DocumentWorkingRendererV2.Space:"sRGB",WhiteBalanceApplied:false,CameraMatrixApplied:false,Gamma:state.Version==2?"linear gamma1 D50":"sRGB",Characterization:"Explicit embedded/assigned ICC converted once by LCMS; not sensor RAW or calibrated monitor");return new ProfessionalRawMaster(image,contract);
   },token);
