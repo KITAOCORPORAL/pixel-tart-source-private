@@ -1,0 +1,53 @@
+{
+  "sourceCommit": "53116ee796790196144caf9aaa2bf6d52457c623",
+  "loadedCoreSha256": "42F162B39B2FBBA8E5754EACA22B36A00E29D623B8717F1CC337CDE228C6485F",
+  "publishedCoreMatched": true,
+  "scope": "Read-only isolated synthetic research; no product/test-source edits and no full test suite",
+  "exactCases": 10,
+  "mapActualUI": "Always nonnull delegate, even identity; optional paper invalid region then optional RAW geometry mapping",
+  "tileWiseMedian": {
+    "packagedMs": 68.1434,
+    "candidateMs": 35.6509
+  },
+  "frameCandidateRatio": 0.22814327485380118,
+  "queue": [
+    {
+      "candidate": false,
+      "firstMs": 75.9442,
+      "during": 46,
+      "total": 47,
+      "last": 99,
+      "maximum": 1,
+      "meetsOriginalBudget": true
+    },
+    {
+      "candidate": true,
+      "firstMs": 43.8829,
+      "during": 70,
+      "total": 71,
+      "last": 99,
+      "maximum": 1,
+      "meetsOriginalBudget": true
+    }
+  ],
+  "guard": {
+    "limitBytes": 2147483648,
+    "samples": 138,
+    "stopped": false,
+    "reason": null,
+    "exitCode": 0,
+    "seconds": 8.796999999991385,
+    "privatePeakBytes": 56373248,
+    "workingSetPeakBytes": 78204928,
+    "observedOwnedProcesses": 1,
+    "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+  },
+  "notProven": [
+    "Product integration",
+    "Cold first frame under complete full-suite contention",
+    "All possible double/aspect extremes",
+    "Stateful mapping delegates",
+    "Cancellation behavior beyond current immutable sampler token boundaries"
+  ],
+  "guardRace": "run02 original guard wrapper raised NoSuchProcess after process exited 0; receipt records no bound stop. run03/04 local guard copy only catches disappearing proven owner, no bound changes."
+}

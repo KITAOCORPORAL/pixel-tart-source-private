@@ -1,0 +1,145 @@
+{
+  "base": "53116ee796790196144caf9aaa2bf6d52457c623",
+  "modified": [
+    {
+      "file": "src/RAWSelectionAssistant.Core/Services/Projects/StudioLayerComposite.cs",
+      "sha256": "b1caef82efa5b7c0d70c0a17fcb963ea5af2d5ed2fc48d6d531379b6342b8137"
+    },
+    {
+      "file": "src/RAWSelectionAssistant.Core/Services/Projects/StudioMaskRaster.cs",
+      "sha256": "f0a307af7c48d0fecb5f2645313e8bea9624a2b66906745208d1d4c6dc153fbf"
+    },
+    {
+      "file": "tests/RAWSelectionAssistant.Tests/Rc82MaskOverlayTests.cs",
+      "sha256": "7da5634096bc43dfffa648135214296df8eaeb616dbf9943f9c85ca373e3ad4c"
+    }
+  ],
+  "scope": "Release tests built from a frozen archive with only these three changed files. Synthetic overlay, no WPF or physical pen timing.",
+  "trxSha256": "D7CD657B60EB99419B3FC2726265B176444DFCC66ECA4D3E9A17086F4C97FA7D",
+  "tests": [
+    {
+      "name": "EditingMiddleBranchKeepsSharedAndSiblingPixelsAndInvalidatesOnlyDownstream",
+      "outcome": "Passed"
+    },
+    {
+      "name": "CopyPasteClonesMasksParametersInternalEdgesAndIdsWithoutRewiringOutput",
+      "outcome": "Passed"
+    },
+    {
+      "name": "AutoArrangementPreservesParallelRouteLocksPixelsAndSerializedReopen",
+      "outcome": "Passed"
+    },
+    {
+      "name": "ProcessingVersionInvalidatesOtherwiseIdenticalDependencies",
+      "outcome": "Passed"
+    },
+    {
+      "name": "ParallelRowBandsKeepSameExactPixelsAsSharedFullFrame",
+      "outcome": "Passed"
+    },
+    {
+      "name": "FastPreviewUsesSameDefinitionAndRecordsApproximationDifference",
+      "outcome": "Passed"
+    },
+    {
+      "name": "PinnedSceneExposureScalarReferencesMatchVersionedStage",
+      "outcome": "NotExecuted"
+    },
+    {
+      "name": "UnknownCompiledMaskOrCoordinateDelegatesCannotReusePixels",
+      "outcome": "Passed"
+    },
+    {
+      "name": "LruRetainsRecentlyViewedSourceAndBorrowerSurvivesEvictionAndClear",
+      "outcome": "Passed"
+    },
+    {
+      "name": "SustainedInputPublishesIntermediateAndLatestWithBoundedConcurrency",
+      "outcome": "Passed"
+    },
+    {
+      "name": "OverlayMatchesFrozenV1AcrossMappingStrokeOrderAndUnalignedEdges",
+      "outcome": "Passed"
+    },
+    {
+      "name": "ContinuousComplexMaskWorkerPublishesBeforePenStops",
+      "outcome": "Passed"
+    },
+    {
+      "name": "CurvedMaskMatchesSecondReleaseBytesAndMappingIsEvaluatedOncePerCenter",
+      "outcome": "Passed"
+    },
+    {
+      "name": "HueWrapSaturationSmoothIntersectionInvertAndVersionAreExplicit",
+      "outcome": "Passed"
+    },
+    {
+      "name": "LabelsNamesLocksAndParameterInsertionOrderDoNotInvalidatePixelKey",
+      "outcome": "Passed"
+    },
+    {
+      "name": "DeletingAdjacentNodesBypassesWholeSelectionAndProtectsLockedNeighbors",
+      "outcome": "Passed"
+    },
+    {
+      "name": "AllExifOrientationsGeometryCropTurnAndRowsKeepSameSourcePosition",
+      "outcome": "Passed"
+    },
+    {
+      "name": "InvalidMappedAreasStayTransparentAndCancellationStopsPublication",
+      "outcome": "Passed"
+    },
+    {
+      "name": "OldQualifierKeepsHistoricalLinearFeatherNewIsOptInAndMatteMatchesEffect",
+      "outcome": "Passed"
+    },
+    {
+      "name": "LegacyDefinitionUnchangedExplicitExtensionMatchesSharedSrgbStack",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MoveSelectionLeavesLockedAndSystemEndpointsUntouchedAndRejectsBadClipboard",
+      "outcome": "Passed"
+    },
+    {
+      "name": "SceneExposurePreservesLinearRatiosAndNegativeHighRangeWithoutChangingOldDefinitions",
+      "outcome": "Passed"
+    },
+    {
+      "name": "BvhPreservesV1ExactOverlapEraseInverseSemantics",
+      "outcome": "Passed"
+    },
+    {
+      "name": "ContextInvalidationRetiresOldJobBeforeStartingLatestContext",
+      "outcome": "Passed"
+    },
+    {
+      "name": "PreviewIsAreaAverageOfFullEffectsAndExtendedCompositeDomainIsExplicit",
+      "outcome": "Passed"
+    }
+  ],
+  "guard": {
+    "limitBytes": 2147483648,
+    "samples": 283,
+    "stopped": false,
+    "reason": null,
+    "exitCode": 0,
+    "seconds": 4.687999999994645,
+    "privatePeakBytes": 149295104,
+    "workingSetPeakBytes": 204976128,
+    "observedOwnedProcesses": 4,
+    "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+  },
+  "overlay": {
+    "sourceWidth": 6000,
+    "sourceHeight": 4000,
+    "strokes": 20,
+    "points": 20000,
+    "firstFrameMs": 224.5311,
+    "duringFrames": 56,
+    "total": 57,
+    "last": 99,
+    "maxConcurrency": 1,
+    "scope": "Actual compiled mask sampler under continuous inputs; not physical pointer"
+  }
+}
