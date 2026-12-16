@@ -23,10 +23,10 @@ public sealed class LinearQualifierTests
     {
         var p=new Dictionary<string,double>{{"keyYOn",1},{"keyLow",.4},{"keyHigh",.6},{"keyFeather",.2}};
         var node=Tone(p);var stack=new ColorAdjustmentStack([node],WorkingSpace:LinearGraphV8.Romm,ProcessingVersion:8);var old=new LinearGraphV8(stack,1);var input=new Vector3(.25f);var expected=input*1.25f;
-        var oldOutput=old.Evaluate(input,.5,.5,new Vector3[old.Slots]);Assert.IsTrue(Vector3.Distance(oldOutput,expected)<1e-7);
+        var oldOutput=old.Evaluate(input,.5,.5,new Vector3[old.Slots]);Assert.IsLessThan(1e-7f,Vector3.Distance(oldOutput,expected));
         p["keyVersion"]=1;node=node with{NumericParameters=new Dictionary<string,double>(p){{"exposure",1}}};stack=stack with{Nodes=[node]};var current=new LinearGraphV8(stack,1);
         var w=current.SelectionWeight(node.Id,input,.5,.5,new Vector3[current.Slots]);Assert.AreEqual(.15625f,w,1e-6);
-        var output=current.Evaluate(input,.5,.5,new Vector3[current.Slots]);Assert.IsTrue(Vector3.Distance(output,input*(1+w))<1e-7);
+        var output=current.Evaluate(input,.5,.5,new Vector3[current.Slots]);Assert.IsLessThan(1e-7f,Vector3.Distance(output,input*(1+w)));
         var reopened=new LinearGraphV8(JsonSerializer.Deserialize<ColorAdjustmentStack>(JsonSerializer.Serialize(stack))!,1);Assert.AreEqual(output,reopened.Evaluate(input,.5,.5,new Vector3[reopened.Slots]));Assert.IsNull(current.ComputePlan);
         var masked=node with{LocalMask=new([])};var graph=new LinearGraphV8(stack with{Nodes=[masked]},1);Assert.AreEqual(0,graph.SelectionWeight(node.Id,input,.5,.5,new Vector3[graph.Slots]));Assert.AreEqual(input,graph.Evaluate(input,.5,.5,new Vector3[graph.Slots]));
     }

@@ -53,8 +53,8 @@ public sealed class Rc82WorkflowTests
             using var vm=new ReferenceColorWorkspaceViewModel(new CompanyViewingMeasurementsTests.Dialogs());
             var item=new ReferenceTargetItem(path){LibraryId=Guid.NewGuid(),AssetId=Guid.NewGuid(),SourceHash=hash}; vm.Targets.Add(item);
             var timer=Stopwatch.StartNew(); vm.ResumeProjectThumbnails(); await vm.ProjectThumbnailWork; timer.Stop();
-            Assert.IsNotNull(item.Thumbnail); Assert.IsTrue(item.Thumbnail.IsFrozen); Assert.IsTrue(Math.Max(item.Thumbnail.PixelWidth,item.Thumbnail.PixelHeight)<=320);
-            Assert.IsTrue(item.ThumbnailStatus.Contains("非当前调色结果")); Assert.IsNull(item.RawMaster); Assert.IsNull(item.LinearRawMaster); Assert.IsNull(vm.ActiveTarget);
+            Assert.IsNotNull(item.Thumbnail); Assert.IsTrue(item.Thumbnail.IsFrozen); Assert.IsLessThanOrEqualTo(320,Math.Max(item.Thumbnail.PixelWidth,item.Thumbnail.PixelHeight));
+            StringAssert.Contains(item.ThumbnailStatus,"非当前调色结果"); Assert.IsNull(item.RawMaster); Assert.IsNull(item.LinearRawMaster); Assert.IsNull(vm.ActiveTarget);
             var original=item.Thumbnail; vm.ResumeProjectThumbnails(); await vm.ProjectThumbnailWork; Assert.AreSame(original,item.Thumbnail);
             var report=Environment.GetEnvironmentVariable("KITAO_RC82_WORKFLOW_REPORT");
             if(report is not null)File.WriteAllText(report,JsonSerializer.Serialize(new{milliseconds=timer.Elapsed.TotalMilliseconds,width=item.Thumbnail.PixelWidth,height=item.Thumbnail.PixelHeight,hash,rawMaster=false,linearMaster=false}));
@@ -194,7 +194,7 @@ public sealed class Rc82WorkflowTests
             await System.Windows.Threading.Dispatcher.Yield(System.Windows.Threading.DispatcherPriority.ApplicationIdle);window.UpdateLayout();
             var panel=Find<VirtualizingAssetPanel>(page)!; Assert.IsNotNull(panel);
             panel.SetVerticalOffset(500);window.UpdateLayout();
-            var offset=panel.VerticalOffset; Assert.IsTrue(offset>0);
+            var offset=panel.VerticalOffset; Assert.IsGreaterThan(0d,offset);
             var selected=page.ViewModel.AssetCards[20].Asset;page.ViewModel.SelectedAsset=selected;
             var ids=page.ViewModel.AssetCards.Select(c=>c.Asset.AssetId).ToArray();
             page.Visibility=System.Windows.Visibility.Collapsed;window.UpdateLayout();
@@ -222,7 +222,7 @@ public sealed class Rc82WorkflowTests
             var path=Path.Combine(root.FullName,"invalid.ARW"); File.WriteAllBytes(path,[1,2,3,4]);
             var provider=new WpfAssetThumbnailProvider();
             var result=await provider.GetAsync(new AssetThumbnailRequest(path,320,EmbeddedRawOnly:true));
-            Assert.IsFalse(result.IsAvailable); Assert.IsNull(result.Bitmap); Assert.IsTrue(result.PlaceholderMessage!.Contains("未展开")); Assert.AreEqual(0,provider.CachedBytes);
+            Assert.IsFalse(result.IsAvailable); Assert.IsNull(result.Bitmap); StringAssert.Contains(result.PlaceholderMessage!,"未展开"); Assert.AreEqual(0,provider.CachedBytes);
         }
         finally {root.Delete(true);}
     }

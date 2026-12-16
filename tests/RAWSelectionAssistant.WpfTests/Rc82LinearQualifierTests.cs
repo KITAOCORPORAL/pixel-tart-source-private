@@ -22,7 +22,7 @@ public sealed class Rc82LinearQualifierTests
     public Task ActualQualifierDialogDrawsNodeMatteAppliesOnceAndPreservesLockedAndReloadedRecipe()=>RunSta(async()=>
     {
         EnsureTestApplication();var root=Environment.GetEnvironmentVariable("KITAO_RC82_QUALIFIER_OUTPUT")??throw new InvalidOperationException("Isolated output required");Directory.CreateDirectory(root);
-        var photo=Environment.GetEnvironmentVariable("KITAO_RC7_GRAPH_PHOTO")??throw new InvalidOperationException("Authorized RAW required");var session=Path.Combine(root,"qualifier.ptstudio.json");
+        var photo=Environment.GetEnvironmentVariable("KITAO_RC82_QUALIFIER_INPUT")??Environment.GetEnvironmentVariable("KITAO_RC7_GRAPH_PHOTO")??throw new InvalidOperationException("Authorized RAW required");var session=Path.Combine(root,"qualifier.ptstudio.json");
         using var vm=new ReferenceColorWorkspaceViewModel(new Rc7LinearDetailTestsDialogs());
         Assert.IsTrue(await vm.LoadTargetAsync(photo),vm.StatusText);Assert.IsTrue(await vm.CreateLinearGraphVariantAsync(LinearGraphV8.SRgb),vm.StatusText);
         var exposure=ColorStudioToolCatalog.GetParameters(ColorStudioNodeType.BasicTone).Single(p=>p.Key=="exposure");vm.Editor.SetToolParameter(exposure,1);await vm.RawLocalPreviewWork;

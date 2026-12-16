@@ -37,6 +37,6 @@ public sealed class LinearGraphComputeTests
         {var graph=Plan(node);Assert.IsNull(graph.ComputePlan);Assert.IsFalse(LinearGraphCompute.TryExecute(graph,data,default,out _));}
         Assert.AreEqual(0,backend.Calls);
         Assert.IsFalse(LinearGraphCompute.TryExecute(Plan(),new float[30],default,out _));Assert.AreEqual(0,backend.Calls);
-        var graphCpu=Plan();var value=graphCpu.Evaluate(new(-.2f,.18f,1.3f),.5,.5,new Vector3[graphCpu.Slots]);Assert.IsTrue(Vector3.Distance(value,new(-.4f,.36f,2.6f))<.000005f);
+        var graphCpu=Plan();var value=graphCpu.Evaluate(new(-.2f,.18f,1.3f),.5,.5,new Vector3[graphCpu.Slots]);Assert.IsLessThan(.000005f,Vector3.Distance(value,new(-.4f,.36f,2.6f)));
     }
 }

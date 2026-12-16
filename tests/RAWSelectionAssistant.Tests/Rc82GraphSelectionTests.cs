@@ -14,7 +14,7 @@ public sealed class Rc82GraphSelectionTests
     [TestMethod]public void CopyPasteClonesMasksParametersInternalEdgesAndIdsWithoutRewiringOutput()
     {
         var source=Example().Normalize();var ids=source.Nodes.Take(2).Select(n=>n.Id).ToArray();var clip=StudioGraphSelection.Copy(source,ids);var before=JsonSerializer.Serialize(source);var(next,added)=StudioGraphSelection.Paste(source,clip);
-        Assert.AreEqual(2,added.Count);Assert.HasCount(5,next.Nodes);Assert.AreEqual(5,next.Nodes.Select(n=>n.Id).Distinct().Count());Assert.IsFalse(added.Intersect(source.Nodes.Select(n=>n.Id)).Any());Assert.AreEqual(1,next.Graph!.Edges.Count(e=>added.Contains(e.From)&&added.Contains(e.To)));Assert.IsTrue(source.Graph!.Edges.All(next.Graph.Edges.Contains));
+        Assert.HasCount(2,added);Assert.HasCount(5,next.Nodes);Assert.AreEqual(5,next.Nodes.Select(n=>n.Id).Distinct().Count());Assert.IsFalse(added.Intersect(source.Nodes.Select(n=>n.Id)).Any());Assert.AreEqual(1,next.Graph!.Edges.Count(e=>added.Contains(e.From)&&added.Contains(e.To)));Assert.IsTrue(source.Graph!.Edges.All(next.Graph.Edges.Contains));
         var clone=next.Nodes.Single(n=>n.Id==added[0]);Assert.AreEqual(.4,clone.NumericParameters["exposure"]);Assert.AreEqual(JsonSerializer.Serialize(source.Nodes[0].LocalMask),JsonSerializer.Serialize(clone.LocalMask));Assert.AreNotSame(source.Nodes[0].LocalMask,clone.LocalMask);Assert.AreNotSame(source.Nodes[0].NumericParameters,clone.NumericParameters);Assert.AreEqual(before,JsonSerializer.Serialize(source));
         var restored=JsonSerializer.Deserialize<ColorAdjustmentStack>(JsonSerializer.Serialize(next))!.Normalize();Assert.AreEqual(JsonSerializer.Serialize(next),JsonSerializer.Serialize(restored));
     }
