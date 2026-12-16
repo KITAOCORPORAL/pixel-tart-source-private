@@ -1,0 +1,34 @@
+{
+  "sourceCommit": "53116ee796790196144caf9aaa2bf6d52457c623",
+  "assembly": "82e65b8a2b8612ceb02927ef862f5996b946cf43220c1596d6ea78c3509e2ab4",
+  "test": "ContinuousComplexMaskWorkerPublishesBeforePenStops",
+  "fullStatus": "FAIL",
+  "failedAssertion": "frames[0].Ms < 1000",
+  "fullTrxSha256": "eadc7c637303548cea33423fcd8e715e3b003d6273c177b4873b0dae5fa393d7",
+  "isolatedStatus": "Passed",
+  "isolatedTrxSha256": "1361b6a3d6108c930509e7b0ee3b83f51f8aba6752b9c838abdab8f5a4d8af86",
+  "isolated": {
+    "sourceWidth": 6000,
+    "sourceHeight": 4000,
+    "strokes": 20,
+    "points": 20000,
+    "firstFrameMs": 262.6163,
+    "duringFrames": 41,
+    "total": 43,
+    "last": 99,
+    "maxConcurrency": 1,
+    "scope": "Actual compiled mask sampler under continuous inputs; not physical pointer"
+  },
+  "guard": {
+    "limitBytes": 2147483648,
+    "samples": 266,
+    "stopped": false,
+    "reason": null,
+    "exitCode": 0,
+    "seconds": 4.562000000005355,
+    "privatePeakBytes": 51204096,
+    "workingSetPeakBytes": 100417536,
+    "observedOwnedProcesses": 4,
+    "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+  }
+}

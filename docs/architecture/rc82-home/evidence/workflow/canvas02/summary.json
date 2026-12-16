@@ -1,0 +1,33 @@
+{
+  "sourceCommit": "53116ee796790196144caf9aaa2bf6d52457c623",
+  "nativeDriverExeSha256": "89D303AB29E019FFD8926AE9306916ECFA67480FEDDC8B8D0B406C4436FF9A80",
+  "nativeDriverSourceSha256": "023DA43DA30EFA1E8CB8250EBE01278150B32F1FB2C919B52CD0F1868CBCE32A",
+  "inheritedDriverSourceSha256": "CDD41F42C4484055CFB8EA3196DD5CC881FC7D2C5C62F005DEAAB1904B5CDB89",
+  "testCandidateSha256": "F3FC7E52ADE0476DCD4D2E6366CBB5F3A239BC11CC092625439CDDBB31BA3433",
+  "productManifestSha256": "A1FC0037B36DD65139BB38C236F11FF90D02D7EEE4E0CF31D4B2BBA6B4D1F2DB",
+  "originalFailures": [
+    {
+      "method": "Phase3ReopenProjectExportAlphaAndUnfavorite",
+      "first": "FAIL NativeExport UIA provider",
+      "second": "FAIL same NativeExport UIA provider"
+    },
+    {
+      "method": "UsedPhase3SwitchLibraryRestoreOriginalAndExport",
+      "first": "FAIL NativeExport UIA provider",
+      "second": "FAIL same NativeExport UIA provider"
+    }
+  ],
+  "backendProducer": {
+    "status": "FAIL",
+    "assertion": "Missing source publishes recoverable state, no stale bitmap fallback",
+    "reason": "Test raises Unloaded, then explicitly requests previews while surface remains suspended; product lifecycle intentionally suppresses hidden preview work.",
+    "classification": "test lifecycle precondition mismatch; not evidence that visible missing-source behavior passed",
+    "originalAssertionPreserved": true
+  },
+  "nativeFinal": "PASS actual visible export button and owned system SaveFileDialog; synthetic only; original UIA FAIL retained",
+  "firstBackendAttempt": "First guard observer raced testhost exit before summary; original test.log and TRX kept. Fresh backend03 records both guarded methods.",
+  "guardBytes": 2147483648,
+  "productChanges": false,
+  "testChanges": false,
+  "gitCommit": false
+}

@@ -24,6 +24,7 @@ A	src/RAWSelectionAssistant/ViewModels/ReferenceColorWorkspaceViewModel.LinearQu
 M	src/RAWSelectionAssistant/ViewModels/ReferenceColorWorkspaceViewModel.ProjectPhotos.cs
 M	src/RAWSelectionAssistant/ViewModels/ReferenceColorWorkspaceViewModel.R53.cs
 M	src/RAWSelectionAssistant/ViewModels/ReferenceColorWorkspaceViewModel.RawLocal.cs
+A	src/RAWSelectionAssistant/ViewModels/ReferenceColorWorkspaceViewModel.RestoredNeighbor.cs
 M	src/RAWSelectionAssistant/ViewModels/ReferenceColorWorkspaceViewModel.Session.cs
 M	src/RAWSelectionAssistant/ViewModels/ReferenceColorWorkspaceViewModel.cs
 M	src/RAWSelectionAssistant/ViewModels/TetherCaptureViewModel.cs
@@ -60,6 +61,8 @@ A	tests/RAWSelectionAssistant.WpfTests/Rc82FrameEvidenceTests.cs
 A	tests/RAWSelectionAssistant.WpfTests/Rc82GraphSelectionWpfTests.cs
 A	tests/RAWSelectionAssistant.WpfTests/Rc82LinearQualifierTests.cs
 A	tests/RAWSelectionAssistant.WpfTests/Rc82MixerTests.cs
+A	tests/RAWSelectionAssistant.WpfTests/Rc82RawProcessFixture.cs
+A	tests/RAWSelectionAssistant.WpfTests/Rc82RestoredNavigationTests.cs
 A	tests/RAWSelectionAssistant.WpfTests/Rc82SkinSafetyTests.cs
 A	tests/RAWSelectionAssistant.WpfTests/Rc82WorkflowTests.cs
 M	tests/RAWSelectionAssistant.WpfTests/Rc8ProjectPhotoWpfTests.cs

@@ -12,10 +12,16 @@ limit=2**31;started=time.monotonic();process=subprocess.Popen(command);owner=psu
 owned={process.pid:identity};peaks={};samples=0;stopped=False;reason=None
 try:
     while True:
-        if owner.is_running() and owner.create_time()==identity:
-            for child in owner.children(recursive=True):
-                try:owned[child.pid]=child.create_time()
-                except psutil.NoSuchProcess:pass
+        try:
+            if owner.is_running() and owner.create_time()==identity:
+                for child in owner.children(recursive=True):
+                    try:owned[child.pid]=child.create_time()
+                    except psutil.NoSuchProcess:pass
+        except psutil.NoSuchProcess:
+            # The exact Popen-owned root may exit between identity and children().
+            # Keep sampling every already registered descendant below. Never turn
+            # an exception while the root is alive into a successful test result.
+            if process.poll() is None:raise
         for pid,created in list(owned.items()):
             try:
                 child=psutil.Process(pid)

@@ -1,0 +1,76 @@
+{
+  "sourceCommit": "53116ee796790196144caf9aaa2bf6d52457c623",
+  "source": "RC6 mixed02 SQLite read-only snapshot, reused in RC8. No new import.",
+  "cases": [
+    {
+      "size": 100,
+      "distinctByteContents": 100,
+      "repeatedEntries": 0,
+      "logicalBytes": 1591368266,
+      "hardLinkedEntries": 100,
+      "seedCopiesSharedAcrossCases": true
+    },
+    {
+      "size": 1000,
+      "distinctByteContents": 100,
+      "repeatedEntries": 900,
+      "logicalBytes": 15913682660,
+      "hardLinkedEntries": 1000,
+      "seedCopiesSharedAcrossCases": true
+    },
+    {
+      "size": 5000,
+      "distinctByteContents": 100,
+      "repeatedEntries": 4900,
+      "logicalBytes": 79568413300,
+      "hardLinkedEntries": 5000,
+      "seedCopiesSharedAcrossCases": true
+    }
+  ],
+  "formats": {
+    ".arw": 31,
+    ".jpg": 10,
+    ".tif": 4,
+    ".srf": 1,
+    ".sr2": 1,
+    ".crw": 5,
+    ".raf": 5,
+    ".3fr": 3,
+    ".raw": 8,
+    ".mos": 2,
+    ".mef": 1,
+    ".nef": 4,
+    ".orf": 4,
+    ".rw2": 3,
+    ".dng": 6,
+    ".x3f": 5,
+    ".srw": 4,
+    ".pef": 3
+  },
+  "guards": [
+    {
+      "limitBytes": 2147483648,
+      "samples": 3624,
+      "stopped": false,
+      "reason": null,
+      "exitCode": 0,
+      "seconds": 56.828000000008615,
+      "privatePeakBytes": 1201532928,
+      "workingSetPeakBytes": 1192206336,
+      "observedOwnedProcesses": 10,
+      "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+    },
+    {
+      "limitBytes": 2147483648,
+      "samples": 1349,
+      "stopped": false,
+      "reason": null,
+      "exitCode": 0,
+      "seconds": 22.25,
+      "privatePeakBytes": 1422737408,
+      "workingSetPeakBytes": 1475342336,
+      "observedOwnedProcesses": 4,
+      "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+    }
+  ]
+}

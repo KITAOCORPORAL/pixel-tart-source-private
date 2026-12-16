@@ -1,7 +1,7 @@
 """Read source-bound six-project TRX and compare every occurrence with the frozen RC8 run.
 No test execution. Do not combine supplementary or service rows with the six-project score.
 """
-import argparse,collections,importlib.util,json,re,sys
+import argparse,collections,importlib.util,json,re,sys,xml.etree.ElementTree as ET
 from pathlib import Path
 sys.dont_write_bytecode=True
 BASE=Path(__file__).resolve().parents[3]
@@ -43,8 +43,10 @@ def main():
     if a.service:
         run=json.loads(a.service.with_name('run.json').read_bytes())
         if run['sourceCommit']!=new['sourceCommit'] or run['filter'] or run['project']!='PixelTart.SelectionApi.Tests':raise ValueError('Service source binding differs')
-        service=list(stats.legacy.read_run(a.service,a.service.parent,'service','PixelTart.SelectionApi.Tests'))
-        result['serviceSeparate']=dict(source=stats.sha(a.service),counts=stats.legacy.counts(service))
+        tree=ET.parse(a.service);service=tree.findall('.//{*}UnitTestResult');counter=tree.find('.//{*}Counters')
+        if counter is None or int(counter.get('total','-1'))!=len(service):raise ValueError('Service row mismatch')
+        extra=collections.Counter(row.get('outcome') for row in service)
+        result['serviceSeparate']=dict(source=stats.sha(a.service),counts=dict(total=len(service),Passed=extra['Passed'],Failed=extra['Failed'],NotExecuted=extra['NotExecuted']))
     a.output.mkdir(parents=True,exist_ok=False)
     stats.write_tsv(a.output/'candidate.tsv',stats.FIELDS,rows)
     stats.write_tsv(a.output/'failed.tsv',stats.FIELDS,[r for r in rows if r['outcome']=='Failed'])

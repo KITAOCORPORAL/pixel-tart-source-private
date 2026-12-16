@@ -1,0 +1,40 @@
+[
+  {
+    "project": "PixelTart.DocumentPrototype.Tests",
+    "originalWrapperExit": 1,
+    "originalTrxPassed": 1,
+    "rerunTrxSha256": "8898392cc47aa3e3dc17e4ac9bc5928f36fcbd9ae73140f325d72409cac6ef89",
+    "rerunExit": 0,
+    "guard": {
+      "limitBytes": 2147483648,
+      "samples": 71,
+      "stopped": false,
+      "reason": null,
+      "exitCode": 0,
+      "seconds": 1.8910000000032596,
+      "privatePeakBytes": 37519360,
+      "workingSetPeakBytes": 92110848,
+      "observedOwnedProcesses": 4,
+      "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+    }
+  },
+  {
+    "project": "RAWSelectionAssistant.DpiTests",
+    "originalWrapperExit": 1,
+    "originalTrxPassed": 91,
+    "rerunTrxSha256": "42a4df5848c08198a161973fd6b07e754d529efee7423e2db33f97af067ff121",
+    "rerunExit": 0,
+    "guard": {
+      "limitBytes": 2147483648,
+      "samples": 66,
+      "stopped": false,
+      "reason": null,
+      "exitCode": 0,
+      "seconds": 1.75,
+      "privatePeakBytes": 37777408,
+      "workingSetPeakBytes": 92610560,
+      "observedOwnedProcesses": 4,
+      "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+    }
+  }
+]

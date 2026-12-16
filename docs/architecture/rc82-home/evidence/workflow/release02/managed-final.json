@@ -1,0 +1,143 @@
+{
+  "testAssembly": "4b89a63faba87151ebdd02b1b5506ebffd29aa0494499d77b319d4da4ca07a81",
+  "limit": 2147483648,
+  "runs": [
+    {
+      "exitCode": 0,
+      "guardHit": false,
+      "peakPrivate": 293294080,
+      "peakWorkingSet": 418533376,
+      "samples": 720,
+      "group": "cms",
+      "phase": "synthetic",
+      "trxSha256": "4ebdb6c8e89083c6893b4752b844b8f65832a21e64ade15c347fbd685a3b24f1",
+      "results": [
+        {
+          "method": "PublishingServiceCarriesActualProfileReceiptAndSecondPublishingPass",
+          "outcome": "Passed"
+        },
+        {
+          "method": "R3ManagedCurrentInputAndSeedControlsProduceOffscreenProductEvidence",
+          "outcome": "Passed"
+        },
+        {
+          "method": "ManagedJpegLosslessAlphaWorkingV2AndFailureRecovery",
+          "outcome": "Passed"
+        },
+        {
+          "method": "JpegCodecRootCauseProbe",
+          "outcome": "Passed"
+        },
+        {
+          "method": "ExportUsesFrozenManagedVariantAcrossSwitchAndDisposal",
+          "outcome": "Passed"
+        },
+        {
+          "method": "WideGamutBoundaryRoundtripAndUnsupportedToolDoesNotMutate",
+          "outcome": "Passed"
+        },
+        {
+          "method": "R3ManagedOriginalCurrentPreviewCancelSeedAndFrozenRecipe",
+          "outcome": "Passed"
+        },
+        {
+          "method": "NewBlendsPreserveTransparentEdgesAndDoNotMultiplySourceAlphaTwice",
+          "outcome": "Passed"
+        },
+        {
+          "method": "MidExportCancellationEncoderAndDiskFullFaultsKeepOriginalAndNoSuccess",
+          "outcome": "Passed"
+        },
+        {
+          "method": "PublishingManagedResampleAndTransparentWatermarkHaveNumericalColorContract",
+          "outcome": "Passed"
+        },
+        {
+          "method": "IccEditInstantVariantReopenPublishResizeWatermarkAndExport",
+          "outcome": "Passed"
+        },
+        {
+          "method": "AdmittedBlendsMaskOpacityReopenAndLosslessParity",
+          "outcome": "Passed"
+        }
+      ]
+    },
+    {
+      "exitCode": 0,
+      "guardHit": false,
+      "peakPrivate": 67264512,
+      "peakWorkingSet": 153186304,
+      "samples": 129,
+      "group": "cms",
+      "phase": "reopen",
+      "trxSha256": "3cc33289d99015279e27b81acdecd85c41a3fa656cdece3b048c3f8ad733b9a5",
+      "results": [
+        {
+          "method": "ManagedFilmPersistentSampleReopensInIndependentTestProcess",
+          "outcome": "Passed"
+        }
+      ]
+    },
+    {
+      "exitCode": 0,
+      "guardHit": false,
+      "peakPrivate": 164818944,
+      "peakWorkingSet": 246378496,
+      "samples": 271,
+      "group": "profile",
+      "phase": "roundtrip",
+      "trxSha256": "9caf3cebf3b46a70064cb64f041688b19d8c447211dd7e6c39dbc099daa642b0",
+      "results": [
+        {
+          "method": "ExplicitMonitorTransformChangesOnlyPresentationAndNeverExportRecipe",
+          "outcome": "Passed"
+        },
+        {
+          "method": "RgbCmsEmbeddedImportEditDisplayOutputProfileAndIndependentWicReadback",
+          "outcome": "Passed"
+        },
+        {
+          "method": "JpegIccActualCodesProfileAndMonitorAssociationEvidence",
+          "outcome": "Passed"
+        },
+        {
+          "method": "ExplicitMissingProfileAlphaPolicyAndMonitorExportSeparationAreTraced",
+          "outcome": "Passed"
+        },
+        {
+          "method": "ProfileContentIdentityAssignConvertAndCorruptionPolicies",
+          "outcome": "Passed"
+        },
+        {
+          "method": "ChangedSourceOrUnapprovedAssignmentCannotCreateAColorSibling",
+          "outcome": "Passed"
+        },
+        {
+          "method": "NewBlendModePreviewMaskSaveReopenLosslessOutputAgrees",
+          "outcome": "Passed"
+        },
+        {
+          "method": "CmsEngineRetiresOnlyAfterInFlightTransformLease",
+          "outcome": "Passed"
+        },
+        {
+          "method": "ColorStateAndProfilesRoundtripWithoutMigratingLegacyOrChangingAssignedCodes",
+          "outcome": "Passed"
+        },
+        {
+          "method": "PendingProfileImportCannotPublishToAnotherPhotoOrAlterPv8",
+          "outcome": "Passed"
+        },
+        {
+          "method": "ExplicitPhotoVariantRejectsAlphaAndRetainsSource",
+          "outcome": "Passed"
+        }
+      ]
+    }
+  ],
+  "notSupplied": [
+    "NaturalDerivativeJpegAndExportTimingRetainsIndependentSamples",
+    "ActualManagedUserExportCommandTotalsAndEncodedToolGamutBoundaries"
+  ],
+  "sourceCommit": "53116ee796790196144caf9aaa2bf6d52457c623"
+}

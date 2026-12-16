@@ -1,0 +1,504 @@
+{
+  "sourceCommit": "53116ee796790196144caf9aaa2bf6d52457c623",
+  "components": {
+    "RAWSelectionAssistant.Core.dll": "42f162b39b2fbba8e5754eaca22b36a00e29d623b8717f1cc337cde228c6485f",
+    "Microsoft.Data.Sqlite.dll": "1078d41c6c0f2cee48a8b706e3a54ce145705993f19f703d2b3bdf2abcc59088",
+    "SQLitePCLRaw.core.dll": "af340ac9eb9195795660d7fc1114f486b6ab63998f33176e2f24c8e0acb9aa84",
+    "SQLitePCLRaw.batteries_v2.dll": "815ce410c9eab531dd219318e3ba16c5e38e83d361cfbbdbb4bbca222c497b0b",
+    "SQLitePCLRaw.provider.e_sqlite3.dll": "eb6696e55882c3000333146b1cd4970439601e11fdedae941105ca921f615bd6",
+    "e_sqlite3.dll": "b7385d722c83fb52142a00477a726723745916d22a555711ee89834c1111fb2e",
+    "MetadataExtractor.dll": "2d4d43f4f10b0655fafc3a145dbd4dcc79d81459335bb4d8a324ce2aed2f9ec8",
+    "XmpCore.dll": "e88feb22528a78b294b6cfd9390b8ce8a5b27db025ff976799df2322bde51b58"
+  },
+  "driverSha256": "8785E6F8A90B089F5F91DEE6015C937409D49D779FB2AFA8F8BDE7906080D2AC",
+  "fixtureSha256": "FE641344F96C068A810D951E12960E42F0E5E9C2DA8D0C3EC61045A73C8F95EF",
+  "guard": {
+    "limitBytes": 2147483648,
+    "samples": 1990,
+    "stopped": false,
+    "reason": null,
+    "exitCode": 0,
+    "seconds": 126.81299999999464,
+    "privatePeakBytes": 114315264,
+    "workingSetPeakBytes": 163581952,
+    "observedOwnedProcesses": 1,
+    "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+  },
+  "wrapperExitCode": 1,
+  "wrapperFailure": "psutil.NoSuchProcess after owned study exit, before observer finished",
+  "rawResultSha256": "db6c1a6ebbb78edda394b3e2a2b1285b54951ae6818ef79c2254ed03107db019",
+  "databaseIntegrityCount": 8,
+  "scope": "Actual packaged Core and SQLite services, own isolated copied camera files and hard-linked repeated entries. No UI, image decode, export or physical scroll.",
+  "rows": [
+    {
+      "size": 100,
+      "libraryImportedFiles": 100,
+      "excludedParserFiles": 0,
+      "logicalBytes": 1591368266,
+      "firstAndWarmScans": {
+        "samplesMs": [
+          51.715,
+          20.6632,
+          16.1489
+        ],
+        "p50Ms": 20.6632,
+        "p95Ms": 51.715,
+        "cpuMs": 93.75,
+        "allocatedBytes": 1472192
+      },
+      "openProjectAndIndex": {
+        "samplesMs": [
+          14.3814,
+          1.2265,
+          1.057,
+          1.049,
+          1.0208,
+          1.0202,
+          1.0332
+        ],
+        "p50Ms": 1.049,
+        "p95Ms": 14.3814,
+        "cpuMs": 31.25,
+        "allocatedBytes": 844600
+      },
+      "libraryFirstImport": {
+        "samplesMs": [
+          1300.7625
+        ],
+        "p50Ms": 1300.7625,
+        "p95Ms": 1300.7625,
+        "cpuMs": 2000,
+        "allocatedBytes": 107981184
+      },
+      "libraryDuplicateImport": {
+        "samplesMs": [
+          71.761,
+          66.9415
+        ],
+        "p50Ms": 71.761,
+        "p95Ms": 71.761,
+        "cpuMs": 140.625,
+        "allocatedBytes": 1846192
+      },
+      "hashDedupCheck": {
+        "count": 100,
+        "ImportedCount": 0,
+        "SkippedCount": 100
+      },
+      "rating": {
+        "samplesMs": [
+          1.9492,
+          0.7814,
+          0.7431,
+          0.7451,
+          0.7379,
+          0.7245,
+          0.7272
+        ],
+        "p50Ms": 0.7431,
+        "p95Ms": 1.9492,
+        "cpuMs": 15.625,
+        "allocatedBytes": 401800
+      },
+      "color": {
+        "samplesMs": [
+          20.4299,
+          1.0259,
+          0.9105,
+          0.8588,
+          0.8571,
+          0.832,
+          0.8426
+        ],
+        "p50Ms": 0.8588,
+        "p95Ms": 20.4299,
+        "cpuMs": 31.25,
+        "allocatedBytes": 473880
+      },
+      "search": {
+        "samplesMs": [
+          2.2008,
+          1.4927,
+          1.4668,
+          1.4738,
+          1.4809,
+          1.4748,
+          1.4721
+        ],
+        "p50Ms": 1.4748,
+        "p95Ms": 2.2008,
+        "cpuMs": 0,
+        "allocatedBytes": 754400
+      },
+      "allMetadataPages": {
+        "samplesMs": [
+          2.2057
+        ],
+        "p50Ms": 2.2057,
+        "p95Ms": 2.2057,
+        "cpuMs": 0,
+        "allocatedBytes": 114800
+      },
+      "sourceFiles": 100,
+      "uniqueByteContents": 100,
+      "libraryUniqueByteContents": 100,
+      "repeatEntries": 0,
+      "cancelled": true,
+      "cancelMs": 0.1386,
+      "metadataWarnings": 0
+    },
+    {
+      "size": 500,
+      "libraryImportedFiles": 500,
+      "excludedParserFiles": 0,
+      "logicalBytes": 7956841330,
+      "firstAndWarmScans": {
+        "samplesMs": [
+          105.5301,
+          81.4946,
+          73.4525
+        ],
+        "p50Ms": 81.4946,
+        "p95Ms": 105.5301,
+        "cpuMs": 390.625,
+        "allocatedBytes": 6834968
+      },
+      "openProjectAndIndex": {
+        "samplesMs": [
+          3.5543,
+          2.8603,
+          2.8205,
+          2.6778,
+          2.6526,
+          2.6586,
+          2.7766
+        ],
+        "p50Ms": 2.7766,
+        "p95Ms": 3.5543,
+        "cpuMs": 15.625,
+        "allocatedBytes": 3705416
+      },
+      "libraryFirstImport": {
+        "samplesMs": [
+          6299.4916
+        ],
+        "p50Ms": 6299.4916,
+        "p95Ms": 6299.4916,
+        "cpuMs": 7296.875,
+        "allocatedBytes": 539683416
+      },
+      "libraryDuplicateImport": {
+        "samplesMs": [
+          385.5529,
+          396.486
+        ],
+        "p50Ms": 396.486,
+        "p95Ms": 396.486,
+        "cpuMs": 796.875,
+        "allocatedBytes": 9194680
+      },
+      "hashDedupCheck": {
+        "count": 100,
+        "ImportedCount": 0,
+        "SkippedCount": 100
+      },
+      "rating": {
+        "samplesMs": [
+          1.1934,
+          1.007,
+          1.0287,
+          0.9936,
+          0.9908,
+          1.0163,
+          1.0343
+        ],
+        "p50Ms": 1.0163,
+        "p95Ms": 1.1934,
+        "cpuMs": 31.25,
+        "allocatedBytes": 754400
+      },
+      "color": {
+        "samplesMs": [
+          42.2046,
+          1.7104,
+          1.3975,
+          1.3662,
+          1.4197,
+          1.345,
+          1.2975
+        ],
+        "p50Ms": 1.3975,
+        "p95Ms": 42.2046,
+        "cpuMs": 46.875,
+        "allocatedBytes": 1147960
+      },
+      "search": {
+        "samplesMs": [
+          1.4421,
+          1.3113,
+          1.3103,
+          5.1716,
+          1.6828,
+          1.8556,
+          1.3548
+        ],
+        "p50Ms": 1.4421,
+        "p95Ms": 5.1716,
+        "cpuMs": 15.625,
+        "allocatedBytes": 802376
+      },
+      "allMetadataPages": {
+        "samplesMs": [
+          5.4556
+        ],
+        "p50Ms": 5.4556,
+        "p95Ms": 5.4556,
+        "cpuMs": 0,
+        "allocatedBytes": 598048
+      },
+      "sourceFiles": 500,
+      "uniqueByteContents": 100,
+      "libraryUniqueByteContents": 100,
+      "repeatEntries": 400,
+      "cancelled": true,
+      "cancelMs": 0.0433,
+      "metadataWarnings": 0
+    },
+    {
+      "size": 1000,
+      "libraryImportedFiles": 1000,
+      "excludedParserFiles": 0,
+      "logicalBytes": 15913682660,
+      "firstAndWarmScans": {
+        "samplesMs": [
+          205.2565,
+          172.6228,
+          151.8757
+        ],
+        "p50Ms": 172.6228,
+        "p95Ms": 205.2565,
+        "cpuMs": 765.625,
+        "allocatedBytes": 13627984
+      },
+      "openProjectAndIndex": {
+        "samplesMs": [
+          7.073,
+          4.0191,
+          24.3008,
+          4.1099,
+          3.9275,
+          3.8681,
+          4.3862
+        ],
+        "p50Ms": 4.1099,
+        "p95Ms": 24.3008,
+        "cpuMs": 125,
+        "allocatedBytes": 7304376
+      },
+      "libraryFirstImport": {
+        "samplesMs": [
+          12980.8999
+        ],
+        "p50Ms": 12980.8999,
+        "p95Ms": 12980.8999,
+        "cpuMs": 16296.875,
+        "allocatedBytes": 1079368536
+      },
+      "libraryDuplicateImport": {
+        "samplesMs": [
+          799.5181,
+          835.5011
+        ],
+        "p50Ms": 835.5011,
+        "p95Ms": 835.5011,
+        "cpuMs": 1609.375,
+        "allocatedBytes": 18383256
+      },
+      "hashDedupCheck": {
+        "count": 100,
+        "ImportedCount": 0,
+        "SkippedCount": 100
+      },
+      "rating": {
+        "samplesMs": [
+          1.1886,
+          1.0865,
+          1.0127,
+          0.9666,
+          0.9233,
+          0.9145,
+          0.9337
+        ],
+        "p50Ms": 0.9666,
+        "p95Ms": 1.1886,
+        "cpuMs": 31.25,
+        "allocatedBytes": 762600
+      },
+      "color": {
+        "samplesMs": [
+          1.7484,
+          1.5139,
+          1.4811,
+          1.5082,
+          1.4879,
+          1.5474,
+          1.7038
+        ],
+        "p50Ms": 1.5139,
+        "p95Ms": 1.7484,
+        "cpuMs": 0,
+        "allocatedBytes": 844424
+      },
+      "search": {
+        "samplesMs": [
+          1.6464,
+          1.6615,
+          1.5076,
+          1.438,
+          1.3737,
+          1.3104,
+          1.2618
+        ],
+        "p50Ms": 1.438,
+        "p95Ms": 1.6615,
+        "cpuMs": 46.875,
+        "allocatedBytes": 794608
+      },
+      "allMetadataPages": {
+        "samplesMs": [
+          10.7943
+        ],
+        "p50Ms": 10.7943,
+        "p95Ms": 10.7943,
+        "cpuMs": 62.5,
+        "allocatedBytes": 1194016
+      },
+      "sourceFiles": 1000,
+      "uniqueByteContents": 100,
+      "libraryUniqueByteContents": 100,
+      "repeatEntries": 900,
+      "cancelled": true,
+      "cancelMs": 0.0349,
+      "metadataWarnings": 0
+    },
+    {
+      "size": 5000,
+      "libraryImportedFiles": 5000,
+      "excludedParserFiles": 0,
+      "logicalBytes": 79568413300,
+      "firstAndWarmScans": {
+        "samplesMs": [
+          949.6646,
+          855.0265,
+          719.2671
+        ],
+        "p50Ms": 855.0265,
+        "p95Ms": 949.6646,
+        "cpuMs": 2531.25,
+        "allocatedBytes": 68314424
+      },
+      "openProjectAndIndex": {
+        "samplesMs": [
+          64.5435,
+          38.7627,
+          25.9613,
+          25.9416,
+          28.2683,
+          27.9165,
+          25.4252
+        ],
+        "p50Ms": 27.9165,
+        "p95Ms": 64.5435,
+        "cpuMs": 250,
+        "allocatedBytes": 36802920
+      },
+      "libraryFirstImport": {
+        "samplesMs": [
+          66848.4858
+        ],
+        "p50Ms": 66848.4858,
+        "p95Ms": 66848.4858,
+        "cpuMs": 86000,
+        "allocatedBytes": 5397007728
+      },
+      "libraryDuplicateImport": {
+        "samplesMs": [
+          4210.2929,
+          4268.6579
+        ],
+        "p50Ms": 4268.6579,
+        "p95Ms": 4268.6579,
+        "cpuMs": 10656.25,
+        "allocatedBytes": 92061352
+      },
+      "hashDedupCheck": {
+        "count": 100,
+        "ImportedCount": 0,
+        "SkippedCount": 100
+      },
+      "rating": {
+        "samplesMs": [
+          4.5023,
+          1.2669,
+          1.207,
+          1.1474,
+          1.1534,
+          1.1527,
+          1.1958
+        ],
+        "p50Ms": 1.1958,
+        "p95Ms": 4.5023,
+        "cpuMs": 0,
+        "allocatedBytes": 754400
+      },
+      "color": {
+        "samplesMs": [
+          4.2089,
+          4.1917,
+          4.1502,
+          3.7979,
+          3.4908,
+          3.6219,
+          3.8593
+        ],
+        "p50Ms": 3.8593,
+        "p95Ms": 4.2089,
+        "cpuMs": 31.25,
+        "allocatedBytes": 843600
+      },
+      "search": {
+        "samplesMs": [
+          11.8495,
+          16.9397,
+          13.0361,
+          13.3063,
+          13.1,
+          13.0797,
+          12.9076
+        ],
+        "p50Ms": 13.0797,
+        "p95Ms": 16.9397,
+        "cpuMs": 93.75,
+        "allocatedBytes": 807720
+      },
+      "allMetadataPages": {
+        "samplesMs": [
+          93.0305
+        ],
+        "p50Ms": 93.0305,
+        "p95Ms": 93.0305,
+        "cpuMs": 93.75,
+        "allocatedBytes": 5947608
+      },
+      "sourceFiles": 5000,
+      "uniqueByteContents": 100,
+      "libraryUniqueByteContents": 100,
+      "repeatEntries": 4900,
+      "cancelled": true,
+      "cancelMs": 0.0506,
+      "metadataWarnings": 0
+    }
+  ],
+  "inputCount": 100,
+  "syntheticOrientations": 8
+}

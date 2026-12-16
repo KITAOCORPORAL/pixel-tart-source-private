@@ -1,6 +1,6 @@
 # 摄影项目与交付链路
 
-**PARTIAL** · `8bc42f8587f52e8362aedb66e17e015678868252`。以《PSYLOS1 秋冬服装型录》为一个全新隔离项目。使用正式组件、文件系统通知、磁盘 SQLite、桌面选片逻辑及本地 HTTP 服务，分进程执行。收片到客户、客户到暗室之间使用测试清单和项目副本交接。没有从正式快捷方式连续点完每个菜单，也没有连接相机、真实客户、外部邮箱或 Eagle 主库。
+**PARTIAL** · 两个独立候选各用一套全新的项目和数据库。以《PSYLOS1 秋冬服装型录》为一个全新隔离项目。使用正式组件、文件系统通知、磁盘 SQLite、桌面选片逻辑及本地 HTTP 服务，分进程执行。收片到客户、客户到暗室之间使用测试清单和项目副本交接。没有从正式快捷方式连续点完每个菜单，也没有连接相机、真实客户、外部邮箱或 Eagle 主库。
 
 ## 本轮实际改变
 
@@ -8,7 +8,7 @@
 - 延用项目、客户快照和导出关系。素材库用项目、库和资产身份加源摘要。归片物理索引只有项目和文件证据，不能假装拥有图库身份。跨项目、内容变化和送选被筛选隐藏时，保留显式检查。返回入口只覆盖已接入批次，未建立全软件多级返回历史。
 - 日历、策划、联机监看、客户确认、通知、工具箱等表内不少能力是既有功能复验。本轮未重写微信客户端、Eagle 接口、收支、统一文件夹选择器或通知中心，未改变数据库结构。
 
-## 同一项目回放
+## 第一候选 8bc42f85 同一项目回放
 
 [分阶段回执](evidence/workflow/project.json) · [四库只读核对](evidence/workflow/databases.json) · [成片解码、清单和草稿](evidence/workflow/decoded.json)。使用隔离测试身份，项目 `ee2f9de3-8656-4963-958f-9cac7688e4c6`，图库 `d4abb861-ad42-4447-afbf-6c3ff178047e`。两个收片会话和一次日历档期都指向同一项目。未上传测试照片、清单中的本机路径或数据库。
 
@@ -26,7 +26,7 @@
 
 **压缩核对口径。** 初次附加检查误将 `OperationItems.OptionalSourceHash` 当成压缩前 JPEG 的摘要。实查 Copy 这一步负责发布已经编码的暂存文件，20 个源、目标、检查点与压缩文件摘要逐项相符。已改为分别核验 40 份成片、20 份压缩发布和交付任务。不能单靠这个复制字段逆推出每张压缩图的原片，需连同选择集合和导出收据查看。四库 `integrity_check` 均为 ok，外键违规 0，核对前后数据库文件摘要一致。
 
-## 同包服务和中断恢复
+## 第一候选同包服务和中断恢复
 
 - [额外服务复验](evidence/workflow/packaged-service.json)单独用解包后的 `PixelTart.SelectionApi.Server.exe`，同一项目、不同新相册，服务 EXE 摘要与包清单匹配。20→19、3 条评论、2 次确认、通知去重和 20 份复制再次通过。没有把第二个相册合入首轮计数。小程序逻辑 5/5 见[编译与 Node](evidence/workflow/build.json)，微信开发者工具、真机、合法域名与上线均未验。
 - [发布包异常退出](evidence/workflow/recovery.json) 8/8 PASS。逐一校验发布包的 Core 和 SQLite 组件。复制前、途中、临时完成、校验完成、发布后、日志写入后、完成登记后、恢复中再退出。每例 3 个目标文件、3 条完成记录，8 项安全断言均通过，最后一例重试 2 次。受控助手进程自行退出，没有终止用户进程或制造物理断电。复用 RC8 脚本的 scope 字符串含历史版次，公开摘要已按实测的组件和提交改正说明，私有原始结果未改。
@@ -36,3 +36,12 @@
 ## 复验入口
 
 在冻结提交用 Release 编译到独立目录。用 [replay-project.ps1](../rc8-workflow/evidence/replay-project.ps1) 指定全新的 `Root`、`Artifacts`、获准的 `RawA`、`RawB` 及 `SourceCommit`。对结果依次运行 [文件核对](../rc8-workflow/evidence/tests/verify-project.py) 和 [四库核对](evidence/workflow/verify-databases.py)。另用 [run-http.ps1](../rc8-workflow/evidence/client/run-http.ps1) 绑定已验包 `Release` 和上述清单，在全新目录复验服务。用 [run-release.ps1](../rc8-workflow/evidence/recovery/run-release.ps1) 对同包 Core 独立自退。各入口均配合[2 GiB 监测](evidence/tests/guard82.py)及独立非输入桌面。不得把生产项目或主库作为测试根。
+
+## 第二候选 53116ee7 独立回放
+
+[回放](evidence/workflow/release02/project.json) · [四库核查](evidence/workflow/release02/databases.json) · [交付解码](evidence/workflow/release02/decoded.json) · [自包含选片服务](evidence/workflow/release02/packaged-service.json) · [资源](evidence/workflow/release02/guards.json)。项目 `dcc09e06-4f62-4aa1-82a1-78929bb07549`，图库 `b3743461-73c6-4344-9686-6534c4630854`，均与第一轮分开。使用同版 Release 解决方案中的正式组件，另验包内服务 EXE 及归片 Core。二者编译配置不同，分别绑定，不混用程序集摘要。
+
+- 1 个日历拍摄、5 造型、10 分镜，2 个监看会话。合计 104 条全部归档并确认，102 个不同文件内容，4 对互指候选。两次来源摘要未变，重复补扫没有新增。保留到达证据及人工确认步骤，未使用实体相机。
+- 100 张 JPEG，20 张首轮已选，3 条备注，再提交 19 张。2 次确认，重复同步同一结果为 1 条通知。另建相册实测同包服务，重提、归片及同名保护再次通过。两次归片均查原片完好、逻辑集合唯一、已有他人文件不变、离线拒绝。未将同名 JPEG 推断为可靠 RAW 身份。
+- 重开核对两版本和原件，20 个源身份、40 个导出身份，20 JPEG、20 TIFF16 和 20 个压缩 JPEG 全部解码且有 ICC。ZIP 207,277 字节，草稿无收件人、附件一致、未发送。4 库完整性和外键检查通过，核验前后数据库摘要不变，20 个压缩发布摘要匹配。约 159 秒，单进程工作集峰约 214 MiB。
+- [8 个中断场景](evidence/workflow/release02/recovery.json)全部通过，含发布后补记录及恢复中再次退出。与首轮相同的[26 条身份与恢复断言](evidence/workflow/release02/identity.json)均通过。模拟磁盘满、文件替换和真实断电需要分开理解，此处没有做物理断电。小程序逻辑 5/5，见[构建](evidence/workflow/release02/build.json)。
