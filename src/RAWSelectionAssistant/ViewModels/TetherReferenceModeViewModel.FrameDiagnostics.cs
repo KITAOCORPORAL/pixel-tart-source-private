@@ -14,7 +14,7 @@ public sealed partial class TetherReferenceModeViewModel
     // Weak keys do not retain retired frames and normal editing never hashes a recipe.
     public sealed record PreviewFrameEvidence(long Publication, long RenderRevision, long InputRevision,
         long LatestInputAtPublication, Guid? AssetId, string RecipeSha256, bool Interactive,
-        long RenderStartedTicks, long PublishedTicks, long Frequency, bool CacheHit);
+        long RenderStartedTicks, long PublishedTicks, long Frequency, bool CacheHit, string Pipeline);
     private readonly ConditionalWeakTable<BitmapSource, PreviewFrameEvidence> _previewFrameEvidence = new();
     private long _previewPublication;
     private static bool PreviewEvidenceEnabled =>
@@ -22,14 +22,16 @@ public sealed partial class TetherReferenceModeViewModel
         Environment.GetEnvironmentVariable("GUANGJING_PREVIEW_TRACE") is { Length: > 0 };
     public PreviewFrameEvidence? FrameEvidenceFor(BitmapSource image) =>
         _previewFrameEvidence.TryGetValue(image, out var evidence) ? evidence : null;
-    private void RecordPreviewPublication(BitmapSource image, ColorAdjustmentStack stack,
-        long renderRevision, long inputRevision, Guid? asset, bool interactive, long started, bool cacheHit)
+    internal void RecordIndependentPreviewPublication(BitmapSource image, object definition, long revision, long latestRevision, Guid? target, bool interactive, long started)
+        => RecordPreviewPublication(image, definition, revision, revision, target, interactive, started, false, latestRevision, "IndependentRaw");
+    private void RecordPreviewPublication(BitmapSource image, object stack,
+        long renderRevision, long inputRevision, Guid? asset, bool interactive, long started, bool cacheHit, long? latestInput = null, string pipeline = "Editor")
     {
         if (!PreviewEvidenceEnabled) return;
         var hash = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(JsonSerializer.Serialize(stack))));
         var evidence = new PreviewFrameEvidence(++_previewPublication, renderRevision, inputRevision,
-            Volatile.Read(ref _scheduledEditRevision), asset, hash, interactive, started,
-            Stopwatch.GetTimestamp(), Stopwatch.Frequency, cacheHit);
+            latestInput ?? Volatile.Read(ref _scheduledEditRevision), asset, hash, interactive, started,
+            Stopwatch.GetTimestamp(), Stopwatch.Frequency, cacheHit, pipeline);
         _previewFrameEvidence.Remove(image);
         _previewFrameEvidence.Add(image, evidence);
         StudioPreviewDiagnostics.Mark($"FramePublished:{evidence.Publication}:{renderRevision}:{inputRevision}:{evidence.LatestInputAtPublication}:{hash}:{(interactive ? "proxy" : "fine")}");

@@ -22,5 +22,18 @@ public sealed class Rc82FrameEvidenceTests
             e.SetToolParameter(parameter,20);await Settle(e);var reused=e.FrameEvidenceFor(e.MatchedImage!);Assert.IsNotNull(reused);Assert.IsTrue(reused.CacheHit);Assert.AreEqual(first.RecipeSha256,reused.RecipeSha256);Assert.IsGreaterThan(second.Publication,reused.Publication);Assert.IsTrue(reused.PublishedTicks>=reused.RenderStartedTicks);
         }finally{Environment.SetEnvironmentVariable("GUANGJING_PREVIEW_TRACE",priorTrace);Environment.SetEnvironmentVariable("PIXEL_TART_ISOLATED_RUNTIME",priorIsolated);}
     });
+    [TestMethod] public async Task AuthorizedRawHighlightProbeCoverageDiagnosis()
+    {
+        var path=Environment.GetEnvironmentVariable("KITAO_RC82_HIGHLIGHT_SOURCE");var output=Environment.GetEnvironmentVariable("KITAO_RC82_HIGHLIGHT_OUTPUT");
+        if(string.IsNullOrEmpty(path)||string.IsNullOrEmpty(output)){Assert.Inconclusive("Explicit authorized RAW copy and isolated result required");return;}
+        var pipeline=new RawMatchTiff16ProductPipeline(new RAWSelectionAssistant.Core.Services.RawToJpeg.LibRawDecoder());using var master=await pipeline.DecodeMasterAsync(path);using var proxy=pipeline.PreviewMaster(master,800);var reports=new List<object>();byte[]? prior=null;
+        foreach(var value in new[]{0d,10,30,50,70})
+        {
+            var stack=new ColorAdjustmentStack([new(Guid.Parse("772ea650-2e5e-4003-b4fc-00377027bb6a"),ColorStudioNodeType.BasicTone,"Highlight",NumericParameters:new Dictionary<string,double>{{"highlights",value}})],ProcessingVersion:2);
+            var watch=System.Diagnostics.Stopwatch.StartNew();var result=pipeline.Render(proxy,null,stack);using var rendered=result.ProcessingPixels;var rgb=result.Pixels.Rgb24.ToArray();int[][] points=[[20,22],[38,40],[47,54],[63,68],[78,81]];var probes=points.SelectMany(p=>rgb.AsSpan(((result.Pixels.Height*p[1]/100)*result.Pixels.Width+result.Pixels.Width*p[0]/100)*3,3).ToArray()).ToArray();
+            reports.Add(new{value,elapsedMs=watch.Elapsed.TotalMilliseconds,width=result.Pixels.Width,height=result.Pixels.Height,hash=Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(rgb)),legacy15Channels=probes.Select(b=>(int)b).ToArray(),changedChannelsFromPrior=prior is null?0:rgb.Zip(prior,(a,b)=>a!=b?1:0).Sum()});prior=rgb;
+        }
+        await File.WriteAllTextAsync(output,System.Text.Json.JsonSerializer.Serialize(new{scope="Product CPU render of explicit authorized RAW copy; offscreen, no UI latency claim",rows=reports},new System.Text.Json.JsonSerializerOptions{WriteIndented=true}));Assert.AreEqual(5,reports.Count);
+    }
     private static async Task Settle(TetherReferenceModeViewModel e){var until=DateTime.UtcNow.AddSeconds(15);do{await Task.Delay(20);}while(!e.IsSettled&&DateTime.UtcNow<until);Assert.IsTrue(e.IsSettled);Assert.IsNotNull(e.MatchedImage);}
 }
