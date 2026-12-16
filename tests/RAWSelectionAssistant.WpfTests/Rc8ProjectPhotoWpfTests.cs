@@ -43,7 +43,12 @@ public sealed class Rc8ProjectPhotoWpfTests
                 await vm.SaveEditVersionsAsync();
                 Assert.Throws<InvalidOperationException>(()=>vm.CheckProjectContext(Guid.NewGuid()));
                 var subset=batch with { Photos=[batch.Photos[2]],CurrentAssetId=selected[2].AssetId };
+                vm.MinimumRating=5; vm.ColorLabelFilter="青"; vm.FilterScope="Png";
                 await vm.OpenProjectPhotosAsync(subset,()=>true);
+                Assert.AreEqual(5,vm.MinimumRating); Assert.AreEqual("青",vm.ColorLabelFilter); Assert.AreEqual("Png",vm.FilterScope);
+                Assert.HasCount(0,vm.VisibleTargets); Assert.AreEqual(1,vm.HiddenSelectedTargetCount);
+                Assert.AreEqual(selected[2].AssetId,vm.ActiveTarget?.AssetId);
+                vm.ClearFilmstripFiltersCommand.Execute(null);
                 Assert.AreEqual(selected[2].AssetId,vm.SelectedTargets.Single().AssetId);Assert.HasCount(3,vm.Targets);
                 await vm.ProjectThumbnailWork;await vm.FlushMetadataAsync();
             }

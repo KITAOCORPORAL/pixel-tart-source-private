@@ -161,7 +161,11 @@ public sealed partial class ReferenceColorWorkspaceViewModel
             token.ThrowIfCancellationRequested();
 
             if (!await ValidateTargetIdentityAsync(target, token)) { target.Status = ReferenceTargetStatus.Failed; missing++; continue; }
-            if(staged is null && target.Id!=document.ActiveTargetId)await LoadThumbnailAsync(target, token);
+            if(staged is null && target.Id!=document.ActiveTargetId)
+            {
+                if (RawMatchTiff16ProductPipeline.IsRaw(target.Path)) await LoadProjectRawThumbnailAsync(target, token);
+                else await LoadThumbnailAsync(target, token);
+            }
         }
         await FlushMetadataAsync();token.ThrowIfCancellationRequested();
         if(restored.Any(t=>t.Status==ReferenceTargetStatus.Failed))throw new InvalidDataException("项目照片准备或激活失败，旧工作区保持。");

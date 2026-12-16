@@ -39,7 +39,8 @@ public sealed record AssetPreviewRequest(
     string? ContentHash = null,
     DateTimeOffset? SourceModifiedUtc = null,
     string? CacheDirectory = null,
-    string? Orientation = null);
+    string? Orientation = null,
+    bool EmbeddedRawOnly = false);
 
 public sealed record AssetPreviewResult(
     AssetThumbnailState State,
@@ -64,7 +65,8 @@ public sealed record AssetThumbnailRequest(
     string? ContentHash = null,
     DateTimeOffset? SourceModifiedUtc = null,
     string? CacheDirectory = null,
-    string? Orientation = null);
+    string? Orientation = null,
+    bool EmbeddedRawOnly = false);
 
 public sealed record AssetThumbnailResult(
     AssetThumbnailState State,
@@ -86,6 +88,7 @@ public interface IAssetThumbnailProvider
 /// </summary>
 public sealed class WpfAssetThumbnailProvider : IAssetPreviewProvider, IAssetThumbnailProvider
 {
+    public static WpfAssetThumbnailProvider Shared { get; } = new();
     public const long DefaultMemoryBudgetBytes = 64L * 1024 * 1024;
     public const long DefaultDiskBudgetBytes = 512L * 1024 * 1024;
 
@@ -126,7 +129,7 @@ public sealed class WpfAssetThumbnailProvider : IAssetPreviewProvider, IAssetThu
             request.ContentHash,
             request.SourceModifiedUtc,
             request.CacheDirectory,
-            request.Orientation), cancellationToken).ConfigureAwait(false);
+            request.Orientation, request.EmbeddedRawOnly), cancellationToken).ConfigureAwait(false);
         return new(result.State, result.Bitmap, result.PlaceholderMessage);
     }
 
@@ -170,6 +173,10 @@ public sealed class WpfAssetThumbnailProvider : IAssetPreviewProvider, IAssetThu
 
         var bitmap = request.Purpose == AssetPreviewPurpose.GalleryThumbnail
             ? RawCameraPreview.Load(path, width, cancellationToken) : null;
+        if (bitmap is null && request.EmbeddedRawOnly &&
+            RAWSelectionAssistant.Core.Services.RawToJpeg.RawFileInspection.SupportsExtension(path))
+            return new(AssetThumbnailState.Missing, request.Purpose, request.Quality,
+                PlaceholderMessage: "RAW 无可用内嵌 JPEG；后台未展开全幅原片。");
         bitmap ??= Decode(path, width, cancellationToken);
         if (request.Purpose != AssetPreviewPurpose.Original) WriteDisk(cacheDirectory, key, bitmap);
         return new(AssetThumbnailState.Available, request.Purpose, request.Quality, AddCache(key, bitmap));
@@ -194,7 +201,7 @@ public sealed class WpfAssetThumbnailProvider : IAssetPreviewProvider, IAssetThu
         var durableIdentity = !string.IsNullOrWhiteSpace(request.ContentHash) ? $"{request.AssetId:D}|{request.ContentHash}" : path;
         var revision = request.Purpose == AssetPreviewPurpose.GalleryThumbnail && path is not null &&
             RAWSelectionAssistant.Core.Services.RawToJpeg.RawFileInspection.SupportsExtension(path) ? "camera-thumbnail-v2" : "preview-v1";
-        var text = $"{durableIdentity}|{length}|{modified}|{request.Purpose}|{request.Quality}|{width}|{request.Orientation}|{revision}";
+        var text = $"{durableIdentity}|{length}|{modified}|{request.Purpose}|{request.Quality}|{width}|{request.Orientation}|{revision}|{request.EmbeddedRawOnly}";
         return Convert.ToHexString(SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(text)));
     }
 

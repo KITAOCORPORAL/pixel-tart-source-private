@@ -7,6 +7,16 @@ namespace RAWSelectionAssistant.ViewModels;
 
 public sealed partial class MainViewModel
 {
+    private (string Surface, Guid? Project)? _studioReturn;
+    internal bool CanReturnFromStudio => _studioReturn is not null;
+    internal void ReturnFromStudio()
+    {
+        if (_studioReturn is not { } target) { NavigateToSurface("Workbench"); return; }
+        if (target.Project != ReferenceColorPage.WorkflowProjectId)
+        { _dialogService.ShowInfo("暗室项目已改变，请使用模块导航选择目的位置。"); return; }
+        NavigateToSurface(target.Surface);
+    }
+
     private async Task OpenCustomerPhotosAsync(SelectionOrganizePreview preview, bool compress, Func<bool> current)
     {
         bool Valid()=>current() && IsOnlineSelectionPage && !IsBusy;
@@ -31,6 +41,7 @@ public sealed partial class MainViewModel
                 targets.Count(t=>t.HasConfirmedCustomerVersion)!=frozen.Count || targets.Where(t=>t.HasConfirmedCustomerVersion).Any(t=>
                     !frozen.TryGetValue(t.Id,out var binding) || binding is null || System.Text.Json.JsonSerializer.Serialize(binding)!=System.Text.Json.JsonSerializer.Serialize(t.ConfirmedCustomerVersion)))
                 throw new InvalidOperationException("已同步的客户版本不一致，请重新同步后打开。");
+            _studioReturn=(CurrentPage,preview.ProjectId);
             NavigateToSurface("ReferenceColor");await studio.SelectConfirmedPhotosAsync();return;
         }
         var path=Settings.AssetLibraryPortable.CurrentContainerPath;
@@ -81,8 +92,10 @@ public sealed partial class MainViewModel
         if (!Valid()) return;
         await studio.OpenProjectPhotosAsync(batch,Valid);
         if (!Valid() || batch.ProjectId!=studio.WorkflowProjectId) return;
+        _studioReturn=(CurrentPage,batch.ProjectId);
         NavigateToSurface("ReferenceColor");
         if (action!="ClientSelection") return;
+        if (studio.HiddenSelectedTargetCount > 0) throw new InvalidOperationException("暗室筛选隐藏了部分本次照片。请清除筛选并核对所选照片后发送客户选片。");
         if (!studio.PrepareOnlineSelectionCommand.CanExecute(null)) throw new InvalidOperationException("暗室正在准备照片，请稍后点击发送客户选片。");
         await studio.PrepareOnlineSelectionCommand.ExecuteAsync(null);
     }

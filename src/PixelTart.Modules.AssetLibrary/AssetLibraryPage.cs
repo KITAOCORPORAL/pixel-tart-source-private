@@ -114,7 +114,39 @@ public partial class AssetLibraryPage : UserControl, IAsyncDisposable
         TextCompositionManager.AddPreviewTextInputUpdateHandler(AssetLibrarySearchBox, AssetLibrarySearchBox_CompositionUpdated);
         TextCompositionManager.AddTextInputHandler(AssetLibrarySearchBox, AssetLibrarySearchBox_TextInputCompleted);
         DataContext = _viewModel;
+        IsVisibleChanged += PreserveNavigationViewport;
         PreviewMouseDown += PopupOutsideClick;
+    }
+
+    // The page and query remain alive during cross-module navigation. Reapply the stable
+    // first-visible asset after WPF reattaches the virtualized panel; never rebuild the query.
+    private Guid? _navigationAnchor;
+    private double _navigationAnchorOffset;
+    private void PreserveNavigationViewport(object sender, DependencyPropertyChangedEventArgs e)
+    {
+        if (_disposed) return;
+        if (!IsVisible)
+        {
+            var panel=FindVisualChild<VirtualizingAssetPanel>(AssetGrid);
+            if(panel?.FirstVisibleIndex is int index && index>=0 && index<_viewModel.AssetCards.Count)
+            {
+                _navigationAnchor=_viewModel.AssetCards[index].Asset.AssetId;
+                _navigationAnchorOffset=panel.VerticalOffset;
+            }
+            return;
+        }
+        var anchor=_navigationAnchor; var offset=_navigationAnchorOffset;
+        if(anchor is null)return;
+        Dispatcher.BeginInvoke(DispatcherPriority.Loaded,new Action(()=>
+        {
+            if(_disposed||!IsVisible||anchor!=_navigationAnchor)return;
+            var index=_viewModel.AssetCards.ToList().FindIndex(c=>c.Asset.AssetId==anchor);
+            if(index<0)return;
+            var panel=FindVisualChild<VirtualizingAssetPanel>(AssetGrid);
+            if(panel is null)return;
+            if(panel.FirstVisibleIndex==index)panel.SetVerticalOffset(offset);
+            else AssetGrid.ScrollIntoView(_viewModel.AssetCards[index]);
+        }));
     }
 
     public AssetLibraryViewModel ViewModel => _viewModel;

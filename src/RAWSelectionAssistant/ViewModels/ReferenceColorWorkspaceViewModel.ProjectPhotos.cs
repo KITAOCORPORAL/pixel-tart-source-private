@@ -55,7 +55,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel
             SelectProjectBatch(staged);
             var active=staged.Single(t=>t.AssetId==batch.CurrentAssetId);
             if (!await LoadTargetAsync(active.Path,active.AssetId,active.LibraryId,active.SourceHash)) throw new IOException(StatusText);
-            if (!current() || !ReferenceEquals(active,ActiveTarget) || !SelectedTargets.ToHashSet().SetEquals(staged))
+            if (!current() || !ReferenceEquals(active,ActiveTarget) || !AllSelectedTargets.ToHashSet().SetEquals(staged))
                 throw new InvalidOperationException("照片选择已改变，未送选。");
             ProjectThumbnailWork = LoadProjectThumbnailsAsync(staged.Where(x=>!ReferenceEquals(x,active)).ToArray());
         }
@@ -68,7 +68,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel
         _refreshingFilmstrip=true;
         try
         {
-            FilterScope="All"; ColorLabelFilter="All"; MinimumRating=0;
+            // Keep the project filter. An explicitly opened photograph may be outside it.
             var existing=Targets.ToHashSet();
             foreach(var item in batch) if (existing.Add(item)) Targets.Add(item);
             foreach(var target in Targets) target.IsSelected=selected.Contains(target);
@@ -81,7 +81,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel
     internal void ResumeProjectThumbnails()
     {
         if (_disposed || _acceptingProjectPhotos || IsExporting || _projectThumbnails is { IsCancellationRequested:false }) return;
-        var pending=Targets.Where(x=>x.Thumbnail is null && x.LibraryId.HasValue && !RawMatchTiff16ProductPipeline.IsRaw(x.Path)).ToArray();
+        var pending=Targets.Where(x=>x.Thumbnail is null).ToArray();
         if (pending.Length>0) ProjectThumbnailWork=LoadProjectThumbnailsAsync(pending);
     }
     private CancellationTokenSource? _projectThumbnails;
@@ -91,17 +91,70 @@ public sealed partial class ReferenceColorWorkspaceViewModel
         using var request=new CancellationTokenSource(); _projectThumbnails=request;
         try
         {
+            var rawCount=0;
             foreach (var target in items)
             {
                 if (request.IsCancellationRequested || _disposed || !Targets.Contains(target)) return;
                 if (target.Thumbnail is not null || ReferenceEquals(target,ActiveTarget)) continue;
-                if (!RawMatchTiff16ProductPipeline.IsRaw(target.Path)) await LoadThumbnailAsync(target,request.Token);
+                if(RawMatchTiff16ProductPipeline.IsRaw(target.Path)&&rawCount++>=64)continue;
+                try
+                {
+                    if (RawMatchTiff16ProductPipeline.IsRaw(target.Path)) await LoadProjectRawThumbnailAsync(target,request.Token);
+                    else await LoadThumbnailAsync(target,request.Token);
+                }
+                catch (Exception ex) when (ex is IOException or InvalidOperationException or UnauthorizedAccessException or NotSupportedException)
+                { if (!_disposed && !request.IsCancellationRequested) target.ThumbnailStatus="缩略预览未能载入。"+ex.Message; }
             }
         }
         catch (OperationCanceledException) when (request.IsCancellationRequested) { }
         catch (Exception ex) when (ex is IOException or InvalidOperationException or UnauthorizedAccessException or NotSupportedException)
         { if (!_disposed) StatusText="部分缩略图未能载入。"+ex.Message; }
         finally { if (ReferenceEquals(_projectThumbnails,request)) _projectThumbnails=null; }
+    }
+
+    // Camera JPEG is a browsing aid, never an edited render or a RAW master.
+    // Share the library LRU and decode queue; strict mode forbids WIC full-raster fallback.
+    private async Task LoadProjectRawThumbnailAsync(ReferenceTargetItem target, CancellationToken token)
+    {
+        var path = target.Path; var hash = target.SourceHash; var project = WorkflowProjectId;
+        var library = target.LibraryId; var asset = target.AssetId;
+        var preview = await Task.Run(async () =>
+        {
+            var before = new FileInfo(path);
+            var stamp = before.LastWriteTimeUtc; var length = before.Length;
+            if (hash is not null)
+            {
+                await using var stream = new FileStream(path, FileMode.Open, FileAccess.Read,
+                    FileShare.Read | FileShare.Delete, 65536, FileOptions.Asynchronous | FileOptions.SequentialScan);
+                var actual = Convert.ToHexString(await System.Security.Cryptography.SHA256.HashDataAsync(stream, token));
+                if (!actual.Equals(hash, StringComparison.OrdinalIgnoreCase)) throw new IOException("RAW 缩略图源内容已改变。");
+            }
+            var result = await PixelTart.Modules.AssetLibrary.WpfAssetThumbnailProvider.Shared.GetAsync(
+                new PixelTart.Modules.AssetLibrary.AssetThumbnailRequest(path, 320, AssetId: asset,
+                    ContentHash: hash, SourceModifiedUtc: stamp, EmbeddedRawOnly: true), token);
+            var after = new FileInfo(path);
+            if (after.Length != length || after.LastWriteTimeUtc != stamp) throw new IOException("读取缩略图期间原片已改变。");
+            return result;
+        }, token);
+        if (_disposed || token.IsCancellationRequested || project != WorkflowProjectId || target.Path != path ||
+            target.SourceHash != hash || target.LibraryId != library || target.AssetId != asset ||
+            !Targets.Contains(target) || ReferenceEquals(target, ActiveTarget) || target.Thumbnail is not null) return;
+        // Item references must not bypass the shared LRU budget in a 5000-RAW project.
+        if (preview.IsAvailable)
+        {
+            var retained=Targets.Where(x=>!ReferenceEquals(x,ActiveTarget)&&!ReferenceEquals(x,target)&&
+                x.ThumbnailStatus.StartsWith("相机内嵌 JPEG",StringComparison.Ordinal)&&x.Thumbnail is not null).ToArray();
+            foreach(var old in retained.Take(Math.Max(0,retained.Length-63))) old.Thumbnail=null;
+        }
+        target.Thumbnail = preview.Bitmap;
+        target.ThumbnailStatus = preview.IsAvailable ? "相机内嵌 JPEG 缩略预览（相机风格，非当前调色结果）" : preview.PlaceholderMessage!;
+    }
+
+    internal void RequestVisibleProjectThumbnails(IReadOnlyCollection<ReferenceTargetItem> visible)
+    {
+        if(_disposed||_acceptingProjectPhotos||IsExporting||IsLoading)return;
+        var pending=visible.Where(t=>Targets.Contains(t)&&t.Thumbnail is null&&RawMatchTiff16ProductPipeline.IsRaw(t.Path)).Take(32).ToArray();
+        if(pending.Length>0)ProjectThumbnailWork=LoadProjectThumbnailsAsync(pending);
     }
 
     internal async Task ImportFolderAsync()

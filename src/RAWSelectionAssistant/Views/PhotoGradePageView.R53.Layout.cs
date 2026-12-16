@@ -4,6 +4,19 @@ using System.Windows.Media;
 namespace RAWSelectionAssistant.Views;
 public partial class PhotoGradePageView
 {
+    private long projectScrollRevision;
+    private async void ProjectFilmstripScrolled(object sender,ScrollChangedEventArgs e)
+    {
+        var revision=++projectScrollRevision;
+        await Task.Delay(100);
+        if(revision!=projectScrollRevision||!IsVisible||model is null)return;
+        var items=new List<RAWSelectionAssistant.ViewModels.ReferenceTargetItem>();
+        foreach(var index in Enumerable.Range(0,PhotoStrip.Items.Count))
+            if(PhotoStrip.ItemContainerGenerator.ContainerFromIndex(index) is ListBoxItem container&&container.IsVisible&&
+                container.DataContext is RAWSelectionAssistant.ViewModels.ReferenceTargetItem target)items.Add(target);
+        model.RequestVisibleProjectThumbnails(items);
+    }
+
     private void R53LayerAction(object sender,RoutedEventArgs e)
     {
         if(model is null||sender is not Button{DataContext:RAWSelectionAssistant.Core.Services.Projects.ColorAdjustmentStackNode node,Tag:string action})return;
@@ -31,6 +44,8 @@ public partial class PhotoGradePageView
             folder.Click += async (_,_) => await studio.ImportFolderAsync(); imports.Items.Add(folder);
             if (Window.GetWindow(this)?.DataContext is RAWSelectionAssistant.ViewModels.MainViewModel main)
             {
+                var back=new MenuItem{Header="返回来源模块（保留原项目）",IsEnabled=main.CanReturnFromStudio};
+                back.Click+=(_,_)=>main.ReturnFromStudio(); imports.Items.Add(back);
                 imports.Items.Add(new MenuItem { Header="返回素材库 / 选择照片", Command=main.NavigateCommand, CommandParameter="AssetLibrary" });
                 var photos=new MenuItem{Header="浏览当前摄影项目的素材"}; photos.Click+=(_,_)=>main.ShowProjectPhotos(); imports.Items.Add(photos);
                 imports.Items.Add(new MenuItem { Header="从当前归片索引打开", Command=main.EditIndexedProjectCommand });
