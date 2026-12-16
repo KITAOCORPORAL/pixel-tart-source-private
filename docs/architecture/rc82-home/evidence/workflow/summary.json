@@ -1,0 +1,82 @@
+{
+  "baseline": "7d6bba404408616b0bef0777f3cdf3f8fa8a86a6",
+  "scope": "baseline archive plus only workflow files; other agents in-flight changes excluded",
+  "productCommits": [
+    "f474ec4379b1e3cc011bb45ce42b65201719afd1",
+    "77b214b04c1e9e8e922e01b036d3cfa707065f5d"
+  ],
+  "rounds": [
+    {
+      "passed": 47,
+      "trxSha256": "6F8F2459AC7781510CB31255789F5AB638F0416FCEA0B0FDC47578B186BACDE5",
+      "round": 1,
+      "notExecuted": 0,
+      "failed": 0,
+      "total": 47
+    },
+    {
+      "passed": 49,
+      "trxSha256": "7A0B38E79BCEBBF651454EFAAD6B8D3412826F46B7BCB2B98668776D0A132F95",
+      "round": 2,
+      "notExecuted": 0,
+      "failed": 0,
+      "total": 49
+    },
+    {
+      "passed": 60,
+      "trxSha256": "722207C6D15C16F6CABEEFF956935DADC4CBA8CE49C73ABB52D237EB26EC87B2",
+      "round": 3,
+      "notExecuted": 0,
+      "failed": 0,
+      "total": 60
+    },
+    {
+      "passed": 61,
+      "trxSha256": "70521B023293FF2F50368E5AED55FE1E13C90AC0DF7BD42C50727193F0BEF3D6",
+      "round": 4,
+      "notExecuted": 0,
+      "failed": 0,
+      "total": 61
+    },
+    {
+      "passed": 62,
+      "trxSha256": "4A15E64029A6844E061D82E4B4E9CDE100D3E5C994ECB97F19BEC99F5A98A7C9",
+      "round": 5,
+      "notExecuted": 0,
+      "failed": 0,
+      "total": 62
+    }
+  ],
+  "scale": [
+    {
+      "count": 100,
+      "ratingMs": 0.0643,
+      "colorMs": 0.016,
+      "clearMs": 0.0464,
+      "selected": 34
+    },
+    {
+      "count": 1000,
+      "ratingMs": 0.108,
+      "colorMs": 0.0975,
+      "clearMs": 0.1904,
+      "selected": 334
+    },
+    {
+      "count": 5000,
+      "ratingMs": 0.6454,
+      "colorMs": 0.5648,
+      "clearMs": 1.2329,
+      "selected": 1667
+    }
+  ],
+  "raw": {
+    "milliseconds": 54.2197,
+    "width": 320,
+    "height": 213,
+    "hash": "E5737FC8DEBB5DDEA8D557DE050565F3516635E093D246450EA2B3D1A27947A3",
+    "rawMaster": false,
+    "linearMaster": false
+  },
+  "visual": "Real native WPF window rendered on private test desktop. Authorized Sony A330 sample, not A7M4. Image retained locally; not uploaded."
+}
