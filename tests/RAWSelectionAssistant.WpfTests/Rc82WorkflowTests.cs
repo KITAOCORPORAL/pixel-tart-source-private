@@ -111,6 +111,30 @@ public sealed class Rc82WorkflowTests
         var report=Environment.GetEnvironmentVariable("KITAO_RC82_SCALE_REPORT");if(report is not null)File.WriteAllText(report,JsonSerializer.Serialize(records));
     });
     [TestMethod]
+    public Task IndexedBatchOverHundredStagesOnceAndPreservesProjectContext() => RunSta(async () =>
+    {
+        EnsureTestApplication();var root=Directory.CreateTempSubdirectory("rc82-indexed-");
+        try
+        {
+            var files=new List<string>();var project=Guid.NewGuid();
+            for(int i=0;i<101;i++)
+            {
+                var path=Path.Combine(root.FullName,$"photo-{i}.png");
+                StudioQuickExport.Encode(System.Windows.Media.Imaging.BitmapSource.Create(12,8,96,96,PixelFormats.Rgb24,null,Enumerable.Repeat((byte)i,288).ToArray(),36),path,path,StudioExportFormat.Png);files.Add(path);
+            }
+            using var vm=new ReferenceColorWorkspaceViewModel(new CompanyViewingMeasurementsTests.Dialogs());
+            await Assert.ThrowsAsync<InvalidOperationException>(()=>vm.OpenIndexedProjectPhotosAsync(project,files,()=>false));Assert.IsEmpty(vm.Targets);
+            vm.MinimumRating=4;vm.FilterScope="Raw";
+            await vm.OpenIndexedProjectPhotosAsync(project,files,()=>true);await vm.ProjectThumbnailWork;
+            Assert.HasCount(101,vm.Targets);Assert.AreEqual(files[0],vm.ActiveTarget?.Path);Assert.AreEqual(project,vm.WorkflowProjectId);
+            Assert.AreEqual(4,vm.MinimumRating);Assert.AreEqual("Raw",vm.FilterScope);Assert.AreEqual(101,vm.HiddenSelectedTargetCount);
+            Assert.IsTrue(vm.Targets.All(t=>t.AssetId is null&&t.LibraryId is null&&t.SourceHash?.Length==64));
+            await Assert.ThrowsAsync<InvalidOperationException>(()=>vm.OpenIndexedProjectPhotosAsync(Guid.NewGuid(),files,()=>true));
+            Assert.AreEqual(project,vm.WorkflowProjectId);Assert.HasCount(101,vm.Targets);
+        }
+        finally {root.Delete(true);}
+    });
+    [TestMethod]
     public Task BackgroundRawItemsAreBoundedAndVisibleRequestsReplaceOldReferences() => RunSta(async () =>
     {
         EnsureTestApplication();var raw=Environment.GetEnvironmentVariable("KITAO_RC82_RAW_SAMPLE");
@@ -136,8 +160,9 @@ public sealed class Rc82WorkflowTests
         {
             var path=Path.Combine(root.FullName,"source.ARW"); File.Copy(raw!,path);
             using var vm=new ReferenceColorWorkspaceViewModel(new CompanyViewingMeasurementsTests.Dialogs());
-            Assert.IsTrue(await vm.LoadTargetAsync(path),vm.StatusText);vm.ActiveTarget!.ColorLabel="青";vm.ActiveTarget.Rating=4;
-            var neighbor=new ReferenceTargetItem(raw!);vm.Targets.Add(neighbor);vm.ResumeProjectThumbnails();await vm.ProjectThumbnailWork;
+            await vm.OpenIndexedProjectPhotosAsync(Guid.NewGuid(),new[]{path,raw!},()=>true);await vm.ProjectThumbnailWork;
+            vm.ActiveTarget!.ColorLabel="青";vm.ActiveTarget.Rating=4;
+            var neighbor=vm.Targets[1];
             Assert.IsNotNull(neighbor.Thumbnail);Assert.IsNull(neighbor.RawMaster);Assert.IsNull(neighbor.LinearRawMaster);
             var page=new RAWSelectionAssistant.Views.PhotoGradePageView{DataContext=vm};
             var window=new System.Windows.Window{Content=page,Width=1600,Height=900,ShowInTaskbar=false};window.Show();

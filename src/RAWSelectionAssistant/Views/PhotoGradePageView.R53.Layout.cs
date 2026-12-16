@@ -55,6 +55,7 @@ public partial class PhotoGradePageView
                 var deliver=new MenuItem{Header="最近导出的所选成片 → 压缩与交付…"};
                 deliver.Click+=async (_,_)=> await main.SendStudioOutputsAsync(); imports.Items.Add(deliver);
             }
+            imports.Items.Add(new MenuItem{Header="重新定位当前原片（核对内容）…",Command=studio.RelocateTargetCommand});
             var confirmed = new MenuItem { Header="选择已同步的客户照片" };
             confirmed.Click += async (_,_)=> await studio.SelectConfirmedPhotosAsync(); imports.Items.Add(confirmed);
             imports.Items.Add(new MenuItem{Header="发送客户选片…",Command=studio.PrepareOnlineSelectionCommand});

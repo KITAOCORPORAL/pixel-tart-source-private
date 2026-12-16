@@ -157,6 +157,52 @@ public sealed partial class ReferenceColorWorkspaceViewModel
         if(pending.Length>0)ProjectThumbnailWork=LoadProjectThumbnailsAsync(pending);
     }
 
+    internal async Task OpenIndexedProjectPhotosAsync(Guid project, IReadOnlyList<string> paths, Func<bool> current)
+    {
+        CheckProjectContext(project);
+        if(project==Guid.Empty||paths.Count==0||paths.Any(p=>!SupportsPhoto(p)))throw new InvalidDataException("归片照片批次无效。");
+        var files=paths.Select(Path.GetFullPath).ToArray();
+        if(files.Distinct(StringComparer.OrdinalIgnoreCase).Count()!=files.Length)throw new InvalidDataException("归片批次路径重复。");
+        var before=Targets.ToArray();var prior=WorkflowProjectId;var staged=new List<ReferenceTargetItem>(files.Length);
+        void EnsureCurrent()
+        {
+            if(_disposed||!current()||WorkflowProjectId!=prior||!before.SequenceEqual(Targets))
+                throw new InvalidOperationException("准备期间归片项目或暗室批次已改变，未打开旧索引。");
+        }
+        _acceptingProjectPhotos=true;
+        try
+        {
+            var identities=await Task.Run(async()=>
+            {
+                var result=new List<(string Path,string Hash)>();
+                foreach(var file in files)
+                {
+                    await using var stream=new FileStream(file,FileMode.Open,FileAccess.Read,FileShare.Read,
+                        1024*1024,FileOptions.Asynchronous|FileOptions.SequentialScan);
+                    result.Add((file,Convert.ToHexString(await System.Security.Cryptography.SHA256.HashDataAsync(stream))));
+                }
+                return result;
+            });
+            EnsureCurrent();
+            foreach(var (path,hash) in identities)
+            {
+                var existing=before.SingleOrDefault(t=>string.Equals(t.Path,path,StringComparison.OrdinalIgnoreCase));
+                if(existing?.SourceHash is{} known&&!known.Equals(hash,StringComparison.OrdinalIgnoreCase))
+                    throw new InvalidDataException("已有照片内容已改变，未复用其编辑记录。");
+                var target=existing??new ReferenceTargetItem(path){SourceHash=hash};
+                if(existing is null)await LoadPersistentVersionsAsync(target,CancellationToken.None);
+                staged.Add(target);
+            }
+            EnsureCurrent();await AcceptContextAsync(project,null,null);EnsureCurrent();
+            WorkflowProjectId=project;SelectProjectBatch(staged);
+            if(!await LoadTargetAsync(staged[0].Path))throw new IOException(StatusText);
+            if(!current()||WorkflowProjectId!=project||!AllSelectedTargets.ToHashSet().SetEquals(staged))
+                throw new InvalidOperationException("打开期间归片项目或照片选择已改变。");
+            ProjectThumbnailWork=LoadProjectThumbnailsAsync(staged.Skip(1).ToArray());
+        }
+        finally {_acceptingProjectPhotos=false;}
+    }
+
     internal async Task ImportFolderAsync()
     {
         if (IsLoading || IsExporting || IsInstantGenerating || _acceptingProjectPhotos) return;

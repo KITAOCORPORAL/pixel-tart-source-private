@@ -34,17 +34,24 @@ public sealed partial class MainViewModel
  }
  private async Task EditIndexedProjectAsync()
  {
-  if(!await SaveCurrentProjectAsync())return;
-  var photos = IndexedStudioPhotos(_mediaIndex, Sources.Select(source => source.Path));
-  if(photos.Length==0){StatusMessage="请先扫描来源目录，当前项目没有可编辑的 JPEG 或 RAW 照片。";return;}
-  if(photos.Length>100){StatusMessage="当前索引超过100张可编辑照片，请分批编辑；本次未载入照片。";return;}
-  if(ReferenceColorPage.Targets.Count>0&&ReferenceColorPage.WorkflowProjectId!=_currentProject.Id){StatusMessage="暗室已有其他批次，请先保存并关闭该批次后继续。";return;}
-  ReferenceColorPage.BindWorkflowProject(_currentProject.Id);
-  await ReferenceColorPage.AcceptContextAsync(_currentProject.Id,null,null);
-  foreach(var path in photos) await ReferenceColorPage.LoadTargetAsync(path);
-  NavigateToSurface("ReferenceColor");
+  var project=_currentProject.Id;var origin=CurrentPage;
+  try
+  {
+   ReferenceColorPage.CheckProjectContext(project);
+   if(!await SaveCurrentProjectAsync()||_currentProject.Id!=project)return;
+   var roots=Sources.Select(source=>source.Path).ToArray();var index=_mediaIndex;
+   var photos=await Task.Run(()=>IndexedStudioPhotos(index,roots));
+   if(photos.Length==0){StatusMessage="请先扫描来源目录，当前项目没有可编辑的 JPEG 或 RAW 照片。";return;}
+   bool Current()=>_currentProject.Id==project&&CurrentPage==origin&&ReferenceEquals(_mediaIndex,index)&&
+       roots.SequenceEqual(Sources.Select(source=>source.Path));
+   if(!Current())return;
+   await ReferenceColorPage.OpenIndexedProjectPhotosAsync(project,photos,Current);
+   if(!Current()||ReferenceColorPage.WorkflowProjectId!=project)return;
+   _studioReturn=(origin,project);NavigateToSurface("ReferenceColor");
+  }
+  catch(Exception ex) when(ex is IOException or InvalidOperationException or UnauthorizedAccessException or ArgumentException)
+  {StatusMessage="打开归片照片未完成。"+ex.Message;}
  }
-
  internal static string[] IndexedStudioPhotos(MediaIndexSnapshot index, IEnumerable<string> sourceDirectories)
  {
   var roots = sourceDirectories.Select(path => Path.GetFullPath(path).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar).ToArray();
