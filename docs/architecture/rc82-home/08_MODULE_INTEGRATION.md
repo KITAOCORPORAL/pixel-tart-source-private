@@ -1,5 +1,30 @@
 # 摄影项目与交付链路
 
+## 第五候选 6b5c42c5
+
+**PARTIAL。** 在全新的《PSYLOS1 秋冬服装型录》项目上分段运行正式 Release 组件、目录监看、选片服务及原生暗室。独立打开和关闭的进程共用项目 `cc7485a6-6bbf-4c13-b19c-64dfc953c2ca` 与图库 `aafc841c-affc-47fd-af3a-1d1545537d0d`。原样本与监看目录中的副本前后摘要一致。此次使用本地参考图和监看回放，保留人工确认步骤。实体快门、Eagle 服务、外网、微信真机和普通窗口逐菜单全流程仍未验证。
+
+|环节|实际结果与边界|
+|---|---|
+|日历、策划、联机、素材库|[项目回放](evidence/workflow/release05/project.json)包含 1 个档期、5 套造型、10 个分镜、2 个会话。100 张不同的 320×240 合成 JPEG，加 4 份 A330/A550 ARW 副本，合计 102 种内容。跨会话同名、重扫、跨进程重开均保持归属，104 条全部确认。8 条互指形成 4 对候选，未把文件到达时间当成快门证据。|
+|客户提交、通知、归片|向隔离服务提交 100 张 JPEG，首次选中 20 张并有 3 条备注，再提交 19 张。保留两次确认，重复同步同一确认只写一条通知。首版 20 张 JPEG 只复制一次，离线拒绝，同名外来文件保留。另用[自包含服务](evidence/workflow/release05/packaged-service.json)及同项目新相册完成第二次独立验证。未证明 20 份 RAW 配对。|
+|暗室、成片、压缩、草稿|重开核对 20 个原片身份和主变体与活动版本的区分。20 份 JPEG、20 份 TIFF16，登记 40 个导出身份。另压缩 20 份 JPEG。[60 份文件都可解码且带 ICC](evidence/workflow/release05/decoded.json)。ZIP 207,277 字节，解压 20 项，邮件草稿没有收件人，附件逐字节相同，未发送。|
+|数据、历史与限制|[四个数据库只读复核](evidence/workflow/release05/databases.json)完整性通过，外键错误 0，核对前后摘要一致。压缩任务能核对 20 个已发布的暂存文件摘要，单靠这些记录无法逐项追溯至原始大 JPEG。完整项目历史菜单、外置盘在线切换和摄影收支没有在本轮逐项验证。|
+
+### 首次确认对应的交付历史
+
+[补充逐张核查](evidence/workflow/release05/lineage.json)用第五包正式 `BatchCompressionOutputStore.LoadAsync` 读取本机测试账户的压缩回执。对 20 个不同选片身份，逐项核对第一版确认、收片记录、造型、分镜、素材 ID 和原片摘要。每张 JPEG 与 TIFF 的编辑版本相同，40 个导出 ID 唯一，配方、格式、项目和文件摘要均匹配。按压缩任务序号比对已核实的 JPEG、压缩文件和 ZIP 条目，20/20 顺序、长度与 SHA-256 一致。交付目录与本地 `DeliveryBatches` 中的同一批次记录逐字节相同。核对前后两个本地回执未变。
+
+[只读复验脚本](evidence/workflow/verify-delivery05.ps1)要求原 Windows 测试账户、同一次隔离回放和已核对的发布目录。没有导出受保护清单或路径。压缩前 JPEG 用完整路径关联到当下校验过的导出回执，压缩任务未另存输入 JPEG 摘要。结果限于本次未移动的隔离目录。客户选片版本、主变体导出和客户冻结调色是三个不同概念，本例不据此声称覆盖了所有客户确认版本重导。
+
+### 安全恢复与资源
+
+[归片中断 8/8](evidence/workflow/release05/recovery.json)。复制前、途中、临时完成、校验完成、正式发布后、记撤销日志后、写完成记录后及恢复中再次退出。每例目标与完成记录各 3 份，临时残留为 0。使用自包含包 Core 和 SQLite 的隔离助手自退，未制造物理断电。全量 Core 中[26 条身份及安全断言](evidence/workflow/release05/identity.json)均通过，含原片或目标被替换、他人同内容文件、临时路径被换、模拟磁盘满、离线重连和幂等续作。不能将归片恢复推广到所有导出及未保存的编辑。
+
+[进程记录](evidence/workflow/release05/guards.json)中回放耗时 155.03 秒，观察到的单进程工作集峰值 213.60 MiB。小程序[客户端逻辑 5/5](evidence/workflow/release05/build.json)，开发者工具、真机、部署条件和上线未验。原生 UI 的独立专项另有失败，见[09](09_REAL_APP_ACCEPTANCE.md)。
+
+## 第三候选（历史）
+
 **PARTIAL，第三候选 `d5f856a8d6bebf41e4a9148be0aac1747d397f71`。** 使用新的隔离《PSYLOS1 秋冬服装型录》项目，完成目录收片、客户送选、归片、暗室及交付的正式组件分阶段回放。另用同包服务和原生EXE画布入口补验。正式组件回放、普通窗口交互、独立补验及原失败分列；未将受控交接称作单窗口逐菜单全链路通过。
 
 第三候选发布入口与包身份见[交付](11_RELEASE_RESULTS.md)。普通桌面快捷“光镜 RC8.2 家庭工作流版”实际启动及正常退出通过；包内桌面/服务、解决方案组件、tests03生产程序集分别按各自清单绑定，不以同源取代二进制摘要检查。默认解决方案与显式 `ShouldUnsetParentConfigurationAndPlatform=false` 的全新完整Release构建均487警告、0错误；两个依赖的配置传播差异保留在[构建](evidence/workflow/release03/build.json)和[显式Release核对](evidence/workflow/release03/explicit-release.json)。
@@ -84,3 +109,9 @@
 - 100 张 JPEG，20 张首轮已选，3 条备注，再提交 19 张。2 次确认，重复同步同一结果为 1 条通知。另建相册实测同包服务，重提、归片及同名保护再次通过。两次归片均查原片完好、逻辑集合唯一、已有他人文件不变、离线拒绝。未将同名 JPEG 推断为可靠 RAW 身份。
 - 重开核对两版本和原件，20 个源身份、40 个导出身份，20 JPEG、20 TIFF16 和 20 个压缩 JPEG 全部解码且有 ICC。ZIP 207,277 字节，草稿无收件人、附件一致、未发送。4 库完整性和外键检查通过，核验前后数据库摘要不变，20 个压缩发布摘要匹配。约 159 秒，单进程工作集峰约 214 MiB。
 - [8 个中断场景](evidence/workflow/release02/recovery.json)全部通过，含发布后补记录及恢复中再次退出。与首轮相同的[26 条身份与恢复断言](evidence/workflow/release02/identity.json)均通过。模拟磁盘满、文件替换和真实断电需要分开理解，此处没有做物理断电。小程序逻辑 5/5，见[构建](evidence/workflow/release02/build.json)。
+
+## 第四候选 a654bd2d 独立回放
+
+[正式组件项目](evidence/workflow/release04/project.json) `1a0626e3-c92b-4c5d-8b4d-7a77284a0509` 经两个目录监看会话与人工确认，104 条记录、102 种内容、4 对 RAW+JPEG 候选。合成 JPEG 100 张，A330/A550 各两份副本。5 造型 10 分镜，重开及重扫未错位。客户首选 20 张 JPEG、3 条备注、重提 19 张。2 份确认、重复同步一条通知。另建相册实测[包内服务](evidence/workflow/release04/packaged-service.json)。不依赖同名匹配 RAW。
+
+[交付解码](evidence/workflow/release04/decoded.json)通过。20 份 JPEG、20 份 TIFF16、20 份压缩 JPEG 均可读且有 ICC，40 个导出身份，ZIP 解压 20 项，邮件草稿无收件人、附件一致，未发送。[四库](evidence/workflow/release04/databases.json)完整性和外键通过，检查前后库摘要不变。[8 次故障场景](evidence/workflow/release04/recovery.json)和[26 项身份与归片断言](evidence/workflow/release04/identity.json)均通过。回放 159.72 秒，单进程工作集峰 213.68 MiB。此为多进程组件回放，未覆盖手动新建专业 RAW 变体保存失败场景。

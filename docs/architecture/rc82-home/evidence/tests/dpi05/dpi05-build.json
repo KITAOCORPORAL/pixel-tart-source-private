@@ -1,0 +1,16 @@
+{
+  "sourceCommit": "6b5c42c532e333beef0a3a280a065aa8d8a6ef47",
+  "scope": "UiReview self-contained publish only; not full-repository build warning count",
+  "publishErrors": 0,
+  "warningOccurrences": 2,
+  "distinctWarnings": [
+    {
+      "code": "CS0067",
+      "includesWpfTemporaryProject": true,
+      "occurrences": 2,
+      "description": "UpgradeTutorialOfferRequested event is never used",
+      "source": "MainViewModel.cs:1059"
+    }
+  ],
+  "publishLogSha256": "72CD1FB86722B35DA849AA20E3A2E2257852E26B318D852D560B45352BFB461C"
+}

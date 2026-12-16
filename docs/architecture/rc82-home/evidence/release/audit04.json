@@ -1,0 +1,22 @@
+{
+  "evidenceStatus": "PASS",
+  "sourceCommit": "a654bd2dc92e1511fa240e637e28bd9072e9f884",
+  "tag": "04",
+  "regression": {
+    "total": 4249,
+    "Passed": 4059,
+    "Failed": 88,
+    "NotExecuted": 102,
+    "servicePassed": 4,
+    "allDotnetTotal": 4253,
+    "allDotnetPassed": 4063
+  },
+  "notes": [
+    "Ordinary no-hook shortcut capture unavailable; separate read-only-hook screenshot is distinguished.",
+    "Six RAW paths, two source contents. Retained masters stayed within 512 MiB, not a process memory cap.",
+    "FAIL: A550 menu import + PV8 save failed twice. Separate direct-load mask and TIFF16 lifecycle passed.",
+    "Full six-project regression retains 88 failures and 102 unexecuted; service 4/4 separately.",
+    "Release configuration, 24 independent CMS checks and entry history verified.",
+    "Logical scales only. Physical display switching remains unverified."
+  ]
+}

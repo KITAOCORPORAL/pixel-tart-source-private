@@ -1,0 +1,349 @@
+{
+  "status": "OBSERVED",
+  "sourceCommit": "6b5c42c532e333beef0a3a280a065aa8d8a6ef47",
+  "productionAssemblies": {
+    "KitaoPhotoSelector.dll": "e934b1e81617e77578b270e9b4f8a0a69dd0b515b61e5658fafca458e53493a1",
+    "RAWSelectionAssistant.Core.dll": "1ed4409bd162f6305ab396eb031459f370375e1d84e0ebc9582793dd587c6ef5",
+    "PixelTart.Modules.AssetLibrary.dll": "293e396b97ba17180c9bc365acedeec60939522d2950c829d33f482127e7748c"
+  },
+  "thresholdBytes": 536870912,
+  "thresholdExceeded": false,
+  "visitedPhotos": 6,
+  "totalPaths": 6,
+  "distinctContents": 2,
+  "projectIdentityPreserved": true,
+  "sourceFilesUnchanged": true,
+  "returnFirstPixelsExact": true,
+  "closed": true,
+  "noForcedGc": true,
+  "crashDemonstrated": false,
+  "scope": "Actual ordinary product workspace sequential legacy RAW activation; reference accounting, not total process/GPU memory",
+  "steps": [
+    {
+      "phase": "opened",
+      "index": 0,
+      "elapsedMs": 1085.5321,
+      "rawMasterTargets": 1,
+      "uniqueRawPixelBuffers": 1,
+      "rawMasterStrongBytes": 121428480,
+      "linearMasterTargets": 0,
+      "currentPixelSha256": "ab528ac6dca6228c132058897e66e28b114b75da8e895fed775ee14fa799f9e1",
+      "activeSlot": 0,
+      "sourceFilesUnchanged": true,
+      "privateBytes": 311861248,
+      "workingSetBytes": 368357376,
+      "masters": [
+        {
+          "slot": 0,
+          "width": 3880,
+          "height": 2608,
+          "bytes": 121428480,
+          "sourceSha256": "E5737FC8DEBB5DDEA8D557DE050565F3516635E093D246450EA2B3D1A27947A3",
+          "DecodeGenerationId": "c1398da6-b49e-4fff-89ca-51fe95ce5e08"
+        }
+      ]
+    },
+    {
+      "phase": "next",
+      "index": 1,
+      "elapsedMs": 1943.7672,
+      "rawMasterTargets": 2,
+      "uniqueRawPixelBuffers": 2,
+      "rawMasterStrongBytes": 291297792,
+      "linearMasterTargets": 0,
+      "currentPixelSha256": "edda3cd41c843aa49b486d833dddd9da7284807d913a5fc93dca36fc5189c4b0",
+      "activeSlot": 1,
+      "sourceFilesUnchanged": true,
+      "privateBytes": 682860544,
+      "workingSetBytes": 692269056,
+      "masters": [
+        {
+          "slot": 0,
+          "width": 3880,
+          "height": 2608,
+          "bytes": 121428480,
+          "sourceSha256": "E5737FC8DEBB5DDEA8D557DE050565F3516635E093D246450EA2B3D1A27947A3",
+          "DecodeGenerationId": "c1398da6-b49e-4fff-89ca-51fe95ce5e08"
+        },
+        {
+          "slot": 1,
+          "width": 4608,
+          "height": 3072,
+          "bytes": 169869312,
+          "sourceSha256": "5F1F9B5B7899D983042CA038E7718B4EF6BB9D0F54CE05C15B66BF86316C02DD",
+          "DecodeGenerationId": "10c38ca3-b15f-48ae-9407-a5bfdfef495b"
+        }
+      ]
+    },
+    {
+      "phase": "next",
+      "index": 2,
+      "elapsedMs": 2734.555,
+      "rawMasterTargets": 3,
+      "uniqueRawPixelBuffers": 3,
+      "rawMasterStrongBytes": 412726272,
+      "linearMasterTargets": 0,
+      "currentPixelSha256": "ab528ac6dca6228c132058897e66e28b114b75da8e895fed775ee14fa799f9e1",
+      "activeSlot": 2,
+      "sourceFilesUnchanged": true,
+      "privateBytes": 913145856,
+      "workingSetBytes": 930148352,
+      "masters": [
+        {
+          "slot": 0,
+          "width": 3880,
+          "height": 2608,
+          "bytes": 121428480,
+          "sourceSha256": "E5737FC8DEBB5DDEA8D557DE050565F3516635E093D246450EA2B3D1A27947A3",
+          "DecodeGenerationId": "c1398da6-b49e-4fff-89ca-51fe95ce5e08"
+        },
+        {
+          "slot": 1,
+          "width": 4608,
+          "height": 3072,
+          "bytes": 169869312,
+          "sourceSha256": "5F1F9B5B7899D983042CA038E7718B4EF6BB9D0F54CE05C15B66BF86316C02DD",
+          "DecodeGenerationId": "10c38ca3-b15f-48ae-9407-a5bfdfef495b"
+        },
+        {
+          "slot": 2,
+          "width": 3880,
+          "height": 2608,
+          "bytes": 121428480,
+          "sourceSha256": "E5737FC8DEBB5DDEA8D557DE050565F3516635E093D246450EA2B3D1A27947A3",
+          "DecodeGenerationId": "e6b05133-2be0-4b91-a91a-7e0b31539f56"
+        }
+      ]
+    },
+    {
+      "phase": "next",
+      "index": 3,
+      "elapsedMs": 3587.1235,
+      "rawMasterTargets": 3,
+      "uniqueRawPixelBuffers": 3,
+      "rawMasterStrongBytes": 461167104,
+      "linearMasterTargets": 0,
+      "currentPixelSha256": "edda3cd41c843aa49b486d833dddd9da7284807d913a5fc93dca36fc5189c4b0",
+      "activeSlot": 3,
+      "sourceFilesUnchanged": true,
+      "privateBytes": 1028780032,
+      "workingSetBytes": 1073467392,
+      "masters": [
+        {
+          "slot": 1,
+          "width": 4608,
+          "height": 3072,
+          "bytes": 169869312,
+          "sourceSha256": "5F1F9B5B7899D983042CA038E7718B4EF6BB9D0F54CE05C15B66BF86316C02DD",
+          "DecodeGenerationId": "10c38ca3-b15f-48ae-9407-a5bfdfef495b"
+        },
+        {
+          "slot": 2,
+          "width": 3880,
+          "height": 2608,
+          "bytes": 121428480,
+          "sourceSha256": "E5737FC8DEBB5DDEA8D557DE050565F3516635E093D246450EA2B3D1A27947A3",
+          "DecodeGenerationId": "e6b05133-2be0-4b91-a91a-7e0b31539f56"
+        },
+        {
+          "slot": 3,
+          "width": 4608,
+          "height": 3072,
+          "bytes": 169869312,
+          "sourceSha256": "5F1F9B5B7899D983042CA038E7718B4EF6BB9D0F54CE05C15B66BF86316C02DD",
+          "DecodeGenerationId": "e56aad8d-f6ed-4b66-8f5e-e320010f54c6"
+        }
+      ]
+    },
+    {
+      "phase": "next",
+      "index": 4,
+      "elapsedMs": 4360.6176,
+      "rawMasterTargets": 3,
+      "uniqueRawPixelBuffers": 3,
+      "rawMasterStrongBytes": 412726272,
+      "linearMasterTargets": 0,
+      "currentPixelSha256": "ab528ac6dca6228c132058897e66e28b114b75da8e895fed775ee14fa799f9e1",
+      "activeSlot": 4,
+      "sourceFilesUnchanged": true,
+      "privateBytes": 1170087936,
+      "workingSetBytes": 1228369920,
+      "masters": [
+        {
+          "slot": 2,
+          "width": 3880,
+          "height": 2608,
+          "bytes": 121428480,
+          "sourceSha256": "E5737FC8DEBB5DDEA8D557DE050565F3516635E093D246450EA2B3D1A27947A3",
+          "DecodeGenerationId": "e6b05133-2be0-4b91-a91a-7e0b31539f56"
+        },
+        {
+          "slot": 3,
+          "width": 4608,
+          "height": 3072,
+          "bytes": 169869312,
+          "sourceSha256": "5F1F9B5B7899D983042CA038E7718B4EF6BB9D0F54CE05C15B66BF86316C02DD",
+          "DecodeGenerationId": "e56aad8d-f6ed-4b66-8f5e-e320010f54c6"
+        },
+        {
+          "slot": 4,
+          "width": 3880,
+          "height": 2608,
+          "bytes": 121428480,
+          "sourceSha256": "E5737FC8DEBB5DDEA8D557DE050565F3516635E093D246450EA2B3D1A27947A3",
+          "DecodeGenerationId": "48defb69-79f2-4e05-a4e3-bec454b331b7"
+        }
+      ]
+    },
+    {
+      "phase": "next",
+      "index": 5,
+      "elapsedMs": 5274.8917,
+      "rawMasterTargets": 3,
+      "uniqueRawPixelBuffers": 3,
+      "rawMasterStrongBytes": 461167104,
+      "linearMasterTargets": 0,
+      "currentPixelSha256": "edda3cd41c843aa49b486d833dddd9da7284807d913a5fc93dca36fc5189c4b0",
+      "activeSlot": 5,
+      "sourceFilesUnchanged": true,
+      "privateBytes": 1412726784,
+      "workingSetBytes": 1456472064,
+      "masters": [
+        {
+          "slot": 3,
+          "width": 4608,
+          "height": 3072,
+          "bytes": 169869312,
+          "sourceSha256": "5F1F9B5B7899D983042CA038E7718B4EF6BB9D0F54CE05C15B66BF86316C02DD",
+          "DecodeGenerationId": "e56aad8d-f6ed-4b66-8f5e-e320010f54c6"
+        },
+        {
+          "slot": 4,
+          "width": 3880,
+          "height": 2608,
+          "bytes": 121428480,
+          "sourceSha256": "E5737FC8DEBB5DDEA8D557DE050565F3516635E093D246450EA2B3D1A27947A3",
+          "DecodeGenerationId": "48defb69-79f2-4e05-a4e3-bec454b331b7"
+        },
+        {
+          "slot": 5,
+          "width": 4608,
+          "height": 3072,
+          "bytes": 169869312,
+          "sourceSha256": "5F1F9B5B7899D983042CA038E7718B4EF6BB9D0F54CE05C15B66BF86316C02DD",
+          "DecodeGenerationId": "b590cdcf-8ade-4d4e-9028-6a0f760ed5ca"
+        }
+      ]
+    },
+    {
+      "phase": "return-first",
+      "index": 0,
+      "elapsedMs": 6041.5945,
+      "rawMasterTargets": 3,
+      "uniqueRawPixelBuffers": 3,
+      "rawMasterStrongBytes": 412726272,
+      "linearMasterTargets": 0,
+      "currentPixelSha256": "ab528ac6dca6228c132058897e66e28b114b75da8e895fed775ee14fa799f9e1",
+      "activeSlot": 0,
+      "sourceFilesUnchanged": true,
+      "privateBytes": 1249787904,
+      "workingSetBytes": 1303654400,
+      "masters": [
+        {
+          "slot": 0,
+          "width": 3880,
+          "height": 2608,
+          "bytes": 121428480,
+          "sourceSha256": "E5737FC8DEBB5DDEA8D557DE050565F3516635E093D246450EA2B3D1A27947A3",
+          "DecodeGenerationId": "9b2eaf12-f559-451c-a74d-0f1e41e2cf13"
+        },
+        {
+          "slot": 4,
+          "width": 3880,
+          "height": 2608,
+          "bytes": 121428480,
+          "sourceSha256": "E5737FC8DEBB5DDEA8D557DE050565F3516635E093D246450EA2B3D1A27947A3",
+          "DecodeGenerationId": "48defb69-79f2-4e05-a4e3-bec454b331b7"
+        },
+        {
+          "slot": 5,
+          "width": 4608,
+          "height": 3072,
+          "bytes": 169869312,
+          "sourceSha256": "5F1F9B5B7899D983042CA038E7718B4EF6BB9D0F54CE05C15B66BF86316C02DD",
+          "DecodeGenerationId": "b590cdcf-8ade-4d4e-9028-6a0f760ed5ca"
+        }
+      ]
+    },
+    {
+      "phase": "saved",
+      "index": 0,
+      "elapsedMs": 6387.5104,
+      "rawMasterTargets": 3,
+      "uniqueRawPixelBuffers": 3,
+      "rawMasterStrongBytes": 412726272,
+      "linearMasterTargets": 0,
+      "currentPixelSha256": "ab528ac6dca6228c132058897e66e28b114b75da8e895fed775ee14fa799f9e1",
+      "activeSlot": 0,
+      "sourceFilesUnchanged": true,
+      "privateBytes": 1245118464,
+      "workingSetBytes": 1302978560,
+      "masters": [
+        {
+          "slot": 0,
+          "width": 3880,
+          "height": 2608,
+          "bytes": 121428480,
+          "sourceSha256": "E5737FC8DEBB5DDEA8D557DE050565F3516635E093D246450EA2B3D1A27947A3",
+          "DecodeGenerationId": "9b2eaf12-f559-451c-a74d-0f1e41e2cf13"
+        },
+        {
+          "slot": 4,
+          "width": 3880,
+          "height": 2608,
+          "bytes": 121428480,
+          "sourceSha256": "E5737FC8DEBB5DDEA8D557DE050565F3516635E093D246450EA2B3D1A27947A3",
+          "DecodeGenerationId": "48defb69-79f2-4e05-a4e3-bec454b331b7"
+        },
+        {
+          "slot": 5,
+          "width": 4608,
+          "height": 3072,
+          "bytes": 169869312,
+          "sourceSha256": "5F1F9B5B7899D983042CA038E7718B4EF6BB9D0F54CE05C15B66BF86316C02DD",
+          "DecodeGenerationId": "b590cdcf-8ade-4d4e-9028-6a0f760ed5ca"
+        }
+      ]
+    },
+    {
+      "phase": "disposed",
+      "index": 0,
+      "elapsedMs": 6588.8479,
+      "rawMasterTargets": 0,
+      "uniqueRawPixelBuffers": 0,
+      "rawMasterStrongBytes": 0,
+      "linearMasterTargets": 0,
+      "currentPixelSha256": null,
+      "activeSlot": 0,
+      "sourceFilesUnchanged": true,
+      "privateBytes": 1245143040,
+      "workingSetBytes": 1303138304,
+      "masters": []
+    },
+    {
+      "phase": "disposed-plus-500ms",
+      "index": 0,
+      "elapsedMs": 7267.0062,
+      "rawMasterTargets": 0,
+      "uniqueRawPixelBuffers": 0,
+      "rawMasterStrongBytes": 0,
+      "linearMasterTargets": 0,
+      "currentPixelSha256": null,
+      "activeSlot": 0,
+      "sourceFilesUnchanged": true,
+      "privateBytes": 1245155328,
+      "workingSetBytes": 1304358912,
+      "masters": []
+    }
+  ]
+}

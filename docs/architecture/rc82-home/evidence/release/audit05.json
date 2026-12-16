@@ -1,0 +1,26 @@
+{
+  "evidenceStatus": "PASS",
+  "sourceCommit": "6b5c42c532e333beef0a3a280a065aa8d8a6ef47",
+  "tag": "05",
+  "regression": {
+    "total": 4253,
+    "Passed": 4064,
+    "Failed": 88,
+    "NotExecuted": 101,
+    "servicePassed": 4,
+    "allDotnetTotal": 4257,
+    "allDotnetPassed": 4068
+  },
+  "notes": [
+    "All 853 ZIP entry lengths and SHA-256 values verified.",
+    "Ordinary no-hook shortcut capture unavailable; separate read-only-hook screenshot is distinguished.",
+    "Six RAW paths, two source contents. Retained masters stayed within 512 MiB, not a process memory cap.",
+    "WPF product controls, locked group, A550 mask, separate process and full TIFF16 verified.",
+    "Full six-project regression retains 88 failures and 101 unexecuted; service 4/4 separately.",
+    "Four RAW persistence cases and the SelectionApi workflow were run in the full suite.",
+    "20 first-selection originals, 40 exports and 20 ordered ZIP entries matched local receipts.",
+    "Full complex-mask timing failure retained. Single-method and test-only rebuild results separate.",
+    "Release configuration, 24 independent CMS checks and entry history verified.",
+    "Logical scales only. Physical display switching remains unverified."
+  ]
+}

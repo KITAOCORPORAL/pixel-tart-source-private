@@ -1,8 +1,30 @@
 # Windows 实际运行验收
 
+## 第五候选 6b5c42c5
+
+**PARTIAL。** [普通快捷方式](evidence/release/entry05.json)在独立非输入桌面实际打开，主窗口可见，从关闭按钮正常退出并释放活动回执。普通 Win32 截图无有效画面，另在隔离空工作区用同版自包含 EXE 进行只读 WPF 取图，见[截图记录](evidence/release/capture05.json)。已目视 `entry-capture05/run/workbench.png` 的左侧模块、项目概览、日历和任务中心，空项目及处理任务均为 0。界面上的日期来自 Windows 本地时钟。
+
+[真实暗室页面](evidence/tests/graph-controls05.json)由普通 Release 组件在 WPF 测试窗口通过菜单和实际控件操作。已查看 `graph-controls05/page/professional.png`、`simple.png` 和 `scene05/raw-mask.png`。照片、分支接线、50% 混合、38 DIP 专业锁定组、画笔缩略图和胶片条可见。左侧预设有名称但无缩略图，专业视图右侧的窄条提示不完整。不能凭这些图证明每个按钮或整场拍摄的交互都可用。截图及原图只留本机。
+
+### 独立应用和图像专项
+
+[独立应用](evidence/workflow/release05/isolated-app.json) 15/16，[图像补测](evidence/workflow/release05/isolated-imaging.json) 34/35，和第四候选相同。后者用两张获授权样片的调整尺寸副本，不代表 3300 万像素原生传感器输入。两处分别是 `Phase3ReopenProjectExportAlphaAndUnfavorite`、`UsedPhase3SwitchLibraryRestoreOriginalAndExport`。重开、画布身份与跨库状态的前置断言已通过，首错均来自 `CanvasFavoriteAppAcceptanceTests.NativeExport` 操作 Windows“另存为”时的 UI Automation 异常。原两条路径都未留下对话框成功回执和预期透明 PNG，后面的透明度、取消收藏和原件末验未完成。不能把它们归为像素错误或仅凭其他测试通过排除风险。
+
+[另存为独立定位](evidence/workflow/release05/save-dialog.json)保留全部结果。外置带源符号的测试副本定位至第 109 行保存按钮 `InvokePattern.Invoke()`。文件名和同进程可用按钮都已找到。仅换同进程原生按钮消息仍超时。另一次联合使用系统解析的完整路径和同进程按钮消息，收藏三阶段 3/3 通过，得到 1920×1080 透明 PNG，透明像素 2,013,600，非透明 60,000，取消收藏断言通过。最后仅把运行目录解析为原生绝对路径，用未经修改的同源测试程序集和原 UIA 调用，收藏及已用素材共 4/6 通过，两组第 3 阶段仍失败。单独改路径不足，未将组合处理写进正式夹具，未以补验替换原失败。诊断副本曾缺 SQLite 原生组件和一次辅助编译遗漏，均留在本地。交互桌面实测仍待验证。
+
+[正式 Release 色彩管理](evidence/workflow/release05/managed-final.json) 24/24，其中合成 12 项、独立重开 1 项、文档及保护 11 项。补测与全仓结果分列，没有用专项替换全仓失败或跳过。
+
+### 五档逻辑缩放
+
+第五版 UiReview 专用构建完成 100%、125%、150%、200% 主矩阵 106/106，另有 175% 八种状态 8/8，布局合同 91/91。工作台、素材库网格、筛选、右键菜单、放大、日历关联、灵感集和最近图库均可在 175% 预览图中看到。主矩阵有 17 张画面提示可能重叠。[逐图检查与第四版比较](evidence/tests/dpi05/README.md)中 106 项对应布局计数没有变化。图库在 150% 分辨率示例里，底部滚动内容仍有部分被裁切，未验证实际滚动可达。175% 的受控捕获宿主结束码是 −1，观察器正常结束，不作为用户关闭程序的证据。普通快捷方式的正常关闭使用独立记录。未做物理换屏验证。
+
+## 第四候选 a654bd2d（历史）
+
+[逻辑 DPI 复核](evidence/tests/dpi04/README.md)包括106张主图与175%八态，共17张历史重叠提示。独立应用和图像专项分别为[15/16](evidence/workflow/release04/isolated-app.json)和[34/35](evidence/workflow/release04/isolated-imaging.json)。[CMS](evidence/workflow/release04/managed-final.json) 24/24。两次真实 A550 手动导入后未能保存，保留[原失败](evidence/tests/graph-controls04.json)。独立曝光画笔案例重开与 TIFF16 通过，不能冲销菜单失败。
+
 ## 第三候选 d5f856a8
 
-**PARTIAL。** 当前桌面入口为“光镜 RC8.2 家庭工作流版”，绑定普通自包含第三候选 `d5f856a8d6bebf41e4a9148be0aac1747d397f71`。使用独立非输入桌面和隔离数据。没有访问用户图库、自动打开浏览器、发送邮件或联系真实客户。截图、原始TRX、图像和数据库仅留本机；文档路径均相对本报告目录。第一、二候选结果在后文保留。
+**PARTIAL。** 当时桌面入口为“光镜 RC8.2 家庭工作流版”，绑定普通自包含第三候选 `d5f856a8d6bebf41e4a9148be0aac1747d397f71`。使用独立非输入桌面和隔离数据。没有访问用户图库、自动打开浏览器、发送邮件或联系真实客户。截图、原始TRX、图像和数据库仅留本机；文档路径均相对本报告目录。第一、二候选结果在后文保留。
 
 |层级与路径|真实结果|证据与局限|
 |---|---|---|

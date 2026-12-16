@@ -1,0 +1,2126 @@
+{
+  "status": "PASS",
+  "sourceCommit": "a654bd2dc92e1511fa240e637e28bd9072e9f884",
+  "paths": 27,
+  "repeatsPerPath": 3,
+  "warmRepeatsPerPath": 2,
+  "rawSampleCount": 63479,
+  "rawSampleStride": 223,
+  "numericPointCount": 12,
+  "maxAbs": 4.76837158203125e-07,
+  "maxScaled": 1.1920928955078125e-07,
+  "maxRelativeAboveEpsilon": 0.019125136822854345,
+  "nearZeroMaxAbs": 2.0843756942667824e-08,
+  "nonfinite": 0,
+  "privatePeakMiB": 448.71875,
+  "workingSetPeakMiB": 453.1953125,
+  "rows": [
+    {
+      "space": "LinearProPhotoD50V2",
+      "operator": "identity-roundtrip",
+      "operations": 1,
+      "slots": 2,
+      "raw": {
+        "pixels": 63479,
+        "channels": 190437,
+        "maxAbs": 0,
+        "meanAbs": 0,
+        "maxScaled": 0,
+        "maxRelativeAboveEpsilon": 0,
+        "meanRelativeAboveEpsilon": 0,
+        "relativeEpsilon": 1e-06,
+        "relativeCount": 184692,
+        "nearZeroCount": 5745,
+        "nearZeroMaxAbs": 0,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)<1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "authorized-RAW-sample",
+          "sample": 0,
+          "sourceX": 0,
+          "sourceY": 0,
+          "channel": "R"
+        },
+        "worstCpu": 0.06461041,
+        "worstGpu": 0.06461041,
+        "worstRelative": {
+          "kind": "authorized-RAW-sample",
+          "sample": 0,
+          "sourceX": 0,
+          "sourceY": 0,
+          "channel": "R"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "numeric": {
+        "pixels": 12,
+        "channels": 36,
+        "maxAbs": 0,
+        "meanAbs": 0,
+        "maxScaled": 0,
+        "maxRelativeAboveEpsilon": 0,
+        "meanRelativeAboveEpsilon": 0,
+        "relativeEpsilon": 1e-06,
+        "relativeCount": 27,
+        "nearZeroCount": 9,
+        "nearZeroMaxAbs": 0,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)<1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "explicit-numeric-point:neutral-black",
+          "sample": 63479,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "R"
+        },
+        "worstCpu": 0,
+        "worstGpu": 0,
+        "worstRelative": {
+          "kind": "explicit-numeric-point:neutral-black",
+          "sample": 63479,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "R"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "warmMedianMs": {
+        "cpu": 5.94595,
+        "UploadMs": 1.63895,
+        "DispatchMs": 0.2423,
+        "ReadbackMs": 0.79525,
+        "TotalMs": 3.9662500000000005
+      },
+      "peakDeviceBytes": 3047732
+    },
+    {
+      "space": "LinearProPhotoD50V2",
+      "operator": "exposure",
+      "operations": 1,
+      "slots": 2,
+      "raw": {
+        "pixels": 63479,
+        "channels": 190437,
+        "maxAbs": 0,
+        "meanAbs": 0,
+        "maxScaled": 0,
+        "maxRelativeAboveEpsilon": 0,
+        "meanRelativeAboveEpsilon": 0,
+        "relativeEpsilon": 1e-06,
+        "relativeCount": 184872,
+        "nearZeroCount": 5565,
+        "nearZeroMaxAbs": 0,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)<1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "authorized-RAW-sample",
+          "sample": 0,
+          "sourceX": 0,
+          "sourceY": 0,
+          "channel": "R"
+        },
+        "worstCpu": 0.108661324,
+        "worstGpu": 0.108661324,
+        "worstRelative": {
+          "kind": "authorized-RAW-sample",
+          "sample": 0,
+          "sourceX": 0,
+          "sourceY": 0,
+          "channel": "R"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "numeric": {
+        "pixels": 12,
+        "channels": 36,
+        "maxAbs": 0,
+        "meanAbs": 0,
+        "maxScaled": 0,
+        "maxRelativeAboveEpsilon": 0,
+        "meanRelativeAboveEpsilon": 0,
+        "relativeEpsilon": 1e-06,
+        "relativeCount": 27,
+        "nearZeroCount": 9,
+        "nearZeroMaxAbs": 0,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)<1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "explicit-numeric-point:neutral-black",
+          "sample": 63479,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "R"
+        },
+        "worstCpu": 0,
+        "worstGpu": 0,
+        "worstRelative": {
+          "kind": "explicit-numeric-point:neutral-black",
+          "sample": 63479,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "R"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "warmMedianMs": {
+        "cpu": 6.3301,
+        "UploadMs": 1.33875,
+        "DispatchMs": 0.2109,
+        "ReadbackMs": 0.7978,
+        "TotalMs": 3.5065999999999997
+      },
+      "peakDeviceBytes": 3047732
+    },
+    {
+      "space": "LinearProPhotoD50V2",
+      "operator": "contrast",
+      "operations": 1,
+      "slots": 2,
+      "raw": {
+        "pixels": 63479,
+        "channels": 190437,
+        "maxAbs": 5.960464477539063e-08,
+        "meanAbs": 1.220252965508874e-09,
+        "maxScaled": 5.960464477539063e-08,
+        "maxRelativeAboveEpsilon": 2.3600321011566398e-07,
+        "meanRelativeAboveEpsilon": 2.7043378869158196e-08,
+        "relativeEpsilon": 1e-06,
+        "relativeCount": 184681,
+        "nearZeroCount": 5756,
+        "nearZeroMaxAbs": 1.1368683772161603e-13,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)<1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "authorized-RAW-sample",
+          "sample": 389,
+          "sourceX": 3803,
+          "sourceY": 18,
+          "channel": "R"
+        },
+        "worstCpu": 0.28136688,
+        "worstGpu": 0.28136694,
+        "worstRelative": {
+          "kind": "authorized-RAW-sample",
+          "sample": 3657,
+          "sourceX": 4503,
+          "sourceY": 176,
+          "channel": "R"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "numeric": {
+        "pixels": 12,
+        "channels": 36,
+        "maxAbs": 1.862645149230957e-09,
+        "meanAbs": 7.761021455128987e-11,
+        "maxScaled": 1.862645149230957e-09,
+        "maxRelativeAboveEpsilon": 9.969881983515997e-08,
+        "meanRelativeAboveEpsilon": 1.2015800384965103e-08,
+        "relativeEpsilon": 1e-06,
+        "relativeCount": 27,
+        "nearZeroCount": 9,
+        "nearZeroMaxAbs": 0,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)<1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "explicit-numeric-point:blue-purple-like-numeric",
+          "sample": 63485,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "G"
+        },
+        "worstCpu": 0.023478616,
+        "worstGpu": 0.023478614,
+        "worstRelative": {
+          "kind": "explicit-numeric-point:black-fabric-like-numeric",
+          "sample": 63486,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "G"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "warmMedianMs": {
+        "cpu": 9.8622,
+        "UploadMs": 1.3855499999999998,
+        "DispatchMs": 0.21545,
+        "ReadbackMs": 0.7378,
+        "TotalMs": 3.633
+      },
+      "peakDeviceBytes": 3047732
+    },
+    {
+      "space": "LinearProPhotoD50V2",
+      "operator": "wb",
+      "operations": 1,
+      "slots": 2,
+      "raw": {
+        "pixels": 63479,
+        "channels": 190437,
+        "maxAbs": 2.980232238769531e-08,
+        "meanAbs": 5.511434778147618e-10,
+        "maxScaled": 2.980232238769531e-08,
+        "maxRelativeAboveEpsilon": 6.734736393437913e-07,
+        "meanRelativeAboveEpsilon": 1.4616712017172422e-08,
+        "relativeEpsilon": 1e-06,
+        "relativeCount": 189701,
+        "nearZeroCount": 736,
+        "nearZeroMaxAbs": 8.668621376273222e-13,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)<1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "authorized-RAW-sample",
+          "sample": 4889,
+          "sourceX": 2759,
+          "sourceY": 236,
+          "channel": "G"
+        },
+        "worstCpu": 0.25678015,
+        "worstGpu": 0.25678012,
+        "worstRelative": {
+          "kind": "authorized-RAW-sample",
+          "sample": 56668,
+          "sourceX": 1828,
+          "sourceY": 2742,
+          "channel": "R"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "numeric": {
+        "pixels": 12,
+        "channels": 36,
+        "maxAbs": 2.384185791015625e-07,
+        "meanAbs": 1.2055453376310274e-08,
+        "maxScaled": 9.205192391282535e-08,
+        "maxRelativeAboveEpsilon": 9.360615658924626e-08,
+        "meanRelativeAboveEpsilon": 1.604950306148946e-08,
+        "relativeEpsilon": 1e-06,
+        "relativeCount": 27,
+        "nearZeroCount": 9,
+        "nearZeroMaxAbs": 8.881784197001252e-16,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)<1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "explicit-numeric-point:superwhite-numeric",
+          "sample": 63489,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "G"
+        },
+        "worstCpu": 2.9722517,
+        "worstGpu": 2.9722514,
+        "worstRelative": {
+          "kind": "explicit-numeric-point:skin-like-numeric",
+          "sample": 63483,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "B"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "warmMedianMs": {
+        "cpu": 7.7541,
+        "UploadMs": 6.30945,
+        "DispatchMs": 0.51955,
+        "ReadbackMs": 2.1383,
+        "TotalMs": 11.4978
+      },
+      "peakDeviceBytes": 3047732
+    },
+    {
+      "space": "LinearProPhotoD50V2",
+      "operator": "mix-Normal",
+      "operations": 2,
+      "slots": 3,
+      "raw": {
+        "pixels": 63479,
+        "channels": 190437,
+        "maxAbs": 5.960464477539063e-08,
+        "meanAbs": 3.194621541086502e-10,
+        "maxScaled": 5.960464477539063e-08,
+        "maxRelativeAboveEpsilon": 1.1919792195110787e-07,
+        "meanRelativeAboveEpsilon": 5.743857998087372e-09,
+        "relativeEpsilon": 1e-06,
+        "relativeCount": 184726,
+        "nearZeroCount": 5711,
+        "nearZeroMaxAbs": 5.684341886080802e-14,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)<1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "authorized-RAW-sample",
+          "sample": 19580,
+          "sourceX": 2564,
+          "sourceY": 947,
+          "channel": "R"
+        },
+        "worstCpu": 0.55316734,
+        "worstGpu": 0.5531674,
+        "worstRelative": {
+          "kind": "authorized-RAW-sample",
+          "sample": 21802,
+          "sourceX": 406,
+          "sourceY": 1055,
+          "channel": "B"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "numeric": {
+        "pixels": 12,
+        "channels": 36,
+        "maxAbs": 1.1920928955078125e-07,
+        "meanAbs": 4.967053731282552e-09,
+        "maxScaled": 7.951332754688345e-08,
+        "maxRelativeAboveEpsilon": 7.951332754688345e-08,
+        "meanRelativeAboveEpsilon": 5.889876114583959e-09,
+        "relativeEpsilon": 1e-06,
+        "relativeCount": 27,
+        "nearZeroCount": 9,
+        "nearZeroMaxAbs": 0,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)<1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "explicit-numeric-point:negative-numeric",
+          "sample": 63488,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "B"
+        },
+        "worstCpu": 1.4992366,
+        "worstGpu": 1.4992367,
+        "worstRelative": {
+          "kind": "explicit-numeric-point:blue-purple-like-numeric",
+          "sample": 63485,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "B"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "warmMedianMs": {
+        "cpu": 9.7455,
+        "UploadMs": 1.51615,
+        "DispatchMs": 0.23395,
+        "ReadbackMs": 0.76025,
+        "TotalMs": 3.90685
+      },
+      "peakDeviceBytes": 3809704
+    },
+    {
+      "space": "LinearProPhotoD50V2",
+      "operator": "mix-Multiply",
+      "operations": 2,
+      "slots": 3,
+      "raw": {
+        "pixels": 63479,
+        "channels": 190437,
+        "maxAbs": 2.980232238769531e-08,
+        "meanAbs": 6.077365792067867e-10,
+        "maxScaled": 2.980232238769531e-08,
+        "maxRelativeAboveEpsilon": 1.1920056472459544e-07,
+        "meanRelativeAboveEpsilon": 1.900529012186725e-08,
+        "relativeEpsilon": 1e-06,
+        "relativeCount": 184638,
+        "nearZeroCount": 5799,
+        "nearZeroMaxAbs": 5.684341886080802e-14,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)<1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "authorized-RAW-sample",
+          "sample": 18586,
+          "sourceX": 2086,
+          "sourceY": 899,
+          "channel": "R"
+        },
+        "worstCpu": 0.29338926,
+        "worstGpu": 0.2933893,
+        "worstRelative": {
+          "kind": "authorized-RAW-sample",
+          "sample": 25812,
+          "sourceX": 684,
+          "sourceY": 1249,
+          "channel": "R"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "numeric": {
+        "pixels": 12,
+        "channels": 36,
+        "maxAbs": 2.384185791015625e-07,
+        "meanAbs": 1.0373898740034804e-08,
+        "maxScaled": 9.626127002884181e-08,
+        "maxRelativeAboveEpsilon": 1.1585748324642864e-07,
+        "meanRelativeAboveEpsilon": 2.2457095919139295e-08,
+        "relativeEpsilon": 1e-06,
+        "relativeCount": 27,
+        "nearZeroCount": 9,
+        "nearZeroMaxAbs": 4.440892098500626e-16,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)<1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "explicit-numeric-point:superwhite-numeric",
+          "sample": 63489,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "B"
+        },
+        "worstCpu": 3.353036,
+        "worstGpu": 3.3530362,
+        "worstRelative": {
+          "kind": "explicit-numeric-point:red-clothing-like-numeric",
+          "sample": 63484,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "G"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "warmMedianMs": {
+        "cpu": 10.1842,
+        "UploadMs": 1.25805,
+        "DispatchMs": 0.638,
+        "ReadbackMs": 0.9669,
+        "TotalMs": 4.1947
+      },
+      "peakDeviceBytes": 3809704
+    },
+    {
+      "space": "LinearProPhotoD50V2",
+      "operator": "mix-Screen",
+      "operations": 2,
+      "slots": 3,
+      "raw": {
+        "pixels": 63479,
+        "channels": 190437,
+        "maxAbs": 5.960464477539063e-08,
+        "meanAbs": 5.595844515440636e-09,
+        "maxScaled": 5.960464477539063e-08,
+        "maxRelativeAboveEpsilon": 4.728921025491176e-05,
+        "meanRelativeAboveEpsilon": 4.859164282366881e-07,
+        "relativeEpsilon": 1e-06,
+        "relativeCount": 184826,
+        "nearZeroCount": 5611,
+        "nearZeroMaxAbs": 2.2737367544323206e-13,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)<1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "authorized-RAW-sample",
+          "sample": 19022,
+          "sourceX": 2546,
+          "sourceY": 920,
+          "channel": "R"
+        },
+        "worstCpu": 0.5473734,
+        "worstGpu": 0.54737335,
+        "worstRelative": {
+          "kind": "authorized-RAW-sample",
+          "sample": 4442,
+          "sourceX": 4454,
+          "sourceY": 214,
+          "channel": "B"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "numeric": {
+        "pixels": 12,
+        "channels": 36,
+        "maxAbs": 5.960464477539063e-08,
+        "meanAbs": 4.540197612929514e-09,
+        "maxScaled": 5.960464477539063e-08,
+        "maxRelativeAboveEpsilon": 2.142110027339444e-06,
+        "meanRelativeAboveEpsilon": 1.7931871129331166e-07,
+        "relativeEpsilon": 1e-06,
+        "relativeCount": 27,
+        "nearZeroCount": 9,
+        "nearZeroMaxAbs": 4.440892098500626e-16,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)<1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "explicit-numeric-point:superwhite-numeric",
+          "sample": 63489,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "B"
+        },
+        "worstCpu": 0.9534819,
+        "worstGpu": 0.953482,
+        "worstRelative": {
+          "kind": "explicit-numeric-point:black-fabric-like-numeric",
+          "sample": 63486,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "R"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "warmMedianMs": {
+        "cpu": 12.0393,
+        "UploadMs": 1.56555,
+        "DispatchMs": 0.22565,
+        "ReadbackMs": 0.7382500000000001,
+        "TotalMs": 4.096
+      },
+      "peakDeviceBytes": 3809704
+    },
+    {
+      "space": "LinearProPhotoD50V2",
+      "operator": "mix-Darken",
+      "operations": 2,
+      "slots": 3,
+      "raw": {
+        "pixels": 63479,
+        "channels": 190437,
+        "maxAbs": 2.2737367544323206e-13,
+        "meanAbs": 8.461364552367662e-18,
+        "maxScaled": 2.2737367544323206e-13,
+        "maxRelativeAboveEpsilon": 8.846925366099042e-08,
+        "meanRelativeAboveEpsilon": 2.008759842525692e-12,
+        "relativeEpsilon": 1e-06,
+        "relativeCount": 184720,
+        "nearZeroCount": 5717,
+        "nearZeroMaxAbs": 5.684341886080802e-14,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)<1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "authorized-RAW-sample",
+          "sample": 48687,
+          "sourceX": 753,
+          "sourceY": 2356,
+          "channel": "R"
+        },
+        "worstCpu": -3.5918292e-06,
+        "worstGpu": -3.591829e-06,
+        "worstRelative": {
+          "kind": "authorized-RAW-sample",
+          "sample": 5973,
+          "sourceX": 267,
+          "sourceY": 289,
+          "channel": "R"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "numeric": {
+        "pixels": 12,
+        "channels": 36,
+        "maxAbs": 0,
+        "meanAbs": 0,
+        "maxScaled": 0,
+        "maxRelativeAboveEpsilon": 0,
+        "meanRelativeAboveEpsilon": 0,
+        "relativeEpsilon": 1e-06,
+        "relativeCount": 27,
+        "nearZeroCount": 9,
+        "nearZeroMaxAbs": 0,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)<1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "explicit-numeric-point:neutral-black",
+          "sample": 63479,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "R"
+        },
+        "worstCpu": 0,
+        "worstGpu": 0,
+        "worstRelative": {
+          "kind": "explicit-numeric-point:neutral-black",
+          "sample": 63479,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "R"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "warmMedianMs": {
+        "cpu": 9.912500000000001,
+        "UploadMs": 1.7232500000000002,
+        "DispatchMs": 0.2505,
+        "ReadbackMs": 0.8165,
+        "TotalMs": 4.1996
+      },
+      "peakDeviceBytes": 3809704
+    },
+    {
+      "space": "LinearProPhotoD50V2",
+      "operator": "mix-Lighten",
+      "operations": 2,
+      "slots": 3,
+      "raw": {
+        "pixels": 63479,
+        "channels": 190437,
+        "maxAbs": 5.960464477539063e-08,
+        "meanAbs": 3.194621456472857e-10,
+        "maxScaled": 5.960464477539063e-08,
+        "maxRelativeAboveEpsilon": 1.1919792195110787e-07,
+        "meanRelativeAboveEpsilon": 5.742719761105029e-09,
+        "relativeEpsilon": 1e-06,
+        "relativeCount": 184698,
+        "nearZeroCount": 5739,
+        "nearZeroMaxAbs": 5.684341886080802e-14,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)<1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "authorized-RAW-sample",
+          "sample": 19580,
+          "sourceX": 2564,
+          "sourceY": 947,
+          "channel": "R"
+        },
+        "worstCpu": 0.55316734,
+        "worstGpu": 0.5531674,
+        "worstRelative": {
+          "kind": "authorized-RAW-sample",
+          "sample": 21802,
+          "sourceX": 406,
+          "sourceY": 1055,
+          "channel": "B"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "numeric": {
+        "pixels": 12,
+        "channels": 36,
+        "maxAbs": 1.1920928955078125e-07,
+        "meanAbs": 4.967053731282552e-09,
+        "maxScaled": 7.951332754688345e-08,
+        "maxRelativeAboveEpsilon": 7.951332754688345e-08,
+        "meanRelativeAboveEpsilon": 5.889876114583959e-09,
+        "relativeEpsilon": 1e-06,
+        "relativeCount": 27,
+        "nearZeroCount": 9,
+        "nearZeroMaxAbs": 0,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)<1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "explicit-numeric-point:negative-numeric",
+          "sample": 63488,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "B"
+        },
+        "worstCpu": 1.4992366,
+        "worstGpu": 1.4992367,
+        "worstRelative": {
+          "kind": "explicit-numeric-point:blue-purple-like-numeric",
+          "sample": 63485,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "B"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "warmMedianMs": {
+        "cpu": 10.2688,
+        "UploadMs": 1.94395,
+        "DispatchMs": 0.2213,
+        "ReadbackMs": 0.8502000000000001,
+        "TotalMs": 4.62505
+      },
+      "peakDeviceBytes": 3809704
+    },
+    {
+      "space": "LinearSRgbD65",
+      "operator": "identity-roundtrip",
+      "operations": 1,
+      "slots": 2,
+      "raw": {
+        "pixels": 63479,
+        "channels": 190437,
+        "maxAbs": 0,
+        "meanAbs": 0,
+        "maxScaled": 0,
+        "maxRelativeAboveEpsilon": 0,
+        "meanRelativeAboveEpsilon": 0,
+        "relativeEpsilon": 1e-06,
+        "relativeCount": 184692,
+        "nearZeroCount": 5745,
+        "nearZeroMaxAbs": 0,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)<1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "authorized-RAW-sample",
+          "sample": 0,
+          "sourceX": 0,
+          "sourceY": 0,
+          "channel": "R"
+        },
+        "worstCpu": 0.06461041,
+        "worstGpu": 0.06461041,
+        "worstRelative": {
+          "kind": "authorized-RAW-sample",
+          "sample": 0,
+          "sourceX": 0,
+          "sourceY": 0,
+          "channel": "R"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "numeric": {
+        "pixels": 12,
+        "channels": 36,
+        "maxAbs": 0,
+        "meanAbs": 0,
+        "maxScaled": 0,
+        "maxRelativeAboveEpsilon": 0,
+        "meanRelativeAboveEpsilon": 0,
+        "relativeEpsilon": 1e-06,
+        "relativeCount": 27,
+        "nearZeroCount": 9,
+        "nearZeroMaxAbs": 0,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)<1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "explicit-numeric-point:neutral-black",
+          "sample": 63479,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "R"
+        },
+        "worstCpu": 0,
+        "worstGpu": 0,
+        "worstRelative": {
+          "kind": "explicit-numeric-point:neutral-black",
+          "sample": 63479,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "R"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "warmMedianMs": {
+        "cpu": 8.7066,
+        "UploadMs": 1.388,
+        "DispatchMs": 0.22185,
+        "ReadbackMs": 0.76225,
+        "TotalMs": 3.6071
+      },
+      "peakDeviceBytes": 3047732
+    },
+    {
+      "space": "LinearSRgbD65",
+      "operator": "exposure",
+      "operations": 1,
+      "slots": 2,
+      "raw": {
+        "pixels": 63479,
+        "channels": 190437,
+        "maxAbs": 1.1920928955078125e-07,
+        "meanAbs": 2.5259542675625255e-09,
+        "maxScaled": 1.1920928955078125e-07,
+        "maxRelativeAboveEpsilon": 0.0018781493931779298,
+        "meanRelativeAboveEpsilon": 3.369814858373025e-07,
+        "relativeEpsilon": 1e-06,
+        "relativeCount": 184871,
+        "nearZeroCount": 5566,
+        "nearZeroMaxAbs": 1.5176055967458524e-09,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)<1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "authorized-RAW-sample",
+          "sample": 19165,
+          "sourceX": 2179,
+          "sourceY": 927,
+          "channel": "R"
+        },
+        "worstCpu": 0.6638373,
+        "worstGpu": 0.6638372,
+        "worstRelative": {
+          "kind": "authorized-RAW-sample",
+          "sample": 29535,
+          "sourceX": 1473,
+          "sourceY": 1429,
+          "channel": "B"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "numeric": {
+        "pixels": 12,
+        "channels": 36,
+        "maxAbs": 2.384185791015625e-07,
+        "meanAbs": 1.6259339950187213e-08,
+        "maxScaled": 7.088228168363565e-08,
+        "maxRelativeAboveEpsilon": 1.9689539282501375e-07,
+        "meanRelativeAboveEpsilon": 3.543429281029861e-08,
+        "relativeEpsilon": 1e-06,
+        "relativeCount": 27,
+        "nearZeroCount": 9,
+        "nearZeroMaxAbs": 6.091140978647762e-17,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)<1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "explicit-numeric-point:superwhite-numeric",
+          "sample": 63489,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "B"
+        },
+        "worstCpu": 3.363585,
+        "worstGpu": 3.3635848,
+        "worstRelative": {
+          "kind": "explicit-numeric-point:negative-numeric",
+          "sample": 63488,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "G"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "warmMedianMs": {
+        "cpu": 11.982299999999999,
+        "UploadMs": 1.3428499999999999,
+        "DispatchMs": 0.21605000000000002,
+        "ReadbackMs": 0.7324999999999999,
+        "TotalMs": 3.6327999999999996
+      },
+      "peakDeviceBytes": 3047732
+    },
+    {
+      "space": "LinearSRgbD65",
+      "operator": "contrast",
+      "operations": 1,
+      "slots": 2,
+      "raw": {
+        "pixels": 63479,
+        "channels": 190437,
+        "maxAbs": 1.1920928955078125e-07,
+        "meanAbs": 2.2304635251550373e-09,
+        "maxScaled": 1.1920928955078125e-07,
+        "maxRelativeAboveEpsilon": 0.0011423662208564173,
+        "meanRelativeAboveEpsilon": 1.2586024847645028e-07,
+        "relativeEpsilon": 1e-06,
+        "relativeCount": 184681,
+        "nearZeroCount": 5756,
+        "nearZeroMaxAbs": 1.1044676284654997e-09,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)<1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "authorized-RAW-sample",
+          "sample": 19580,
+          "sourceX": 2564,
+          "sourceY": 947,
+          "channel": "R"
+        },
+        "worstCpu": 0.5046222,
+        "worstGpu": 0.5046221,
+        "worstRelative": {
+          "kind": "authorized-RAW-sample",
+          "sample": 48771,
+          "sourceX": 1053,
+          "sourceY": 2360,
+          "channel": "B"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "numeric": {
+        "pixels": 12,
+        "channels": 36,
+        "maxAbs": 2.384185791015625e-07,
+        "meanAbs": 2.544321533706453e-08,
+        "maxScaled": 1.1765987682893454e-07,
+        "maxRelativeAboveEpsilon": 2.909149726809022e-07,
+        "meanRelativeAboveEpsilon": 7.528137911041671e-08,
+        "relativeEpsilon": 1e-06,
+        "relativeCount": 27,
+        "nearZeroCount": 9,
+        "nearZeroMaxAbs": 0,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)<1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "explicit-numeric-point:superwhite-numeric",
+          "sample": 63489,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "B"
+        },
+        "worstCpu": 2.1394634,
+        "worstGpu": 2.1394637,
+        "worstRelative": {
+          "kind": "explicit-numeric-point:red-clothing-like-numeric",
+          "sample": 63484,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "G"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "warmMedianMs": {
+        "cpu": 15.45945,
+        "UploadMs": 1.6648999999999998,
+        "DispatchMs": 0.2314,
+        "ReadbackMs": 0.79645,
+        "TotalMs": 4.27215
+      },
+      "peakDeviceBytes": 3047732
+    },
+    {
+      "space": "LinearSRgbD65",
+      "operator": "wb",
+      "operations": 1,
+      "slots": 2,
+      "raw": {
+        "pixels": 63479,
+        "channels": 190437,
+        "maxAbs": 5.960464477539063e-08,
+        "meanAbs": 1.7311235536150043e-09,
+        "maxScaled": 5.960464477539063e-08,
+        "maxRelativeAboveEpsilon": 0.00012362084701460295,
+        "meanRelativeAboveEpsilon": 2.809640276187995e-07,
+        "relativeEpsilon": 1e-06,
+        "relativeCount": 189732,
+        "nearZeroCount": 705,
+        "nearZeroMaxAbs": 1.482547418163449e-10,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)<1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "authorized-RAW-sample",
+          "sample": 11721,
+          "sourceX": 1047,
+          "sourceY": 567,
+          "channel": "R"
+        },
+        "worstCpu": 0.25113186,
+        "worstGpu": 0.25113192,
+        "worstRelative": {
+          "kind": "authorized-RAW-sample",
+          "sample": 4074,
+          "sourceX": 726,
+          "sourceY": 197,
+          "channel": "R"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "numeric": {
+        "pixels": 12,
+        "channels": 36,
+        "maxAbs": 5.960464477539063e-08,
+        "meanAbs": 7.728683917677948e-09,
+        "maxScaled": 5.960464477539063e-08,
+        "maxRelativeAboveEpsilon": 2.05251440198043e-07,
+        "meanRelativeAboveEpsilon": 4.09385678799148e-08,
+        "relativeEpsilon": 1e-06,
+        "relativeCount": 27,
+        "nearZeroCount": 9,
+        "nearZeroMaxAbs": 8.881784197001252e-16,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)<1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "explicit-numeric-point:neutral-white",
+          "sample": 63482,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "G"
+        },
+        "worstCpu": 0.98923254,
+        "worstGpu": 0.9892326,
+        "worstRelative": {
+          "kind": "explicit-numeric-point:red-clothing-like-numeric",
+          "sample": 63484,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "G"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "warmMedianMs": {
+        "cpu": 13.92835,
+        "UploadMs": 1.5761,
+        "DispatchMs": 0.24130000000000001,
+        "ReadbackMs": 0.8731,
+        "TotalMs": 4.23555
+      },
+      "peakDeviceBytes": 3047732
+    },
+    {
+      "space": "LinearSRgbD65",
+      "operator": "mix-Normal",
+      "operations": 2,
+      "slots": 3,
+      "raw": {
+        "pixels": 63479,
+        "channels": 190437,
+        "maxAbs": 1.1920928955078125e-07,
+        "meanAbs": 1.9148921575396277e-09,
+        "maxScaled": 1.1920928955078125e-07,
+        "maxRelativeAboveEpsilon": 0.0013976236979166667,
+        "meanRelativeAboveEpsilon": 1.532229033615843e-07,
+        "relativeEpsilon": 1e-06,
+        "relativeCount": 184726,
+        "nearZeroCount": 5711,
+        "nearZeroMaxAbs": 1.2309442354307976e-09,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)<1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "authorized-RAW-sample",
+          "sample": 20756,
+          "sourceX": 2156,
+          "sourceY": 1004,
+          "channel": "R"
+        },
+        "worstCpu": 0.5442094,
+        "worstGpu": 0.5442093,
+        "worstRelative": {
+          "kind": "authorized-RAW-sample",
+          "sample": 61825,
+          "sourceX": 4447,
+          "sourceY": 2991,
+          "channel": "B"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "numeric": {
+        "pixels": 12,
+        "channels": 36,
+        "maxAbs": 2.384185791015625e-07,
+        "meanAbs": 1.6149392197033364e-08,
+        "maxScaled": 1.088077004515302e-07,
+        "maxRelativeAboveEpsilon": 2.5841773148769667e-07,
+        "meanRelativeAboveEpsilon": 4.257167737522536e-08,
+        "relativeEpsilon": 1e-06,
+        "relativeCount": 27,
+        "nearZeroCount": 9,
+        "nearZeroMaxAbs": 8.881784197001252e-16,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)<1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "explicit-numeric-point:superwhite-numeric",
+          "sample": 63489,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "B"
+        },
+        "worstCpu": 2.3065176,
+        "worstGpu": 2.3065174,
+        "worstRelative": {
+          "kind": "explicit-numeric-point:red-clothing-like-numeric",
+          "sample": 63484,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "G"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "warmMedianMs": {
+        "cpu": 4.768,
+        "UploadMs": 1.4740000000000002,
+        "DispatchMs": 0.2188,
+        "ReadbackMs": 0.68885,
+        "TotalMs": 3.80455
+      },
+      "peakDeviceBytes": 3809704
+    },
+    {
+      "space": "LinearSRgbD65",
+      "operator": "mix-Multiply",
+      "operations": 2,
+      "slots": 3,
+      "raw": {
+        "pixels": 63479,
+        "channels": 190437,
+        "maxAbs": 8.940696716308594e-08,
+        "meanAbs": 1.3736612386755289e-09,
+        "maxScaled": 8.940696716308594e-08,
+        "maxRelativeAboveEpsilon": 7.670028232062466e-05,
+        "meanRelativeAboveEpsilon": 2.1785140734015954e-07,
+        "relativeEpsilon": 1e-06,
+        "relativeCount": 189009,
+        "nearZeroCount": 1428,
+        "nearZeroMaxAbs": 7.190692485892214e-11,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)<1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "authorized-RAW-sample",
+          "sample": 20322,
+          "sourceX": 2142,
+          "sourceY": 983,
+          "channel": "R"
+        },
+        "worstCpu": 0.48364514,
+        "worstGpu": 0.48364523,
+        "worstRelative": {
+          "kind": "authorized-RAW-sample",
+          "sample": 32301,
+          "sourceX": 819,
+          "sourceY": 1563,
+          "channel": "B"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "numeric": {
+        "pixels": 12,
+        "channels": 36,
+        "maxAbs": 1.1920928955078125e-07,
+        "meanAbs": 1.594889913124207e-08,
+        "maxScaled": 1.1086685910196957e-07,
+        "maxRelativeAboveEpsilon": 1.1431339772454609e-07,
+        "meanRelativeAboveEpsilon": 4.000157909374968e-08,
+        "relativeEpsilon": 1e-06,
+        "relativeCount": 27,
+        "nearZeroCount": 9,
+        "nearZeroMaxAbs": 4.440892098500626e-16,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)<1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "explicit-numeric-point:neutral-white",
+          "sample": 63482,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "B"
+        },
+        "worstCpu": 1.1532588,
+        "worstGpu": 1.1532587,
+        "worstRelative": {
+          "kind": "explicit-numeric-point:neutral-18pct",
+          "sample": 63481,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "R"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "warmMedianMs": {
+        "cpu": 3.5528,
+        "UploadMs": 1.3282,
+        "DispatchMs": 0.18319999999999997,
+        "ReadbackMs": 0.80115,
+        "TotalMs": 3.5147500000000003
+      },
+      "peakDeviceBytes": 3809704
+    },
+    {
+      "space": "LinearSRgbD65",
+      "operator": "mix-Screen",
+      "operations": 2,
+      "slots": 3,
+      "raw": {
+        "pixels": 63479,
+        "channels": 190437,
+        "maxAbs": 1.1920928955078125e-07,
+        "meanAbs": 6.172444759868588e-09,
+        "maxScaled": 1.1920928955078125e-07,
+        "maxRelativeAboveEpsilon": 0.01797971904734277,
+        "meanRelativeAboveEpsilon": 4.493455869649706e-05,
+        "relativeEpsilon": 1e-06,
+        "relativeCount": 189003,
+        "nearZeroCount": 1434,
+        "nearZeroMaxAbs": 1.9832725683954777e-08,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)<1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "authorized-RAW-sample",
+          "sample": 20322,
+          "sourceX": 2142,
+          "sourceY": 983,
+          "channel": "R"
+        },
+        "worstCpu": 0.63736266,
+        "worstGpu": 0.6373628,
+        "worstRelative": {
+          "kind": "authorized-RAW-sample",
+          "sample": 39821,
+          "sourceX": 467,
+          "sourceY": 1927,
+          "channel": "B"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "numeric": {
+        "pixels": 12,
+        "channels": 36,
+        "maxAbs": 1.1920928955078125e-07,
+        "meanAbs": 1.2753945298880638e-08,
+        "maxScaled": 1.1920928955078125e-07,
+        "maxRelativeAboveEpsilon": 1.4286883477607046e-06,
+        "meanRelativeAboveEpsilon": 1.9525704585779423e-07,
+        "relativeEpsilon": 1e-06,
+        "relativeCount": 27,
+        "nearZeroCount": 9,
+        "nearZeroMaxAbs": 4.440892098500626e-16,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)<1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "explicit-numeric-point:white-shirt-like-numeric",
+          "sample": 63487,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "R"
+        },
+        "worstCpu": 0.97034883,
+        "worstGpu": 0.9703487,
+        "worstRelative": {
+          "kind": "explicit-numeric-point:black-fabric-like-numeric",
+          "sample": 63486,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "R"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "warmMedianMs": {
+        "cpu": 3.72095,
+        "UploadMs": 1.7255,
+        "DispatchMs": 0.2445,
+        "ReadbackMs": 0.7517,
+        "TotalMs": 5.03485
+      },
+      "peakDeviceBytes": 3809704
+    },
+    {
+      "space": "LinearSRgbD65",
+      "operator": "mix-Darken",
+      "operations": 2,
+      "slots": 3,
+      "raw": {
+        "pixels": 63479,
+        "channels": 190437,
+        "maxAbs": 1.4901161193847656e-08,
+        "meanAbs": 3.545103241020409e-11,
+        "maxScaled": 1.4901161193847656e-08,
+        "maxRelativeAboveEpsilon": 0.00035389191513761467,
+        "meanRelativeAboveEpsilon": 2.594773684882018e-08,
+        "relativeEpsilon": 1e-06,
+        "relativeCount": 190085,
+        "nearZeroCount": 352,
+        "nearZeroMaxAbs": 3.5561242839321494e-10,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)<1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "authorized-RAW-sample",
+          "sample": 60785,
+          "sourceX": 2927,
+          "sourceY": 2941,
+          "channel": "G"
+        },
+        "worstCpu": 0.12825434,
+        "worstGpu": 0.12825432,
+        "worstRelative": {
+          "kind": "authorized-RAW-sample",
+          "sample": 8199,
+          "sourceX": 3609,
+          "sourceY": 396,
+          "channel": "B"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "numeric": {
+        "pixels": 12,
+        "channels": 36,
+        "maxAbs": 1.4901161193847656e-08,
+        "meanAbs": 6.726218864290997e-10,
+        "maxScaled": 1.4901161193847656e-08,
+        "maxRelativeAboveEpsilon": 1.6166199850806184e-06,
+        "meanRelativeAboveEpsilon": 6.605570605226791e-08,
+        "relativeEpsilon": 1e-06,
+        "relativeCount": 27,
+        "nearZeroCount": 9,
+        "nearZeroMaxAbs": 8.881784197001252e-16,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)<1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "explicit-numeric-point:negative-numeric",
+          "sample": 63488,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "G"
+        },
+        "worstCpu": 0.16588008,
+        "worstGpu": 0.1658801,
+        "worstRelative": {
+          "kind": "explicit-numeric-point:red-clothing-like-numeric",
+          "sample": 63484,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "G"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "warmMedianMs": {
+        "cpu": 3.0107999999999997,
+        "UploadMs": 1.25695,
+        "DispatchMs": 0.2324,
+        "ReadbackMs": 0.7314499999999999,
+        "TotalMs": 3.37085
+      },
+      "peakDeviceBytes": 3809704
+    },
+    {
+      "space": "LinearSRgbD65",
+      "operator": "mix-Lighten",
+      "operations": 2,
+      "slots": 3,
+      "raw": {
+        "pixels": 63479,
+        "channels": 190437,
+        "maxAbs": 1.1920928955078125e-07,
+        "meanAbs": 1.9144074636943744e-09,
+        "maxScaled": 1.1920928955078125e-07,
+        "maxRelativeAboveEpsilon": 2.7069110771382202e-06,
+        "meanRelativeAboveEpsilon": 4.76532229755539e-08,
+        "relativeEpsilon": 1e-06,
+        "relativeCount": 190116,
+        "nearZeroCount": 321,
+        "nearZeroMaxAbs": 1.9895196601282805e-13,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)<1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "authorized-RAW-sample",
+          "sample": 20756,
+          "sourceX": 2156,
+          "sourceY": 1004,
+          "channel": "R"
+        },
+        "worstCpu": 0.5442094,
+        "worstGpu": 0.5442093,
+        "worstRelative": {
+          "kind": "authorized-RAW-sample",
+          "sample": 28345,
+          "sourceX": 3367,
+          "sourceY": 1371,
+          "channel": "G"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "numeric": {
+        "pixels": 12,
+        "channels": 36,
+        "maxAbs": 2.384185791015625e-07,
+        "meanAbs": 1.7701596512672186e-08,
+        "maxScaled": 1.088077004515302e-07,
+        "maxRelativeAboveEpsilon": 1.9267395809148737e-07,
+        "meanRelativeAboveEpsilon": 4.079177478107242e-08,
+        "relativeEpsilon": 1e-06,
+        "relativeCount": 27,
+        "nearZeroCount": 9,
+        "nearZeroMaxAbs": 8.881784197001252e-16,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)<1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "explicit-numeric-point:superwhite-numeric",
+          "sample": 63489,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "B"
+        },
+        "worstCpu": 2.3065176,
+        "worstGpu": 2.3065174,
+        "worstRelative": {
+          "kind": "explicit-numeric-point:negative-numeric",
+          "sample": 63488,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "R"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "warmMedianMs": {
+        "cpu": 3.80965,
+        "UploadMs": 1.56425,
+        "DispatchMs": 0.2237,
+        "ReadbackMs": 0.7954,
+        "TotalMs": 4.09525
+      },
+      "peakDeviceBytes": 3809704
+    },
+    {
+      "space": "ACEScgAP1D60",
+      "operator": "identity-roundtrip",
+      "operations": 1,
+      "slots": 2,
+      "raw": {
+        "pixels": 63479,
+        "channels": 190437,
+        "maxAbs": 0,
+        "meanAbs": 0,
+        "maxScaled": 0,
+        "maxRelativeAboveEpsilon": 0,
+        "meanRelativeAboveEpsilon": 0,
+        "relativeEpsilon": 1e-06,
+        "relativeCount": 184692,
+        "nearZeroCount": 5745,
+        "nearZeroMaxAbs": 0,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)<1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "authorized-RAW-sample",
+          "sample": 0,
+          "sourceX": 0,
+          "sourceY": 0,
+          "channel": "R"
+        },
+        "worstCpu": 0.06461041,
+        "worstGpu": 0.06461041,
+        "worstRelative": {
+          "kind": "authorized-RAW-sample",
+          "sample": 0,
+          "sourceX": 0,
+          "sourceY": 0,
+          "channel": "R"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "numeric": {
+        "pixels": 12,
+        "channels": 36,
+        "maxAbs": 0,
+        "meanAbs": 0,
+        "maxScaled": 0,
+        "maxRelativeAboveEpsilon": 0,
+        "meanRelativeAboveEpsilon": 0,
+        "relativeEpsilon": 1e-06,
+        "relativeCount": 27,
+        "nearZeroCount": 9,
+        "nearZeroMaxAbs": 0,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)<1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "explicit-numeric-point:neutral-black",
+          "sample": 63479,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "R"
+        },
+        "worstCpu": 0,
+        "worstGpu": 0,
+        "worstRelative": {
+          "kind": "explicit-numeric-point:neutral-black",
+          "sample": 63479,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "R"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "warmMedianMs": {
+        "cpu": 1.6935,
+        "UploadMs": 1.4851999999999999,
+        "DispatchMs": 0.252,
+        "ReadbackMs": 0.8321000000000001,
+        "TotalMs": 3.81885
+      },
+      "peakDeviceBytes": 3047732
+    },
+    {
+      "space": "ACEScgAP1D60",
+      "operator": "exposure",
+      "operations": 1,
+      "slots": 2,
+      "raw": {
+        "pixels": 63479,
+        "channels": 190437,
+        "maxAbs": 1.1920928955078125e-07,
+        "meanAbs": 1.794854698265757e-09,
+        "maxScaled": 1.1920928955078125e-07,
+        "maxRelativeAboveEpsilon": 0.00047633128201479794,
+        "meanRelativeAboveEpsilon": 1.1018897919582543e-07,
+        "relativeEpsilon": 1e-06,
+        "relativeCount": 184870,
+        "nearZeroCount": 5567,
+        "nearZeroMaxAbs": 6.22378593106987e-10,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)<1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "authorized-RAW-sample",
+          "sample": 21128,
+          "sourceX": 2168,
+          "sourceY": 1022,
+          "channel": "G"
+        },
+        "worstCpu": 0.58036095,
+        "worstGpu": 0.58036107,
+        "worstRelative": {
+          "kind": "authorized-RAW-sample",
+          "sample": 42446,
+          "sourceX": 626,
+          "sourceY": 2054,
+          "channel": "R"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "numeric": {
+        "pixels": 12,
+        "channels": 36,
+        "maxAbs": 2.384185791015625e-07,
+        "meanAbs": 1.3775813182448234e-08,
+        "maxScaled": 1.0904964866929439e-07,
+        "maxRelativeAboveEpsilon": 1.77205788994156e-07,
+        "meanRelativeAboveEpsilon": 3.191558122163325e-08,
+        "relativeEpsilon": 1e-06,
+        "relativeCount": 27,
+        "nearZeroCount": 9,
+        "nearZeroMaxAbs": 1.7763568394002505e-15,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)<1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "explicit-numeric-point:negative-numeric",
+          "sample": 63488,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "B"
+        },
+        "worstCpu": 2.1863306,
+        "worstGpu": 2.1863303,
+        "worstRelative": {
+          "kind": "explicit-numeric-point:negative-numeric",
+          "sample": 63488,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "R"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "warmMedianMs": {
+        "cpu": 2.5137,
+        "UploadMs": 1.0699999999999998,
+        "DispatchMs": 0.1997,
+        "ReadbackMs": 0.7849,
+        "TotalMs": 3.17675
+      },
+      "peakDeviceBytes": 3047732
+    },
+    {
+      "space": "ACEScgAP1D60",
+      "operator": "contrast",
+      "operations": 1,
+      "slots": 2,
+      "raw": {
+        "pixels": 63479,
+        "channels": 190437,
+        "maxAbs": 8.940696716308594e-08,
+        "meanAbs": 1.9680146643879204e-09,
+        "maxScaled": 8.940696716308594e-08,
+        "maxRelativeAboveEpsilon": 0.000210126884987621,
+        "meanRelativeAboveEpsilon": 7.253859308677122e-08,
+        "relativeEpsilon": 1e-06,
+        "relativeCount": 184681,
+        "nearZeroCount": 5756,
+        "nearZeroMaxAbs": 3.6408209780347534e-10,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)<1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "authorized-RAW-sample",
+          "sample": 4334,
+          "sourceX": 3410,
+          "sourceY": 209,
+          "channel": "R"
+        },
+        "worstCpu": 0.26778343,
+        "worstGpu": 0.26778352,
+        "worstRelative": {
+          "kind": "authorized-RAW-sample",
+          "sample": 12518,
+          "sourceX": 3674,
+          "sourceY": 605,
+          "channel": "R"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "numeric": {
+        "pixels": 12,
+        "channels": 36,
+        "maxAbs": 1.1920928955078125e-07,
+        "meanAbs": 8.330163028505114e-09,
+        "maxScaled": 1.1178948698127582e-07,
+        "maxRelativeAboveEpsilon": 1.1178948698127582e-07,
+        "meanRelativeAboveEpsilon": 2.2711967137657787e-08,
+        "relativeEpsilon": 1e-06,
+        "relativeCount": 27,
+        "nearZeroCount": 9,
+        "nearZeroMaxAbs": 0,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)<1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "explicit-numeric-point:neutral-white",
+          "sample": 63482,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "B"
+        },
+        "worstCpu": 1.066373,
+        "worstGpu": 1.0663729,
+        "worstRelative": {
+          "kind": "explicit-numeric-point:neutral-white",
+          "sample": 63482,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "B"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "warmMedianMs": {
+        "cpu": 5.5037,
+        "UploadMs": 1.1796,
+        "DispatchMs": 0.179,
+        "ReadbackMs": 0.7396499999999999,
+        "TotalMs": 3.5987
+      },
+      "peakDeviceBytes": 3047732
+    },
+    {
+      "space": "ACEScgAP1D60",
+      "operator": "wb",
+      "operations": 1,
+      "slots": 2,
+      "raw": {
+        "pixels": 63479,
+        "channels": 190437,
+        "maxAbs": 5.960464477539063e-08,
+        "meanAbs": 1.3668472021444641e-09,
+        "maxScaled": 5.960464477539063e-08,
+        "maxRelativeAboveEpsilon": 0.00015578674923488907,
+        "meanRelativeAboveEpsilon": 7.762072135943303e-08,
+        "relativeEpsilon": 1e-06,
+        "relativeCount": 189725,
+        "nearZeroCount": 712,
+        "nearZeroMaxAbs": 8.319034350279253e-11,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)<1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "authorized-RAW-sample",
+          "sample": 6005,
+          "sourceX": 2795,
+          "sourceY": 290,
+          "channel": "G"
+        },
+        "worstCpu": 0.2604557,
+        "worstGpu": 0.26045576,
+        "worstRelative": {
+          "kind": "authorized-RAW-sample",
+          "sample": 36040,
+          "sourceX": 568,
+          "sourceY": 1744,
+          "channel": "R"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "numeric": {
+        "pixels": 12,
+        "channels": 36,
+        "maxAbs": 2.384185791015625e-07,
+        "meanAbs": 1.9117982902019627e-08,
+        "maxScaled": 8.023122639446885e-08,
+        "maxRelativeAboveEpsilon": 1.8693666053171703e-07,
+        "meanRelativeAboveEpsilon": 4.4396474376374936e-08,
+        "relativeEpsilon": 1e-06,
+        "relativeCount": 27,
+        "nearZeroCount": 9,
+        "nearZeroMaxAbs": 8.881784197001252e-16,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)<1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "explicit-numeric-point:superwhite-numeric",
+          "sample": 63489,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "G"
+        },
+        "worstCpu": 2.9716432,
+        "worstGpu": 2.971643,
+        "worstRelative": {
+          "kind": "explicit-numeric-point:skin-like-numeric",
+          "sample": 63483,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "B"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "warmMedianMs": {
+        "cpu": 2.3455500000000002,
+        "UploadMs": 1.23665,
+        "DispatchMs": 0.2144,
+        "ReadbackMs": 1.2418,
+        "TotalMs": 4.3449
+      },
+      "peakDeviceBytes": 3047732
+    },
+    {
+      "space": "ACEScgAP1D60",
+      "operator": "mix-Normal",
+      "operations": 2,
+      "slots": 3,
+      "raw": {
+        "pixels": 63479,
+        "channels": 190437,
+        "maxAbs": 8.940696716308594e-08,
+        "meanAbs": 1.4667345509445263e-09,
+        "maxScaled": 8.940696716308594e-08,
+        "maxRelativeAboveEpsilon": 0.00034221121668459424,
+        "meanRelativeAboveEpsilon": 7.454491248822353e-08,
+        "relativeEpsilon": 1e-06,
+        "relativeCount": 184725,
+        "nearZeroCount": 5712,
+        "nearZeroMaxAbs": 3.9693759390502237e-10,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)<1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "authorized-RAW-sample",
+          "sample": 16164,
+          "sourceX": 1116,
+          "sourceY": 782,
+          "channel": "R"
+        },
+        "worstCpu": 0.28704786,
+        "worstGpu": 0.28704795,
+        "worstRelative": {
+          "kind": "authorized-RAW-sample",
+          "sample": 46000,
+          "sourceX": 592,
+          "sourceY": 2226,
+          "channel": "R"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "numeric": {
+        "pixels": 12,
+        "channels": 36,
+        "maxAbs": 4.76837158203125e-07,
+        "meanAbs": 3.3598755407640125e-08,
+        "maxScaled": 1.0880771229064716e-07,
+        "maxRelativeAboveEpsilon": 2.5841848276177517e-07,
+        "meanRelativeAboveEpsilon": 4.897445038970727e-08,
+        "relativeEpsilon": 1e-06,
+        "relativeCount": 27,
+        "nearZeroCount": 9,
+        "nearZeroMaxAbs": 8.881784197001252e-16,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)<1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "explicit-numeric-point:superwhite-numeric",
+          "sample": 63489,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "R"
+        },
+        "worstCpu": 4.6130357,
+        "worstGpu": 4.613035,
+        "worstRelative": {
+          "kind": "explicit-numeric-point:negative-numeric",
+          "sample": 63488,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "R"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "warmMedianMs": {
+        "cpu": 3.5097,
+        "UploadMs": 1.3657,
+        "DispatchMs": 0.18355,
+        "ReadbackMs": 0.7948500000000001,
+        "TotalMs": 3.7465
+      },
+      "peakDeviceBytes": 3809704
+    },
+    {
+      "space": "ACEScgAP1D60",
+      "operator": "mix-Multiply",
+      "operations": 2,
+      "slots": 3,
+      "raw": {
+        "pixels": 63479,
+        "channels": 190437,
+        "maxAbs": 5.960464477539063e-08,
+        "meanAbs": 1.1617218049352347e-09,
+        "maxScaled": 5.960464477539063e-08,
+        "maxRelativeAboveEpsilon": 6.21814876316995e-05,
+        "meanRelativeAboveEpsilon": 1.0221884706350854e-07,
+        "relativeEpsilon": 1e-06,
+        "relativeCount": 186236,
+        "nearZeroCount": 4201,
+        "nearZeroMaxAbs": 1.325872744928347e-10,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)<1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "authorized-RAW-sample",
+          "sample": 19392,
+          "sourceX": 2112,
+          "sourceY": 938,
+          "channel": "R"
+        },
+        "worstCpu": 0.3395243,
+        "worstGpu": 0.33952424,
+        "worstRelative": {
+          "kind": "authorized-RAW-sample",
+          "sample": 20870,
+          "sourceX": 4538,
+          "sourceY": 1009,
+          "channel": "R"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "numeric": {
+        "pixels": 12,
+        "channels": 36,
+        "maxAbs": 2.384185791015625e-07,
+        "meanAbs": 1.8348348260541953e-08,
+        "maxScaled": 1.1130722206892744e-07,
+        "maxRelativeAboveEpsilon": 1.30951414406227e-07,
+        "meanRelativeAboveEpsilon": 3.842564955886199e-08,
+        "relativeEpsilon": 1e-06,
+        "relativeCount": 27,
+        "nearZeroCount": 9,
+        "nearZeroMaxAbs": 4.440892098500626e-16,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)<1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "explicit-numeric-point:superwhite-numeric",
+          "sample": 63489,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "B"
+        },
+        "worstCpu": 3.3383343,
+        "worstGpu": 3.338334,
+        "worstRelative": {
+          "kind": "explicit-numeric-point:skin-like-numeric",
+          "sample": 63483,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "B"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "warmMedianMs": {
+        "cpu": 3.56855,
+        "UploadMs": 1.25815,
+        "DispatchMs": 0.2113,
+        "ReadbackMs": 1.1303,
+        "TotalMs": 3.9263500000000002
+      },
+      "peakDeviceBytes": 3809704
+    },
+    {
+      "space": "ACEScgAP1D60",
+      "operator": "mix-Screen",
+      "operations": 2,
+      "slots": 3,
+      "raw": {
+        "pixels": 63479,
+        "channels": 190437,
+        "maxAbs": 8.940696716308594e-08,
+        "meanAbs": 6.285727166105272e-09,
+        "maxScaled": 8.940696716308594e-08,
+        "maxRelativeAboveEpsilon": 0.019125136822854345,
+        "meanRelativeAboveEpsilon": 2.849955181832904e-05,
+        "relativeEpsilon": 1e-06,
+        "relativeCount": 186343,
+        "nearZeroCount": 4094,
+        "nearZeroMaxAbs": 2.0843756942667824e-08,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)<1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "authorized-RAW-sample",
+          "sample": 4582,
+          "sourceX": 3418,
+          "sourceY": 221,
+          "channel": "G"
+        },
+        "worstCpu": 0.32856774,
+        "worstGpu": 0.32856765,
+        "worstRelative": {
+          "kind": "authorized-RAW-sample",
+          "sample": 7895,
+          "sourceX": 329,
+          "sourceY": 382,
+          "channel": "G"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "numeric": {
+        "pixels": 12,
+        "channels": 36,
+        "maxAbs": 2.384185791015625e-07,
+        "meanAbs": 1.711305234560059e-08,
+        "maxScaled": 1.0842457894127952e-07,
+        "maxRelativeAboveEpsilon": 2.0401605606361222e-06,
+        "meanRelativeAboveEpsilon": 2.519863669175812e-07,
+        "relativeEpsilon": 1e-06,
+        "relativeCount": 27,
+        "nearZeroCount": 9,
+        "nearZeroMaxAbs": 4.440892098500626e-16,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)<1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "explicit-numeric-point:superwhite-numeric",
+          "sample": 63489,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "R"
+        },
+        "worstCpu": -2.5758984,
+        "worstGpu": -2.5758982,
+        "worstRelative": {
+          "kind": "explicit-numeric-point:black-fabric-like-numeric",
+          "sample": 63486,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "R"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "warmMedianMs": {
+        "cpu": 3.67165,
+        "UploadMs": 1.34605,
+        "DispatchMs": 0.35675,
+        "ReadbackMs": 0.7316,
+        "TotalMs": 3.5347999999999997
+      },
+      "peakDeviceBytes": 3809704
+    },
+    {
+      "space": "ACEScgAP1D60",
+      "operator": "mix-Darken",
+      "operations": 2,
+      "slots": 3,
+      "raw": {
+        "pixels": 63479,
+        "channels": 190437,
+        "maxAbs": 1.4901161193847656e-08,
+        "meanAbs": 9.806447660365197e-12,
+        "maxScaled": 1.4901161193847656e-08,
+        "maxRelativeAboveEpsilon": 2.9302420225235074e-05,
+        "meanRelativeAboveEpsilon": 1.8249585847586974e-08,
+        "relativeEpsilon": 1e-06,
+        "relativeCount": 188558,
+        "nearZeroCount": 1879,
+        "nearZeroMaxAbs": 8.310507837450132e-11,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)<1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "authorized-RAW-sample",
+          "sample": 60785,
+          "sourceX": 2927,
+          "sourceY": 2941,
+          "channel": "G"
+        },
+        "worstCpu": 0.12834388,
+        "worstGpu": 0.1283439,
+        "worstRelative": {
+          "kind": "authorized-RAW-sample",
+          "sample": 62521,
+          "sourceX": 2983,
+          "sourceY": 3025,
+          "channel": "B"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "numeric": {
+        "pixels": 12,
+        "channels": 36,
+        "maxAbs": 5.960464477539063e-08,
+        "meanAbs": 1.7074247207066184e-09,
+        "maxScaled": 5.960464477539063e-08,
+        "maxRelativeAboveEpsilon": 2.343269812756339e-07,
+        "meanRelativeAboveEpsilon": 1.2136758689881553e-08,
+        "relativeEpsilon": 1e-06,
+        "relativeCount": 27,
+        "nearZeroCount": 9,
+        "nearZeroMaxAbs": 2.0816681711721685e-17,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)<1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "explicit-numeric-point:negative-numeric",
+          "sample": 63488,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "R"
+        },
+        "worstCpu": -0.25436527,
+        "worstGpu": -0.25436532,
+        "worstRelative": {
+          "kind": "explicit-numeric-point:negative-numeric",
+          "sample": 63488,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "R"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "warmMedianMs": {
+        "cpu": 2.8067,
+        "UploadMs": 1.5427,
+        "DispatchMs": 0.22065,
+        "ReadbackMs": 0.79305,
+        "TotalMs": 3.8868
+      },
+      "peakDeviceBytes": 3809704
+    },
+    {
+      "space": "ACEScgAP1D60",
+      "operator": "mix-Lighten",
+      "operations": 2,
+      "slots": 3,
+      "raw": {
+        "pixels": 63479,
+        "channels": 190437,
+        "maxAbs": 8.940696716308594e-08,
+        "meanAbs": 1.4666849984474605e-09,
+        "maxScaled": 8.940696716308594e-08,
+        "maxRelativeAboveEpsilon": 0.00012588410119398967,
+        "meanRelativeAboveEpsilon": 4.9582164476842954e-08,
+        "relativeEpsilon": 1e-06,
+        "relativeCount": 188607,
+        "nearZeroCount": 1830,
+        "nearZeroMaxAbs": 8.517986316292081e-11,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)<1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "authorized-RAW-sample",
+          "sample": 16164,
+          "sourceX": 1116,
+          "sourceY": 782,
+          "channel": "R"
+        },
+        "worstCpu": 0.28704786,
+        "worstGpu": 0.28704795,
+        "worstRelative": {
+          "kind": "authorized-RAW-sample",
+          "sample": 39341,
+          "sourceX": 4019,
+          "sourceY": 1903,
+          "channel": "B"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "numeric": {
+        "pixels": 12,
+        "channels": 36,
+        "maxAbs": 4.76837158203125e-07,
+        "meanAbs": 3.618576253473165e-08,
+        "maxScaled": 1.0880771229064716e-07,
+        "maxRelativeAboveEpsilon": 1.6905643433438128e-07,
+        "meanRelativeAboveEpsilon": 5.282738556457967e-08,
+        "relativeEpsilon": 1e-06,
+        "relativeCount": 27,
+        "nearZeroCount": 9,
+        "nearZeroMaxAbs": 6.938893903907228e-18,
+        "nearZeroPolicy": "Relative error omitted for abs(CPU)<1e-6; absolute error retained, scaled gate abs(error)/max(1,abs(CPU))",
+        "worst": {
+          "kind": "explicit-numeric-point:superwhite-numeric",
+          "sample": 63489,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "R"
+        },
+        "worstCpu": 4.6130357,
+        "worstGpu": 4.613035,
+        "worstRelative": {
+          "kind": "explicit-numeric-point:negative-numeric",
+          "sample": 63488,
+          "sourceX": -1,
+          "sourceY": -1,
+          "channel": "R"
+        },
+        "nonfinite": 0,
+        "nonfiniteChannelPositions": []
+      },
+      "warmMedianMs": {
+        "cpu": 3.9348,
+        "UploadMs": 1.43685,
+        "DispatchMs": 0.1933,
+        "ReadbackMs": 0.76345,
+        "TotalMs": 3.71205
+      },
+      "peakDeviceBytes": 3809704
+    }
+  ],
+  "scope": "Per-path two warm observations under concurrent work; host times, not GPU timestamps, UI frames, exclusive throughput or C1 equivalence. Numeric points are uncalibrated D50 fixtures; matrix-only and mixer-only kernels cannot be isolated via the published API."
+}

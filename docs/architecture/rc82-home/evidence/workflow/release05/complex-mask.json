@@ -1,0 +1,48 @@
+{
+  "sourceCommit": "6b5c42c532e333beef0a3a280a065aa8d8a6ef47",
+  "assembly": "a263bac78a726eb0f6d2d857f87e25cf4e4c0ffc7cfd27292de75c35612e8482",
+  "test": "ContinuousComplexMaskWorkerPublishesBeforePenStops",
+  "fullStatus": "FAIL",
+  "failedAssertion": "frames[0].Ms < 1000",
+  "fullTrxSha256": "82f938d2f37134054affbf033643cc6cdbf25641e61c74aa509415f35e527a29",
+  "fullDuration": "00:00:12.1064552",
+  "observationMs": [
+    0,
+    500,
+    1000,
+    2000
+  ],
+  "overlappingMethodIntervals": [
+    27,
+    27,
+    27,
+    20
+  ],
+  "isolatedTest": "Passed",
+  "isolatedTrxSha256": "62317f88d8f5636b04481ff108c6cf026cc82811a27b36452940481559205379",
+  "isolated": {
+    "sourceWidth": 6000,
+    "sourceHeight": 4000,
+    "strokes": 20,
+    "points": 20000,
+    "firstFrameMs": 189.8718,
+    "duringFrames": 70,
+    "total": 72,
+    "last": 99,
+    "maxConcurrency": 1,
+    "scope": "Actual compiled mask sampler under continuous inputs; not physical pointer"
+  },
+  "guard": {
+    "limitBytes": 2147483648,
+    "samples": 268,
+    "stopped": false,
+    "reason": null,
+    "exitCode": 0,
+    "seconds": 4.453000000008615,
+    "privatePeakBytes": 48185344,
+    "workingSetPeakBytes": 98766848,
+    "observedOwnedProcesses": 4,
+    "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+  },
+  "scope": "Same assembly, same method, isolated run only. Intervals include the subject, not measured CPU activity. No physical pen. Original full result retained."
+}

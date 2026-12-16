@@ -1,0 +1,277 @@
+{
+  "sourceCommit": "6b5c42c532e333beef0a3a280a065aa8d8a6ef47",
+  "status": "READ_ONLY_RECOMPUTED",
+  "scope": "Two already collected slow standard samples; no rerun, no new load, no physical display timing.",
+  "packageManifestSha256": "0ea9137bcfef6af19bc15099039627adbb2a2d3b623ca0405627f6106165006b",
+  "samples": [
+    {
+      "tool": "exposure",
+      "slowSample": {
+        "gesture": 2,
+        "inputGesture": 1,
+        "postedHeldMoveCount": 15,
+        "postedMoveIntervalMs": {
+          "p50": 46.80035,
+          "maximum": 47.985
+        },
+        "firstMoveToFirstValueEventMs": 80.3955,
+        "firstMoveToFirstPublicationMs": 103.0087,
+        "firstChangeMs": 115.5932,
+        "releaseToFirstFinePublicationMs": 68.8519,
+        "finePublicationToFinalObservedDrawingMs": 3.302,
+        "releaseToFinalObservedDrawingMs": 72.1539,
+        "direction": "decreasing posted x",
+        "rawDecodeOrIdentityOrCacheStageEventsWithinGesture": 0,
+        "firstValueToFirstPublicationMs": 22.6132,
+        "firstPublicationToFirstChangedDrawingMs": 12.5845,
+        "relativeTimelineOrigin": "first posted held move",
+        "relativeTimeline": [
+          {
+            "kind": "value",
+            "offsetMs": 80.3955
+          },
+          {
+            "kind": "value",
+            "offsetMs": 84.2839
+          },
+          {
+            "kind": "state",
+            "offsetMs": 90.572,
+            "state": "RenderingPreview"
+          },
+          {
+            "kind": "value",
+            "offsetMs": 98.5624
+          },
+          {
+            "kind": "draw",
+            "offsetMs": 115.5932
+          }
+        ],
+        "publicationsInWindow": [
+          {
+            "offsetMs": 103.0087,
+            "quality": "proxy"
+          }
+        ]
+      },
+      "allGestureContext": [
+        {
+          "gesture": 1,
+          "inputGesture": 0,
+          "postedHeldMoveCount": 15,
+          "postedMoveIntervalMs": {
+            "p50": 47.02905,
+            "maximum": 47.8489
+          },
+          "firstMoveToFirstValueEventMs": 7.8364,
+          "firstMoveToFirstPublicationMs": 26.754,
+          "firstChangeMs": 42.0499,
+          "releaseToFirstFinePublicationMs": 66.648,
+          "finePublicationToFinalObservedDrawingMs": 7.3146,
+          "releaseToFinalObservedDrawingMs": 73.9626
+        },
+        {
+          "gesture": 2,
+          "inputGesture": 1,
+          "postedHeldMoveCount": 15,
+          "postedMoveIntervalMs": {
+            "p50": 46.80035,
+            "maximum": 47.985
+          },
+          "firstMoveToFirstValueEventMs": 80.3955,
+          "firstMoveToFirstPublicationMs": 103.0087,
+          "firstChangeMs": 115.5932,
+          "releaseToFirstFinePublicationMs": 68.8519,
+          "finePublicationToFinalObservedDrawingMs": 3.302,
+          "releaseToFinalObservedDrawingMs": 72.1539
+        },
+        {
+          "gesture": 3,
+          "inputGesture": 2,
+          "postedHeldMoveCount": 15,
+          "postedMoveIntervalMs": {
+            "p50": 47.363550000000004,
+            "maximum": 47.8291
+          },
+          "firstMoveToFirstValueEventMs": 6.2615,
+          "firstMoveToFirstPublicationMs": 23.2635,
+          "firstChangeMs": 27.424,
+          "releaseToFirstFinePublicationMs": 78.0068,
+          "finePublicationToFinalObservedDrawingMs": 3.3785,
+          "releaseToFinalObservedDrawingMs": 81.3853
+        },
+        {
+          "gesture": 4,
+          "inputGesture": 3,
+          "postedHeldMoveCount": 15,
+          "postedMoveIntervalMs": {
+            "p50": 47.3274,
+            "maximum": 48.0544
+          },
+          "firstMoveToFirstValueEventMs": 6.0829,
+          "firstMoveToFirstPublicationMs": 30.7802,
+          "firstChangeMs": 42.5231,
+          "releaseToFirstFinePublicationMs": 68.094,
+          "finePublicationToFinalObservedDrawingMs": 11.6883,
+          "releaseToFinalObservedDrawingMs": 79.7823
+        },
+        {
+          "gesture": 5,
+          "inputGesture": 4,
+          "postedHeldMoveCount": 15,
+          "postedMoveIntervalMs": {
+            "p50": 47.12235,
+            "maximum": 47.9619
+          },
+          "firstMoveToFirstValueEventMs": 6.0275,
+          "firstMoveToFirstPublicationMs": 24.0458,
+          "firstChangeMs": 26.3301,
+          "releaseToFirstFinePublicationMs": 69.4478,
+          "finePublicationToFinalObservedDrawingMs": 3.6098,
+          "releaseToFinalObservedDrawingMs": 73.0576
+        },
+        {
+          "gesture": 6,
+          "inputGesture": 5,
+          "postedHeldMoveCount": 15,
+          "postedMoveIntervalMs": {
+            "p50": 47.4258,
+            "maximum": 48.028
+          },
+          "firstMoveToFirstValueEventMs": 4.9933,
+          "firstMoveToFirstPublicationMs": 22.0003,
+          "firstChangeMs": 26.3216,
+          "releaseToFirstFinePublicationMs": 64.1951,
+          "finePublicationToFinalObservedDrawingMs": 3.231,
+          "releaseToFinalObservedDrawingMs": 67.4261
+        }
+      ],
+      "sourceLogsSha256": {
+        "stress-exposure-final01/drawing.jsonl": "af95e58b1140e116404e971e297ad9256a7e706ca8287f31d0463dd17cd61b28",
+        "stress-exposure-final01/input.jsonl": "7c0ec74ab129bb4aa3ffccdf27ae612999ddc3fd6798828018ff5047dcfe8b24",
+        "stress-exposure-final01/exposure-launch.json": "0ac27f3b49dd0841e3fe417ec9af855a7d9c5d083c623ff979e9ee88e57372ae",
+        "trace-exposure-final01/preview-45952.jsonl": "b660db375e4a507354a723d505af0beea03aec38dfc4467666649a241ae575d9"
+      },
+      "measurementBoundary": "FramePublished is correlated by same process/time window and proxy/fine type; standard Drawing does not retain per-object frame evidence, so this is not exact per-frame identity linkage."
+    },
+    {
+      "tool": "temperature",
+      "slowSample": {
+        "gesture": 1,
+        "inputGesture": 0,
+        "postedHeldMoveCount": 15,
+        "postedMoveIntervalMs": {
+          "p50": 46.77435,
+          "maximum": 47.5093
+        },
+        "firstMoveToFirstValueEventMs": 29.4664,
+        "firstMoveToFirstPublicationMs": 80.9537,
+        "firstChangeMs": 91.3722,
+        "releaseToFirstFinePublicationMs": 153.5937,
+        "finePublicationToFinalObservedDrawingMs": 36.3301,
+        "releaseToFinalObservedDrawingMs": 189.9238,
+        "direction": "increasing posted x",
+        "rawDecodeOrIdentityOrCacheStageEventsWithinGesture": 0,
+        "firstValueToFirstPublicationMs": 51.4873,
+        "firstPublicationToFirstChangedDrawingMs": 10.4185,
+        "releaseToFirstObservedRenderingHighQualityStateMs": 5.6792,
+        "observedHighQualityStateToFinePublicationMs": 147.9145,
+        "relativeTimelineOrigin": "observed mouse-up",
+        "relativeTimeline": [
+          {
+            "kind": "mouse-up",
+            "offsetMs": 0.0
+          },
+          {
+            "kind": "drag-end",
+            "offsetMs": 1.9754
+          },
+          {
+            "kind": "state",
+            "offsetMs": 5.6792,
+            "state": "RenderingHighQuality"
+          },
+          {
+            "kind": "state",
+            "offsetMs": 189.857,
+            "state": "Idle"
+          },
+          {
+            "kind": "draw",
+            "offsetMs": 189.9238
+          }
+        ],
+        "publicationsInWindow": [
+          {
+            "offsetMs": 153.5937,
+            "quality": "fine"
+          }
+        ]
+      },
+      "allGestureContext": [
+        {
+          "gesture": 1,
+          "inputGesture": 0,
+          "postedHeldMoveCount": 15,
+          "postedMoveIntervalMs": {
+            "p50": 46.77435,
+            "maximum": 47.5093
+          },
+          "firstMoveToFirstValueEventMs": 29.4664,
+          "firstMoveToFirstPublicationMs": 80.9537,
+          "firstChangeMs": 91.3722,
+          "releaseToFirstFinePublicationMs": 153.5937,
+          "finePublicationToFinalObservedDrawingMs": 36.3301,
+          "releaseToFinalObservedDrawingMs": 189.9238
+        },
+        {
+          "gesture": 2,
+          "inputGesture": 1,
+          "postedHeldMoveCount": 15,
+          "postedMoveIntervalMs": {
+            "p50": 46.8639,
+            "maximum": 48.0783
+          },
+          "firstMoveToFirstValueEventMs": 6.218,
+          "firstMoveToFirstPublicationMs": 52.3536,
+          "firstChangeMs": 67.2518,
+          "releaseToFirstFinePublicationMs": 150.8684,
+          "finePublicationToFinalObservedDrawingMs": 11.8765,
+          "releaseToFinalObservedDrawingMs": 162.7449
+        },
+        {
+          "gesture": 3,
+          "inputGesture": 2,
+          "postedHeldMoveCount": 15,
+          "postedMoveIntervalMs": {
+            "p50": 47.1727,
+            "maximum": 48.1725
+          },
+          "firstMoveToFirstValueEventMs": 8.7666,
+          "firstMoveToFirstPublicationMs": 50.6133,
+          "firstChangeMs": 63.3189,
+          "releaseToFirstFinePublicationMs": 146.092,
+          "finePublicationToFinalObservedDrawingMs": 3.3015,
+          "releaseToFinalObservedDrawingMs": 149.3935
+        }
+      ],
+      "sourceLogsSha256": {
+        "tools/temperature/drag-evidence/drawing.jsonl": "d1c74cd0d632665490f576d90a1997452a5ea066c2764c31e4f777a919e8079b",
+        "tools/temperature/drag-evidence/input.jsonl": "67ee1a13da6dd75d5a1251ea32e6880c3c3925eee856e63ecdc95b771e391c91",
+        "tools/temperature/drag-evidence/launch.json": "90c95b004ceb72b49071f3bfbd4645beb8b83c8d8d91832bc10dcfa3262c3f91",
+        "tools/temperature/trace/preview-18252.jsonl": "4d0c40dc584eafcc6eb2758add8eb5a9a4d8e56e3d2a580bd2b7e9af7108a780"
+      },
+      "measurementBoundary": "FramePublished is correlated by same process/time window and proxy/fine type; standard Drawing does not retain per-object frame evidence, so this is not exact per-frame identity linkage."
+    }
+  ],
+  "interpretation": [
+    "Exposure gesture 2: most excess latency occurs before the first observed slider ValueChanged. Posted move spacing is ordinary and does not explain that backlog. Time to the first parameter event includes input delivery, layout/binding/event-handler work and observer event ordering; their individual shares are unmeasured.",
+    "Temperature gesture 1: a fine publication occurs 153.5937ms after observed release; final retained Drawing is observed another 36.3301ms later. Later fine publications occur at 150.8684/146.092ms; post-publication observations take 11.8765/3.3015ms. The first tail therefore includes a larger late observation interval, without proving display or render-thread latency.",
+    "Standard observer runs a 12ms ContextIdle DispatcherTimer. Sampled State is not an exact render-start event. No standard draw carries RenderStartedTicks or CacheHit; task queue, worker execution, bitmap generation, Dispatcher waiting, WPF Drawing update and observer scheduling cannot be fully separated.",
+    "Product pump serializes held proxy work; explicit release takes the fine branch without the ordinary 80ms/300ms quiet-period waits. Observed high-quality State at +5.6792ms is consistent with that branch, not evidence of a fixed 150ms or 300ms product debounce.",
+    "Driver waits 150ms after mouse-up, then waits for settled and another 150ms before the next gesture. This is driver-side, not a blocking product wait; it cannot be subtracted from the observer timestamps. Exposure slow sample is second/reverse, not the first cold gesture. Temperature slow sample is first in its own new process; order is known but a cold-cache cause is unproven.",
+    "VisibleAnalysis timing includes an asynchronous 120ms delay, cancellation and work; its duration cannot be treated as a UI blocking duration or added to render timing. NodeThumbnails overlaps early exposure processing, but current traces do not establish that it caused the preceding 80.3955ms backlog.",
+    "No decode/identity/cache trace event occurs inside either selected gesture. Absence of such markers does not prove a cache hit, zero I/O, or absence of allocation/GC/system scheduling effects."
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "sourceCommit": "6b5c42c532e333beef0a3a280a065aa8d8a6ef47",
+  "status": "PASS",
+  "scope": "Actual newly bound packaged Core/DX12, RTX5060Ti, concurrent regression/DPI; compute + geometry/ICC preview, not WPF refresh or exclusive latency",
+  "rows": [
+    {
+      "edge": 320,
+      "cpuMs": 4.5683,
+      "cpuPreviewMs": 32.7478,
+      "autoPreviewMs": 38.7497,
+      "UploadMs": 1.5929,
+      "DispatchMs": 0.2499,
+      "ReadbackMs": 0.812,
+      "TotalMs": 4.2193
+    },
+    {
+      "edge": 800,
+      "cpuMs": 54.3587,
+      "cpuPreviewMs": 233.6058,
+      "autoPreviewMs": 255.8811,
+      "UploadMs": 24.3876,
+      "DispatchMs": 1.8203,
+      "ReadbackMs": 12.1813,
+      "TotalMs": 57.4676
+    },
+    {
+      "edge": 1600,
+      "cpuMs": 108.502,
+      "cpuPreviewMs": 542.2552,
+      "autoPreviewMs": 468.0708,
+      "UploadMs": 18.939700000000002,
+      "DispatchMs": 1.9285,
+      "ReadbackMs": 9.7012,
+      "TotalMs": 39.3284
+    }
+  ],
+  "maxAbs": 9.5367431640625e-07,
+  "maxScaled": 4.172325134277344e-07,
+  "nonfinite": 0,
+  "fallbacks": [
+    {
+      "kind": "unavailable",
+      "Calls": 1,
+      "cpuExact": true,
+      "inputUnchanged": true,
+      "hash": "7EEF1F6630281C41A846DD6FAD96545C22174CEE8DA3DD2EF47597C2ED988396"
+    },
+    {
+      "kind": "allocation",
+      "Calls": 1,
+      "cpuExact": true,
+      "inputUnchanged": true,
+      "hash": "7EEF1F6630281C41A846DD6FAD96545C22174CEE8DA3DD2EF47597C2ED988396"
+    },
+    {
+      "kind": "dispatch",
+      "Calls": 1,
+      "cpuExact": true,
+      "inputUnchanged": true,
+      "hash": "7EEF1F6630281C41A846DD6FAD96545C22174CEE8DA3DD2EF47597C2ED988396"
+    },
+    {
+      "kind": "nonfinite",
+      "Calls": 1,
+      "cpuExact": true,
+      "inputUnchanged": true,
+      "hash": "7EEF1F6630281C41A846DD6FAD96545C22174CEE8DA3DD2EF47597C2ED988396"
+    },
+    {
+      "kind": "size",
+      "Calls": 1,
+      "cpuExact": true,
+      "inputUnchanged": true,
+      "hash": "7EEF1F6630281C41A846DD6FAD96545C22174CEE8DA3DD2EF47597C2ED988396"
+    },
+    {
+      "kind": "cancel",
+      "Calls": 1,
+      "cancellationPropagated": true
+    }
+  ],
+  "cancelMs": 62.3377,
+  "cancelTimingScope": "Captured before forced fallback checks; host allocation/tile wait, not GPU kernel preemption",
+  "archive": {
+    "sourceCommit": "6b5c42c532e333beef0a3a280a065aa8d8a6ef47",
+    "archiveSha256": "74c2b1cb2f311b4db3a64005a4349053d2e70c2fbc21942a79cead646fb90626",
+    "bothArchiveAndExtractionMatched": 853,
+    "contentBytes": 394749837,
+    "sha256PerFile": true,
+    "extraOrMissingFiles": 0
+  }
+}

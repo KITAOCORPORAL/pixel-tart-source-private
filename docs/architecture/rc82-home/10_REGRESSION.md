@@ -1,6 +1,59 @@
-# 第三候选全量与DPI
+# 全量回归、对照与未解决项
 
-当前产品 `d5f856a8d6bebf41e4a9148be0aac1747d397f71`。**FAIL：六工程4243项，4054通过、88失败、101未执行；服务另4/4。** 全部工程在同一普通Release来源下无过滤运行，完整TRX及原错误保留。没有新失败，也没有旧通过退步。
+## 第五候选 6b5c42c5
+
+**FAIL。** 六工程无过滤，加 4 项独立的选片服务测试，合计 4,257 项，4,068 通过、88 失败、101 未运行。与 RC8 对比净增 47 项，全部通过。原有 4,011 项六工程通过项继续通过。6 项历史失败转通过，包括 ICC/颜色状态与混合模式 3 项、`IndependentStageReopen`、`IndependentReopenRetainsSelectedToolsGraphAndPixels` 和 `WideToolsMaskUndoVariantResourceDraftFilmAndPublishing`。独立重开的前置写入改在真正的独立进程运行，保留原断言。未删除或忽略原有测试行。
+
+|口径|总数|通过|失败|未执行|
+|---|---:|---:|---:|---:|
+|RC8 含服务|4210|4015|94|101|
+|第四候选含服务|4253|4063|88|102|
+|第五候选六工程|4253|4064|88|101|
+|第五候选含服务|4257|4068|88|101|
+|其中 Core|2000|1953|17|30|
+|其中 WPF|2127|1986|71|70|
+|其中 DPI|91|91|0|0|
+
+[源版本与逐工程成绩](evidence/tests/6b5c42c5/results.json) · [逐项对 RC8](evidence/tests/6b5c42c5/rc8-to-rc82.tsv) · [相对第四包 5 项变化](evidence/tests/6b5c42c5/vs-fourth/changes.tsv) · [失败明细](evidence/tests/6b5c42c5/failed.tsv) · [新增失败 0](evidence/tests/6b5c42c5/new-failures.tsv) · [未运行明细](evidence/tests/6b5c42c5/not-run.tsv)。重复行按项目、类、方法、数据行及出现次数匹配。无旧通过转失败或跳过。独立补充测试单列，不加到主分数。
+
+相对第四包，`Rc82StagedRawSaveTests` 新增 4 项全部通过。测试目录同时构建 `PixelTart.SelectionApi.Server` 后，程序摘要与自包含服务 EXE 相同，`DesktopAndRealHttpPersistNotesTwentySelectionsNotificationsAndNewConfirmation` 从未执行转通过。全量 WPF 耗时 1,076.76 秒，采样私有峰 1,955,520,512 字节、工作集峰 2,040,012,800 字节，均高于第四候选。保留单进程 2 GiB 保护，未触线。[五项重型原片方法](evidence/tests/independent-raw05.json)沿用原测试、原输入及各自的真实子进程。
+
+### 失败分类
+
+|首个错误类型|项数|
+|---|---:|
+|同进程 WPF Application 冲突|18|
+|缺授权输入清单或家用配置|17|
+|缺用例专属隔离目录|17|
+|其他断言失败|16|
+|源码结构约束|14|
+|创建重解析点权限|4|
+|文案约束|1|
+|空引用|1|
+
+分类基于首次异常，不能直接当作缺陷归因。旧 `R53HomeSceneWorkspaceTests` 设置 `SceneLocalExposureEv` 后解引用 `SceneExposure!`。正式构建该 setter 的执行体受 `WHOLE_APP_DIAGNOSTIC` 限制。未打开诊断开关，保留该空引用失败。另一路正式 PV8 节点曝光和蒙版的[真实重开](evidence/tests/scene05/reopen.json)通过，两者覆盖不同。
+
+### 复杂蒙版
+
+[保留全量与同一程序集单跑](evidence/workflow/release05/complex-mask.json)。`ContinuousComplexMaskWorkerPublishesBeforePenStops` 全量仍然失败，首个结果没有早于 1 秒，用例总耗时 12.106 秒，未获得准确的全量首帧耗时。测试开始、0.5 秒及 1 秒时均有 27 个重叠用例区间（含本项），区间数不代表 CPU 使用率。完整全量及 DPI 进程退出后，仍用相同 DLL、原 20 笔 20,000 点与 1 秒断言，单跑首结果 189.87 ms，输入期间发布 70 次，共 72 次，最后一次为 99，并发上限 1。该测试是后台采样队列，不能当作笔尖到屏幕帧率。并发环境下的首帧问题尚未解决。
+
+### 构建和保存检查
+
+[冻结产品构建](evidence/workflow/release05/build.json) 16 个项目均为 Release，0 错误、488 警告。全量运行结束后，仅在 `Rc82StagedRawSaveTests` 将空值抑制改为 `Assert.IsNotNull(saved.EditVersions)`，原来的版本集合和所有来源摘要断言均保留。测试提交 `c39048e3` 另用空输出目录[重建与复验](evidence/tests/warning05.json) 22.23 秒，0 错误，487 警告，消除新增 CS8604，警告总数恢复到 RC8 的 487，其中 440 条为 MSTEST0037。使用本次构建跑 A550 专业菜单、TIFF 及四项保存测试，6/6 通过。该测试补强未改产品源码或第五包，未将专项结果并入上述全量。
+
+[逻辑 DPI 复验](evidence/tests/dpi05/README.md)主矩阵 106/106，另 175% 八状态 8/8，保留 17 张既有重叠提示。独立运行的 91 项合同与全量中的 DPI 工程属于同一覆盖范围，没有额外加分。物理跨屏和真实缩放切换未验证。自由画布原生对话框的补验与失败另见[09](09_REAL_APP_ACCEPTANCE.md)。
+
+## 第四候选 a654bd2d
+
+**FAIL。** 六工程无过滤 4249 项，4059 通过、88 失败、102 未执行，加服务 4/4 后为 4253 项、4063 通过。相对 RC8 新增 43 项通过，6 条旧失败转通过，88 条旧失败仍在。WPF 多出一项未执行，初始代码未把用于客户通知验证的服务程序建在同一测试输出中。Core 1953/2000，17 失败、30 未执行。WPF 1981/2123，71 失败、71 未执行。DPI 91/91。WPF 耗时 1066.6 秒，私有峰 1,834,430,464 字节，工作集峰 1,930,133,504 字节，未触发 2 GiB 保护。
+
+[完整结果](evidence/tests/a654bd2d/results.json) · [逐项对 RC8](evidence/tests/a654bd2d/rc8-to-rc82.tsv) · [逐项对第三包](evidence/tests/a654bd2d/vs-third/changes.tsv) · [五个独立原片方法](evidence/tests/independent-raw04.json) · [DPI 目视与范围](evidence/tests/dpi04/README.md)。保留源代码检查、外部样本、WPF 隔离等原失败分类。
+
+`DesktopAndRealHttpPersistNotesTwentySelectionsNotificationsAndNewConfirmation` 全量返回 Inconclusive，指定同源 Release 服务后[同程序集单项复核](evidence/tests/selection-missing04.json)通过。全量分数未调整。后续构建在测试输出根先编译 `PixelTart.SelectionApi.Server`，验证源版本、唯一入口和摘要。A550 专业变体首次保存是全量之外单独复现的产品故障，已在第五版修复，见[两次失败](evidence/tests/graph-controls04.json)和[原操作复测](evidence/tests/graph-controls05.json)。
+
+## 第三候选全量与DPI
+
+当时产品 `d5f856a8d6bebf41e4a9148be0aac1747d397f71`。**FAIL：六工程4243项，4054通过、88失败、101未执行；服务另4/4。** 全部工程在同一普通Release来源下无过滤运行，完整TRX及原错误保留。没有新失败，也没有旧通过退步。
 
 |口径|总数|通过|失败|未执行|
 |---|---:|---:|---:|---:|

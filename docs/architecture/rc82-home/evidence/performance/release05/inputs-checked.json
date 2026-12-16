@@ -1,0 +1,46 @@
+{
+  "sourceCommit": "6b5c42c532e333beef0a3a280a065aa8d8a6ef47",
+  "manifestSha256": "0ea9137bcfef6af19bc15099039627adbb2a2d3b623ca0405627f6106165006b",
+  "measurementSha256": "34045c90502332d7528797dd6659f08a077370415bdb962c32ba578b1e71ad0f",
+  "reportFiles": {
+    "report-arrows-final01": "1d4d31baa9a61d938718d9b3e0a1963ff656aba29d9c9cd69a22a4cc7d327fe0",
+    "report-arrows-final02": "288a2855c1e899a9ce4b48d973478b9e032ef6d418a4b43bce22ed363cd5c080",
+    "report-exposure-final01": "7e2ea60131fd720581c55762426c1091092492731aaccc1d20a28123f2f9e9dd"
+  },
+  "sources": {
+    "exposure": {
+      "folder": "stress-exposure-final01",
+      "logs": {
+        "drawing.jsonl": "af95e58b1140e116404e971e297ad9256a7e706ca8287f31d0463dd17cd61b28",
+        "input.jsonl": "7c0ec74ab129bb4aa3ffccdf27ae612999ddc3fd6798828018ff5047dcfe8b24",
+        "saved.json": "5d7743868cf12cd8d0f2cc6ac3ce3368202223f50a1df3cfbbc89bc9248a18f7"
+      }
+    },
+    "temperature": {
+      "folder": "tools/temperature/drag-evidence",
+      "logs": {
+        "drawing.jsonl": "d1c74cd0d632665490f576d90a1997452a5ea066c2764c31e4f777a919e8079b",
+        "input.jsonl": "67ee1a13da6dd75d5a1251ea32e6880c3c3925eee856e63ecdc95b771e391c91",
+        "saved.json": "21a81129b99dba145e1dded0bd61c548b9bb7780a9339856aa4e6cc7b0bfd5ac"
+      }
+    },
+    "highlights": {
+      "folder": "tools/highlights/drag-evidence",
+      "logs": {
+        "drawing.jsonl": "eed6cf5e626461c81c1ddc7b0cfd91890b378f736f4895a58356c7bc7dd903d5",
+        "input.jsonl": "e463385563a4045c3426ffc5832cd42254c135b997d6afebf0771310c90c11d1",
+        "saved.json": "50283a7e5f7961ec46669fa8f313ea4bf4f144d8f2007075e32a69c6bc847ba5"
+      }
+    },
+    "shadows": {
+      "folder": "tools/shadows/drag-evidence",
+      "logs": {
+        "drawing.jsonl": "124d4b9423d5ab6dd6b3b9002fd71562d2b7aa6fa81e95184d4be9ce82125bf9",
+        "input.jsonl": "d4673e935cf758a44489bd91dcc6d78be8659b759c83bfd4d3b7d69c6df6ff78",
+        "saved.json": "50283a7e5f7961ec46669fa8f313ea4bf4f144d8f2007075e32a69c6bc847ba5"
+      }
+    }
+  },
+  "allFirstAttemptGroups": true,
+  "transport": "SHA-256 of original Windows CRLF bytes; Git LF checkouts reconstruct only original line endings for comparison. No measured sample changed."
+}

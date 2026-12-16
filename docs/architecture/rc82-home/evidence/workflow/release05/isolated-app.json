@@ -1,0 +1,105 @@
+{
+  "sourceCommit": "6b5c42c532e333beef0a3a280a065aa8d8a6ef47",
+  "scope": "Separate Release test hosts. Company and Favorite run the WPF App in distinct processes. Does not replace the full run or prove the complete PSYLOS1 menu path.",
+  "results": [
+    {
+      "group": "company",
+      "method": "CompleteAppCreateMixedCanvasSaveAndInsertFixedSnapshot",
+      "exitCode": 0,
+      "passed": 1,
+      "failed": 0,
+      "total": 1,
+      "trxSha256": "7E9C249B5B935AD3B907F71A7F44329F7B576437001EEED2F4BFCD2CB214183F"
+    },
+    {
+      "group": "company",
+      "method": "IndependentCompleteAppReopenEditAndManuallyUpdateSnapshot",
+      "exitCode": 0,
+      "passed": 1,
+      "failed": 0,
+      "total": 1,
+      "trxSha256": "11CACF4CA4AFEB2F3AF7B0908CA845BAA1C4400951BFEDDAAB86F4DDFCBA2AA8"
+    },
+    {
+      "group": "company",
+      "method": "ThirdCompleteAppReopenKeepsBothSnapshotIdentitiesAndLayerStates",
+      "exitCode": 0,
+      "passed": 1,
+      "failed": 0,
+      "total": 1,
+      "trxSha256": "5A535EFC93B9D816E957F4F0FFA18D9EDC6346D1B59A70E8251366238D2A6DDE"
+    },
+    {
+      "group": "company",
+      "method": "BusyLibraryReportsInlineAndPreservesCurrentCanvas",
+      "exitCode": 0,
+      "passed": 1,
+      "failed": 0,
+      "total": 1,
+      "trxSha256": "F8751BEC1F9157B980E56E88606A0BFD8597E5D34744374B194DABE308BCBAE2"
+    },
+    {
+      "group": "company",
+      "method": "LinkedBookingContinuePlanningClosesSavedOverlayAndKeepsProjectIdentity",
+      "exitCode": 0,
+      "passed": 1,
+      "failed": 0,
+      "total": 1,
+      "trxSha256": "04CEEA753F5C168B2E3BE710246A7629F4DF9E2F348A1B4A7E29B74865D1BDD4"
+    },
+    {
+      "group": "favorite",
+      "method": "Phase1FavoriteViaVisibleMaterialShelf",
+      "exitCode": 0,
+      "passed": 1,
+      "failed": 0,
+      "total": 1,
+      "trxSha256": "A13C57DF4B1052D8CFD0671FC15C13F9AF1A148735C7FB83652AA819903979E0"
+    },
+    {
+      "group": "favorite",
+      "method": "Phase2RestartFilterFavoriteAddAndSave",
+      "exitCode": 0,
+      "passed": 1,
+      "failed": 0,
+      "total": 1,
+      "trxSha256": "EDAAF0DE0590D05C14B707DAAA7B24824CA70D3B1164214644E94C391C3625D4"
+    },
+    {
+      "group": "favorite",
+      "method": "Phase3ReopenProjectExportAlphaAndUnfavorite",
+      "exitCode": 1,
+      "passed": 0,
+      "failed": 1,
+      "total": 1,
+      "trxSha256": "D2CC9E6285446D4F6B7C57AEF1F6A149BF43FE3C06838DDBEC04A6ABCB52EC0B"
+    },
+    {
+      "group": "confirmed",
+      "method": "CustomerConfirmedRenderTests",
+      "exitCode": 0,
+      "passed": 4,
+      "failed": 0,
+      "total": 4,
+      "trxSha256": "D54D08C4F20077140CC0C00B756A499A6AF29AAE0946CF938748607DE5E0C9AC"
+    },
+    {
+      "group": "inspector",
+      "method": "AssetLibraryProductRelationEndToEndTests",
+      "exitCode": 0,
+      "passed": 3,
+      "failed": 0,
+      "total": 3,
+      "trxSha256": "0016B6672F38A58C4DF21B8A6E80BEADCD1A83AACD0DD064BC128340E36FE7C2"
+    },
+    {
+      "group": "inspector",
+      "method": "RealSplitterDragKeepsSideWidthBindingsAndCollapseRestoresTheDraggedWidths",
+      "exitCode": 0,
+      "passed": 1,
+      "failed": 0,
+      "total": 1,
+      "trxSha256": "5737DF04C9EE3AAD80B276FABF1905107F87B6FC5601FACC0CEA23CDB55EE7D9"
+    }
+  ]
+}

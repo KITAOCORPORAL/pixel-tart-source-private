@@ -1,0 +1,321 @@
+{
+  "sourceCommit": "6b5c42c532e333beef0a3a280a065aa8d8a6ef47",
+  "testAssembly": "81b6a24e7638bebb9fbf18f0460c580eaa1a43184554adf105a83d09692ae595",
+  "limit": 2147483648,
+  "scope": "Supplement only. Resized JPEG derivatives of two authorized RC6 inputs. No physical camera or original 33 MP sensor claim.",
+  "resized": [
+    {
+      "width": 6000,
+      "height": 4000,
+      "orientation": 1,
+      "sourceIndex": 0
+    },
+    {
+      "width": 7008,
+      "height": 4672,
+      "orientation": 6,
+      "sourceIndex": 1
+    },
+    {
+      "width": 6000,
+      "height": 4000,
+      "orientation": 8,
+      "sourceIndex": 0
+    }
+  ],
+  "runs": [
+    {
+      "exitCode": 0,
+      "guardHit": false,
+      "peakPrivate": 278650880,
+      "peakWorkingSet": 399785984,
+      "samples": 788,
+      "group": "cms",
+      "phase": "synthetic",
+      "trxSha256": "85eac824db913c0cfcf69af41a4f4829bd372e3496dd1152d8ddbe96459b16ad",
+      "results": [
+        {
+          "method": "NewBlendsPreserveTransparentEdgesAndDoNotMultiplySourceAlphaTwice",
+          "outcome": "Passed"
+        },
+        {
+          "method": "MidExportCancellationEncoderAndDiskFullFaultsKeepOriginalAndNoSuccess",
+          "outcome": "Passed"
+        },
+        {
+          "method": "IccEditInstantVariantReopenPublishResizeWatermarkAndExport",
+          "outcome": "Passed"
+        },
+        {
+          "method": "PublishingServiceCarriesActualProfileReceiptAndSecondPublishingPass",
+          "outcome": "Passed"
+        },
+        {
+          "method": "WideGamutBoundaryRoundtripAndUnsupportedToolDoesNotMutate",
+          "outcome": "Passed"
+        },
+        {
+          "method": "AdmittedBlendsMaskOpacityReopenAndLosslessParity",
+          "outcome": "Passed"
+        },
+        {
+          "method": "R3ManagedCurrentInputAndSeedControlsProduceOffscreenProductEvidence",
+          "outcome": "Passed"
+        },
+        {
+          "method": "ExportUsesFrozenManagedVariantAcrossSwitchAndDisposal",
+          "outcome": "Passed"
+        },
+        {
+          "method": "PublishingManagedResampleAndTransparentWatermarkHaveNumericalColorContract",
+          "outcome": "Passed"
+        },
+        {
+          "method": "R3ManagedOriginalCurrentPreviewCancelSeedAndFrozenRecipe",
+          "outcome": "Passed"
+        },
+        {
+          "method": "ManagedJpegLosslessAlphaWorkingV2AndFailureRecovery",
+          "outcome": "Passed"
+        },
+        {
+          "method": "JpegCodecRootCauseProbe",
+          "outcome": "Passed"
+        }
+      ]
+    },
+    {
+      "exitCode": 0,
+      "guardHit": false,
+      "peakPrivate": 70094848,
+      "peakWorkingSet": 151105536,
+      "samples": 130,
+      "group": "cms",
+      "phase": "reopen",
+      "trxSha256": "2ff03974d4cc6ae1d628cdc32314f63ad78ee26f01e0deebaf33cf91fd283a9b",
+      "results": [
+        {
+          "method": "ManagedFilmPersistentSampleReopensInIndependentTestProcess",
+          "outcome": "Passed"
+        }
+      ]
+    },
+    {
+      "exitCode": 0,
+      "guardHit": false,
+      "peakPrivate": 130932736,
+      "peakWorkingSet": 206004224,
+      "samples": 139,
+      "group": "fixed",
+      "phase": "pixels",
+      "trxSha256": "83a3d7e4063f9ea3c5a0ea4b7eb6bbcb3262d61e72da6399bef429b5bfefda51",
+      "results": [
+        {
+          "method": "FixedInputPreviewAndEncodedPixels",
+          "outcome": "Passed"
+        }
+      ]
+    },
+    {
+      "exitCode": 0,
+      "guardHit": false,
+      "peakPrivate": 151908352,
+      "peakWorkingSet": 223178752,
+      "samples": 185,
+      "group": "v3",
+      "phase": "num",
+      "trxSha256": "0b1bae7ec388ccc9f0300ba78262d8971d481dfcde17e7af85d1c852567baa45",
+      "results": [
+        {
+          "method": "ExtractNativeColorAndOrientationStages",
+          "outcome": "Passed"
+        }
+      ]
+    },
+    {
+      "exitCode": 0,
+      "guardHit": false,
+      "peakPrivate": 677249024,
+      "peakWorkingSet": 470745088,
+      "samples": 1105,
+      "group": "canvas",
+      "phase": "photos",
+      "trxSha256": "2c77ed41066e106c32c49dfabc9f3e20491853180143ebff39f16d19a90fea1f",
+      "results": [
+        {
+          "method": "V3SmallImagesExactlyPreserveV2AndLegacySavedPngs",
+          "outcome": "Passed"
+        },
+        {
+          "method": "ProgressiveLargeJpegAndBudgetFailBeforePublishingAndCacheEvictionIsBounded",
+          "outcome": "Passed"
+        },
+        {
+          "method": "SyntheticLargeJpegNativeGridAndVersionedFailureBoundaries",
+          "outcome": "Passed"
+        },
+        {
+          "method": "AuthorizedLargePhotoCaptureMeasuresColdRepeatAndRelease",
+          "outcome": "Passed"
+        },
+        {
+          "method": "LargePhotoSamplingCropAlphaAndRowBoundariesMatchFrozenProxyOracle",
+          "outcome": "Passed"
+        },
+        {
+          "method": "OrdinarySubsampledPhotographNativeDecoderIsBounded",
+          "outcome": "Passed"
+        },
+        {
+          "method": "RepeatedLargePhotoTasksReleaseCacheAndSourceLeases",
+          "outcome": "Passed"
+        },
+        {
+          "method": "LargePhotoIndependentFixtureAndManualUpdate",
+          "outcome": "Passed"
+        },
+        {
+          "method": "LargePhotoSwitchProjectAndLockedSaveNeverPublishPartialVersion",
+          "outcome": "Passed"
+        },
+        {
+          "method": "LayerNamesAndOpacityHaveAccessibleLabelsAndValues",
+          "outcome": "Passed"
+        },
+        {
+          "method": "LargePhotoCancellationAndSourceReplacementKeepOldSnapshot",
+          "outcome": "Passed"
+        },
+        {
+          "method": "V3ActualCancellationAndSourceRevalidationRetireTaskCache",
+          "outcome": "Passed"
+        },
+        {
+          "method": "NativeJpegProxyIdentityCacheAndNumericalFixtures",
+          "outcome": "Passed"
+        }
+      ]
+    },
+    {
+      "exitCode": 0,
+      "guardHit": false,
+      "peakPrivate": 284106752,
+      "peakWorkingSet": 256946176,
+      "samples": 126,
+      "group": "canvas",
+      "phase": "reopen",
+      "trxSha256": "bd4e1a6730f0e1ee4a2f5408a034b5290bd9501684bab290badc850757215d9b",
+      "results": [
+        {
+          "method": "IndependentLargePhotoReopenAndExplicitUpdate",
+          "outcome": "Passed"
+        }
+      ]
+    },
+    {
+      "exitCode": 0,
+      "guardHit": false,
+      "peakPrivate": 239984640,
+      "peakWorkingSet": 319500288,
+      "samples": 198,
+      "group": "lighttable",
+      "phase": "save",
+      "trxSha256": "a22f20ba6c724584ba1d9fa2748ded16d773cb683ad7252e2457d00343fcb819",
+      "results": [
+        {
+          "method": "AuthorizedNaturalInteractionSaveAndReopenFixture",
+          "outcome": "Passed"
+        }
+      ]
+    },
+    {
+      "exitCode": 0,
+      "guardHit": false,
+      "peakPrivate": 186679296,
+      "peakWorkingSet": 267563008,
+      "samples": 149,
+      "group": "lighttable",
+      "phase": "reopen",
+      "trxSha256": "d2155c55cff57651bf0135bd4cf5370935d25c46959a533171fb676826032c05",
+      "results": [
+        {
+          "method": "IndependentNaturalProjectReopen",
+          "outcome": "Passed"
+        }
+      ]
+    },
+    {
+      "exitCode": 0,
+      "guardHit": false,
+      "peakPrivate": 822292480,
+      "peakWorkingSet": 429572096,
+      "samples": 483,
+      "group": "planning",
+      "phase": "host",
+      "trxSha256": "bc70eac5743ac67cbfb7d99c1d0e7c0146d08a00004929ccf49982c30b6d99c8",
+      "results": [
+        {
+          "method": "CompleteHostActualCaptureButtonAndFreeCanvasLayout",
+          "outcome": "Passed"
+        }
+      ]
+    },
+    {
+      "exitCode": 0,
+      "guardHit": false,
+      "peakPrivate": 522317824,
+      "peakWorkingSet": 426917888,
+      "samples": 2338,
+      "group": "usage",
+      "phase": "1",
+      "trxSha256": "9bd4f976413058c8dfd408b11e3d736dc37829fba6464bf388aab3d7613cac20",
+      "results": [
+        {
+          "method": "UsedPhase1AddRemoveMultiplicityUndoRedoAndSave",
+          "outcome": "Passed"
+        }
+      ]
+    },
+    {
+      "exitCode": 0,
+      "guardHit": false,
+      "peakPrivate": 587218944,
+      "peakWorkingSet": 442933248,
+      "samples": 1772,
+      "group": "usage",
+      "phase": "2",
+      "trxSha256": "aacc1dec1fbc5a3a07cbe542c0fb6edb573444d622b5d0a41428502a49be1b97",
+      "results": [
+        {
+          "method": "UsedPhase2RestartSwitchCanvasAndUnfavoriteKeepsUsage",
+          "outcome": "Passed"
+        }
+      ]
+    },
+    {
+      "exitCode": 1,
+      "guardHit": false,
+      "peakPrivate": 596045824,
+      "peakWorkingSet": 453779456,
+      "samples": 1920,
+      "group": "usage",
+      "phase": "3",
+      "trxSha256": "2c04266d67a086a42560b4e4a7fbeede24b03c18a27c065639ffb900005a60b8",
+      "results": [
+        {
+          "method": "UsedPhase3SwitchLibraryRestoreOriginalAndExport",
+          "outcome": "Failed"
+        }
+      ]
+    }
+  ],
+  "notSupplied": [
+    "NaturalDerivativeJpegAndExportTimingRetainsIndependentSamples",
+    "ActualManagedUserExportCommandTotalsAndEncodedToolGamutBoundaries"
+  ],
+  "inputsUnchanged": true,
+  "outcomes": {
+    "Passed": 34,
+    "Failed": 1
+  }
+}

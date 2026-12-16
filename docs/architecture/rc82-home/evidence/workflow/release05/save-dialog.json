@@ -1,0 +1,480 @@
+{
+  "sourceCommit": "6b5c42c532e333beef0a3a280a065aa8d8a6ef47",
+  "status": "PARTIAL: diagnostic favorite copy passed; unmodified-test runner-only verification failed at both original phase 3 exports",
+  "originalAcceptance": "Fourth/fifth original isolated app 15/16, imaging 34/35; historical failures retained and not replaced by this supplement",
+  "safety": {
+    "nonInputDesktop": true,
+    "ownedNewDirectoriesOnly": true,
+    "guardBytes": 2147483648,
+    "noElevation": true,
+    "noComputerUse": true,
+    "noPhysicalMouse": true,
+    "trackedTestsUnchanged": true,
+    "productUnchanged": true,
+    "publishedPackageUnchanged": true
+  },
+  "rounds": [
+    {
+      "directory": "save-dialog05-diag02",
+      "scope": "Same-source original tests05 Release product components, modified external test copy only; not published EXE",
+      "changes": [
+        "External diagnostic test copy adds per-step logging; original save Invoke retained; restored original tests05 deps after diag01 native SQLite dependency failure"
+      ],
+      "results": [
+        {
+          "phase": "Phase1FavoriteViaVisibleMaterialShelf",
+          "outcome": "Passed",
+          "trx": {
+            "file": "Phase1FavoriteViaVisibleMaterialShelf/run.trx",
+            "sha256": "69edc75ecb868044090fbaca39311d16af09d0644cc234037f16ae0cb752f15e"
+          },
+          "guard": {
+            "limitBytes": 2147483648,
+            "samples": 626,
+            "stopped": false,
+            "reason": null,
+            "exitCode": 0,
+            "seconds": 10.203000000008615,
+            "privatePeakBytes": 534151168,
+            "workingSetPeakBytes": 383569920,
+            "observedOwnedProcesses": 4,
+            "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+          },
+          "firstFailureClass": null
+        },
+        {
+          "phase": "Phase2RestartFilterFavoriteAddAndSave",
+          "outcome": "Passed",
+          "trx": {
+            "file": "Phase2RestartFilterFavoriteAddAndSave/run.trx",
+            "sha256": "7d469788b0a87da9b9dc887e229ea647fdbc5ebd87b4cfcc74c965a3fb2207ab"
+          },
+          "guard": {
+            "limitBytes": 2147483648,
+            "samples": 1123,
+            "stopped": false,
+            "reason": null,
+            "exitCode": 0,
+            "seconds": 18.03100000001723,
+            "privatePeakBytes": 459022336,
+            "workingSetPeakBytes": 372961280,
+            "observedOwnedProcesses": 4,
+            "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+          },
+          "firstFailureClass": null
+        },
+        {
+          "phase": "Phase3ReopenProjectExportAlphaAndUnfavorite",
+          "outcome": "Failed",
+          "trx": {
+            "file": "Phase3ReopenProjectExportAlphaAndUnfavorite/run.trx",
+            "sha256": "49501f8f0aae95fdb443c021b5f1e324eba9bed1183061770029b25e3237aded"
+          },
+          "guard": {
+            "limitBytes": 2147483648,
+            "samples": 949,
+            "stopped": false,
+            "reason": null,
+            "exitCode": 1,
+            "seconds": 15.23399999999674,
+            "privatePeakBytes": 561565696,
+            "workingSetPeakBytes": 439697408,
+            "observedOwnedProcesses": 4,
+            "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+          },
+          "firstFailureClass": "UIA InvalidOperationException at NativeExport save Invoke"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "test copy source retained in diag01",
+          "scope": "diag02 reused diag01 compiled test with logging"
+        },
+        {
+          "file": "favorite/DIALOG_STEPS.log",
+          "sha256": "789941a94a17d01a14d443f50205ef99d739b9eaa571891ad8e3ae4fe2959c93"
+        }
+      ]
+    },
+    {
+      "directory": "save-dialog05-diag03",
+      "scope": "Same-source original tests05 Release product components, modified external test copy only; not published EXE",
+      "changes": [
+        "Same diagnostic copy plus exact same-PID HWND/native-enabled evidence",
+        "UIA save Invoke attempted first; on InvalidOperationException posts native button save message"
+      ],
+      "results": [
+        {
+          "phase": "Phase1FavoriteViaVisibleMaterialShelf",
+          "outcome": "Passed",
+          "trx": {
+            "file": "Phase1FavoriteViaVisibleMaterialShelf/run.trx",
+            "sha256": "4dae11501371b714e010f5cbcd271b4d080e6c674f716281046fd0edef887c08"
+          },
+          "guard": {
+            "limitBytes": 2147483648,
+            "samples": 629,
+            "stopped": false,
+            "reason": null,
+            "exitCode": 0,
+            "seconds": 10.51600000000326,
+            "privatePeakBytes": 536825856,
+            "workingSetPeakBytes": 384495616,
+            "observedOwnedProcesses": 4,
+            "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+          },
+          "firstFailureClass": null
+        },
+        {
+          "phase": "Phase2RestartFilterFavoriteAddAndSave",
+          "outcome": "Passed",
+          "trx": {
+            "file": "Phase2RestartFilterFavoriteAddAndSave/run.trx",
+            "sha256": "2dc6e974e0d19799016f5d2ed418e3788a07d10e28c9ab967dad8059e8f8ea30"
+          },
+          "guard": {
+            "limitBytes": 2147483648,
+            "samples": 1128,
+            "stopped": false,
+            "reason": null,
+            "exitCode": 0,
+            "seconds": 17.98399999999674,
+            "privatePeakBytes": 467099648,
+            "workingSetPeakBytes": 379928576,
+            "observedOwnedProcesses": 4,
+            "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+          },
+          "firstFailureClass": null
+        },
+        {
+          "phase": "Phase3ReopenProjectExportAlphaAndUnfavorite",
+          "outcome": "Failed",
+          "trx": {
+            "file": "Phase3ReopenProjectExportAlphaAndUnfavorite/run.trx",
+            "sha256": "a3875698dc65a85c1e75371332fa904cb0e8229d25fa2a0b1406aac80ce7f72f"
+          },
+          "guard": {
+            "limitBytes": 2147483648,
+            "samples": 2917,
+            "stopped": false,
+            "reason": null,
+            "exitCode": 1,
+            "seconds": 45.469000000011874,
+            "privatePeakBytes": 541708288,
+            "workingSetPeakBytes": 440815616,
+            "observedOwnedProcesses": 4,
+            "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+          },
+          "firstFailureClass": "Native export file assertion timed out"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "src/CanvasFavoriteAppAcceptanceTests.cs",
+          "sha256": "c25248f17cd3eae309dd7122eb1fa525ebb5e130bd9c86660d957f0e2f374cda"
+        },
+        {
+          "file": "favorite/DIALOG_STEPS.log",
+          "sha256": "90a911c416ebe26884c3ec42e00763a965df205bf4346531a6021ea08d1744d3"
+        },
+        {
+          "file": "favorite/SAVE_BUTTON_STATE.json",
+          "sha256": "57fb64e3f9b82882849ddf4748c04bb8ef44a2ac3ccd11f6aa866162036237fc"
+        },
+        {
+          "file": "favorite/NATIVE_EXPORT_DIALOG.json",
+          "sha256": "b6c00cab8db82c05b9be121ecaed82904aab10ada5cf903f03326e75bc3ccfb5"
+        }
+      ],
+      "observedSaveButton": {
+        "exception": "InvalidOperationException",
+        "managedHResult": -2146233079,
+        "bothHandlesBelongToExactTestPid": true,
+        "dialogEnabled": true,
+        "buttonEnabled": true,
+        "automationEnabled": true
+      }
+    },
+    {
+      "directory": "save-dialog05-diag04",
+      "scope": "Same-source original tests05 Release product components, modified external test copy only; not published EXE",
+      "changes": [
+        "Same as diag03",
+        "Resolve own output-directory probe through GetFinalPathNameByHandle before filling filename"
+      ],
+      "results": [
+        {
+          "phase": "Phase1FavoriteViaVisibleMaterialShelf",
+          "outcome": "Passed",
+          "trx": {
+            "file": "Phase1FavoriteViaVisibleMaterialShelf/run.trx",
+            "sha256": "2f31808d5626893672c9f093fd76d33c681adecb36933ac0ee9427edee4d93c1"
+          },
+          "guard": {
+            "limitBytes": 2147483648,
+            "samples": 635,
+            "stopped": false,
+            "reason": null,
+            "exitCode": 0,
+            "seconds": 10.094000000011874,
+            "privatePeakBytes": 514654208,
+            "workingSetPeakBytes": 377290752,
+            "observedOwnedProcesses": 4,
+            "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+          },
+          "firstFailureClass": null
+        },
+        {
+          "phase": "Phase2RestartFilterFavoriteAddAndSave",
+          "outcome": "Passed",
+          "trx": {
+            "file": "Phase2RestartFilterFavoriteAddAndSave/run.trx",
+            "sha256": "74a8410a7b884f4ff798e0f1e2b1b513cb42e9af0dea913d4bc1d851ceadd5bc"
+          },
+          "guard": {
+            "limitBytes": 2147483648,
+            "samples": 1150,
+            "stopped": false,
+            "reason": null,
+            "exitCode": 0,
+            "seconds": 17.98399999999674,
+            "privatePeakBytes": 461246464,
+            "workingSetPeakBytes": 372695040,
+            "observedOwnedProcesses": 4,
+            "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+          },
+          "firstFailureClass": null
+        },
+        {
+          "phase": "Phase3ReopenProjectExportAlphaAndUnfavorite",
+          "outcome": "Passed",
+          "trx": {
+            "file": "Phase3ReopenProjectExportAlphaAndUnfavorite/run.trx",
+            "sha256": "fe057182cf61dbfcae2e1c54002bf73554fc83c07527f544b7cd7fad9c7a30dd"
+          },
+          "guard": {
+            "limitBytes": 2147483648,
+            "samples": 1644,
+            "stopped": false,
+            "reason": null,
+            "exitCode": 0,
+            "seconds": 25.796999999991385,
+            "privatePeakBytes": 629895168,
+            "workingSetPeakBytes": 522371072,
+            "observedOwnedProcesses": 4,
+            "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+          },
+          "firstFailureClass": null
+        }
+      ],
+      "evidence": [
+        {
+          "file": "src/CanvasFavoriteAppAcceptanceTests.cs",
+          "sha256": "39e799bcf165fce8f73ffa1cfc115d5246d235ab965904d3ce0cd74b67360863"
+        },
+        {
+          "file": "favorite/DIALOG_STEPS.log",
+          "sha256": "90a911c416ebe26884c3ec42e00763a965df205bf4346531a6021ea08d1744d3"
+        },
+        {
+          "file": "favorite/SAVE_BUTTON_STATE.json",
+          "sha256": "da77ad3c2840209c4d0fe80d9bbf17d084b44614ebac86b2789f31178f4a749f"
+        },
+        {
+          "file": "favorite/NATIVE_PATH.json",
+          "sha256": "6b718cdd2360c6c829912f84d523ca8d448c0f1f20b741f9889063f5d363afae"
+        },
+        {
+          "file": "favorite/NATIVE_EXPORT_DIALOG.json",
+          "sha256": "dcd2ca74da029c9f347b559e320642f14ecffeb2f3967eafd2c72bf45ccaf6bb"
+        },
+        {
+          "file": "favorite/EXPORT.json",
+          "sha256": "afd0f12b3cfe8c621ea4303da709c0b03dbc4216eedf0b231c27d1093b6ae35a"
+        },
+        {
+          "file": "favorite/favorite-transparent.png",
+          "sha256": "77fb2ed0196cd236ac610db1a6c51afe94a124b946c21497c4bf674076499559"
+        }
+      ],
+      "observedSaveButton": {
+        "exception": "InvalidOperationException",
+        "managedHResult": -2146233079,
+        "bothHandlesBelongToExactTestPid": true,
+        "dialogEnabled": true,
+        "buttonEnabled": true,
+        "automationEnabled": true
+      },
+      "output": {
+        "width": 1920,
+        "height": 1080,
+        "transparent": 2013600,
+        "opaque": 60000,
+        "sha256": "77FB2ED0196CD236AC610DB1A6C51AFE94A124B946C21497C4BF674076499559"
+      }
+    }
+  ],
+  "runnerOnlySingleFactor": {
+    "directory": "save-dialog05-native01",
+    "scope": "Original tests05 Release assembly unchanged; runner only changes owned favorite/usage/runtime/temp path representations using GetFinalPathNameByHandle; original UIA Invoke remains; no BM_CLICK; one run per phase",
+    "testAssemblySha256": "81b6a24e7638bebb9fbf18f0460c580eaa1a43184554adf105a83d09692ae595",
+    "results": [
+      {
+        "phase": "Phase1FavoriteViaVisibleMaterialShelf",
+        "outcome": "Passed",
+        "trx": {
+          "file": "favorite-Phase1FavoriteViaVisibleMaterialShelf/run.trx",
+          "sha256": "206ed4f5e847a92b7eab71b90a5479cb4f0a9c69a46294f5c45f780ddff4252a"
+        },
+        "guard": {
+          "limitBytes": 2147483648,
+          "samples": 621,
+          "stopped": false,
+          "reason": null,
+          "exitCode": 0,
+          "seconds": 9.937000000005355,
+          "privatePeakBytes": 508215296,
+          "workingSetPeakBytes": 374071296,
+          "observedOwnedProcesses": 4,
+          "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+        },
+        "firstFailureClass": null
+      },
+      {
+        "phase": "Phase2RestartFilterFavoriteAddAndSave",
+        "outcome": "Passed",
+        "trx": {
+          "file": "favorite-Phase2RestartFilterFavoriteAddAndSave/run.trx",
+          "sha256": "8ea958872ba7a63ef6a19700e6607c3809bdd09e481748e7e3cac640c98abe88"
+        },
+        "guard": {
+          "limitBytes": 2147483648,
+          "samples": 1155,
+          "stopped": false,
+          "reason": null,
+          "exitCode": 0,
+          "seconds": 18.03200000000652,
+          "privatePeakBytes": 474583040,
+          "workingSetPeakBytes": 392658944,
+          "observedOwnedProcesses": 4,
+          "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+        },
+        "firstFailureClass": null
+      },
+      {
+        "phase": "Phase3ReopenProjectExportAlphaAndUnfavorite",
+        "outcome": "Failed",
+        "trx": {
+          "file": "favorite-Phase3ReopenProjectExportAlphaAndUnfavorite/run.trx",
+          "sha256": "c98d74c985cdab48b924a3de8255ee550d847a6f7a3bd9a35abeb14df6631b37"
+        },
+        "guard": {
+          "limitBytes": 2147483648,
+          "samples": 982,
+          "stopped": false,
+          "reason": null,
+          "exitCode": 1,
+          "seconds": 15.671999999991385,
+          "privatePeakBytes": 595398656,
+          "workingSetPeakBytes": 454160384,
+          "observedOwnedProcesses": 4,
+          "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+        },
+        "firstFailureClass": "UIA InvalidOperationException at NativeExport save Invoke"
+      },
+      {
+        "phase": "UsedPhase1AddRemoveMultiplicityUndoRedoAndSave",
+        "outcome": "Passed",
+        "trx": {
+          "file": "usage-UsedPhase1AddRemoveMultiplicityUndoRedoAndSave/run.trx",
+          "sha256": "5f5e74d0ddb30c93f0106de4c1e68a330c79a2f98135260f08ce19a772390060"
+        },
+        "guard": {
+          "limitBytes": 2147483648,
+          "samples": 2884,
+          "stopped": false,
+          "reason": null,
+          "exitCode": 0,
+          "seconds": 44.53200000000652,
+          "privatePeakBytes": 523304960,
+          "workingSetPeakBytes": 406360064,
+          "observedOwnedProcesses": 4,
+          "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+        },
+        "firstFailureClass": null
+      },
+      {
+        "phase": "UsedPhase2RestartSwitchCanvasAndUnfavoriteKeepsUsage",
+        "outcome": "Passed",
+        "trx": {
+          "file": "usage-UsedPhase2RestartSwitchCanvasAndUnfavoriteKeepsUsage/run.trx",
+          "sha256": "755dbdf808ef38ba180deb9279fb31351fc24f6f3205cbf796dda96fb69f7737"
+        },
+        "guard": {
+          "limitBytes": 2147483648,
+          "samples": 2202,
+          "stopped": false,
+          "reason": null,
+          "exitCode": 0,
+          "seconds": 33.719000000011874,
+          "privatePeakBytes": 524132352,
+          "workingSetPeakBytes": 410275840,
+          "observedOwnedProcesses": 4,
+          "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+        },
+        "firstFailureClass": null
+      },
+      {
+        "phase": "UsedPhase3SwitchLibraryRestoreOriginalAndExport",
+        "outcome": "Failed",
+        "trx": {
+          "file": "usage-UsedPhase3SwitchLibraryRestoreOriginalAndExport/run.trx",
+          "sha256": "ed6c4d2dafe57d45ed5452eba08fccebcffd4b176cf7e94367f2f2f35808e93e"
+        },
+        "guard": {
+          "limitBytes": 2147483648,
+          "samples": 2366,
+          "stopped": false,
+          "reason": null,
+          "exitCode": 1,
+          "seconds": 36.671000000002095,
+          "privatePeakBytes": 596934656,
+          "workingSetPeakBytes": 456380416,
+          "observedOwnedProcesses": 4,
+          "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+        },
+        "firstFailureClass": "UIA InvalidOperationException at NativeExport save Invoke"
+      }
+    ],
+    "runner": {
+      "file": "run.ps1",
+      "sha256": "d976609da365a0062770b226d900103fa96572bb2f20d61c51d85d1466f95132"
+    },
+    "resultManifest": {
+      "file": "results.json",
+      "sha256": "9d70108639ebe8c0d336efe7c172c972d092aeb6c1d9b202536281f6812200d3"
+    },
+    "nativePathEvidence": {
+      "file": "native-paths.private.json",
+      "sha256": "dd2600fa2b57c425972a661e50e0a094862b055b97d53a9766dcf159dfe460f0",
+      "contentsExcluded": "Absolute paths and desktop token retained locally only"
+    }
+  },
+  "conclusion": [
+    "diag02 logging identified original failure at Save InvokePattern.Invoke after dialog discovery, filename SetValue and button-property reads",
+    "diag03 confirms enabled dialog and button owned by exact test PID; UIA Invoke still fails; native button fallback alone did not create an output within the retained timeout",
+    "diag04 combined fallback plus handle-resolved output path passed all favorite phases, alpha and unfavorite assertions; two changed factors cannot establish a single cause",
+    "Runner-only native path setting with the untouched original test assembly did not resolve either favorite or usage phase 3; no BM_CLICK used in this new round",
+    "Both new phase 3 failures retain UIA CheckError/InvalidOperationException first error, so their alpha/export completion remains unverified",
+    "Do not submit an automatic BM_CLICK fallback as a proven minimal correction. Keep bounded step logging and exact same-process dialog state as diagnostic candidates; next review should investigate UIA Invoke availability on a non-input desktop before changing test behavior"
+  ],
+  "limitations": [
+    "Original published EXE manual input-desktop path not exercised; same-source test Release components used",
+    "Managed HResult is InvalidOperationException HResult, not the underlying UIA native HRESULT",
+    "Handle-resolved path output in this environment remains a host-mapped absolute representation; does not prove a conventional drive-letter path was supplied",
+    "No second single-factor retry or new test-source patch in the final round",
+    "diag01 native SQLite dependency startup failure and diag04 first external compile failure remain in local logs; neither counted as product failure",
+    "Diagnostic supplemental PASS cannot overwrite original/full-suite FAIL"
+  ],
+  "evidencePolicy": "Relative local directory labels and content hashes only; raw TRX usernames, absolute paths, exact PID/HWND/desktop identifiers excluded"
+}

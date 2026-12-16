@@ -1,0 +1,78 @@
+[
+  {
+    "round": "final01",
+    "source": "6b5c42c532e333beef0a3a280a065aa8d8a6ef47",
+    "pid": 26316,
+    "traceSha256": "356b3d6527fd130a583e3af4b4bbab5195b6f9c84c13a02acb4c66679a7d05db",
+    "events": [
+      {
+        "stage": "ForegroundRawDecode:begin",
+        "ticks": 1669832053612,
+        "frequency": 10000000,
+        "thread": 2
+      },
+      {
+        "stage": "ForegroundRawDecode:end:585.533",
+        "ticks": 1669837909055,
+        "frequency": 10000000,
+        "thread": 2
+      },
+      {
+        "stage": "RestoredNeighborDecode:begin",
+        "ticks": 1669864611204,
+        "frequency": 10000000,
+        "thread": 2
+      },
+      {
+        "stage": "RestoredNeighborDecode:end:596.637",
+        "ticks": 1669870577639,
+        "frequency": 10000000,
+        "thread": 2
+      },
+      {
+        "stage": "RestoredNeighborHit",
+        "ticks": 1670007179160,
+        "frequency": 10000000,
+        "thread": 2
+      }
+    ]
+  },
+  {
+    "round": "final02",
+    "source": "6b5c42c532e333beef0a3a280a065aa8d8a6ef47",
+    "pid": 24508,
+    "traceSha256": "9d17954ec05afc5ec3a501820e30681585054b508c43d177fb971180d4f6eb70",
+    "events": [
+      {
+        "stage": "ForegroundRawDecode:begin",
+        "ticks": 1670767580261,
+        "frequency": 10000000,
+        "thread": 2
+      },
+      {
+        "stage": "ForegroundRawDecode:end:596.753",
+        "ticks": 1670773547910,
+        "frequency": 10000000,
+        "thread": 2
+      },
+      {
+        "stage": "RestoredNeighborDecode:begin",
+        "ticks": 1670799892242,
+        "frequency": 10000000,
+        "thread": 2
+      },
+      {
+        "stage": "RestoredNeighborDecode:end:588.254",
+        "ticks": 1670805774875,
+        "frequency": 10000000,
+        "thread": 2
+      },
+      {
+        "stage": "RestoredNeighborHit",
+        "ticks": 1670941921906,
+        "frequency": 10000000,
+        "thread": 2
+      }
+    ]
+  }
+]

@@ -13,3 +13,13 @@ Windows 11 Pro 10.0.26300，i7-14700KF 20 核 28 线程，物理可见 66,877,29
 ## 第三候选复核
 
 重新执行 `git fetch --all --no-auto-maintenance`，远端 162 个分支。相对初查只增加本家庭分支，源提交 `d5f856a8d6bebf41e4a9148be0aac1747d397f71` 与上游差异 0/0。未发现 `integration/guangjing-rc8-company` 或其他更新的公司 RC8 交接。旧 RC8 仍为 `7d6bba40`，旧公司 RC7 为 `824a4e6e`。本轮在独立树继续处理旧版 RAW 保留超限，未改动旧树与公司分支。
+
+## 第四候选复核
+
+重新拉取全部远端引用，162 个分支。`integration/guangjing-rc82-home` 线上与本机均为 `a654bd2dc92e1511fa240e637e28bd9072e9f884`，差异 0/0。未发现公司 RC8.1 的独立分支。未覆盖公司或其他工作树。自 `7d6bba40` 起有 60 个产品文件和 20 个测试文件发生变化，第五版从此基础新增一份测试，见[最终逐文件清单](evidence/source-changes.tsv)。包和复验脚本都以产品提交为准，后续验收资料提交不重新定义程序版本。
+
+## 第五候选与交接范围
+
+`git fetch --all --no-auto-maintenance` 后再次核对 162 个远端分支。公司 RC7 为 `824a4e6e`，RC8 为 `7d6bba40`，没有发现独立公司 RC8.1 分支。家庭工作树为第 55 个工作树，产品提交 `6b5c42c532e333beef0a3a280a065aa8d8a6ef47` 已在 `origin/integration/guangjing-rc82-home`，验收开始时与上游差异 0/0。其他工作树和已有版本保持原状。
+
+相对 RC8，产品发布点改动 60 份产品文件、21 份测试文件，合计新增 3,812 行、删除 244 行。见[逐文件清单](evidence/source-changes.tsv)。代码、原生 EXE 版本与交接记录分开核对。第五包的全量记录锁定在 `6b5c42c5`，后续 `c39048e3` 的测试补强不改变发布程序。调研依据见[公开来源](evidence/research.json)、[计算后端](02_PV8_GPU.md)、[色彩](03_COLOR_SCIENCE.md)和[节点](05_PROFESSIONAL_NODES.md)。未新增产品运行依赖。

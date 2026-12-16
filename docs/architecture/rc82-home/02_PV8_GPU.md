@@ -2,6 +2,8 @@
 
 状态 **PARTIAL**。本轮新增正式ComputeSharp DX12入口；不是把WPF显示加速称作GPU调色。CPU算法、旧PV4/5/6、解码、ICC和导出数学不改。仅PV8、三线性工作域、无空间蒙版/范围限定的曝光、对比度、相对白平衡Bradford及Normal/Multiply/Screen/Darken/Lighten GraphMix可走GPU。曲线、高光/阴影/饱和等当前整图回退CPU，不遗漏参数，不重复转工作域。
 
+第五候选的[正式后端实测](evidence/gpu/release05/summary.json)与[逐算子结果](evidence/gpu/operators05/summary.json)已在本页末段分列。15 个图的最大绝对差 9.54×10⁻⁷，27 条算子路径各测 3 次。1600 像素含几何和 ICC 时自动路径更快，320 和 800 更慢。五类故障回退逐 float 一致。以下开发期与旧版本数字用于对照。
+
 ## 输入输出合同与执行
 
 输入为原有几何采样后的RGB32F线性ProPhoto D50文档，原片已作相机WB、黑位及输入配置；无alpha，方向在原有取样中解释。先转所选工作域（sRGB D65、ProPhoto D50或ACEScg AP1 D60），执行DAG，再一次转回D50，最后调用原LCMS显示变换。有限负值和超白不裁切，无新相机Kelvin或C1精度结论。CalibrationEligible=false。
@@ -153,3 +155,51 @@
 |ACEScgAP1D60|mix-Lighten|8.941E-08|4.768E-07|1.727 / 0.673 / 0.666|
 
 本组guard exit0，2GiB停止器未触发，私有峰449.36MiB、工作集峰472.55MiB，非整机内存/显存；本组不新增显存实采，结果中的PeakDeviceBytes仅后端槽位预算。RAW摘要前后不变，辅助进程已退出，照片与中间像素仅保留本机隔离副本。[守卫](evidence/gpu/operators03/guard.json) · [复跑入口](evidence/gpu/operators03/run.ps1)。复跑仅要求已核验Release、授权RAW、新Root及既有psutil；结果/证据不包含私人路径与照片。
+## 正式第四包 a654bd2d 复核
+
+**PASS，独立新运行。** 源码`a654bd2dc92e1511fa240e637e28bd9072e9f884`，ZIP SHA-256`06bc297051a1522862abc509d2811503cb692fb93eb2fc9dc11564a5f83a144c`，853文件验包一致。新本机`gpu-release04` / `gpu-operators04` / `nodes-release04`，均直接引用第四包；实际加载9组件核包清单与文件，原A550副本摘要前后不变。三个辅助宿主各0警告0错误，不重编正式产品，不用第三包结果替代。[绑定](evidence/gpu/release04/binding.json) · [完整结果](evidence/gpu/release04/result.json) · [汇总](evidence/gpu/release04/summary.json)
+
+原三域×五混合15组保持，连续5节点与负值/超白CPU float比较：最大绝对差9.5367×10⁻⁷、按max(1,|CPU|)缩放4.1723×10⁻⁷，无NaN/Inf；GPU同配方重开一致。真实Preview入口强制不可用、分配、dispatch、NaN及尺寸错误五类，各后端1次后从未改输入回CPU，结果逐float等；第六类取消上抛，未转CPU。物理驱动复位和显存耗尽未制造。
+
+|长边|CPU点算 ms|DX12整体 ms|上传 ms|主机dispatch ms|读回 ms|CPU含几何/ICC ms|Auto含几何/ICC ms|
+|---:|---:|---:|---:|---:|---:|---:|---:|
+|320|8.90|18.12|5.43|0.31|0.80|33.44|59.39|
+|800|30.28|11.87|5.96|0.70|2.48|138.12|122.25|
+|1600|120.41|86.53|39.37|7.25|24.59|596.93|550.91|
+
+每项为三次暖运行中位，另存冷轮与全部逐次数据。全量回归/DPI并行，不能作独占吞吐、版本净收益、滑杆或WPF实际帧率结论；320完整Auto比CPU慢，不隐藏。主机dispatch不是GPU timestamp，分段中位不能相加为总耗时。
+
+预取消、在途分块取消通过；故障检查前冻结计时35.4242ms，包含设备/分配与瓦片等待，不等同GPU内核抢占。1MiB/2048像素低预算32块，槽位峰197,092B、最大误差1.4901×10⁻⁷，非GTX1650真机。GPU进程exit0，2GiB guard未触发；私有峰1436.64MiB、工作集1248.94MiB，按PID采样专用显存43.91MiB、共享33.46MiB，采样可能漏短峰。[本轮守卫](evidence/gpu/release04/guard.json)
+
+同包逐算子27×3真实DX12再测通过，63,479 RAW样点和12个明确未校准D50数值点不变；最大绝对4.7684×10⁻⁷、缩放1.1921×10⁻⁷、非有限0，相对误差近零口径与最坏位置仍逐路径保留。相对最大1.9125%（ACEScg Screen原像素329,382 G），|CPU|<10⁻⁶改报绝对差，近零绝对最大2.0844×10⁻⁸。恒等槽短路不能证明矩阵独立往返；非D50算子含原产品进出矩阵，混合含+0.5EV分支，均不能剥离成纯kernel；不将数值点称实测肤色/C1。[逐算子绑定](evidence/gpu/operators04/binding.json) · [完整逐路径](evidence/gpu/operators04/result.json) · [汇总](evidence/gpu/operators04/summary.json) · [守卫](evidence/gpu/operators04/guard.json) · [复跑](evidence/gpu/operators04/run.ps1)。该进程exit0、私有448.72MiB/工作集453.20MiB，2GiB未触；槽位预算不是显存实采。
+
+原RC6旧域节点工具绑定本包六组件，真实A550 4608×3072，两份全尺寸TIFF16完整摘要仍`6776cdb9f4e919db71c63ef1e8d0d78174ad4d943386d9b973080cc743ec87ca`，与前三包及历史一致；像素/方向/ICC逐字节相同，ICC仍空。代理缓存/无缓存逐float等、命中0/2/4/0/4、独立串行相同。并发全幅3062.12ms、重载3285.24ms；仍限encoded-sRGB Graph2 CPU全精度，非PV8 GPU导出或客户ICC交付。[节点绑定](evidence/gpu/release04/nodes-binding.json) · [节点结果](evidence/gpu/release04/nodes-result.json) · [外层守卫](evidence/gpu/release04/nodes-guard.json)。原工具内资源峰及外层包含构建/宿主的逐进程采样均保留，2GiB未触。
+
+SelectionApi同源正式Release程序集使用`solution04`、`--no-build`无筛选执行，四项均通过：评论版本/幂等/跨相册隔离、业主授权再提交及重启保留双确认、被超越操作不可假恢复、操作不可复用于不同照片/评论。原2GiB guard+进程trace口径，exit0，4/4，结果仅本机`tests04/service/run.trx`与`run.json`，未修改solution04或既有tests04构建。此为服务测试，不能替代微信真机/正式上线。
+
+本组所有辅助进程已退出，没有失败后抹除或额外重复压测。新增第四包独立证据，前三包完整保留。原片、TIFF、完整日志、服务数据库仅本机隔离目录；提交证据已核不含私人路径、图片、账号、链接或凭据。正式GPU/旧节点复跑仍使用前述发布脚本，独立新Root。
+逐算子原工具的固定scope字符串仍写Third packaged，原结果未改写；第四包实际绑定以binding/result的Core与DX12摘要及sourceCommit为准，均已核对a654bd2d，不能只凭该旧标签认定包代。
+
+## 正式第五包 6b5c42c5 复核
+
+**PASS，独立新运行。** 源码`6b5c42c532e333beef0a3a280a065aa8d8a6ef47`，ZIP SHA-256`74c2b1cb2f311b4db3a64005a4349053d2e70c2fbc21942a79cead646fb90626`，853文件验包一致。显式新HEAD与release05、solution05锁定；新本机`gpu-release05` / `gpu-operators05` / `nodes-release05`直接引用本包，不复用第四包观测。实际加载9组件核包清单/解压文件，原A550副本摘要不变，三个辅助宿主各0警告0错误。正式产品与已有tests05/build未重编或修改。[绑定](evidence/gpu/release05/binding.json) · [完整结果](evidence/gpu/release05/result.json) · [汇总](evidence/gpu/release05/summary.json)
+
+原三域×五混合15组保持，连续5节点与负值/超白CPU float比较：最大绝对差9.5367×10⁻⁷、按max(1,|CPU|)缩放4.1723×10⁻⁷，无NaN/Inf；GPU同配方重开一致。实际Preview入口强制不可用/分配/dispatch/NaN/尺寸错误，各后端1次后从未改输入回CPU，结果逐float等；取消上抛，未转CPU。物理驱动复位和显存耗尽未制造。
+
+|长边|CPU点算 ms|DX12整体 ms|上传 ms|主机dispatch ms|读回 ms|CPU含几何/ICC ms|Auto含几何/ICC ms|
+|---:|---:|---:|---:|---:|---:|---:|---:|
+|320|4.57|4.22|1.59|0.25|0.81|32.75|38.75|
+|800|54.36|57.47|24.39|1.82|12.18|233.61|255.88|
+|1600|108.50|39.33|18.94|1.93|9.70|542.26|468.07|
+
+以上三次暖运行中位，保留冷轮与全部逐次数据。全量/DPI并行，不能作独占吞吐、版本净收益、滑杆或WPF实际帧率结论；320及800完整Auto比CPU慢，如实保留。主机dispatch不是GPU timestamp，分段中位不能相加为总耗时。
+
+预取消与在途分块取消通过，故障检查前冻结计时62.3377ms，含设备/分配及瓦片等待，非GPU内核抢占。1MiB/2048像素低预算32块，槽位峰197,092B、最大误差1.4901×10⁻⁷，非GTX1650真机。GPU进程exit0，2GiB guard未触；私有峰1611.47MiB、工作集1418.63MiB，按PID采样专用43.91MiB、共享33.46MiB，可能漏短峰。[守卫](evidence/gpu/release05/guard.json)
+
+逐算子27×3真实DX12新测通过，63,479 RAW样点和12个明确未校准D50数值点不变；最大绝对4.7684×10⁻⁷、缩放1.1921×10⁻⁷、非有限0。相对最大1.9125%（ACEScg Screen原像素329,382 G），|CPU|<10⁻⁶改报绝对差，近零绝对最大2.0844×10⁻⁸。每路径max/mean及位置、两次暖观测和冷轮完整保存。恒等槽短路不证明独立矩阵往返；非D50算子含原产品进出矩阵，混合含+0.5EV分支，均不能剥离成纯kernel；不将数值点称实测肤色/C1。[绑定](evidence/gpu/operators05/binding.json) · [完整逐路径](evidence/gpu/operators05/result.json) · [汇总](evidence/gpu/operators05/summary.json) · [守卫](evidence/gpu/operators05/guard.json) · [复跑](evidence/gpu/operators05/run.ps1)。exit0，私有449.04MiB/工作集453.07MiB，2GiB未触；槽位预算不是显存实采。原工具固定scope仍写Third packaged，原结果未改写；新binding/实际Core与DX12 SHA已核为第五包，不能只凭旧标签判包代。
+
+原RC6旧域节点工具绑定本包六组件，真实A550 4608×3072，两份全尺寸TIFF16完整摘要仍`6776cdb9f4e919db71c63ef1e8d0d78174ad4d943386d9b973080cc743ec87ca`，与第四包及历史一致；像素/方向/ICC逐字节相同，ICC仍空。代理缓存/无缓存逐float等，命中0/2/4/0/4，独立串行相同。并发全幅2996.81ms、重载3258.94ms；仍限encoded-sRGB Graph2 CPU全精度，非PV8 GPU导出或客户ICC交付。[节点绑定](evidence/gpu/release05/nodes-binding.json) · [节点结果](evidence/gpu/release05/nodes-result.json) · [外层守卫](evidence/gpu/release05/nodes-guard.json)。内外层资源峰保留，2GiB未触。
+
+SelectionApi同源现有`solution05` Release，测试程序集ProductVersion与SHA先核，`--no-build`无筛选执行4/4通过：评论版本/幂等/跨相册隔离、业主授权再提交及重启保留双确认、被超越操作不可假恢复、操作不可复用于不同照片/评论。原2GiB guard+进程trace，exit0，guard 2.875秒，原始结果仅本机`tests05/service/run.trx`、`run.json`及`binding.json`，未修改solution05或tests05/build；不是微信真机/正式上线。
+
+五阶段原验收与汇总核验全部通过，本组程序已退出，没有失败后抹除或额外重复压测。仅第五包独立证据与本节新增，前四包完整保留；原片/TIFF/完整日志/服务数据库只留本机。11份JSON已解析及脱敏核验，不含私人路径、图片、账号、链接或凭据。入口脚本在本机`artifacts/rc82-local/validate-gpu-service05.ps1`，需显式完整SourceCommit与新Root，不覆盖既有结果。

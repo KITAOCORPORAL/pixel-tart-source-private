@@ -1,0 +1,25 @@
+{
+  "sourceCommit": "a654bd2dc92e1511fa240e637e28bd9072e9f884",
+  "packageManifestSha256": "A14BB0DCEC9CB73D406802F58525B607F3584001CDAD82EB09BA987735E28F98",
+  "binarySha256": {
+    "KitaoPhotoSelector.exe": "60e0d9c54898535fd32242a8421de67f9a9c3c0a140df8629ace5039b2029032",
+    "KitaoPhotoSelector.dll": "13ba6a2e9a715f14ef77fbe8e8ffdb417b305d5b13e46bc116def18423fd65f0",
+    "RAWSelectionAssistant.Core.dll": "41e132747bd4309e2ae648e1e122f2e47fbe58e342a2ec1e8dddbdf8ab9f767e",
+    "PixelTart.Modules.AssetLibrary.dll": "de23b20725edf91cc52887f8d54fce7e30cbac07f2d0a9b7c38174086dad907f"
+  },
+  "tools": {
+    "native/Observer/Observer.dll": "2093643235BEDB84BEF36E40D8EC49327E10A1353FDCF25E184F0759E3336711",
+    "Stress.RC8.csproj": "D7473144456B19ED8251E299B1ED30813AB379C214740F6AB9973659CF4B8140",
+    "run-final-two-rounds.ps1": "7F2EBA3733ACECE261946ECD9AC9A1595930D63FE51605EAE138FFEA61C92E41",
+    "run-preview.RC8.ps1": "641CDADCF55DEB3D690F8D102E7819AA0228D8C48BAD4467A61C1341D1B79723",
+    "run-highlight-enhanced.ps1": "9B9C8864099D24D075E2C5D293C496B974DA095CF54DCBEB3555ACBFACF61810",
+    "native/Driver/Driver.exe": "BA437FD165F553A4C77295E5BD577D509FC23A0E5528057A3B74920652ECFBB3",
+    "WindowDriver.RC8.cs": "B9578B9F8F0E3187A919F9B2A9C242CD42A4C95639EA3361C848C5D8C8CCF18B"
+  },
+  "status": "Two original 32/32 rounds, exposure6 and temperature/highlights/shadows3 complete first-attempt groups plus independent reopens PASS; independent highlighter 3-gesture enhanced PASS",
+  "screenshotSha256": "4464296735808ccd817129defbce48ff1bb59f46dbd64233b71929afadd35529",
+  "screenshotSource": "2.3.0+a654bd2dc92e1511fa240e637e28bd9072e9f884",
+  "realWindowScreenshot": "artifacts/gj-rc82/entry-capture04/run/workbench.png",
+  "realWindowCaptureReceipt": "docs/architecture/rc82-home/evidence/release/capture04.json",
+  "limits": "Separate ordinary EXE native window capture bound to same release04, not a performance screenshot; retained Drawing does not measure display scanout."
+}

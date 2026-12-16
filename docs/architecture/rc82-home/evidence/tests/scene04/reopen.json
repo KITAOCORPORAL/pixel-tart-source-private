@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "sourceHash": "5f1f9b5b7899d983042ca038e7718b4ef6bb9d0f54ce05c15b66bf86316c02dd",
+  "bindings": {
+    "KitaoPhotoSelector.dll": "8851c533d41b3851b34854989e546b9af5d0356ff5b6444db3dd277c894490ab",
+    "RAWSelectionAssistant.Core.dll": "85e177962370d7af339514bf0c652b300157370fda17b6f546925a8adf24d4d4",
+    "PixelTart.Modules.AssetLibrary.dll": "de23b20725edf91cc52887f8d54fce7e30cbac07f2d0a9b7c38174086dad907f"
+  },
+  "pid": 43968,
+  "recipeExact": true,
+  "variantExact": true,
+  "previewPixelsExact": true,
+  "fullTiffBytesExact": true,
+  "inspection": {
+    "Width": 4608,
+    "Height": 3072,
+    "BitDepth": 16,
+    "Orientation": 1,
+    "Srgb": true,
+    "JpegQuality": null,
+    "MeanAbsoluteError": 0,
+    "RootMeanSquareError": 0,
+    "MaximumError": 0,
+    "EncoderConfiguration": "DocumentColorV1-FBFC111BD3180C49C12952B64A8B8CBBFD3233AE216042A269868FCBC504F88C",
+    "StageMilliseconds": null,
+    "PixelComparisonPerformed": true
+  },
+  "outputSha256": "724f939ef678f5e5a053763a1415a9348284586dc2b3eba79806f84b8de81c95"
+}

@@ -1,0 +1,23 @@
+{
+  "sourceCommit": "6b5c42c532e333beef0a3a280a065aa8d8a6ef47",
+  "previousSourceCommit": "a654bd2dc92e1511fa240e637e28bd9072e9f884",
+  "previous": {
+    "total": 4249,
+    "Passed": 4059,
+    "Failed": 88,
+    "NotExecuted": 102
+  },
+  "current": {
+    "total": 4253,
+    "Passed": 4064,
+    "Failed": 88,
+    "NotExecuted": 101
+  },
+  "transition": {
+    "Passed->Passed": 4059,
+    "NotExecuted->NotExecuted": 101,
+    "Failed->Failed": 88,
+    "Absent->Passed": 4,
+    "NotExecuted->Passed": 1
+  }
+}

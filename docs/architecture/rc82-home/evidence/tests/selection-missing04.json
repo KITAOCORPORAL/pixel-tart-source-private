@@ -1,0 +1,24 @@
+{
+  "sourceCommit": "a654bd2dc92e1511fa240e637e28bd9072e9f884",
+  "test": "DesktopAndRealHttpPersistNotesTwentySelectionsNotificationsAndNewConfirmation",
+  "initial": "NotExecuted",
+  "reason": "Assert.Inconclusive 失败。Build the formal SelectionApi.Server in this artifacts tree or configure KITAO_RC8_SELECTION_SERVER.",
+  "initialTrxSha": "2AC40F2DED311EC3B4DE4EE2562877B0C7A39274D70C35301A1A2ED046CC2CD2",
+  "testSha": "C92BF6CAE253AC967EA55193F3334AAE6F420ACFF1C0AE3A01D5A88B6527DA04",
+  "serverSha": "0B1935E99C302D59BAE01904A5E9061926558346C6C82096BAA0B9B401D8017B",
+  "rerun": "Passed",
+  "retryTrxSha": "8F32A069FF197EDDA4BA02693E659E6DB269646E4A9D0F4110FCBE66C1A23EB7",
+  "guard": {
+    "limitBytes": 2147483648,
+    "samples": 1725,
+    "stopped": false,
+    "reason": null,
+    "exitCode": 0,
+    "seconds": 14.280999999988126,
+    "privatePeakBytes": 143286272,
+    "workingSetPeakBytes": 235667456,
+    "observedOwnedProcesses": 8,
+    "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+  },
+  "changedFullScore": false
+}

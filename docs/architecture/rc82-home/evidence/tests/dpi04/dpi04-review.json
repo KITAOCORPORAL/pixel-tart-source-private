@@ -1,0 +1,65 @@
+{
+  "sourceCommit": "a654bd2dc92e1511fa240e637e28bd9072e9f884",
+  "status": "PARTIAL",
+  "automatedCaptureGate": "PASS",
+  "contractAssertions": "PASS",
+  "workbenchFiveLogicalScalesVisuallyReviewed": true,
+  "eight175StatesVisuallyReviewed": true,
+  "all106CaptureContactCellsVisuallyReviewed": true,
+  "fullResolutionSpotChecks": [
+    "CalendarBookingAssets 100%",
+    "AssetLibraryGrid resolution case 150%"
+  ],
+  "physicalDisplayTested": false,
+  "mainContactSha256": "6C4CBE2AC3C78BD09B594E8EB1FF2591042C75F79F017208D5BC3D6520630D26",
+  "eightStateContactSha256": "8488E30B45BF94B883D07EB52F2C16B764B9940C8A1CB99AA9219999FFA8C1BD",
+  "allCaptureContactSheets": [
+    {
+      "name": "contact-01.png",
+      "sha256": "6686798E52CADE6853096DF16EB13A53A79D98D6D5F7E8C9344694BEE3DE3815"
+    },
+    {
+      "name": "contact-02.png",
+      "sha256": "AAC7CBD944251CE44D7BE64BEB21F28D99E815492E03F9D08EF5BB5F0805BAEB"
+    },
+    {
+      "name": "contact-03.png",
+      "sha256": "DEB78843B28F6B4DAE10CBD1F1506D5D964294489803C28BA151AAB64D170608"
+    },
+    {
+      "name": "contact-04.png",
+      "sha256": "331F13468E66CBE38E30E68F7854C4DF932AF88BEBFFEB309306184D268296D0"
+    },
+    {
+      "name": "contact-05.png",
+      "sha256": "3655D44ECB7A035A3A4317B05F7A839DC99B668617A7D4EB58E19DEDFC5ACD3E"
+    },
+    {
+      "name": "contact-06.png",
+      "sha256": "4E60FF57444EC9DA4DCC427D45C464A804ECA06B5E72DD76F15849ED809A5A3B"
+    },
+    {
+      "name": "contact-07.png",
+      "sha256": "E9634D32506DC5C5EA5FF4F575B5B9FC1920EA50115232BC15D400BB80D6A524"
+    },
+    {
+      "name": "contact-08.png",
+      "sha256": "9B46D83BF9B5B645FC5A584B6C8C819B4861CC5554FDB20271236E804BBC7606"
+    },
+    {
+      "name": "contact-09.png",
+      "sha256": "906ECF267BEAE14555C7BB6298E2FB8B27A087E0B26B49BB1412E20F93EF966D"
+    }
+  ],
+  "remainingOverlapScreens": 17,
+  "overflow": 0.0,
+  "zeroSized": 0.0,
+  "textClipping": 0.0,
+  "whiteSurfaces": 0.0,
+  "limitations": [
+    "Contact-cell review checks composition and broad layout; not a full-resolution proof of every text glyph",
+    "17 existing overlap-report screens retained; automated passed does not erase them",
+    "150% resolution case has partially clipped lower scroll content; no interaction or physical display validation claimed",
+    "Offscreen RenderTargetBitmap with synthetic assets; not ordinary EXE live workflow acceptance"
+  ]
+}

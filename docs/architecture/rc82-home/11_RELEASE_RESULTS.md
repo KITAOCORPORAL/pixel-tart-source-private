@@ -1,17 +1,33 @@
 # Windows x64 候选交付
 
-状态：PARTIAL，当前入口为第三候选 `d5f856a8d6bebf41e4a9148be0aac1747d397f71`。已完成自包含发布、逐文件验包、原快捷方式安全更新、普通启动关闭和独立安全截图。第一候选 `8bc42f85` 的快切18/32与WPF2GiB中断保留为历史失败。完整回归状态见 [10_REGRESSION](10_REGRESSION.md)。
+## 第五候选 6b5c42c5
 
-桌面双击 **光镜 RC8.2 家庭工作流版**。独立数据根 `GuangJingRC82HomeWorkbench`，默认空工作台。原 RC8 等57个旧快捷方式摘要均未改，旧工作区保留。候选程序位于本机 `artifacts/gj-rc82/release03/unpacked/GuangJing-x64/KitaoPhotoSelector.exe`；工作台独立入口用本机已有 Python 隐藏启动器，包内两程序分别自带.NET运行时。独立选片服务另行配置和启动，快捷方式不会自动启动服务。
+**PARTIAL。** 桌面双击 **光镜 RC8.2 家庭工作流版**。独立入口使用本机已有的 Python 隐藏启动器和 `GuangJingRC82HomeWorkbench` 数据目录。桌面程序和服务各自包含 .NET 运行时。入口不开启选片服务。旧版、用户工作区和 57 个其他快捷方式保留。版本绑定 `2.3.0+6b5c42c532e333beef0a3a280a065aa8d8a6ef47`，当前程序 `artifacts/gj-rc82/release05/unpacked/GuangJing-x64/KitaoPhotoSelector.exe`。直接运行包内 EXE 时不会获得本快捷方式的独立工作区设置。
 
+[包清单](evidence/release/package05.json) · [核对结果](evidence/release/verified05.json) · [切换](evidence/release/switch05.json) · [实际快捷方式](evidence/release/entry05.json) · [另行取图](evidence/release/capture05.json)。
 
-## 第三候选 d5f856a8（当前入口）
+- 本地归档 `GuangJing-RC82-6b5c42c5-win-x64.zip`，161,412,593 字节，853 个文件解压后共 394,749,837 字节。ZIP SHA-256 为 `74c2b1cb2f311b4db3a64005a4349053d2e70c2fbc21942a79cead646fb90626`。解压及逐项核对通过。未上传二进制、照片、数据库或完整日志。
+- 正式 WPF 发布 15.340 秒、4 行警告。服务 4.573 秒、0 警告。两者都没有编译错误。完整解决方案另计算，详见[回归](10_REGRESSION.md)。
+- 切换前验证旧工作区文件、原图标与命令、二进制及无活动实例。保留 `entry05/backup`，只更新本快捷方式图标和同一版本的独立配置。用户工作区在切换前后、首次启动前按文件核对不变，其他 57 个快捷方式摘要相同。普通入口打开真实工作台，关闭耗时 2327.58 ms，进程正常退出。Win32 图像内容无法核验，另用同一 EXE 与临时空工作区只读捕获 WPF，已目视，关闭耗时 2369.69 ms。
+- `release01` 至 `release04` 均保留。第四候选有手动导入后的保存故障，回退优先用此前独立版本与对应数据副本。任何恢复配置的操作应先正常退出、验证无活跃回执并备份当前数据，不能将旧版本直接指向唯一新版项目。
+
+### 复核范围
+
+[解决方案构建](evidence/workflow/release05/build.json)显式传递 Release 配置，16 个项目全部为 `release` 或 `release_win-x64`，MSBuild 21.68 秒，0 错误、488 警告。相比 RC8 多一条新保存测试内的可空警告。测试补强后[另行重建](evidence/tests/warning05.json) 0 错误、487 警告，6 项复验通过，发布程序未改。桌面和服务的 `publish`、普通解决方案编译、逐工程测试、诊断 DPI 版均有各自输出目录，不能将相同提交下的 DLL 视为逐字节相同。业务回放中的收片使用单独的回放构建，暗室和在线选片另用同版解决方案组件。由包内生产组件另验 GPU、文件发布、选片服务及受保护的交付历史。
+
+[第五版汇总校验](evidence/release/audit05.json)已在家庭机使用本地 ZIP、实时入口配置、桌面快捷方式、同源工作台截图和逐项测试证据运行。853 个 ZIP 成员逐一对比了名称、长度与 SHA-256。校验器的 PASS 表示各类记录和实物对应。发布状态仍为 PARTIAL，全量含服务 4,068 通过、88 失败、101 未运行。[全量](10_REGRESSION.md) · [DPI](evidence/tests/dpi05/README.md) · [公司接手](12_COMPANY_HANDOFF.md)。第四版的 [5,440 份原有证据](evidence/tests/dpi04-backup.json)已逐项核对路径、长度与 SHA-256 并独立保留。
+
+## 第四候选 a654bd2d（历史，有保存故障）
+
+[发布](evidence/release/package04.json)、[二次核对](evidence/release/verified04.json)、[切换](evidence/release/switch04.json)、[快捷方式](evidence/release/entry04.json)、[取图](evidence/release/capture04.json)、[证据核对](evidence/release/audit04.json)。853 文件，归档 SHA-256 为 `06bc297051a1522862abc509d2811503cb692fb93eb2fc9dc11564a5f83a144c`。普通入口与另行取图均可正常退出，分别 2443.20 与 2348.17 ms。两次真实 A550 手动导入后建立 PV8 的首次项目保存失败，故由第五包取代，详见[保存故障](05_PROFESSIONAL_NODES.md)。
+
+## 第三候选 d5f856a8（历史）
 
 冻结产品 `d5f856a8d6bebf41e4a9148be0aac1747d397f71`，普通WPF和服务版本均 `2.3.0+d5f856a8d6bebf41e4a9148be0aac1747d397f71`。Release自包含发布：桌面18.054秒、4行警告、0错误；服务4.371秒、0警告、0错误。ZIP `GuangJing-RC82-d5f856a8-win-x64.zip`，161407991字节；展开853文件、394733965字节。逐文件解压核验及独立二次验包PASS。
 
 [第三包](evidence/release/package03.json) · [二次验包](evidence/release/verified03.json) · [安全切换](evidence/release/switch03.json) · [真实普通入口](evidence/release/entry03.json) · [只读安全截图](evidence/release/capture03.json)。归档SHA-256：`53ab569daf990381f2e66d7361a1d087bb2c10aac26f3c4a2410d35ac0331eaa`。
 
-桌面“光镜 RC8.2 家庭工作流版”现在指向release03。切换前再次核验二包profile/快捷/启动器/四组件及无active归属和精确候选运行进程；entry03/backup保留二包原profile、lnk和launcher。原包release01/02、独立workspace和其他57快捷方式完整保留，切换前后workspace逐文件摘要相同。
+桌面“光镜 RC8.2 家庭工作流版”当时指向release03。切换前再次核验二包profile/快捷/启动器/四组件及无active归属和精确候选运行进程；entry03/backup保留二包原profile、lnk和launcher。原包release01/02、独立workspace和其他57快捷方式完整保留，切换前后workspace逐文件摘要相同。
 
 普通真实.lnk打开工作台、通过关闭按钮正常退出2307.198ms、exit0，无hook、服务或回归停止器，active正常退役。Win32捕获仍不可验证并原样记录false。相同第三包另用新runtime只读WPF捕获工作台，已实际查看原生菜单、模块导航、日历和空项目区域，正常关闭2219.4654ms、exit0；图只留本机 `entry-capture03/run/workbench.png`。第三候选完整六工程4243项：4054通过、88失败、101未执行；服务另4/4，完整WPF未触2GiB。新源106图、175八态和91DPI合同通过，仍保留17张重叠提示；详细源绑定差分及原失败见[回归](10_REGRESSION.md)。
 

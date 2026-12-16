@@ -1,0 +1,205 @@
+{
+  "sourceCommit": "a654bd2dc92e1511fa240e637e28bd9072e9f884",
+  "scope": "Verbatim parsed resource JSON per original standard group and independent enhanced group; no private paths",
+  "definition": "Private/working MiB peaks from sampled process data; cpuSeconds cumulative per named process stage including startup/waits/save/close; systemGpu VRAM and utilization include other processes, not exclusive product GPU",
+  "groups": {
+    "stress-arrows-final01": {
+      "fresh": {
+        "samples": 352,
+        "lastSec": 52.996,
+        "privateMiBMedian": 286.51,
+        "privateMiBPeak": 778.11,
+        "workingMiBPeak": 837.71,
+        "cpuSeconds": 40.4531,
+        "readMiB": 142.59,
+        "writeMiB": 3.89,
+        "firstUiInventoryMs": 4085.3
+      },
+      "arrows": {
+        "samples": 217,
+        "lastSec": 32.629,
+        "privateMiBMedian": 787.68,
+        "privateMiBPeak": 982.98,
+        "workingMiBPeak": 1006.6,
+        "cpuSeconds": 30.25,
+        "readMiB": 574.61,
+        "writeMiB": 1.37
+      },
+      "systemGpu": {
+        "samples": 86,
+        "percentMedian": 2.0,
+        "percentMax": 93,
+        "vramMiBMax": 2619
+      }
+    },
+    "stress-arrows-final02": {
+      "fresh": {
+        "samples": 358,
+        "lastSec": 53.887,
+        "privateMiBMedian": 289.82,
+        "privateMiBPeak": 771.3,
+        "workingMiBPeak": 839.72,
+        "cpuSeconds": 40.9531,
+        "readMiB": 142.76,
+        "writeMiB": 3.65,
+        "firstUiInventoryMs": 4286.0
+      },
+      "arrows": {
+        "samples": 218,
+        "lastSec": 32.77,
+        "privateMiBMedian": 781.86,
+        "privateMiBPeak": 974.69,
+        "workingMiBPeak": 1001.43,
+        "cpuSeconds": 29.9219,
+        "readMiB": 574.61,
+        "writeMiB": 1.37
+      },
+      "systemGpu": {
+        "samples": 87,
+        "percentMedian": 2,
+        "percentMax": 78,
+        "vramMiBMax": 2643
+      }
+    },
+    "highlights-enhanced": {
+      "exposure": {
+        "samples": 191,
+        "lastSec": 28.746,
+        "privateMiBMedian": 916.26,
+        "privateMiBPeak": 1592.95,
+        "workingMiBPeak": 1510.46,
+        "cpuSeconds": 36.4219,
+        "readMiB": 188.34,
+        "writeMiB": 2.32
+      },
+      "systemGpu": {
+        "samples": 29,
+        "percentMedian": 2,
+        "percentMax": 4,
+        "vramMiBMax": 2604
+      }
+    },
+    "shadows": {
+      "exposure": {
+        "samples": 195,
+        "lastSec": 29.269,
+        "privateMiBMedian": 925.1,
+        "privateMiBPeak": 1616.13,
+        "workingMiBPeak": 1510.2,
+        "cpuSeconds": 37.1562,
+        "readMiB": 188.35,
+        "writeMiB": 2.27
+      },
+      "systemGpu": {
+        "samples": 30,
+        "percentMedian": 2.0,
+        "percentMax": 70,
+        "vramMiBMax": 2836
+      }
+    },
+    "highlights": {
+      "exposure": {
+        "samples": 196,
+        "lastSec": 29.489,
+        "privateMiBMedian": 916.0,
+        "privateMiBPeak": 1657.96,
+        "workingMiBPeak": 1596.12,
+        "cpuSeconds": 38.125,
+        "readMiB": 188.25,
+        "writeMiB": 2.19
+      },
+      "systemGpu": {
+        "samples": 30,
+        "percentMedian": 2.0,
+        "percentMax": 7,
+        "vramMiBMax": 2824
+      }
+    },
+    "temperature": {
+      "exposure": {
+        "samples": 220,
+        "lastSec": 33.116,
+        "privateMiBMedian": 910.03,
+        "privateMiBPeak": 1590.89,
+        "workingMiBPeak": 1523.66,
+        "cpuSeconds": 39.25,
+        "readMiB": 189.32,
+        "writeMiB": 2.59
+      },
+      "systemGpu": {
+        "samples": 33,
+        "percentMedian": 2,
+        "percentMax": 7,
+        "vramMiBMax": 2811
+      }
+    },
+    "stress-exposure-final01": {
+      "fresh": {
+        "samples": 353,
+        "lastSec": 53.139,
+        "privateMiBMedian": 288.37,
+        "privateMiBPeak": 777.62,
+        "workingMiBPeak": 841.1,
+        "cpuSeconds": 40.875,
+        "readMiB": 142.76,
+        "writeMiB": 3.64,
+        "firstUiInventoryMs": 4444.4
+      },
+      "switch": {
+        "samples": 603,
+        "lastSec": 90.852,
+        "privateMiBMedian": 859.2,
+        "privateMiBPeak": 991.7,
+        "workingMiBPeak": 1018.81,
+        "cpuSeconds": 29.625,
+        "readMiB": 574.39,
+        "writeMiB": 1.16
+      },
+      "exposure": {
+        "samples": 185,
+        "lastSec": 27.845,
+        "privateMiBMedian": 896.25,
+        "privateMiBPeak": 1653.51,
+        "workingMiBPeak": 1564.71,
+        "cpuSeconds": 37.0625,
+        "readMiB": 184.63,
+        "writeMiB": 1.23
+      },
+      "verify1": {
+        "samples": 86,
+        "lastSec": 12.865,
+        "privateMiBMedian": 799.09,
+        "privateMiBPeak": 868.83,
+        "workingMiBPeak": 788.24,
+        "cpuSeconds": 19.2812,
+        "readMiB": 183.37,
+        "writeMiB": 0.7
+      },
+      "verify2": {
+        "samples": 86,
+        "lastSec": 12.902,
+        "privateMiBMedian": 801.4,
+        "privateMiBPeak": 871.73,
+        "workingMiBPeak": 790.02,
+        "cpuSeconds": 19.5,
+        "readMiB": 183.29,
+        "writeMiB": 0.7
+      },
+      "systemGpu": {
+        "samples": 198,
+        "percentMedian": 2.0,
+        "percentMax": 89,
+        "vramMiBMax": 2796
+      }
+    }
+  },
+  "originalResourceSha256": {
+    "stress-arrows-final01": "0A2078771CD8B515B9F2A6483486EEBB41A5FE9E07CC4889D8A01EEBB3163006",
+    "stress-arrows-final02": "2E85B8BEBC6A990258C797590C73ACC20D26484191C869403C960895E5FF2D70",
+    "highlights-enhanced": "9E8A2F83BD6FBE5F772F76B5433C29449A0ECB531FA5E1BD245A1FD9B6D9129A",
+    "shadows": "DB21BF86C57A9080A137492C806F042765743BD619629F63F478BEAAFB2C1B0B",
+    "highlights": "FCB20AAE3F00638726C3D4F4722225ED4CE6388595B398D1966DA3D0CBBE9BA9",
+    "temperature": "DAAF87472BAD71A0248B0582EDCA440C9326E7156C8825870CF79750F9ECC701",
+    "stress-exposure-final01": "74EB111B87B0A1335AF20D623C775F7257BB1CFFA630AE67CA8E441EE57C07F5"
+  }
+}

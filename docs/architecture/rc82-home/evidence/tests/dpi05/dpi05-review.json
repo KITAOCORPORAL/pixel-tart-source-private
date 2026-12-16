@@ -1,0 +1,61 @@
+{
+  "sourceCommit": "6b5c42c532e333beef0a3a280a065aa8d8a6ef47",
+  "status": "PARTIAL",
+  "automatedCaptureGate": "PASS",
+  "contractAssertions": "PASS",
+  "workbenchFiveLogicalScalesVisuallyReviewed": true,
+  "eight175StatesVisuallyReviewed": true,
+  "all106CaptureContactCellsVisuallyReviewed": true,
+  "physicalDisplayTested": false,
+  "mainContactSha256": "FA5070CD851E3858E1086A996725B5A395735F1354C177A10AECD117F634CD18",
+  "eightStateContactSha256": "BC8F656CCDAB246B3912D438A78ABDECBBB8F3D0AC114A1F5B09108310554137",
+  "allCaptureContactSheets": [
+    {
+      "name": "contact-01.png",
+      "sha256": "6686798E52CADE6853096DF16EB13A53A79D98D6D5F7E8C9344694BEE3DE3815"
+    },
+    {
+      "name": "contact-02.png",
+      "sha256": "B7DAF54CB19DD66DB0FF8737EEACCF67C34A5A6E05E51236E0AB6B9C83DF7C24"
+    },
+    {
+      "name": "contact-03.png",
+      "sha256": "DEB78843B28F6B4DAE10CBD1F1506D5D964294489803C28BA151AAB64D170608"
+    },
+    {
+      "name": "contact-04.png",
+      "sha256": "936FDCCF7F1A9A927A2207CD6210428FD40A78C6B897D11FB2AEAC9E68736C89"
+    },
+    {
+      "name": "contact-05.png",
+      "sha256": "AB711F046DFC0778E695D76DDDEF44EA51AD789A4A31A19D4222A8240105FA6C"
+    },
+    {
+      "name": "contact-06.png",
+      "sha256": "FDCC42BECAF5A7C474157A05F72C03E07C09EE4E056A295C0F3340536588CE0C"
+    },
+    {
+      "name": "contact-07.png",
+      "sha256": "CF0A4E08D372B0500AB72D9873FFF78EB505115138B7891FAD254B17375EDC34"
+    },
+    {
+      "name": "contact-08.png",
+      "sha256": "0C59168C112D98A656D7A8130CC7DB9CC8B5BB6E6CCDD0D778757457A3A5CD77"
+    },
+    {
+      "name": "contact-09.png",
+      "sha256": "906ECF267BEAE14555C7BB6298E2FB8B27A087E0B26B49BB1412E20F93EF966D"
+    }
+  ],
+  "remainingOverlapScreens": 17,
+  "overflow": 0.0,
+  "zeroSized": 0.0,
+  "textClipping": 0.0,
+  "whiteSurfaces": 0.0,
+  "limitations": [
+    "All contact cells reviewed for composition and broad layout; not a full-resolution proof of every text glyph",
+    "17 existing overlap-report screens retained; automated passed does not erase them",
+    "150% resolution case has partially clipped lower scroll content; no interaction or physical display validation claimed",
+    "Offscreen RenderTargetBitmap with synthetic assets; not ordinary EXE live workflow acceptance"
+  ]
+}
