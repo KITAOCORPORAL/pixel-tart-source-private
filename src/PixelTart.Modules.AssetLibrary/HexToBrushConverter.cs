@@ -55,7 +55,7 @@ public sealed class AssetColorLabelBrushConverter : IValueConverter
     public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture) => (value as string) switch
     {
         "红" => Brushes.IndianRed, "橙" => Brushes.DarkOrange, "黄" => Brushes.Gold,
-        "绿" => Brushes.SeaGreen, "蓝" => Brushes.SteelBlue, "紫" => Brushes.MediumPurple,
+        "绿" => Brushes.SeaGreen, "青" => Brushes.DarkTurquoise, "蓝" => Brushes.SteelBlue, "紫" => Brushes.MediumPurple,
         _ => Brushes.Transparent
     };
     public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) => DependencyProperty.UnsetValue;

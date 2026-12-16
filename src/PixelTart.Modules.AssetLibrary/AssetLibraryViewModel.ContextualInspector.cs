@@ -17,7 +17,7 @@ public sealed partial class AssetLibraryViewModel
     public IReadOnlyList<AssetVisualMatchView> InspectorSelectedCards => SelectedAssets.Take(18).Select(asset => new AssetVisualMatchView(asset) { Owner = this }).ToArray();
     public string InspectorFilterSummary => IsTemporaryVisualMode ? VisualModeLabel : P3QueryChips.Count > 0 ? string.Join(" · ", P3QueryChips.Select(chip => chip.Label)) : string.IsNullOrWhiteSpace(SearchText) ? "" : $"搜索：{SearchText}";
     public string InspectorHeading => SelectionCount switch { 0 => "集合概览", 1 => "素材详情", _ => "批量整理" };
-    public IReadOnlyList<string> InspectorColors { get; } = ["", "红", "橙", "黄", "绿", "蓝", "紫"];
+    public IReadOnlyList<string> InspectorColors { get; } = RAWSelectionAssistant.Core.Models.PhotoColorLabels.WithClear;
     public AssetFolder? InspectorFolderTarget { get => _inspectorFolderTarget; set { SetProperty(ref _inspectorFolderTarget, value); AddInspectorFolderCommand?.RaiseCanExecuteChanged(); } }
     public AsyncCommand SaveInspectorDetailsCommand { get; private set; } = null!;
     public AsyncCommand ApplyInspectorColorCommand { get; private set; } = null!;

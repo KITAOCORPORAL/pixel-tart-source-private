@@ -1135,6 +1135,7 @@ public sealed class ReferenceTargetItem : ObservableObject
         "橙" => new SolidColorBrush(Color.FromRgb(0xD9, 0x89, 0x4A)),
         "黄" => new SolidColorBrush(Color.FromRgb(0xD9, 0xB4, 0x4A)),
         "绿" => new SolidColorBrush(Color.FromRgb(0x62, 0xB8, 0x7A)),
+        "青" => new SolidColorBrush(Color.FromRgb(0x54, 0xB8, 0xBF)),
         "蓝" => new SolidColorBrush(Color.FromRgb(0x5E, 0x93, 0xD6)),
         "紫" => new SolidColorBrush(Color.FromRgb(0xA4, 0x76, 0xC8)),
         _ => new SolidColorBrush(Color.FromArgb(0, 0, 0, 0))

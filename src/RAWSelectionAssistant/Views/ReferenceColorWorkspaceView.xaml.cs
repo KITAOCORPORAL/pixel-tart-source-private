@@ -339,7 +339,7 @@ public partial class ReferenceColorWorkspaceView : UserControl
         menu.Items.Add(rating);
         var color = new MenuItem { Header = "颜色标记" };
         StudioTextExtension.Bind(color, HeaderedItemsControl.HeaderProperty, "颜色标记");
-        foreach (var name in new[] { "", "红", "橙", "黄", "绿", "蓝", "紫" })
+        foreach (var name in RAWSelectionAssistant.Core.Models.PhotoColorLabels.WithClear)
         {
             var current = name; var preview = new ReferenceTargetItem("") { ColorLabel = name };
             var choice = new MenuItem { Header = new Border { Width = 30, Height = 16, Background = preview.ColorLabelBrush, BorderBrush = Brushes.Gray, BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(3) }, ToolTip = preview.ColorLabelAccessibleName };

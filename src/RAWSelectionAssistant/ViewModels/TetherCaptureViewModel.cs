@@ -285,7 +285,7 @@ public sealed class TetherCaptureViewModel : ObservableObject, IAsyncDisposable
     [
         new(TetherCanvasTone.Black, "黑色"), new(TetherCanvasTone.DarkGray, "深灰"), new(TetherCanvasTone.MidGray, "中灰"), new(TetherCanvasTone.Checkerboard, "PNG棋盘格")
     ];
-    public IReadOnlyList<string> ColorLabels { get; } = ["", "红", "黄", "绿", "蓝", "紫"];
+    public IReadOnlyList<string> ColorLabels { get; } = RAWSelectionAssistant.Core.Models.PhotoColorLabels.WithClear;
 
     public RelayCommand ChooseWatchFolderCommand { get; }
     public RelayCommand PreviewExistingCommand { get; }

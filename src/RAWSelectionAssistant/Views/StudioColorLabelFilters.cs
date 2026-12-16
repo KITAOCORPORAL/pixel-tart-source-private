@@ -14,7 +14,7 @@ public sealed class StudioColorLabelFilters : StackPanel
     public StudioColorLabelFilters()
     {
         Orientation = Orientation.Horizontal;
-        foreach (var id in new[] { "All", "None", "红", "橙", "黄", "绿", "蓝", "紫" })
+        foreach (var id in new[] { "All", "None" }.Concat(RAWSelectionAssistant.Core.Models.PhotoColorLabels.Colors))
         {
             var label = id == "All" ? "所有色标" : id == "None" ? "无色标" : id + "色标";
             var color = id is "All" or "None" ? Brushes.Transparent : new ReferenceTargetItem("filter") { ColorLabel = id }.ColorLabelBrush;
