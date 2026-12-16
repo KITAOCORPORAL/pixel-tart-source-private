@@ -27,14 +27,14 @@ public sealed class Rc82SkinSafetyTests
         try
         {
             await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);window.UpdateLayout();var button=Find<Button>(panel).Single(b=>AutomationProperties.GetAutomationId(b)=="SampleSkinToneTarget");double height=panel.ActualHeight;var snapshot=JsonSerializer.Serialize(vm.Editor.AdjustmentStack);
-            Assert.AreEqual("从照片取样肤色目标",AutomationProperties.GetName(button));StringAssert.Contains(button.ToolTip.ToString(),"同色衣物");Assert.IsFalse(button.Content.ToString()!.Contains("⚠"));Assert.AreEqual(snapshot,JsonSerializer.Serialize(vm.Editor.AdjustmentStack));
+            Assert.AreEqual("从照片取样肤色目标",AutomationProperties.GetName(button));StringAssert.Contains(button.ToolTip.ToString(),"同色衣物");Assert.DoesNotContain("⚠",button.Content.ToString()!);Assert.AreEqual(snapshot,JsonSerializer.Serialize(vm.Editor.AdjustmentStack));
             var parameter=ColorStudioToolCatalog.GetParameters(ColorStudioNodeType.SkinTone).Single(p=>p.Key=="lightness_uniformity");
-            foreach(var value in new[]{50d,70d}){vm.Editor.SetToolParameter(parameter,value);await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);window.UpdateLayout();Assert.IsTrue(button.Content.ToString()!.Contains("⚠"));StringAssert.Contains(button.ToolTip.ToString(),"明度均匀≥50");StringAssert.Contains(button.ToolTip.ToString(),"蒙版");Assert.AreEqual(height,panel.ActualHeight,.1);Assert.AreEqual(value,vm.Editor.SelectedAdjustmentNode!.NumericParameters["lightness_uniformity"]);}
+            foreach(var value in new[]{50d,70d}){vm.Editor.SetToolParameter(parameter,value);await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);window.UpdateLayout();StringAssert.Contains(button.Content.ToString()!,"⚠");StringAssert.Contains(button.ToolTip.ToString(),"明度均匀≥50");StringAssert.Contains(button.ToolTip.ToString(),"蒙版");Assert.AreEqual(height,panel.ActualHeight,.1);Assert.AreEqual(value,vm.Editor.SelectedAdjustmentNode!.NumericParameters["lightness_uniformity"]);}
             var language=RAWSelectionAssistant.Services.StudioLocalizationService.Current;language.SetLanguage("en-US",false);StringAssert.Contains(button.ToolTip.ToString(),"Lightness uniformity >=50");language.SetLanguage("zh-CN",false);StringAssert.Contains(button.ToolTip.ToString(),"明度均匀≥50");
-            vm.Editor.SelectedAdjustmentNode=vm.Editor.AdjustmentNodes[1];await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);Assert.IsFalse(button.Content.ToString()!.Contains("⚠"));
-            vm.Editor.SelectedAdjustmentNode=vm.Editor.AdjustmentNodes[0];await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);Assert.IsTrue(button.Content.ToString()!.Contains("⚠"));
+            vm.Editor.SelectedAdjustmentNode=vm.Editor.AdjustmentNodes[1];await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);Assert.DoesNotContain("⚠",button.Content.ToString()!);
+            vm.Editor.SelectedAdjustmentNode=vm.Editor.AdjustmentNodes[0];await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);StringAssert.Contains(button.Content.ToString()!,"⚠");
             vm.Editor.ReadOnlyTarget=true;Assert.IsFalse(button.IsEnabled);Assert.Throws<ElementNotEnabledException>(()=>((IInvokeProvider)new ButtonAutomationPeer(button).GetPattern(PatternInterface.Invoke)!).Invoke());await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);Assert.IsFalse(vm.Editor.IsSampling);vm.Editor.ReadOnlyTarget=false;
-            vm.Editor.SetToolParameter(parameter,30);await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);Assert.IsFalse(button.Content.ToString()!.Contains("⚠"));Assert.AreEqual("从照片取样肤色目标",AutomationProperties.GetName(button));
+            vm.Editor.SetToolParameter(parameter,30);await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);Assert.DoesNotContain("⚠",button.Content.ToString()!);Assert.AreEqual("从照片取样肤色目标",AutomationProperties.GetName(button));
         }
         finally{window.Close();}
     });
