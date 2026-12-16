@@ -16,6 +16,8 @@ public sealed class MatchV4BackendResolver
             Capability);
     }
 
+    public static IDisposable RegisterLinearGraphCompute() => LinearGraphCompute.Register(new Dx12LinearGraphBackend());
+
     public GpuCapabilityInfo Capability { get; }
     public MatchV4ProductExecutor Executor { get; }
 }

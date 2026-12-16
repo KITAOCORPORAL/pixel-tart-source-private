@@ -5,7 +5,7 @@ namespace RAWSelectionAssistant.Core.Services.Projects;
 
 /// <summary>V8 is an edit version, independent of the PV4/PV5 source decoder and graph topology version.
 /// Both ports of every operation carry extended linear RGB in the same explicitly selected space.</summary>
-public sealed class LinearGraphV8
+public sealed partial class LinearGraphV8
 {
     public const int Version = 8;
     public const string SRgb = "LinearSRgbD65", Romm = DocumentWorkingRendererV2.Space, Ap1 = "ACEScgAP1D60";
@@ -69,9 +69,9 @@ public sealed class LinearGraphV8
         public readonly int Input, Layer;
         public readonly ColorAdjustmentStackNode Node;
         private readonly Func<double,double,double>? mask;
-        private readonly Matrix? white;
-        private readonly Vector3 luma;
-        private readonly float strength, exposure, contrast, highlights, shadows, whites, blacks, saturation;
+        public readonly Matrix? white;
+        public readonly Vector3 luma;
+        public readonly float strength, exposure, contrast, highlights, shadows, whites, blacks, saturation;
         private readonly float angle, radius, soft, low, high, feather;
         private readonly bool keyHue, keyY, tone;
         public Operation(ColorAdjustmentStackNode node, Space space, int input, int layer, double aspect, CancellationToken token)
@@ -164,6 +164,7 @@ public sealed class LinearGraphV8
             ops[i]=new(node,space,Port(mix?"base":"rgb"),mix?Port("layer"):-1,aspect,token);
             index.Add(id,i+1);
         }
+        ComputePlan=BuildComputePlan();
     }
     // One scratch array per worker. Shared ancestors occupy one slot, not one full frame per branch.
     public int Slots => ops.Length+1;

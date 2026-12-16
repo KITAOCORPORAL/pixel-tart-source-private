@@ -1,0 +1,51 @@
+[
+  {
+    "project": "OpenColorIO",
+    "commit": "056325d88424627381572baa039c297ec9411de3",
+    "path": "src/OpenColorIO/ops/matrix/MatrixOpGPU.cpp",
+    "url": "https://api.github.com/repos/AcademySoftwareFoundation/OpenColorIO/contents/src/OpenColorIO/ops/matrix/MatrixOpGPU.cpp?ref=056325d88424627381572baa039c297ec9411de3",
+    "license": "BSD-3-Clause",
+    "status": "PASS",
+    "bytes": 2199,
+    "sha256": "b6e9826145f3410f15e3679133b8421caa7511a7204bbb54f8934957db05f01e"
+  },
+  {
+    "project": "OpenColorIO",
+    "commit": "056325d88424627381572baa039c297ec9411de3",
+    "path": "src/OpenColorIO/ops/matrix/MatrixOpCPU.cpp",
+    "url": "https://api.github.com/repos/AcademySoftwareFoundation/OpenColorIO/contents/src/OpenColorIO/ops/matrix/MatrixOpCPU.cpp?ref=056325d88424627381572baa039c297ec9411de3",
+    "license": "BSD-3-Clause",
+    "status": "FETCH_FAILED",
+    "error": "curl: (22) The requested URL returned error: 403"
+  },
+  {
+    "project": "darktable",
+    "commit": "20afd29eb3497dfbdf73eebbab369c0f91c132c3",
+    "path": "src/iop/exposure.c",
+    "url": "https://api.github.com/repos/darktable-org/darktable/contents/src/iop/exposure.c?ref=20afd29eb3497dfbdf73eebbab369c0f91c132c3",
+    "license": "GPL-3.0-or-later",
+    "status": "PASS",
+    "bytes": 48788,
+    "sha256": "64a6d4cff99c695b6b7c935f14a85b17c147f2fa3147e08b0bde03f93e929960"
+  },
+  {
+    "project": "darktable",
+    "commit": "20afd29eb3497dfbdf73eebbab369c0f91c132c3",
+    "path": "data/kernels/basic.cl",
+    "url": "https://api.github.com/repos/darktable-org/darktable/contents/data/kernels/basic.cl?ref=20afd29eb3497dfbdf73eebbab369c0f91c132c3",
+    "license": "GPL-3.0-or-later",
+    "status": "PASS",
+    "bytes": 133971,
+    "sha256": "46e27e70df628a53d6a78162e30f219b56bb4e8424f13a2295b3b5e5e4ea2420"
+  },
+  {
+    "project": "ComputeSharp",
+    "commit": "9a7c9e0c755bf68447f7293e5729547750fe6be3",
+    "path": "LICENSE",
+    "url": "https://api.github.com/repos/Sergio0694/ComputeSharp/contents/LICENSE?ref=9a7c9e0c755bf68447f7293e5729547750fe6be3",
+    "license": "MIT",
+    "status": "PASS",
+    "bytes": 1069,
+    "sha256": "4d891651f349b7048416511c89f43810c91203b1e0b6061f671daddaadfb55f1"
+  }
+]

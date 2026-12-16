@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "scope": "Development source, actual RTX5060Ti, concurrent other RC8.2 work; not final package or screen refresh measurements",
+  "rows": [
+    {
+      "edge": 320,
+      "cpuPreviewMs": 33.571,
+      "autoPreviewMs": 29.7183,
+      "cpuMs": 5.2971,
+      "gpuMs": 3.8224
+    },
+    {
+      "edge": 800,
+      "cpuPreviewMs": 139.1234,
+      "autoPreviewMs": 104.7999,
+      "cpuMs": 27.8875,
+      "gpuMs": 9.2554
+    },
+    {
+      "edge": 1600,
+      "cpuPreviewMs": 541.4281,
+      "autoPreviewMs": 538.8595,
+      "cpuMs": 107.731,
+      "gpuMs": 70.0091
+    }
+  ],
+  "maxAbs": 9.5367431640625e-07,
+  "maxScaled": 4.172325134277344e-07,
+  "nonfinite": 0
+}

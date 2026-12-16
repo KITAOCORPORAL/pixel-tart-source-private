@@ -1,0 +1,43 @@
+# RC8.2 PV8 DX12 正式有限子集
+
+状态 **PARTIAL**。本轮新增正式ComputeSharp DX12入口；不是把WPF显示加速称作GPU调色。CPU算法、旧PV4/5/6、解码、ICC和导出数学不改。仅PV8、三线性工作域、无空间蒙版/范围限定的曝光、对比度、相对白平衡Bradford及Normal/Multiply/Screen/Darken/Lighten GraphMix可走GPU。曲线、高光/阴影/饱和等当前整图回退CPU，不遗漏参数，不重复转工作域。
+
+## 输入输出合同与执行
+
+输入为原有几何采样后的RGB32F线性ProPhoto D50文档，原片已作相机WB、黑位及输入配置；无alpha，方向在原有取样中解释。先转所选工作域（sRGB D65、ProPhoto D50或ACEScg AP1 D60），执行DAG，再一次转回D50，最后调用原LCMS显示变换。有限负值和超白不裁切，无新相机Kelvin或C1精度结论。CalibrationEligible=false。
+
+`LinearGraphV8` 从CPU同一预计算float系数导出只读计划：输入/层端口、曝光增益、对比度、白平衡矩阵、组和节点强度。shader按拓扑执行真实分支，不将连线展平。每块一次上传、一次shader、一次读回，连续兼容节点及共同祖先保留GPU槽位。32节点以上保守CPU，原产品64节点能力不缩减。
+
+默认块上限262144像素；资源按实际槽数限制到64MiB和专用显存1/32的较小值，单实例串行入队，不抢用共享默认device的释放权。每块资源using释放；无跨项目整图纹理缓存。App持有注册lease，OnExit退休；已取出的后端由在途调用持有，新调用恢复CPU。GPU资源失败返回CPU从未改写的原文档重新算，取消直接向上传播，不当失败继续CPU。中间和最终非有限值拒绝，错误保留通道位置。
+
+正式接线限无下采样且≥65536像素的交互代理；全幅下采样仍按原CPU“先算后平均”，避免对比度顺序变化。普通Region/保存/导出仍CPU，已确认订单不静默切换数学后端。整图GPU阶段额外内存先走既有资源预算，拒绝时回CPU逐行路径；无强制GC。
+
+## 固定开源资料、许可证与准入
+
+先复读像素门禁和RC7已准入[节点数值合同](../rc7-company/evidence/linear/NODE_COMPARISON.md)。没有改变曝光/对比度/WB/混合定义，GPU是该CPU版本的替代执行器；不复制GPL实现。网络raw端点连接重置后通过GitHub Contents API核实当前固定源，失败记录不删除。[来源清单](evidence/gpu/references.json)
+
+- OpenColorIO `056325d88424627381572baa039c297ec9411de3`，`src/OpenColorIO/ops/matrix/MatrixOpGPU.cpp::GetMatrixGPUShaderProgram`，对角乘/矩阵/偏移区分；BSD-3-Clause。当前CPU源抓取403，旧固定`6918fad3` CPU源和LCMS/Colour/OIIO独立执行证据仍保留，不把失败说成新比较完成。
+- darktable `20afd29eb3497dfbdf73eebbab369c0f91c132c3`，`src/iop/exposure.c::process_cl/process` 与`data/kernels/basic.cl`，CPU编译scale传GPU、完成后更新处理白值；GPL-3.0-or-later，仅研究队列、域和系数一致性，不引入代码或二进制。
+- ComputeSharp 3.2.0，NuGet记录固定commit `9a7c9e0c755bf68447f7293e5729547750fe6be3`，MIT；沿用现有依赖和发行许可，无新增运行时包。DX12资源barrier参考Microsoft官方文档，本机抓取摘要记录在总研究来源，不手动绕过ComputeSharp状态管理。
+
+既有独立数学对照来自OCIO2.4.2、OIIO3.0.6.1、OpenCV4.10、Colour0.4.6和LCMS2.12，24,609个包含RAW/负值/超白样本54项；本轮不把该历史执行冒充新跑。当前Python3.12未具齐这套旧3.13研究依赖，独立工具整套复跑未完成。GPU本轮实际按原产品CPU float基准逐值比较，精度和边界见下。
+
+## 真机与回归
+
+已授权A550 ARW副本SHA-256 `5f1f9b5b7899d983042ca038e7718b4ef6bb9d0f54ce05c15b66bf86316c02dd`，既有正式解码至线性D50，4608×3072；原片前后摘要相同。15个三域×混合组合，连续5算子DAG，加入负数/中性/超白，CPU float及保存重开GPU摘要比较通过，最大绝对差9.54×10⁻⁷、按max(1,|CPU|)缩放最大差4.18×10⁻⁷，无NaN/Inf。[第三次真机数值](evidence/gpu/probe03.json)
+
+|代理长边|CPU点算 ms|DX12整体 ms|CPU含几何/ICC ms|Auto含几何/ICC ms|
+|---:|---:|---:|---:|---:|
+|320|5.30|3.82|33.57|29.72|
+|800|27.89|9.26|139.12|104.80|
+|1600|107.73|70.01|541.43|538.86|
+
+以上三次暖运行中位，另一次冷运行完整记录，GPU“整体”包含设备获取、资源分配、上传、dispatch及读回。上表含ICC的产品入口仍不含Dispatcher/真实屏幕刷新；并发存在其他RC8.2工作，不作普遍速度保证。1600整体收益很小；第一轮曾更慢，原数据[第一轮](evidence/gpu/probe01.json)/[第二轮](evidence/gpu/probe02.json)保留。上传、主机shader调用、读回逐次在回执中，不将主机调用称独立GPU时间戳。[汇总](evidence/gpu/summary.json)
+
+1MiB低预算、2048像素上限、32块执行误差通过，峰资源约197KiB；仅预算路径，不冒充GTX1650真机。预取消及在途分块取消通过；设备创建/读取和主机分配不承诺即时抢占。真实驱动复位和显存耗尽未制造。Core专项28/28通过、0跳过，包含CPU原有线性图/域/WB/旧曝光、注册退休、模拟分配失败CPU回退、取消不上转CPU、蒙版及非子集拒绝；[回归清单](evidence/gpu/core-tests.json)。首轮缺独立数值路径跳过1项，补正确只读数据路径后28通过，未放松断言。
+
+正式WPF Release构建0错误、4个既有警告；纯shader/probe成功构建为0错误，初期编译器规则问题修正且日志保留。当前尚非最终发布包或真实原生窗口GPU验收，没有A7M4/C1、公司1650实机、全尺寸GPU导出和PV8曲线GPU结论。
+
+## 复跑
+
+使用新本机输出目录，所有构建放外置临时根，原片只读：`dotnet build evidence/gpu/Pv8GpuProbe.csproj -c Release --artifacts-path <外置构建目录> -o <外置bin> -p:ProductDir=<RC8普通发布组件目录>`，随后`Pv8GpuProbe.exe <授权ARW副本> <不存在的结果目录>`。完整源码见[探针](evidence/gpu/Program.cs)。不要在真实用户图库故障注入。

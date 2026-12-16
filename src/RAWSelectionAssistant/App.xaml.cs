@@ -24,6 +24,7 @@ namespace RAWSelectionAssistant;
 
 public partial class App : Application
 {
+    private IDisposable? _linearGraphComputeOwner;
     private SingleInstanceManager? _singleInstance;
     private FileLogService? _logService;
     private MainViewModel? _mainViewModel;
@@ -79,6 +80,7 @@ public partial class App : Application
         }
 #endif
         base.OnStartup(e);
+        _linearGraphComputeOwner=MatchV4BackendResolver.RegisterLinearGraphCompute();
         ColorStudioAcceptanceFixture.ValidateIsolation();
 #if ASSET_LIBRARY_P1_STATE_ACCEPTANCE
         if (!TryAcquireSingleInstance())
@@ -512,6 +514,8 @@ public partial class App : Application
 
     protected override void OnExit(ExitEventArgs e)
     {
+        _linearGraphComputeOwner?.Dispose();
+        _linearGraphComputeOwner=null;
         _capturePipe?.Dispose();
         // Cancellation is immediate; normal shutdown has already awaited monitor completion.
         if (_normalShutdown?.IsCompletedSuccessfully != true && _onlineSelectionMonitor is not null)
