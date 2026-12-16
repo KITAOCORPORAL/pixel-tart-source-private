@@ -17,7 +17,7 @@ $pwsh=(Get-Process -Id $PID).Path
 if($LASTEXITCODE){throw 'Private desktop visual capture failed'}
 & tools/RC12ProductVisualHarness/Test-RC12ProductVisualEvidence.ps1 -EvidenceRoot $gate *> "$Root/verify.log"
 if($LASTEXITCODE){throw 'Visual evidence invalid'}
-dotnet test tests/RAWSelectionAssistant.DpiTests/RAWSelectionAssistant.DpiTests.csproj -c Release --artifacts-path "$Root/tests" -p:NuGetAudit=false --nologo --logger 'trx;LogFileName=run.trx' --results-directory "$Root/results" *> "$Root/tests.log"
+& $python -B (Join-Path $PSScriptRoot 'guard82.py') --receipt "$Root/tests-guard.json" -- @(Get-Command dotnet -CommandType Application)[0].Source test tests/RAWSelectionAssistant.DpiTests/RAWSelectionAssistant.DpiTests.csproj -c Release --artifacts-path "$Root/tests" -p:NuGetAudit=false --nologo --logger 'trx;LogFileName=run.trx' --results-directory "$Root/results" *> "$Root/tests.log"
 $exit=$LASTEXITCODE
 [ordered]@{sourceCommit=$SourceCommit;testExit=$exit;manifestSHA256=(Get-FileHash "$gate/current-run-visual-evidence.json").Hash;uiExeSHA256=(Get-FileHash "$published/KitaoPhotoSelector.UiReview.exe").Hash;uiCoreSHA256=(Get-FileHash "$published/RAWSelectionAssistant.Core.dll").Hash;physicalDpiManuallyTested=$false}|ConvertTo-Json|Set-Content "$Root/receipt.json" -Encoding utf8NoBOM
 if($exit){throw 'DPI assertions failed; preserve results'}
