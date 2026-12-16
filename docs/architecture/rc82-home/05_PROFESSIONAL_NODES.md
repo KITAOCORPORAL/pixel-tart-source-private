@@ -31,3 +31,11 @@
 编码前读取固定提交的 Blender clipboard/selection、Natron NodeGraph 和许可证；引用与内容摘要见 evidence/nodes/research.json。只复用选中子图内部边、独立选择集合的设计原则，无GPL源码复制、无新运行依赖。Resolve官方页面仅部分读到，209MB手册下载超时，不算完整读。
 
 待后续：完整EXE实体输入/高DPI、真实授权RAW子图回放、全分辨率单节点精绘、复制粘贴后的更智能布局和分组界面。现阶段不能宣称30项节点功能全部完成。
+
+## 后续集成与重开修复
+
+`a5307e4a` 将两个同义入口拆开。Alt+P 从当前调色节点上游分出第二路，菜单可选 3 至 8 路。各分支只处理同一输入，各自走原有蒙版、限定、旁路和节点强度。为了保持原生图 V2 和旧编辑器兼容，N 路用 N−1 个有序、可手工重连的二输入 GraphMix 表示，默认 Normal，第 i 路的合流强度为 1/i，此时输出是各路结果的等权平均。修改某合流点的模式、蒙版或强度会改变相关分支占比。没有新增一个带任意端口数的节点类型。硬上限 64 节点，单步撤销整个创建操作。保留原来“并行 / 图层混合”工具库快捷入口供既有配方使用。
+
+Alt+L 从当前节点的输出建立上层，基底直接进入 base，上层经新增调色节点后进入 layer，默认 Normal 强度 1。继续沿用 `base + amount × (blend(base, layer) − base)`，原来的两个菜单现在产生不同的有向图。支持原线性图五种混合。`b2c71aa9` 恢复无输入时的旧混合保护，有实际编码照片且适用时才显示其余四种模式。`1b17824a` 新增 H/S/Y 组合限定，见 [控件验证](evidence/qualifier/UI_ACCEPTANCE.md)。
+
+专项首轮扩测发现空工作台也显示扩展混合，`OrdinarySrgbCompositeEditsApplyButUnsupportedDomainsAndLocksStayProtected` 失败。修正作用域后原测试和 CMS 24 项全过。第二轮漏提供真实相机页面截图输出，1 项未执行。补全后 [34 核心、27 WPF 均通过](evidence/tests/graph-integration.json)。含两个旧重开用例及新增子图重开。`0fef0166` 在没有上游产物或生产与读取共用 testhost 时另起独立 testhost 执行原生产方法，确认唯一匹配 TRX 成功，保留原 PID、配方、蒙版和像素断言。独立路径实际创建 3 个写入进程，旧夹具未覆盖。此改动修复了测试前提，不是为照片重写数据。
