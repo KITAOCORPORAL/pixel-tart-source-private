@@ -2,7 +2,9 @@ param(
  [Parameter(Mandatory)][string]$Root,
  [Parameter(Mandatory)][ValidatePattern('^[0-9a-f]{40}$')][string]$SourceCommit,
  [ValidateSet('Build','Run','Supplements','All')][string]$Stage='All',
- [switch]$SkipSupplements
+ [switch]$SkipSupplements,
+ [string]$RawA330,
+ [string]$RawA550
 )
 $ErrorActionPreference='Stop'
 $repo=(git rev-parse --show-toplevel).Trim()
@@ -39,6 +41,33 @@ function Set-Outputs([string]$directory){
  Remove-Item -LiteralPath Env:KITAO_CMS_CLOSURE -ErrorAction SilentlyContinue
  if($null -ne [Environment]::GetEnvironmentVariable('KITAO_CMS_CLOSURE')){throw 'Private-input root must be absent, not empty.'}
  $env:KITAO_R53_INTERACTION=Join-Path $directory 'r53';New-Item -ItemType Directory -Path $env:KITAO_R53_INTERACTION -Force | Out-Null
+}
+function Set-Rc82Inputs([string]$directory){
+ # Only new RC8.2 tests receive these sources. Never set RC7 graph/CMS or node roots.
+ if(!$RawA330 -and !$RawA550){return}
+ if(!$RawA330 -or !$RawA550){throw 'Supply both explicitly authorized RAW inputs or neither'}
+ $inputs=Join-Path $directory 'rc82-inputs'
+ if(Test-Path -LiteralPath $inputs){throw 'Fresh isolated RAW input directory required'}
+ New-Item -ItemType Directory -Path $inputs | Out-Null
+ $files=@(
+  @{path=$RawA330;name='a330.ARW';sha='e5737fc8debb5ddea8d557de050565f3516635e093d246450ea2b3d1a27947a3'},
+  @{path=$RawA550;name='a550.ARW';sha='5f1f9b5b7899d983042ca038e7718b4ef6bb9d0f54ce05c15b66bf86316c02dd'}
+ )
+ foreach($file in $files){
+  if((Get-FileHash -LiteralPath $file.path -Algorithm SHA256).Hash.ToLowerInvariant() -cne $file.sha){throw 'Authorized RAW source digest mismatch'}
+  $copy=Join-Path $inputs $file.name;Copy-Item -LiteralPath $file.path -Destination $copy
+  if((Get-FileHash -LiteralPath $copy -Algorithm SHA256).Hash.ToLowerInvariant() -cne $file.sha){throw 'Isolated RAW copy mismatch'}
+ }
+ $output=Join-Path $directory 'outputs/rc82-real-raw'
+ if(Test-Path -LiteralPath $output){throw 'Fresh RC8.2 RAW output directory required'}
+ New-Item -ItemType Directory -Path $output,(Join-Path $output 'qualifier') | Out-Null
+ $env:KITAO_RC82_QUALIFIER_OUTPUT=Join-Path $output 'qualifier'
+ $env:KITAO_RC82_QUALIFIER_INPUT=Join-Path $inputs 'a550.ARW'
+ $env:KITAO_RC82_RAW_SAMPLE=Join-Path $inputs 'a330.ARW'
+ $env:KITAO_RC82_REAL_IMAGE=Join-Path $output 'real-page.png'
+ $env:KITAO_RC82_HIGHLIGHT_SOURCE=Join-Path $inputs 'a550.ARW'
+ $env:KITAO_RC82_HIGHLIGHT_OUTPUT=Join-Path $output 'highlight.json'
+ [ordered]@{A330=$files[0].sha;A550=$files[1].sha;sourceCopiesVerified=$true;newTestsOnly=$true;legacyRootsUnchanged=$true}|ConvertTo-Json|Set-Content (Join-Path $directory 'rc82-inputs.json') -Encoding utf8NoBOM
 }
 function Run-Test([string]$project,[string]$directory,[string]$filter=''){
  if(git status --porcelain -- src tests){throw 'Product/test source changed during validation; do not mix binaries and source.'}
