@@ -61,7 +61,7 @@ public sealed partial class LinearGraphV8
         foreach(var op in ops)
         {
             var n=op.Node;
-            if(n.Type is not (ColorStudioNodeType.BasicTone or ColorStudioNodeType.WhiteBalance or ColorStudioNodeType.GraphMix)||!Supported(n)||n.LocalMask is not null||n.NumericParameters.GetValueOrDefault("keyHueOn")!=0||n.NumericParameters.GetValueOrDefault("keyYOn")!=0)return null;
+            if(n.Type is not (ColorStudioNodeType.BasicTone or ColorStudioNodeType.WhiteBalance or ColorStudioNodeType.GraphMix)||!Supported(n)||n.LocalMask is not null||n.NumericParameters.GetValueOrDefault("keyVersion")!=0||n.NumericParameters.GetValueOrDefault("keyHueOn")!=0||n.NumericParameters.GetValueOrDefault("keyYOn")!=0)return null;
             // Initial admitted subset. CPU-only controls must never be silently omitted.
             if(n.NumericParameters.Any(p=>p.Value!=0&&p.Key is not ("exposure" or "contrast" or "temperature" or "tint" or "keyHue" or "keyRadius" or "keySoft" or "keyLow" or "keyHigh" or "keyFeather")))return null;
         }

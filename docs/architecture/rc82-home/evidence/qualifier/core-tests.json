@@ -1,0 +1,89 @@
+{
+  "trxSha256": "1e18f20c91bfc44f119035f02da3fcd95590357d2166cf3c3e77700560eb5deb",
+  "tests": [
+    {
+      "name": "ProxyReusesOnlyUnchangedParentsAndMatchesFrozenFullBands",
+      "outcome": "Passed"
+    },
+    {
+      "name": "ReusedPreviewRowsMatchAreaIntegralOfFullLinearDag (53,91,17)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "ReusedPreviewRowsMatchAreaIntegralOfFullLinearDag (91,53,17)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TwoPortMathUsesExtendedLinearRgb (Screen,0.84)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MixedColorsReallyUseSpacePrimariesAndBradford",
+      "outcome": "Passed"
+    },
+    {
+      "name": "ExtendedValuesSurviveSerializationAndSingleApplicationOfExposure (\"LinearSRgbD65\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TwoPortMathUsesExtendedLinearRgb (Lighten,0.8)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "AllSupportedToneControlsAreLiveAndSingleGainMaintainsChannelRatios",
+      "outcome": "Passed"
+    },
+    {
+      "name": "HueWrapSaturationSmoothIntersectionInvertAndVersionAreExplicit",
+      "outcome": "Passed"
+    },
+    {
+      "name": "ExtendedValuesSurviveSerializationAndSingleApplicationOfExposure (\"ACEScgAP1D60\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "OldQualifierKeepsHistoricalLinearFeatherNewIsOptInAndMatteMatchesEffect",
+      "outcome": "Passed"
+    },
+    {
+      "name": "ReusedPreviewRowsMatchAreaIntegralOfFullLinearDag (71,43,1)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TwoPortMathUsesExtendedLinearRgb (Multiply,0.16)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TwoPortMathUsesExtendedLinearRgb (Normal,0.8)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "UnsupportedControlsMaskAndRangeDoNotReachBackend",
+      "outcome": "Passed"
+    },
+    {
+      "name": "ExtendedValuesSurviveSerializationAndSingleApplicationOfExposure (\"LinearProPhotoD50V2\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "IndependentMaskHueAndLinearYIntersectBeforeMix",
+      "outcome": "Passed"
+    },
+    {
+      "name": "RegistrationIsOwnedRetiredAndCancellationNeverFallsBack",
+      "outcome": "Passed"
+    },
+    {
+      "name": "ReusedPreviewRowsMatchAreaIntegralOfFullLinearDag (63,31,63)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "RejectsWrongDomainsVersionsNonfiniteAndLegacyCallbacks",
+      "outcome": "Passed"
+    },
+    {
+      "name": "TwoPortMathUsesExtendedLinearRgb (Darken,0.2)",
+      "outcome": "Passed"
+    }
+  ]
+}

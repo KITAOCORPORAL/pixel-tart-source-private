@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "rawSha256": "5F1F9B5B7899D983042CA038E7718B4EF6BB9D0F54CE05C15B66BF86316C02DD",
+  "count": 90172,
+  "colour": "0.4.6",
+  "scipy": "1.18.1",
+  "python": "3.12.10",
+  "sources": {
+    "colour/models/rgb/cylindrical.py": "e73a1a09a1725ee47ad16d2623057963b1d116985a88b46e4632709b8b6cdec7",
+    "colour/algebra/interpolation.py": "acad01a09f774a228e736d2e70109461ca0f36b52012352ec00cb7412b453cc8",
+    "scipy/interpolate/_interpolate.py": "68bee3b69759f77acbfd5f137790f9d81d5ef7aad7f05d72e89af4ead9717adf",
+    "scipy/interpolate/_cubic.py": "7ebd5f5026605ac5896944e1d4261e979fce3b9dd2f864586256aebbeb201879"
+  },
+  "configuration": {
+    "keyVersion": 1,
+    "keyHueOn": 1,
+    "keyHue": 358,
+    "keyRadius": 12,
+    "keySoft": 10,
+    "keySOn": 1,
+    "keySLow": 0.2,
+    "keySHigh": 0.9,
+    "keySSoft": 0.2,
+    "keyYOn": 1,
+    "keyLow": 0.1,
+    "keyHigh": 0.7,
+    "keyFeather": 0.2,
+    "keyInvert": 1
+  },
+  "luma": [
+    0.2126,
+    0.7152,
+    0.0722
+  ],
+  "rows": [
+    {
+      "invert": false,
+      "maxAbs": 2.467204611278362e-06,
+      "meanAbs": 6.671478665908673e-08,
+      "worst": 45865,
+      "nonfinite": 0
+    },
+    {
+      "invert": true,
+      "maxAbs": 2.467204611278362e-06,
+      "meanAbs": 6.672685695263571e-08,
+      "worst": 45865,
+      "nonfinite": 0
+    }
+  ],
+  "scope": "Actual authorized RAW RGB stimuli plus negative, neutral, hue-wrap and superwhite; Colour HSV + SciPy BPoly independent weights, not camera calibration"
+}

@@ -27,11 +27,14 @@ public sealed partial class LinearGraphV8
             if (n.Type == ColorStudioNodeType.WhiteBalance && key is "temperature" or "tint" && Math.Abs(value) <= 100) continue;
             if (n.Type == ColorStudioNodeType.BasicTone && key is "contrast" or "highlights" or "shadows" or "whites" or "blacks" or "saturation" && Math.Abs(value) <= 100) continue;
             if (key is "keyHueOn" or "keyYOn" && value is 0 or 1) continue;
+            if (key=="keyVersion" && value==1)continue;
+            if (n.NumericParameters.GetValueOrDefault("keyVersion")==1 && LinearQualifierV1.ValidParameter(key,value))continue;
             if (key == "keyHue" && value is >=0 and <=360 || key is "keyRadius" or "keySoft" && value is >=0 and <=180) continue;
             if (key is "keyLow" or "keyHigh" or "keyFeather" && value is >=0 and <=4) continue;
             return false;
         }
-        return n.NumericParameters.GetValueOrDefault("keyLow") <= n.NumericParameters.GetValueOrDefault("keyHigh",1);
+        return n.NumericParameters.GetValueOrDefault("keyLow") <= n.NumericParameters.GetValueOrDefault("keyHigh",1) &&
+            n.NumericParameters.GetValueOrDefault("keySLow")<=n.NumericParameters.GetValueOrDefault("keySHigh",1);
     }
 
     private readonly record struct Matrix(Vector3 R, Vector3 G, Vector3 B)
@@ -74,6 +77,7 @@ public sealed partial class LinearGraphV8
         public readonly float strength, exposure, contrast, highlights, shadows, whites, blacks, saturation;
         private readonly float angle, radius, soft, low, high, feather;
         private readonly bool keyHue, keyY, tone;
+        private readonly LinearQualifierV1? qualifier;
         public Operation(ColorAdjustmentStackNode node, Space space, int input, int layer, double aspect, CancellationToken token)
         {
             Input=input; Layer=layer; Node=node;
@@ -90,6 +94,7 @@ public sealed partial class LinearGraphV8
             tone=contrast!=0 || highlights!=0 || shadows!=0 || whites!=0 || blacks!=0;
             keyHue=P("keyHueOn")!=0; angle=P("keyHue"); radius=P("keyRadius",30); soft=P("keySoft",10);
             keyY=P("keyYOn")!=0; low=P("keyLow"); high=P("keyHigh",1); feather=P("keyFeather",.05);
+            if(P("keyVersion")==1)qualifier=new(node.NumericParameters,luma);
         }
         private static float Ramp(float outside, float width) => outside<=0?1:width<=0?0:MathF.Max(0,1-outside/width);
         private float HueWeight(Vector3 v)
@@ -101,12 +106,21 @@ public sealed partial class LinearGraphV8
             float distance=MathF.Abs((hue-angle+540)%360-180);
             return Math.Clamp((span/top-.01f)/.04f,0,1)*Ramp(distance-radius,soft);
         }
+        public float Selection(Vector3 input,double x,double y)
+        {
+            float w=qualifier?.Weight(input)??((keyHue?HueWeight(input):1)*(keyY?Ramp(MathF.Max(low-Vector3.Dot(luma,input),Vector3.Dot(luma,input)-high),feather):1));
+            return w*(float)(mask?.Invoke(x,y)??1);
+        }
         public Vector3 Apply(Vector3 input,Vector3 layer,double x,double y)
         {
             if (strength==0) return input;
             float amount=strength, lum=Vector3.Dot(luma,input);
-            if (keyHue) amount*=HueWeight(input);
-            if (keyY) amount*=Ramp(MathF.Max(low-lum,lum-high),feather);
+            if(qualifier is not null)amount*=qualifier.Weight(input);
+            else
+            {
+                if (keyHue) amount*=HueWeight(input);
+                if (keyY) amount*=Ramp(MathF.Max(low-lum,lum-high),feather);
+            }
             if (mask!=null) amount*=(float)mask(x,y);
             if (amount==0) return input;
             Vector3 effect;
