@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <PlatformTarget>x64</PlatformTarget>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../../../src/RAWSelectionAssistant.Core/RAWSelectionAssistant.Core.csproj" />
+    <Reference Include="MathNet.Numerics"><HintPath>$(ReferenceDir)/MathNet.Numerics.dll</HintPath></Reference>
+    <None Include="$(ProductDir)/raw_r.dll;$(ProductDir)/lcms2.dll;$(ProductDir)/zlib1.dll;$(ProductDir)/jpeg8.dll" CopyToOutputDirectory="PreserveNewest" Link="%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>
