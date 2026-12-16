@@ -1,0 +1,137 @@
+{
+  "sourceCommit": "8bc42f8587f52e8362aedb66e17e015678868252",
+  "scope": "Named subset of unfiltered Core, not a second run. Planning package and mask failures remain in full results.",
+  "trxSha256": "07a6c31ca89725998f0adffde96609b26a1905fcfab52682da760a815c6ba5a8",
+  "tests": [
+    {
+      "suite": "FilePublicationSafetyTests",
+      "test": "DiskFullDuringVerifiedCopy_KeepsSourcesAndDoesNotPublish",
+      "outcome": "Passed"
+    },
+    {
+      "suite": "MatchedCopyRecoveryTests",
+      "test": "IdenticalForeignFile_NeverAdoptedOrDeleted (False)",
+      "outcome": "Passed"
+    },
+    {
+      "suite": "MatchedCopyRecoveryTests",
+      "test": "IdenticalForeignFile_NeverAdoptedOrDeleted (True)",
+      "outcome": "Passed"
+    },
+    {
+      "suite": "MatchedCopyRecoveryTests",
+      "test": "MalformedPublicationEvidence_StopsBeforeAdditionalWrite",
+      "outcome": "Passed"
+    },
+    {
+      "suite": "MatchedCopyRecoveryTests",
+      "test": "MissingOwnershipOrReplacedIdentity_RequiresManualReview (\"completed-replaced\")",
+      "outcome": "Passed"
+    },
+    {
+      "suite": "MatchedCopyRecoveryTests",
+      "test": "MissingOwnershipOrReplacedIdentity_RequiresManualReview (\"source-replaced\")",
+      "outcome": "Passed"
+    },
+    {
+      "suite": "MatchedCopyRecoveryTests",
+      "test": "MissingOwnershipOrReplacedIdentity_RequiresManualReview (\"stamp\")",
+      "outcome": "Passed"
+    },
+    {
+      "suite": "SelectionRawIdentityTests",
+      "test": "MovedRenamed_ReplacedOfflineAndReconnected_RequireSameHash",
+      "outcome": "Passed"
+    },
+    {
+      "suite": "FilePublicationSafetyTests",
+      "test": "MutationAfterFinalPathHash_NeverPublishesOrCreatesUndo (\"different-foreign\")",
+      "outcome": "Passed"
+    },
+    {
+      "suite": "FilePublicationSafetyTests",
+      "test": "MutationAfterFinalPathHash_NeverPublishesOrCreatesUndo (\"identical-foreign\")",
+      "outcome": "Passed"
+    },
+    {
+      "suite": "FilePublicationSafetyTests",
+      "test": "MutationAfterFinalPathHash_NeverPublishesOrCreatesUndo (\"in-place\")",
+      "outcome": "Passed"
+    },
+    {
+      "suite": "FilePublicationSafetyTests",
+      "test": "MutationAfterFinalPathHash_NeverPublishesOrCreatesUndo (\"same-bytes-in-place\")",
+      "outcome": "Passed"
+    },
+    {
+      "suite": "MatchedCopyRecoveryTests",
+      "test": "PublishedBeforeCompletion_RepairsJournalAndContinuesIdempotently (False)",
+      "outcome": "Passed"
+    },
+    {
+      "suite": "MatchedCopyRecoveryTests",
+      "test": "PublishedBeforeCompletion_RepairsJournalAndContinuesIdempotently (True)",
+      "outcome": "Passed"
+    },
+    {
+      "suite": "MatchedCopyRecoveryTests",
+      "test": "Reopen_OnlyFillsMissingFiles_WithoutOriginalDelegate (1,False)",
+      "outcome": "Passed"
+    },
+    {
+      "suite": "MatchedCopyRecoveryTests",
+      "test": "Reopen_OnlyFillsMissingFiles_WithoutOriginalDelegate (1,True)",
+      "outcome": "Passed"
+    },
+    {
+      "suite": "MatchedCopyRecoveryTests",
+      "test": "Reopen_OnlyFillsMissingFiles_WithoutOriginalDelegate (3,False)",
+      "outcome": "Passed"
+    },
+    {
+      "suite": "FilePublicationSafetyTests",
+      "test": "ReplacedTemporaryPath_IsNeverDeletedByOwnedCleanup",
+      "outcome": "Passed"
+    },
+    {
+      "suite": "MatchedCopyRecoveryTests",
+      "test": "Retry_RejectsConflictsBeforeAnyAdditionalWrite (\"broken\")",
+      "outcome": "Passed"
+    },
+    {
+      "suite": "MatchedCopyRecoveryTests",
+      "test": "Retry_RejectsConflictsBeforeAnyAdditionalWrite (\"completed\")",
+      "outcome": "Passed"
+    },
+    {
+      "suite": "MatchedCopyRecoveryTests",
+      "test": "Retry_RejectsConflictsBeforeAnyAdditionalWrite (\"escape\")",
+      "outcome": "Passed"
+    },
+    {
+      "suite": "MatchedCopyRecoveryTests",
+      "test": "Retry_RejectsConflictsBeforeAnyAdditionalWrite (\"foreign\")",
+      "outcome": "Passed"
+    },
+    {
+      "suite": "MatchedCopyRecoveryTests",
+      "test": "Retry_RejectsConflictsBeforeAnyAdditionalWrite (\"move\")",
+      "outcome": "Passed"
+    },
+    {
+      "suite": "MatchedCopyRecoveryTests",
+      "test": "Retry_RejectsConflictsBeforeAnyAdditionalWrite (\"source\")",
+      "outcome": "Passed"
+    },
+    {
+      "suite": "Rc8SelectionOrganizeTests",
+      "test": "SameNamesUseStableIdsAndCopyRetryPreservesForeignOutputs",
+      "outcome": "Passed"
+    },
+    {
+      "suite": "MatchedCopyRecoveryTests",
+      "test": "SameSession_RetryUsesOriginalNumberingAndNeverInvokesCancelledCallback",
+      "outcome": "Passed"
+    }
+  ]
+}

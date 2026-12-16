@@ -1,0 +1,12 @@
+{
+  "limitBytes": 2147483648,
+  "samples": 79621,
+  "stopped": true,
+  "reason": "owned process exceeded 2GiB",
+  "exitCode": 15,
+  "seconds": 976.7820000000065,
+  "privatePeakBytes": 2196135936,
+  "workingSetPeakBytes": 2211086336,
+  "observedOwnedProcesses": 1314,
+  "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+}

@@ -1,0 +1,65 @@
+{
+  "sourceCommit": "8bc42f8587f52e8362aedb66e17e015678868252",
+  "launches": {
+    "project01": {
+      "limitBytes": 2147483648,
+      "samples": 10226,
+      "stopped": false,
+      "reason": null,
+      "exitCode": 0,
+      "seconds": 156.28200000000652,
+      "privatePeakBytes": 133124096,
+      "workingSetPeakBytes": 225583104,
+      "observedOwnedProcesses": 33,
+      "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+    },
+    "recovery01": {
+      "limitBytes": 2147483648,
+      "samples": 405,
+      "stopped": false,
+      "reason": null,
+      "exitCode": 0,
+      "seconds": 15.421999999991385,
+      "privatePeakBytes": 59482112,
+      "workingSetPeakBytes": 133201920,
+      "observedOwnedProcesses": 19,
+      "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+    },
+    "packaged-selection01": {
+      "limitBytes": 2147483648,
+      "samples": 1202,
+      "stopped": false,
+      "reason": null,
+      "exitCode": 0,
+      "seconds": 9.671999999991385,
+      "privatePeakBytes": 132362240,
+      "workingSetPeakBytes": 224436224,
+      "observedOwnedProcesses": 17,
+      "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+    },
+    "imaging-extra01": {
+      "limitBytes": 2147483648,
+      "samples": 19668,
+      "stopped": false,
+      "reason": null,
+      "exitCode": 0,
+      "seconds": 184.17199999999139,
+      "privatePeakBytes": 803000320,
+      "workingSetPeakBytes": 478289920,
+      "observedOwnedProcesses": 51,
+      "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+    },
+    "app-extra01": {
+      "limitBytes": 2147483648,
+      "samples": 11797,
+      "stopped": false,
+      "reason": null,
+      "exitCode": 0,
+      "seconds": 105.29700000002049,
+      "privatePeakBytes": 867553280,
+      "workingSetPeakBytes": 483598336,
+      "observedOwnedProcesses": 82,
+      "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+    }
+  }
+}

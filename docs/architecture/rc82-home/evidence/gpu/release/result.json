@@ -1,0 +1,838 @@
+{
+  "status": "PASS",
+  "fallbackRows": [
+    {
+      "kind": "unavailable",
+      "Calls": 1,
+      "cpuExact": true,
+      "inputUnchanged": true,
+      "hash": "7EEF1F6630281C41A846DD6FAD96545C22174CEE8DA3DD2EF47597C2ED988396"
+    },
+    {
+      "kind": "allocation",
+      "Calls": 1,
+      "cpuExact": true,
+      "inputUnchanged": true,
+      "hash": "7EEF1F6630281C41A846DD6FAD96545C22174CEE8DA3DD2EF47597C2ED988396"
+    },
+    {
+      "kind": "dispatch",
+      "Calls": 1,
+      "cpuExact": true,
+      "inputUnchanged": true,
+      "hash": "7EEF1F6630281C41A846DD6FAD96545C22174CEE8DA3DD2EF47597C2ED988396"
+    },
+    {
+      "kind": "nonfinite",
+      "Calls": 1,
+      "cpuExact": true,
+      "inputUnchanged": true,
+      "hash": "7EEF1F6630281C41A846DD6FAD96545C22174CEE8DA3DD2EF47597C2ED988396"
+    },
+    {
+      "kind": "size",
+      "Calls": 1,
+      "cpuExact": true,
+      "inputUnchanged": true,
+      "hash": "7EEF1F6630281C41A846DD6FAD96545C22174CEE8DA3DD2EF47597C2ED988396"
+    },
+    {
+      "kind": "cancel",
+      "Calls": 1,
+      "cancellationPropagated": true
+    }
+  ],
+  "rawHash": "5F1F9B5B7899D983042CA038E7718B4EF6BB9D0F54CE05C15B66BF86316C02DD",
+  "Width": 4608,
+  "Height": 3072,
+  "sourceDomain": "LinearProPhotoD50V2",
+  "coreSha": "F3CED64607CD82C4D0E734535689F73BA6EDBF6860CD10E628200997236CD337",
+  "backendSha": "15EC53099637A81165577F5E1A7C6A445D47663F69D216E89194F016344EAB01",
+  "rows": [
+    {
+      "space": "LinearProPhotoD50V2",
+      "blend": "Normal",
+      "inputHash": "B650D33F15F8AC7143F2B708633DD4FD75633AD01FF2CE5CEE660620B6C97440",
+      "cpuHash": "4543FE25C63E0D44A9357135DBED46247CCC6A42B49885331F7EF5E3EF20838C",
+      "gpuHash": "140BEC1542EC360A6D365FD0E2A7B64074AB56C95F921EC3C22916AAE8A12689",
+      "cpuMs": 100.1466,
+      "timing": {
+        "Backend": "DX12-PV8",
+        "Tiles": 2,
+        "PeakDeviceBytes": 25166308,
+        "UploadMs": 20.861400000000003,
+        "DispatchMs": 61.3784,
+        "ReadbackMs": 6.1302,
+        "TotalMs": 625.9647
+      },
+      "error": {
+        "maxAbs": 1.4901161193847656e-07,
+        "meanAbs": 1.6843786600166102e-09,
+        "p95": 7.450580596923828e-09,
+        "maxScaled": 1.4901161193847656e-07,
+        "worstChannel": 716499,
+        "nonfinite": 0
+      }
+    },
+    {
+      "space": "LinearProPhotoD50V2",
+      "blend": "Multiply",
+      "inputHash": "B650D33F15F8AC7143F2B708633DD4FD75633AD01FF2CE5CEE660620B6C97440",
+      "cpuHash": "59D7884BC831677452AE72E96CAD4EDC4A5050A143C4DC189CEEC75843212701",
+      "gpuHash": "232D16657F7DA2AE225BA59574B58B16D1EDA382D2AD0052733585446B3C7DFA",
+      "cpuMs": 172.3767,
+      "timing": {
+        "Backend": "DX12-PV8",
+        "Tiles": 2,
+        "PeakDeviceBytes": 25166308,
+        "UploadMs": 5.963,
+        "DispatchMs": 0.613,
+        "ReadbackMs": 2.5298,
+        "TotalMs": 11.7634
+      },
+      "error": {
+        "maxAbs": 4.76837158203125e-07,
+        "meanAbs": 1.374408962797368e-09,
+        "p95": 7.450580596923828e-09,
+        "maxScaled": 1.1920928955078125e-07,
+        "worstChannel": 10,
+        "nonfinite": 0
+      }
+    },
+    {
+      "space": "LinearProPhotoD50V2",
+      "blend": "Screen",
+      "inputHash": "B650D33F15F8AC7143F2B708633DD4FD75633AD01FF2CE5CEE660620B6C97440",
+      "cpuHash": "6471B1DA1EDA0AF04E9A62778639EA614692D10828C81A0312CC1F748DDF6172",
+      "gpuHash": "C5B5E55EE2898298DEE1C7A0BAD260BB6647FCBD523B6241150DBF0DD3768A45",
+      "cpuMs": 66.1985,
+      "timing": {
+        "Backend": "DX12-PV8",
+        "Tiles": 2,
+        "PeakDeviceBytes": 25166308,
+        "UploadMs": 4.3427,
+        "DispatchMs": 0.5113,
+        "ReadbackMs": 2.1641000000000004,
+        "TotalMs": 9.6912
+      },
+      "error": {
+        "maxAbs": 1.4901161193847656e-07,
+        "meanAbs": 6.183916823028341e-09,
+        "p95": 1.7695128917694092e-08,
+        "maxScaled": 1.4901161193847656e-07,
+        "worstChannel": 398568,
+        "nonfinite": 0
+      }
+    },
+    {
+      "space": "LinearProPhotoD50V2",
+      "blend": "Darken",
+      "inputHash": "B650D33F15F8AC7143F2B708633DD4FD75633AD01FF2CE5CEE660620B6C97440",
+      "cpuHash": "43537307688156CC25B77F791D95FBE134AB02A1734B963DA74C4DE2A28912E4",
+      "gpuHash": "B5FD5531058CDC217AB91BD003DAAF32FB71AC0DE4F4199FEB09F3E3B81B4ACC",
+      "cpuMs": 59.8216,
+      "timing": {
+        "Backend": "DX12-PV8",
+        "Tiles": 2,
+        "PeakDeviceBytes": 25166308,
+        "UploadMs": 5.7851,
+        "DispatchMs": 1.6695,
+        "ReadbackMs": 4.4197,
+        "TotalMs": 14.4527
+      },
+      "error": {
+        "maxAbs": 4.76837158203125e-07,
+        "meanAbs": 1.6345134826313806e-09,
+        "p95": 7.450580596923828e-09,
+        "maxScaled": 1.1920928955078125e-07,
+        "worstChannel": 9,
+        "nonfinite": 0
+      }
+    },
+    {
+      "space": "LinearProPhotoD50V2",
+      "blend": "Lighten",
+      "inputHash": "B650D33F15F8AC7143F2B708633DD4FD75633AD01FF2CE5CEE660620B6C97440",
+      "cpuHash": "7EEA049FF662088581D21DB4C287CDABCC4DE8ACB7C36C3B861B2BF8CED51A5F",
+      "gpuHash": "051CEB856D214CCB5257981B54F6535C95E93ED5206271A4FE38438B32B0C726",
+      "cpuMs": 59.4909,
+      "timing": {
+        "Backend": "DX12-PV8",
+        "Tiles": 2,
+        "PeakDeviceBytes": 25166308,
+        "UploadMs": 19.982300000000002,
+        "DispatchMs": 1.8813,
+        "ReadbackMs": 23.1113,
+        "TotalMs": 59.2808
+      },
+      "error": {
+        "maxAbs": 1.4901161193847656e-07,
+        "meanAbs": 1.6848694588082038e-09,
+        "p95": 7.450580596923828e-09,
+        "maxScaled": 1.4901161193847656e-07,
+        "worstChannel": 716499,
+        "nonfinite": 0
+      }
+    },
+    {
+      "space": "LinearSRgbD65",
+      "blend": "Normal",
+      "inputHash": "B650D33F15F8AC7143F2B708633DD4FD75633AD01FF2CE5CEE660620B6C97440",
+      "cpuHash": "4DD417AA17B474CE903476B968F116425C35F39B2783C24AFCA7F4466A940A14",
+      "gpuHash": "FD1B9DC6D9EA3785560236F40CCE75D2655EFF72D16EE84EC56329F421548740",
+      "cpuMs": 190.317,
+      "timing": {
+        "Backend": "DX12-PV8",
+        "Tiles": 2,
+        "PeakDeviceBytes": 25166308,
+        "UploadMs": 4.5521,
+        "DispatchMs": 0.5876,
+        "ReadbackMs": 2.4405,
+        "TotalMs": 11.7072
+      },
+      "error": {
+        "maxAbs": 4.76837158203125e-07,
+        "meanAbs": 2.1182697774121144e-09,
+        "p95": 7.450580596923828e-09,
+        "maxScaled": 1.7430114392097745e-07,
+        "worstChannel": 9,
+        "nonfinite": 0
+      }
+    },
+    {
+      "space": "LinearSRgbD65",
+      "blend": "Multiply",
+      "inputHash": "B650D33F15F8AC7143F2B708633DD4FD75633AD01FF2CE5CEE660620B6C97440",
+      "cpuHash": "67EEC79E9F3C7FAEDF7EF1BC3CFDF93E7EAA62AA6DE4CFC77A80179083F0825F",
+      "gpuHash": "89E62E51946EC9D2F250F5F06A3A8B3D2411CEE92590361BE39D62CD06547E27",
+      "cpuMs": 79.1288,
+      "timing": {
+        "Backend": "DX12-PV8",
+        "Tiles": 2,
+        "PeakDeviceBytes": 25166308,
+        "UploadMs": 4.4003,
+        "DispatchMs": 0.5383,
+        "ReadbackMs": 2.133,
+        "TotalMs": 9.5027
+      },
+      "error": {
+        "maxAbs": 9.5367431640625e-07,
+        "meanAbs": 1.6018888905736708e-09,
+        "p95": 7.450580596923828e-09,
+        "maxScaled": 1.8879404155935822e-07,
+        "worstChannel": 9,
+        "nonfinite": 0
+      }
+    },
+    {
+      "space": "LinearSRgbD65",
+      "blend": "Screen",
+      "inputHash": "B650D33F15F8AC7143F2B708633DD4FD75633AD01FF2CE5CEE660620B6C97440",
+      "cpuHash": "21C0E3B434D49306111DC0859B13187D8B1FD7453C3D55A5119AA7376C144517",
+      "gpuHash": "B67486797B5DE01130FDBB87D367F2DB9858819475EE7A5C2F50559541C14751",
+      "cpuMs": 79.1658,
+      "timing": {
+        "Backend": "DX12-PV8",
+        "Tiles": 2,
+        "PeakDeviceBytes": 25166308,
+        "UploadMs": 4.9857,
+        "DispatchMs": 0.6446000000000001,
+        "ReadbackMs": 2.5856000000000003,
+        "TotalMs": 11.0189
+      },
+      "error": {
+        "maxAbs": 2.384185791015625e-07,
+        "meanAbs": 5.818431993431696e-09,
+        "p95": 1.4901161193847656e-08,
+        "maxScaled": 2.384185791015625e-07,
+        "worstChannel": 8,
+        "nonfinite": 0
+      }
+    },
+    {
+      "space": "LinearSRgbD65",
+      "blend": "Darken",
+      "inputHash": "B650D33F15F8AC7143F2B708633DD4FD75633AD01FF2CE5CEE660620B6C97440",
+      "cpuHash": "AAA92D8720477F27ECA6E93192246B935C7C8DE485753C9296342B5EC5DB6408",
+      "gpuHash": "C2424CB29055FA4B3CD59A41F532F314E7F7675900E9ECD36975CF0CEFE49F8B",
+      "cpuMs": 30.7205,
+      "timing": {
+        "Backend": "DX12-PV8",
+        "Tiles": 2,
+        "PeakDeviceBytes": 25166308,
+        "UploadMs": 4.584099999999999,
+        "DispatchMs": 0.4907,
+        "ReadbackMs": 2.2444,
+        "TotalMs": 9.9346
+      },
+      "error": {
+        "maxAbs": 4.76837158203125e-07,
+        "meanAbs": 2.0604952238076537e-09,
+        "p95": 7.450580596923828e-09,
+        "maxScaled": 2.8200238235612613e-07,
+        "worstChannel": 9,
+        "nonfinite": 0
+      }
+    },
+    {
+      "space": "LinearSRgbD65",
+      "blend": "Lighten",
+      "inputHash": "B650D33F15F8AC7143F2B708633DD4FD75633AD01FF2CE5CEE660620B6C97440",
+      "cpuHash": "915E3595EEC99A3F62CA50C2ACD939F9BBC7818DC9F5C83CBB22C7DABE87D8E9",
+      "gpuHash": "A8AF10E7526F6DFC59519E325D5F48157251FF75DFBCE5BD5C23EBB4710FFD1D",
+      "cpuMs": 30.9181,
+      "timing": {
+        "Backend": "DX12-PV8",
+        "Tiles": 2,
+        "PeakDeviceBytes": 25166308,
+        "UploadMs": 4.1222,
+        "DispatchMs": 0.45830000000000004,
+        "ReadbackMs": 2.0794,
+        "TotalMs": 9.2261
+      },
+      "error": {
+        "maxAbs": 4.76837158203125e-07,
+        "meanAbs": 2.1189125384816676e-09,
+        "p95": 7.450580596923828e-09,
+        "maxScaled": 2.6077253515843975e-07,
+        "worstChannel": 8,
+        "nonfinite": 0
+      }
+    },
+    {
+      "space": "ACEScgAP1D60",
+      "blend": "Normal",
+      "inputHash": "B650D33F15F8AC7143F2B708633DD4FD75633AD01FF2CE5CEE660620B6C97440",
+      "cpuHash": "866D5A3D70BE84AC79CD806E15E01C08EA6D0AC3E92DB8926EB177A47D399D91",
+      "gpuHash": "19ED9FE8D397A8162AA7EF244236C30329507927D81C28382E7FD3CA1B84AFBE",
+      "cpuMs": 29.7388,
+      "timing": {
+        "Backend": "DX12-PV8",
+        "Tiles": 2,
+        "PeakDeviceBytes": 25166308,
+        "UploadMs": 4.9765,
+        "DispatchMs": 1.3609,
+        "ReadbackMs": 6.5953,
+        "TotalMs": 16.8074
+      },
+      "error": {
+        "maxAbs": 4.76837158203125e-07,
+        "meanAbs": 2.0338917289438053e-09,
+        "p95": 7.450580596923828e-09,
+        "maxScaled": 1.7460539181449924e-07,
+        "worstChannel": 9,
+        "nonfinite": 0
+      }
+    },
+    {
+      "space": "ACEScgAP1D60",
+      "blend": "Multiply",
+      "inputHash": "B650D33F15F8AC7143F2B708633DD4FD75633AD01FF2CE5CEE660620B6C97440",
+      "cpuHash": "4BCA7CE3BEC05F79EF1B0C88301B96039D67EDA5B4FA2F865F9AAD334BE24B18",
+      "gpuHash": "601789DD74942B74D6B06F1D3711FD6A674C116E6DA00E48A4BEB5476D5196D0",
+      "cpuMs": 28.268,
+      "timing": {
+        "Backend": "DX12-PV8",
+        "Tiles": 2,
+        "PeakDeviceBytes": 25166308,
+        "UploadMs": 5.2838,
+        "DispatchMs": 0.5967,
+        "ReadbackMs": 2.2927,
+        "TotalMs": 11.4541
+      },
+      "error": {
+        "maxAbs": 9.5367431640625e-07,
+        "meanAbs": 1.5604357490832594e-09,
+        "p95": 7.450580596923828e-09,
+        "maxScaled": 1.666611807361341e-07,
+        "worstChannel": 9,
+        "nonfinite": 0
+      }
+    },
+    {
+      "space": "ACEScgAP1D60",
+      "blend": "Screen",
+      "inputHash": "B650D33F15F8AC7143F2B708633DD4FD75633AD01FF2CE5CEE660620B6C97440",
+      "cpuHash": "2E23C00BC33D1A9BDD15D9C960D7CA46397287B20BAF729153AAC78C1DFB3239",
+      "gpuHash": "B5E2ED70057ABD1A1C6DD83E27E1C8D65E8EB5DDA350CA012EE670C5C3EEC770",
+      "cpuMs": 27.912,
+      "timing": {
+        "Backend": "DX12-PV8",
+        "Tiles": 2,
+        "PeakDeviceBytes": 25166308,
+        "UploadMs": 4.2329,
+        "DispatchMs": 0.5927,
+        "ReadbackMs": 2.327,
+        "TotalMs": 13.026
+      },
+      "error": {
+        "maxAbs": 4.172325134277344e-07,
+        "meanAbs": 6.106160563562522e-09,
+        "p95": 1.4901161193847656e-08,
+        "maxScaled": 4.172325134277344e-07,
+        "worstChannel": 10,
+        "nonfinite": 0
+      }
+    },
+    {
+      "space": "ACEScgAP1D60",
+      "blend": "Darken",
+      "inputHash": "B650D33F15F8AC7143F2B708633DD4FD75633AD01FF2CE5CEE660620B6C97440",
+      "cpuHash": "EE353405C9B18B2F0CBF4E7614840C7468BCB05ADA82C55857792A1DED70FCD2",
+      "gpuHash": "E700A349BF7083ABFB37A9ED68DFBEB1EF675AFB968C7B8CF865CB796E1CA895",
+      "cpuMs": 28.9861,
+      "timing": {
+        "Backend": "DX12-PV8",
+        "Tiles": 2,
+        "PeakDeviceBytes": 25166308,
+        "UploadMs": 4.0807,
+        "DispatchMs": 0.53,
+        "ReadbackMs": 2.0127,
+        "TotalMs": 9.7145
+      },
+      "error": {
+        "maxAbs": 4.76837158203125e-07,
+        "meanAbs": 1.9583977035551618e-09,
+        "p95": 7.450580596923828e-09,
+        "maxScaled": 2.1344033808949554e-07,
+        "worstChannel": 8,
+        "nonfinite": 0
+      }
+    },
+    {
+      "space": "ACEScgAP1D60",
+      "blend": "Lighten",
+      "inputHash": "B650D33F15F8AC7143F2B708633DD4FD75633AD01FF2CE5CEE660620B6C97440",
+      "cpuHash": "5CC4E73CA5BD4D4CCE3DAF91E770BA93C6C926D1DB6FFD9255F3C2258191A282",
+      "gpuHash": "386FCC72A8939E7D4C970445BF455C6092C723F279C649729EF4A9600FC7F2CE",
+      "cpuMs": 28.5261,
+      "timing": {
+        "Backend": "DX12-PV8",
+        "Tiles": 2,
+        "PeakDeviceBytes": 25166308,
+        "UploadMs": 4.9373000000000005,
+        "DispatchMs": 0.5483,
+        "ReadbackMs": 2.3948,
+        "TotalMs": 10.7441
+      },
+      "error": {
+        "maxAbs": 4.76837158203125e-07,
+        "meanAbs": 2.0338321934632475e-09,
+        "p95": 7.450580596923828e-09,
+        "maxScaled": 1.520277383730326e-07,
+        "worstChannel": 9,
+        "nonfinite": 0
+      }
+    }
+  ],
+  "runs": [
+    {
+      "edge": 320,
+      "repeat": 0,
+      "cpuMs": 4.5446,
+      "timing": {
+        "Backend": "DX12-PV8",
+        "Tiles": 1,
+        "PeakDeviceBytes": 6543844,
+        "UploadMs": 1.5351,
+        "DispatchMs": 0.3087,
+        "ReadbackMs": 0.8931,
+        "TotalMs": 4.114
+      },
+      "error": {
+        "maxAbs": 2.384185791015625e-07,
+        "meanAbs": 3.444568709694782e-09,
+        "p95": 1.4901161193847656e-08,
+        "maxScaled": 2.263733305957252e-07,
+        "worstChannel": 80005,
+        "nonfinite": 0
+      },
+      "cpuPreviewMs": 46.5548,
+      "autoPreviewMs": 45.9104,
+      "displayError": {
+        "maxAbs": 1.7881393432617188e-07,
+        "meanAbs": 1.0168210046657532e-08,
+        "p95": 2.980232238769531e-08,
+        "maxScaled": 1.7881393432617188e-07,
+        "worstChannel": 20751,
+        "nonfinite": 0
+      }
+    },
+    {
+      "edge": 320,
+      "repeat": 1,
+      "cpuMs": 4.763,
+      "timing": {
+        "Backend": "DX12-PV8",
+        "Tiles": 1,
+        "PeakDeviceBytes": 6543844,
+        "UploadMs": 1.517,
+        "DispatchMs": 0.2762,
+        "ReadbackMs": 0.8244,
+        "TotalMs": 3.9153
+      },
+      "error": {
+        "maxAbs": 2.384185791015625e-07,
+        "meanAbs": 3.444568709694782e-09,
+        "p95": 1.4901161193847656e-08,
+        "maxScaled": 2.263733305957252e-07,
+        "worstChannel": 80005,
+        "nonfinite": 0
+      },
+      "cpuPreviewMs": 34.0044,
+      "autoPreviewMs": 39.565,
+      "displayError": {
+        "maxAbs": 1.7881393432617188e-07,
+        "meanAbs": 1.0168210046657532e-08,
+        "p95": 2.980232238769531e-08,
+        "maxScaled": 1.7881393432617188e-07,
+        "worstChannel": 20751,
+        "nonfinite": 0
+      }
+    },
+    {
+      "edge": 320,
+      "repeat": 2,
+      "cpuMs": 4.7392,
+      "timing": {
+        "Backend": "DX12-PV8",
+        "Tiles": 1,
+        "PeakDeviceBytes": 6543844,
+        "UploadMs": 1.4246,
+        "DispatchMs": 0.2802,
+        "ReadbackMs": 0.6118,
+        "TotalMs": 3.6329
+      },
+      "error": {
+        "maxAbs": 2.384185791015625e-07,
+        "meanAbs": 3.444568709694782e-09,
+        "p95": 1.4901161193847656e-08,
+        "maxScaled": 2.263733305957252e-07,
+        "worstChannel": 80005,
+        "nonfinite": 0
+      },
+      "cpuPreviewMs": 34.6458,
+      "autoPreviewMs": 33.9321,
+      "displayError": {
+        "maxAbs": 1.7881393432617188e-07,
+        "meanAbs": 1.0168210046657532e-08,
+        "p95": 2.980232238769531e-08,
+        "maxScaled": 1.7881393432617188e-07,
+        "worstChannel": 20751,
+        "nonfinite": 0
+      }
+    },
+    {
+      "edge": 320,
+      "repeat": 3,
+      "cpuMs": 4.7256,
+      "timing": {
+        "Backend": "DX12-PV8",
+        "Tiles": 1,
+        "PeakDeviceBytes": 6543844,
+        "UploadMs": 2.4358,
+        "DispatchMs": 0.2548,
+        "ReadbackMs": 0.7752,
+        "TotalMs": 5.4001
+      },
+      "error": {
+        "maxAbs": 2.384185791015625e-07,
+        "meanAbs": 3.444568709694782e-09,
+        "p95": 1.4901161193847656e-08,
+        "maxScaled": 2.263733305957252e-07,
+        "worstChannel": 80005,
+        "nonfinite": 0
+      },
+      "cpuPreviewMs": 26.3354,
+      "autoPreviewMs": 53.7676,
+      "displayError": {
+        "maxAbs": 1.7881393432617188e-07,
+        "meanAbs": 1.0168210046657532e-08,
+        "p95": 2.980232238769531e-08,
+        "maxScaled": 1.7881393432617188e-07,
+        "worstChannel": 20751,
+        "nonfinite": 0
+      }
+    },
+    {
+      "edge": 800,
+      "repeat": 0,
+      "cpuMs": 27.1545,
+      "timing": {
+        "Backend": "DX12-PV8",
+        "Tiles": 2,
+        "PeakDeviceBytes": 25166308,
+        "UploadMs": 4.788600000000001,
+        "DispatchMs": 0.48160000000000003,
+        "ReadbackMs": 2.3607,
+        "TotalMs": 10.4926
+      },
+      "error": {
+        "maxAbs": 3.5762786865234375e-07,
+        "meanAbs": 3.4404829938562846e-09,
+        "p95": 1.4901161193847656e-08,
+        "maxScaled": 3.292044872327367e-07,
+        "worstChannel": 502415,
+        "nonfinite": 0
+      },
+      "cpuPreviewMs": 141.4361,
+      "autoPreviewMs": 118.9195,
+      "displayError": {
+        "maxAbs": 2.384185791015625e-07,
+        "meanAbs": 1.0103552331413423e-08,
+        "p95": 2.980232238769531e-08,
+        "maxScaled": 2.384185791015625e-07,
+        "worstChannel": 500015,
+        "nonfinite": 0
+      }
+    },
+    {
+      "edge": 800,
+      "repeat": 1,
+      "cpuMs": 27.664,
+      "timing": {
+        "Backend": "DX12-PV8",
+        "Tiles": 2,
+        "PeakDeviceBytes": 25166308,
+        "UploadMs": 7.6059,
+        "DispatchMs": 2.3888,
+        "ReadbackMs": 11.0152,
+        "TotalMs": 28.6844
+      },
+      "error": {
+        "maxAbs": 3.5762786865234375e-07,
+        "meanAbs": 3.4404829938562846e-09,
+        "p95": 1.4901161193847656e-08,
+        "maxScaled": 3.292044872327367e-07,
+        "worstChannel": 502415,
+        "nonfinite": 0
+      },
+      "cpuPreviewMs": 136.4377,
+      "autoPreviewMs": 117.7769,
+      "displayError": {
+        "maxAbs": 2.384185791015625e-07,
+        "meanAbs": 1.0103552331413423e-08,
+        "p95": 2.980232238769531e-08,
+        "maxScaled": 2.384185791015625e-07,
+        "worstChannel": 500015,
+        "nonfinite": 0
+      }
+    },
+    {
+      "edge": 800,
+      "repeat": 2,
+      "cpuMs": 28.03,
+      "timing": {
+        "Backend": "DX12-PV8",
+        "Tiles": 2,
+        "PeakDeviceBytes": 25166308,
+        "UploadMs": 6.0676000000000005,
+        "DispatchMs": 0.5082,
+        "ReadbackMs": 4.7186,
+        "TotalMs": 15.3519
+      },
+      "error": {
+        "maxAbs": 3.5762786865234375e-07,
+        "meanAbs": 3.4404829938562846e-09,
+        "p95": 1.4901161193847656e-08,
+        "maxScaled": 3.292044872327367e-07,
+        "worstChannel": 502415,
+        "nonfinite": 0
+      },
+      "cpuPreviewMs": 142.2144,
+      "autoPreviewMs": 131.679,
+      "displayError": {
+        "maxAbs": 2.384185791015625e-07,
+        "meanAbs": 1.0103552331413423e-08,
+        "p95": 2.980232238769531e-08,
+        "maxScaled": 2.384185791015625e-07,
+        "worstChannel": 500015,
+        "nonfinite": 0
+      }
+    },
+    {
+      "edge": 800,
+      "repeat": 3,
+      "cpuMs": 29.0255,
+      "timing": {
+        "Backend": "DX12-PV8",
+        "Tiles": 2,
+        "PeakDeviceBytes": 25166308,
+        "UploadMs": 5.2041,
+        "DispatchMs": 1.0017,
+        "ReadbackMs": 2.2494,
+        "TotalMs": 11.159
+      },
+      "error": {
+        "maxAbs": 3.5762786865234375e-07,
+        "meanAbs": 3.4404829938562846e-09,
+        "p95": 1.4901161193847656e-08,
+        "maxScaled": 3.292044872327367e-07,
+        "worstChannel": 502415,
+        "nonfinite": 0
+      },
+      "cpuPreviewMs": 134.2605,
+      "autoPreviewMs": 126.7515,
+      "displayError": {
+        "maxAbs": 2.384185791015625e-07,
+        "meanAbs": 1.0103552331413423e-08,
+        "p95": 2.980232238769531e-08,
+        "maxScaled": 2.384185791015625e-07,
+        "worstChannel": 500015,
+        "nonfinite": 0
+      }
+    },
+    {
+      "edge": 1600,
+      "repeat": 0,
+      "cpuMs": 111.5526,
+      "timing": {
+        "Backend": "DX12-PV8",
+        "Tiles": 7,
+        "PeakDeviceBytes": 25166308,
+        "UploadMs": 29.9828,
+        "DispatchMs": 1.7753,
+        "ReadbackMs": 20.4175,
+        "TotalMs": 80.0611
+      },
+      "error": {
+        "maxAbs": 2.384185791015625e-07,
+        "meanAbs": 3.446580604361433e-09,
+        "p95": 1.4901161193847656e-08,
+        "maxScaled": 2.384185791015625e-07,
+        "worstChannel": 1591470,
+        "nonfinite": 0
+      },
+      "cpuPreviewMs": 550.1926,
+      "autoPreviewMs": 472.3841,
+      "displayError": {
+        "maxAbs": 2.384185791015625e-07,
+        "meanAbs": 1.0066517002947403e-08,
+        "p95": 2.980232238769531e-08,
+        "maxScaled": 2.384185791015625e-07,
+        "worstChannel": 1691745,
+        "nonfinite": 0
+      }
+    },
+    {
+      "edge": 1600,
+      "repeat": 1,
+      "cpuMs": 109.6673,
+      "timing": {
+        "Backend": "DX12-PV8",
+        "Tiles": 7,
+        "PeakDeviceBytes": 25166308,
+        "UploadMs": 15.956999999999999,
+        "DispatchMs": 1.4310999999999998,
+        "ReadbackMs": 8.1967,
+        "TotalMs": 33.6106
+      },
+      "error": {
+        "maxAbs": 2.384185791015625e-07,
+        "meanAbs": 3.446580604361433e-09,
+        "p95": 1.4901161193847656e-08,
+        "maxScaled": 2.384185791015625e-07,
+        "worstChannel": 1591470,
+        "nonfinite": 0
+      },
+      "cpuPreviewMs": 563.0495,
+      "autoPreviewMs": 475.7827,
+      "displayError": {
+        "maxAbs": 2.384185791015625e-07,
+        "meanAbs": 1.0066517002947403e-08,
+        "p95": 2.980232238769531e-08,
+        "maxScaled": 2.384185791015625e-07,
+        "worstChannel": 1691745,
+        "nonfinite": 0
+      }
+    },
+    {
+      "edge": 1600,
+      "repeat": 2,
+      "cpuMs": 108.3091,
+      "timing": {
+        "Backend": "DX12-PV8",
+        "Tiles": 7,
+        "PeakDeviceBytes": 25166308,
+        "UploadMs": 18.5697,
+        "DispatchMs": 1.9574,
+        "ReadbackMs": 6.5237,
+        "TotalMs": 36.4456
+      },
+      "error": {
+        "maxAbs": 2.384185791015625e-07,
+        "meanAbs": 3.446580604361433e-09,
+        "p95": 1.4901161193847656e-08,
+        "maxScaled": 2.384185791015625e-07,
+        "worstChannel": 1591470,
+        "nonfinite": 0
+      },
+      "cpuPreviewMs": 533.2156,
+      "autoPreviewMs": 488.3504,
+      "displayError": {
+        "maxAbs": 2.384185791015625e-07,
+        "meanAbs": 1.0066517002947403e-08,
+        "p95": 2.980232238769531e-08,
+        "maxScaled": 2.384185791015625e-07,
+        "worstChannel": 1691745,
+        "nonfinite": 0
+      }
+    },
+    {
+      "edge": 1600,
+      "repeat": 3,
+      "cpuMs": 108.7709,
+      "timing": {
+        "Backend": "DX12-PV8",
+        "Tiles": 7,
+        "PeakDeviceBytes": 25166308,
+        "UploadMs": 32.7336,
+        "DispatchMs": 5.757899999999999,
+        "ReadbackMs": 21.9972,
+        "TotalMs": 68.873
+      },
+      "error": {
+        "maxAbs": 2.384185791015625e-07,
+        "meanAbs": 3.446580604361433e-09,
+        "p95": 1.4901161193847656e-08,
+        "maxScaled": 2.384185791015625e-07,
+        "worstChannel": 1591470,
+        "nonfinite": 0
+      },
+      "cpuPreviewMs": 544.8452,
+      "autoPreviewMs": 497.9329,
+      "displayError": {
+        "maxAbs": 2.384185791015625e-07,
+        "meanAbs": 1.0066517002947403e-08,
+        "p95": 2.980232238769531e-08,
+        "maxScaled": 2.384185791015625e-07,
+        "worstChannel": 1691745,
+        "nonfinite": 0
+      }
+    }
+  ],
+  "lowBudget": {
+    "lowTiming": {
+      "Backend": "DX12-PV8",
+      "Tiles": 32,
+      "PeakDeviceBytes": 197092,
+      "UploadMs": 67.8211,
+      "DispatchMs": 19.492499999999993,
+      "ReadbackMs": 16.9064,
+      "TotalMs": 129.9467
+    },
+    "lowError": {
+      "maxAbs": 1.4901161193847656e-07,
+      "meanAbs": 5.840349505950796e-09,
+      "p95": 1.4901161193847656e-08,
+      "maxScaled": 1.4901161193847656e-07,
+      "worstChannel": 94426,
+      "nonfinite": 0
+    }
+  },
+  "preCancelled": true,
+  "inFlightCancelled": true,
+  "cancelMs": 1044.068,
+  "scope": "Actual authorized RAW input; float CPU PV8 reference, negative/superwhite fixtures; compute + actual ICC preview timing, not Dispatcher/monitor; CPU export unchanged",
+  "timingCaveat": "cancelMs includes subsequent forced-fallback checks injected before result serialization; cancellation pass is valid but this field is not cancellation latency."
+}

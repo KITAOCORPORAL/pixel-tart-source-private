@@ -41,3 +41,29 @@
 ## 复跑
 
 使用新本机输出目录，所有构建放外置临时根，原片只读：`dotnet build evidence/gpu/Pv8GpuProbe.csproj -c Release --artifacts-path <外置构建目录> -o <外置bin> -p:ProductDir=<RC8普通发布组件目录>`，随后`Pv8GpuProbe.exe <授权ARW副本> <不存在的结果目录>`。完整源码见[探针](evidence/gpu/Program.cs)。不要在真实用户图库故障注入。
+
+## 正式冻结包 8bc42f85 复核
+
+**PASS，限定本节范围。** 使用已核验归档 `8bc42f8587f52e8362aedb66e17e015678868252`，ZIP SHA-256 `500f5ab67980755cf4752be094e400502e1d221a97ba77d22eabf6e6d6cbefc9`。只构建隔离辅助宿主，直接引用包内Core、DX12、ComputeSharp和LibRaw/LCMS；9个实际加载组件摘要逐一与发布清单和解压目录一致。源A550副本摘要不变，宿主构建0警告0错误。[绑定](evidence/gpu/release/binding.json) · [完整结果](evidence/gpu/release/result.json)
+
+同一五节点DAG/参数、三工作域×五种混合共15组，含负数/超白；CPU float最大绝对误差9.54×10⁻⁷、按max(1,|CPU|)缩放4.18×10⁻⁷，无NaN/Inf；GPU序列化重开hash一致。低预算1MiB/2048像素上限32块通过，计算槽位峰197,092B、最大误差1.49×10⁻⁷。实际App注册后的相同接口被辅助宿主调用，非WPF显示硬件加速，亦不是最终EXE实体鼠标操作。
+
+|长边|CPU点算 ms|DX12整体 ms|上传 ms|主机dispatch ms|读回 ms|CPU含几何/ICC ms|Auto含几何/ICC ms|
+|---:|---:|---:|---:|---:|---:|---:|---:|
+|320|4.74|3.92|1.52|.28|.78|34.00|39.57|
+|800|28.03|15.35|6.07|1.00|4.72|136.44|126.75|
+|1600|108.77|36.45|18.57|1.96|8.20|544.85|488.35|
+
+三个暖运行中位，另一次冷运行保留。存在全仓/DPI并发，不能称独占性能；320完整预览反而更慢，不能只报shader快。计时不含Dispatcher、实际绘制或显示器扫描。[汇总](evidence/gpu/release/summary.json)
+
+实际产品Preview入口注入不可用、分配失败、dispatch失败、NaN输出和错误尺寸五类后，每例后端调用1次，回CPU成品逐float相同，源文档hash不变；因此未重复工作域/ICC转换。第六例强制取消向上传播，未吞为CPU续算。物理驱动复位/显存耗尽未制造。实际GPU预取消及在途分块取消也通过；本轮原探针cancelMs在结果序列化时才读取，而新增故障回退检查发生在两者间，因此这个数字包含额外工作，不报告为取消时延。未来复跑脚本已在额外检查前冻结计时，不为修正计时额外重跑。
+
+[进程守卫](evidence/gpu/release/guard.json)：exit0、2GiB停止器未触发，私有峰1611.76MiB、工作集峰1442.06MiB；按本PID采样专用显存43.91MiB、共享33.46MiB，非整卡且可能漏短峰。15组每个兼容DAG各块一次上传/读回，中间节点留GPU。新版组合限定器/曲线等仍整图CPU，未扩大为全PV8 GPU。
+
+### 同包RAW全幅节点及缓存
+
+原RC6 `raw-final06` 工具原样绑定本包六组件，无API或断言修改，构建0警告0错误。既有encoded-sRGB Graph2、真实A550 4608×3072；800代理缓存/无缓存逐float相同，命中冷/中段/末/首/重载0/2/4/0/4，独立串行相同。全尺寸不走代理缓存，保存前后两次TIFF16完整摘要均 `6776cdb9f4e919db71c63ef1e8d0d78174ad4d943386d9b973080cc743ec87ca`，与RC6历史及RC8第五包相同。像素/方向/ICC逐字节一致，ICC仍空；这是CPU旧域全精度回归，不冒称PV8 GPU全幅导出或客户ICC交付。[绑定](evidence/gpu/release/nodes-binding.json) · [数值](evidence/gpu/release/nodes-result.json)
+
+并发负载观测全幅2982.43ms、重载3208.45ms，私有峰1422.72MiB、工作集峰1441.22MiB，2GiB守卫未触发。源原件完整，所有TIFF与工作文件仅留新本机隔离目录。本组进程已全部退出，释放后续性能独占窗口。
+
+复跑入口：[发布GPU](evidence/gpu/release/run-release.ps1)与[原RAW节点](evidence/gpu/release/run-nodes.ps1)。指定已核验Release、授权RAW和不存在的本机Root；构建仅在Root。Python依赖沿用本机已评估psutil，不装全局。所有JSON无真实路径、照片、账号或凭据，包内组件hash与输入hash可审计。

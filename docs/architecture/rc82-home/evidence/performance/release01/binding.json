@@ -1,0 +1,20 @@
+{
+  "sourceCommit": "8bc42f8587f52e8362aedb66e17e015678868252",
+  "packageManifestSha256": "202BC11A85F7EFBB37D09B403BAB49086AD39D5BB08CF5F0CBE3F838C91B88F6",
+  "binarySha256": {
+    "KitaoPhotoSelector.exe": "add4bb9f185507afa0c87bccd91a36c2c41f6578114ad142f9a07161f2b7d467",
+    "KitaoPhotoSelector.dll": "9f2123246e688af09bc9e37647b281f297bb7494afe11445551e48ca05479522",
+    "RAWSelectionAssistant.Core.dll": "f3ced64607cd82c4d0e734535689f73ba6edbf6860cd10e628200997236cd337",
+    "PixelTart.Modules.AssetLibrary.dll": "980fed82cf9919e9359c57a50739cef34d8fad01799d18a80087fff5ceeb1c45"
+  },
+  "tools": {
+    "native/Observer/Observer.dll": "2093643235BEDB84BEF36E40D8EC49327E10A1353FDCF25E184F0759E3336711",
+    "run-preview.RC8.ps1": "641CDADCF55DEB3D690F8D102E7819AA0228D8C48BAD4467A61C1341D1B79723",
+    "run-final-two-rounds.ps1": "7F2EBA3733ACECE261946ECD9AC9A1595930D63FE51605EAE138FFEA61C92E41",
+    "Stress.RC8.csproj": "D7473144456B19ED8251E299B1ED30813AB379C214740F6AB9973659CF4B8140",
+    "WindowDriver.RC8.cs": "B9578B9F8F0E3187A919F9B2A9C242CD42A4C95639EA3361C848C5D8C8CCF18B",
+    "native/Driver/Driver.exe": "BA437FD165F553A4C77295E5BD577D509FC23A0E5528057A3B74920652ECFBB3"
+  },
+  "status": "standard complete, arrows FAIL 18/32 twice, 15 tool gestures and independent reopens PASS",
+  "screenshot": "No new performance HWND screenshot; parent native entry/DPI captures separately cover same package. Retained drawing logs are not screenshots."
+}

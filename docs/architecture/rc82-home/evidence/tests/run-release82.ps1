@@ -4,7 +4,8 @@ param(
  [ValidateSet('Build','Run','Supplements','All')][string]$Stage='All',
  [switch]$SkipSupplements,
  [string]$RawA330,
- [string]$RawA550
+ [string]$RawA550,
+ [switch]$DetailedTrace
 )
 $ErrorActionPreference='Stop'
 $repo=(git rev-parse --show-toplevel).Trim()
@@ -88,17 +89,20 @@ function Run-Test([string]$project,[string]$directory,[string]$filter=''){
  }
  $testArgs=@('test',$projectFile,'-c','Release','--artifacts-path',$build,'--no-build','--nologo','--logger','trx;LogFileName=run.trx','--results-directory',$directory,'--blame-hang','--blame-hang-timeout','4m','--blame-hang-dump-type','none')
  if($filter){$testArgs+=@('--filter',$filter)}
+ if($DetailedTrace){$testArgs+=@('--logger','console;verbosity=detailed')}
  $watch=[Diagnostics.Stopwatch]::StartNew()
  if($project -eq 'RAWSelectionAssistant.WpfTests'){
   Set-Rc82Inputs $directory
   # Native WPF tests stay on a private non-input desktop. No browser or desktop switch.
   $encoded=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes((ConvertTo-Json -Compress -InputObject $testArgs)))
   $python=@(Get-Command python.exe -CommandType Application)[0].Source
-  & $python -B (Join-Path $repo 'docs/architecture/20261213/evidence/workbench/desktop.py') --cwd $repo -- $python -B (Join-Path $PSScriptRoot 'guard82.py') --receipt (Join-Path $directory 'guard.json') -- $python -B (Join-Path $repo 'docs/architecture/rc5/evidence/tests/invoke_test.py') --arguments-base64 $encoded --log (Join-Path $directory 'test.log') *> (Join-Path $directory 'launcher.log')
+  $traceArgs=if($DetailedTrace){@('-B',(Join-Path $PSScriptRoot 'observe82.py'),'--trace',(Join-Path $directory 'process-samples.jsonl'),'--',$python)}else{@()}
+  & $python -B (Join-Path $repo 'docs/architecture/20261213/evidence/workbench/desktop.py') --cwd $repo -- $python @traceArgs -B (Join-Path $PSScriptRoot 'guard82.py') --receipt (Join-Path $directory 'guard.json') -- $python -B (Join-Path $repo 'docs/architecture/rc5/evidence/tests/invoke_test.py') --arguments-base64 $encoded --log (Join-Path $directory 'test.log') *> (Join-Path $directory 'launcher.log')
  }else{
   $python=@(Get-Command python.exe -CommandType Application)[0].Source
   $dotnet=@(Get-Command dotnet -CommandType Application)[0].Source
-  & $python -B (Join-Path $PSScriptRoot 'guard82.py') --receipt (Join-Path $directory 'guard.json') -- $dotnet @testArgs *> (Join-Path $directory 'test.log')
+  $traceArgs=if($DetailedTrace){@('-B',(Join-Path $PSScriptRoot 'observe82.py'),'--trace',(Join-Path $directory 'process-samples.jsonl'),'--',$python)}else{@()}
+  & $python @traceArgs -B (Join-Path $PSScriptRoot 'guard82.py') --receipt (Join-Path $directory 'guard.json') -- $dotnet @testArgs *> (Join-Path $directory 'test.log')
  }
  $exitCode=$LASTEXITCODE
  [ordered]@{project=$project;filter=$filter;exitCode=$exitCode;seconds=$watch.Elapsed.TotalSeconds;sourceCommit=$SourceCommit} | ConvertTo-Json | Set-Content -Encoding UTF8 (Join-Path $directory 'run.json')

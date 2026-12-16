@@ -1,0 +1,91 @@
+{
+  "sourceCommit": "8bc42f8587f52e8362aedb66e17e015678868252",
+  "status": "PASS",
+  "scope": "Actual packaged Core and DX12, RTX5060Ti, concurrent full regression/DPI; compute + geometry/ICC preview, not WPF refresh or exclusive latency",
+  "rows": [
+    {
+      "edge": 320,
+      "cpuMs": 4.7392,
+      "cpuPreviewMs": 34.0044,
+      "autoPreviewMs": 39.565,
+      "UploadMs": 1.517,
+      "DispatchMs": 0.2762,
+      "ReadbackMs": 0.7752,
+      "TotalMs": 3.9153
+    },
+    {
+      "edge": 800,
+      "cpuMs": 28.03,
+      "cpuPreviewMs": 136.4377,
+      "autoPreviewMs": 126.7515,
+      "UploadMs": 6.0676000000000005,
+      "DispatchMs": 1.0017,
+      "ReadbackMs": 4.7186,
+      "TotalMs": 15.3519
+    },
+    {
+      "edge": 1600,
+      "cpuMs": 108.7709,
+      "cpuPreviewMs": 544.8452,
+      "autoPreviewMs": 488.3504,
+      "UploadMs": 18.5697,
+      "DispatchMs": 1.9574,
+      "ReadbackMs": 8.1967,
+      "TotalMs": 36.4456
+    }
+  ],
+  "maxAbs": 9.5367431640625e-07,
+  "maxScaled": 4.172325134277344e-07,
+  "nonfinite": 0,
+  "fallbacks": [
+    {
+      "kind": "unavailable",
+      "Calls": 1,
+      "cpuExact": true,
+      "inputUnchanged": true,
+      "hash": "7EEF1F6630281C41A846DD6FAD96545C22174CEE8DA3DD2EF47597C2ED988396"
+    },
+    {
+      "kind": "allocation",
+      "Calls": 1,
+      "cpuExact": true,
+      "inputUnchanged": true,
+      "hash": "7EEF1F6630281C41A846DD6FAD96545C22174CEE8DA3DD2EF47597C2ED988396"
+    },
+    {
+      "kind": "dispatch",
+      "Calls": 1,
+      "cpuExact": true,
+      "inputUnchanged": true,
+      "hash": "7EEF1F6630281C41A846DD6FAD96545C22174CEE8DA3DD2EF47597C2ED988396"
+    },
+    {
+      "kind": "nonfinite",
+      "Calls": 1,
+      "cpuExact": true,
+      "inputUnchanged": true,
+      "hash": "7EEF1F6630281C41A846DD6FAD96545C22174CEE8DA3DD2EF47597C2ED988396"
+    },
+    {
+      "kind": "size",
+      "Calls": 1,
+      "cpuExact": true,
+      "inputUnchanged": true,
+      "hash": "7EEF1F6630281C41A846DD6FAD96545C22174CEE8DA3DD2EF47597C2ED988396"
+    },
+    {
+      "kind": "cancel",
+      "Calls": 1,
+      "cancellationPropagated": true
+    }
+  ],
+  "cancelLatency": "UNVERIFIED: original stopwatch includes injected fallback checks; no extra rerun",
+  "archive": {
+    "sourceCommit": "8bc42f8587f52e8362aedb66e17e015678868252",
+    "archiveSha256": "500f5ab67980755cf4752be094e400502e1d221a97ba77d22eabf6e6d6cbefc9",
+    "bothArchiveAndExtractionMatched": 853,
+    "contentBytes": 394724237,
+    "sha256PerFile": true,
+    "extraOrMissingFiles": 0
+  }
+}
