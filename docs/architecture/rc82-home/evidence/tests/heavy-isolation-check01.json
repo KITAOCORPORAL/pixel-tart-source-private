@@ -1,0 +1,55 @@
+{
+  "scope": "Development tests, before final freeze. Child TRX do not increase test counts.",
+  "guard": {
+    "limitBytes": 2147483648,
+    "samples": 5762,
+    "stopped": false,
+    "reason": null,
+    "exitCode": 0,
+    "seconds": 38.405999999988126,
+    "privatePeakBytes": 1295773696,
+    "workingSetPeakBytes": 1249255424,
+    "observedOwnedProcesses": 25,
+    "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+  },
+  "results": [
+    {
+      "role": "outer",
+      "passed": [
+        "AuthorizedRawHighlightProbeCoverageDiagnosis",
+        "RealRawPageUsesCameraThumbnailWithoutDevelopingItsNeighbor",
+        "BypassedZeroStrengthAndDetachedNodesExplainUnavailableWithoutBlackMatteOrRecipeMutation",
+        "ActualQualifierDialogDrawsNodeMatteAppliesOnceAndPreservesLockedAndReloadedRecipe"
+      ],
+      "sha256": "7347984efa449682ae2ef38bfc76151a234acf6bf0e4ddde8c07003fff718e43"
+    },
+    {
+      "role": "child",
+      "passed": [
+        "AuthorizedRawHighlightProbeCoverageDiagnosis"
+      ],
+      "sha256": "7d4c02445e9b0c5770192cd03e25279dd517cc6baf3bd3a6fe98b6706ff2d4a3"
+    },
+    {
+      "role": "child",
+      "passed": [
+        "ActualQualifierDialogDrawsNodeMatteAppliesOnceAndPreservesLockedAndReloadedRecipe"
+      ],
+      "sha256": "8a488201f2716a84f18f0e11fe5085b1f4f751a05da4cd51e504abf1a13670ad"
+    },
+    {
+      "role": "child",
+      "passed": [
+        "BypassedZeroStrengthAndDetachedNodesExplainUnavailableWithoutBlackMatteOrRecipeMutation"
+      ],
+      "sha256": "e0c88d68b1a90123ff3fd9f3833263f3adc30aef779336e62ba36cab42712e73"
+    },
+    {
+      "role": "child",
+      "passed": [
+        "RealRawPageUsesCameraThumbnailWithoutDevelopingItsNeighbor"
+      ],
+      "sha256": "1bc56245c9e02a866e1305e93bfffc83b7b739a637c3840ab4ec12161a0af65a"
+    }
+  ]
+}

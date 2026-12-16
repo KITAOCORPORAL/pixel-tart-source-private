@@ -248,7 +248,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel : ObservableObject,
         InitializeRangeSelection();
         BuildColorSpaceModelCommand = new AsyncRelayCommand(_ => BuildColorSpaceModelAsync(), _ => Editor.SourceImage is not null);
         ChooseTargetCommand = new AsyncRelayCommand(_ => ChooseTargetAsync(), _ => !IsLoading && !IsExporting && !IsInstantGenerating);
-        StopProcessingCommand = new RelayCommand(_ => {CancelLightPrintTask(true);CancelComparison();ExitInstantPresentationForLifecycle();_sessionPreparationCancellation?.Cancel();Editor.StopProcessing();_activationCancellation?.Cancel();Interlocked.Increment(ref _activationRevision);InvalidateProfessionalPreview();}, _ => Editor.IsBusy || IsLoading || IsInstantGenerating || IsComparisonPreparing || !LightPrintPreviewWork.IsCompleted || SelectSecondExposureCommand?.CanExecute(null)==false || !ProfessionalDetailWork.IsCompleted);
+        StopProcessingCommand = new RelayCommand(_ => {CancelLightPrintTask(true);CancelComparison();ExitInstantPresentationForLifecycle();RetireNeighbor();_sessionPreparationCancellation?.Cancel();Editor.StopProcessing();_activationCancellation?.Cancel();Interlocked.Increment(ref _activationRevision);InvalidateProfessionalPreview();}, _ => Editor.IsBusy || IsLoading || IsInstantGenerating || IsComparisonPreparing || !LightPrintPreviewWork.IsCompleted || SelectSecondExposureCommand?.CanExecute(null)==false || !ProfessionalDetailWork.IsCompleted);
         CopyAdjustmentsCommand = new RelayCommand(_ => CopyCurrentAdjustments(), _ => ActiveTarget is not null && !IsLoading && !IsProfessionalRaw);
         ApplyAdjustmentsCommand = new RelayCommand(_ => ApplyCopiedAdjustments(), _ => HasCopiedAdjustments && SelectedTargets.Any() && !IsLoading);
         PreparePublishingCommand = new AsyncRelayCommand(_ => PreparePublishingAsync(), _ => OpenPublishing is not null && SelectedTargets.Any() && !IsExporting && !IsInstantGenerating);
@@ -772,7 +772,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel : ObservableObject,
             }
             Editor.RawLocalEditing=false;Editor.IndependentRawMode=false;Editor.LinearDocumentEditing=false;
             var isRaw = RawMatchTiff16ProductPipeline.IsRaw(target.Path);
-            var rawMaster = isRaw ? target.RawMaster ??= await DecodeStudioRawAsync(target.Path, token) : null;
+            var rawMaster = isRaw ? await ActivateLegacyMasterAsync(target, token) : null;
             HighBitDepthImageBuffer? rawProxy = null;
             BitmapSource? image;
             if (rawMaster is null)
@@ -808,6 +808,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel : ObservableObject,
             ScheduleTargetThumbnail(target);
             if (ReferenceEquals(FailedTarget, target)) FailedTarget = null;
             PrefetchNavigationNeighbor(target);
+            PredictRestoredNeighbor(target);
         }
         catch (OperationCanceledException) { }
         catch (Exception ex) when (ex is System.Runtime.InteropServices.COMException or InvalidDataException or IOException or UnauthorizedAccessException or NotSupportedException or ArgumentException or InvalidOperationException)
@@ -853,7 +854,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel : ObservableObject,
         _sessionPreparationCancellation?.Cancel();_secondSelectionCancellation?.Cancel();_secondSelectionCancellation?.Dispose();
         _instantCancellation?.Cancel();_instantCancellation?.Dispose();
         _comparisonKey=null;_comparisonImage=null;ClearHqPreview();InvalidateProfessionalPreview();_professionalDetailCancellation?.Dispose();foreach(var target in Targets){target.LinearRawMaster=null;target.RawMaster=null;}
-        _activationCancellation?.Cancel(); _activationCancellation?.Dispose(); _sourceCache.Clear(); ClearNavigationPreviews();
+        _activationCancellation?.Cancel(); _activationCancellation?.Dispose(); _sourceCache.Clear(); RetireNeighbor(); ClearNavigationPreviews();
         foreach (var target in _observedTargets)
         {
             target.PropertyChanged -= OnTargetMetadataChanged;

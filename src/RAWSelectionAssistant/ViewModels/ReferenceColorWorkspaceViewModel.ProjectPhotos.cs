@@ -77,9 +77,17 @@ public sealed partial class ReferenceColorWorkspaceViewModel
     }
 
     internal Task ProjectThumbnailWork { get; private set; } = Task.CompletedTask;
-    internal void PauseProjectThumbnails() => _projectThumbnails?.Cancel();
+    internal void PauseProjectThumbnails()
+    {
+        _navigationPaused=true;
+        RetireNeighbor();
+        _projectThumbnails?.Cancel();
+    }
     internal void ResumeProjectThumbnails()
     {
+        var wasPaused=_navigationPaused;
+        _navigationPaused=false;
+        if (wasPaused && !IsLoading && ActiveTarget is {} current) PredictRestoredNeighbor(current);
         if (_disposed || _acceptingProjectPhotos || IsExporting || _projectThumbnails is { IsCancellationRequested:false }) return;
         var pending=Targets.Where(x=>x.Thumbnail is null).ToArray();
         if (pending.Length>0) ProjectThumbnailWork=LoadProjectThumbnailsAsync(pending);

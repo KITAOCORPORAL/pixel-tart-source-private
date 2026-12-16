@@ -1,0 +1,36 @@
+{
+  "scope": "Development tests, before final freeze. Child TRX do not increase test counts.",
+  "guard": {
+    "limitBytes": 2147483648,
+    "samples": 986,
+    "stopped": false,
+    "reason": null,
+    "exitCode": 0,
+    "seconds": 8.453000000008615,
+    "privatePeakBytes": 854941696,
+    "workingSetPeakBytes": 842334208,
+    "observedOwnedProcesses": 10,
+    "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+  },
+  "results": [
+    {
+      "role": "outer",
+      "passed": [
+        "IndexedBatchOverHundredStagesOnceAndPreservesProjectContext",
+        "VerifiedNeighborIsPreparedOnceAndCannotOverrideNewSelectionOrChangedFile",
+        "BackgroundRawItemsAreBoundedAndVisibleRequestsReplaceOldReferences",
+        "DarkroomVariantSwitchReusesItsFrozenRawPreview",
+        "SevenLabelsRetainLegacyValuesAndRoundTripThroughRealSession",
+        "StrictRawThumbnailUsesCameraJpegAndDoesNotHoldRawMaster"
+      ],
+      "sha256": "6fcb836199ef247804f3669efcca82d431c260d48bb9575f7f197fb351f65f8e"
+    },
+    {
+      "role": "child",
+      "passed": [
+        "VerifiedNeighborIsPreparedOnceAndCannotOverrideNewSelectionOrChangedFile"
+      ],
+      "sha256": "74ebd0826b6b8dfc65f7714eca262b8ab0a8024e5c76eed1ae0db1d6cc853e33"
+    }
+  ]
+}

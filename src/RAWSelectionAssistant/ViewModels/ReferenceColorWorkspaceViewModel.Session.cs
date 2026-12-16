@@ -122,9 +122,11 @@ public sealed partial class ReferenceColorWorkspaceViewModel
         token.ThrowIfCancellationRequested();
         if(fingerprint!=await ColorStudioSessionStore.FingerprintAsync(path,token))throw new IOException("项目在移交前改变，工作区未修改。");
         if(_disposed||!ReferenceEquals(ActiveTarget,expectedActive)||expectedRevision!=Volatile.Read(ref _activationRevision))throw new OperationCanceledException("项目准备期间工作区已改变。",token);
+        RetireNeighbor();
         await LoadSessionCoreAsync(path,token,document,staged);
         UpdateComparisonAvailability();
         _sessionFingerprints[Path.GetFullPath(path)]=fingerprint;
+        if (ActiveTarget is { } current) PredictRestoredNeighbor(current);
         _r53SavedRevision = _r53EditRevision; _r53Autosave.Stop(); R53SaveStatus = "已保存"; OnPropertyChanged(nameof(R53SaveStatus));
         }
         finally{_sessionPreparationCancellation=null;_sessionLoading=false;OnPropertyChanged(nameof(IsLoading));RefreshSyncAvailability();}
