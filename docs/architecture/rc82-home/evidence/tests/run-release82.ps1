@@ -1,0 +1,138 @@
+param(
+ [Parameter(Mandatory)][string]$Root,
+ [Parameter(Mandatory)][ValidatePattern('^[0-9a-f]{40}$')][string]$SourceCommit,
+ [ValidateSet('Build','Run','Supplements','All')][string]$Stage='All',
+ [switch]$SkipSupplements
+)
+$ErrorActionPreference='Stop'
+$repo=(git rev-parse --show-toplevel).Trim()
+if((git rev-parse HEAD).Trim() -ne $SourceCommit){throw 'Source commit differs from requested candidate.'}
+if(git status --porcelain -- src tests){throw 'Commit product and test changes before candidate validation.'}
+$Root=[IO.Path]::GetFullPath($Root)
+$build=Join-Path $Root 'build'
+$projects=@('PixelTart.DocumentPrototype.Tests','PixelTart.ModularHarness.Tests','PixelTart.NativeAcceptance','RAWSelectionAssistant.Tests','RAWSelectionAssistant.WpfTests','RAWSelectionAssistant.DpiTests')
+$original=@{}
+Get-ChildItem Env: | Where-Object {$_.Name -match '^(KITAO_|PIXEL_?TART)'} | ForEach-Object {$original[$_.Name]=$_.Value;Remove-Item -LiteralPath ('Env:'+$_.Name)}
+$original['TEMP']=$env:TEMP;$original['TMP']=$env:TMP
+function Set-Isolation([string]$directory){
+ Get-ChildItem Env: | Where-Object {$_.Name -match '^(KITAO_|PIXEL_?TART)'} | ForEach-Object {Remove-Item -LiteralPath ('Env:'+$_.Name)}
+ $env:KITAO_TEST_RESOURCE_ROOT=$repo
+ $env:PIXEL_TART_ISOLATED_RUNTIME='1'
+ $env:PIXEL_TART_ISOLATED_RUNTIME_ROOT=Join-Path $directory 'runtime'
+ $env:TEMP=$env:TMP=Join-Path $directory 'temp'
+ New-Item -ItemType Directory -Path $directory,$env:TEMP,$env:PIXEL_TART_ISOLATED_RUNTIME_ROOT -Force | Out-Null
+}
+$roots=@{
+ WorkspaceSaveRecoveryTests='KITAO_WORKSPACE_RECOVERY_ROOT';PlanningCanvasConsistencyTests='KITAO_PLANNING_CANVAS_ROOT';
+ PlanningSummaryCanvasSnapshotTests='KITAO_SUMMARY_CANVAS_ROOT';LighttableReclaimTests='KITAO_LIGHTTABLE_RECLAIM_ROOT';
+ R54DevelopedStageTests='KITAO_STAGE_IDENTITY';R54HomeDesignFixTests='KITAO_R54_HOME_FIX';R54StageLayoutTests='KITAO_STAGE_UI';
+ LightTableWorkflowTests='KITAO_LIGHTTABLE_ROOT';R53CmsClosureTests='KITAO_CMS_CLOSURE';CanvasPhotoPreviewTests='KITAO_CANVAS_PHOTO_ROOT';
+ ColorToolsFilmWorkflowTests='KITAO_COLOR_TOOLS_FILM';CanvasFavoriteAppAcceptanceTests='KITAO_FAVORITES_ACCEPTANCE_ROOT';CompanyCanvasWorkflowTests='KITAO_COMPANY_WORKFLOW_ROOT'
+}
+function Set-Outputs([string]$directory){
+ foreach($pair in $roots.GetEnumerator()){
+  $out=Join-Path $directory $pair.Key;New-Item -ItemType Directory -Path $out -Force | Out-Null
+  [Environment]::SetEnvironmentVariable($pair.Value,$out)
+ }
+ # Two CMS methods hard-code a private Canon derivative and check this root first.
+ # Preserve their explicit missing-root failures without reading unapproved media.
+ Remove-Item -LiteralPath Env:KITAO_CMS_CLOSURE -ErrorAction SilentlyContinue
+ if($null -ne [Environment]::GetEnvironmentVariable('KITAO_CMS_CLOSURE')){throw 'Private-input root must be absent, not empty.'}
+ $env:KITAO_R53_INTERACTION=Join-Path $directory 'r53';New-Item -ItemType Directory -Path $env:KITAO_R53_INTERACTION -Force | Out-Null
+}
+function Run-Test([string]$project,[string]$directory,[string]$filter=''){
+ if(git status --porcelain -- src tests){throw 'Product/test source changed during validation; do not mix binaries and source.'}
+ if(Test-Path -LiteralPath (Join-Path $directory 'run.trx')){throw 'Do not overwrite existing TRX evidence.'}
+ New-Item -ItemType Directory -Path $directory -Force | Out-Null
+ $projectFile=Join-Path $repo "tests/$project/$project.csproj"
+ if($project -eq 'PixelTart.NativeAcceptance'){
+  $deps=Get-ChildItem (Join-Path $build 'bin/RAWSelectionAssistant') -Filter 'KitaoPhotoSelector.deps.json' -Recurse
+  if(@($deps).Count -ne 1){throw 'Exactly one ordinary product output required for native package contract.'}
+  $env:KITAO_TEST_PRODUCT_OUTPUT=$deps.DirectoryName
+ }
+ $testArgs=@('test',$projectFile,'-c','Release','--artifacts-path',$build,'--no-build','--nologo','--logger','trx;LogFileName=run.trx','--results-directory',$directory,'--blame-hang','--blame-hang-timeout','4m','--blame-hang-dump-type','none')
+ if($filter){$testArgs+=@('--filter',$filter)}
+ $watch=[Diagnostics.Stopwatch]::StartNew()
+ if($project -eq 'RAWSelectionAssistant.WpfTests'){
+  # Native WPF tests stay on a private non-input desktop. No browser or desktop switch.
+  $encoded=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes((ConvertTo-Json -Compress -InputObject $testArgs)))
+  python (Join-Path $repo 'docs/architecture/20261213/evidence/workbench/desktop.py') --cwd $repo -- @(Get-Command python.exe -CommandType Application)[0].Source (Join-Path $repo 'docs/architecture/rc5/evidence/tests/invoke_test.py') --arguments-base64 $encoded --log (Join-Path $directory 'test.log') *> (Join-Path $directory 'launcher.log')
+ }else{ & dotnet @testArgs *> (Join-Path $directory 'test.log') }
+ $exitCode=$LASTEXITCODE
+ [ordered]@{project=$project;filter=$filter;exitCode=$exitCode;seconds=$watch.Elapsed.TotalSeconds;sourceCommit=$SourceCommit} | ConvertTo-Json | Set-Content -Encoding UTF8 (Join-Path $directory 'run.json')
+ Write-Host "$project exit=$exitCode seconds=$([math]::Round($watch.Elapsed.TotalSeconds,1))"
+ # An assertion failure is evidence, not a reason to omit later projects.
+}
+try{
+ if($Stage -in @('Build','All')){
+  if(Test-Path -LiteralPath $Root){throw 'Build requires a new run root.'}
+  Set-Isolation (Join-Path $Root 'build-runtime')
+  foreach($project in $projects){
+   dotnet build (Join-Path $repo "tests/$project/$project.csproj") -c Release --artifacts-path $build -p:NuGetAudit=false --nologo *> (Join-Path $Root "$project.build.log")
+   if($LASTEXITCODE){throw "Build failed: $project"}
+   dotnet test (Join-Path $repo "tests/$project/$project.csproj") -c Release --artifacts-path $build --no-build --list-tests --nologo *> (Join-Path $Root "$project.discovery.log")
+   if($LASTEXITCODE){throw "Discovery failed: $project"}
+  }
+  $images=@(Get-ChildItem (Join-Path $build 'bin') -Filter '*.dll' -Recurse | Where-Object {$_.Name -in @('RAWSelectionAssistant.Tests.dll','RAWSelectionAssistant.WpfTests.dll','RAWSelectionAssistant.DpiTests.dll','PixelTart.NativeAcceptance.dll','PixelTart.ModularHarness.Tests.dll','PixelTart.DocumentPrototype.Tests.dll','RAWSelectionAssistant.Core.dll','PixelTart.Modules.AssetLibrary.dll','KitaoPhotoSelector.dll')} | ForEach-Object {[ordered]@{path=[IO.Path]::GetRelativePath($Root,$_.FullName);sha256=(Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant()}})
+  [ordered]@{sourceCommit=$SourceCommit;configuration='Release';customBuildConstants=$false;createdUtc=[DateTime]::UtcNow.ToString('O');projects=$projects;binaryImages=$images} | ConvertTo-Json -Depth 5 | Set-Content -Encoding UTF8 (Join-Path $Root 'candidate.json')
+ }
+ if($Stage -in @('Run','Supplements','All')){
+  $receipt=Get-Content (Join-Path $Root 'candidate.json') -Raw | ConvertFrom-Json
+  if($receipt.sourceCommit -ne $SourceCommit){throw 'Build receipt source mismatch.'}
+  foreach($image in $receipt.binaryImages){if((Get-FileHash -LiteralPath (Join-Path $Root $image.path) -Algorithm SHA256).Hash.ToLowerInvariant() -ne $image.sha256){throw 'Compiled image differs from build receipt.'}}
+  if($Stage -ne 'Supplements'){
+   if(Test-Path -LiteralPath (Join-Path $Root 'full')){throw 'Do not overwrite existing test evidence.'}
+   foreach($project in $projects){
+    if ($project -eq 'RAWSelectionAssistant.DpiTests') {
+     $until=[DateTime]::UtcNow.AddMinutes(22)
+     while (-not (Test-Path -LiteralPath 'artifacts/current-run-visual/current-run-visual-evidence.json') -and [DateTime]::UtcNow -lt $until) { Start-Sleep -Seconds 20 }
+    }
+    $dir=Join-Path $Root "full/$project";Set-Isolation $dir;Set-Outputs (Join-Path $dir 'outputs')
+    Run-Test $project $dir
+   }
+   if($SkipSupplements){return}
+  }
+  if(Test-Path -LiteralPath (Join-Path $Root 'isolated')){throw 'Use a fresh supplemental evidence directory.'}
+  $dir=Join-Path $Root 'core-independent/R53InteractionTests'
+  Set-Isolation $dir;Set-Outputs (Join-Path $dir 'outputs')
+  Run-Test 'RAWSelectionAssistant.Tests' $dir 'FullyQualifiedName~R53InteractionTests.SustainedInputPublishesIntermediateAndLatestWithBoundedConcurrency|FullyQualifiedName~R53InteractionTests.ContinuousComplexMaskWorkerPublishesBeforePenStops'
+  # A second complete WPF score: every special class is excluded only here,
+  # then executed in full below. The parser must prove its multiset equals full.
+  $dir=Join-Path $Root 'governed/RAWSelectionAssistant.WpfTests/main'
+  Set-Isolation $dir;Set-Outputs (Join-Path $dir 'outputs')
+  $remaining=($roots.Keys | Sort-Object | ForEach-Object {"FullyQualifiedName!~.$_."}) -join '&'
+  Run-Test 'RAWSelectionAssistant.WpfTests' $dir $remaining
+  # These are supplements, never replacements for the six full-run results.
+  $reopen=@{WorkspaceSaveRecoveryTests='IndependentProcessReopens';PlanningCanvasConsistencyTests='IndependentReopenPreserves';R54DevelopedStageTests='IndependentStageReopen';R54HomeDesignFixTests='IndependentReopenRetainsSelected';LightTableWorkflowTests='IndependentViewingTableAndFilmReopen';R53CmsClosureTests='ManagedFilmPersistentSampleReopens';CanvasPhotoPreviewTests='IndependentLargePhotoReopenAndExplicitUpdate';ColorToolsFilmWorkflowTests='IndependentProcessWideToolsAndFilmReopen'}
+  foreach($name in ($roots.Keys | Sort-Object)){
+   if($name -in @('CanvasFavoriteAppAcceptanceTests','CompanyCanvasWorkflowTests')){continue}
+   $dir=Join-Path $Root "isolated/$name";Set-Isolation $dir;Set-Outputs (Join-Path $dir 'outputs')
+   $filter="FullyQualifiedName~.$name."
+   if($name -eq 'R53CmsClosureTests'){
+    $privateMethods='FullyQualifiedName~NaturalDerivativeJpegAndExportTimingRetainsIndependentSamples|FullyQualifiedName~ActualManagedUserExportCommandTotalsAndEncodedToolGamutBoundaries'
+    Run-Test 'RAWSelectionAssistant.WpfTests' (Join-Path $dir 'private-input-blocked') $privateMethods
+    $env:KITAO_CMS_CLOSURE=Join-Path $dir 'outputs/R53CmsClosureTests'
+    $filter+='&FullyQualifiedName!~NaturalDerivativeJpegAndExportTimingRetainsIndependentSamples&FullyQualifiedName!~ActualManagedUserExportCommandTotalsAndEncodedToolGamutBoundaries'
+   }
+   if($reopen.ContainsKey($name)){
+    Run-Test 'RAWSelectionAssistant.WpfTests' (Join-Path $dir 'pass0') "$filter&FullyQualifiedName!~$($reopen[$name])"
+    if($name -eq 'R53CmsClosureTests'){$env:KITAO_CMS_REOPEN_SESSION=Get-ChildItem (Join-Path $dir 'outputs') -Filter workflow.ptstudio.json -Recurse | Select-Object -First 1 -ExpandProperty FullName}
+    if($name -eq 'ColorToolsFilmWorkflowTests'){$prior=Get-ChildItem (Join-Path $dir 'outputs') -Filter 'wide-tools.ptstudio.json' -Recurse | Select-Object -First 1;if($prior){$env:KITAO_COLOR_TOOLS_REOPEN=$prior.DirectoryName}}
+    Run-Test 'RAWSelectionAssistant.WpfTests' (Join-Path $dir 'pass1') "FullyQualifiedName~.$name.$($reopen[$name])"
+   }else{Run-Test 'RAWSelectionAssistant.WpfTests' (Join-Path $dir 'pass0') $filter}
+  }
+  $groups=@(
+   @('company','CompanyCanvasWorkflowTests','CompleteAppCreateMixedCanvasSaveAndInsertFixedSnapshot','IndependentCompleteAppReopenEditAndManuallyUpdateSnapshot','ThirdCompleteAppReopenKeepsBothSnapshotIdentitiesAndLayerStates','BusyLibraryReportsInlineAndPreservesCurrentCanvas','LinkedBookingContinuePlanningClosesSavedOverlayAndKeepsProjectIdentity'),
+   @('favorite','CanvasFavoriteAppAcceptanceTests','Phase1FavoriteViaVisibleMaterialShelf','Phase2RestartFilterFavoriteAddAndSave','Phase3ReopenProjectExportAlphaAndUnfavorite'),
+   @('usage','CanvasFavoriteAppAcceptanceTests','UsedPhase1AddRemoveMultiplicityUndoRedoAndSave','UsedPhase2RestartSwitchCanvasAndUnfavoriteKeepsUsage','UsedPhase3SwitchLibraryRestoreOriginalAndExport'),
+   @('http','CanvasFavoriteAppAcceptanceTests','HttpPhase1OfflineDraftAndProxyPersist','HttpPhase2RestartUploadPublishAndCopyLink','HttpConvergedRejectsWrongProjectReceiptOverHttp','HttpPhase3RefreshConfirmedResultAndSyncWorkflow','HttpConvergedReopenReturnsToSameWorkflow','HttpPhase4ReopenPersistsConfirmedResultAndRevoke')
+  )
+  foreach($group in $groups){
+   $name=$group[1];$dir=Join-Path $Root "isolated/$($group[0])";Set-Isolation $dir;Set-Outputs (Join-Path $dir 'outputs')
+   foreach($method in $group[2..($group.Length-1)]){Run-Test 'RAWSelectionAssistant.WpfTests' (Join-Path $dir $method) "FullyQualifiedName=RAWSelectionAssistant.WpfTests.$name.$method"}
+  }
+ }
+}finally{
+ Get-ChildItem Env: | Where-Object {$_.Name -match '^(KITAO_|PIXEL_?TART)'} | ForEach-Object {Remove-Item -LiteralPath ('Env:'+$_.Name)}
+ foreach($pair in $original.GetEnumerator()){[Environment]::SetEnvironmentVariable($pair.Key,$pair.Value)}
+}
