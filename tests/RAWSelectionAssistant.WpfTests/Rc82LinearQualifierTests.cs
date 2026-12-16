@@ -19,7 +19,7 @@ public sealed class Rc82LinearQualifierTests
     static async Task Wait(Func<bool> ready){var until=DateTime.UtcNow.AddSeconds(35);while(!ready()&&DateTime.UtcNow<until)await Task.Delay(50);Assert.IsTrue(ready());}
     static void Press(Button b)=>((IInvokeProvider)new ButtonAutomationPeer(b).GetPattern(PatternInterface.Invoke)!).Invoke();
     [TestMethod]
-    public Task ActualQualifierDialogDrawsNodeMatteAppliesOnceAndPreservesLockedAndReloadedRecipe()=>RunSta(async()=>
+    public Task ActualQualifierDialogDrawsNodeMatteAppliesOnceAndPreservesLockedAndReloadedRecipe()=>Rc82RawProcessFixture.Run<Rc82LinearQualifierTests>(nameof(ActualQualifierDialogDrawsNodeMatteAppliesOnceAndPreservesLockedAndReloadedRecipe),()=>RunSta(async()=>
     {
         EnsureTestApplication();var root=Environment.GetEnvironmentVariable("KITAO_RC82_QUALIFIER_OUTPUT")??throw new InvalidOperationException("Isolated output required");Directory.CreateDirectory(root);
         var photo=Environment.GetEnvironmentVariable("KITAO_RC82_QUALIFIER_INPUT")??Environment.GetEnvironmentVariable("KITAO_RC7_GRAPH_PHOTO")??throw new InvalidOperationException("Authorized RAW required");var session=Path.Combine(root,"qualifier.ptstudio.json");
@@ -53,9 +53,9 @@ public sealed class Rc82LinearQualifierTests
             File.WriteAllText(Path.Combine(root,"receipt.json"),JsonSerializer.Serialize(new{status="PASS",ProcessingVersion=8,space=LinearGraphV8.SRgb,node.NumericParameters,matteWidth=matte.PixelWidth,matteHeight=matte.PixelHeight,min=bytes.Min(),max=bytes.Max(),previewNoMutation=true,undoRedo=true,readOnly=true,locked=true,cancelled=true,reopen=true,scope="Actual WPF controls and authorized RAW, private desktop; bounded node-input matte, not physical mouse"},new JsonSerializerOptions{WriteIndented=true}));
         }
         finally{window.Close();page.DataContext=null;}
-    });
+    }));
     [TestMethod]
-    public Task BypassedZeroStrengthAndDetachedNodesExplainUnavailableWithoutBlackMatteOrRecipeMutation()=>RunSta(async()=>
+    public Task BypassedZeroStrengthAndDetachedNodesExplainUnavailableWithoutBlackMatteOrRecipeMutation()=>Rc82RawProcessFixture.Run<Rc82LinearQualifierTests>(nameof(BypassedZeroStrengthAndDetachedNodesExplainUnavailableWithoutBlackMatteOrRecipeMutation),()=>RunSta(async()=>
     {
         EnsureTestApplication();
         var photo=Environment.GetEnvironmentVariable("KITAO_RC82_QUALIFIER_INPUT")??Environment.GetEnvironmentVariable("KITAO_RC7_GRAPH_PHOTO")??throw new InvalidOperationException("Authorized RAW required");
@@ -86,7 +86,7 @@ public sealed class Rc82LinearQualifierTests
             Assert.AreEqual("",vm.LinearQualifierUnavailableReason(selected.Id));Assert.IsNotNull(await vm.PreviewLinearQualifierAsync(selected.Id,selected.NumericParameters,default));
         }
         finally{window.Close();page.DataContext=null;}
-    });
+    }));
 
     sealed class Rc7LinearDetailTestsDialogs:RAWSelectionAssistant.Services.IDialogService
     {

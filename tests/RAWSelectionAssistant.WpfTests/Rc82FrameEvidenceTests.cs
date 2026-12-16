@@ -26,6 +26,7 @@ public sealed class Rc82FrameEvidenceTests
     });
     [TestMethod] public async Task AuthorizedRawHighlightProbeCoverageDiagnosis()
     {
+        if(await Rc82RawProcessFixture.RunIfParent<Rc82FrameEvidenceTests>(nameof(AuthorizedRawHighlightProbeCoverageDiagnosis)))return;
         var path=Environment.GetEnvironmentVariable("KITAO_RC82_HIGHLIGHT_SOURCE");var output=Environment.GetEnvironmentVariable("KITAO_RC82_HIGHLIGHT_OUTPUT");
         if(string.IsNullOrEmpty(path)||string.IsNullOrEmpty(output)){Assert.Inconclusive("Explicit authorized RAW copy and isolated result required");return;}
         var pipeline=new RawMatchTiff16ProductPipeline(new RAWSelectionAssistant.Core.Services.RawToJpeg.LibRawDecoder());using var master=await pipeline.DecodeMasterAsync(path);using var proxy=pipeline.PreviewMaster(master,800);var reports=new List<object>();byte[]? prior=null;

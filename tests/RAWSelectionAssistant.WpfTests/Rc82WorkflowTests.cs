@@ -150,7 +150,7 @@ public sealed class Rc82WorkflowTests
         Assert.IsTrue(vm.Targets.All(t=>t.RawMaster is null&&t.LinearRawMaster is null));
     });
     [TestMethod]
-    public Task RealRawPageUsesCameraThumbnailWithoutDevelopingItsNeighbor() => RunSta(async () =>
+    public Task RealRawPageUsesCameraThumbnailWithoutDevelopingItsNeighbor() => Rc82RawProcessFixture.Run<Rc82WorkflowTests>(nameof(RealRawPageUsesCameraThumbnailWithoutDevelopingItsNeighbor),()=>RunSta(async () =>
     {
         EnsureTestApplication();var raw=Environment.GetEnvironmentVariable("KITAO_RC82_RAW_SAMPLE");
         var image=Environment.GetEnvironmentVariable("KITAO_RC82_REAL_IMAGE");
@@ -173,7 +173,7 @@ public sealed class Rc82WorkflowTests
             window.Close();
         }
         finally {root.Delete(true);}
-    });
+    }));
     [TestMethod]
     public Task LibraryNavigationPreservesRealQuerySelectionAndScroll() => RunSta(async () =>
     {
