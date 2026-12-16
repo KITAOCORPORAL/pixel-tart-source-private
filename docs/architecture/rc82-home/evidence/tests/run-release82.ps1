@@ -8,8 +8,15 @@ param(
 )
 $ErrorActionPreference='Stop'
 $repo=(git rev-parse --show-toplevel).Trim()
+function Test-ProductChanges {
+ $rows=@(git -c core.quotepath=false status --porcelain --untracked-files=all -- src tests)
+ if($LASTEXITCODE){throw 'Cannot inspect product/test worktree'}
+ # Concurrent WPF publishing creates an untracked generated project beside the real
+ # project. Ignore only that exact generated filename, never a tracked modification.
+ @($rows | Where-Object {$_ -notmatch '^\?\? (?:"?)(?:src|tests)/[^\r\n]*_[A-Za-z0-9]+_wpftmp\.csproj"?$'})
+}
 if((git rev-parse HEAD).Trim() -ne $SourceCommit){throw 'Source commit differs from requested candidate.'}
-if(git status --porcelain -- src tests){throw 'Commit product and test changes before candidate validation.'}
+if(Test-ProductChanges){throw 'Commit product and test changes before candidate validation.'}
 $Root=[IO.Path]::GetFullPath($Root)
 $build=Join-Path $Root 'build'
 $projects=@('PixelTart.DocumentPrototype.Tests','PixelTart.ModularHarness.Tests','PixelTart.NativeAcceptance','RAWSelectionAssistant.Tests','RAWSelectionAssistant.WpfTests','RAWSelectionAssistant.DpiTests')
@@ -70,7 +77,7 @@ function Set-Rc82Inputs([string]$directory){
  [ordered]@{A330=$files[0].sha;A550=$files[1].sha;sourceCopiesVerified=$true;newTestsOnly=$true;legacyRootsUnchanged=$true}|ConvertTo-Json|Set-Content (Join-Path $directory 'rc82-inputs.json') -Encoding utf8NoBOM
 }
 function Run-Test([string]$project,[string]$directory,[string]$filter=''){
- if(git status --porcelain -- src tests){throw 'Product/test source changed during validation; do not mix binaries and source.'}
+ if(Test-ProductChanges){throw 'Product/test source changed during validation; do not mix binaries and source.'}
  if(Test-Path -LiteralPath (Join-Path $directory 'run.trx')){throw 'Do not overwrite existing TRX evidence.'}
  New-Item -ItemType Directory -Path $directory -Force | Out-Null
  $projectFile=Join-Path $repo "tests/$project/$project.csproj"
@@ -86,8 +93,13 @@ function Run-Test([string]$project,[string]$directory,[string]$filter=''){
   Set-Rc82Inputs $directory
   # Native WPF tests stay on a private non-input desktop. No browser or desktop switch.
   $encoded=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes((ConvertTo-Json -Compress -InputObject $testArgs)))
-  python (Join-Path $repo 'docs/architecture/20261213/evidence/workbench/desktop.py') --cwd $repo -- @(Get-Command python.exe -CommandType Application)[0].Source (Join-Path $repo 'docs/architecture/rc5/evidence/tests/invoke_test.py') --arguments-base64 $encoded --log (Join-Path $directory 'test.log') *> (Join-Path $directory 'launcher.log')
- }else{ & dotnet @testArgs *> (Join-Path $directory 'test.log') }
+  $python=@(Get-Command python.exe -CommandType Application)[0].Source
+  & $python -B (Join-Path $repo 'docs/architecture/20261213/evidence/workbench/desktop.py') --cwd $repo -- $python -B (Join-Path $PSScriptRoot 'guard82.py') --receipt (Join-Path $directory 'guard.json') -- $python -B (Join-Path $repo 'docs/architecture/rc5/evidence/tests/invoke_test.py') --arguments-base64 $encoded --log (Join-Path $directory 'test.log') *> (Join-Path $directory 'launcher.log')
+ }else{
+  $python=@(Get-Command python.exe -CommandType Application)[0].Source
+  $dotnet=@(Get-Command dotnet -CommandType Application)[0].Source
+  & $python -B (Join-Path $PSScriptRoot 'guard82.py') --receipt (Join-Path $directory 'guard.json') -- $dotnet @testArgs *> (Join-Path $directory 'test.log')
+ }
  $exitCode=$LASTEXITCODE
  [ordered]@{project=$project;filter=$filter;exitCode=$exitCode;seconds=$watch.Elapsed.TotalSeconds;sourceCommit=$SourceCommit} | ConvertTo-Json | Set-Content -Encoding UTF8 (Join-Path $directory 'run.json')
  Write-Host "$project exit=$exitCode seconds=$([math]::Round($watch.Elapsed.TotalSeconds,1))"
