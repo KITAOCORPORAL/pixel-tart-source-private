@@ -113,6 +113,12 @@ try{
  if($Stage -in @('Build','All')){
   if(Test-Path -LiteralPath $Root){throw 'Build requires a new run root.'}
   Set-Isolation (Join-Path $Root 'build-runtime')
+  # The unfiltered selection/notification test discovers the server in this same
+  # artifacts tree. Build it even when the four service tests use the solution build.
+  dotnet build (Join-Path $repo 'src/PixelTart.SelectionApi.Server/PixelTart.SelectionApi.Server.csproj') -c Release --artifacts-path $build -p:NuGetAudit=false --nologo *> (Join-Path $Root 'PixelTart.SelectionApi.Server.build.log')
+  if($LASTEXITCODE){throw 'SelectionApi.Server build failed'}
+  $server=@(Get-ChildItem (Join-Path $build 'bin/PixelTart.SelectionApi.Server') -Recurse -Filter 'PixelTart.SelectionApi.Server.exe')
+  if($server.Count -ne 1 -or $server[0].VersionInfo.ProductVersion -notlike "*$SourceCommit*"){throw 'Unique source-bound SelectionApi.Server required'}
   foreach($project in $projects){
    dotnet build (Join-Path $repo "tests/$project/$project.csproj") -c Release --artifacts-path $build -p:NuGetAudit=false --nologo *> (Join-Path $Root "$project.build.log")
    if($LASTEXITCODE){throw "Build failed: $project"}
@@ -120,12 +126,16 @@ try{
    if($LASTEXITCODE){throw "Discovery failed: $project"}
   }
   $images=@(Get-ChildItem (Join-Path $build 'bin') -Filter '*.dll' -Recurse | Where-Object {$_.Name -in @('RAWSelectionAssistant.Tests.dll','RAWSelectionAssistant.WpfTests.dll','RAWSelectionAssistant.DpiTests.dll','PixelTart.NativeAcceptance.dll','PixelTart.ModularHarness.Tests.dll','PixelTart.DocumentPrototype.Tests.dll','RAWSelectionAssistant.Core.dll','PixelTart.Modules.AssetLibrary.dll','KitaoPhotoSelector.dll')} | ForEach-Object {[ordered]@{path=[IO.Path]::GetRelativePath($Root,$_.FullName);sha256=(Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant()}})
-  [ordered]@{sourceCommit=$SourceCommit;configuration='Release';customBuildConstants=$false;createdUtc=[DateTime]::UtcNow.ToString('O');projects=$projects;binaryImages=$images} | ConvertTo-Json -Depth 5 | Set-Content -Encoding UTF8 (Join-Path $Root 'candidate.json')
+  [ordered]@{sourceCommit=$SourceCommit;configuration='Release';customBuildConstants=$false;createdUtc=[DateTime]::UtcNow.ToString('O');projects=$projects;binaryImages=$images;selectionServerSha256=(Get-FileHash $server[0].FullName).Hash} | ConvertTo-Json -Depth 5 | Set-Content -Encoding UTF8 (Join-Path $Root 'candidate.json')
  }
  if($Stage -in @('Run','Supplements','All')){
   $receipt=Get-Content (Join-Path $Root 'candidate.json') -Raw | ConvertFrom-Json
   if($receipt.sourceCommit -ne $SourceCommit){throw 'Build receipt source mismatch.'}
   foreach($image in $receipt.binaryImages){if((Get-FileHash -LiteralPath (Join-Path $Root $image.path) -Algorithm SHA256).Hash.ToLowerInvariant() -ne $image.sha256){throw 'Compiled image differs from build receipt.'}}
+  if($receipt.selectionServerSha256){
+   $server=@(Get-ChildItem (Join-Path $build 'bin/PixelTart.SelectionApi.Server') -Recurse -Filter 'PixelTart.SelectionApi.Server.exe')
+   if($server.Count -ne 1 -or (Get-FileHash $server[0].FullName).Hash -ne $receipt.selectionServerSha256){throw 'Service dependency changed after build'}
+  }
   if($Stage -ne 'Supplements'){
    if(Test-Path -LiteralPath (Join-Path $Root 'full')){throw 'Do not overwrite existing test evidence.'}
    foreach($project in $projects){

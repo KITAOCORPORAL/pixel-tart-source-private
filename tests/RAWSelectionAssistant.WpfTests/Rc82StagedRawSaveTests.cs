@@ -209,7 +209,8 @@ public sealed class Rc82StagedRawSaveTests
         Assert.AreEqual(targetId, saved.Id);
         Assert.AreEqual(activeId, saved.ActiveEditVersionId);
         Assert.AreEqual(hash, saved.SourceHash);
-        CollectionAssert.AreEquivalent(versions, saved.EditVersions!.Select(v => v.Id).ToArray());
+        Assert.IsNotNull(saved.EditVersions);
+        CollectionAssert.AreEquivalent(versions, saved.EditVersions.Select(v => v.Id).ToArray());
         Assert.IsTrue(saved.EditVersions.All(v => v.SourceHash == hash));
     }
 
