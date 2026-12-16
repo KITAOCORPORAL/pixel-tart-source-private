@@ -90,7 +90,7 @@ public partial class PhotoGradePageView
         r53ParameterTabs.Columns=professional?6:3;foreach(var tab in r53ParameterTabs.Children.OfType<Button>())tab.Visibility=professional||tab.Content is "基础" or "曲线" or "HSL"?Visibility.Visible:Visibility.Collapsed;
         var rangeTab=r53ParameterTabs.Children.OfType<Button>().First(b=>Equals(b.Content,"范围"));
         rangeTab.IsEnabled=model?.Editor is {IsLinearGraph:true,ReadOnlyTarget:false,SelectedAdjustmentNode:{IsLocked:false}};
-        rangeTab.ToolTip=rangeTab.IsEnabled?"为此节点设置色相和亮度的范围与柔化":"在可编辑的 PV8 线性变体中选择一个节点";
+        rangeTab.ToolTip=rangeTab.IsEnabled?"为此节点设置色相、饱和、亮度的组合范围、羽化与反选":"在可编辑的 PV8 线性变体中选择一个节点";
         UpdateNodeToolNotice(group,professional);
         R53SimpleLayers.Header=professional?"所选节点":"图层";
         if(R53SimpleLayers.Content is StackPanel header)foreach(var commands in header.Children.OfType<WrapPanel>())commands.Visibility=professional?Visibility.Collapsed:(!professional&&model?.Editor.HasProfessionalRouting==true?Visibility.Collapsed:Visibility.Visible);

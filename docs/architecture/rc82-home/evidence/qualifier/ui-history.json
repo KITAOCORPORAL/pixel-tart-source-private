@@ -1,0 +1,33 @@
+{
+  "runs": [
+    {
+      "run": 1,
+      "outcome": "Failed",
+      "duration": "00:00:10.6703569",
+      "trxSha256": "dbba46db99aabc3214345215cefb3e921e96195613939a53a79e6012123eb573"
+    },
+    {
+      "run": 2,
+      "outcome": "Failed",
+      "duration": "00:00:13.0936253",
+      "trxSha256": "b18891c5f014592348cb39192e8c88043057da52924082f17cd6114a31f63eae"
+    },
+    {
+      "run": 3,
+      "outcome": "Passed",
+      "duration": "00:00:16.9251563",
+      "trxSha256": "9a9c9a8e8d7f8af67e89daedfd2339ff38e1c0e80a4b102fc4b32c00c9f42176"
+    },
+    {
+      "run": 4,
+      "outcome": "Passed",
+      "duration": "00:00:17.2017526",
+      "trxSha256": "281058b888a1004356a98d2c70625ab2f720a18eb11303c695a42caf41232b0f"
+    }
+  ],
+  "notes": [
+    "First run found automation Toggle changed IsChecked without Click: product binding corrected to Checked/Unchecked.",
+    "Second run reached real matte and apply; UIA Undo async dispatch lacked wait. Assert retained; wait added.",
+    "Third passed full workflow; fourth additionally verified locked-node mutation/preview refusal."
+  ]
+}
