@@ -1,0 +1,123 @@
+{
+  "sourceCommit": "a654bd2dc92e1511fa240e637e28bd9072e9f884",
+  "status": "FAIL",
+  "testSha": "c92bf6cae253ac967ea55193f3334aae6f420acff1c0ae3a01d5a88b6527da04",
+  "sourceSha256": "5f1f9b5b7899d983042ca038e7718b4ef6bb9d0f54ce05c15b66bf86316c02dd",
+  "scope": "Two fresh isolated A550 graph-control runs; no project file was published. The synthetic TIFF detail method passed both times.",
+  "attempts": [
+    {
+      "trxSha256": "8e66d6328b682c4e2b26a05db342c6d3dea49fc375b60395500066827791d337",
+      "tests": [
+        {
+          "name": "LocalExposureHasDifferentBeforeAndAfterInPhotoPageTilesAfterReopening",
+          "outcome": "Passed"
+        },
+        {
+          "name": "PhotographerCanCreateParallelLinearGraphAndRecoverItFromLockedGroup",
+          "outcome": "Failed"
+        }
+      ],
+      "guard": {
+        "limitBytes": 2147483648,
+        "samples": 3960,
+        "stopped": false,
+        "reason": null,
+        "exitCode": 1,
+        "seconds": 45.60899999999674,
+        "privatePeakBytes": 1215111168,
+        "workingSetPeakBytes": 1237331968,
+        "observedOwnedProcesses": 6,
+        "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+      },
+      "originalUnchanged": true,
+      "sessionExists": false,
+      "lockExists": true,
+      "screenshots": {
+        "professional.png": "625c124c0d36195393e13ae4a003d2307ee46f38c85e046a50fbef49dd0a9bb3",
+        "simple.png": "a2b116533f75c4d9b97517d73c6a95458e3d894904a7cf5f6a72ecc9b63ffb85"
+      }
+    },
+    {
+      "trxSha256": "5be797039609b0b16fe84e938f7a8d52b45fd33b201cc9d64e33180ec5606315",
+      "tests": [
+        {
+          "name": "PhotographerCanCreateParallelLinearGraphAndRecoverItFromLockedGroup",
+          "outcome": "Failed"
+        },
+        {
+          "name": "LocalExposureHasDifferentBeforeAndAfterInPhotoPageTilesAfterReopening",
+          "outcome": "Passed"
+        }
+      ],
+      "guard": {
+        "limitBytes": 2147483648,
+        "samples": 4017,
+        "stopped": false,
+        "reason": null,
+        "exitCode": 1,
+        "seconds": 44.735000000015134,
+        "privatePeakBytes": 1216106496,
+        "workingSetPeakBytes": 1242038272,
+        "observedOwnedProcesses": 6,
+        "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+      },
+      "originalUnchanged": true,
+      "sessionExists": false,
+      "lockExists": true,
+      "screenshots": {
+        "professional.png": "625c124c0d36195393e13ae4a003d2307ee46f38c85e046a50fbef49dd0a9bb3",
+        "simple.png": "a2b116533f75c4d9b97517d73c6a95458e3d894904a7cf5f6a72ecc9b63ffb85"
+      }
+    }
+  ],
+  "diagnosis": {
+    "scope": "Separate same-source Release component probe, A550 ChooseTargetCommand to PV8 ROMM and SaveSessionAsync, no timeout substitution.",
+    "productionAssemblies": {
+      "RAWSelectionAssistant.Core.dll": "85e177962370d7af339514bf0c652b300157370fda17b6f546925a8adf24d4d4",
+      "KitaoPhotoSelector.dll": "8851c533d41b3851b34854989e546b9af5d0356ff5b6444db3dd277c894490ab",
+      "PixelTart.Modules.AssetLibrary.dll": "de23b20725edf91cc52887f8d54fce7e30cbac07f2d0a9b7c38174086dad907f"
+    },
+    "sourceUnchanged": true,
+    "shape": {
+      "target": "5f1f9b5b7899d983042ca038e7718b4ef6bb9d0f54ce05c15b66bf86316c02dd",
+      "versions": [
+        {
+          "source": "5F1F9B5B7899D983042CA038E7718B4EF6BB9D0F54CE05C15B66BF86316C02DD",
+          "IsMain": false,
+          "IsOriginal": true
+        },
+        {
+          "source": "5F1F9B5B7899D983042CA038E7718B4EF6BB9D0F54CE05C15B66BF86316C02DD",
+          "IsMain": true,
+          "IsOriginal": false
+        },
+        {
+          "source": "5f1f9b5b7899d983042ca038e7718b4ef6bb9d0f54ce05c15b66bf86316c02dd",
+          "IsMain": false,
+          "IsOriginal": false
+        },
+        {
+          "source": "5f1f9b5b7899d983042ca038e7718b4ef6bb9d0f54ce05c15b66bf86316c02dd",
+          "IsMain": false,
+          "IsOriginal": false
+        }
+      ],
+      "sameCase": false,
+      "sameBytes": true
+    },
+    "error": "System.IO.InvalidDataException: 编辑版本身份无效。",
+    "method": "ColorStudioSessionDocument.Normalize",
+    "guard": {
+      "limitBytes": 2147483648,
+      "samples": 204,
+      "stopped": false,
+      "reason": null,
+      "exitCode": 1,
+      "seconds": 12.984000000025844,
+      "privatePeakBytes": 1070862336,
+      "workingSetPeakBytes": 1094684672,
+      "observedOwnedProcesses": 1,
+      "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+    }
+  }
+}

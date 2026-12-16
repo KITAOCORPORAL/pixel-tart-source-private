@@ -182,7 +182,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel
                 if (!hashAll && !RawMatchTiff16ProductPipeline.IsRaw(file)) continue;
                 await using var stream = new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.Read,
                     1024 * 1024, FileOptions.Asynchronous | FileOptions.SequentialScan);
-                results.Add(file, Convert.ToHexString(await System.Security.Cryptography.SHA256.HashDataAsync(stream, token)));
+                results.Add(file, Convert.ToHexStringLower(await System.Security.Cryptography.SHA256.HashDataAsync(stream, token)));
             }
             return results;
         }, token);

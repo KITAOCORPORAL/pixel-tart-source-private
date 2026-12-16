@@ -131,7 +131,12 @@ public sealed partial class ReferenceColorWorkspaceViewModel
         var master=prepared.Master;var definition=prepared.Definition;var image=prepared.Image;var before=prepared.Before;
         token.ThrowIfCancellationRequested();
         if(_disposed||revision!=Volatile.Read(ref _activationRevision)||prepared.Revision!=revision||prepared.TargetId!=target.Id||target.RawDefinition!=definition)throw new OperationCanceledException(token);
-        target.RawInput=master.Contract;target.PixelWidth=master.Image.Width;target.PixelHeight=master.Image.Height;target.SourceHash=master.Contract.SourceSha256.ToLowerInvariant();
+        // Old snapshots and confirmed variants retain the exact digest text. A preview must
+        // verify the bytes without rewriting just one side of that persisted identity.
+        if (!string.Equals(target.SourceHash ?? target.ObservedSourceHash, master.Contract.SourceSha256, StringComparison.OrdinalIgnoreCase))
+            throw new IOException("RAW 预览来源已改变，未替换已有版本。");
+        target.SourceHash ??= master.Contract.SourceSha256.ToLowerInvariant();
+        target.RawInput=master.Contract;target.PixelWidth=master.Image.Width;target.PixelHeight=master.Image.Height;
         var sourceDimensions=ProfessionalRawPipeline.OrientedSize(master);var paperDimensions=ProfessionalRawPipeline.OutputSize(master,definition);
         InstantDimensions=$"原尺寸 {sourceDimensions.Width} × {sourceDimensions.Height} · 相纸 {paperDimensions.Width} × {paperDimensions.Height}";OnPropertyChanged(nameof(InstantDimensions));
         QueueMetadata(()=>HydrateAssetMetadataAsync(target));await FlushMetadataAsync();

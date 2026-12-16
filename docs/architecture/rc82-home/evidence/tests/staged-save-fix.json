@@ -1,0 +1,166 @@
+{
+  "baseSource": "a654bd2dc92e1511fa240e637e28bd9072e9f884",
+  "scope": "Private archive of fourth source plus these five changes. First auxiliary run failed import path string comparison before saving, repeated with absolute native path. Subsequent 2/2, 5/5, 6/6 preserved. Candidate checks recorded separately.",
+  "sourceLfSha256": {
+    "src/RAWSelectionAssistant/ViewModels/ReferenceColorWorkspaceViewModel.Session.cs": "a3a2c739564924c8d525b620fe96e4554775c09c591a8c09ef331a5184872009",
+    "src/RAWSelectionAssistant/ViewModels/ReferenceColorWorkspaceViewModel.R53.cs": "d4532d115699cd5a155bf93fb9096658401e5d7f7908eb4e76b321831fca87e4",
+    "src/RAWSelectionAssistant/ViewModels/ReferenceColorWorkspaceViewModel.ProjectPhotos.cs": "a935cb2a6d9882c18037060aefcb73308883e30e63bd04f49caa48bdb5d71623",
+    "src/RAWSelectionAssistant/ViewModels/ReferenceColorWorkspaceViewModel.ProfessionalRaw.cs": "a73e2fb651761e52d62ac6c8fedc6cc4780777aa13da8e962d96c19dcd823f96",
+    "tests/RAWSelectionAssistant.WpfTests/Rc82StagedRawSaveTests.cs": "02451661711df019e7672ad01ffc9e85227eb7d25903c5e6aabeaa217548a9c1"
+  },
+  "attempts": [
+    {
+      "trxSha256": "3d1313b5a08e7e8b911baae6f61620bcfac2a89a175f022b293756f2c323d114",
+      "tests": [
+        {
+          "name": "LocalExposureHasDifferentBeforeAndAfterInPhotoPageTilesAfterReopening",
+          "outcome": "Passed"
+        },
+        {
+          "name": "PhotographerCanCreateParallelLinearGraphAndRecoverItFromLockedGroup",
+          "outcome": "Failed"
+        }
+      ],
+      "guard": {
+        "limitBytes": 2147483648,
+        "samples": 3184,
+        "stopped": false,
+        "reason": null,
+        "exitCode": 1,
+        "seconds": 33.01600000000326,
+        "privatePeakBytes": 454111232,
+        "workingSetPeakBytes": 526524416,
+        "observedOwnedProcesses": 6,
+        "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+      },
+      "originalUnchanged": true,
+      "sessionExists": false,
+      "lockExists": false,
+      "screenshots": {}
+    },
+    {
+      "trxSha256": "974742a0928e9d7c61ddd21edbfacfafbfc339f100b1609eb9445330991bea8a",
+      "tests": [
+        {
+          "name": "PhotographerCanCreateParallelLinearGraphAndRecoverItFromLockedGroup",
+          "outcome": "Passed"
+        },
+        {
+          "name": "LocalExposureHasDifferentBeforeAndAfterInPhotoPageTilesAfterReopening",
+          "outcome": "Passed"
+        }
+      ],
+      "guard": {
+        "limitBytes": 2147483648,
+        "samples": 2166,
+        "stopped": false,
+        "reason": null,
+        "exitCode": 0,
+        "seconds": 22.812999999994645,
+        "privatePeakBytes": 1460174848,
+        "workingSetPeakBytes": 1486663680,
+        "observedOwnedProcesses": 6,
+        "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+      },
+      "originalUnchanged": true,
+      "sessionExists": true,
+      "lockExists": true,
+      "screenshots": {
+        "professional.png": "625c124c0d36195393e13ae4a003d2307ee46f38c85e046a50fbef49dd0a9bb3",
+        "simple.png": "a2b116533f75c4d9b97517d73c6a95458e3d894904a7cf5f6a72ecc9b63ffb85"
+      }
+    },
+    {
+      "trxSha256": "8ce331032b0d2532774986e1a4dea21c5a6a8ddc39d00b22c6d6b0e65254c808",
+      "tests": [
+        {
+          "name": "PhotographerCanCreateParallelLinearGraphAndRecoverItFromLockedGroup",
+          "outcome": "Passed"
+        },
+        {
+          "name": "LocalExposureHasDifferentBeforeAndAfterInPhotoPageTilesAfterReopening",
+          "outcome": "Passed"
+        },
+        {
+          "name": "StagedRawPv6FrozenInputAndVariantsMustSurviveSaveAndReopen",
+          "outcome": "Passed"
+        },
+        {
+          "name": "LegacyUppercaseSessionKeepsFrozenCustomerSnapshotAndRejectsDifferentDecoderSource",
+          "outcome": "Passed"
+        },
+        {
+          "name": "StagedRawImportPv8MustSaveAndReopenEveryExactVariantIdentity",
+          "outcome": "Passed"
+        }
+      ],
+      "guard": {
+        "limitBytes": 2147483648,
+        "samples": 2540,
+        "stopped": false,
+        "reason": null,
+        "exitCode": 0,
+        "seconds": 26.453000000008615,
+        "privatePeakBytes": 1483653120,
+        "workingSetPeakBytes": 1537269760,
+        "observedOwnedProcesses": 6,
+        "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+      },
+      "originalUnchanged": true,
+      "sessionExists": true,
+      "lockExists": true,
+      "screenshots": {
+        "professional.png": "625c124c0d36195393e13ae4a003d2307ee46f38c85e046a50fbef49dd0a9bb3",
+        "simple.png": "a2b116533f75c4d9b97517d73c6a95458e3d894904a7cf5f6a72ecc9b63ffb85"
+      }
+    },
+    {
+      "trxSha256": "5d0863c7459f7e8d24b3070583b4e0a3c1b11de295f09c669b93b678887540f2",
+      "tests": [
+        {
+          "name": "StagedRawImportPv8MustSaveAndReopenEveryExactVariantIdentity",
+          "outcome": "Passed"
+        },
+        {
+          "name": "PhotographerCanCreateParallelLinearGraphAndRecoverItFromLockedGroup",
+          "outcome": "Passed"
+        },
+        {
+          "name": "StagedRawPv6FrozenInputAndVariantsMustSurviveSaveAndReopen",
+          "outcome": "Passed"
+        },
+        {
+          "name": "LocalExposureHasDifferentBeforeAndAfterInPhotoPageTilesAfterReopening",
+          "outcome": "Passed"
+        },
+        {
+          "name": "LegacyUppercaseSessionKeepsFrozenCustomerSnapshotAndRejectsDifferentDecoderSource",
+          "outcome": "Passed"
+        },
+        {
+          "name": "RejectedVersionIdentityReportsSaveFailureAndLeavesPreviousSessionIntact",
+          "outcome": "Passed"
+        }
+      ],
+      "guard": {
+        "limitBytes": 2147483648,
+        "samples": 2587,
+        "stopped": false,
+        "reason": null,
+        "exitCode": 0,
+        "seconds": 27.187000000005355,
+        "privatePeakBytes": 1463099392,
+        "workingSetPeakBytes": 1497026560,
+        "observedOwnedProcesses": 6,
+        "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+      },
+      "originalUnchanged": true,
+      "sessionExists": true,
+      "lockExists": true,
+      "screenshots": {
+        "professional.png": "625c124c0d36195393e13ae4a003d2307ee46f38c85e046a50fbef49dd0a9bb3",
+        "simple.png": "a2b116533f75c4d9b97517d73c6a95458e3d894904a7cf5f6a72ecc9b63ffb85"
+      }
+    }
+  ]
+}

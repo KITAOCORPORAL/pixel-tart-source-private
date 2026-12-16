@@ -43,7 +43,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel
             if(_r53Autosaving||IsLoading||IsExporting||IsInstantGenerating)return;_r53Autosave.Stop();
             if(SessionPath is null)return;_r53Autosaving=true;R53SaveStatus="正在保存…";OnPropertyChanged(nameof(R53SaveStatus));
             try{await SaveSessionAsync(SessionPath);}
-            catch(Exception e)when(e is IOException or UnauthorizedAccessException or InvalidDataException or InvalidOperationException){System.Diagnostics.Trace.TraceError("R53 autosave: "+e);R53SaveStatus="保存失败 · 点击保存重试";}
+            catch(Exception e)when(IsSessionFailure(e)){System.Diagnostics.Trace.TraceError("R53 autosave: "+e);R53SaveStatus="保存失败 · 点击保存重试";}
             finally{_r53Autosaving=false;OnPropertyChanged(nameof(R53SaveStatus));}
         };
         Editor.PropertyChanged+=(_,e)=>{if(!IsLoading&&!_applyingActiveSnapshot&&e.PropertyName is nameof(Editor.AdjustmentStack) or nameof(Editor.SelectedLook) or nameof(Editor.FilmSettings))ScheduleR53Autosave();};
@@ -87,7 +87,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel
             if (_r53SavedRevision != _r53EditRevision) return false;
             return true;
         }
-        catch (Exception error) when (error is IOException or UnauthorizedAccessException or ArgumentException or System.Text.Json.JsonException or InvalidOperationException)
+        catch (Exception error) when (IsSessionFailure(error))
         {
             System.Diagnostics.Trace.TraceError("R53 close save: " + error);
             R53SaveStatus = "保存失败 · 窗口保持打开，请重试保存";

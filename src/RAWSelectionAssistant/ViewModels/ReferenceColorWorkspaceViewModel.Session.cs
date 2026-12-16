@@ -33,14 +33,20 @@ public sealed partial class ReferenceColorWorkspaceViewModel
                     _sessionFingerprints[full]=await ColorStudioSessionStore.FingerprintAsync(full);
                 }
                 await SaveSessionAsync(full);
-            } catch (Exception error) when (error is IOException or UnauthorizedAccessException or ArgumentException or System.Text.Json.JsonException or InvalidOperationException) { StatusText = StudioLocalizationService.Current.Format("SessionSaveFailed", error.Message); }
+            }
+            catch (Exception error) when (IsSessionFailure(error))
+            {
+                StatusText = StudioLocalizationService.Current.Format("SessionSaveFailed", error.Message);
+                R53SaveStatus = "保存失败 · 点击保存重试";
+                OnPropertyChanged(nameof(R53SaveStatus));
+            }
         }, _ => Targets.Count > 0 && !IsLoading && !IsExporting);
         OpenSessionCommand = new AsyncRelayCommand(async _ =>
         {
             var path = _dialogs.ChooseFiles(StudioLocalizationService.Current["SessionOpenTitle"], StudioLocalizationService.Current["SessionFilter"] + "|*.ptstudio.json|JSON|*.json", false).FirstOrDefault();
             if (path is null) return;
             if (Targets.Count > 0 && !_dialogs.Confirm(StudioLocalizationService.Current["SessionReplace"], StudioLocalizationService.Current["SessionOpenTitle"])) return;
-            try { await LoadSessionAsync(path); } catch (Exception error) when (error is IOException or UnauthorizedAccessException or ArgumentException or System.Text.Json.JsonException or InvalidOperationException) { StatusText = StudioLocalizationService.Current.Format("SessionOpenFailed", error.Message); }
+            try { await LoadSessionAsync(path); } catch (Exception error) when (IsSessionFailure(error)) { StatusText = StudioLocalizationService.Current.Format("SessionOpenFailed", error.Message); }
         }, _ => !IsLoading && !IsExporting);
     }
     public Guid? ConfirmedCustomerAlbumId { get; private set; }
@@ -56,6 +62,9 @@ public sealed partial class ReferenceColorWorkspaceViewModel
         ExportCustomerSelectionCommand.RaiseCanExecuteChanged();
         RetryFailedExportCommand.RaiseCanExecuteChanged();
     }
+
+    private static bool IsSessionFailure(Exception error) => error is IOException or InvalidDataException or
+        UnauthorizedAccessException or ArgumentException or System.Text.Json.JsonException or InvalidOperationException or NotSupportedException;
 
     private readonly SemaphoreSlim _projectSaveGate=new(1,1);
     public async Task SaveSessionAsync(string path,CancellationToken token=default)
