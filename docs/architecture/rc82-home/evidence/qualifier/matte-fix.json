@@ -1,0 +1,50 @@
+{
+  "status": "PASS",
+  "scope": "Development source after first frozen candidate; ordinary Release WPF actual controls on private non-input desktop, not second packaged EXE acceptance",
+  "sourceBase": "8bc42f8587f52e8362aedb66e17e015678868252",
+  "files": {
+    "src/RAWSelectionAssistant/ViewModels/ReferenceColorWorkspaceViewModel.LinearQualifier.cs": "177c92614424afc804286c54e51fe214f9f946154704f3d368569a7d83948fec",
+    "src/RAWSelectionAssistant/Views/PhotoGradePageView.LinearQualifier.cs": "d68fc52d447b6b01571126973b8ea2e15e9ee48d4ab9de80a7413541183c6f1b",
+    "tests/RAWSelectionAssistant.WpfTests/Rc82LinearQualifierTests.cs": "c8f836b3af61fcc7adf111a25f6213ab252b79af5d34785107179a005b1dde15"
+  },
+  "testAssemblySha256": "4bb24adc90884103179e72d2ded43b6620b9b73fcb500c9562da01a0dfec7a7a",
+  "trxSha256": "5cc898fda7f674c1ed32fd01be28ea4f15ed616abd12997a1068fad60fc4d1b2",
+  "tests": [
+    {
+      "name": "BypassedZeroStrengthAndDetachedNodesExplainUnavailableWithoutBlackMatteOrRecipeMutation",
+      "outcome": "Passed",
+      "duration": "00:00:05.8826700"
+    },
+    {
+      "name": "ActualQualifierDialogDrawsNodeMatteAppliesOnceAndPreservesLockedAndReloadedRecipe",
+      "outcome": "Passed",
+      "duration": "00:00:16.0049206"
+    }
+  ],
+  "guard": {
+    "limitBytes": 2147483648,
+    "samples": 2616,
+    "stopped": false,
+    "reason": null,
+    "exitCode": 0,
+    "seconds": 23.48499999998603,
+    "privatePeakBytes": 1633157120,
+    "workingSetPeakBytes": 1545904128,
+    "observedOwnedProcesses": 7,
+    "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+  },
+  "cases": [
+    "GroupEnabled=false",
+    "GroupAmount=0",
+    "Disconnected output route"
+  ],
+  "assertions": [
+    "VM returns null rather than black bitmap",
+    "Actual dialog displays reason and no matte Source",
+    "Recipe JSON before/after cancel unchanged",
+    "CPU Region before/after each case float exact",
+    "Restored route yields actual matte"
+  ],
+  "historicalCoreTestsUnmodified": true,
+  "nearBlack": "Known V1 limitation retained, no assertion pins wrong result and no pixel formula change"
+}

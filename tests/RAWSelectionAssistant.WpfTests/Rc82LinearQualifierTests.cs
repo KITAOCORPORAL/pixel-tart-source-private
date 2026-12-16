@@ -54,6 +54,40 @@ public sealed class Rc82LinearQualifierTests
         }
         finally{window.Close();page.DataContext=null;}
     });
+    [TestMethod]
+    public Task BypassedZeroStrengthAndDetachedNodesExplainUnavailableWithoutBlackMatteOrRecipeMutation()=>RunSta(async()=>
+    {
+        EnsureTestApplication();
+        var photo=Environment.GetEnvironmentVariable("KITAO_RC82_QUALIFIER_INPUT")??Environment.GetEnvironmentVariable("KITAO_RC7_GRAPH_PHOTO")??throw new InvalidOperationException("Authorized RAW required");
+        using var vm=new ReferenceColorWorkspaceViewModel(new Rc7LinearDetailTestsDialogs());
+        Assert.IsTrue(await vm.LoadTargetAsync(photo),vm.StatusText);Assert.IsTrue(await vm.CreateLinearGraphVariantAsync(LinearGraphV8.SRgb),vm.StatusText);
+        var selected=vm.Editor.SelectedAdjustmentNode!;var original=vm.Editor.GraphView;
+        var page=new PhotoGradePageView{DataContext=vm};var window=new Window{Content=page,Width=1550,Height=980,ShowActivated=false,ShowInTaskbar=false};window.Show();
+        try
+        {
+            await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);Press((Button)page.FindName("R53ProMode"));await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+            foreach(var (route,reason) in new[]{(original with{GroupEnabled=false},"整体旁路"),(original with{GroupAmount=0},"强度为 0"),(original with{Edges=original.Edges.Where(e=>e.To!=StudioNodeGraph.Output).ToArray()},"尚未完整接入输出")})
+            {
+                Assert.IsTrue(vm.Editor.CommitGraph(route),vm.Editor.StatusText);vm.Editor.SelectedAdjustmentNode=vm.Editor.AdjustmentNodes.Single(n=>n.Id==selected.Id);
+                var before=JsonSerializer.Serialize(vm.Editor.AdjustmentStack);var definition=vm.ActiveTarget!.RawDefinition!;var master=vm.ActiveTarget.LinearRawMaster!;
+                using var pixels=DocumentWorkingRendererV2.Region(master,definition,0,0,2,2,default);var reference=pixels.Rgb32.ToArray();
+                StringAssert.Contains(vm.LinearQualifierUnavailableReason(selected.Id),reason);
+                Assert.IsNull(await vm.PreviewLinearQualifierAsync(selected.Id,selected.NumericParameters,default),"Unavailable input must not become a black matte");
+                Assert.AreEqual(before,JsonSerializer.Serialize(vm.Editor.AdjustmentStack));
+                var range=Find<Button>(page).Single(b=>Equals(b.Content,"范围")&&b.IsVisible);
+                _=Dispatcher.CurrentDispatcher.BeginInvoke(()=>Press(range));await Wait(()=>window.OwnedWindows.Cast<Window>().Any(w=>w.IsVisible));var dialog=window.OwnedWindows.Cast<Window>().Single(w=>w.IsVisible);
+                await Wait(()=>Find<TextBlock>(dialog).Single(x=>x.Name=="LinearQualifierStatus").Text.Contains(reason));
+                Assert.IsNull(Find<Image>(dialog).Single(x=>x.Name=="LinearQualifierMatte").Source);
+                Press(Find<Button>(dialog).Single(b=>Equals(b.Content,"取消")));await Wait(()=>!dialog.IsVisible);
+                Assert.AreEqual(before,JsonSerializer.Serialize(vm.Editor.AdjustmentStack));
+                using var again=DocumentWorkingRendererV2.Region(master,definition,0,0,2,2,default);CollectionAssert.AreEqual(reference,again.Rgb32.ToArray());
+            }
+            Assert.IsTrue(vm.Editor.CommitGraph(original),vm.Editor.StatusText);vm.Editor.SelectedAdjustmentNode=vm.Editor.AdjustmentNodes.Single(n=>n.Id==selected.Id);
+            Assert.AreEqual("",vm.LinearQualifierUnavailableReason(selected.Id));Assert.IsNotNull(await vm.PreviewLinearQualifierAsync(selected.Id,selected.NumericParameters,default));
+        }
+        finally{window.Close();page.DataContext=null;}
+    });
+
     sealed class Rc7LinearDetailTestsDialogs:RAWSelectionAssistant.Services.IDialogService
     {
         public IReadOnlyList<string> ChooseFiles(string t,string f,bool m)=>[];public string? ChooseFolder(string t,string? initialDirectory=null)=>null;public string? ChooseSaveFile(string t,string f,string e,string? suggestedFileName=null)=>null;public IReadOnlyList<string>? ManageQuickTools(IReadOnlyList<string> ids)=>ids;public void ShowInfo(string message){}public void ShowError(string message){}public bool Confirm(string message,string title)=>false;public RAWSelectionAssistant.Services.HelpAction ShowHelp()=>RAWSelectionAssistant.Services.HelpAction.None;public void ShowFeedback(){}public RAWSelectionAssistant.Core.Models.RawFileEntry? ChooseRawCandidate(IReadOnlyList<RAWSelectionAssistant.Core.Models.RawFileEntry> c)=>null;public bool ShowMediaDetails(RAWSelectionAssistant.Core.Models.MediaSelectionItem i,bool b)=>false;public void RevealFile(string path){}

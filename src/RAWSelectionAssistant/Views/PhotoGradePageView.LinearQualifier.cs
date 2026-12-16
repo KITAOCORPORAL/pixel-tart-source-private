@@ -12,7 +12,7 @@ public partial class PhotoGradePageView
         var original=editor.AdjustmentStack;var target=vm.ActiveTarget;var variant=target?.ActiveEditVersionId;
         var values=new Dictionary<string,double>{{"keyVersion",1}};
         var panel=new StackPanel{Margin=new(18)};var preview=new Image{Name="LinearQualifierMatte",Height=180,Stretch=Stretch.Uniform,Margin=new(0,8,0,8)};
-        var status=new TextBlock{Text="黑白图显示此节点输入的实际选区；白色为选中。",TextWrapping=TextWrapping.Wrap};
+        var status=new TextBlock{Name="LinearQualifierStatus",Text="黑白图显示此节点输入的实际选区；白色为选中。",TextWrapping=TextWrapping.Wrap};
         var dialog=new Window{Title="组合范围限定 · "+node.Name,Owner=Window.GetWindow(this),Content=new ScrollViewer{Content=panel,VerticalScrollBarVisibility=ScrollBarVisibility.Auto},Width=460,MaxHeight=850,SizeToContent=SizeToContent.Height,WindowStartupLocation=WindowStartupLocation.CenterOwner};
         CancellationTokenSource? active=null;long revision=0;
         async void Refresh()
@@ -22,7 +22,7 @@ public partial class PhotoGradePageView
             {
                 await Task.Delay(100,cancellation.Token);
                 var bitmap=await vm.PreviewLinearQualifierAsync(node.Id,new Dictionary<string,double>(values),cancellation.Token);
-                if(stamp==revision&&!cancellation.IsCancellationRequested&&dialog.IsVisible){preview.Source=bitmap;status.Text=bitmap is null?"当前节点或版本已变化；选区未显示。":"实际节点输入 · 384长边检查代理 · 白色选中，黑色不选中";}
+                if(stamp==revision&&!cancellation.IsCancellationRequested&&dialog.IsVisible){preview.Source=bitmap;status.Text=bitmap is null?(vm.LinearQualifierUnavailableReason(node.Id) is {Length:>0} reason?reason:"当前节点或版本已变化；选区未显示。"):"实际节点输入 · 384长边检查代理 · 白色选中，黑色不选中";}
             }
             catch(OperationCanceledException){}
             catch(Exception e)when(e is InvalidOperationException or ArgumentException or System.IO.IOException or NotSupportedException){if(stamp==revision)status.Text="选区暂未生成："+e.Message;}

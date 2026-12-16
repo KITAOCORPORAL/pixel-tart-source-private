@@ -5,10 +5,23 @@ using RAWSelectionAssistant.Core.Services.Projects;
 namespace RAWSelectionAssistant.ViewModels;
 public sealed partial class ReferenceColorWorkspaceViewModel
 {
+    /// <summary>Inspectability only. Does not enable a bypassed group, reconnect a draft, or change rendering.</summary>
+    public string LinearQualifierUnavailableReason(Guid nodeId)
+    {
+        var stack=Editor.AdjustmentStack;
+        if(!Editor.IsLinearGraph)return "当前不是 PV8 线性节点。";
+        var graph=stack.Graph??StudioNodeGraph.FromSerial(stack.Nodes);
+        if(!graph.GroupEnabled)return "专业组已整体旁路，选区检查暂不可用。启用专业组后可检查；当前配方保持不变。";
+        if(graph.GroupAmount==0)return "专业组强度为 0，选区检查暂不可用。提高组强度后可检查；当前配方保持不变。";
+        if(!graph.RoutedIds(stack.Nodes).Contains(nodeId))return "此节点尚未完整接入输出，选区检查暂不可用。请先连接节点；当前配方保持不变。";
+        return "";
+    }
+
     /// <summary>Read-only, bounded actual node-input matte. Never temporarily mutates a recipe to draw an overlay.</summary>
     public async Task<BitmapSource?> PreviewLinearQualifierAsync(Guid nodeId,IReadOnlyDictionary<string,double> parameters,CancellationToken token)
     {
         if(_disposed||Editor.ReadOnlyTarget||!Editor.IsLinearGraph||Editor.SelectedAdjustmentNode is not {IsLocked:false} node||node.Id!=nodeId||ActiveTarget?.LinearRawMaster is not {} master||ActiveTarget.RawDefinition is not {} definition)return null;
+        if(LinearQualifierUnavailableReason(nodeId).Length!=0)return null;
         var target=ActiveTarget;var variant=target.ActiveEditVersionId;var current=Editor.AdjustmentStack;
         var values=new Dictionary<string,double>(node.NumericParameters);foreach(var p in parameters)values[p.Key]=p.Value;
         var changed=node with{NumericParameters=values};if(!LinearGraphV8.Supported(changed))return null;
