@@ -74,7 +74,13 @@ public sealed record BatchCompressionItemResult(
     long BytesWritten,
     string? ErrorCode,
     string? ErrorMessage,
-    MediaTaskFailureDetail? Failure = null);
+    MediaTaskFailureDetail? Failure = null)
+{
+    // Absent on pre-RC83 checkpoints. Never infer the historical input from today's path.
+    public string? SourceSha256 { get; init; }
+    public long? SourceBytes { get; init; }
+    public string? PublishedSha256 { get; init; }
+}
 
 public sealed record BatchCompressionResult(
     Guid TaskId,

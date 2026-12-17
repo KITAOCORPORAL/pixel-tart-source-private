@@ -1,3 +1,4 @@
+using System.Security.Cryptography;
 using RAWSelectionAssistant.Core.Models;
 using RAWSelectionAssistant.Core.Services.FileOperations;
 
@@ -122,6 +123,17 @@ public sealed class BatchCompressionSafeService(
             if (!sourceInfo.Exists) throw new FileNotFoundException("The source image is unavailable.");
             var originalLength = sourceInfo.Length;
             var originalModified = sourceInfo.LastWriteTimeUtc;
+            await using var source = new FileStream(item.SourcePath, FileMode.Open, FileAccess.Read, FileShare.Read,
+                262144, FileOptions.Asynchronous | FileOptions.SequentialScan);
+            if (source.Length != originalLength) throw new IOException(ErrorCodeCatalog.SourceChanged);
+            // Legacy encoders reopen the name. Never certify their input as a bound stream.
+            string? sourceDigest = null;
+            if (encoder is IStreamBatchCompressionEncoder)
+            {
+                stage = MediaTaskStages.SourceVerification;
+                sourceDigest = Convert.ToHexStringLower(await SHA256.HashDataAsync(source, cancellationToken).ConfigureAwait(false));
+                source.Position = 0;
+            }
 
             stage = MediaTaskStages.TemporaryWrite;
             Directory.CreateDirectory(temporaryRoot);
@@ -129,7 +141,10 @@ public sealed class BatchCompressionSafeService(
                 262144, FileOptions.Asynchronous | FileOptions.SequentialScan | FileOptions.WriteThrough))
             {
                 stage = MediaTaskStages.ImageDecode;
-                await encoder.EncodeAsync(item.SourcePath, output, options, cancellationToken).ConfigureAwait(false);
+                if (encoder is IStreamBatchCompressionEncoder bound)
+                    await bound.EncodeAsync(source, output, options, cancellationToken).ConfigureAwait(false);
+                else
+                    await encoder.EncodeAsync(item.SourcePath, output, options, cancellationToken).ConfigureAwait(false);
                 stage = MediaTaskStages.TemporaryWrite;
                 await output.FlushAsync(cancellationToken).ConfigureAwait(false);
                 output.Flush(true);
@@ -146,6 +161,7 @@ public sealed class BatchCompressionSafeService(
             stage = MediaTaskStages.OutputVerification;
             var temporaryInfo = new FileInfo(temporaryPath);
             var temporaryHash = await verification.ComputeSha256Async(temporaryPath, cancellationToken).ConfigureAwait(false);
+            if (string.IsNullOrWhiteSpace(temporaryHash)) throw new InvalidDataException("压缩文件缺少内容校验结果。");
             var copyItem = new FileOperationItem(Guid.NewGuid(), item.Sequence, temporaryPath, item.DestinationPath,
                 FileOperationType.Copy, FileConflictPolicy.AutoNumber, temporaryInfo.Length,
                 temporaryInfo.LastWriteTimeUtc, temporaryHash);
@@ -176,7 +192,12 @@ public sealed class BatchCompressionSafeService(
             await encoder.VerifyDecodableAsync(ownedCopy.DestinationPath, CancellationToken.None).ConfigureAwait(false);
             var outputInfo = new FileInfo(ownedCopy.DestinationPath);
             return new(item.Sequence, BatchCompressionItemState.Completed, item.SourcePath,
-                ownedCopy.DestinationPath, outputInfo.Length, null, null);
+                ownedCopy.DestinationPath, outputInfo.Length, null, null)
+            {
+                SourceSha256 = sourceDigest,
+                SourceBytes = sourceDigest is null ? null : originalLength,
+                PublishedSha256 = temporaryHash.ToLowerInvariant()
+            };
         }
         catch (OperationCanceledException)
         {

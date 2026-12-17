@@ -9,6 +9,12 @@ public interface IBatchCompressionEncoder
     Task VerifyDecodableAsync(string imagePath, CancellationToken cancellationToken = default);
 }
 
+// The encoder consumes exactly the read lease whose bytes were fingerprinted.
+public interface IStreamBatchCompressionEncoder : IBatchCompressionEncoder
+{
+    Task EncodeAsync(Stream source, Stream destination, BatchCompressionOptions options, CancellationToken cancellationToken);
+}
+
 public interface IBatchCompressionService
 {
     Task<BatchCompressionResult> CompressAsync(

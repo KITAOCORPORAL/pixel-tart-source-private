@@ -5,8 +5,13 @@ using System.Text.Json;
 using RAWSelectionAssistant.Core.Utilities;
 namespace RAWSelectionAssistant.Core.Services.BatchCompression;
 
+public sealed record PhotographyDeliveryEntry(int Sequence, string EntryName, string? SourceSha256, long? SourceBytes,
+    string CompressedSha256, long CompressedBytes);
 public sealed record PhotographyDeliveryBatch(Guid Id,Guid? ProjectId,Guid CompressionTaskId,DateTimeOffset CreatedUtc,
-    string Directory,string ZipPath,string? MailDraftPath,int Count,long ZipBytes,string ZipSha256,string MailStatus);
+    string Directory,string ZipPath,string? MailDraftPath,int Count,long ZipBytes,string ZipSha256,string MailStatus)
+{
+    public IReadOnlyList<PhotographyDeliveryEntry> Entries { get; init; } = [];
+}
 public sealed class PhotographyDeliveryService(string? historyDirectory=null)
 {
     public const long MaximumDraftBytes=20L*1024*1024;
@@ -20,6 +25,7 @@ public sealed class PhotographyDeliveryService(string? historyDirectory=null)
         {
             foreach(var item in source.Files.OrderBy(x=>x.Sequence))
             {
+                item.ValidateSource();
                 RejectLinks(item.OutputPath);var f=new FileStream(item.OutputPath,FileMode.Open,FileAccess.Read,FileShare.Read,262144,FileOptions.Asynchronous|FileOptions.SequentialScan);inputs.Add(f);
                 if(f.Length!=item.Bytes || !string.Equals(Convert.ToHexString(await SHA256.HashDataAsync(f,token)),item.Sha256,StringComparison.OrdinalIgnoreCase))throw new InvalidDataException("压缩文件已变化，未打包其他文件。");f.Position=0;
             }
@@ -51,7 +57,11 @@ public sealed class PhotographyDeliveryService(string? historyDirectory=null)
                 while((n=await input.ReadAtLeastAsync(block,57,false,token))>0)await text.WriteLineAsync(Convert.ToBase64String(block,0,n));
                 await text.WriteAsync($"--{boundary}--\r\n");await text.FlushAsync(token);
             }
-            var result=new PhotographyDeliveryBatch(id,source.ProjectId,source.TaskId,DateTimeOffset.UtcNow,root,zip,status=="DraftOnly"?draft:null,ordered.Length,bytes,hash,status);
+            var result=new PhotographyDeliveryBatch(id,source.ProjectId,source.TaskId,DateTimeOffset.UtcNow,root,zip,status=="DraftOnly"?draft:null,ordered.Length,bytes,hash,status)
+            {
+                Entries = ordered.Select((file, i) => new PhotographyDeliveryEntry(file.Sequence, $"{i+1:0000}.jpg",
+                    file.SourceSha256, file.SourceBytes, file.Sha256, file.Bytes)).ToArray()
+            };
             var receipt=JsonSerializer.SerializeToUtf8Bytes(result,new JsonSerializerOptions{WriteIndented=true});await File.WriteAllBytesAsync(Path.Combine(root,"delivery.json"),receipt,token);
             var history=historyDirectory??Path.Combine(AppDataPaths.DataDirectory,"DeliveryBatches");Directory.CreateDirectory(history);
             await using(var f=new FileStream(Path.Combine(history,$"{id:N}.json"),FileMode.CreateNew,FileAccess.Write,FileShare.None)){await f.WriteAsync(receipt,token);f.Flush(true);}

@@ -40,6 +40,17 @@ public sealed class Rc8PhotographyDeliveryTests
             await ((RAWSelectionAssistant.Utilities.AsyncRelayCommand)vm.CreateDeliveryCommand).ExecuteAsync(null);
             var delivery=vm.LastDelivery;Assert.IsNotNull(delivery,vm.StatusText);Assert.AreEqual(project.Id,delivery.ProjectId);Assert.AreEqual(2,delivery.Count);Assert.AreEqual("DraftOnly",delivery.MailStatus);
             var receipt=await app.BatchCompressionCoordinator.GetOutputsAsync(delivery.CompressionTaskId);Assert.IsNotNull(receipt);Assert.HasCount(2,receipt.Files);
+            Assert.HasCount(2, delivery.Entries);
+            foreach (var file in receipt.Files)
+            {
+                var entry = delivery.Entries.Single(e => e.Sequence == file.Sequence);
+                Assert.IsTrue(file.HasBoundSource);
+                Assert.AreEqual(before[file.Sequence], file.SourceSha256);
+                Assert.AreEqual(new FileInfo(file.SourcePath).Length, file.SourceBytes);
+                Assert.AreEqual(file.SourceSha256, entry.SourceSha256);
+                Assert.AreEqual(file.Sha256, entry.CompressedSha256);
+                Assert.AreEqual($"{file.Sequence + 1:0000}.jpg", entry.EntryName);
+            }
             using(var zip=ZipFile.OpenRead(delivery.ZipPath))
             {
                 Assert.HasCount(2,zip.Entries);Assert.IsTrue(zip.Entries.All(e=>e.FullName.EndsWith(".jpg") && !e.FullName.Contains("FRAME") && !e.FullName.Contains("outsider")));

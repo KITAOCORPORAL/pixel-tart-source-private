@@ -5,16 +5,24 @@ using RAWSelectionAssistant.Core.Services.BatchCompression;
 
 namespace RAWSelectionAssistant.Services.BatchCompression;
 
-public sealed class WpfBatchCompressionEncoder : IBatchCompressionEncoder
+public sealed class WpfBatchCompressionEncoder : IStreamBatchCompressionEncoder
 {
-    public Task EncodeAsync(string sourcePath, Stream destination, BatchCompressionOptions options, CancellationToken cancellationToken = default)
+    public async Task EncodeAsync(string sourcePath, Stream destination, BatchCompressionOptions options, CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested();
         options.Validate();
         if (!BatchCompressionDefaults.SupportedExtensions.Contains(Path.GetExtension(sourcePath)))
             throw new InvalidDataException("Unsupported image format.");
 
-        var decoder = BitmapDecoder.Create(new Uri(Path.GetFullPath(sourcePath)),
+        await using var source = new FileStream(Path.GetFullPath(sourcePath), FileMode.Open, FileAccess.Read, FileShare.Read);
+        await EncodeAsync(source, destination, options, cancellationToken).ConfigureAwait(false);
+    }
+
+    public Task EncodeAsync(Stream source, Stream destination, BatchCompressionOptions options, CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        options.Validate();
+        var decoder = BitmapDecoder.Create(source,
             BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.OnLoad);
         var frame = decoder.Frames[0];
         var image = Resize(frame, options.LongestEdge);
