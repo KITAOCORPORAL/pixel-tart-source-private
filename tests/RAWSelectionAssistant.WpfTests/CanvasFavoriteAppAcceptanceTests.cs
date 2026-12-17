@@ -127,8 +127,9 @@ public sealed partial class CanvasFavoriteAppAcceptanceTests
         var content=(FrameworkElement)window.Content;content.UpdateLayout();var image=new RenderTargetBitmap((int)content.ActualWidth,(int)content.ActualHeight,96,96,PixelFormats.Pbgra32);image.Render(content);
         var encoder=new PngBitmapEncoder();encoder.Frames.Add(BitmapFrame.Create(image));using var stream=File.Create(Path.Combine(Root,filename));encoder.Save(stream);
     }
-    private static void Run(Func<MainWindow,MainViewModel,Task> action)
+    private static void Run(Func<MainWindow,MainViewModel,Task> action,[System.Runtime.CompilerServices.CallerMemberName]string method="")
     {
+        if(Rc83AppProcessFixture.RunIfParent<CanvasFavoriteAppAcceptanceTests>(method).GetAwaiter().GetResult())return;
         Exception? failure=null;var complete=false;var thread=new Thread(()=>
         {
             try

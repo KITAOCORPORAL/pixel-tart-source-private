@@ -7,7 +7,7 @@ using System.Xml.Linq;
 
 namespace RAWSelectionAssistant.WpfTests;
 
-// Only the new full-RAW cases use this boundary. Their complete original methods run
+// Full RAW and explicit complete-App cases use this boundary. Their original methods run
 // unchanged in one independent testhost each; the outer runner still guards descendants.
 internal static class Rc82RawProcessFixture
 {
@@ -22,7 +22,7 @@ internal static class Rc82RawProcessFixture
         if(!await RunIfParent<T>(method))await original();
     }
 
-    public static async Task<bool> RunIfParent<T>(string method)
+    public static async Task<bool> RunIfParent<T>(string method,string? sharedWorkspace=null,IReadOnlyDictionary<string,string>? outputs=null)
     {
         var identity=typeof(T).FullName+"."+method;
         if(Environment.GetEnvironmentVariable(ChildKey)==identity)return false;
@@ -41,9 +41,10 @@ internal static class Rc82RawProcessFixture
         if(string.IsNullOrEmpty(host))host=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),"dotnet","dotnet.exe");
         var start=new ProcessStartInfo(host){UseShellExecute=false,CreateNoWindow=true,WorkingDirectory=root,RedirectStandardOutput=true,RedirectStandardError=true};
         start.Environment[ChildKey]=identity;
-        start.Environment["PIXEL_TART_ISOLATED_RUNTIME_ROOT"]=Directory.CreateDirectory(Path.Combine(root,"runtime")).FullName;
+        start.Environment["PIXEL_TART_ISOLATED_RUNTIME_ROOT"]=Directory.CreateDirectory(Path.Combine(sharedWorkspace??root,"runtime")).FullName;
         start.Environment["TEMP"]=start.Environment["TMP"]=Directory.CreateDirectory(Path.Combine(root,"temp")).FullName;
-        start.Environment["LOCALAPPDATA"]=Directory.CreateDirectory(Path.Combine(root,"local")).FullName;
+        start.Environment["LOCALAPPDATA"]=Directory.CreateDirectory(Path.Combine(sharedWorkspace??root,"local")).FullName;
+        if(outputs is not null)foreach(var pair in outputs)start.Environment[pair.Key]=pair.Value;
         // All authorized input and explicit output variables are inherited, including
         // their existing missing-input behavior. No alternative RAW or CMS root is added.
         foreach(var argument in new[]{"vstest",typeof(T).Assembly.Location,"/TestCaseFilter:FullyQualifiedName="+identity,

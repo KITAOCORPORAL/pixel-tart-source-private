@@ -94,8 +94,9 @@ public sealed class CompanyCanvasWorkflowTests
         var target=(FrameworkElement)window.Content;target.UpdateLayout();var bitmap=new RenderTargetBitmap((int)target.ActualWidth,(int)target.ActualHeight,96,96,PixelFormats.Pbgra32);bitmap.Render(target);
         var encoder=new PngBitmapEncoder();encoder.Frames.Add(BitmapFrame.Create(bitmap));using var stream=File.Create(Path.Combine(Root,name));encoder.Save(stream);
     }
-    private static void RunHost(Func<MainWindow,MainViewModel,Task> action)
+    private static void RunHost(Func<MainWindow,MainViewModel,Task> action,[System.Runtime.CompilerServices.CallerMemberName]string method="")
     {
+        if(Rc83AppProcessFixture.RunIfParent<CompanyCanvasWorkflowTests>(method).GetAwaiter().GetResult())return;
         Exception? failure=null;var complete=false;var thread=new Thread(()=>
         {
             try

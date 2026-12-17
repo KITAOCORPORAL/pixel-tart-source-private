@@ -1,0 +1,173 @@
+{
+  "scope": "Original complete WPF App methods on owned isolated non-input desktop, process isolation and prerequisite fixture; no product assertion changes, not complete release acceptance",
+  "build": {
+    "log": "build08.log",
+    "errors": 0,
+    "warnings": 408,
+    "seconds": 7.37
+  },
+  "sources": [
+    {
+      "path": "tests/RAWSelectionAssistant.WpfTests/Rc82RawProcessFixture.cs",
+      "sha256": "9db0c8ff97aec0db6ca1a6878fb40187e2f40ad8cf676a5f70721e3f9d7851ec"
+    },
+    {
+      "path": "tests/RAWSelectionAssistant.WpfTests/Rc83AppProcessFixture.cs",
+      "sha256": "a97d17de2531db6534068f628294eceb07344d85e629b423e7fdb1693a5320e0"
+    },
+    {
+      "path": "tests/RAWSelectionAssistant.WpfTests/CanvasFavoriteAppAcceptanceTests.cs",
+      "sha256": "ec2e3fd576b73d407bac94de056ed435c8929a05317c14d2d21409952d2a579d"
+    },
+    {
+      "path": "tests/RAWSelectionAssistant.WpfTests/CompanyCanvasWorkflowTests.cs",
+      "sha256": "0b912a7dcbd5395d59cccf6080076b64d24012a5f4bc093479681f284e523cf1"
+    },
+    {
+      "path": "tests/RAWSelectionAssistant.WpfTests/PlanningCanvasHostedTests.cs",
+      "sha256": "f8c1c5ca1228c4b383d07cc3786dbde65d6fc9dc81c5194097d83aaf335f5e6c"
+    }
+  ],
+  "runs": [
+    {
+      "run": "app01",
+      "outer": [
+        {
+          "test": "CompleteHostActualCaptureButtonAndFreeCanvasLayout",
+          "outcome": "Passed",
+          "duration": "00:00:11.1565538"
+        },
+        {
+          "test": "Phase2RestartFilterFavoriteAddAndSave",
+          "outcome": "Passed",
+          "duration": "00:00:31.3770780"
+        }
+      ],
+      "children": [
+        {
+          "test": "Phase1FavoriteViaVisibleMaterialShelf",
+          "outcome": "Passed",
+          "duration": "00:00:11.5348015"
+        },
+        {
+          "test": "Phase2RestartFilterFavoriteAddAndSave",
+          "outcome": "Passed",
+          "duration": "00:00:16.7214027"
+        },
+        {
+          "test": "CompleteHostActualCaptureButtonAndFreeCanvasLayout",
+          "outcome": "Passed",
+          "duration": "00:00:09.7251984"
+        }
+      ],
+      "guard": {
+        "limitBytes": 2147483648,
+        "samples": 7206,
+        "stopped": false,
+        "reason": null,
+        "exitCode": 0,
+        "seconds": 44.23499999998603,
+        "privatePeakBytes": 810614784,
+        "workingSetPeakBytes": 424427520,
+        "observedOwnedProcesses": 21,
+        "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+      }
+    },
+    {
+      "run": "app02",
+      "outer": [
+        {
+          "test": "BusyLibraryReportsInlineAndPreservesCurrentCanvas",
+          "outcome": "Passed",
+          "duration": "00:00:15.3344137"
+        },
+        {
+          "test": "UsedPhase2RestartSwitchCanvasAndUnfavoriteKeepsUsage",
+          "outcome": "Passed",
+          "duration": "00:01:20.6778710"
+        },
+        {
+          "test": "ThirdCompleteAppReopenKeepsBothSnapshotIdentitiesAndLayerStates",
+          "outcome": "Passed",
+          "duration": "00:00:13.8317695"
+        },
+        {
+          "test": "Phase3ReopenProjectExportAlphaAndUnfavorite",
+          "outcome": "Failed",
+          "duration": "00:00:33.6058696",
+          "failure": "Original method failure retained: NativeExport UIA UiaCoreApi.CheckError InvalidOperationException during actual system Save dialog; no App duplicate-instance error"
+        },
+        {
+          "test": "Phase1FavoriteViaVisibleMaterialShelf",
+          "outcome": "Passed",
+          "duration": "00:00:10.5653041"
+        }
+      ],
+      "children": [
+        {
+          "test": "Phase1FavoriteViaVisibleMaterialShelf",
+          "outcome": "Passed",
+          "duration": "00:00:09.0311386"
+        },
+        {
+          "test": "Phase2RestartFilterFavoriteAddAndSave",
+          "outcome": "Passed",
+          "duration": "00:00:16.5544527"
+        },
+        {
+          "test": "Phase3ReopenProjectExportAlphaAndUnfavorite",
+          "outcome": "Failed",
+          "duration": "00:00:14.2069943",
+          "failure": "Original method failure retained: NativeExport UIA UiaCoreApi.CheckError InvalidOperationException during actual system Save dialog; no App duplicate-instance error"
+        },
+        {
+          "test": "UsedPhase1AddRemoveMultiplicityUndoRedoAndSave",
+          "outcome": "Passed",
+          "duration": "00:00:44.2716751"
+        },
+        {
+          "test": "UsedPhase2RestartSwitchCanvasAndUnfavoriteKeepsUsage",
+          "outcome": "Passed",
+          "duration": "00:00:32.9124554"
+        },
+        {
+          "test": "BusyLibraryReportsInlineAndPreservesCurrentCanvas",
+          "outcome": "Passed",
+          "duration": "00:00:04.0814125"
+        },
+        {
+          "test": "CompleteAppCreateMixedCanvasSaveAndInsertFixedSnapshot",
+          "outcome": "Passed",
+          "duration": "00:00:08.0589737"
+        },
+        {
+          "test": "IndependentCompleteAppReopenEditAndManuallyUpdateSnapshot",
+          "outcome": "Passed",
+          "duration": "00:00:06.4408412"
+        },
+        {
+          "test": "ThirdCompleteAppReopenKeepsBothSnapshotIdentitiesAndLayerStates",
+          "outcome": "Passed",
+          "duration": "00:00:04.2313336"
+        }
+      ],
+      "guard": {
+        "limitBytes": 2147483648,
+        "samples": 25522,
+        "stopped": false,
+        "reason": null,
+        "exitCode": 1,
+        "seconds": 155.78099999998813,
+        "privatePeakBytes": 828448768,
+        "workingSetPeakBytes": 497602560,
+        "observedOwnedProcesses": 51,
+        "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+      }
+    }
+  ],
+  "notRun": [
+    "Full 18-method run",
+    "Actual HTTP offline/publish/wrong-result/confirmed-result external service lifecycle"
+  ],
+  "notUpload": "Raw TRX full paths, private library/database, screenshots and links retained locally only"
+}
