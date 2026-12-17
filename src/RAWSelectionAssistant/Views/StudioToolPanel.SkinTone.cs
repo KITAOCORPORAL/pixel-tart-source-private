@@ -21,16 +21,21 @@ public sealed partial class StudioToolPanel
         System.Windows.Automation.AutomationProperties.SetAutomationId(sample,"SampleSkinToneTarget");
         // Explicit new-recipe opt-in; opening or viewing a legacy node never changes its version.
         sample.ContextMenu=new ContextMenu();
-        foreach(var (label,version) in new[]{("使用原版肤色算法",1d),("使用 V2 · 保留明暗细节",2d)})
+        foreach (var (label, version) in new[]
+        {
+            ("使用原版肤色算法", 1),
+            ("使用 V2.1 · 保护中性灰和细纹", SkinToneV2.BoundaryProtectedVersion),
+            ("使用早期 V2 · 兼容已有调整", 2)
+        })
         {
             var item=new MenuItem{Header=label};
-            sample.ContextMenu.Opened+=(_,_)=>item.IsEnabled=version!=2||_editor is {RawLocalEditing:false,LinearDocumentEditing:false,IsLinearGraph:false};
+            sample.ContextMenu.Opened+=(_,_)=>item.IsEnabled=version==1||_editor is {RawLocalEditing:false,LinearDocumentEditing:false,IsLinearGraph:false};
             System.Windows.Automation.AutomationProperties.SetAutomationId(item,"SkinAlgorithmV"+version);
             item.Click+=(_,_)=>
             {
                 if(_editor is not {ReadOnlyTarget:false,LinearDocumentEditing:false,IsLinearGraph:false,SelectedAdjustmentNode:{Type:ColorStudioNodeType.SkinTone,IsLocked:false}})return;
-                if(version==2&&_editor.RawLocalEditing)return;
-                _editor.SetToolParameter(new(ColorStudioNodeType.SkinTone,"肤色算法","skin_version","算法版本",1,2,1),version);
+                if(version!=1&&_editor.RawLocalEditing)return;
+                _editor.SetToolParameter(new(ColorStudioNodeType.SkinTone,"肤色算法","skin_version","算法版本",1,SkinToneV2.BoundaryProtectedVersion,1),version);
             };
             sample.ContextMenu.Items.Add(item);
         }
@@ -43,6 +48,7 @@ public sealed partial class StudioToolPanel
         bool selected=_editor?.SelectedAdjustmentNode?.Type==ColorStudioNodeType.SkinTone;
         double amount=selected?_editor!.SelectedAdjustmentNode!.NumericParameters.GetValueOrDefault("lightness_uniformity"):0;
         bool version2=selected&&SkinToneV2.Enabled(_editor!.SelectedAdjustmentNode!);
+        bool protectedEdges=version2&&_editor!.SelectedAdjustmentNode!.NumericParameters.GetValueOrDefault("skin_version")==SkinToneV2.BoundaryProtectedVersion;
         bool risk=selected&&!version2&&amount>=50;
         var language=StudioLocalizationService.Current.Language;
         bool english=language=="en-US";bool traditional=language=="zh-TW";
@@ -52,10 +58,12 @@ public sealed partial class StudioToolPanel
         if(english)warning=risk?"Lightness uniformity >=50 can flatten fine texture and amplify shadow/highlight noise. Use a local mask and inspect at 100%.":"Lightness uniformity also changes texture. Apply a local mask first.";
         if(traditional)warning=risk?"明度均勻≥50：可能壓低細紋並增強陰影/高光附近雜訊；先建立局部遮罩並在100%檢查。":"明度均勻也會改變明暗細節；建議先建立局部遮罩。";
         if(version2)warning=english?"Right-click to choose the original algorithm or V2. Existing recipes are never migrated automatically.":traditional?"右鍵選擇原版或 V2；舊配方不會自動遷移。":"右键选择原版或 V2；旧配方不会自动迁移。";
+        if (version2 && !protectedEdges)
+            warning=english?"Early V2 may affect adjacent grays. Right-click for V2.1.":traditional?"早期 V2 可能影響鄰近灰色，右鍵可選 V2.1。":"早期 V2 可能影响邻近灰色，右键可选 V2.1。";
         foreach(var button in _skinSampleButtons)
         {
-            button.Content=version2?"从照片取样肤色目标 · V2":risk?"从照片取样肤色目标  ⚠":"从照片取样肤色目标";
-            button.ToolTip=scope+"\n"+warning+(version2?"":english?" Right-click to explicitly select V2.":traditional?" 右鍵可明確選擇 V2。":" 右键可显式选择 V2。");
+            button.Content=protectedEdges?"从照片取样肤色目标 · V2.1":version2?"从照片取样肤色目标 · V2":risk?"从照片取样肤色目标  ⚠":"从照片取样肤色目标";
+            button.ToolTip=scope+"\n"+warning+(version2?"":english?" Right-click to explicitly select V2.1.":traditional?" 右鍵可明確選擇 V2.1。":" 右键可显式选择 V2.1。");
             System.Windows.Automation.AutomationProperties.SetName(button,"从照片取样肤色目标");
             System.Windows.Automation.AutomationProperties.SetHelpText(button,scope+" "+warning);
         }

@@ -5,17 +5,27 @@ namespace RAWSelectionAssistant.Core.Services.Projects;
 /// Independent local-regression implementation; never used for extended-linear PV8 input.</summary>
 public static class SkinToneV2
 {
+    // Distinct recipe version: older applications reject this code instead of silently
+    // interpreting a protected edge as a candidate-01/02 V2 selection.
+    public const int BoundaryProtectedVersion = 201;
     public static bool RequiresFullFrame(ColorAdjustmentStackNode node) => node.Type == ColorStudioNodeType.SkinTone && Enabled(node);
-    public static bool Enabled(ColorAdjustmentStackNode node) => node.NumericParameters.GetValueOrDefault("skin_version") == 2;
+    public static bool Enabled(ColorAdjustmentStackNode node) => node.NumericParameters.GetValueOrDefault("skin_version") is 2 or BoundaryProtectedVersion;
     public static void Validate(ColorAdjustmentStackNode node)
     {
-        if (node.NumericParameters.TryGetValue("skin_version", out var version) && version is not (1 or 2))
+        if (node.NumericParameters.TryGetValue("skin_version", out var version) && version is not (1 or 2 or BoundaryProtectedVersion))
             throw new ArgumentException("不支持的肤色算法版本；原配方保持。 ");
     }
     public static HighBitDepthImageBuffer Apply(HighBitDepthImageBuffer source, ColorAdjustmentStackNode node, CancellationToken token)
     {
         Validate(node);
         double P(string key) => ColorStudioToolCatalog.Value(node, key);
+        var protectedEdges = node.NumericParameters.GetValueOrDefault("skin_version") == BoundaryProtectedVersion;
+        var center = P("center_hue");
+        var hueWidth = P("hue_width");
+        var feather = P("feather");
+        var targetLightness = P("target_lightness");
+        var targetChroma = P("target_chroma");
+        var targetHue = P("target_hue");
         var width=source.Width;var height=source.Height;var count=checked(width*height);
         // L, low a/b, base, regression coefficient, one reusable separable scratch plane.
         // Reserve native-equivalent work too, rather than hide these arrays behind forced GC.
@@ -50,8 +60,8 @@ public static class SkinToneV2
             if((i&4095)==0)token.ThrowIfCancellationRequested();
             var hue=Math.Atan2(lowB[i],lowA[i])*180/Math.PI;
             var chroma=Math.Sqrt((double)lowA[i]*lowA[i]+(double)lowB[i]*lowB[i]);
-            var weight=Weight(hue,chroma,mean[i],P("center_hue"),P("hue_width"),P("feather"));
-            lowB[i]=(float)weight;mean[i]=(float)(weight*(P("target_lightness")-mean[i]));
+            var weight=Weight(hue,chroma,mean[i],center,hueWidth,feather);
+            lowB[i]=(float)weight;mean[i]=(float)(weight*(targetLightness-mean[i]));
         }
         Mean(mean,mean,scratch,width,height,smoothRadius,token);
         Mean(mean,mean,scratch,width,height,smoothRadius,token);
@@ -62,12 +72,22 @@ public static class SkinToneV2
             if((i&4095)==0)token.ThrowIfCancellationRequested();
             var lab=OklabColorSpace.FromSrgb(input[3*i],input[3*i+1],input[3*i+2]);
             var hue=Math.Atan2(lab.B,lab.A)*180/Math.PI;
-            var weight=Weight(hue,lab.Chroma,lab.L,P("center_hue"),P("hue_width"),P("feather"));
-            if((lowB[i]==0||lu==0)&&(weight==0||(hu==0&&cu==0)))
+            var weight=Weight(hue,lab.Chroma,lab.L,center,hueWidth,feather);
+            // The smoothed adjustment can reach a gray patch next to a selected hue.
+            // Preserve exact source samples there. Avoid a noisy per-pixel hue decision
+            // on weakly chromatic pixels, where hue is poorly conditioned.
+            double gate = lowB[i] > 0 ? 1 : 0;
+            if (protectedEdges)
+            {
+                var outside = Smooth(hueWidth, hueWidth + feather, Math.Abs(Wrap(hue - center)));
+                gate = Smooth(.0005, .008, lab.Chroma) * (1 - outside * Smooth(.10, .15, lab.Chroma))
+                    * Smooth(0, .1, lowB[i]);
+            }
+            if ((gate == 0 || lu == 0) && (weight == 0 || (hu == 0 && cu == 0)))
             {input.Slice(3*i,3).CopyTo(output.AsSpan(3*i,3));continue;}
-            var h=hue+Wrap(P("target_hue")-hue)*hu*weight;
-            var c=lab.Chroma+(P("target_chroma")-lab.Chroma)*cu*weight;
-            var l=lab.L+(lowB[i]>0?lu*mean[i]:0);
+            var h=hue+Wrap(targetHue-hue)*hu*weight;
+            var c=lab.Chroma+(targetChroma-lab.Chroma)*cu*weight;
+            var l=lab.L+(gate>0?lu*mean[i]*gate:0);
             var rgb=OklabColorSpace.ToSrgbGamutMappedFloat(new(l,Math.Cos(h*Math.PI/180)*c,Math.Sin(h*Math.PI/180)*c));
             output[3*i]=(float)rgb.R;output[3*i+1]=(float)rgb.G;output[3*i+2]=(float)rgb.B;
         }

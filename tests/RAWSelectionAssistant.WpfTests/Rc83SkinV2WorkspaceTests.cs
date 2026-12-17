@@ -14,7 +14,9 @@ namespace RAWSelectionAssistant.WpfTests;
 public sealed class Rc83SkinV2WorkspaceTests
 {
  static IEnumerable<T> Find<T>(DependencyObject o)where T:DependencyObject{if(o is T t)yield return t;for(int i=0;i<VisualTreeHelper.GetChildrenCount(o);i++)foreach(var c in Find<T>(VisualTreeHelper.GetChild(o,i)))yield return c;}
- [TestMethod] public Task VersionMenuKeepsLegacyUntilExplicitChoiceAndPersistsUndoReopenAndPngExport()=>RunSta(async()=>
+ [TestMethod] public Task VersionMenuKeepsLegacyUntilExplicitChoiceAndPersistsUndoReopenAndPngExport()=>ExerciseMenu(false);
+ [TestMethod] public Task ProtectedBoundarySurvivesUndoIndependentEditorReopenAndPngExport()=>ExerciseMenu(true);
+ private static Task ExerciseMenu(bool protect)=>RunSta(async()=>
  {
   EnsureTestApplication();var root=Path.Combine(Path.GetTempPath(),"rc83-skin-v2-"+Guid.NewGuid().ToString("N"));Directory.CreateDirectory(root);
   try{
@@ -25,6 +27,16 @@ public sealed class Rc83SkinV2WorkspaceTests
    var item=button.ContextMenu!.Items.OfType<MenuItem>().Single(m=>System.Windows.Automation.AutomationProperties.GetAutomationId(m)=="SkinAlgorithmV2");
    vm.Editor.SelectedNodeLocked=true;item.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));Assert.IsFalse(vm.Editor.SelectedAdjustmentNode!.NumericParameters.ContainsKey("skin_version"));vm.Editor.SelectedNodeLocked=false;
    item.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));Assert.AreEqual(2,vm.Editor.SelectedAdjustmentNode!.NumericParameters["skin_version"]);vm.Editor.UndoAdjustmentCommand.Execute(null);Assert.IsFalse(vm.Editor.SelectedAdjustmentNode!.NumericParameters.ContainsKey("skin_version"));vm.Editor.RedoAdjustmentCommand.Execute(null);Assert.AreEqual(2,vm.Editor.SelectedAdjustmentNode!.NumericParameters["skin_version"]);
+   if (protect)
+   {
+       var edge=button.ContextMenu.Items.OfType<MenuItem>().Single(m=>System.Windows.Automation.AutomationProperties.GetAutomationId(m)=="SkinAlgorithmV201");
+       edge.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+       Assert.AreEqual(201d,vm.Editor.SelectedAdjustmentNode!.NumericParameters["skin_version"]);
+       vm.Editor.UndoAdjustmentCommand.Execute(null);
+       Assert.AreEqual(2d,vm.Editor.SelectedAdjustmentNode!.NumericParameters["skin_version"]);
+       vm.Editor.RedoAdjustmentCommand.Execute(null);
+       Assert.AreEqual(201d,vm.Editor.SelectedAdjustmentNode!.NumericParameters["skin_version"]);
+   }
    vm.Editor.SetToolParameter(ColorStudioToolCatalog.GetParameters(ColorStudioNodeType.SkinTone).Single(p=>p.Key=="lightness_uniformity"),70);var recipe=JsonSerializer.Serialize(vm.Editor.AdjustmentStack);
    var session=Path.Combine(root,"skin.ptstudio.json");await vm.SaveSessionAsync(session);using var reopened=new ReferenceColorWorkspaceViewModel(new Dialogs(root));await reopened.LoadSessionAsync(session);Assert.AreEqual(recipe,JsonSerializer.Serialize(reopened.Editor.AdjustmentStack));
    byte[] Pixels(BitmapSource b){var f=new FormatConvertedBitmap(b,PixelFormats.Rgb24,null,0);var p=new byte[f.PixelWidth*f.PixelHeight*3];f.CopyPixels(p,f.PixelWidth*3,0);return p;}
