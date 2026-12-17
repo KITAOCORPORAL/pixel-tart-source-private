@@ -11,9 +11,12 @@ public static class AsyncThumbnail
     {
         public CancellationTokenSource Cancellation { get; } = new();
         public Task? Completion { get; set; }
+        public WeakReference<DependencyObject>[] Ancestors { get; init; } = [];
     }
 
     private static readonly System.Collections.Concurrent.ConcurrentDictionary<Image, RequestState> Requests = new();
+    // Publication ownership can end at Unloaded before a cancellation-ignoring provider retires.
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<RequestState, Image> InFlight = new();
     private static readonly IAssetThumbnailProvider DefaultProvider = WpfAssetThumbnailProvider.Shared;
     private static IAssetThumbnailProvider _provider = DefaultProvider;
     internal static void ReleaseProvider(IAssetThumbnailProvider provider) =>
@@ -50,6 +53,7 @@ public static class AsyncThumbnail
     private static void OnSourceChanged(DependencyObject target, DependencyPropertyChangedEventArgs args)
     {
         if (target is not Image image) return;
+        image.Loaded -= OnImageLoaded; image.Loaded += OnImageLoaded;
         image.Unloaded -= OnImageUnloaded; image.Unloaded += OnImageUnloaded;
         if (Requests.TryRemove(image, out var previous)) TryCancel(previous.Cancellation);
         image.Source = null;
@@ -57,7 +61,7 @@ public static class AsyncThumbnail
         var path = GetSourcePath(image);
         var contentHash = GetContentHash(image);
         if (string.IsNullOrWhiteSpace(path) && string.IsNullOrWhiteSpace(contentHash)) return;
-        var request = new RequestState();
+        var request = new RequestState { Ancestors = CaptureAncestors(image) };
         Requests[image] = request;
         var dispatcher = image.Dispatcher;
         string? requestedPath;
@@ -82,15 +86,16 @@ public static class AsyncThumbnail
         }
 
         var provider = GetScopedProvider(image) ?? Provider;
+        InFlight[request] = image;
         request.Completion = LoadAsync(image, dispatcher, requestedPath, width, GetAssetId(image), contentHash, provider, request);
     }
 
     public static async Task CancelAndDrainAsync(DependencyObject scope)
     {
         ArgumentNullException.ThrowIfNull(scope);
-        var requests = Requests
-            .Where(pair => IsWithinScope(pair.Key, scope))
-            .Select(pair => pair.Value)
+        var requests = InFlight
+            .Where(pair => IsWithinScope(pair.Value, scope) || pair.Key.Ancestors.Any(weak => weak.TryGetTarget(out var ancestor) && ReferenceEquals(ancestor,scope)))
+            .Select(pair => pair.Key)
             .Distinct()
             .ToArray();
         foreach (var request in requests) TryCancel(request.Cancellation);
@@ -100,6 +105,14 @@ public static class AsyncThumbnail
         catch (OperationCanceledException) { }
     }
 
+    private static WeakReference<DependencyObject>[] CaptureAncestors(DependencyObject candidate)
+    {
+        var parents = new List<WeakReference<DependencyObject>>();
+        for(DependencyObject? current=candidate;current is not null;current=LogicalTreeHelper.GetParent(current) ??
+            (current is System.Windows.Media.Visual or System.Windows.Media.Media3D.Visual3D ? System.Windows.Media.VisualTreeHelper.GetParent(current) : null))
+            parents.Add(new(current));
+        return parents.ToArray();
+    }
     private static bool IsWithinScope(DependencyObject candidate, DependencyObject scope)
     {
         if (candidate.Dispatcher != scope.Dispatcher) return false;
@@ -145,9 +158,16 @@ public static class AsyncThumbnail
             // no async-void/UI-thread exception is allowed to disappear silently.
             RecordFailure(image, "缩略图加载失败。", request);
         }
-        finally { RemoveRequest(image, request); request.Cancellation.Dispose(); }
+        finally { RemoveRequest(image, request); InFlight.TryRemove(request, out _); request.Cancellation.Dispose(); }
     }
 
+    private static void OnImageLoaded(object sender, RoutedEventArgs e)
+    {
+        // Virtualization may reuse the same Image without changing its binding values.
+        // A cancelled pending request must restart when it returns to the visual tree.
+        if(sender is Image image && image.Source is null && !Requests.ContainsKey(image))
+            OnSourceChanged(image, default);
+    }
     private static void OnImageUnloaded(object sender, RoutedEventArgs e)
     {
         if (sender is Image image && Requests.TryRemove(image, out var request)) TryCancel(request.Cancellation);

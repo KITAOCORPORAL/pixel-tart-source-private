@@ -1,0 +1,85 @@
+{
+  "status": "PASS",
+  "scope": "Production WPF attached behavior, isolated private desktop test host; no camera/large real gallery claims",
+  "results": [
+    {
+      "name": "SharedProviderInvalidatesWhenTheSourceFingerprintChanges",
+      "outcome": "Passed",
+      "duration": "00:00:00.0059808"
+    },
+    {
+      "name": "DuplicateMissDoesNotOccupyAnIndependentDecodeSlot",
+      "outcome": "Passed",
+      "duration": "00:00:00.0028711"
+    },
+    {
+      "name": "UnifiedPreviewCacheUsesBytesAndKeepsPurposeQualityDistinct",
+      "outcome": "Passed",
+      "duration": "00:00:00.0256860"
+    },
+    {
+      "name": "SharedProviderReturnsDistinctMissingAndOfflinePlaceholderStates",
+      "outcome": "Passed",
+      "duration": "00:00:00.0025164"
+    },
+    {
+      "name": "CancelAndDrainPreventsOldLibraryWritebackWhileNewLibraryThumbnailCompletes",
+      "outcome": "Passed",
+      "duration": "00:00:00.1648294"
+    },
+    {
+      "name": "ReleasingPreviousLibraryDoesNotResetTheActiveThumbnailProvider",
+      "outcome": "Passed",
+      "duration": "00:00:00.0072079"
+    },
+    {
+      "name": "ScopedProviderKeepsConcurrentLibraryRequestsIsolated",
+      "outcome": "Passed",
+      "duration": "00:00:00.2716831"
+    },
+    {
+      "name": "SharedProviderReturnsFrozenCachedThumbnailForSameFileVersion",
+      "outcome": "Passed",
+      "duration": "00:00:00.0797837"
+    },
+    {
+      "name": "GalleryMissesLimitNativeDecodesAndCancelDuplicateAndQueuedWaiters",
+      "outcome": "Passed",
+      "duration": "00:00:00.0184213"
+    },
+    {
+      "name": "DiskPreviewCacheSurvivesProviderRestartAndServesOfflineSource",
+      "outcome": "Passed",
+      "duration": "00:00:00.0274733"
+    },
+    {
+      "name": "UnloadedRequestMustDrainAndReloadWithoutBindingChangeAndCannotOverwriteNewFrame",
+      "outcome": "Passed",
+      "duration": "00:00:00.1587938"
+    }
+  ],
+  "total": 11,
+  "passed": 11,
+  "trxSha256": "9a46b14a0b13033f33b1d3d57788ee20e26e42f78ac37935bd5d4f9feb741ee6",
+  "guard": {
+    "limitBytes": 2147483648,
+    "samples": 175,
+    "stopped": false,
+    "reason": null,
+    "exitCode": 0,
+    "seconds": 3.1560000000172295,
+    "privatePeakBytes": 71761920,
+    "workingSetPeakBytes": 131260416,
+    "observedOwnedProcesses": 5,
+    "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+  },
+  "officialReference": {
+    "url": "https://learn.microsoft.com/en-us/dotnet/desktop/wpf/events/object-lifetime-events",
+    "sha256": "94aff234e53e4912665b54e6c4e85da7f45b65dd5e56f614525f1dc0e4c51aad"
+  },
+  "validation": "First full group 11/11; expanded detached-parent ownership assertion 11/11; no repeated measurements claimed as independent benchmark",
+  "sourceFiles": [
+    "src/PixelTart.Modules.AssetLibrary/AsyncThumbnail.cs",
+    "tests/RAWSelectionAssistant.WpfTests/Rc83ThumbnailLifecycleTests.cs"
+  ]
+}
