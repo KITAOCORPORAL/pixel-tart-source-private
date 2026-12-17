@@ -59,6 +59,7 @@ public partial class PhotoGradePageView
     private double R53RailWidth => Window.GetWindow(this) is MainWindow?0:40;
     private static bool IsR53Compact(double clientWidth) => clientWidth<1400;
 
+    private bool applyingParameterHierarchy;
     internal void ApplyR53Layout()
     {
         if(R53Resources is null)return;
@@ -96,7 +97,12 @@ public partial class PhotoGradePageView
         if(!r53FilmCollapsed&&model?.ActiveTarget?.VariantsExpanded==true)R53FilmRow.Height=GridLength.Auto;
         R53SimpleMode.Background=new SolidColorBrush(professional?Color.FromRgb(25,25,27):Color.FromRgb(48,68,62));R53ProMode.Background=new SolidColorBrush(professional?Color.FromRgb(48,68,62):Color.FromRgb(25,25,27));
         HistogramPanel.Visibility=EditModes.SelectedIndex==4?Visibility.Collapsed:Visibility.Visible;HistogramRow.Height=new GridLength(EditModes.SelectedIndex==4?0:98);
-        ApplyR53ParameterHierarchy(professional,film);ApplyViewingHostLayout();
+        // Layout selects the applicable tools. Only user changes persist the panel state.
+        var previous=applyingParameterHierarchy;
+        applyingParameterHierarchy=true;
+        try { ApplyR53ParameterHierarchy(professional,film); }
+        finally { applyingParameterHierarchy=previous; }
+        ApplyViewingHostLayout();
     }
     private void R53Simple(object s,RoutedEventArgs e){r53ParameterTab="基础";if(model is not null)model.R53Professional=false;EditModes.SelectedIndex=0;ApplyR53Layout();}
     private void R53Professional(object s,RoutedEventArgs e){if(model is not null)model.R53Professional=true;r53ParameterTab="曲线";EditModes.SelectedIndex=0;ApplyR53Layout();}

@@ -198,6 +198,35 @@ namespace RAWSelectionAssistant.WpfTests;
     });
 
     [TestMethod]
+    public Task InitialMeasureCannotPersistTheProvisionalCompactRailOrEraseUserChoice() => RunSta(async () =>
+    {
+        EnsureTestApplication();
+        using var vm = new ReferenceColorWorkspaceViewModel(new Dialogs(Path.GetTempPath()));
+        var view = new PhotoGradePageView { DataContext = vm };
+        Assert.IsNull(vm.Layout.Darkroom, "Attaching before measure must not save a collapsed panel.");
+        var owner = new Window { Width = 1550, Height = 920, Content = view, ShowActivated = false, ShowInTaskbar = false };
+        try
+        {
+            owner.Show();
+            await owner.Dispatcher.InvokeAsync(() => { }, DispatcherPriority.ContextIdle);
+            var panel = (FrameworkElement)view.FindName("RightPanel");
+            Assert.IsTrue(view.ActualWidth >= 1440);
+            Assert.IsTrue(panel.IsVisible);
+            Click(VisibleButton(view, b => Equals(b.ToolTip, "参数面板")));
+            owner.UpdateLayout();
+            Assert.IsFalse(panel.IsVisible);
+            Assert.IsFalse(vm.Layout.Darkroom!.Open);
+            vm.R53Professional = true;
+            owner.UpdateLayout();
+            Assert.IsFalse(panel.IsVisible, "Switching modes must respect an explicitly closed panel.");
+            vm.Layout = new ColorStudioLayout();
+            owner.UpdateLayout();
+            Assert.IsTrue(panel.IsVisible, "A new layout must not inherit the previous document's closed panel.");
+        }
+        finally { owner.Close(); view.DataContext = null; }
+    });
+
+    [TestMethod]
     public Task ParameterPanelUsesTheSameBreakpointForLayoutAndBothVisibleButtons() => RunSta(async () =>
     {
         EnsureTestApplication();

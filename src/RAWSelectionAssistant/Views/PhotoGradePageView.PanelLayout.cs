@@ -42,7 +42,9 @@ public partial class PhotoGradePageView
  }
  private void SavePanelLayout()
  {
-  if(restoringPanelLayout||model is null||EditModes is null||defaultSectionOrder.Count==0)return;
+  // Before the first arrange R53 uses a provisional compact width. Expander events
+  // during that pass must not become a saved request to hide the wide inspector.
+  if(restoringPanelLayout||applyingParameterHierarchy||ActualWidth<=0||model is null||EditModes is null||defaultSectionOrder.Count==0)return;
   RememberDockedWidth();
   var sections=PanelPanes().SelectMany(p=>(p.Content as StackPanel)?.Children.OfType<Expander>()??[]).ToArray();
   var layout=new DarkroomPanelLayout(panelWidth,RightPanel.Visibility==Visibility.Visible,EditModes.SelectedIndex,solo,
@@ -58,7 +60,12 @@ public partial class PhotoGradePageView
    solo=layout.Solo;
    // Reset the visibility before applying the stored width: a prior document must not leak its size.
    RightPanel.Visibility=Visibility.Collapsed;panelWidth=layout.Width;PanelColumn.Width=new GridLength(panelWidth);
-   if(model?.Layout.Darkroom is not null)
+   if(model?.Layout.Darkroom is null)
+   {
+    r53CompactPanelOpen=false;
+    r53WidePanelOpen=true;
+   }
+   else
    {
     if(IsR53Compact(R53PageWidth-R53RailWidth))r53CompactPanelOpen=layout.Open;
     else r53WidePanelOpen=layout.Open;
