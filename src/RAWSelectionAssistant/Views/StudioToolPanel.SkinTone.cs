@@ -24,10 +24,12 @@ public sealed partial class StudioToolPanel
         foreach(var (label,version) in new[]{("使用原版肤色算法",1d),("使用 V2 · 保留明暗细节",2d)})
         {
             var item=new MenuItem{Header=label};
+            sample.ContextMenu.Opened+=(_,_)=>item.IsEnabled=version!=2||_editor is {RawLocalEditing:false,LinearDocumentEditing:false,IsLinearGraph:false};
             System.Windows.Automation.AutomationProperties.SetAutomationId(item,"SkinAlgorithmV"+version);
             item.Click+=(_,_)=>
             {
                 if(_editor is not {ReadOnlyTarget:false,LinearDocumentEditing:false,IsLinearGraph:false,SelectedAdjustmentNode:{Type:ColorStudioNodeType.SkinTone,IsLocked:false}})return;
+                if(version==2&&_editor.RawLocalEditing)return;
                 _editor.SetToolParameter(new(ColorStudioNodeType.SkinTone,"肤色算法","skin_version","算法版本",1,2,1),version);
             };
             sample.ContextMenu.Items.Add(item);

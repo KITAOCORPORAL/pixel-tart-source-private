@@ -60,12 +60,15 @@ public sealed class ColorStudioRenderPipeline
 
     public static HighBitDepthImageBuffer ApplyPointEffect(HighBitDepthImageBuffer source,ColorAdjustmentStackNode node,CancellationToken token=default)
     {
+        if(SkinToneV2.RequiresFullFrame(node))throw new NotSupportedException("肤色 V2 是空间运算，不支持点算或分条入口。");
         if(ColorStudioToolCatalog.IsTool(node.Type))return ColorStudioToolProcessor.Apply(source,node,token);
         if(node.Type==ColorStudioNodeType.Preset)return new ColorStudioRenderPipeline().ApplyHighPrecision(source,node,null,null!,token,default,null);
         var stack=new ColorAdjustmentStack([node with{CompositeVersion=0,Opacity=1,Blend=StudioLayerBlend.Normal,LocalMask=null}],ProcessingVersion:2);return new ColorStudioRenderPipeline().Render(source,ColorStudioProcessingAnalysis.Create(new VisualPixelBuffer(1,1,new byte[3]),stack,null,token),null,stack,token,captureNodeDiagnostics:false).ProcessingPixels!;
     }
     private HighBitDepthImageBuffer ApplyHighPrecision(HighBitDepthImageBuffer source, ColorAdjustmentStackNode node, ReferenceLook? reference, AssetVisualAnalysisResult analysis, CancellationToken token, ReadOnlyMemory<byte> alpha,FilmTileCoordinates? tile)
     {
+        if (SkinToneV2.RequiresFullFrame(node) && tile is { } skinRegion && (skinRegion.Left != 0 || skinRegion.Top != 0 || skinRegion.FullWidth != source.Width || skinRegion.FullHeight != source.Height))
+            throw new NotSupportedException("肤色 V2 需要完整图像邻域；不能按局部区域或行条渲染。");
         if (ColorStudioToolCatalog.IsTool(node.Type)) return ColorStudioToolProcessor.Apply(source, node, token);
         if (node.Type == ColorStudioNodeType.Develop) return ColorStudioDevelop.Apply(source, node, token);
         var values = GraphPixelAllocation.Copy(source.Rgb32);

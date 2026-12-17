@@ -16,6 +16,7 @@ public static class NodeProxySafety
   var nodes=d.LocalEdits?.Stack is{} stack?StudioGraphRouting.Nodes(stack):[];
   foreach(var n in nodes.Where(n=>n.Enabled))
   {
+   if(SkinToneV2.RequiresFullFrame(n)){reason="肤色V2需要完整邻域，不使用点工具代理";return false;}
    if(n.Type is not(ColorStudioNodeType.BasicTone or ColorStudioNodeType.WhiteBalance or ColorStudioNodeType.Levels or ColorStudioNodeType.Curve or ColorStudioNodeType.ColorBalance or ColorStudioNodeType.SkinTone or ColorStudioNodeType.Preset or ColorStudioNodeType.GraphMix)){reason="空间或未准入工具";return false;}
    if(n.Type==ColorStudioNodeType.Curve&&n.NumericParameters.Any(p=>p.Key.Contains("_y")&&int.TryParse(p.Key[^1..],out var i)&&Math.Abs(p.Value-i/4d)>.15)){reason="强曲线";return false;}
    if(n.Type==ColorStudioNodeType.Levels&&n.NumericParameters.Any(p=>p.Key.EndsWith("black")&&p.Value>.05||p.Key.EndsWith("white")&&p.Value<.95||p.Key.EndsWith("gamma")&&Math.Abs(p.Value-1)>.2)){reason="强色阶";return false;}

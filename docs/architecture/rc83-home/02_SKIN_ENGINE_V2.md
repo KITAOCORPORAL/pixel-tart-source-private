@@ -35,3 +35,11 @@ CPU处理器已按skin_version=2分支接入，缺字段/1保留旧公式；未�
 [专项回归](evidence/skin/tests.json)：Core24/24、WPF7/7。未知版本拒绝、原版/零强度恒等、细纹RMS和有效均匀量、中性条、1像素边界、NaN/取消/资源持有；真实控件右键选择、锁保护、撤销重做、工作文件保存重开、PNG导出及原图字节保护。WPF私有非输入桌面guard561样本，exit0，私有峰228212736B、工作集296353792B。首Core23/24失败和首辅助启动未执行测试均保留，最终复测没有删断言。
 
 仍未验证：普通最终EXE实体鼠标、真实人像、全幅RAW及TIFF16/ICC一致性、halo/噪声专项、PV8肤色。V2是可选首批能力，不能据800代理称商拍画质全部完成。
+
+## 空间邻域边界审计补修
+
+初次接入漏查专业RAW分区与旧RAW分条准入，确实可能把V2按窄条重算并改变半径/邻域；此风险由审计发现并已修复，不能把前批800全图数值通过当作分块正确。V2现在明确RequiresFullFrame。ApplyPointEffect和带不完整FilmTileCoordinates的管线拒绝V2；BoundedLegacyRawRenderer将其标记FullImage，旧RAW冻结/导出沿全图回退；SpatialLegacyRawRenderer对V2无论请求tile大小都只执行一次整幅处理并保持既有蒙版/强度合成。6平面额外预算与全图输出受资源准入约束，不用强制GC。
+
+ProfessionalRawLocalEdits.Freeze在保存/重开/Region前拒绝包含V2的专业RAW配方，返回明确邻域未支持错误；正式右键V2入口在RawLocalEditing禁用，节点代理准入拒绝。旧版肤色依旧可用，不删除旧参数、不展平图、不静默降级。PV8及专业RAW局部/裁切/分条路径暂不支持V2；可用范围是普通编码sRGB完整帧，包括编码域二维图。HighPrecisionExportRows原本只接BasicTone/Preset，本次不扩展。RasterGeometry与RawLocal由其他任务处理，本批未动。
+
+[专项边界证据](evidence/skin/spatial-boundaries.json)：Core31/31，含四项新边界/编码图序列化重开、任意tile设置相同全图像素、旧版point/band/专业准入、原空间节点与肤色回归。WPF7/7重新通过，普通编码工作文件保存重开及PNG导出保持。Release构建0错误；首次新增变量名与已有region冲突导致编译失败已更正并保留本机日志。未据此宣称新专业RAW空间全幅导出成功；该路径明确拒绝以保护原件/旧版本。

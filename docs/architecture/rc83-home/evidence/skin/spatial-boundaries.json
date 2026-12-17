@@ -1,0 +1,233 @@
+{
+  "status": "PASS",
+  "groups": [
+    {
+      "group": "core",
+      "total": 31,
+      "passed": 31,
+      "trxSha256": "5d81cdefd27f00f1446ab8b4d88878795277a4de27c6da7f9215e54e28b8e61e",
+      "results": [
+        {
+          "name": "EncodedTwoDimensionalGraphSurvivesReopenAndNeverUsesPointEffectForSpatialSkin",
+          "outcome": "Passed",
+          "duration": "00:00:00.3736824"
+        },
+        {
+          "name": "LowFrequencyUniformityPreservesTextureAndNeutralAndRoundtripDefinition",
+          "outcome": "Passed",
+          "duration": "00:00:00.3165083"
+        },
+        {
+          "name": "NewSpatialSkinIsNeverAdmittedAsPointwiseProfessionalRegionOrHaloZeroBand",
+          "outcome": "Passed",
+          "duration": "00:00:00.1098798"
+        },
+        {
+          "name": "SkinUniformityProtectsGrayAndBlueAndMovesSampleTowardDeclaredTarget",
+          "outcome": "Passed",
+          "duration": "00:00:00.0239257"
+        },
+        {
+          "name": "BasicToneLargeFrameMatchesSerialStripsIncludingLastPartialBand",
+          "outcome": "Passed",
+          "duration": "00:00:00.0864482"
+        },
+        {
+          "name": "EverySpatialNodeMatchesFullFrameAtTileEdgesAndGlobalBoundary",
+          "outcome": "Passed",
+          "duration": "00:00:01.7864875"
+        },
+        {
+          "name": "QuantitativeToolFixtureRecordsColorAndToneChangesWithoutPretendingToBeRealPhotos",
+          "outcome": "Passed",
+          "duration": "00:00:00.0697446"
+        },
+        {
+          "name": "ProductRenderingCanAvoidRetainingLargePerNodeDiagnosticsWithoutChangingPixels",
+          "outcome": "Passed",
+          "duration": "00:00:00.0701595"
+        },
+        {
+          "name": "DetailsReduceNoiseWithoutErasingStepAndSharpenDifferentFromDenoise",
+          "outcome": "Passed",
+          "duration": "00:00:00.0552812"
+        },
+        {
+          "name": "OldEnumValuesAndLegacyDevelopMathematicsAreUnchanged",
+          "outcome": "Passed",
+          "duration": "00:00:00.1147445"
+        },
+        {
+          "name": "EveryNewToolDefaultIsExactFloatIdentityAndDisabledNodesPreserveIt",
+          "outcome": "Passed",
+          "duration": "00:00:00.0215073"
+        },
+        {
+          "name": "EveryEffectControlChangesItsIntendedFixtureAndResetRestoresIdentity",
+          "outcome": "Passed",
+          "duration": "00:00:00.0664818"
+        },
+        {
+          "name": "NewSpatialContractIsExplicitAndBudgetRejectsBeforeAllocation",
+          "outcome": "Passed",
+          "duration": "00:00:00.1199943"
+        },
+        {
+          "name": "ReferenceStatisticsAreFrozenGloballyNotRecomputedPerTile",
+          "outcome": "Passed",
+          "duration": "00:00:00.5116622"
+        },
+        {
+          "name": "LegacyByteStackKeepsNodeQuantizationUntilPrecisionIsExplicitlyUpgraded",
+          "outcome": "Passed",
+          "duration": "00:00:00.1083757"
+        },
+        {
+          "name": "SelectionMaskUsesFloatMembershipExcludesTransparentPixelsAndNeverMutatesInput",
+          "outcome": "Passed",
+          "duration": "00:00:00.0209637"
+        },
+        {
+          "name": "NewColorRangeSeparatesRelativeSaturationFromAbsoluteChromaAndKeepsFeatherContinuous",
+          "outcome": "Passed",
+          "duration": "00:00:00.0753812"
+        },
+        {
+          "name": "ExplicitVersionKeepsLegacyAndZeroIdentityAndInvalidVersionsFail",
+          "outcome": "Passed",
+          "duration": "00:00:00.0517991"
+        },
+        {
+          "name": "WhiteBalanceUsesRelativeDecodedColorAndNeutralTintHasOppositeDirections",
+          "outcome": "Passed",
+          "duration": "00:00:00.0230920"
+        },
+        {
+          "name": "TinyBoundariesCancellationNonfiniteAndResourceLeaseAreSafe",
+          "outcome": "Passed",
+          "duration": "00:00:00.0249744"
+        },
+        {
+          "name": "HistoricalSkinKeepsPointBandAndProfessionalAdmission",
+          "outcome": "Passed",
+          "duration": "00:00:00.0346804"
+        },
+        {
+          "name": "ColorBalanceUsesIndependentTonalWeightsAndProtectsEndpoints",
+          "outcome": "Passed",
+          "duration": "00:00:00.0184771"
+        },
+        {
+          "name": "CurvesPassThroughPointsStayWithinSegmentsAndSupportAddedDeletedPoints",
+          "outcome": "Passed",
+          "duration": "00:00:00.0272935"
+        },
+        {
+          "name": "InvalidParametersAreRejectedAndCancellationInterruptsPixelWork",
+          "outcome": "Passed",
+          "duration": "00:00:00.0405342"
+        },
+        {
+          "name": "UnknownFutureNodeIsRejectedInsteadOfSilentlyDiscardingItsEffect",
+          "outcome": "Passed",
+          "duration": "00:00:00.1093472"
+        },
+        {
+          "name": "BasicToneRampsRemainOrderedAndControlsHaveDistinctScopes",
+          "outcome": "Passed",
+          "duration": "00:00:00.0309023"
+        },
+        {
+          "name": "FloatAndDisplayUseTheSameWholeStackWithoutNodeQuantization",
+          "outcome": "Passed",
+          "duration": "00:00:00.1240404"
+        },
+        {
+          "name": "LevelExtremeGammaKeepsAnalyticDarkPrecisionAndCurveTableMatchesAnalyticCurve",
+          "outcome": "Passed",
+          "duration": "00:00:00.0667918"
+        },
+        {
+          "name": "SpatialPlanUsesSingleFullFrameAndMatchesPipelineAtDifferentRequestedTileSizes",
+          "outcome": "Passed",
+          "duration": "00:00:00.5010560"
+        },
+        {
+          "name": "NonReferenceEditsDoNotRepeatFullSourceAnalysisButReferenceMatchGetsActualPixels",
+          "outcome": "Passed",
+          "duration": "00:00:00.0682735"
+        },
+        {
+          "name": "LevelsPreserveUneditedChannelsAndRejectCrossedEndpoints",
+          "outcome": "Passed",
+          "duration": "00:00:00.0219694"
+        }
+      ]
+    },
+    {
+      "group": "wpf",
+      "total": 7,
+      "passed": 7,
+      "trxSha256": "a530ec85ef0791c06909b27eec0275610e895d209d58b1979654cfd883b44a06",
+      "results": [
+        {
+          "name": "GraphZoomPreservesThePointerAnchorIncludingTheDevelopedStageLane",
+          "outcome": "Passed",
+          "duration": "00:00:00.0020868"
+        },
+        {
+          "name": "ActualSkinButtonAndPhotoPickPersistThroughProjectReopenAndRender",
+          "outcome": "Passed",
+          "duration": "00:00:02.6376225"
+        },
+        {
+          "name": "PendingSkinSampleCannotModifyEscapedLockedReadOnlyOrDifferentTargets",
+          "outcome": "Passed",
+          "duration": "00:00:00.0069740"
+        },
+        {
+          "name": "OrdinaryExposureNodeMaskLockUndoVariantReopenAndThumbnailRemainAvailable",
+          "outcome": "Passed",
+          "duration": "00:00:00.3912050"
+        },
+        {
+          "name": "SkinSampleReadsTheNodeInputAndChangesTargetsInOneUndoStep",
+          "outcome": "Passed",
+          "duration": "00:00:00.0341578"
+        },
+        {
+          "name": "VersionMenuKeepsLegacyUntilExplicitChoiceAndPersistsUndoReopenAndPngExport",
+          "outcome": "Passed",
+          "duration": "00:00:01.6697249"
+        },
+        {
+          "name": "RiskHintChangesAtFiftyWithoutLayoutOrRecipeSideEffectsAndResetsAcrossNodes",
+          "outcome": "Passed",
+          "duration": "00:00:01.2265698"
+        }
+      ]
+    }
+  ],
+  "wpfGuard": {
+    "limitBytes": 2147483648,
+    "samples": 551,
+    "stopped": false,
+    "reason": null,
+    "exitCode": 0,
+    "seconds": 8.078000000008615,
+    "privatePeakBytes": 240627712,
+    "workingSetPeakBytes": 312381440,
+    "observedOwnedProcesses": 5,
+    "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+  },
+  "decisions": [
+    "V2 is not pointwise; ApplyPointEffect rejects it",
+    "Partial FilmTileCoordinates reject V2",
+    "BoundedLegacyRawRenderer.Plan classifies V2 full image",
+    "SpatialLegacyRawRenderer applies V2 once on complete source irrespective of requested tile size",
+    "ProfessionalRawLocalEdits rejects V2 definition/reopen until exact spatial RAW region implementation exists",
+    "NodeProxySafety denies spatial V2 approximation",
+    "Old Skin V1 keeps pointwise/bounded/professional admission"
+  ],
+  "limits": "Encoded graph full frame reopens exactly; professional RAW V2 deliberately unsupported. Ordinary session/PNG export prior regression rerun. No claim that all full RAW TIFF/region paths support new V2."
+}

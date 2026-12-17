@@ -5,6 +5,7 @@ namespace RAWSelectionAssistant.Core.Services.Projects;
 /// Independent local-regression implementation; never used for extended-linear PV8 input.</summary>
 public static class SkinToneV2
 {
+    public static bool RequiresFullFrame(ColorAdjustmentStackNode node) => node.Type == ColorStudioNodeType.SkinTone && Enabled(node);
     public static bool Enabled(ColorAdjustmentStackNode node) => node.NumericParameters.GetValueOrDefault("skin_version") == 2;
     public static void Validate(ColorAdjustmentStackNode node)
     {

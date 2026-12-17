@@ -20,8 +20,8 @@ public static class SpatialLegacyRawRenderer
         };
         var tw=Math.Min(source.Width,tileWidth+2*halo);var th=Math.Min(source.Height,tileHeight+2*halo);
         // Source/current/result at most three float RGB frames; tile scratch is conservative for OKLab double arrays.
-        var bytes=checked((long)source.Width*source.Height*36+(long)tw*th*(node.Type==ColorStudioNodeType.Details?1600:160)+64L*1024*1024);
-        return new(node.Name,halo,tileWidth,tileHeight,bytes,node.Type==ColorStudioNodeType.ReferenceMatch,"Global edge clamp; legacy Develop truncated running-sum edge; interior crop excludes artificial tile boundary");
+        var bytes=checked((long)source.Width*source.Height*(SkinToneV2.RequiresFullFrame(node)?72:36)+(long)tw*th*(node.Type==ColorStudioNodeType.Details?1600:160)+64L*1024*1024);
+        return new(node.Name,halo,tileWidth,tileHeight,bytes,node.Type==ColorStudioNodeType.ReferenceMatch||SkinToneV2.RequiresFullFrame(node),"Global edge clamp; legacy Develop truncated running-sum edge; interior crop excludes artificial tile boundary");
     }
     private static int FilmHalo(PixelTartFilmSettings film,int min)
     {
@@ -36,6 +36,18 @@ public static class SpatialLegacyRawRenderer
         if(source.Orientation!=1||source.WorkingColorSpace!="sRGB")throw new InvalidDataException("Spatial contract requires upright rendered sRGB.");
         node.Normalize();var plan=Plan(source,node,tileWidth,tileHeight);using var admission=StudioGlobalResources.ReserveWork(plan.RequiredBytes);token.ThrowIfCancellationRequested();
         if(node.Type==ColorStudioNodeType.ReferenceMatch){var effect=Reference(source,node,look??throw new InvalidDataException("Reference Match requires frozen look."),token,stage);return StudioLayerComposite.Apply(source,effect,node,token);}
+        if(SkinToneV2.RequiresFullFrame(node))
+        {
+            stage?.Invoke("FullFrame:SkinToneV2");
+            var effect=ColorStudioToolProcessor.Apply(source,node,token);
+            try
+            {
+                var result=StudioLayerComposite.Apply(source,effect,node,token);
+                if(!ReferenceEquals(result,effect))effect.Dispose();
+                return result;
+            }
+            catch{effect.Dispose();throw;}
+        }
         var output=new float[source.Rgb32.Length];var halo=plan.Halo;
         var detailsWorkspaces=new Dictionary<(int,int),ColorStudioToolProcessor.DetailsTileWorkspace>();
         for(var y=0;y<source.Height;y+=tileHeight)for(var x=0;x<source.Width;x+=tileWidth)

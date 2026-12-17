@@ -4,7 +4,7 @@ namespace RAWSelectionAssistant.Core.Services.Projects;
 /// <summary>Explicit post-PV4-display editing extension. Never a linear-RAW blend or PV7 profile engine.</summary>
 public sealed record ProfessionalRawLocalEdits(ColorAdjustmentStack Stack,int Version=1)
 {
- public ProfessionalRawLocalEdits Freeze(){if(Version is not(1 or 2)||Stack is null)throw new InvalidDataException("Unknown professional local edit version");var stack=Stack.Normalize();if(stack.Nodes.Any(n=>!ProfessionalRawLocalRenderer.Supports(n.Type)))throw new NotSupportedException("专业RAW局部层当前支持白平衡、影调、色阶、曲线、色彩平衡、肤色和基础预设；不支持参考匹配或空间细节层。");return this with{Stack=stack.DeepClone()};}
+ public ProfessionalRawLocalEdits Freeze(){if(Version is not(1 or 2)||Stack is null)throw new InvalidDataException("Unknown professional local edit version");var stack=Stack.Normalize();if(stack.Nodes.Any(SkinToneV2.RequiresFullFrame))throw new NotSupportedException("肤色 V2 需要完整图像邻域，当前专业 RAW 分区处理尚未支持；请保留原版肤色或在普通编码 sRGB 版本中使用 V2。");if(stack.Nodes.Any(n=>!ProfessionalRawLocalRenderer.Supports(n.Type)))throw new NotSupportedException("专业RAW局部层当前支持白平衡、影调、色阶、曲线、色彩平衡、肤色和基础预设；不支持参考匹配或空间细节层。");return this with{Stack=stack.DeepClone()};}
 }
 /// <summary>Output-only source-normalized crop/quarter-turn. Mask coordinates remain upright uncropped source.</summary>
 public sealed record ProfessionalRawGeometry(double X=0,double Y=0,double Width=1,double Height=1,int QuarterTurns=0,bool FlipHorizontal=false,int Version=1)
