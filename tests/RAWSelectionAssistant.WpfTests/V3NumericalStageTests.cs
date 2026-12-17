@@ -18,7 +18,7 @@ public sealed class V3NumericalStageTests
  [UnmanagedFunctionPointer(CallingConvention.StdCall)]delegate int Support(IntPtr s,ref uint w,ref uint h,uint transform,uint options,[In]Guid[] formats,[Out]Description[] descriptions,uint count,out int yes);
  [UnmanagedFunctionPointer(CallingConvention.StdCall)]delegate int CopyPlanes(IntPtr s,IntPtr rect,uint w,uint h,uint transform,uint options,[In]Plane[] planes,uint count);
  static T Method<T>(IntPtr s,int slot)where T:Delegate=>Marshal.GetDelegateForFunctionPointer<T>(Marshal.ReadIntPtr(Marshal.ReadIntPtr(s),slot*IntPtr.Size));
- static string Output=>Environment.GetEnvironmentVariable("KITAO_V3_NUMERIC_OUTPUT")??throw new InvalidOperationException("Explicit output required");
+ static string Output=>IsolatedFixtureOutput.Resolve("KITAO_V3_NUMERIC_OUTPUT", "v3-numeric");
  static string Hash(byte[] b)=>Convert.ToHexString(SHA256.HashData(b));
  static byte[] Dump(BitmapSource image,string name){var b=new FormatConvertedBitmap(image,PixelFormats.Bgra32,null,0);var bytes=new byte[b.PixelWidth*b.PixelHeight*4];b.CopyPixels(bytes,b.PixelWidth*4,0);File.WriteAllBytes(Path.Combine(Output,name+".bgra"),bytes);return bytes;}
  [TestMethod]public Task ExtractNativeColorAndOrientationStages()=>RunSta(async()=>{
