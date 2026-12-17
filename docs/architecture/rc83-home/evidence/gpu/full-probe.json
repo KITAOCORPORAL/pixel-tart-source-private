@@ -1,0 +1,329 @@
+{
+  "scope": "Home RTX5060Ti explicit non-WPF DX12 graph probe, GpuAfter01 validated components; not company GTX1650 and not published new package",
+  "hardware": {
+    "cpu": "i7-14700KF",
+    "ramBytes": 68482347008,
+    "gpu": "NVIDIA GeForce RTX 5060 Ti",
+    "dedicatedMiB": 16311,
+    "driverWindows": "32.0.16.1088"
+  },
+  "build": {
+    "errors": 0,
+    "warnings": 0,
+    "seconds": 1.84
+  },
+  "probeSha256": "ec1b7d6dbea7e2200e5f57abac14b06bd963c73e5c4c4b0b4492585ecd6a3e35",
+  "dimensions": [
+    {
+      "width": 2560,
+      "height": 1707,
+      "pixels": 4369920,
+      "guard": {
+        "limitBytes": 2147483648,
+        "samples": 124,
+        "stopped": false,
+        "reason": null,
+        "exitCode": 0,
+        "seconds": 8.125,
+        "privatePeakBytes": 885059584,
+        "workingSetPeakBytes": 854200320,
+        "observedOwnedProcesses": 1,
+        "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+      },
+      "coreSha": "6F6CA007AD0A4563BE2569215D441E6B1D83CB7363C35A757061F33FFB6DAD0E",
+      "backendSha": "2A51DAFC7DC58D9F625A7D1BF9DE8E335B8FFD78D8EE53CA1FE82063B8505F61",
+      "inputSha": "C8994F8438AC16DCE8A2A6B6E1EBAFE9D7A1A635CA760DA0E8E645DA7098BC10",
+      "sourceSha256": "5F1F9B5B7899D983042CA038E7718B4EF6BB9D0F54CE05C15B66BF86316C02DD",
+      "decodeMs": 3099.8117,
+      "backgroundGpu": {
+        "first": [
+          "2026/12/17 22:24:42.601",
+          "NVIDIA GeForce RTX 5060 Ti",
+          "16311",
+          "7093",
+          "1",
+          "28",
+          "10.01"
+        ],
+        "last": [
+          "2026/12/17 22:24:51.166",
+          "NVIDIA GeForce RTX 5060 Ti",
+          "16311",
+          "7095",
+          "0",
+          "3",
+          "17.30"
+        ],
+        "minUsedMiB": 7088.0,
+        "maxUsedMiB": 7138.0,
+        "maxGpuUtilPercent": 6.0,
+        "maxMemoryUtilPercent": 28.0,
+        "maxPowerW": 27.45,
+        "scope": "whole GPU samples including preexisting unknown background use; peak not per-process VRAM"
+      },
+      "spaces": [
+        {
+          "space": "LinearProPhotoD50V2",
+          "calls": 3,
+          "firstCallMs": 479.3255,
+          "warmCallMs": [
+            48.7394,
+            50.8191
+          ],
+          "warmMedianMs": 49.779250000000005,
+          "warmMedianUploadMs": 20.64405,
+          "warmMedianDispatchMs": 4.26795,
+          "warmMedianReadbackMs": 19.316599999999998,
+          "cpuReferenceAndComparisonMs": [
+            473.5149,
+            313.229,
+            304.7902
+          ],
+          "tiles": 17,
+          "backendPeakDeviceBytes": 25166308,
+          "automaticPolicyAccepts": true,
+          "maxAbs": 4.76837158203125e-07,
+          "meanAbs": 3.050596327947368e-09,
+          "maxScaled": 4.6867416998390337e-07,
+          "maxRelativeFloor1e6": 0.001474660393796512,
+          "worst": {
+            "channelIndex": 5117491,
+            "x": 870,
+            "y": 666,
+            "channel": 1,
+            "cpu": 1.0174172,
+            "gpu": 1.0174167
+          },
+          "cpuNonfinite": 0,
+          "gpuNonfinite": 0
+        },
+        {
+          "space": "LinearSRgbD65",
+          "calls": 3,
+          "firstCallMs": 46.0907,
+          "warmCallMs": [
+            44.3068,
+            63.6968
+          ],
+          "warmMedianMs": 54.0018,
+          "warmMedianUploadMs": 20.471499999999995,
+          "warmMedianDispatchMs": 3.92995,
+          "warmMedianReadbackMs": 20.495900000000002,
+          "cpuReferenceAndComparisonMs": [
+            340.0051,
+            344.5974,
+            338.1795
+          ],
+          "tiles": 17,
+          "backendPeakDeviceBytes": 25166308,
+          "automaticPolicyAccepts": true,
+          "maxAbs": 3.5762786865234375e-07,
+          "meanAbs": 3.9049991045409335e-09,
+          "maxScaled": 3.536135414184005e-07,
+          "maxRelativeFloor1e6": 0.0015714698557005003,
+          "worst": {
+            "channelIndex": 5148200,
+            "x": 866,
+            "y": 670,
+            "channel": 2,
+            "cpu": 1.0485938,
+            "gpu": 1.0485934
+          },
+          "cpuNonfinite": 0,
+          "gpuNonfinite": 0
+        },
+        {
+          "space": "ACEScgAP1D60",
+          "calls": 3,
+          "firstCallMs": 49.3643,
+          "warmCallMs": [
+            90.9424,
+            73.4485
+          ],
+          "warmMedianMs": 82.19545,
+          "warmMedianUploadMs": 34.07040000000001,
+          "warmMedianDispatchMs": 7.0360000000000005,
+          "warmMedianReadbackMs": 30.168950000000002,
+          "cpuReferenceAndComparisonMs": [
+            343.3673,
+            343.7296,
+            330.7419
+          ],
+          "tiles": 17,
+          "backendPeakDeviceBytes": 25166308,
+          "automaticPolicyAccepts": true,
+          "maxAbs": 3.5762786865234375e-07,
+          "meanAbs": 3.765144727948925e-09,
+          "maxScaled": 3.5359607800659506e-07,
+          "maxRelativeFloor1e6": 0.004317054015046677,
+          "worst": {
+            "channelIndex": 5125158,
+            "x": 866,
+            "y": 667,
+            "channel": 0,
+            "cpu": 1.0581696,
+            "gpu": 1.0581692
+          },
+          "cpuNonfinite": 0,
+          "gpuNonfinite": 0
+        }
+      ]
+    },
+    {
+      "width": 4608,
+      "height": 3072,
+      "pixels": 14155776,
+      "guard": {
+        "limitBytes": 2147483648,
+        "samples": 296,
+        "stopped": false,
+        "reason": null,
+        "exitCode": 0,
+        "seconds": 19.5,
+        "privatePeakBytes": 1380532224,
+        "workingSetPeakBytes": 1343795200,
+        "observedOwnedProcesses": 1,
+        "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+      },
+      "coreSha": "6F6CA007AD0A4563BE2569215D441E6B1D83CB7363C35A757061F33FFB6DAD0E",
+      "backendSha": "2A51DAFC7DC58D9F625A7D1BF9DE8E335B8FFD78D8EE53CA1FE82063B8505F61",
+      "inputSha": "8198960BEF694044D3E287AB02875680F8540E7BC0F8B0226174B910F963EA58",
+      "sourceSha256": "5F1F9B5B7899D983042CA038E7718B4EF6BB9D0F54CE05C15B66BF86316C02DD",
+      "decodeMs": 3782.8783,
+      "backgroundGpu": {
+        "first": [
+          "2026/12/17 22:25:08.194",
+          "NVIDIA GeForce RTX 5060 Ti",
+          "16311",
+          "7101",
+          "1",
+          "26",
+          "9.91"
+        ],
+        "last": [
+          "2026/12/17 22:25:28.227",
+          "NVIDIA GeForce RTX 5060 Ti",
+          "16311",
+          "7104",
+          "2",
+          "29",
+          "10.11"
+        ],
+        "minUsedMiB": 7098.0,
+        "maxUsedMiB": 7146.0,
+        "maxGpuUtilPercent": 29.0,
+        "maxMemoryUtilPercent": 40.0,
+        "maxPowerW": 27.4,
+        "scope": "whole GPU samples including preexisting unknown background use; peak not per-process VRAM"
+      },
+      "spaces": [
+        {
+          "space": "LinearProPhotoD50V2",
+          "calls": 3,
+          "firstCallMs": 651.2875,
+          "warmCallMs": [
+            366.1183,
+            324.9856
+          ],
+          "warmMedianMs": 345.55195,
+          "warmMedianUploadMs": 122.8748,
+          "warmMedianDispatchMs": 28.58935,
+          "warmMedianReadbackMs": 155.9044,
+          "cpuReferenceAndComparisonMs": [
+            1147.7224,
+            1032.9575,
+            1067.3254
+          ],
+          "tiles": 54,
+          "backendPeakDeviceBytes": 25166308,
+          "automaticPolicyAccepts": false,
+          "maxAbs": 3.5762786865234375e-07,
+          "meanAbs": 3.058170433014012e-09,
+          "maxScaled": 3.386160446214679e-07,
+          "maxRelativeFloor1e6": 0.002207059424108593,
+          "worst": {
+            "channelIndex": 26505831,
+            "x": 1741,
+            "y": 1917,
+            "channel": 0,
+            "cpu": 1.0561457,
+            "gpu": 1.056146
+          },
+          "cpuNonfinite": 0,
+          "gpuNonfinite": 0
+        },
+        {
+          "space": "LinearSRgbD65",
+          "calls": 3,
+          "firstCallMs": 441.8706,
+          "warmCallMs": [
+            282.6899,
+            402.4158
+          ],
+          "warmMedianMs": 342.55285000000003,
+          "warmMedianUploadMs": 144.48104999999998,
+          "warmMedianDispatchMs": 24.823949999999996,
+          "warmMedianReadbackMs": 133.60084999999998,
+          "cpuReferenceAndComparisonMs": [
+            1115.121,
+            1096.7023,
+            1111.1754
+          ],
+          "tiles": 54,
+          "backendPeakDeviceBytes": 25166308,
+          "automaticPolicyAccepts": false,
+          "maxAbs": 4.76837158203125e-07,
+          "meanAbs": 3.925815769274414e-09,
+          "maxScaled": 4.574096184323269e-07,
+          "maxRelativeFloor1e6": 0.008165272902260767,
+          "worst": {
+            "channelIndex": 26547310,
+            "x": 1743,
+            "y": 1920,
+            "channel": 1,
+            "cpu": 1.042473,
+            "gpu": 1.0424725
+          },
+          "cpuNonfinite": 0,
+          "gpuNonfinite": 0
+        },
+        {
+          "space": "ACEScgAP1D60",
+          "calls": 3,
+          "firstCallMs": 465.5178,
+          "warmCallMs": [
+            761.3075,
+            839.9815
+          ],
+          "warmMedianMs": 800.6445,
+          "warmMedianUploadMs": 292.13675,
+          "warmMedianDispatchMs": 88.08469999999998,
+          "warmMedianReadbackMs": 354.09159999999997,
+          "cpuReferenceAndComparisonMs": [
+            1106.4115,
+            1099.9901,
+            1099.6755
+          ],
+          "tiles": 54,
+          "backendPeakDeviceBytes": 25166308,
+          "automaticPolicyAccepts": false,
+          "maxAbs": 4.76837158203125e-07,
+          "meanAbs": 3.769450420386396e-09,
+          "maxScaled": 4.5751854522828173e-07,
+          "maxRelativeFloor1e6": 0.003259913228248479,
+          "worst": {
+            "channelIndex": 26492005,
+            "x": 1740,
+            "y": 1916,
+            "channel": 1,
+            "cpu": 1.0422248,
+            "gpu": 1.0422243
+          },
+          "cpuNonfinite": 0,
+          "gpuNonfinite": 0
+        }
+      ]
+    }
+  ],
+  "redaction": "Source file path, user/customer directories, process command lines and photograph pixels omitted; only authorized source SHA and numerical measurements retained."
+}

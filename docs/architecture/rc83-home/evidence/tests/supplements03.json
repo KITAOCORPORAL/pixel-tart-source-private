@@ -1,0 +1,136 @@
+{
+  "sourceCommit": "a8032e1b0702ef40461ba08baf98c246e2dad93a",
+  "scope": "Separate supplemental tests of the original compiled assemblies. No substitution for failed or incomplete runs. No source media or user data.",
+  "groups": [
+    {
+      "run": {
+        "test": "recovery",
+        "tag": "recovery01",
+        "filter": "FullyQualifiedName~RawBatchTaskRecoveryClosureTests|FullyQualifiedName~MatchedCopyRecovery|FullyQualifiedName~FilePublicationEvidence",
+        "sourceCommit": "a8032e1b0702ef40461ba08baf98c246e2dad93a",
+        "testAssembly": "174023b5a8dce2c71d1bef65498690b2f5634cc5c7ec2038b05a3864044ba2f0",
+        "exitCode": 0
+      },
+      "guard": {
+        "limitBytes": 2147483648,
+        "samples": 871,
+        "stopped": false,
+        "reason": null,
+        "exitCode": 0,
+        "seconds": 13.59399999998277,
+        "privatePeakBytes": 96178176,
+        "workingSetPeakBytes": 160124928,
+        "observedOwnedProcesses": 4,
+        "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+      },
+      "passed": 22,
+      "names": [
+        "BatchCancel_PersistsCommittedItemAndRetryDoesNotDuplicateOutput",
+        "BatchTerminalPersistenceFailure_KeepsCheckpointAndInterruptedRecoveryUsesBatchHandler",
+        "IdenticalForeignFile_NeverAdoptedOrDeleted (False)",
+        "IdenticalForeignFile_NeverAdoptedOrDeleted (True)",
+        "MalformedPublicationEvidence_StopsBeforeAdditionalWrite",
+        "MissingOwnershipOrReplacedIdentity_RequiresManualReview (\"completed-replaced\")",
+        "MissingOwnershipOrReplacedIdentity_RequiresManualReview (\"source-replaced\")",
+        "MissingOwnershipOrReplacedIdentity_RequiresManualReview (\"stamp\")",
+        "PublishedBeforeCompletion_RepairsJournalAndContinuesIdempotently (False)",
+        "PublishedBeforeCompletion_RepairsJournalAndContinuesIdempotently (True)",
+        "RawCancel_PersistsCommittedItemAndRetryDoesNotDuplicateOutput",
+        "RawTerminalPersistenceFailure_KeepsCheckpointAndInterruptedRecoveryUsesRawHandler",
+        "Reopen_OnlyFillsMissingFiles_WithoutOriginalDelegate (1,False)",
+        "Reopen_OnlyFillsMissingFiles_WithoutOriginalDelegate (1,True)",
+        "Reopen_OnlyFillsMissingFiles_WithoutOriginalDelegate (3,False)",
+        "Retry_RejectsConflictsBeforeAnyAdditionalWrite (\"broken\")",
+        "Retry_RejectsConflictsBeforeAnyAdditionalWrite (\"completed\")",
+        "Retry_RejectsConflictsBeforeAnyAdditionalWrite (\"escape\")",
+        "Retry_RejectsConflictsBeforeAnyAdditionalWrite (\"foreign\")",
+        "Retry_RejectsConflictsBeforeAnyAdditionalWrite (\"move\")",
+        "Retry_RejectsConflictsBeforeAnyAdditionalWrite (\"source\")",
+        "SameSession_RetryUsesOriginalNumberingAndNeverInvokesCancelledCallback"
+      ],
+      "trxSha256": "406721307a2a3520aa69769f0c0e6a5d6c759be7c5d8470a48666a04d73718a4"
+    },
+    {
+      "run": {
+        "test": "complex",
+        "tag": "complex01",
+        "filter": "FullyQualifiedName~R53InteractionTests.ContinuousComplexMaskWorkerPublishesBeforePenStops|FullyQualifiedName~R53InteractionTests.SustainedInputPublishesIntermediateAndLatestWithBoundedConcurrency",
+        "sourceCommit": "a8032e1b0702ef40461ba08baf98c246e2dad93a",
+        "testAssembly": "174023b5a8dce2c71d1bef65498690b2f5634cc5c7ec2038b05a3864044ba2f0",
+        "exitCode": 0
+      },
+      "guard": {
+        "limitBytes": 2147483648,
+        "samples": 273,
+        "stopped": false,
+        "reason": null,
+        "exitCode": 0,
+        "seconds": 4.5,
+        "privatePeakBytes": 50622464,
+        "workingSetPeakBytes": 99368960,
+        "observedOwnedProcesses": 4,
+        "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+      },
+      "passed": 2,
+      "names": [
+        "ContinuousComplexMaskWorkerPublishesBeforePenStops",
+        "SustainedInputPublishesIntermediateAndLatestWithBoundedConcurrency"
+      ],
+      "trxSha256": "77927b5758badd08cf32b320e3c371c526ae874c460ea9b931ada03db866891f"
+    },
+    {
+      "run": {
+        "test": "node",
+        "tag": "node01",
+        "filter": "FullyQualifiedName~NodeResponseCommandTests.ActualAuthorizedLargeSourceCommandLatency",
+        "sourceCommit": "a8032e1b0702ef40461ba08baf98c246e2dad93a",
+        "testAssembly": "a0ebfe26b33608f1f81f2517eba52f7154623a6eed8f924ec4e72401a2741db7",
+        "exitCode": 0
+      },
+      "guard": {
+        "limitBytes": 2147483648,
+        "samples": 2906,
+        "stopped": false,
+        "reason": null,
+        "exitCode": 0,
+        "seconds": 35.562000000005355,
+        "privatePeakBytes": 1253687296,
+        "workingSetPeakBytes": 1266286592,
+        "observedOwnedProcesses": 5,
+        "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+      },
+      "passed": 1,
+      "names": [
+        "ActualAuthorizedLargeSourceCommandLatency"
+      ],
+      "trxSha256": "1378806d0ef0be191866a730d6152e330b5c074f02e32adb2f0142d2f904f538"
+    },
+    {
+      "run": {
+        "test": "selected",
+        "tag": "r3two01",
+        "filter": "FullyQualifiedName~R3CommandLineReviewTests.TwoExplicitAuthorizedPhotosExerciseCurrentProductPipeline",
+        "sourceCommit": "a8032e1b0702ef40461ba08baf98c246e2dad93a",
+        "testAssembly": "a0ebfe26b33608f1f81f2517eba52f7154623a6eed8f924ec4e72401a2741db7",
+        "exitCode": 0
+      },
+      "guard": {
+        "limitBytes": 2147483648,
+        "samples": 1733,
+        "stopped": false,
+        "reason": null,
+        "exitCode": 0,
+        "seconds": 21.25,
+        "privatePeakBytes": 462757888,
+        "workingSetPeakBytes": 475205632,
+        "observedOwnedProcesses": 5,
+        "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+      },
+      "passed": 1,
+      "names": [
+        "TwoExplicitAuthorizedPhotosExerciseCurrentProductPipeline"
+      ],
+      "trxSha256": "e7b1c4b043c925534ff0c6d95fb4ee4226b172b01eef976cd1010c62530ad939"
+    }
+  ]
+}

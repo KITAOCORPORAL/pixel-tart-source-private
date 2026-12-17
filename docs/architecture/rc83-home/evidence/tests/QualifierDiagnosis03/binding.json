@@ -1,0 +1,41 @@
+{
+  "sourceCommit": "a8032e1b0702ef40461ba08baf98c246e2dad93a",
+  "components": [
+    {
+      "module": "KitaoPhotoSelector.exe",
+      "sha256": "5B7D02FBB9C809EDC1CEAA0B89B9622E77E658BD163C3F2F47847E5CAB689CB5"
+    },
+    {
+      "module": "KitaoPhotoSelector.dll",
+      "sha256": "D377F92BDF4C07B12038A84D8A1B60C4045A84CD8C23A331C10521C20559F10C"
+    },
+    {
+      "module": "RAWSelectionAssistant.Core.dll",
+      "sha256": "74C0496FCE5A75B769A33E3A1257C0B78D446451DB32BCB6088CBE5CBCCD612E"
+    },
+    {
+      "module": "PixelTart.Modules.AssetLibrary.dll",
+      "sha256": "1EFAC5E2D167EC71351179E668C3F80E870346EE81E5F80394A49264DEE90AC2"
+    }
+  ],
+  "testDrafts": [
+    {
+      "name": "Rc82LinearQualifierTests.cs",
+      "sha256": "E716DC6A4E8E78BD7D1CAFDE4F892E65A82EF71AACFC04812BF0FEE29C81DF92"
+    },
+    {
+      "name": "Rc7LinearGraphControlsTests.cs",
+      "sha256": "02094EDE819B3035D06D986968B64E991199CCCCB928A08D8EEE9EEB4196A6DB"
+    },
+    {
+      "name": "Diagnostics.cs",
+      "sha256": "FB697935681B8FE6F73A2D0E934D8A7016440A36090DE984B35787DD4243A80A"
+    },
+    {
+      "name": "Rc82RawProcessFixture.cs",
+      "sha256": "9DB0C8FF97AEC0DB6CA1A6878FB40187E2F40AD8CF676A5F70721E3F9D7851EC"
+    }
+  ],
+  "repositoryChanged": false,
+  "originalResultsChanged": false
+}

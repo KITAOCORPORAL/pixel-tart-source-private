@@ -1,0 +1,490 @@
+{
+  "sourceCommit": "a8032e1b0702ef40461ba08baf98c246e2dad93a",
+  "scope": "Actual trace in each arrow PID; process preparation separated from input-window stages; stage durations nested, not additive",
+  "rounds": [
+    {
+      "round": "final01",
+      "process": 27064,
+      "sourceCommit": "a8032e1b0702ef40461ba08baf98c246e2dad93a",
+      "originalStatus": "PASS",
+      "windowsWithCorrectFrame": 32,
+      "emptyWindows": [],
+      "wrongTargetObservations": 0,
+      "inputToCorrectDrawing": {
+        "n": 32,
+        "p50": 59.41895,
+        "p95": 74.1799,
+        "maximum": 80.8507
+      },
+      "stages": {
+        "RawIdentityFullRead": {
+          "processCount": 9,
+          "beforeInputCount": 9,
+          "measuredCount": 0,
+          "processDurationMs": {
+            "n": 9,
+            "p50": 8.101,
+            "p95": 8.664,
+            "maximum": 8.664
+          },
+          "measuredDurationMs": null,
+          "inputDistribution": [
+            {
+              "keys": "1-10",
+              "count": 0,
+              "durationMs": null
+            },
+            {
+              "keys": "11-24",
+              "count": 0,
+              "durationMs": null
+            },
+            {
+              "keys": "25-32",
+              "count": 0,
+              "durationMs": null
+            }
+          ]
+        },
+        "RawNavigationProofHit": {
+          "processCount": 33,
+          "beforeInputCount": 1,
+          "measuredCount": 32,
+          "processDurationMs": {
+            "n": 33,
+            "p50": 0.001,
+            "p95": 0.001,
+            "maximum": 0.002
+          },
+          "measuredDurationMs": {
+            "n": 32,
+            "p50": 0.001,
+            "p95": 0.001,
+            "maximum": 0.001
+          },
+          "inputDistribution": [
+            {
+              "keys": "1-10",
+              "count": 10,
+              "durationMs": {
+                "n": 10,
+                "p50": 0.001,
+                "p95": 0.001,
+                "maximum": 0.001
+              }
+            },
+            {
+              "keys": "11-24",
+              "count": 14,
+              "durationMs": {
+                "n": 14,
+                "p50": 0.001,
+                "p95": 0.001,
+                "maximum": 0.001
+              }
+            },
+            {
+              "keys": "25-32",
+              "count": 8,
+              "durationMs": {
+                "n": 8,
+                "p50": 0.001,
+                "p95": 0.001,
+                "maximum": 0.001
+              }
+            }
+          ]
+        },
+        "SourceIdentityAndHash": {
+          "processCount": 42,
+          "beforeInputCount": 10,
+          "measuredCount": 32,
+          "processDurationMs": {
+            "n": 42,
+            "p50": 2.1425,
+            "p95": 8.896,
+            "maximum": 12.673
+          },
+          "measuredDurationMs": {
+            "n": 32,
+            "p50": 2.044,
+            "p95": 2.893,
+            "maximum": 3.352
+          },
+          "inputDistribution": [
+            {
+              "keys": "1-10",
+              "count": 10,
+              "durationMs": {
+                "n": 10,
+                "p50": 2.1425,
+                "p95": 3.352,
+                "maximum": 3.352
+              }
+            },
+            {
+              "keys": "11-24",
+              "count": 14,
+              "durationMs": {
+                "n": 14,
+                "p50": 2.0785,
+                "p95": 2.67,
+                "maximum": 2.67
+              }
+            },
+            {
+              "keys": "25-32",
+              "count": 8,
+              "durationMs": {
+                "n": 8,
+                "p50": 1.846,
+                "p95": 2.244,
+                "maximum": 2.244
+              }
+            }
+          ]
+        },
+        "RawNavigationCache": {
+          "processCount": 35,
+          "beforeInputCount": 2,
+          "measuredCount": 33,
+          "processDurationMs": {
+            "n": 35,
+            "p50": 0.011,
+            "p95": 18.56,
+            "maximum": 24.596
+          },
+          "measuredDurationMs": {
+            "n": 33,
+            "p50": 0.011,
+            "p95": 0.119,
+            "maximum": 18.56
+          },
+          "inputDistribution": [
+            {
+              "keys": "1-10",
+              "count": 11,
+              "durationMs": {
+                "n": 11,
+                "p50": 0.013,
+                "p95": 18.56,
+                "maximum": 18.56
+              }
+            },
+            {
+              "keys": "11-24",
+              "count": 14,
+              "durationMs": {
+                "n": 14,
+                "p50": 0.01,
+                "p95": 0.012,
+                "maximum": 0.012
+              }
+            },
+            {
+              "keys": "25-32",
+              "count": 8,
+              "durationMs": {
+                "n": 8,
+                "p50": 0.009,
+                "p95": 0.016,
+                "maximum": 0.016
+              }
+            }
+          ]
+        },
+        "InteractiveSourceCache": {
+          "processCount": 33,
+          "beforeInputCount": 1,
+          "measuredCount": 32,
+          "processDurationMs": {
+            "n": 33,
+            "p50": 0.004,
+            "p95": 5.504,
+            "maximum": 5.688
+          },
+          "measuredDurationMs": {
+            "n": 32,
+            "p50": 0.004,
+            "p95": 4.418,
+            "maximum": 5.504
+          },
+          "inputDistribution": [
+            {
+              "keys": "1-10",
+              "count": 10,
+              "durationMs": {
+                "n": 10,
+                "p50": 0.006,
+                "p95": 5.504,
+                "maximum": 5.504
+              }
+            },
+            {
+              "keys": "11-24",
+              "count": 14,
+              "durationMs": {
+                "n": 14,
+                "p50": 0.004,
+                "p95": 0.006,
+                "maximum": 0.006
+              }
+            },
+            {
+              "keys": "25-32",
+              "count": 8,
+              "durationMs": {
+                "n": 8,
+                "p50": 0.004,
+                "p95": 0.007,
+                "maximum": 0.007
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "round": "final02",
+      "process": 46208,
+      "sourceCommit": "a8032e1b0702ef40461ba08baf98c246e2dad93a",
+      "originalStatus": "PASS",
+      "windowsWithCorrectFrame": 32,
+      "emptyWindows": [],
+      "wrongTargetObservations": 0,
+      "inputToCorrectDrawing": {
+        "n": 32,
+        "p50": 62.52395,
+        "p95": 87.1908,
+        "maximum": 95.4388
+      },
+      "stages": {
+        "RawIdentityFullRead": {
+          "processCount": 9,
+          "beforeInputCount": 9,
+          "measuredCount": 0,
+          "processDurationMs": {
+            "n": 9,
+            "p50": 8.317,
+            "p95": 8.679,
+            "maximum": 8.679
+          },
+          "measuredDurationMs": null,
+          "inputDistribution": [
+            {
+              "keys": "1-10",
+              "count": 0,
+              "durationMs": null
+            },
+            {
+              "keys": "11-24",
+              "count": 0,
+              "durationMs": null
+            },
+            {
+              "keys": "25-32",
+              "count": 0,
+              "durationMs": null
+            }
+          ]
+        },
+        "RawNavigationProofHit": {
+          "processCount": 33,
+          "beforeInputCount": 1,
+          "measuredCount": 32,
+          "processDurationMs": {
+            "n": 33,
+            "p50": 0.001,
+            "p95": 0.003,
+            "maximum": 0.003
+          },
+          "measuredDurationMs": {
+            "n": 32,
+            "p50": 0.001,
+            "p95": 0.001,
+            "maximum": 0.003
+          },
+          "inputDistribution": [
+            {
+              "keys": "1-10",
+              "count": 10,
+              "durationMs": {
+                "n": 10,
+                "p50": 0.001,
+                "p95": 0.003,
+                "maximum": 0.003
+              }
+            },
+            {
+              "keys": "11-24",
+              "count": 14,
+              "durationMs": {
+                "n": 14,
+                "p50": 0.001,
+                "p95": 0.001,
+                "maximum": 0.001
+              }
+            },
+            {
+              "keys": "25-32",
+              "count": 8,
+              "durationMs": {
+                "n": 8,
+                "p50": 0.001,
+                "p95": 0.001,
+                "maximum": 0.001
+              }
+            }
+          ]
+        },
+        "SourceIdentityAndHash": {
+          "processCount": 42,
+          "beforeInputCount": 10,
+          "measuredCount": 32,
+          "processDurationMs": {
+            "n": 42,
+            "p50": 2.232,
+            "p95": 9.073,
+            "maximum": 16.638
+          },
+          "measuredDurationMs": {
+            "n": 32,
+            "p50": 2.072,
+            "p95": 2.998,
+            "maximum": 16.638
+          },
+          "inputDistribution": [
+            {
+              "keys": "1-10",
+              "count": 10,
+              "durationMs": {
+                "n": 10,
+                "p50": 2.114,
+                "p95": 2.864,
+                "maximum": 2.864
+              }
+            },
+            {
+              "keys": "11-24",
+              "count": 14,
+              "durationMs": {
+                "n": 14,
+                "p50": 2.232,
+                "p95": 16.638,
+                "maximum": 16.638
+              }
+            },
+            {
+              "keys": "25-32",
+              "count": 8,
+              "durationMs": {
+                "n": 8,
+                "p50": 1.9205,
+                "p95": 2.875,
+                "maximum": 2.875
+              }
+            }
+          ]
+        },
+        "RawNavigationCache": {
+          "processCount": 35,
+          "beforeInputCount": 2,
+          "measuredCount": 33,
+          "processDurationMs": {
+            "n": 35,
+            "p50": 0.01,
+            "p95": 17.652,
+            "maximum": 24.29
+          },
+          "measuredDurationMs": {
+            "n": 33,
+            "p50": 0.01,
+            "p95": 0.099,
+            "maximum": 17.652
+          },
+          "inputDistribution": [
+            {
+              "keys": "1-10",
+              "count": 11,
+              "durationMs": {
+                "n": 11,
+                "p50": 0.01,
+                "p95": 17.652,
+                "maximum": 17.652
+              }
+            },
+            {
+              "keys": "11-24",
+              "count": 14,
+              "durationMs": {
+                "n": 14,
+                "p50": 0.0095,
+                "p95": 0.014,
+                "maximum": 0.014
+              }
+            },
+            {
+              "keys": "25-32",
+              "count": 8,
+              "durationMs": {
+                "n": 8,
+                "p50": 0.009,
+                "p95": 0.015,
+                "maximum": 0.015
+              }
+            }
+          ]
+        },
+        "InteractiveSourceCache": {
+          "processCount": 33,
+          "beforeInputCount": 1,
+          "measuredCount": 32,
+          "processDurationMs": {
+            "n": 33,
+            "p50": 0.005,
+            "p95": 4.401,
+            "maximum": 5.577
+          },
+          "measuredDurationMs": {
+            "n": 32,
+            "p50": 0.005,
+            "p95": 4.368,
+            "maximum": 4.401
+          },
+          "inputDistribution": [
+            {
+              "keys": "1-10",
+              "count": 10,
+              "durationMs": {
+                "n": 10,
+                "p50": 0.006,
+                "p95": 4.401,
+                "maximum": 4.401
+              }
+            },
+            {
+              "keys": "11-24",
+              "count": 14,
+              "durationMs": {
+                "n": 14,
+                "p50": 0.005,
+                "p95": 0.006,
+                "maximum": 0.006
+              }
+            },
+            {
+              "keys": "25-32",
+              "count": 8,
+              "durationMs": {
+                "n": 8,
+                "p50": 0.005,
+                "p95": 0.007,
+                "maximum": 0.007
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

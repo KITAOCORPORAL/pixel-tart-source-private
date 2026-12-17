@@ -1,0 +1,34 @@
+{
+  "sourceCommit": "d20d58c8d16d68dcc73e5caed7ecd3c3a3a49517",
+  "attempt": "project03",
+  "status": "FAIL_RETAINED",
+  "stage": "read-only database reciprocal candidates",
+  "originalAssertion": "pairs == reported pairedReceipts == 8",
+  "actual": 0,
+  "rootCause": "D helper used Copy-Item preserving old RAW modification time instead of original RC82 stream-created local fixture",
+  "productPolicy": "TetherPairingService.WithinWindow ModifiedAtUtc else FirstSeenAtUtc, 5 minutes, unchanged policy",
+  "candidateModifiedDeltaSeconds": [
+    162523.873189,
+    162538.298093,
+    162593.600931,
+    162608.592976
+  ],
+  "candidateFirstSeenDeltaSeconds": [
+    0.032798,
+    0.01647,
+    0.028381,
+    0.056966
+  ],
+  "sourceFilesModified": false,
+  "productChanged": false,
+  "assertionRelaxed": false,
+  "successfulIndependentChecks": [
+    "104 capture receipts and confirmed grouping",
+    "HTTP 20 then 19; two confirmations and one notification",
+    "20 JPEG and 20 TIFF export registration",
+    "20 persisted compression source digests and bytes matched verified JPEGs",
+    "20 delivery entries matched ZIP order/length/hash",
+    "60 images decoded with ICC and unsent draft ZIP equality"
+  ],
+  "retry": "project04 fresh FileStream fixture copies, no modifications to prior root"
+}

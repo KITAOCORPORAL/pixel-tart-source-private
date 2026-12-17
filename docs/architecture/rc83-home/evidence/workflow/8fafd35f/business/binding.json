@@ -1,0 +1,39 @@
+{
+  "sourceCommit": "8fafd35fb30dfe5308191f86897126ca7fabc0f7",
+  "packageManifestSha256": "55B64C6EEFEA806CC3F0C0A1FB536F30D85B7AD31082CF6C73C7505E3DD5C06C",
+  "helperSha256": "76166FDEABC0223524C75D111A30FA3EAC0E142D1A944F1DFC8AD96B0EB75EFA",
+  "files": [
+    {
+      "name": "RAWSelectionAssistant.Core.dll",
+      "sha256": "96D572D807C4672C426EAC5B812626488E6C13FA54B9CEF4B4E59C7369A776FA"
+    },
+    {
+      "name": "Microsoft.Data.Sqlite.dll",
+      "sha256": "1078D41C6C0F2CEE48A8B706E3A54CE145705993F19F703D2B3BDF2ABCC59088"
+    },
+    {
+      "name": "SQLitePCLRaw.core.dll",
+      "sha256": "AF340AC9EB9195795660D7FC1114F486B6AB63998F33176E2F24C8E0ACB9AA84"
+    },
+    {
+      "name": "SQLitePCLRaw.batteries_v2.dll",
+      "sha256": "815CE410C9EAB531DD219318E3BA16C5E38E83D361CFBBDBB4BBCA222C497B0B"
+    },
+    {
+      "name": "SQLitePCLRaw.provider.e_sqlite3.dll",
+      "sha256": "EB6696E55882C3000333146B1CD4970439601E11FDEDAE941105CA921F615BD6"
+    },
+    {
+      "name": "e_sqlite3.dll",
+      "sha256": "B7385D722C83FB52142A00477A726723745916D22A555711EE89834C1111FB2E"
+    }
+  ],
+  "originalBuildLogSha256": "4961ccdfab9b602a4452a63a8684588f38252b0f391f3fdb70307fc2baa316cf",
+  "seedReceiptSha256": "f4b54466f8548f63cdf286026680b09878a8d440c9b5757527d4a00cb7e50b26",
+  "reopenReceiptSha256": "2acd31a6515f5e8b9a29e89af955739ff2348e027c7f11134145df93b93648dd",
+  "receiptHashes": {
+    "seed.guard.json": "edec26e3c7dfb86808cb1e11e2c365c29129d63de4aeb94227cb0d8989fcf362",
+    "reopen.guard.json": "26ebc9f990a17169972885966eedfb283c1678f8bb63186670705aa9a0826418"
+  },
+  "scope": "Production package Core/SQLite files hash matched; synthetic helper, not native menu acceptance"
+}

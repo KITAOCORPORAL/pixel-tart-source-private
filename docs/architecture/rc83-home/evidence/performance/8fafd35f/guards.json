@@ -1,0 +1,161 @@
+{
+  "sourceCommit": "8fafd35fb30dfe5308191f86897126ca7fabc0f7",
+  "limitBytes": 2147483648,
+  "scope": "Original per-process owned app snapshots; not aggregate RAM or physical GPU memory",
+  "rows": [
+    {
+      "relative": "perf-standard/stress-arrows-final01/arrows-exit.json",
+      "Id": 7540,
+      "ExitCode": 0,
+      "stop": false,
+      "samples": 520,
+      "peakPrivateBytes": 967077888,
+      "osPeakWorkingSetBytes": 992239616
+    },
+    {
+      "relative": "perf-standard/stress-arrows-final01/fresh-exit.json",
+      "Id": 28888,
+      "ExitCode": 0,
+      "stop": false,
+      "samples": 878,
+      "peakPrivateBytes": 802656256,
+      "osPeakWorkingSetBytes": 872964096
+    },
+    {
+      "relative": "perf-standard/stress-arrows-final02/arrows-exit.json",
+      "Id": 47876,
+      "ExitCode": 0,
+      "stop": false,
+      "samples": 523,
+      "peakPrivateBytes": 952578048,
+      "osPeakWorkingSetBytes": 985612288
+    },
+    {
+      "relative": "perf-standard/stress-arrows-final02/fresh-exit.json",
+      "Id": 38324,
+      "ExitCode": 0,
+      "stop": false,
+      "samples": 877,
+      "peakPrivateBytes": 807231488,
+      "osPeakWorkingSetBytes": 869892096
+    },
+    {
+      "relative": "perf-standard/stress-exposure-final01/exposure-exit.json",
+      "Id": 32480,
+      "ExitCode": 0,
+      "stop": false,
+      "samples": 430,
+      "peakPrivateBytes": 1711382528,
+      "osPeakWorkingSetBytes": 1606234112
+    },
+    {
+      "relative": "perf-standard/stress-exposure-final01/fresh-exit.json",
+      "Id": 43640,
+      "ExitCode": 0,
+      "stop": false,
+      "samples": 876,
+      "peakPrivateBytes": 812150784,
+      "osPeakWorkingSetBytes": 870662144
+    },
+    {
+      "relative": "perf-standard/stress-exposure-final01/switch-exit.json",
+      "Id": 43708,
+      "ExitCode": 0,
+      "stop": false,
+      "samples": 1456,
+      "peakPrivateBytes": 978305024,
+      "osPeakWorkingSetBytes": 999067648
+    },
+    {
+      "relative": "perf-standard/stress-exposure-final01/verify1-exit.json",
+      "Id": 4484,
+      "ExitCode": 0,
+      "stop": false,
+      "samples": 202,
+      "peakPrivateBytes": 845053952,
+      "osPeakWorkingSetBytes": 815702016
+    },
+    {
+      "relative": "perf-standard/stress-exposure-final01/verify2-exit.json",
+      "Id": 48328,
+      "ExitCode": 0,
+      "stop": false,
+      "samples": 184,
+      "peakPrivateBytes": 870473728,
+      "osPeakWorkingSetBytes": 837840896
+    },
+    {
+      "relative": "perf-standard/tools/highlights/exposure-exit.json",
+      "Id": 16928,
+      "ExitCode": -1,
+      "stop": false,
+      "samples": 321,
+      "peakPrivateBytes": 1171009536,
+      "osPeakWorkingSetBytes": 1045348352
+    },
+    {
+      "relative": "perf-standard/tools/temperature/drag-evidence/exposure-exit.json",
+      "Id": 23592,
+      "ExitCode": 0,
+      "stop": false,
+      "samples": 543,
+      "peakPrivateBytes": 1653755904,
+      "osPeakWorkingSetBytes": 1597997056
+    },
+    {
+      "relative": "perf-standard/tools/temperature/exposure-exit.json",
+      "Id": 46180,
+      "ExitCode": 0,
+      "stop": false,
+      "samples": 281,
+      "peakPrivateBytes": 917938176,
+      "osPeakWorkingSetBytes": 851648512
+    },
+    {
+      "relative": "perf-supplement01/highlights/drag-evidence/exposure-exit.json",
+      "Id": 48720,
+      "ExitCode": 0,
+      "stop": false,
+      "samples": 482,
+      "peakPrivateBytes": 1680220160,
+      "osPeakWorkingSetBytes": 1634099200
+    },
+    {
+      "relative": "perf-supplement01/highlights/exposure-exit.json",
+      "Id": 36060,
+      "ExitCode": 0,
+      "stop": false,
+      "samples": 224,
+      "peakPrivateBytes": 919511040,
+      "osPeakWorkingSetBytes": 852955136
+    },
+    {
+      "relative": "perf-supplement01/shadows/drag-evidence/exposure-exit.json",
+      "Id": 45364,
+      "ExitCode": 0,
+      "stop": false,
+      "samples": 470,
+      "peakPrivateBytes": 1679200256,
+      "osPeakWorkingSetBytes": 1610276864
+    },
+    {
+      "relative": "perf-supplement01/shadows/exposure-exit.json",
+      "Id": 46320,
+      "ExitCode": 0,
+      "stop": false,
+      "samples": 225,
+      "peakPrivateBytes": 933314560,
+      "osPeakWorkingSetBytes": 864006144
+    },
+    {
+      "relative": "perf-enhanced/exposure-exit.json",
+      "Id": 40828,
+      "ExitCode": 0,
+      "stop": false,
+      "samples": 482,
+      "peakPrivateBytes": 1691201536,
+      "osPeakWorkingSetBytes": 1626324992
+    }
+  ],
+  "allExitedCleanly": false
+}

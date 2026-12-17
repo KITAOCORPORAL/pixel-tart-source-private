@@ -1,0 +1,152 @@
+{
+  "sourceCommit": "8fafd35fb30dfe5308191f86897126ca7fabc0f7",
+  "status": "VALIDATED_ORIGINAL_EVIDENCE",
+  "suiteStatus": "FAIL",
+  "reportCounts": {
+    "total": 4296,
+    "Passed": 4145,
+    "Failed": 50,
+    "NotExecuted": 101
+  },
+  "serviceCounts": {
+    "total": 4,
+    "Passed": 4,
+    "Failed": 0,
+    "NotExecuted": 0
+  },
+  "files": [
+    {
+      "file": "candidate04/candidate.tsv",
+      "bytes": 1243611,
+      "sha256": "46649454f2deb768c73b7e7c7a558250a2ce4c8b5b90481cddb59593d995bf51"
+    },
+    {
+      "file": "candidate04/failed.tsv",
+      "bytes": 17618,
+      "sha256": "491e603276d60788a04b577bb42df89828e58feb681e7aecd35fd15ab8cb6ca4"
+    },
+    {
+      "file": "candidate04/first-to-split04-changes.tsv",
+      "bytes": 13012,
+      "sha256": "b97e2a529d76f64bb6334a065ca6ed90cf35e9a87cb54aa321022a57c2bfc9c9"
+    },
+    {
+      "file": "candidate04/first-to-split04-new-failures.tsv",
+      "bytes": 507,
+      "sha256": "a3868f90628540b4f182453d9e9ee8e0f3f6ffa64b398b2cb4ec58e58194fd28"
+    },
+    {
+      "file": "candidate04/first-to-split04.tsv",
+      "bytes": 1297840,
+      "sha256": "e56680c7ed5106dbbffe5a2822c2baeedbaef0ffa05af0e7853cb9a625a44a0d"
+    },
+    {
+      "file": "candidate04/not-run.tsv",
+      "bytes": 34458,
+      "sha256": "9becdb2fd7426e574e4cfe6daf7097b05f1f82b3bf086cd99d282458aeba83c7"
+    },
+    {
+      "file": "candidate04/rc82-to-split04-changes.tsv",
+      "bytes": 25912,
+      "sha256": "cccfe9a13c6b14a091c3ed90138d4d3cd6bd6b8f33fd21db48473b3d48b4e7b3"
+    },
+    {
+      "file": "candidate04/rc82-to-split04-new-failures.tsv",
+      "bytes": 898,
+      "sha256": "0e092e2190c52dcbd84d3d0d33fb9725b1562c576567fc67903ef32654471e50"
+    },
+    {
+      "file": "candidate04/rc82-to-split04.tsv",
+      "bytes": 1293539,
+      "sha256": "d1027b1ce9ce86a7607a890580a0cdd55ff99185ec6a1bc988ed5b27d02f9f01"
+    },
+    {
+      "file": "candidate04/results.json",
+      "bytes": 27201,
+      "sha256": "c663e79e8d9ad02ea923ef8d08b7b9a7c7df846ef7dffd5800b4f6431a26ba6a"
+    },
+    {
+      "file": "candidate04/service.tsv",
+      "bytes": 1171,
+      "sha256": "e1b93ede497ecfe3eaa1a927e49df54d925b93f3d0bd79851cf88a0435099c57"
+    },
+    {
+      "file": "candidate04/third-to-split04-changes.tsv",
+      "bytes": 3928,
+      "sha256": "d46f3ce41ec18d631e518233aecf400fea1f7ecfdabc6247399cff22bfb48fd7"
+    },
+    {
+      "file": "candidate04/third-to-split04-new-failures.tsv",
+      "bytes": 110,
+      "sha256": "612eaed0cce68778d97e6a991341eea19219816446e580ef0c8f1a56dbe821ee"
+    },
+    {
+      "file": "candidate04/third-to-split04.tsv",
+      "bytes": 1297835,
+      "sha256": "1527aa58ed91157db9fbd560a25ee6157f3311f2b5cdc2e4372d76717c2bd397"
+    },
+    {
+      "file": "cohorts04/cohorts.json",
+      "bytes": 3417,
+      "sha256": "a6630fbbb1a455d64c3f53e14254d5644a7ef02a8d30d76bd9b5968e90c34728"
+    },
+    {
+      "file": "cohorts04/missing-authorized-input-manifest-to-fourth.tsv",
+      "bytes": 6381,
+      "sha256": "00bb3fa3d8f793197c401a88ab800c5fa1aba54d34c0b37bc0500169e7734002"
+    },
+    {
+      "file": "cohorts04/missing-authorized-input-manifest-to-third.tsv",
+      "bytes": 6364,
+      "sha256": "21e7382d91d715f78ed227a6397a3258b3261ebad6651a1fda5745bdea1f246a"
+    },
+    {
+      "file": "cohorts04/missing-explicit-isolated-root-to-fourth.tsv",
+      "bytes": 5330,
+      "sha256": "251e9f801e7dfe2f9b5fc9d50cffe359c1fd0af8ea0c8f55f38f5a189059f79d"
+    },
+    {
+      "file": "cohorts04/missing-explicit-isolated-root-to-third.tsv",
+      "bytes": 5313,
+      "sha256": "f42d5303fe3f3f0eb0cd590983cf662ed4638ac4f74ba38e4f9d88dcd366e58b"
+    },
+    {
+      "file": "cohorts04/wpf-application-process-isolation-to-fourth.tsv",
+      "bytes": 5877,
+      "sha256": "e437b97421bd8af64acbf3672f1c9f6bf814356b9f2003448f558ae79664fb52"
+    },
+    {
+      "file": "cohorts04/wpf-application-process-isolation-to-third.tsv",
+      "bytes": 5859,
+      "sha256": "8625444212f5c10f7e64ac40e854304a5bcce8048a2cac692b06de525dcc2ae0"
+    },
+    {
+      "file": "FINAL-NUMBERS.txt",
+      "bytes": 1914,
+      "sha256": "4ebd28c30c8d7d614d0d3a71afdcae214ce933a23f9d1a591816eb2410550bcf"
+    }
+  ],
+  "reproductionTools": [
+    {
+      "file": "compare-split04.py",
+      "sha256": "b500099e0fa1ee11ed138370d0faaa7e32fe6b93a0a64b7bb99876b3be365572"
+    },
+    {
+      "file": "Run-Compare04.ps1",
+      "sha256": "7fc6031fc5dff492d69842d301d7884d9ade870d49ebfcc3800d54fa7e4a0e6e"
+    },
+    {
+      "file": "compare-failure-cohorts.py",
+      "sha256": "85e9f55867125e54872bad2c9fae0fcae2980b6fc653ab6cd94ffe823630ac66"
+    },
+    {
+      "file": "integration-selftest.py",
+      "sha256": "f90a1f3f384bab3ac26d09d1d6d3be380330652ba54e351af0d7f5a917df3523"
+    },
+    {
+      "file": "README.md",
+      "sha256": "070ad27ddea29ef9cf5add8d6a4e738b3d37eb9ef2cc8145405b311773013a85"
+    }
+  ],
+  "scope": "Public redacted reports only; raw TRX, process logs, fixtures, photographs and databases not included"
+}

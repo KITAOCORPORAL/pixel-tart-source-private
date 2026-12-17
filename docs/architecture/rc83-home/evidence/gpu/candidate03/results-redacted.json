@@ -1,0 +1,4492 @@
+{
+  "status": "PASS bounded experiment",
+  "sourceCommit": "a8032e1b0702ef40461ba08baf98c246e2dad93a",
+  "verifiedReleaseFiles": 853,
+  "archiveSha256": "a83bb820d84f3376e6a1143f63fe1a201973128bad462b511066beb769d5dfd3",
+  "coreSha256": "74C0496FCE5A75B769A33E3A1257C0B78D446451DB32BCB6088CBE5CBCCD612E",
+  "backendSha256": "FEB4D327DC5E4029DA49158434B362517C5F0CA925D1E9A44CFE0909431583F3",
+  "sourceSha256": "5f1f9b5b7899d983042ca038e7718b4ef6bb9d0f54ce05c15b66bf86316c02dd",
+  "nonExclusive": true,
+  "hardware": "Home RTX5060Ti 16GB, i7-14700KF,64GB, not company GTX1650",
+  "dimensions": [
+    {
+      "edge": 320,
+      "space": "LinearProPhotoD50V2",
+      "kind": "automatic actual Preview path (ICC to sRGB; no WPF)",
+      "autoCallsPerRepeat": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "firstPreviewCpuMs": 28.2003,
+      "firstPreviewAutomaticMs": 21.8435,
+      "warmMedianCpuPreviewMs": 21.0742,
+      "warmMedianAutomaticPreviewMs": 21.0307,
+      "warmMedianForcedExecuteTotalMs": 2.8123,
+      "warmMedianUploadMs": 1.2767,
+      "warmMedianDispatchMs": 0.2109,
+      "warmMedianReadbackMs": 0.4868,
+      "tiles": 1,
+      "maxForcedError": 1.7881393432617188e-07,
+      "maxAutomaticIccError": 0
+    },
+    {
+      "edge": 320,
+      "space": "LinearSRgbD65",
+      "kind": "automatic actual Preview path (ICC to sRGB; no WPF)",
+      "autoCallsPerRepeat": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "firstPreviewCpuMs": 19.364,
+      "firstPreviewAutomaticMs": 17.4252,
+      "warmMedianCpuPreviewMs": 14.7554,
+      "warmMedianAutomaticPreviewMs": 14.4539,
+      "warmMedianForcedExecuteTotalMs": 2.8421,
+      "warmMedianUploadMs": 1.2727,
+      "warmMedianDispatchMs": 0.2113,
+      "warmMedianReadbackMs": 0.5244,
+      "tiles": 1,
+      "maxForcedError": 1.7881393432617188e-07,
+      "maxAutomaticIccError": 0
+    },
+    {
+      "edge": 320,
+      "space": "ACEScgAP1D60",
+      "kind": "automatic actual Preview path (ICC to sRGB; no WPF)",
+      "autoCallsPerRepeat": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "firstPreviewCpuMs": 22.2063,
+      "firstPreviewAutomaticMs": 20.7113,
+      "warmMedianCpuPreviewMs": 13.126,
+      "warmMedianAutomaticPreviewMs": 13.099,
+      "warmMedianForcedExecuteTotalMs": 2.6034,
+      "warmMedianUploadMs": 1.1609,
+      "warmMedianDispatchMs": 0.2095,
+      "warmMedianReadbackMs": 0.4923,
+      "tiles": 1,
+      "maxForcedError": 1.7881393432617188e-07,
+      "maxAutomaticIccError": 0
+    },
+    {
+      "edge": 800,
+      "space": "LinearProPhotoD50V2",
+      "kind": "automatic actual Preview path (ICC to sRGB; no WPF)",
+      "autoCallsPerRepeat": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "firstPreviewCpuMs": 146.6954,
+      "firstPreviewAutomaticMs": 119.4716,
+      "warmMedianCpuPreviewMs": 124.1397,
+      "warmMedianAutomaticPreviewMs": 95.2689,
+      "warmMedianForcedExecuteTotalMs": 6.8466,
+      "warmMedianUploadMs": 2.8476,
+      "warmMedianDispatchMs": 0.5262,
+      "warmMedianReadbackMs": 1.8146,
+      "tiles": 2,
+      "maxForcedError": 3.5762786865234375e-07,
+      "maxAutomaticIccError": 2.384185791015625e-07
+    },
+    {
+      "edge": 800,
+      "space": "LinearSRgbD65",
+      "kind": "automatic actual Preview path (ICC to sRGB; no WPF)",
+      "autoCallsPerRepeat": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "firstPreviewCpuMs": 79.0377,
+      "firstPreviewAutomaticMs": 63.5264,
+      "warmMedianCpuPreviewMs": 77.0312,
+      "warmMedianAutomaticPreviewMs": 63.3604,
+      "warmMedianForcedExecuteTotalMs": 7.3204,
+      "warmMedianUploadMs": 3.0783,
+      "warmMedianDispatchMs": 0.5385,
+      "warmMedianReadbackMs": 1.8114,
+      "tiles": 2,
+      "maxForcedError": 3.5762786865234375e-07,
+      "maxAutomaticIccError": 2.384185791015625e-07
+    },
+    {
+      "edge": 800,
+      "space": "ACEScgAP1D60",
+      "kind": "automatic actual Preview path (ICC to sRGB; no WPF)",
+      "autoCallsPerRepeat": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "firstPreviewCpuMs": 81.2893,
+      "firstPreviewAutomaticMs": 65.2697,
+      "warmMedianCpuPreviewMs": 80.0321,
+      "warmMedianAutomaticPreviewMs": 63.4424,
+      "warmMedianForcedExecuteTotalMs": 7.1004,
+      "warmMedianUploadMs": 3.4199,
+      "warmMedianDispatchMs": 0.5467,
+      "warmMedianReadbackMs": 1.8769999999999998,
+      "tiles": 2,
+      "maxForcedError": 3.5762786865234375e-07,
+      "maxAutomaticIccError": 2.384185791015625e-07
+    },
+    {
+      "edge": 1600,
+      "space": "LinearProPhotoD50V2",
+      "kind": "automatic actual Preview path (ICC to sRGB; no WPF)",
+      "autoCallsPerRepeat": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "firstPreviewCpuMs": 425.7573,
+      "firstPreviewAutomaticMs": 296.056,
+      "warmMedianCpuPreviewMs": 299.0451,
+      "warmMedianAutomaticPreviewMs": 242.0972,
+      "warmMedianForcedExecuteTotalMs": 19.2123,
+      "warmMedianUploadMs": 7.756399999999999,
+      "warmMedianDispatchMs": 1.8434,
+      "warmMedianReadbackMs": 7.1674,
+      "tiles": 7,
+      "maxForcedError": 2.384185791015625e-07,
+      "maxAutomaticIccError": 2.384185791015625e-07
+    },
+    {
+      "edge": 1600,
+      "space": "LinearSRgbD65",
+      "kind": "automatic actual Preview path (ICC to sRGB; no WPF)",
+      "autoCallsPerRepeat": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "firstPreviewCpuMs": 315.1329,
+      "firstPreviewAutomaticMs": 240.6294,
+      "warmMedianCpuPreviewMs": 306.1904,
+      "warmMedianAutomaticPreviewMs": 262.9606,
+      "warmMedianForcedExecuteTotalMs": 43.2497,
+      "warmMedianUploadMs": 14.2861,
+      "warmMedianDispatchMs": 2.944,
+      "warmMedianReadbackMs": 17.5868,
+      "tiles": 7,
+      "maxForcedError": 3.5762786865234375e-07,
+      "maxAutomaticIccError": 2.384185791015625e-07
+    },
+    {
+      "edge": 1600,
+      "space": "ACEScgAP1D60",
+      "kind": "automatic actual Preview path (ICC to sRGB; no WPF)",
+      "autoCallsPerRepeat": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "firstPreviewCpuMs": 303.1877,
+      "firstPreviewAutomaticMs": 264.3438,
+      "warmMedianCpuPreviewMs": 319.6421,
+      "warmMedianAutomaticPreviewMs": 298.7833,
+      "warmMedianForcedExecuteTotalMs": 45.891,
+      "warmMedianUploadMs": 16.2961,
+      "warmMedianDispatchMs": 4.5953,
+      "warmMedianReadbackMs": 20.545300000000005,
+      "tiles": 7,
+      "maxForcedError": 3.5762786865234375e-07,
+      "maxAutomaticIccError": 2.980232238769531e-07
+    },
+    {
+      "edge": 2560,
+      "width": 2560,
+      "height": 1707,
+      "space": "LinearProPhotoD50V2",
+      "kind": "explicit forced Execute PreviewComputePlan; no actual Preview invocation",
+      "autoCallsPerRepeat": null,
+      "automaticPolicyAccepts": true,
+      "firstProcessOrPlanCallMs": 335.5562,
+      "firstPhase": "first process device/JIT call",
+      "warmMedianForcedCallMs": 40.2126,
+      "warmMedianForcedExecuteTotalMs": 39.7173,
+      "warmMedianUploadMs": 14.362200000000001,
+      "warmMedianDispatchMs": 3.1243,
+      "warmMedianReadbackMs": 16.625349999999997,
+      "tiles": 17,
+      "maxForcedError": 4.76837158203125e-07,
+      "maxMeanError": 3.050596327947368e-09,
+      "maxScaledError": 4.6867416998390337e-07,
+      "maxRelativeFloor1e6": 0.001474660393796512,
+      "worst": {
+        "channelIndex": 5117491,
+        "x": 870,
+        "y": 666,
+        "channel": 1,
+        "cpu": 1.0174172,
+        "gpu": 1.0174167
+      },
+      "nonfinite": 0
+    },
+    {
+      "edge": 2560,
+      "width": 2560,
+      "height": 1707,
+      "space": "LinearSRgbD65",
+      "kind": "explicit forced Execute PreviewComputePlan; no actual Preview invocation",
+      "autoCallsPerRepeat": null,
+      "automaticPolicyAccepts": true,
+      "firstProcessOrPlanCallMs": 40.7577,
+      "firstPhase": "first workspace plan call, warmed device",
+      "warmMedianForcedCallMs": 43.2421,
+      "warmMedianForcedExecuteTotalMs": 42.5878,
+      "warmMedianUploadMs": 15.22695,
+      "warmMedianDispatchMs": 3.33265,
+      "warmMedianReadbackMs": 17.56435,
+      "tiles": 17,
+      "maxForcedError": 3.5762786865234375e-07,
+      "maxMeanError": 3.9049991045409335e-09,
+      "maxScaledError": 3.536135414184005e-07,
+      "maxRelativeFloor1e6": 0.0015714698557005003,
+      "worst": {
+        "channelIndex": 5148200,
+        "x": 866,
+        "y": 670,
+        "channel": 2,
+        "cpu": 1.0485938,
+        "gpu": 1.0485934
+      },
+      "nonfinite": 0
+    },
+    {
+      "edge": 2560,
+      "width": 2560,
+      "height": 1707,
+      "space": "ACEScgAP1D60",
+      "kind": "explicit forced Execute PreviewComputePlan; no actual Preview invocation",
+      "autoCallsPerRepeat": null,
+      "automaticPolicyAccepts": true,
+      "firstProcessOrPlanCallMs": 40.3324,
+      "firstPhase": "first workspace plan call, warmed device",
+      "warmMedianForcedCallMs": 40.6258,
+      "warmMedianForcedExecuteTotalMs": 40.12605,
+      "warmMedianUploadMs": 14.438100000000002,
+      "warmMedianDispatchMs": 3.06355,
+      "warmMedianReadbackMs": 16.763749999999998,
+      "tiles": 17,
+      "maxForcedError": 3.5762786865234375e-07,
+      "maxMeanError": 3.765144727948925e-09,
+      "maxScaledError": 3.5359607800659506e-07,
+      "maxRelativeFloor1e6": 0.004317054015046677,
+      "worst": {
+        "channelIndex": 5125158,
+        "x": 866,
+        "y": 667,
+        "channel": 0,
+        "cpu": 1.0581696,
+        "gpu": 1.0581692
+      },
+      "nonfinite": 0
+    },
+    {
+      "edge": 4608,
+      "width": 4608,
+      "height": 3072,
+      "space": "LinearProPhotoD50V2",
+      "kind": "explicit forced Execute PreviewComputePlan; no actual Preview invocation",
+      "autoCallsPerRepeat": null,
+      "automaticPolicyAccepts": false,
+      "firstProcessOrPlanCallMs": 356.8154,
+      "firstPhase": "first process device/JIT call",
+      "warmMedianForcedCallMs": 120.95785000000001,
+      "warmMedianForcedExecuteTotalMs": 120.44515,
+      "warmMedianUploadMs": 42.9721,
+      "warmMedianDispatchMs": 9.68035,
+      "warmMedianReadbackMs": 52.40325,
+      "tiles": 54,
+      "maxForcedError": 3.5762786865234375e-07,
+      "maxMeanError": 3.058170433014012e-09,
+      "maxScaledError": 3.386160446214679e-07,
+      "maxRelativeFloor1e6": 0.002207059424108593,
+      "worst": {
+        "channelIndex": 26505831,
+        "x": 1741,
+        "y": 1917,
+        "channel": 0,
+        "cpu": 1.0561457,
+        "gpu": 1.056146
+      },
+      "nonfinite": 0
+    },
+    {
+      "edge": 4608,
+      "width": 4608,
+      "height": 3072,
+      "space": "LinearSRgbD65",
+      "kind": "explicit forced Execute PreviewComputePlan; no actual Preview invocation",
+      "autoCallsPerRepeat": null,
+      "automaticPolicyAccepts": false,
+      "firstProcessOrPlanCallMs": 126.0877,
+      "firstPhase": "first workspace plan call, warmed device",
+      "warmMedianForcedCallMs": 126.50385,
+      "warmMedianForcedExecuteTotalMs": 125.9211,
+      "warmMedianUploadMs": 44.52585,
+      "warmMedianDispatchMs": 12.6644,
+      "warmMedianReadbackMs": 52.17145000000001,
+      "tiles": 54,
+      "maxForcedError": 4.76837158203125e-07,
+      "maxMeanError": 3.925815769274414e-09,
+      "maxScaledError": 4.574096184323269e-07,
+      "maxRelativeFloor1e6": 0.008165272902260767,
+      "worst": {
+        "channelIndex": 26547310,
+        "x": 1743,
+        "y": 1920,
+        "channel": 1,
+        "cpu": 1.042473,
+        "gpu": 1.0424725
+      },
+      "nonfinite": 0
+    },
+    {
+      "edge": 4608,
+      "width": 4608,
+      "height": 3072,
+      "space": "ACEScgAP1D60",
+      "kind": "explicit forced Execute PreviewComputePlan; no actual Preview invocation",
+      "autoCallsPerRepeat": null,
+      "automaticPolicyAccepts": false,
+      "firstProcessOrPlanCallMs": 125.2441,
+      "firstPhase": "first workspace plan call, warmed device",
+      "warmMedianForcedCallMs": 209.73135,
+      "warmMedianForcedExecuteTotalMs": 209.1871,
+      "warmMedianUploadMs": 70.23745,
+      "warmMedianDispatchMs": 17.029249999999998,
+      "warmMedianReadbackMs": 94.40220000000001,
+      "tiles": 54,
+      "maxForcedError": 4.76837158203125e-07,
+      "maxMeanError": 3.769450420386396e-09,
+      "maxScaledError": 4.5751854522828173e-07,
+      "maxRelativeFloor1e6": 0.003259913228248479,
+      "worst": {
+        "channelIndex": 26492005,
+        "x": 1740,
+        "y": 1916,
+        "channel": 1,
+        "cpu": 1.0422248,
+        "gpu": 1.0422243
+      },
+      "nonfinite": 0
+    }
+  ],
+  "runs": [
+    {
+      "edge": 320,
+      "guard": {
+        "limitBytes": 2147483648,
+        "samples": 92,
+        "stopped": false,
+        "reason": null,
+        "exitCode": 0,
+        "seconds": 5.407000000006519,
+        "privatePeakBytes": 972296192,
+        "workingSetPeakBytes": 776441856,
+        "observedOwnedProcesses": 1,
+        "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+      },
+      "background": {
+        "scope": "Whole GPU includes other unknown process use; not exclusive attribution",
+        "first": [
+          "2026/12/18 01:33:14.864",
+          "NVIDIA GeForce RTX 5060 Ti",
+          "610.88",
+          "16311",
+          "6356",
+          "1",
+          "26",
+          "9.66"
+        ],
+        "last": [
+          "2026/12/18 01:33:20.819",
+          "NVIDIA GeForce RTX 5060 Ti",
+          "610.88",
+          "16311",
+          "6357",
+          "0",
+          "2",
+          "15.35"
+        ],
+        "usedMiBMin": 6356.0,
+        "usedMiBMax": 6399.0,
+        "gpuUtilMax": 5.0,
+        "memoryUtilMax": 28.0,
+        "powerWMax": 26.48
+      },
+      "result": {
+        "status": "PASS",
+        "fallbackRows": [
+          {
+            "kind": "unavailable",
+            "Calls": 1,
+            "cpuExact": true,
+            "inputUnchanged": true,
+            "hash": "39E5368998B03CB6DC2272A3AB717198E144E2FD61FDCD378E0B84EEF50C50F9"
+          },
+          {
+            "kind": "allocation",
+            "Calls": 1,
+            "cpuExact": true,
+            "inputUnchanged": true,
+            "hash": "39E5368998B03CB6DC2272A3AB717198E144E2FD61FDCD378E0B84EEF50C50F9"
+          },
+          {
+            "kind": "dispatch",
+            "Calls": 1,
+            "cpuExact": true,
+            "inputUnchanged": true,
+            "hash": "39E5368998B03CB6DC2272A3AB717198E144E2FD61FDCD378E0B84EEF50C50F9"
+          },
+          {
+            "kind": "nonfinite",
+            "Calls": 1,
+            "cpuExact": true,
+            "inputUnchanged": true,
+            "hash": "39E5368998B03CB6DC2272A3AB717198E144E2FD61FDCD378E0B84EEF50C50F9"
+          },
+          {
+            "kind": "size",
+            "Calls": 1,
+            "cpuExact": true,
+            "inputUnchanged": true,
+            "hash": "39E5368998B03CB6DC2272A3AB717198E144E2FD61FDCD378E0B84EEF50C50F9"
+          },
+          {
+            "kind": "cancel",
+            "Calls": 1,
+            "cancellationPropagated": true
+          }
+        ],
+        "rawHash": "5F1F9B5B7899D983042CA038E7718B4EF6BB9D0F54CE05C15B66BF86316C02DD",
+        "Width": 4608,
+        "Height": 3072,
+        "sourceDomain": "LinearProPhotoD50V2",
+        "coreSha": "74C0496FCE5A75B769A33E3A1257C0B78D446451DB32BCB6088CBE5CBCCD612E",
+        "backendSha": "FEB4D327DC5E4029DA49158434B362517C5F0CA925D1E9A44CFE0909431583F3",
+        "rows": [
+          {
+            "space": "LinearProPhotoD50V2",
+            "blend": "Normal",
+            "inputHash": "B650D33F15F8AC7143F2B708633DD4FD75633AD01FF2CE5CEE660620B6C97440",
+            "cpuHash": "0F8461AAD307CA59331F1CB47CBD58A5340E06E1D34D8500D032BA81B216C579",
+            "gpuHash": "CFA350441690DD1C3BA2E6598E6FA4462EC409AA93F1ADDCC8889FAC62CCBAC1",
+            "cpuMs": 89.6628,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 2,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 4.528600000000001,
+              "DispatchMs": 7.2562,
+              "ReadbackMs": 2.3732,
+              "TotalMs": 311.0467
+            },
+            "error": {
+              "maxAbs": 4.76837158203125e-07,
+              "meanAbs": 1.77933793795376e-09,
+              "maxScaled": 1.4901161193847656e-07,
+              "maxRelativeFloor1e6": 0.00045029464393573325,
+              "worstChannel": 9,
+              "cpuWorst": 4.2242994,
+              "gpuWorst": 4.224299,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "space": "LinearProPhotoD50V2",
+            "blend": "Multiply",
+            "inputHash": "B650D33F15F8AC7143F2B708633DD4FD75633AD01FF2CE5CEE660620B6C97440",
+            "cpuHash": "F75EA2A6A620470B83200CCC0664DC6596CCC6184E0692E47C17AA457ACEF912",
+            "gpuHash": "11A090C6BF5129998E9EE6539AAA889B0D55DD324C6AD777898C5A14EA332DE8",
+            "cpuMs": 189.7147,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 2,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 2.7603,
+              "DispatchMs": 0.4324,
+              "ReadbackMs": 1.8184,
+              "TotalMs": 6.2152
+            },
+            "error": {
+              "maxAbs": 9.5367431640625e-07,
+              "meanAbs": 1.3913470161379046e-09,
+              "maxScaled": 1.1781642339735202e-07,
+              "maxRelativeFloor1e6": 0.0006039755362508004,
+              "worstChannel": 9,
+              "cpuWorst": 8.094579,
+              "gpuWorst": 8.094578,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "space": "LinearProPhotoD50V2",
+            "blend": "Screen",
+            "inputHash": "B650D33F15F8AC7143F2B708633DD4FD75633AD01FF2CE5CEE660620B6C97440",
+            "cpuHash": "97B6B31BFE65CA70B27FA1F80B5B2469C690FCBC24438059B7A44DDD9F0FC7FF",
+            "gpuHash": "523865FCF664514090F0741935BE96EC77A50167DCBB0D51CB71F6D21047C237",
+            "cpuMs": 193.3571,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 2,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 3.0440000000000005,
+              "DispatchMs": 0.4433,
+              "ReadbackMs": 1.8893,
+              "TotalMs": 6.7188
+            },
+            "error": {
+              "maxAbs": 2.384185791015625e-07,
+              "meanAbs": 6.540872190975635e-09,
+              "maxScaled": 2.031759654210761e-07,
+              "maxRelativeFloor1e6": 0.0193509492874,
+              "worstChannel": 10,
+              "cpuWorst": 1.1734586,
+              "gpuWorst": 1.1734588,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "space": "LinearProPhotoD50V2",
+            "blend": "Darken",
+            "inputHash": "B650D33F15F8AC7143F2B708633DD4FD75633AD01FF2CE5CEE660620B6C97440",
+            "cpuHash": "8B50516E4096B92E55DF2A55F2BF34E0BF53FEABC398C59823DBC750BA763ABC",
+            "gpuHash": "F34F49196392C9DD88D2EDB30F130943C324EEFF024C9F33238BF5397E7DEAB7",
+            "cpuMs": 194.3631,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 2,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 2.5266,
+              "DispatchMs": 0.4223,
+              "ReadbackMs": 1.8406,
+              "TotalMs": 5.9624
+            },
+            "error": {
+              "maxAbs": 2.384185791015625e-07,
+              "meanAbs": 1.6792114230585482e-09,
+              "maxScaled": 1.1920928955078125e-07,
+              "maxRelativeFloor1e6": 0.0003604738649483836,
+              "worstChannel": 8,
+              "cpuWorst": 2.6170378,
+              "gpuWorst": 2.617038,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "space": "LinearProPhotoD50V2",
+            "blend": "Lighten",
+            "inputHash": "B650D33F15F8AC7143F2B708633DD4FD75633AD01FF2CE5CEE660620B6C97440",
+            "cpuHash": "03FA489C058E4DEEE0EF366B99B5B16AD6E4504C64024F830F6F4FD76280FD2B",
+            "gpuHash": "0D6977B8EDE14E47AA013CAEDB3DEBFCC00765AC545003760FF7F0FA0D01D9A6",
+            "cpuMs": 45.9142,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 2,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 2.9153000000000002,
+              "DispatchMs": 0.4538,
+              "ReadbackMs": 1.8034999999999999,
+              "TotalMs": 6.3001
+            },
+            "error": {
+              "maxAbs": 4.76837158203125e-07,
+              "meanAbs": 1.7789088266118283e-09,
+              "maxScaled": 1.4901161193847656e-07,
+              "maxRelativeFloor1e6": 0.0005366233957569409,
+              "worstChannel": 9,
+              "cpuWorst": 4.2242994,
+              "gpuWorst": 4.224299,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "space": "LinearSRgbD65",
+            "blend": "Normal",
+            "inputHash": "B650D33F15F8AC7143F2B708633DD4FD75633AD01FF2CE5CEE660620B6C97440",
+            "cpuHash": "135DE1D6A9BA709BECA7AA62782310212321A00A997632F7B2C690D7F26ACD6A",
+            "gpuHash": "D67FCBF293D7785E3F593C4BF3F8501E959C110A235970DA8B6B68CBE37F8CA5",
+            "cpuMs": 121.5764,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 2,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 2.8617999999999997,
+              "DispatchMs": 0.4446,
+              "ReadbackMs": 1.9049999999999998,
+              "TotalMs": 6.3873
+            },
+            "error": {
+              "maxAbs": 4.76837158203125e-07,
+              "meanAbs": 2.2702827675737906e-09,
+              "maxScaled": 2.0170597535126087e-07,
+              "maxRelativeFloor1e6": 0.0013826593203702942,
+              "worstChannel": 9,
+              "cpuWorst": 4.2367115,
+              "gpuWorst": 4.236711,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "space": "LinearSRgbD65",
+            "blend": "Multiply",
+            "inputHash": "B650D33F15F8AC7143F2B708633DD4FD75633AD01FF2CE5CEE660620B6C97440",
+            "cpuHash": "0D52B642888DDB778B51D1AE7810BE6C08B4FF24D938C3FD91F372BD4B06E095",
+            "gpuHash": "8AB1C815F47EC514EEB748632AD44F47449F14E42774BAB0309370B90DB43AE7",
+            "cpuMs": 120.391,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 2,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 2.9652,
+              "DispatchMs": 0.44100000000000006,
+              "ReadbackMs": 1.9551,
+              "TotalMs": 6.5708
+            },
+            "error": {
+              "maxAbs": 1.9073486328125e-06,
+              "meanAbs": 1.677120409583851e-09,
+              "maxScaled": 3.005549446498014e-07,
+              "maxRelativeFloor1e6": 0.0016569572380831232,
+              "worstChannel": 9,
+              "cpuWorst": 9.19479,
+              "gpuWorst": 9.194788,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "space": "LinearSRgbD65",
+            "blend": "Screen",
+            "inputHash": "B650D33F15F8AC7143F2B708633DD4FD75633AD01FF2CE5CEE660620B6C97440",
+            "cpuHash": "3A88F27DCA0B801AEA653EFD5EC1F3AD8186F068501CCF4C1EF0B040C97BC556",
+            "gpuHash": "6AA2A71218BD89299AFFCDDF624E634701E0D853247F2E6016013CE2AB46B013",
+            "cpuMs": 68.2267,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 2,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 3.0808,
+              "DispatchMs": 0.4996,
+              "ReadbackMs": 1.8745,
+              "TotalMs": 6.6983
+            },
+            "error": {
+              "maxAbs": 1.0728836059570312e-06,
+              "meanAbs": 6.196089250540256e-09,
+              "maxScaled": 9.732351677879056e-07,
+              "maxRelativeFloor1e6": 0.017304031985077017,
+              "worstChannel": 9,
+              "cpuWorst": -1.1023889,
+              "gpuWorst": -1.1023878,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "space": "LinearSRgbD65",
+            "blend": "Darken",
+            "inputHash": "B650D33F15F8AC7143F2B708633DD4FD75633AD01FF2CE5CEE660620B6C97440",
+            "cpuHash": "A5EEE089DD5D88F654E1680F9E1BBCFA3254EE0217F19B86F3E245444EB075F1",
+            "gpuHash": "379C4F2CC931E535D9A4EBA24BDFE25ECA4F20E5E2313D723F550DE0913F43C5",
+            "cpuMs": 51.5481,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 2,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 2.8545,
+              "DispatchMs": 0.49069999999999997,
+              "ReadbackMs": 1.8959,
+              "TotalMs": 6.4834
+            },
+            "error": {
+              "maxAbs": 7.152557373046875e-07,
+              "meanAbs": 2.166869976663785e-09,
+              "maxScaled": 2.74972069712019e-07,
+              "maxRelativeFloor1e6": 0.0017577121980139054,
+              "worstChannel": 8,
+              "cpuWorst": 2.6011941,
+              "gpuWorst": 2.6011949,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "space": "LinearSRgbD65",
+            "blend": "Lighten",
+            "inputHash": "B650D33F15F8AC7143F2B708633DD4FD75633AD01FF2CE5CEE660620B6C97440",
+            "cpuHash": "97EDF2BFA103F408F19A037E4ABC580910E6D2A952F05EFC38CCFB8E22BBFDDC",
+            "gpuHash": "3952642381CBC4A13DE818066946A7DC549D1B2BB7CA6ED8FCB247BAD0CCA906",
+            "cpuMs": 50.825,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 2,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 2.7846,
+              "DispatchMs": 0.4825,
+              "ReadbackMs": 1.9468999999999999,
+              "TotalMs": 6.4246
+            },
+            "error": {
+              "maxAbs": 4.76837158203125e-07,
+              "meanAbs": 2.2682526169316562e-09,
+              "maxScaled": 1.655731388709932e-07,
+              "maxRelativeFloor1e6": 0.0009803784450923558,
+              "worstChannel": 8,
+              "cpuWorst": 2.8799186,
+              "gpuWorst": 2.879919,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "space": "ACEScgAP1D60",
+            "blend": "Normal",
+            "inputHash": "B650D33F15F8AC7143F2B708633DD4FD75633AD01FF2CE5CEE660620B6C97440",
+            "cpuHash": "DF450C45C4A06D5EC72556B90195F4AB2619337552A02169FE03F64A3CBBC149",
+            "gpuHash": "10E983BF517E220B267101038BE91C04CD6A0449836BD6E345011B0961C0A90D",
+            "cpuMs": 48.6791,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 2,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 3.1705,
+              "DispatchMs": 0.4809,
+              "ReadbackMs": 1.9098000000000002,
+              "TotalMs": 6.7838
+            },
+            "error": {
+              "maxAbs": 4.76837158203125e-07,
+              "meanAbs": 2.173978306868291e-09,
+              "maxScaled": 1.9747529156239423e-07,
+              "maxRelativeFloor1e6": 0.0006490351930746918,
+              "worstChannel": 8,
+              "cpuWorst": 2.8721914,
+              "gpuWorst": 2.872191,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "space": "ACEScgAP1D60",
+            "blend": "Multiply",
+            "inputHash": "B650D33F15F8AC7143F2B708633DD4FD75633AD01FF2CE5CEE660620B6C97440",
+            "cpuHash": "311DDA3866D736DE37CC4BAD5B9D3DFC6E35E5B97B0338DC703037819680C118",
+            "gpuHash": "D5C1D28A8B0D0D98F73F1D88D657D13C8775E4116AB14E7E0D45F18CA3169AD9",
+            "cpuMs": 20.1809,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 2,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 3.0336999999999996,
+              "DispatchMs": 0.5048,
+              "ReadbackMs": 2.0511,
+              "TotalMs": 7.0818
+            },
+            "error": {
+              "maxAbs": 9.5367431640625e-07,
+              "meanAbs": 1.622323601268592e-09,
+              "maxScaled": 2.099567142740017e-07,
+              "maxRelativeFloor1e6": 0.0005223910193308257,
+              "worstChannel": 8,
+              "cpuWorst": 4.5422425,
+              "gpuWorst": 4.5422435,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "space": "ACEScgAP1D60",
+            "blend": "Screen",
+            "inputHash": "B650D33F15F8AC7143F2B708633DD4FD75633AD01FF2CE5CEE660620B6C97440",
+            "cpuHash": "8333F088F3A8B00EF9296A3FAAD8A129E3711FA1F89DD1E4A324945A9D4C13CB",
+            "gpuHash": "B7B56417DD0FB54A4EDF6B8A18812F28918A9E8CCEF27928A42E573D4B185AFD",
+            "cpuMs": 18.5389,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 2,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 2.7463,
+              "DispatchMs": 0.40890000000000004,
+              "ReadbackMs": 1.8598,
+              "TotalMs": 6.2087
+            },
+            "error": {
+              "maxAbs": 5.364418029785156e-07,
+              "meanAbs": 6.600011619166224e-09,
+              "maxScaled": 5.364418029785156e-07,
+              "maxRelativeFloor1e6": 0.019455569599813316,
+              "worstChannel": 8,
+              "cpuWorst": 0.9537988,
+              "gpuWorst": 0.95379823,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "space": "ACEScgAP1D60",
+            "blend": "Darken",
+            "inputHash": "B650D33F15F8AC7143F2B708633DD4FD75633AD01FF2CE5CEE660620B6C97440",
+            "cpuHash": "03BA619919A82DF7634802F705C7E60A5BAAFCFF39D71E28BF9255D9282DB3F5",
+            "gpuHash": "BB8CDD96C69FFB7C64776B986DB3DED14A3B29586F0937639C67FD74F5752C8E",
+            "cpuMs": 16.5462,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 2,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 2.6325000000000003,
+              "DispatchMs": 0.478,
+              "ReadbackMs": 1.7576999999999998,
+              "TotalMs": 6.1391
+            },
+            "error": {
+              "maxAbs": 2.384185791015625e-07,
+              "meanAbs": 2.071615900760093e-09,
+              "maxScaled": 1.4901161193847656e-07,
+              "maxRelativeFloor1e6": 0.0014351826393976808,
+              "worstChannel": 8,
+              "cpuWorst": 2.6126218,
+              "gpuWorst": 2.612622,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "space": "ACEScgAP1D60",
+            "blend": "Lighten",
+            "inputHash": "B650D33F15F8AC7143F2B708633DD4FD75633AD01FF2CE5CEE660620B6C97440",
+            "cpuHash": "78C18601DF9B1842B600634507C3B32203F5241C4A0A703BD1292C7DD8930B2F",
+            "gpuHash": "77EB77358D956B6E69638865D7F5EB1F1E06E8FB92ADCBFDB8A1D51F0E45C4F4",
+            "cpuMs": 16.5553,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 2,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 2.9085,
+              "DispatchMs": 0.6279,
+              "ReadbackMs": 1.8654000000000002,
+              "TotalMs": 6.5925
+            },
+            "error": {
+              "maxAbs": 4.76837158203125e-07,
+              "meanAbs": 2.173782933806528e-09,
+              "maxScaled": 1.6592160950598085e-07,
+              "maxRelativeFloor1e6": 0.000551648324304341,
+              "worstChannel": 8,
+              "cpuWorst": 2.8738701,
+              "gpuWorst": 2.8738706,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          }
+        ],
+        "runs": [
+          {
+            "edge": 320,
+            "space": "LinearProPhotoD50V2",
+            "repeat": 0,
+            "Calls": 0,
+            "cpuMs": 2.6779,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 1,
+              "PeakDeviceBytes": 6543844,
+              "UploadMs": 1.5274,
+              "DispatchMs": 0.2244,
+              "ReadbackMs": 0.5368,
+              "TotalMs": 3.4647
+            },
+            "error": {
+              "maxAbs": 1.7881393432617188e-07,
+              "meanAbs": 3.07351878296922e-09,
+              "maxScaled": 1.7881393432617188e-07,
+              "maxRelativeFloor1e6": 5.268495712761613e-07,
+              "worstChannel": 67644,
+              "cpuWorst": 0.5519528,
+              "gpuWorst": 0.5519526,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            },
+            "cpuPreviewMs": 28.2003,
+            "autoPreviewMs": 21.8435,
+            "displayError": {
+              "maxAbs": 0,
+              "meanAbs": 0,
+              "maxScaled": 0,
+              "maxRelativeFloor1e6": 0,
+              "worstChannel": -1,
+              "cpuWorst": 0,
+              "gpuWorst": 0,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "edge": 320,
+            "space": "LinearProPhotoD50V2",
+            "repeat": 1,
+            "Calls": 0,
+            "cpuMs": 2.5219,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 1,
+              "PeakDeviceBytes": 6543844,
+              "UploadMs": 1.2767,
+              "DispatchMs": 0.2047,
+              "ReadbackMs": 0.4781,
+              "TotalMs": 2.8724
+            },
+            "error": {
+              "maxAbs": 1.7881393432617188e-07,
+              "meanAbs": 3.07351878296922e-09,
+              "maxScaled": 1.7881393432617188e-07,
+              "maxRelativeFloor1e6": 5.268495712761613e-07,
+              "worstChannel": 67644,
+              "cpuWorst": 0.5519528,
+              "gpuWorst": 0.5519526,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            },
+            "cpuPreviewMs": 21.0742,
+            "autoPreviewMs": 21.0319,
+            "displayError": {
+              "maxAbs": 0,
+              "meanAbs": 0,
+              "maxScaled": 0,
+              "maxRelativeFloor1e6": 0,
+              "worstChannel": -1,
+              "cpuWorst": 0,
+              "gpuWorst": 0,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "edge": 320,
+            "space": "LinearProPhotoD50V2",
+            "repeat": 2,
+            "Calls": 0,
+            "cpuMs": 2.5058,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 1,
+              "PeakDeviceBytes": 6543844,
+              "UploadMs": 1.2832,
+              "DispatchMs": 0.2197,
+              "ReadbackMs": 0.5351,
+              "TotalMs": 2.8123
+            },
+            "error": {
+              "maxAbs": 1.7881393432617188e-07,
+              "meanAbs": 3.07351878296922e-09,
+              "maxScaled": 1.7881393432617188e-07,
+              "maxRelativeFloor1e6": 5.268495712761613e-07,
+              "worstChannel": 67644,
+              "cpuWorst": 0.5519528,
+              "gpuWorst": 0.5519526,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            },
+            "cpuPreviewMs": 21.0736,
+            "autoPreviewMs": 21.0307,
+            "displayError": {
+              "maxAbs": 0,
+              "meanAbs": 0,
+              "maxScaled": 0,
+              "maxRelativeFloor1e6": 0,
+              "worstChannel": -1,
+              "cpuWorst": 0,
+              "gpuWorst": 0,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "edge": 320,
+            "space": "LinearProPhotoD50V2",
+            "repeat": 3,
+            "Calls": 0,
+            "cpuMs": 2.5349,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 1,
+              "PeakDeviceBytes": 6543844,
+              "UploadMs": 1.237,
+              "DispatchMs": 0.2109,
+              "ReadbackMs": 0.4868,
+              "TotalMs": 2.6398
+            },
+            "error": {
+              "maxAbs": 1.7881393432617188e-07,
+              "meanAbs": 3.07351878296922e-09,
+              "maxScaled": 1.7881393432617188e-07,
+              "maxRelativeFloor1e6": 5.268495712761613e-07,
+              "worstChannel": 67644,
+              "cpuWorst": 0.5519528,
+              "gpuWorst": 0.5519526,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            },
+            "cpuPreviewMs": 21.2178,
+            "autoPreviewMs": 21.0011,
+            "displayError": {
+              "maxAbs": 0,
+              "meanAbs": 0,
+              "maxScaled": 0,
+              "maxRelativeFloor1e6": 0,
+              "worstChannel": -1,
+              "cpuWorst": 0,
+              "gpuWorst": 0,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "edge": 320,
+            "space": "LinearSRgbD65",
+            "repeat": 0,
+            "Calls": 0,
+            "cpuMs": 2.736,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 1,
+              "PeakDeviceBytes": 6543844,
+              "UploadMs": 1.4399,
+              "DispatchMs": 0.2151,
+              "ReadbackMs": 0.5334,
+              "TotalMs": 3.0579
+            },
+            "error": {
+              "maxAbs": 1.7881393432617188e-07,
+              "meanAbs": 3.8929157229052955e-09,
+              "maxScaled": 1.7881393432617188e-07,
+              "maxRelativeFloor1e6": 6.025900071745873e-07,
+              "worstChannel": 67647,
+              "cpuWorst": 0.5768342,
+              "gpuWorst": 0.576834,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            },
+            "cpuPreviewMs": 19.364,
+            "autoPreviewMs": 17.4252,
+            "displayError": {
+              "maxAbs": 0,
+              "meanAbs": 0,
+              "maxScaled": 0,
+              "maxRelativeFloor1e6": 0,
+              "worstChannel": -1,
+              "cpuWorst": 0,
+              "gpuWorst": 0,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "edge": 320,
+            "space": "LinearSRgbD65",
+            "repeat": 1,
+            "Calls": 0,
+            "cpuMs": 2.7559,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 1,
+              "PeakDeviceBytes": 6543844,
+              "UploadMs": 1.2464,
+              "DispatchMs": 0.2222,
+              "ReadbackMs": 0.5147,
+              "TotalMs": 2.8421
+            },
+            "error": {
+              "maxAbs": 1.7881393432617188e-07,
+              "meanAbs": 3.8929157229052955e-09,
+              "maxScaled": 1.7881393432617188e-07,
+              "maxRelativeFloor1e6": 6.025900071745873e-07,
+              "worstChannel": 67647,
+              "cpuWorst": 0.5768342,
+              "gpuWorst": 0.576834,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            },
+            "cpuPreviewMs": 15.517,
+            "autoPreviewMs": 14.9084,
+            "displayError": {
+              "maxAbs": 0,
+              "meanAbs": 0,
+              "maxScaled": 0,
+              "maxRelativeFloor1e6": 0,
+              "worstChannel": -1,
+              "cpuWorst": 0,
+              "gpuWorst": 0,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "edge": 320,
+            "space": "LinearSRgbD65",
+            "repeat": 2,
+            "Calls": 0,
+            "cpuMs": 2.7365,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 1,
+              "PeakDeviceBytes": 6543844,
+              "UploadMs": 1.3563999999999998,
+              "DispatchMs": 0.2113,
+              "ReadbackMs": 0.5244,
+              "TotalMs": 2.9357
+            },
+            "error": {
+              "maxAbs": 1.7881393432617188e-07,
+              "meanAbs": 3.8929157229052955e-09,
+              "maxScaled": 1.7881393432617188e-07,
+              "maxRelativeFloor1e6": 6.025900071745873e-07,
+              "worstChannel": 67647,
+              "cpuWorst": 0.5768342,
+              "gpuWorst": 0.576834,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            },
+            "cpuPreviewMs": 14.4534,
+            "autoPreviewMs": 14.4539,
+            "displayError": {
+              "maxAbs": 0,
+              "meanAbs": 0,
+              "maxScaled": 0,
+              "maxRelativeFloor1e6": 0,
+              "worstChannel": -1,
+              "cpuWorst": 0,
+              "gpuWorst": 0,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "edge": 320,
+            "space": "LinearSRgbD65",
+            "repeat": 3,
+            "Calls": 0,
+            "cpuMs": 2.838,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 1,
+              "PeakDeviceBytes": 6543844,
+              "UploadMs": 1.2727,
+              "DispatchMs": 0.2096,
+              "ReadbackMs": 0.5347,
+              "TotalMs": 2.7929
+            },
+            "error": {
+              "maxAbs": 1.7881393432617188e-07,
+              "meanAbs": 3.8929157229052955e-09,
+              "maxScaled": 1.7881393432617188e-07,
+              "maxRelativeFloor1e6": 6.025900071745873e-07,
+              "worstChannel": 67647,
+              "cpuWorst": 0.5768342,
+              "gpuWorst": 0.576834,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            },
+            "cpuPreviewMs": 14.7554,
+            "autoPreviewMs": 14.3956,
+            "displayError": {
+              "maxAbs": 0,
+              "meanAbs": 0,
+              "maxScaled": 0,
+              "maxRelativeFloor1e6": 0,
+              "worstChannel": -1,
+              "cpuWorst": 0,
+              "gpuWorst": 0,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "edge": 320,
+            "space": "ACEScgAP1D60",
+            "repeat": 0,
+            "Calls": 0,
+            "cpuMs": 2.9735,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 1,
+              "PeakDeviceBytes": 6543844,
+              "UploadMs": 1.2867,
+              "DispatchMs": 0.2854,
+              "ReadbackMs": 0.6262,
+              "TotalMs": 18.3589
+            },
+            "error": {
+              "maxAbs": 1.7881393432617188e-07,
+              "meanAbs": 3.7600589003005825e-09,
+              "maxScaled": 1.7881393432617188e-07,
+              "maxRelativeFloor1e6": 6.162382475663211e-07,
+              "worstChannel": 63891,
+              "cpuWorst": 0.59316117,
+              "gpuWorst": 0.593161,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            },
+            "cpuPreviewMs": 22.2063,
+            "autoPreviewMs": 20.7113,
+            "displayError": {
+              "maxAbs": 0,
+              "meanAbs": 0,
+              "maxScaled": 0,
+              "maxRelativeFloor1e6": 0,
+              "worstChannel": -1,
+              "cpuWorst": 0,
+              "gpuWorst": 0,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "edge": 320,
+            "space": "ACEScgAP1D60",
+            "repeat": 1,
+            "Calls": 0,
+            "cpuMs": 2.7928,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 1,
+              "PeakDeviceBytes": 6543844,
+              "UploadMs": 1.2836,
+              "DispatchMs": 0.2095,
+              "ReadbackMs": 0.4923,
+              "TotalMs": 3.0029
+            },
+            "error": {
+              "maxAbs": 1.7881393432617188e-07,
+              "meanAbs": 3.7600589003005825e-09,
+              "maxScaled": 1.7881393432617188e-07,
+              "maxRelativeFloor1e6": 6.162382475663211e-07,
+              "worstChannel": 63891,
+              "cpuWorst": 0.59316117,
+              "gpuWorst": 0.593161,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            },
+            "cpuPreviewMs": 13.126,
+            "autoPreviewMs": 13.2717,
+            "displayError": {
+              "maxAbs": 0,
+              "meanAbs": 0,
+              "maxScaled": 0,
+              "maxRelativeFloor1e6": 0,
+              "worstChannel": -1,
+              "cpuWorst": 0,
+              "gpuWorst": 0,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "edge": 320,
+            "space": "ACEScgAP1D60",
+            "repeat": 2,
+            "Calls": 0,
+            "cpuMs": 2.7572,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 1,
+              "PeakDeviceBytes": 6543844,
+              "UploadMs": 1.1261999999999999,
+              "DispatchMs": 0.2095,
+              "ReadbackMs": 0.5008,
+              "TotalMs": 2.5771
+            },
+            "error": {
+              "maxAbs": 1.7881393432617188e-07,
+              "meanAbs": 3.7600589003005825e-09,
+              "maxScaled": 1.7881393432617188e-07,
+              "maxRelativeFloor1e6": 6.162382475663211e-07,
+              "worstChannel": 63891,
+              "cpuWorst": 0.59316117,
+              "gpuWorst": 0.593161,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            },
+            "cpuPreviewMs": 13.046,
+            "autoPreviewMs": 13.0082,
+            "displayError": {
+              "maxAbs": 0,
+              "meanAbs": 0,
+              "maxScaled": 0,
+              "maxRelativeFloor1e6": 0,
+              "worstChannel": -1,
+              "cpuWorst": 0,
+              "gpuWorst": 0,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "edge": 320,
+            "space": "ACEScgAP1D60",
+            "repeat": 3,
+            "Calls": 0,
+            "cpuMs": 2.6439,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 1,
+              "PeakDeviceBytes": 6543844,
+              "UploadMs": 1.1609,
+              "DispatchMs": 0.2059,
+              "ReadbackMs": 0.4774,
+              "TotalMs": 2.6034
+            },
+            "error": {
+              "maxAbs": 1.7881393432617188e-07,
+              "meanAbs": 3.7600589003005825e-09,
+              "maxScaled": 1.7881393432617188e-07,
+              "maxRelativeFloor1e6": 6.162382475663211e-07,
+              "worstChannel": 63891,
+              "cpuWorst": 0.59316117,
+              "gpuWorst": 0.593161,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            },
+            "cpuPreviewMs": 13.307,
+            "autoPreviewMs": 13.099,
+            "displayError": {
+              "maxAbs": 0,
+              "meanAbs": 0,
+              "maxScaled": 0,
+              "maxRelativeFloor1e6": 0,
+              "worstChannel": -1,
+              "cpuWorst": 0,
+              "gpuWorst": 0,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          }
+        ],
+        "lowBudget": {
+          "lowTiming": {
+            "Backend": "DX12-PV8",
+            "Tiles": 32,
+            "PeakDeviceBytes": 197092,
+            "UploadMs": 7.653500000000001,
+            "DispatchMs": 2.5976999999999997,
+            "ReadbackMs": 7.367499999999999,
+            "TotalMs": 18.3386
+          },
+          "lowError": {
+            "maxAbs": 1.7881393432617188e-07,
+            "meanAbs": 6.237970015929931e-09,
+            "maxScaled": 1.7881393432617188e-07,
+            "maxRelativeFloor1e6": 0.013345584193302784,
+            "worstChannel": 52920,
+            "cpuWorst": 0.34171084,
+            "gpuWorst": 0.341711,
+            "nonfinite": 0,
+            "noDifferenceSort": true
+          }
+        },
+        "preCancelled": true,
+        "inFlightCancelled": true,
+        "cancelMs": 14.052,
+        "scope": "Actual authorized RAW input; float CPU PV8 reference, negative/superwhite fixtures; compute + actual ICC preview timing, not Dispatcher/monitor; CPU export unchanged"
+      }
+    },
+    {
+      "edge": 800,
+      "guard": {
+        "limitBytes": 2147483648,
+        "samples": 127,
+        "stopped": false,
+        "reason": null,
+        "exitCode": 0,
+        "seconds": 7.437999999994645,
+        "privatePeakBytes": 1204408320,
+        "workingSetPeakBytes": 1028808704,
+        "observedOwnedProcesses": 1,
+        "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+      },
+      "background": {
+        "scope": "Whole GPU includes other unknown process use; not exclusive attribution",
+        "first": [
+          "2026/12/18 01:33:20.866",
+          "NVIDIA GeForce RTX 5060 Ti",
+          "610.88",
+          "16311",
+          "6357",
+          "0",
+          "2",
+          "15.35"
+        ],
+        "last": [
+          "2026/12/18 01:33:28.638",
+          "NVIDIA GeForce RTX 5060 Ti",
+          "610.88",
+          "16311",
+          "6358",
+          "0",
+          "2",
+          "16.10"
+        ],
+        "usedMiBMin": 6357.0,
+        "usedMiBMax": 6401.0,
+        "gpuUtilMax": 5.0,
+        "memoryUtilMax": 11.0,
+        "powerWMax": 26.35
+      },
+      "result": {
+        "status": "PASS",
+        "fallbackRows": [
+          {
+            "kind": "unavailable",
+            "Calls": 1,
+            "cpuExact": true,
+            "inputUnchanged": true,
+            "hash": "39E5368998B03CB6DC2272A3AB717198E144E2FD61FDCD378E0B84EEF50C50F9"
+          },
+          {
+            "kind": "allocation",
+            "Calls": 1,
+            "cpuExact": true,
+            "inputUnchanged": true,
+            "hash": "39E5368998B03CB6DC2272A3AB717198E144E2FD61FDCD378E0B84EEF50C50F9"
+          },
+          {
+            "kind": "dispatch",
+            "Calls": 1,
+            "cpuExact": true,
+            "inputUnchanged": true,
+            "hash": "39E5368998B03CB6DC2272A3AB717198E144E2FD61FDCD378E0B84EEF50C50F9"
+          },
+          {
+            "kind": "nonfinite",
+            "Calls": 1,
+            "cpuExact": true,
+            "inputUnchanged": true,
+            "hash": "39E5368998B03CB6DC2272A3AB717198E144E2FD61FDCD378E0B84EEF50C50F9"
+          },
+          {
+            "kind": "size",
+            "Calls": 1,
+            "cpuExact": true,
+            "inputUnchanged": true,
+            "hash": "39E5368998B03CB6DC2272A3AB717198E144E2FD61FDCD378E0B84EEF50C50F9"
+          },
+          {
+            "kind": "cancel",
+            "Calls": 1,
+            "cancellationPropagated": true
+          }
+        ],
+        "rawHash": "5F1F9B5B7899D983042CA038E7718B4EF6BB9D0F54CE05C15B66BF86316C02DD",
+        "Width": 4608,
+        "Height": 3072,
+        "sourceDomain": "LinearProPhotoD50V2",
+        "coreSha": "74C0496FCE5A75B769A33E3A1257C0B78D446451DB32BCB6088CBE5CBCCD612E",
+        "backendSha": "FEB4D327DC5E4029DA49158434B362517C5F0CA925D1E9A44CFE0909431583F3",
+        "rows": [
+          {
+            "space": "LinearProPhotoD50V2",
+            "blend": "Normal",
+            "inputHash": "B650D33F15F8AC7143F2B708633DD4FD75633AD01FF2CE5CEE660620B6C97440",
+            "cpuHash": "0F8461AAD307CA59331F1CB47CBD58A5340E06E1D34D8500D032BA81B216C579",
+            "gpuHash": "CFA350441690DD1C3BA2E6598E6FA4462EC409AA93F1ADDCC8889FAC62CCBAC1",
+            "cpuMs": 88.7126,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 2,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 3.9515000000000002,
+              "DispatchMs": 6.1799,
+              "ReadbackMs": 2.1134,
+              "TotalMs": 231.9084
+            },
+            "error": {
+              "maxAbs": 4.76837158203125e-07,
+              "meanAbs": 1.77933793795376e-09,
+              "maxScaled": 1.4901161193847656e-07,
+              "maxRelativeFloor1e6": 0.00045029464393573325,
+              "worstChannel": 9,
+              "cpuWorst": 4.2242994,
+              "gpuWorst": 4.224299,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "space": "LinearProPhotoD50V2",
+            "blend": "Multiply",
+            "inputHash": "B650D33F15F8AC7143F2B708633DD4FD75633AD01FF2CE5CEE660620B6C97440",
+            "cpuHash": "F75EA2A6A620470B83200CCC0664DC6596CCC6184E0692E47C17AA457ACEF912",
+            "gpuHash": "11A090C6BF5129998E9EE6539AAA889B0D55DD324C6AD777898C5A14EA332DE8",
+            "cpuMs": 77.583,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 2,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 2.8876999999999997,
+              "DispatchMs": 0.4294,
+              "ReadbackMs": 1.859,
+              "TotalMs": 6.4583
+            },
+            "error": {
+              "maxAbs": 9.5367431640625e-07,
+              "meanAbs": 1.3913470161379046e-09,
+              "maxScaled": 1.1781642339735202e-07,
+              "maxRelativeFloor1e6": 0.0006039755362508004,
+              "worstChannel": 9,
+              "cpuWorst": 8.094579,
+              "gpuWorst": 8.094578,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "space": "LinearProPhotoD50V2",
+            "blend": "Screen",
+            "inputHash": "B650D33F15F8AC7143F2B708633DD4FD75633AD01FF2CE5CEE660620B6C97440",
+            "cpuHash": "97B6B31BFE65CA70B27FA1F80B5B2469C690FCBC24438059B7A44DDD9F0FC7FF",
+            "gpuHash": "523865FCF664514090F0741935BE96EC77A50167DCBB0D51CB71F6D21047C237",
+            "cpuMs": 80.5953,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 2,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 2.7157999999999998,
+              "DispatchMs": 0.4087,
+              "ReadbackMs": 1.8374000000000001,
+              "TotalMs": 6.1991
+            },
+            "error": {
+              "maxAbs": 2.384185791015625e-07,
+              "meanAbs": 6.540872190975635e-09,
+              "maxScaled": 2.031759654210761e-07,
+              "maxRelativeFloor1e6": 0.0193509492874,
+              "worstChannel": 10,
+              "cpuWorst": 1.1734586,
+              "gpuWorst": 1.1734588,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "space": "LinearProPhotoD50V2",
+            "blend": "Darken",
+            "inputHash": "B650D33F15F8AC7143F2B708633DD4FD75633AD01FF2CE5CEE660620B6C97440",
+            "cpuHash": "8B50516E4096B92E55DF2A55F2BF34E0BF53FEABC398C59823DBC750BA763ABC",
+            "gpuHash": "F34F49196392C9DD88D2EDB30F130943C324EEFF024C9F33238BF5397E7DEAB7",
+            "cpuMs": 84.5321,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 2,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 2.7672000000000003,
+              "DispatchMs": 0.4762,
+              "ReadbackMs": 1.9254,
+              "TotalMs": 6.6818
+            },
+            "error": {
+              "maxAbs": 2.384185791015625e-07,
+              "meanAbs": 1.6792114230585482e-09,
+              "maxScaled": 1.1920928955078125e-07,
+              "maxRelativeFloor1e6": 0.0003604738649483836,
+              "worstChannel": 8,
+              "cpuWorst": 2.6170378,
+              "gpuWorst": 2.617038,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "space": "LinearProPhotoD50V2",
+            "blend": "Lighten",
+            "inputHash": "B650D33F15F8AC7143F2B708633DD4FD75633AD01FF2CE5CEE660620B6C97440",
+            "cpuHash": "03FA489C058E4DEEE0EF366B99B5B16AD6E4504C64024F830F6F4FD76280FD2B",
+            "gpuHash": "0D6977B8EDE14E47AA013CAEDB3DEBFCC00765AC545003760FF7F0FA0D01D9A6",
+            "cpuMs": 82.0087,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 2,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 2.8405,
+              "DispatchMs": 0.4066,
+              "ReadbackMs": 1.657,
+              "TotalMs": 6.1383
+            },
+            "error": {
+              "maxAbs": 4.76837158203125e-07,
+              "meanAbs": 1.7789088266118283e-09,
+              "maxScaled": 1.4901161193847656e-07,
+              "maxRelativeFloor1e6": 0.0005366233957569409,
+              "worstChannel": 9,
+              "cpuWorst": 4.2242994,
+              "gpuWorst": 4.224299,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "space": "LinearSRgbD65",
+            "blend": "Normal",
+            "inputHash": "B650D33F15F8AC7143F2B708633DD4FD75633AD01FF2CE5CEE660620B6C97440",
+            "cpuHash": "135DE1D6A9BA709BECA7AA62782310212321A00A997632F7B2C690D7F26ACD6A",
+            "gpuHash": "D67FCBF293D7785E3F593C4BF3F8501E959C110A235970DA8B6B68CBE37F8CA5",
+            "cpuMs": 131.7344,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 2,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 2.8125,
+              "DispatchMs": 0.4291,
+              "ReadbackMs": 1.7641999999999998,
+              "TotalMs": 6.271
+            },
+            "error": {
+              "maxAbs": 4.76837158203125e-07,
+              "meanAbs": 2.2702827675737906e-09,
+              "maxScaled": 2.0170597535126087e-07,
+              "maxRelativeFloor1e6": 0.0013826593203702942,
+              "worstChannel": 9,
+              "cpuWorst": 4.2367115,
+              "gpuWorst": 4.236711,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "space": "LinearSRgbD65",
+            "blend": "Multiply",
+            "inputHash": "B650D33F15F8AC7143F2B708633DD4FD75633AD01FF2CE5CEE660620B6C97440",
+            "cpuHash": "0D52B642888DDB778B51D1AE7810BE6C08B4FF24D938C3FD91F372BD4B06E095",
+            "gpuHash": "8AB1C815F47EC514EEB748632AD44F47449F14E42774BAB0309370B90DB43AE7",
+            "cpuMs": 126.3447,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 2,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 3.0061,
+              "DispatchMs": 0.4898,
+              "ReadbackMs": 2.1932,
+              "TotalMs": 6.8745
+            },
+            "error": {
+              "maxAbs": 1.9073486328125e-06,
+              "meanAbs": 1.677120409583851e-09,
+              "maxScaled": 3.005549446498014e-07,
+              "maxRelativeFloor1e6": 0.0016569572380831232,
+              "worstChannel": 9,
+              "cpuWorst": 9.19479,
+              "gpuWorst": 9.194788,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "space": "LinearSRgbD65",
+            "blend": "Screen",
+            "inputHash": "B650D33F15F8AC7143F2B708633DD4FD75633AD01FF2CE5CEE660620B6C97440",
+            "cpuHash": "3A88F27DCA0B801AEA653EFD5EC1F3AD8186F068501CCF4C1EF0B040C97BC556",
+            "gpuHash": "6AA2A71218BD89299AFFCDDF624E634701E0D853247F2E6016013CE2AB46B013",
+            "cpuMs": 120.1502,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 2,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 3.1739,
+              "DispatchMs": 0.4556,
+              "ReadbackMs": 2.2235,
+              "TotalMs": 7.184
+            },
+            "error": {
+              "maxAbs": 1.0728836059570312e-06,
+              "meanAbs": 6.196089250540256e-09,
+              "maxScaled": 9.732351677879056e-07,
+              "maxRelativeFloor1e6": 0.017304031985077017,
+              "worstChannel": 9,
+              "cpuWorst": -1.1023889,
+              "gpuWorst": -1.1023878,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "space": "LinearSRgbD65",
+            "blend": "Darken",
+            "inputHash": "B650D33F15F8AC7143F2B708633DD4FD75633AD01FF2CE5CEE660620B6C97440",
+            "cpuHash": "A5EEE089DD5D88F654E1680F9E1BBCFA3254EE0217F19B86F3E245444EB075F1",
+            "gpuHash": "379C4F2CC931E535D9A4EBA24BDFE25ECA4F20E5E2313D723F550DE0913F43C5",
+            "cpuMs": 108.232,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 2,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 3.0149,
+              "DispatchMs": 0.44809999999999994,
+              "ReadbackMs": 2.4754,
+              "TotalMs": 8.1679
+            },
+            "error": {
+              "maxAbs": 7.152557373046875e-07,
+              "meanAbs": 2.166869976663785e-09,
+              "maxScaled": 2.74972069712019e-07,
+              "maxRelativeFloor1e6": 0.0017577121980139054,
+              "worstChannel": 8,
+              "cpuWorst": 2.6011941,
+              "gpuWorst": 2.6011949,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "space": "LinearSRgbD65",
+            "blend": "Lighten",
+            "inputHash": "B650D33F15F8AC7143F2B708633DD4FD75633AD01FF2CE5CEE660620B6C97440",
+            "cpuHash": "97EDF2BFA103F408F19A037E4ABC580910E6D2A952F05EFC38CCFB8E22BBFDDC",
+            "gpuHash": "3952642381CBC4A13DE818066946A7DC549D1B2BB7CA6ED8FCB247BAD0CCA906",
+            "cpuMs": 59.1681,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 2,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 3.1061000000000005,
+              "DispatchMs": 0.5008,
+              "ReadbackMs": 2.0576,
+              "TotalMs": 7.1989
+            },
+            "error": {
+              "maxAbs": 4.76837158203125e-07,
+              "meanAbs": 2.2682526169316562e-09,
+              "maxScaled": 1.655731388709932e-07,
+              "maxRelativeFloor1e6": 0.0009803784450923558,
+              "worstChannel": 8,
+              "cpuWorst": 2.8799186,
+              "gpuWorst": 2.879919,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "space": "ACEScgAP1D60",
+            "blend": "Normal",
+            "inputHash": "B650D33F15F8AC7143F2B708633DD4FD75633AD01FF2CE5CEE660620B6C97440",
+            "cpuHash": "DF450C45C4A06D5EC72556B90195F4AB2619337552A02169FE03F64A3CBBC149",
+            "gpuHash": "10E983BF517E220B267101038BE91C04CD6A0449836BD6E345011B0961C0A90D",
+            "cpuMs": 52.1651,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 2,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 2.7582,
+              "DispatchMs": 0.39180000000000004,
+              "ReadbackMs": 1.7017,
+              "TotalMs": 6.1613
+            },
+            "error": {
+              "maxAbs": 4.76837158203125e-07,
+              "meanAbs": 2.173978306868291e-09,
+              "maxScaled": 1.9747529156239423e-07,
+              "maxRelativeFloor1e6": 0.0006490351930746918,
+              "worstChannel": 8,
+              "cpuWorst": 2.8721914,
+              "gpuWorst": 2.872191,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "space": "ACEScgAP1D60",
+            "blend": "Multiply",
+            "inputHash": "B650D33F15F8AC7143F2B708633DD4FD75633AD01FF2CE5CEE660620B6C97440",
+            "cpuHash": "311DDA3866D736DE37CC4BAD5B9D3DFC6E35E5B97B0338DC703037819680C118",
+            "gpuHash": "D5C1D28A8B0D0D98F73F1D88D657D13C8775E4116AB14E7E0D45F18CA3169AD9",
+            "cpuMs": 48.9539,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 2,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 2.9400999999999997,
+              "DispatchMs": 0.48360000000000003,
+              "ReadbackMs": 1.9849999999999999,
+              "TotalMs": 6.7736
+            },
+            "error": {
+              "maxAbs": 9.5367431640625e-07,
+              "meanAbs": 1.622323601268592e-09,
+              "maxScaled": 2.099567142740017e-07,
+              "maxRelativeFloor1e6": 0.0005223910193308257,
+              "worstChannel": 8,
+              "cpuWorst": 4.5422425,
+              "gpuWorst": 4.5422435,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "space": "ACEScgAP1D60",
+            "blend": "Screen",
+            "inputHash": "B650D33F15F8AC7143F2B708633DD4FD75633AD01FF2CE5CEE660620B6C97440",
+            "cpuHash": "8333F088F3A8B00EF9296A3FAAD8A129E3711FA1F89DD1E4A324945A9D4C13CB",
+            "gpuHash": "B7B56417DD0FB54A4EDF6B8A18812F28918A9E8CCEF27928A42E573D4B185AFD",
+            "cpuMs": 54.8648,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 2,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 2.6885,
+              "DispatchMs": 0.4349,
+              "ReadbackMs": 1.7604,
+              "TotalMs": 6.1308
+            },
+            "error": {
+              "maxAbs": 5.364418029785156e-07,
+              "meanAbs": 6.600011619166224e-09,
+              "maxScaled": 5.364418029785156e-07,
+              "maxRelativeFloor1e6": 0.019455569599813316,
+              "worstChannel": 8,
+              "cpuWorst": 0.9537988,
+              "gpuWorst": 0.95379823,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "space": "ACEScgAP1D60",
+            "blend": "Darken",
+            "inputHash": "B650D33F15F8AC7143F2B708633DD4FD75633AD01FF2CE5CEE660620B6C97440",
+            "cpuHash": "03BA619919A82DF7634802F705C7E60A5BAAFCFF39D71E28BF9255D9282DB3F5",
+            "gpuHash": "BB8CDD96C69FFB7C64776B986DB3DED14A3B29586F0937639C67FD74F5752C8E",
+            "cpuMs": 48.0426,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 2,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 2.8328999999999995,
+              "DispatchMs": 0.4057,
+              "ReadbackMs": 1.9192999999999998,
+              "TotalMs": 6.4311
+            },
+            "error": {
+              "maxAbs": 2.384185791015625e-07,
+              "meanAbs": 2.071615900760093e-09,
+              "maxScaled": 1.4901161193847656e-07,
+              "maxRelativeFloor1e6": 0.0014351826393976808,
+              "worstChannel": 8,
+              "cpuWorst": 2.6126218,
+              "gpuWorst": 2.612622,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "space": "ACEScgAP1D60",
+            "blend": "Lighten",
+            "inputHash": "B650D33F15F8AC7143F2B708633DD4FD75633AD01FF2CE5CEE660620B6C97440",
+            "cpuHash": "78C18601DF9B1842B600634507C3B32203F5241C4A0A703BD1292C7DD8930B2F",
+            "gpuHash": "77EB77358D956B6E69638865D7F5EB1F1E06E8FB92ADCBFDB8A1D51F0E45C4F4",
+            "cpuMs": 47.7672,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 2,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 3.0215,
+              "DispatchMs": 0.4868,
+              "ReadbackMs": 1.855,
+              "TotalMs": 7.057
+            },
+            "error": {
+              "maxAbs": 4.76837158203125e-07,
+              "meanAbs": 2.173782933806528e-09,
+              "maxScaled": 1.6592160950598085e-07,
+              "maxRelativeFloor1e6": 0.000551648324304341,
+              "worstChannel": 8,
+              "cpuWorst": 2.8738701,
+              "gpuWorst": 2.8738706,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          }
+        ],
+        "runs": [
+          {
+            "edge": 800,
+            "space": "LinearProPhotoD50V2",
+            "repeat": 0,
+            "Calls": 1,
+            "cpuMs": 42.6056,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 2,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 2.6536,
+              "DispatchMs": 0.4126,
+              "ReadbackMs": 1.6932999999999998,
+              "TotalMs": 6.1355
+            },
+            "error": {
+              "maxAbs": 3.5762786865234375e-07,
+              "meanAbs": 3.034019191441863e-09,
+              "maxScaled": 3.439830090739278e-07,
+              "maxRelativeFloor1e6": 0.0004968038260962112,
+              "worstChannel": 800106,
+              "cpuWorst": 1.0396672,
+              "gpuWorst": 1.0396669,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            },
+            "cpuPreviewMs": 146.6954,
+            "autoPreviewMs": 119.4716,
+            "displayError": {
+              "maxAbs": 2.384185791015625e-07,
+              "meanAbs": 8.184524846434144e-09,
+              "maxScaled": 2.2839993285041975e-07,
+              "maxRelativeFloor1e6": 0.004285863257056814,
+              "worstChannel": 800106,
+              "cpuWorst": 1.0438645,
+              "gpuWorst": 1.0438643,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "edge": 800,
+            "space": "LinearProPhotoD50V2",
+            "repeat": 1,
+            "Calls": 1,
+            "cpuMs": 37.8574,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 2,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 2.8476,
+              "DispatchMs": 0.4398,
+              "ReadbackMs": 1.7107,
+              "TotalMs": 6.1953
+            },
+            "error": {
+              "maxAbs": 3.5762786865234375e-07,
+              "meanAbs": 3.034019191441863e-09,
+              "maxScaled": 3.439830090739278e-07,
+              "maxRelativeFloor1e6": 0.0004968038260962112,
+              "worstChannel": 800106,
+              "cpuWorst": 1.0396672,
+              "gpuWorst": 1.0396669,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            },
+            "cpuPreviewMs": 130.603,
+            "autoPreviewMs": 95.2689,
+            "displayError": {
+              "maxAbs": 2.384185791015625e-07,
+              "meanAbs": 8.184524846434144e-09,
+              "maxScaled": 2.2839993285041975e-07,
+              "maxRelativeFloor1e6": 0.004285863257056814,
+              "worstChannel": 800106,
+              "cpuWorst": 1.0438645,
+              "gpuWorst": 1.0438643,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "edge": 800,
+            "space": "LinearProPhotoD50V2",
+            "repeat": 2,
+            "Calls": 1,
+            "cpuMs": 15.2189,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 2,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 2.824,
+              "DispatchMs": 0.5851,
+              "ReadbackMs": 2.0026,
+              "TotalMs": 6.8721
+            },
+            "error": {
+              "maxAbs": 3.5762786865234375e-07,
+              "meanAbs": 3.034019191441863e-09,
+              "maxScaled": 3.439830090739278e-07,
+              "maxRelativeFloor1e6": 0.0004968038260962112,
+              "worstChannel": 800106,
+              "cpuWorst": 1.0396672,
+              "gpuWorst": 1.0396669,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            },
+            "cpuPreviewMs": 124.1397,
+            "autoPreviewMs": 145.3583,
+            "displayError": {
+              "maxAbs": 2.384185791015625e-07,
+              "meanAbs": 8.184524846434144e-09,
+              "maxScaled": 2.2839993285041975e-07,
+              "maxRelativeFloor1e6": 0.004285863257056814,
+              "worstChannel": 800106,
+              "cpuWorst": 1.0438645,
+              "gpuWorst": 1.0438643,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "edge": 800,
+            "space": "LinearProPhotoD50V2",
+            "repeat": 3,
+            "Calls": 1,
+            "cpuMs": 16.3857,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 2,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 3.3322000000000003,
+              "DispatchMs": 0.5262,
+              "ReadbackMs": 1.8146,
+              "TotalMs": 6.8466
+            },
+            "error": {
+              "maxAbs": 3.5762786865234375e-07,
+              "meanAbs": 3.034019191441863e-09,
+              "maxScaled": 3.439830090739278e-07,
+              "maxRelativeFloor1e6": 0.0004968038260962112,
+              "worstChannel": 800106,
+              "cpuWorst": 1.0396672,
+              "gpuWorst": 1.0396669,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            },
+            "cpuPreviewMs": 78.1467,
+            "autoPreviewMs": 64.1565,
+            "displayError": {
+              "maxAbs": 2.384185791015625e-07,
+              "meanAbs": 8.184524846434144e-09,
+              "maxScaled": 2.2839993285041975e-07,
+              "maxRelativeFloor1e6": 0.004285863257056814,
+              "worstChannel": 800106,
+              "cpuWorst": 1.0438645,
+              "gpuWorst": 1.0438643,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "edge": 800,
+            "space": "LinearSRgbD65",
+            "repeat": 0,
+            "Calls": 1,
+            "cpuMs": 16.5633,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 2,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 3.2892,
+              "DispatchMs": 0.546,
+              "ReadbackMs": 1.8084,
+              "TotalMs": 6.8394
+            },
+            "error": {
+              "maxAbs": 3.5762786865234375e-07,
+              "meanAbs": 3.890358101568203e-09,
+              "maxScaled": 3.5619964895337266e-07,
+              "maxRelativeFloor1e6": 0.00012304484120097189,
+              "worstChannel": 502415,
+              "cpuWorst": 1.0040096,
+              "gpuWorst": 1.00401,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            },
+            "cpuPreviewMs": 79.0377,
+            "autoPreviewMs": 63.5264,
+            "displayError": {
+              "maxAbs": 2.384185791015625e-07,
+              "meanAbs": 1.0687979528320607e-08,
+              "maxScaled": 2.384185791015625e-07,
+              "maxRelativeFloor1e6": 0.01067905941454228,
+              "worstChannel": 102612,
+              "cpuWorst": 0.68096364,
+              "gpuWorst": 0.6809639,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "edge": 800,
+            "space": "LinearSRgbD65",
+            "repeat": 1,
+            "Calls": 1,
+            "cpuMs": 16.3959,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 2,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 2.9024,
+              "DispatchMs": 0.5414,
+              "ReadbackMs": 1.6489,
+              "TotalMs": 16.6885
+            },
+            "error": {
+              "maxAbs": 3.5762786865234375e-07,
+              "meanAbs": 3.890358101568203e-09,
+              "maxScaled": 3.5619964895337266e-07,
+              "maxRelativeFloor1e6": 0.00012304484120097189,
+              "worstChannel": 502415,
+              "cpuWorst": 1.0040096,
+              "gpuWorst": 1.00401,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            },
+            "cpuPreviewMs": 76.4007,
+            "autoPreviewMs": 63.16,
+            "displayError": {
+              "maxAbs": 2.384185791015625e-07,
+              "meanAbs": 1.0687979528320607e-08,
+              "maxScaled": 2.384185791015625e-07,
+              "maxRelativeFloor1e6": 0.01067905941454228,
+              "worstChannel": 102612,
+              "cpuWorst": 0.68096364,
+              "gpuWorst": 0.6809639,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "edge": 800,
+            "space": "LinearSRgbD65",
+            "repeat": 2,
+            "Calls": 1,
+            "cpuMs": 16.2932,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 2,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 3.0783,
+              "DispatchMs": 0.5255,
+              "ReadbackMs": 1.8114,
+              "TotalMs": 6.9428
+            },
+            "error": {
+              "maxAbs": 3.5762786865234375e-07,
+              "meanAbs": 3.890358101568203e-09,
+              "maxScaled": 3.5619964895337266e-07,
+              "maxRelativeFloor1e6": 0.00012304484120097189,
+              "worstChannel": 502415,
+              "cpuWorst": 1.0040096,
+              "gpuWorst": 1.00401,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            },
+            "cpuPreviewMs": 77.0312,
+            "autoPreviewMs": 63.3604,
+            "displayError": {
+              "maxAbs": 2.384185791015625e-07,
+              "meanAbs": 1.0687979528320607e-08,
+              "maxScaled": 2.384185791015625e-07,
+              "maxRelativeFloor1e6": 0.01067905941454228,
+              "worstChannel": 102612,
+              "cpuWorst": 0.68096364,
+              "gpuWorst": 0.6809639,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "edge": 800,
+            "space": "LinearSRgbD65",
+            "repeat": 3,
+            "Calls": 1,
+            "cpuMs": 16.1848,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 2,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 3.2626000000000004,
+              "DispatchMs": 0.5385,
+              "ReadbackMs": 1.8728000000000002,
+              "TotalMs": 7.3204
+            },
+            "error": {
+              "maxAbs": 3.5762786865234375e-07,
+              "meanAbs": 3.890358101568203e-09,
+              "maxScaled": 3.5619964895337266e-07,
+              "maxRelativeFloor1e6": 0.00012304484120097189,
+              "worstChannel": 502415,
+              "cpuWorst": 1.0040096,
+              "gpuWorst": 1.00401,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            },
+            "cpuPreviewMs": 78.4963,
+            "autoPreviewMs": 65.5069,
+            "displayError": {
+              "maxAbs": 2.384185791015625e-07,
+              "meanAbs": 1.0687979528320607e-08,
+              "maxScaled": 2.384185791015625e-07,
+              "maxRelativeFloor1e6": 0.01067905941454228,
+              "worstChannel": 102612,
+              "cpuWorst": 0.68096364,
+              "gpuWorst": 0.6809639,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "edge": 800,
+            "space": "ACEScgAP1D60",
+            "repeat": 0,
+            "Calls": 1,
+            "cpuMs": 16.0856,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 2,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 3.5673,
+              "DispatchMs": 0.5527,
+              "ReadbackMs": 1.9295,
+              "TotalMs": 7.5227
+            },
+            "error": {
+              "maxAbs": 3.5762786865234375e-07,
+              "meanAbs": 3.7519613467933594e-09,
+              "maxScaled": 3.5341583472579175e-07,
+              "maxRelativeFloor1e6": 0.0007283915692823939,
+              "worstChannel": 800107,
+              "cpuWorst": 1.0119181,
+              "gpuWorst": 1.0119177,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            },
+            "cpuPreviewMs": 81.2893,
+            "autoPreviewMs": 65.2697,
+            "displayError": {
+              "maxAbs": 2.384185791015625e-07,
+              "meanAbs": 1.1072765712929854e-08,
+              "maxScaled": 2.384185791015625e-07,
+              "maxRelativeFloor1e6": 0.005280752568072016,
+              "worstChannel": 421323,
+              "cpuWorst": 0.744059,
+              "gpuWorst": 0.74405926,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "edge": 800,
+            "space": "ACEScgAP1D60",
+            "repeat": 1,
+            "Calls": 1,
+            "cpuMs": 17.7788,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 2,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 3.5283,
+              "DispatchMs": 0.6203000000000001,
+              "ReadbackMs": 1.8769999999999998,
+              "TotalMs": 7.7658
+            },
+            "error": {
+              "maxAbs": 3.5762786865234375e-07,
+              "meanAbs": 3.7519613467933594e-09,
+              "maxScaled": 3.5341583472579175e-07,
+              "maxRelativeFloor1e6": 0.0007283915692823939,
+              "worstChannel": 800107,
+              "cpuWorst": 1.0119181,
+              "gpuWorst": 1.0119177,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            },
+            "cpuPreviewMs": 80.0321,
+            "autoPreviewMs": 64.3847,
+            "displayError": {
+              "maxAbs": 2.384185791015625e-07,
+              "meanAbs": 1.1072765712929854e-08,
+              "maxScaled": 2.384185791015625e-07,
+              "maxRelativeFloor1e6": 0.005280752568072016,
+              "worstChannel": 421323,
+              "cpuWorst": 0.744059,
+              "gpuWorst": 0.74405926,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "edge": 800,
+            "space": "ACEScgAP1D60",
+            "repeat": 2,
+            "Calls": 1,
+            "cpuMs": 16.1621,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 2,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 3.3803,
+              "DispatchMs": 0.5376,
+              "ReadbackMs": 1.9491,
+              "TotalMs": 7.1004
+            },
+            "error": {
+              "maxAbs": 3.5762786865234375e-07,
+              "meanAbs": 3.7519613467933594e-09,
+              "maxScaled": 3.5341583472579175e-07,
+              "maxRelativeFloor1e6": 0.0007283915692823939,
+              "worstChannel": 800107,
+              "cpuWorst": 1.0119181,
+              "gpuWorst": 1.0119177,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            },
+            "cpuPreviewMs": 80.3634,
+            "autoPreviewMs": 63.4424,
+            "displayError": {
+              "maxAbs": 2.384185791015625e-07,
+              "meanAbs": 1.1072765712929854e-08,
+              "maxScaled": 2.384185791015625e-07,
+              "maxRelativeFloor1e6": 0.005280752568072016,
+              "worstChannel": 421323,
+              "cpuWorst": 0.744059,
+              "gpuWorst": 0.74405926,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "edge": 800,
+            "space": "ACEScgAP1D60",
+            "repeat": 3,
+            "Calls": 1,
+            "cpuMs": 17.6419,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 2,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 3.4199,
+              "DispatchMs": 0.5467,
+              "ReadbackMs": 1.3499,
+              "TotalMs": 7.0636
+            },
+            "error": {
+              "maxAbs": 3.5762786865234375e-07,
+              "meanAbs": 3.7519613467933594e-09,
+              "maxScaled": 3.5341583472579175e-07,
+              "maxRelativeFloor1e6": 0.0007283915692823939,
+              "worstChannel": 800107,
+              "cpuWorst": 1.0119181,
+              "gpuWorst": 1.0119177,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            },
+            "cpuPreviewMs": 76.5797,
+            "autoPreviewMs": 63.2275,
+            "displayError": {
+              "maxAbs": 2.384185791015625e-07,
+              "meanAbs": 1.1072765712929854e-08,
+              "maxScaled": 2.384185791015625e-07,
+              "maxRelativeFloor1e6": 0.005280752568072016,
+              "worstChannel": 421323,
+              "cpuWorst": 0.744059,
+              "gpuWorst": 0.74405926,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          }
+        ],
+        "lowBudget": {
+          "lowTiming": {
+            "Backend": "DX12-PV8",
+            "Tiles": 32,
+            "PeakDeviceBytes": 197092,
+            "UploadMs": 7.534900000000001,
+            "DispatchMs": 2.4997000000000003,
+            "ReadbackMs": 7.449099999999997,
+            "TotalMs": 18.2504
+          },
+          "lowError": {
+            "maxAbs": 1.7881393432617188e-07,
+            "meanAbs": 6.237970015929931e-09,
+            "maxScaled": 1.7881393432617188e-07,
+            "maxRelativeFloor1e6": 0.013345584193302784,
+            "worstChannel": 52920,
+            "cpuWorst": 0.34171084,
+            "gpuWorst": 0.341711,
+            "nonfinite": 0,
+            "noDifferenceSort": true
+          }
+        },
+        "preCancelled": true,
+        "inFlightCancelled": true,
+        "cancelMs": 24.8085,
+        "scope": "Actual authorized RAW input; float CPU PV8 reference, negative/superwhite fixtures; compute + actual ICC preview timing, not Dispatcher/monitor; CPU export unchanged"
+      }
+    },
+    {
+      "edge": 1600,
+      "guard": {
+        "limitBytes": 2147483648,
+        "samples": 243,
+        "stopped": false,
+        "reason": null,
+        "exitCode": 0,
+        "seconds": 14.219000000011874,
+        "privatePeakBytes": 1331765248,
+        "workingSetPeakBytes": 1209167872,
+        "observedOwnedProcesses": 1,
+        "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+      },
+      "background": {
+        "scope": "Whole GPU includes other unknown process use; not exclusive attribution",
+        "first": [
+          "2026/12/18 01:33:28.684",
+          "NVIDIA GeForce RTX 5060 Ti",
+          "610.88",
+          "16311",
+          "6358",
+          "0",
+          "2",
+          "16.10"
+        ],
+        "last": [
+          "2026/12/18 01:33:43.314",
+          "NVIDIA GeForce RTX 5060 Ti",
+          "610.88",
+          "16311",
+          "6362",
+          "1",
+          "27",
+          "9.92"
+        ],
+        "usedMiBMin": 6358.0,
+        "usedMiBMax": 6404.0,
+        "gpuUtilMax": 39.0,
+        "memoryUtilMax": 42.0,
+        "powerWMax": 26.49
+      },
+      "result": {
+        "status": "PASS",
+        "fallbackRows": [
+          {
+            "kind": "unavailable",
+            "Calls": 1,
+            "cpuExact": true,
+            "inputUnchanged": true,
+            "hash": "39E5368998B03CB6DC2272A3AB717198E144E2FD61FDCD378E0B84EEF50C50F9"
+          },
+          {
+            "kind": "allocation",
+            "Calls": 1,
+            "cpuExact": true,
+            "inputUnchanged": true,
+            "hash": "39E5368998B03CB6DC2272A3AB717198E144E2FD61FDCD378E0B84EEF50C50F9"
+          },
+          {
+            "kind": "dispatch",
+            "Calls": 1,
+            "cpuExact": true,
+            "inputUnchanged": true,
+            "hash": "39E5368998B03CB6DC2272A3AB717198E144E2FD61FDCD378E0B84EEF50C50F9"
+          },
+          {
+            "kind": "nonfinite",
+            "Calls": 1,
+            "cpuExact": true,
+            "inputUnchanged": true,
+            "hash": "39E5368998B03CB6DC2272A3AB717198E144E2FD61FDCD378E0B84EEF50C50F9"
+          },
+          {
+            "kind": "size",
+            "Calls": 1,
+            "cpuExact": true,
+            "inputUnchanged": true,
+            "hash": "39E5368998B03CB6DC2272A3AB717198E144E2FD61FDCD378E0B84EEF50C50F9"
+          },
+          {
+            "kind": "cancel",
+            "Calls": 1,
+            "cancellationPropagated": true
+          }
+        ],
+        "rawHash": "5F1F9B5B7899D983042CA038E7718B4EF6BB9D0F54CE05C15B66BF86316C02DD",
+        "Width": 4608,
+        "Height": 3072,
+        "sourceDomain": "LinearProPhotoD50V2",
+        "coreSha": "74C0496FCE5A75B769A33E3A1257C0B78D446451DB32BCB6088CBE5CBCCD612E",
+        "backendSha": "FEB4D327DC5E4029DA49158434B362517C5F0CA925D1E9A44CFE0909431583F3",
+        "rows": [
+          {
+            "space": "LinearProPhotoD50V2",
+            "blend": "Normal",
+            "inputHash": "B650D33F15F8AC7143F2B708633DD4FD75633AD01FF2CE5CEE660620B6C97440",
+            "cpuHash": "0F8461AAD307CA59331F1CB47CBD58A5340E06E1D34D8500D032BA81B216C579",
+            "gpuHash": "CFA350441690DD1C3BA2E6598E6FA4462EC409AA93F1ADDCC8889FAC62CCBAC1",
+            "cpuMs": 85.9104,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 2,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 4.4658,
+              "DispatchMs": 6.4582999999999995,
+              "ReadbackMs": 2.4151,
+              "TotalMs": 241.4269
+            },
+            "error": {
+              "maxAbs": 4.76837158203125e-07,
+              "meanAbs": 1.77933793795376e-09,
+              "maxScaled": 1.4901161193847656e-07,
+              "maxRelativeFloor1e6": 0.00045029464393573325,
+              "worstChannel": 9,
+              "cpuWorst": 4.2242994,
+              "gpuWorst": 4.224299,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "space": "LinearProPhotoD50V2",
+            "blend": "Multiply",
+            "inputHash": "B650D33F15F8AC7143F2B708633DD4FD75633AD01FF2CE5CEE660620B6C97440",
+            "cpuHash": "F75EA2A6A620470B83200CCC0664DC6596CCC6184E0692E47C17AA457ACEF912",
+            "gpuHash": "11A090C6BF5129998E9EE6539AAA889B0D55DD324C6AD777898C5A14EA332DE8",
+            "cpuMs": 79.1581,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 2,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 2.4610000000000003,
+              "DispatchMs": 0.4041,
+              "ReadbackMs": 1.7222,
+              "TotalMs": 5.7009
+            },
+            "error": {
+              "maxAbs": 9.5367431640625e-07,
+              "meanAbs": 1.3913470161379046e-09,
+              "maxScaled": 1.1781642339735202e-07,
+              "maxRelativeFloor1e6": 0.0006039755362508004,
+              "worstChannel": 9,
+              "cpuWorst": 8.094579,
+              "gpuWorst": 8.094578,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "space": "LinearProPhotoD50V2",
+            "blend": "Screen",
+            "inputHash": "B650D33F15F8AC7143F2B708633DD4FD75633AD01FF2CE5CEE660620B6C97440",
+            "cpuHash": "97B6B31BFE65CA70B27FA1F80B5B2469C690FCBC24438059B7A44DDD9F0FC7FF",
+            "gpuHash": "523865FCF664514090F0741935BE96EC77A50167DCBB0D51CB71F6D21047C237",
+            "cpuMs": 82.6241,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 2,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 2.9116,
+              "DispatchMs": 0.42969999999999997,
+              "ReadbackMs": 1.9676,
+              "TotalMs": 6.4731
+            },
+            "error": {
+              "maxAbs": 2.384185791015625e-07,
+              "meanAbs": 6.540872190975635e-09,
+              "maxScaled": 2.031759654210761e-07,
+              "maxRelativeFloor1e6": 0.0193509492874,
+              "worstChannel": 10,
+              "cpuWorst": 1.1734586,
+              "gpuWorst": 1.1734588,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "space": "LinearProPhotoD50V2",
+            "blend": "Darken",
+            "inputHash": "B650D33F15F8AC7143F2B708633DD4FD75633AD01FF2CE5CEE660620B6C97440",
+            "cpuHash": "8B50516E4096B92E55DF2A55F2BF34E0BF53FEABC398C59823DBC750BA763ABC",
+            "gpuHash": "F34F49196392C9DD88D2EDB30F130943C324EEFF024C9F33238BF5397E7DEAB7",
+            "cpuMs": 83.8441,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 2,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 2.7973,
+              "DispatchMs": 0.41459999999999997,
+              "ReadbackMs": 1.7777,
+              "TotalMs": 6.1511
+            },
+            "error": {
+              "maxAbs": 2.384185791015625e-07,
+              "meanAbs": 1.6792114230585482e-09,
+              "maxScaled": 1.1920928955078125e-07,
+              "maxRelativeFloor1e6": 0.0003604738649483836,
+              "worstChannel": 8,
+              "cpuWorst": 2.6170378,
+              "gpuWorst": 2.617038,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "space": "LinearProPhotoD50V2",
+            "blend": "Lighten",
+            "inputHash": "B650D33F15F8AC7143F2B708633DD4FD75633AD01FF2CE5CEE660620B6C97440",
+            "cpuHash": "03FA489C058E4DEEE0EF366B99B5B16AD6E4504C64024F830F6F4FD76280FD2B",
+            "gpuHash": "0D6977B8EDE14E47AA013CAEDB3DEBFCC00765AC545003760FF7F0FA0D01D9A6",
+            "cpuMs": 77.5727,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 2,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 2.6693000000000002,
+              "DispatchMs": 0.4223,
+              "ReadbackMs": 1.8067,
+              "TotalMs": 6.2741
+            },
+            "error": {
+              "maxAbs": 4.76837158203125e-07,
+              "meanAbs": 1.7789088266118283e-09,
+              "maxScaled": 1.4901161193847656e-07,
+              "maxRelativeFloor1e6": 0.0005366233957569409,
+              "worstChannel": 9,
+              "cpuWorst": 4.2242994,
+              "gpuWorst": 4.224299,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "space": "LinearSRgbD65",
+            "blend": "Normal",
+            "inputHash": "B650D33F15F8AC7143F2B708633DD4FD75633AD01FF2CE5CEE660620B6C97440",
+            "cpuHash": "135DE1D6A9BA709BECA7AA62782310212321A00A997632F7B2C690D7F26ACD6A",
+            "gpuHash": "D67FCBF293D7785E3F593C4BF3F8501E959C110A235970DA8B6B68CBE37F8CA5",
+            "cpuMs": 139.5537,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 2,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 2.8879,
+              "DispatchMs": 0.4379,
+              "ReadbackMs": 1.8770000000000002,
+              "TotalMs": 6.3642
+            },
+            "error": {
+              "maxAbs": 4.76837158203125e-07,
+              "meanAbs": 2.2702827675737906e-09,
+              "maxScaled": 2.0170597535126087e-07,
+              "maxRelativeFloor1e6": 0.0013826593203702942,
+              "worstChannel": 9,
+              "cpuWorst": 4.2367115,
+              "gpuWorst": 4.236711,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "space": "LinearSRgbD65",
+            "blend": "Multiply",
+            "inputHash": "B650D33F15F8AC7143F2B708633DD4FD75633AD01FF2CE5CEE660620B6C97440",
+            "cpuHash": "0D52B642888DDB778B51D1AE7810BE6C08B4FF24D938C3FD91F372BD4B06E095",
+            "gpuHash": "8AB1C815F47EC514EEB748632AD44F47449F14E42774BAB0309370B90DB43AE7",
+            "cpuMs": 121.0675,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 2,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 3.0412999999999997,
+              "DispatchMs": 0.4604,
+              "ReadbackMs": 1.7763999999999998,
+              "TotalMs": 6.4676
+            },
+            "error": {
+              "maxAbs": 1.9073486328125e-06,
+              "meanAbs": 1.677120409583851e-09,
+              "maxScaled": 3.005549446498014e-07,
+              "maxRelativeFloor1e6": 0.0016569572380831232,
+              "worstChannel": 9,
+              "cpuWorst": 9.19479,
+              "gpuWorst": 9.194788,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "space": "LinearSRgbD65",
+            "blend": "Screen",
+            "inputHash": "B650D33F15F8AC7143F2B708633DD4FD75633AD01FF2CE5CEE660620B6C97440",
+            "cpuHash": "3A88F27DCA0B801AEA653EFD5EC1F3AD8186F068501CCF4C1EF0B040C97BC556",
+            "gpuHash": "6AA2A71218BD89299AFFCDDF624E634701E0D853247F2E6016013CE2AB46B013",
+            "cpuMs": 132.7198,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 2,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 2.8647,
+              "DispatchMs": 0.4333,
+              "ReadbackMs": 1.7931,
+              "TotalMs": 6.3201
+            },
+            "error": {
+              "maxAbs": 1.0728836059570312e-06,
+              "meanAbs": 6.196089250540256e-09,
+              "maxScaled": 9.732351677879056e-07,
+              "maxRelativeFloor1e6": 0.017304031985077017,
+              "worstChannel": 9,
+              "cpuWorst": -1.1023889,
+              "gpuWorst": -1.1023878,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "space": "LinearSRgbD65",
+            "blend": "Darken",
+            "inputHash": "B650D33F15F8AC7143F2B708633DD4FD75633AD01FF2CE5CEE660620B6C97440",
+            "cpuHash": "A5EEE089DD5D88F654E1680F9E1BBCFA3254EE0217F19B86F3E245444EB075F1",
+            "gpuHash": "379C4F2CC931E535D9A4EBA24BDFE25ECA4F20E5E2313D723F550DE0913F43C5",
+            "cpuMs": 112.924,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 2,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 3.0927999999999995,
+              "DispatchMs": 0.4283,
+              "ReadbackMs": 2.1562,
+              "TotalMs": 6.9886
+            },
+            "error": {
+              "maxAbs": 7.152557373046875e-07,
+              "meanAbs": 2.166869976663785e-09,
+              "maxScaled": 2.74972069712019e-07,
+              "maxRelativeFloor1e6": 0.0017577121980139054,
+              "worstChannel": 8,
+              "cpuWorst": 2.6011941,
+              "gpuWorst": 2.6011949,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "space": "LinearSRgbD65",
+            "blend": "Lighten",
+            "inputHash": "B650D33F15F8AC7143F2B708633DD4FD75633AD01FF2CE5CEE660620B6C97440",
+            "cpuHash": "97EDF2BFA103F408F19A037E4ABC580910E6D2A952F05EFC38CCFB8E22BBFDDC",
+            "gpuHash": "3952642381CBC4A13DE818066946A7DC549D1B2BB7CA6ED8FCB247BAD0CCA906",
+            "cpuMs": 57.4377,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 2,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 2.9318,
+              "DispatchMs": 0.43610000000000004,
+              "ReadbackMs": 1.9173,
+              "TotalMs": 6.5251
+            },
+            "error": {
+              "maxAbs": 4.76837158203125e-07,
+              "meanAbs": 2.2682526169316562e-09,
+              "maxScaled": 1.655731388709932e-07,
+              "maxRelativeFloor1e6": 0.0009803784450923558,
+              "worstChannel": 8,
+              "cpuWorst": 2.8799186,
+              "gpuWorst": 2.879919,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "space": "ACEScgAP1D60",
+            "blend": "Normal",
+            "inputHash": "B650D33F15F8AC7143F2B708633DD4FD75633AD01FF2CE5CEE660620B6C97440",
+            "cpuHash": "DF450C45C4A06D5EC72556B90195F4AB2619337552A02169FE03F64A3CBBC149",
+            "gpuHash": "10E983BF517E220B267101038BE91C04CD6A0449836BD6E345011B0961C0A90D",
+            "cpuMs": 46.8185,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 2,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 2.7470999999999997,
+              "DispatchMs": 0.4213,
+              "ReadbackMs": 1.7525,
+              "TotalMs": 6.2043
+            },
+            "error": {
+              "maxAbs": 4.76837158203125e-07,
+              "meanAbs": 2.173978306868291e-09,
+              "maxScaled": 1.9747529156239423e-07,
+              "maxRelativeFloor1e6": 0.0006490351930746918,
+              "worstChannel": 8,
+              "cpuWorst": 2.8721914,
+              "gpuWorst": 2.872191,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "space": "ACEScgAP1D60",
+            "blend": "Multiply",
+            "inputHash": "B650D33F15F8AC7143F2B708633DD4FD75633AD01FF2CE5CEE660620B6C97440",
+            "cpuHash": "311DDA3866D736DE37CC4BAD5B9D3DFC6E35E5B97B0338DC703037819680C118",
+            "gpuHash": "D5C1D28A8B0D0D98F73F1D88D657D13C8775E4116AB14E7E0D45F18CA3169AD9",
+            "cpuMs": 51.516,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 2,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 2.9568,
+              "DispatchMs": 0.46330000000000005,
+              "ReadbackMs": 2.008,
+              "TotalMs": 6.6781
+            },
+            "error": {
+              "maxAbs": 9.5367431640625e-07,
+              "meanAbs": 1.622323601268592e-09,
+              "maxScaled": 2.099567142740017e-07,
+              "maxRelativeFloor1e6": 0.0005223910193308257,
+              "worstChannel": 8,
+              "cpuWorst": 4.5422425,
+              "gpuWorst": 4.5422435,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "space": "ACEScgAP1D60",
+            "blend": "Screen",
+            "inputHash": "B650D33F15F8AC7143F2B708633DD4FD75633AD01FF2CE5CEE660620B6C97440",
+            "cpuHash": "8333F088F3A8B00EF9296A3FAAD8A129E3711FA1F89DD1E4A324945A9D4C13CB",
+            "gpuHash": "B7B56417DD0FB54A4EDF6B8A18812F28918A9E8CCEF27928A42E573D4B185AFD",
+            "cpuMs": 54.1404,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 2,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 2.7778,
+              "DispatchMs": 0.43979999999999997,
+              "ReadbackMs": 1.8167,
+              "TotalMs": 6.1692
+            },
+            "error": {
+              "maxAbs": 5.364418029785156e-07,
+              "meanAbs": 6.600011619166224e-09,
+              "maxScaled": 5.364418029785156e-07,
+              "maxRelativeFloor1e6": 0.019455569599813316,
+              "worstChannel": 8,
+              "cpuWorst": 0.9537988,
+              "gpuWorst": 0.95379823,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "space": "ACEScgAP1D60",
+            "blend": "Darken",
+            "inputHash": "B650D33F15F8AC7143F2B708633DD4FD75633AD01FF2CE5CEE660620B6C97440",
+            "cpuHash": "03BA619919A82DF7634802F705C7E60A5BAAFCFF39D71E28BF9255D9282DB3F5",
+            "gpuHash": "BB8CDD96C69FFB7C64776B986DB3DED14A3B29586F0937639C67FD74F5752C8E",
+            "cpuMs": 50.2793,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 2,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 2.5266,
+              "DispatchMs": 0.4184,
+              "ReadbackMs": 1.7385,
+              "TotalMs": 5.7763
+            },
+            "error": {
+              "maxAbs": 2.384185791015625e-07,
+              "meanAbs": 2.071615900760093e-09,
+              "maxScaled": 1.4901161193847656e-07,
+              "maxRelativeFloor1e6": 0.0014351826393976808,
+              "worstChannel": 8,
+              "cpuWorst": 2.6126218,
+              "gpuWorst": 2.612622,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "space": "ACEScgAP1D60",
+            "blend": "Lighten",
+            "inputHash": "B650D33F15F8AC7143F2B708633DD4FD75633AD01FF2CE5CEE660620B6C97440",
+            "cpuHash": "78C18601DF9B1842B600634507C3B32203F5241C4A0A703BD1292C7DD8930B2F",
+            "gpuHash": "77EB77358D956B6E69638865D7F5EB1F1E06E8FB92ADCBFDB8A1D51F0E45C4F4",
+            "cpuMs": 48.6611,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 2,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 3.1286,
+              "DispatchMs": 0.42560000000000003,
+              "ReadbackMs": 1.8504,
+              "TotalMs": 6.6953
+            },
+            "error": {
+              "maxAbs": 4.76837158203125e-07,
+              "meanAbs": 2.173782933806528e-09,
+              "maxScaled": 1.6592160950598085e-07,
+              "maxRelativeFloor1e6": 0.000551648324304341,
+              "worstChannel": 8,
+              "cpuWorst": 2.8738701,
+              "gpuWorst": 2.8738706,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          }
+        ],
+        "runs": [
+          {
+            "edge": 1600,
+            "space": "LinearProPhotoD50V2",
+            "repeat": 0,
+            "Calls": 1,
+            "cpuMs": 65.6592,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 7,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 7.068600000000001,
+              "DispatchMs": 1.3156,
+              "ReadbackMs": 6.4817,
+              "TotalMs": 17.4419
+            },
+            "error": {
+              "maxAbs": 2.384185791015625e-07,
+              "meanAbs": 3.039335528577297e-09,
+              "maxScaled": 2.384185791015625e-07,
+              "maxRelativeFloor1e6": 0.0008649367062165776,
+              "worstChannel": 1658247,
+              "cpuWorst": 0.5610955,
+              "gpuWorst": 0.56109524,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            },
+            "cpuPreviewMs": 425.7573,
+            "autoPreviewMs": 296.056,
+            "displayError": {
+              "maxAbs": 2.384185791015625e-07,
+              "meanAbs": 8.202357094775098e-09,
+              "maxScaled": 2.384185791015625e-07,
+              "maxRelativeFloor1e6": 0.0098383168278815,
+              "worstChannel": 1374477,
+              "cpuWorst": 0.74133855,
+              "gpuWorst": 0.7413388,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "edge": 1600,
+            "space": "LinearProPhotoD50V2",
+            "repeat": 1,
+            "Calls": 1,
+            "cpuMs": 61.6293,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 7,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 7.457400000000001,
+              "DispatchMs": 1.8434,
+              "ReadbackMs": 7.4021,
+              "TotalMs": 19.1068
+            },
+            "error": {
+              "maxAbs": 2.384185791015625e-07,
+              "meanAbs": 3.039335528577297e-09,
+              "maxScaled": 2.384185791015625e-07,
+              "maxRelativeFloor1e6": 0.0008649367062165776,
+              "worstChannel": 1658247,
+              "cpuWorst": 0.5610955,
+              "gpuWorst": 0.56109524,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            },
+            "cpuPreviewMs": 410.6281,
+            "autoPreviewMs": 242.0201,
+            "displayError": {
+              "maxAbs": 2.384185791015625e-07,
+              "meanAbs": 8.202357094775098e-09,
+              "maxScaled": 2.384185791015625e-07,
+              "maxRelativeFloor1e6": 0.0098383168278815,
+              "worstChannel": 1374477,
+              "cpuWorst": 0.74133855,
+              "gpuWorst": 0.7413388,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "edge": 1600,
+            "space": "LinearProPhotoD50V2",
+            "repeat": 2,
+            "Calls": 1,
+            "cpuMs": 62.4408,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 7,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 7.756399999999999,
+              "DispatchMs": 1.6551,
+              "ReadbackMs": 7.1674,
+              "TotalMs": 19.2123
+            },
+            "error": {
+              "maxAbs": 2.384185791015625e-07,
+              "meanAbs": 3.039335528577297e-09,
+              "maxScaled": 2.384185791015625e-07,
+              "maxRelativeFloor1e6": 0.0008649367062165776,
+              "worstChannel": 1658247,
+              "cpuWorst": 0.5610955,
+              "gpuWorst": 0.56109524,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            },
+            "cpuPreviewMs": 299.0451,
+            "autoPreviewMs": 246.434,
+            "displayError": {
+              "maxAbs": 2.384185791015625e-07,
+              "meanAbs": 8.202357094775098e-09,
+              "maxScaled": 2.384185791015625e-07,
+              "maxRelativeFloor1e6": 0.0098383168278815,
+              "worstChannel": 1374477,
+              "cpuWorst": 0.74133855,
+              "gpuWorst": 0.7413388,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "edge": 1600,
+            "space": "LinearProPhotoD50V2",
+            "repeat": 3,
+            "Calls": 1,
+            "cpuMs": 63.6721,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 7,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 8.131400000000001,
+              "DispatchMs": 1.9142,
+              "ReadbackMs": 6.0775,
+              "TotalMs": 20.9904
+            },
+            "error": {
+              "maxAbs": 2.384185791015625e-07,
+              "meanAbs": 3.039335528577297e-09,
+              "maxScaled": 2.384185791015625e-07,
+              "maxRelativeFloor1e6": 0.0008649367062165776,
+              "worstChannel": 1658247,
+              "cpuWorst": 0.5610955,
+              "gpuWorst": 0.56109524,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            },
+            "cpuPreviewMs": 298.0015,
+            "autoPreviewMs": 242.0972,
+            "displayError": {
+              "maxAbs": 2.384185791015625e-07,
+              "meanAbs": 8.202357094775098e-09,
+              "maxScaled": 2.384185791015625e-07,
+              "maxRelativeFloor1e6": 0.0098383168278815,
+              "worstChannel": 1374477,
+              "cpuWorst": 0.74133855,
+              "gpuWorst": 0.7413388,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "edge": 1600,
+            "space": "LinearSRgbD65",
+            "repeat": 0,
+            "Calls": 1,
+            "cpuMs": 66.7552,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 7,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 9.5258,
+              "DispatchMs": 1.789,
+              "ReadbackMs": 6.682099999999999,
+              "TotalMs": 22.6104
+            },
+            "error": {
+              "maxAbs": 3.5762786865234375e-07,
+              "meanAbs": 3.906950784633862e-09,
+              "maxScaled": 3.393061393034927e-07,
+              "maxRelativeFloor1e6": 0.0011318661563564092,
+              "worstChannel": 3203406,
+              "cpuWorst": 1.0539976,
+              "gpuWorst": 1.0539973,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            },
+            "cpuPreviewMs": 315.1329,
+            "autoPreviewMs": 240.6294,
+            "displayError": {
+              "maxAbs": 2.384185791015625e-07,
+              "meanAbs": 1.0721535222290305e-08,
+              "maxScaled": 2.384185791015625e-07,
+              "maxRelativeFloor1e6": 0.018080953623211826,
+              "worstChannel": 1581843,
+              "cpuWorst": 0.88125336,
+              "gpuWorst": 0.8812531,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "edge": 1600,
+            "space": "LinearSRgbD65",
+            "repeat": 1,
+            "Calls": 1,
+            "cpuMs": 68.772,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 7,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 14.2861,
+              "DispatchMs": 2.944,
+              "ReadbackMs": 17.2493,
+              "TotalMs": 48.8596
+            },
+            "error": {
+              "maxAbs": 3.5762786865234375e-07,
+              "meanAbs": 3.906950784633862e-09,
+              "maxScaled": 3.393061393034927e-07,
+              "maxRelativeFloor1e6": 0.0011318661563564092,
+              "worstChannel": 3203406,
+              "cpuWorst": 1.0539976,
+              "gpuWorst": 1.0539973,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            },
+            "cpuPreviewMs": 305.9315,
+            "autoPreviewMs": 262.9606,
+            "displayError": {
+              "maxAbs": 2.384185791015625e-07,
+              "meanAbs": 1.0721535222290305e-08,
+              "maxScaled": 2.384185791015625e-07,
+              "maxRelativeFloor1e6": 0.018080953623211826,
+              "worstChannel": 1581843,
+              "cpuWorst": 0.88125336,
+              "gpuWorst": 0.8812531,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "edge": 1600,
+            "space": "LinearSRgbD65",
+            "repeat": 2,
+            "Calls": 1,
+            "cpuMs": 73.413,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 7,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 13.713,
+              "DispatchMs": 2.5705,
+              "ReadbackMs": 17.976399999999998,
+              "TotalMs": 38.5003
+            },
+            "error": {
+              "maxAbs": 3.5762786865234375e-07,
+              "meanAbs": 3.906950784633862e-09,
+              "maxScaled": 3.393061393034927e-07,
+              "maxRelativeFloor1e6": 0.0011318661563564092,
+              "worstChannel": 3203406,
+              "cpuWorst": 1.0539976,
+              "gpuWorst": 1.0539973,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            },
+            "cpuPreviewMs": 315.7092,
+            "autoPreviewMs": 272.1883,
+            "displayError": {
+              "maxAbs": 2.384185791015625e-07,
+              "meanAbs": 1.0721535222290305e-08,
+              "maxScaled": 2.384185791015625e-07,
+              "maxRelativeFloor1e6": 0.018080953623211826,
+              "worstChannel": 1581843,
+              "cpuWorst": 0.88125336,
+              "gpuWorst": 0.8812531,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "edge": 1600,
+            "space": "LinearSRgbD65",
+            "repeat": 3,
+            "Calls": 1,
+            "cpuMs": 72.4456,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 7,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 14.7711,
+              "DispatchMs": 6.6119,
+              "ReadbackMs": 17.5868,
+              "TotalMs": 43.2497
+            },
+            "error": {
+              "maxAbs": 3.5762786865234375e-07,
+              "meanAbs": 3.906950784633862e-09,
+              "maxScaled": 3.393061393034927e-07,
+              "maxRelativeFloor1e6": 0.0011318661563564092,
+              "worstChannel": 3203406,
+              "cpuWorst": 1.0539976,
+              "gpuWorst": 1.0539973,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            },
+            "cpuPreviewMs": 306.1904,
+            "autoPreviewMs": 261.8344,
+            "displayError": {
+              "maxAbs": 2.384185791015625e-07,
+              "meanAbs": 1.0721535222290305e-08,
+              "maxScaled": 2.384185791015625e-07,
+              "maxRelativeFloor1e6": 0.018080953623211826,
+              "worstChannel": 1581843,
+              "cpuWorst": 0.88125336,
+              "gpuWorst": 0.8812531,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "edge": 1600,
+            "space": "ACEScgAP1D60",
+            "repeat": 0,
+            "Calls": 1,
+            "cpuMs": 64.6659,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 7,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 13.9216,
+              "DispatchMs": 4.081499999999999,
+              "ReadbackMs": 17.5526,
+              "TotalMs": 39.2405
+            },
+            "error": {
+              "maxAbs": 3.5762786865234375e-07,
+              "meanAbs": 3.7605507198827125e-09,
+              "maxScaled": 3.4158679133977285e-07,
+              "maxRelativeFloor1e6": 0.0007569695981146651,
+              "worstChannel": 2012825,
+              "cpuWorst": 1.0469605,
+              "gpuWorst": 1.0469601,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            },
+            "cpuPreviewMs": 303.1877,
+            "autoPreviewMs": 264.3438,
+            "displayError": {
+              "maxAbs": 2.980232238769531e-07,
+              "meanAbs": 1.1121228636121087e-08,
+              "maxScaled": 2.980232238769531e-07,
+              "maxRelativeFloor1e6": 0.012343961492308549,
+              "worstChannel": 875784,
+              "cpuWorst": 0.6553641,
+              "gpuWorst": 0.6553644,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "edge": 1600,
+            "space": "ACEScgAP1D60",
+            "repeat": 1,
+            "Calls": 1,
+            "cpuMs": 68.191,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 7,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 16.2961,
+              "DispatchMs": 4.5953,
+              "ReadbackMs": 20.545300000000005,
+              "TotalMs": 45.891
+            },
+            "error": {
+              "maxAbs": 3.5762786865234375e-07,
+              "meanAbs": 3.7605507198827125e-09,
+              "maxScaled": 3.4158679133977285e-07,
+              "maxRelativeFloor1e6": 0.0007569695981146651,
+              "worstChannel": 2012825,
+              "cpuWorst": 1.0469605,
+              "gpuWorst": 1.0469601,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            },
+            "cpuPreviewMs": 319.6421,
+            "autoPreviewMs": 290.9836,
+            "displayError": {
+              "maxAbs": 2.980232238769531e-07,
+              "meanAbs": 1.1121228636121087e-08,
+              "maxScaled": 2.980232238769531e-07,
+              "maxRelativeFloor1e6": 0.012343961492308549,
+              "worstChannel": 875784,
+              "cpuWorst": 0.6553641,
+              "gpuWorst": 0.6553644,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "edge": 1600,
+            "space": "ACEScgAP1D60",
+            "repeat": 2,
+            "Calls": 1,
+            "cpuMs": 65.5098,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 7,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 23.5834,
+              "DispatchMs": 11.0811,
+              "ReadbackMs": 36.1974,
+              "TotalMs": 75.2171
+            },
+            "error": {
+              "maxAbs": 3.5762786865234375e-07,
+              "meanAbs": 3.7605507198827125e-09,
+              "maxScaled": 3.4158679133977285e-07,
+              "maxRelativeFloor1e6": 0.0007569695981146651,
+              "worstChannel": 2012825,
+              "cpuWorst": 1.0469605,
+              "gpuWorst": 1.0469601,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            },
+            "cpuPreviewMs": 324.3693,
+            "autoPreviewMs": 299.2369,
+            "displayError": {
+              "maxAbs": 2.980232238769531e-07,
+              "meanAbs": 1.1121228636121087e-08,
+              "maxScaled": 2.980232238769531e-07,
+              "maxRelativeFloor1e6": 0.012343961492308549,
+              "worstChannel": 875784,
+              "cpuWorst": 0.6553641,
+              "gpuWorst": 0.6553644,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          },
+          {
+            "edge": 1600,
+            "space": "ACEScgAP1D60",
+            "repeat": 3,
+            "Calls": 1,
+            "cpuMs": 68.6023,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 7,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 13.9313,
+              "DispatchMs": 4.4957,
+              "ReadbackMs": 19.791900000000002,
+              "TotalMs": 40.9732
+            },
+            "error": {
+              "maxAbs": 3.5762786865234375e-07,
+              "meanAbs": 3.7605507198827125e-09,
+              "maxScaled": 3.4158679133977285e-07,
+              "maxRelativeFloor1e6": 0.0007569695981146651,
+              "worstChannel": 2012825,
+              "cpuWorst": 1.0469605,
+              "gpuWorst": 1.0469601,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            },
+            "cpuPreviewMs": 318.7543,
+            "autoPreviewMs": 298.7833,
+            "displayError": {
+              "maxAbs": 2.980232238769531e-07,
+              "meanAbs": 1.1121228636121087e-08,
+              "maxScaled": 2.980232238769531e-07,
+              "maxRelativeFloor1e6": 0.012343961492308549,
+              "worstChannel": 875784,
+              "cpuWorst": 0.6553641,
+              "gpuWorst": 0.6553644,
+              "nonfinite": 0,
+              "noDifferenceSort": true
+            }
+          }
+        ],
+        "lowBudget": {
+          "lowTiming": {
+            "Backend": "DX12-PV8",
+            "Tiles": 32,
+            "PeakDeviceBytes": 197092,
+            "UploadMs": 10.163999999999998,
+            "DispatchMs": 5.762199999999999,
+            "ReadbackMs": 8.943999999999999,
+            "TotalMs": 25.8088
+          },
+          "lowError": {
+            "maxAbs": 1.7881393432617188e-07,
+            "meanAbs": 6.237970015929931e-09,
+            "maxScaled": 1.7881393432617188e-07,
+            "maxRelativeFloor1e6": 0.013345584193302784,
+            "worstChannel": 52920,
+            "cpuWorst": 0.34171084,
+            "gpuWorst": 0.341711,
+            "nonfinite": 0,
+            "noDifferenceSort": true
+          }
+        },
+        "preCancelled": true,
+        "inFlightCancelled": true,
+        "cancelMs": 26.1131,
+        "scope": "Actual authorized RAW input; float CPU PV8 reference, negative/superwhite fixtures; compute + actual ICC preview timing, not Dispatcher/monitor; CPU export unchanged"
+      }
+    },
+    {
+      "edge": 2560,
+      "guard": {
+        "limitBytes": 2147483648,
+        "samples": 89,
+        "stopped": false,
+        "reason": null,
+        "exitCode": 0,
+        "seconds": 5.296999999991385,
+        "privatePeakBytes": 883826688,
+        "workingSetPeakBytes": 854585344,
+        "observedOwnedProcesses": 1,
+        "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+      },
+      "background": {
+        "scope": "Whole GPU includes other unknown process use; not exclusive attribution",
+        "first": [
+          "2026/12/18 01:33:43.361",
+          "NVIDIA GeForce RTX 5060 Ti",
+          "610.88",
+          "16311",
+          "6362",
+          "1",
+          "27",
+          "9.92"
+        ],
+        "last": [
+          "2026/12/18 01:33:48.845",
+          "NVIDIA GeForce RTX 5060 Ti",
+          "610.88",
+          "16311",
+          "6364",
+          "0",
+          "1",
+          "26.65"
+        ],
+        "usedMiBMin": 6362.0,
+        "usedMiBMax": 6384.0,
+        "gpuUtilMax": 7.0,
+        "memoryUtilMax": 27.0,
+        "powerWMax": 26.76
+      },
+      "result": {
+        "status": "PASS",
+        "width": 2560,
+        "height": 1707,
+        "pixels": 4369920,
+        "sourceSha256": "5F1F9B5B7899D983042CA038E7718B4EF6BB9D0F54CE05C15B66BF86316C02DD",
+        "inputHash": "C8994F8438AC16DCE8A2A6B6E1EBAFE9D7A1A635CA760DA0E8E645DA7098BC10",
+        "inputCopied": false,
+        "fullFrameInput": "DocumentWorkingRendererV2.ProxyMaster 2560, memory viewed without ToArray",
+        "decodeMs": 1849.8191,
+        "coreSha": "74C0496FCE5A75B769A33E3A1257C0B78D446451DB32BCB6088CBE5CBCCD612E",
+        "backendSha": "FEB4D327DC5E4029DA49158434B362517C5F0CA925D1E9A44CFE0909431583F3",
+        "rows": [
+          {
+            "space": "LinearProPhotoD50V2",
+            "repeat": 0,
+            "phase": "first process device/JIT call",
+            "calls": 1,
+            "automaticPolicyAccepts": true,
+            "callMs": 335.5562,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 17,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 15.090499999999999,
+              "DispatchMs": 8.7685,
+              "ReadbackMs": 16.4803,
+              "TotalMs": 332.8411
+            },
+            "error": {
+              "maxAbs": 4.76837158203125e-07,
+              "meanAbs": 3.050596327947368e-09,
+              "maxScaled": 4.6867416998390337e-07,
+              "maxRelativeFloor1e6": 0.001474660393796512,
+              "count": 13109760,
+              "cpuNonfinite": 0,
+              "gpuNonfinite": 0,
+              "worst": {
+                "channelIndex": 5117491,
+                "x": 870,
+                "y": 666,
+                "channel": 1,
+                "cpu": 1.0174172,
+                "gpu": 1.0174167
+              },
+              "cpuReferenceAndComparisonMs": 390.3283,
+              "comparison": "CPU each pixel evaluated once, double accumulators, max 4 per-thread scratch slot arrays; no full CPU output or difference sort"
+            },
+            "before": {
+              "WorkingSet64": 296931328,
+              "PrivateMemorySize64": 263086080,
+              "PeakWorkingSet64": 321830912,
+              "cpuTotalMs": 5687.5
+            },
+            "after": {
+              "WorkingSet64": 430759936,
+              "PrivateMemorySize64": 456380416,
+              "PeakWorkingSet64": 430759936,
+              "cpuTotalMs": 7500
+            },
+            "outputHash": "137252F386ED613176238044675FD26A32AA03A22CBCA6C48062007B07BAB819"
+          },
+          {
+            "space": "LinearProPhotoD50V2",
+            "repeat": 1,
+            "phase": "warm",
+            "calls": 1,
+            "automaticPolicyAccepts": true,
+            "callMs": 40.6296,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 17,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 14.482800000000001,
+              "DispatchMs": 3.1596,
+              "ReadbackMs": 17.054,
+              "TotalMs": 40.1206
+            },
+            "error": {
+              "maxAbs": 4.76837158203125e-07,
+              "meanAbs": 3.050596327947368e-09,
+              "maxScaled": 4.6867416998390337e-07,
+              "maxRelativeFloor1e6": 0.001474660393796512,
+              "count": 13109760,
+              "cpuNonfinite": 0,
+              "gpuNonfinite": 0,
+              "worst": {
+                "channelIndex": 5117491,
+                "x": 870,
+                "y": 666,
+                "channel": 1,
+                "cpu": 1.0174172,
+                "gpu": 1.0174167
+              },
+              "cpuReferenceAndComparisonMs": 202.2467,
+              "comparison": "CPU each pixel evaluated once, double accumulators, max 4 per-thread scratch slot arrays; no full CPU output or difference sort"
+            },
+            "before": {
+              "WorkingSet64": 431251456,
+              "PrivateMemorySize64": 457420800,
+              "PeakWorkingSet64": 431251456,
+              "cpuTotalMs": 7546.875
+            },
+            "after": {
+              "WorkingSet64": 484216832,
+              "PrivateMemorySize64": 510554112,
+              "PeakWorkingSet64": 484216832,
+              "cpuTotalMs": 8437.5
+            },
+            "outputHash": "137252F386ED613176238044675FD26A32AA03A22CBCA6C48062007B07BAB819"
+          },
+          {
+            "space": "LinearProPhotoD50V2",
+            "repeat": 2,
+            "phase": "warm",
+            "calls": 1,
+            "automaticPolicyAccepts": true,
+            "callMs": 39.7956,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 17,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 14.2416,
+              "DispatchMs": 3.0889999999999995,
+              "ReadbackMs": 16.1967,
+              "TotalMs": 39.314
+            },
+            "error": {
+              "maxAbs": 4.76837158203125e-07,
+              "meanAbs": 3.050596327947368e-09,
+              "maxScaled": 4.6867416998390337e-07,
+              "maxRelativeFloor1e6": 0.001474660393796512,
+              "count": 13109760,
+              "cpuNonfinite": 0,
+              "gpuNonfinite": 0,
+              "worst": {
+                "channelIndex": 5117491,
+                "x": 870,
+                "y": 666,
+                "channel": 1,
+                "cpu": 1.0174172,
+                "gpu": 1.0174167
+              },
+              "cpuReferenceAndComparisonMs": 190.1087,
+              "comparison": "CPU each pixel evaluated once, double accumulators, max 4 per-thread scratch slot arrays; no full CPU output or difference sort"
+            },
+            "before": {
+              "WorkingSet64": 484327424,
+              "PrivateMemorySize64": 511492096,
+              "PeakWorkingSet64": 484327424,
+              "cpuTotalMs": 8500
+            },
+            "after": {
+              "WorkingSet64": 536903680,
+              "PrivateMemorySize64": 563736576,
+              "PeakWorkingSet64": 536903680,
+              "cpuTotalMs": 9281.25
+            },
+            "outputHash": "137252F386ED613176238044675FD26A32AA03A22CBCA6C48062007B07BAB819"
+          },
+          {
+            "space": "LinearSRgbD65",
+            "repeat": 0,
+            "phase": "first workspace plan call, warmed device",
+            "calls": 1,
+            "automaticPolicyAccepts": true,
+            "callMs": 40.7577,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 17,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 14.946800000000001,
+              "DispatchMs": 3.0715,
+              "ReadbackMs": 16.630100000000002,
+              "TotalMs": 40.2429
+            },
+            "error": {
+              "maxAbs": 3.5762786865234375e-07,
+              "meanAbs": 3.9049991045409335e-09,
+              "maxScaled": 3.536135414184005e-07,
+              "maxRelativeFloor1e6": 0.0015714698557005003,
+              "count": 13109760,
+              "cpuNonfinite": 0,
+              "gpuNonfinite": 0,
+              "worst": {
+                "channelIndex": 5148200,
+                "x": 866,
+                "y": 670,
+                "channel": 2,
+                "cpu": 1.0485938,
+                "gpu": 1.0485934
+              },
+              "cpuReferenceAndComparisonMs": 224.8516,
+              "comparison": "CPU each pixel evaluated once, double accumulators, max 4 per-thread scratch slot arrays; no full CPU output or difference sort"
+            },
+            "before": {
+              "WorkingSet64": 536981504,
+              "PrivateMemorySize64": 564662272,
+              "PeakWorkingSet64": 537010176,
+              "cpuTotalMs": 9328.125
+            },
+            "after": {
+              "WorkingSet64": 589971456,
+              "PrivateMemorySize64": 616906752,
+              "PeakWorkingSet64": 589971456,
+              "cpuTotalMs": 10328.125
+            },
+            "outputHash": "03CDDF91D4DEEB46A4FA95F7F5F2C263E2FE5E49FA215F793CEA0CE41A758DB1"
+          },
+          {
+            "space": "LinearSRgbD65",
+            "repeat": 1,
+            "phase": "warm",
+            "calls": 1,
+            "automaticPolicyAccepts": true,
+            "callMs": 40.9059,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 17,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 14.254100000000001,
+              "DispatchMs": 3.3352000000000004,
+              "ReadbackMs": 16.3076,
+              "TotalMs": 40.2315
+            },
+            "error": {
+              "maxAbs": 3.5762786865234375e-07,
+              "meanAbs": 3.9049991045409335e-09,
+              "maxScaled": 3.536135414184005e-07,
+              "maxRelativeFloor1e6": 0.0015714698557005003,
+              "count": 13109760,
+              "cpuNonfinite": 0,
+              "gpuNonfinite": 0,
+              "worst": {
+                "channelIndex": 5148200,
+                "x": 866,
+                "y": 670,
+                "channel": 2,
+                "cpu": 1.0485938,
+                "gpu": 1.0485934
+              },
+              "cpuReferenceAndComparisonMs": 223.6014,
+              "comparison": "CPU each pixel evaluated once, double accumulators, max 4 per-thread scratch slot arrays; no full CPU output or difference sort"
+            },
+            "before": {
+              "WorkingSet64": 590004224,
+              "PrivateMemorySize64": 616906752,
+              "PeakWorkingSet64": 590012416,
+              "cpuTotalMs": 10359.375
+            },
+            "after": {
+              "WorkingSet64": 642568192,
+              "PrivateMemorySize64": 670789632,
+              "PeakWorkingSet64": 642625536,
+              "cpuTotalMs": 11328.125
+            },
+            "outputHash": "03CDDF91D4DEEB46A4FA95F7F5F2C263E2FE5E49FA215F793CEA0CE41A758DB1"
+          },
+          {
+            "space": "LinearSRgbD65",
+            "repeat": 2,
+            "phase": "warm",
+            "calls": 1,
+            "automaticPolicyAccepts": true,
+            "callMs": 45.5783,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 17,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 16.1998,
+              "DispatchMs": 3.3301,
+              "ReadbackMs": 18.8211,
+              "TotalMs": 44.9441
+            },
+            "error": {
+              "maxAbs": 3.5762786865234375e-07,
+              "meanAbs": 3.9049991045409335e-09,
+              "maxScaled": 3.536135414184005e-07,
+              "maxRelativeFloor1e6": 0.0015714698557005003,
+              "count": 13109760,
+              "cpuNonfinite": 0,
+              "gpuNonfinite": 0,
+              "worst": {
+                "channelIndex": 5148200,
+                "x": 866,
+                "y": 670,
+                "channel": 2,
+                "cpu": 1.0485938,
+                "gpu": 1.0485934
+              },
+              "cpuReferenceAndComparisonMs": 228.7563,
+              "comparison": "CPU each pixel evaluated once, double accumulators, max 4 per-thread scratch slot arrays; no full CPU output or difference sort"
+            },
+            "before": {
+              "WorkingSet64": 642580480,
+              "PrivateMemorySize64": 670789632,
+              "PeakWorkingSet64": 642625536,
+              "cpuTotalMs": 11343.75
+            },
+            "after": {
+              "WorkingSet64": 695169024,
+              "PrivateMemorySize64": 723865600,
+              "PeakWorkingSet64": 695169024,
+              "cpuTotalMs": 12359.375
+            },
+            "outputHash": "03CDDF91D4DEEB46A4FA95F7F5F2C263E2FE5E49FA215F793CEA0CE41A758DB1"
+          },
+          {
+            "space": "ACEScgAP1D60",
+            "repeat": 0,
+            "phase": "first workspace plan call, warmed device",
+            "calls": 1,
+            "automaticPolicyAccepts": true,
+            "callMs": 40.3324,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 17,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 14.356999999999998,
+              "DispatchMs": 3.0745999999999998,
+              "ReadbackMs": 16.9029,
+              "TotalMs": 39.8008
+            },
+            "error": {
+              "maxAbs": 3.5762786865234375e-07,
+              "meanAbs": 3.765144727948925e-09,
+              "maxScaled": 3.5359607800659506e-07,
+              "maxRelativeFloor1e6": 0.004317054015046677,
+              "count": 13109760,
+              "cpuNonfinite": 0,
+              "gpuNonfinite": 0,
+              "worst": {
+                "channelIndex": 5125158,
+                "x": 866,
+                "y": 667,
+                "channel": 0,
+                "cpu": 1.0581696,
+                "gpu": 1.0581692
+              },
+              "cpuReferenceAndComparisonMs": 231.3025,
+              "comparison": "CPU each pixel evaluated once, double accumulators, max 4 per-thread scratch slot arrays; no full CPU output or difference sort"
+            },
+            "before": {
+              "WorkingSet64": 695181312,
+              "PrivateMemorySize64": 723865600,
+              "PeakWorkingSet64": 695181312,
+              "cpuTotalMs": 12406.25
+            },
+            "after": {
+              "WorkingSet64": 747765760,
+              "PrivateMemorySize64": 777867264,
+              "PeakWorkingSet64": 747765760,
+              "cpuTotalMs": 13421.875
+            },
+            "outputHash": "349841C60F5F34E4EEDF1D1DC60B6DFBD506BD7CADFC1C93362DCC3C8BF3E15B"
+          },
+          {
+            "space": "ACEScgAP1D60",
+            "repeat": 1,
+            "phase": "warm",
+            "calls": 1,
+            "automaticPolicyAccepts": true,
+            "callMs": 41.7459,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 17,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 14.812200000000004,
+              "DispatchMs": 3.2286,
+              "ReadbackMs": 17.2117,
+              "TotalMs": 41.2526
+            },
+            "error": {
+              "maxAbs": 3.5762786865234375e-07,
+              "meanAbs": 3.765144727948925e-09,
+              "maxScaled": 3.5359607800659506e-07,
+              "maxRelativeFloor1e6": 0.004317054015046677,
+              "count": 13109760,
+              "cpuNonfinite": 0,
+              "gpuNonfinite": 0,
+              "worst": {
+                "channelIndex": 5125158,
+                "x": 866,
+                "y": 667,
+                "channel": 0,
+                "cpu": 1.0581696,
+                "gpu": 1.0581692
+              },
+              "cpuReferenceAndComparisonMs": 195.6243,
+              "comparison": "CPU each pixel evaluated once, double accumulators, max 4 per-thread scratch slot arrays; no full CPU output or difference sort"
+            },
+            "before": {
+              "WorkingSet64": 747761664,
+              "PrivateMemorySize64": 777015296,
+              "PeakWorkingSet64": 747765760,
+              "cpuTotalMs": 13437.5
+            },
+            "after": {
+              "WorkingSet64": 800391168,
+              "PrivateMemorySize64": 830738432,
+              "PeakWorkingSet64": 800391168,
+              "cpuTotalMs": 14296.875
+            },
+            "outputHash": "349841C60F5F34E4EEDF1D1DC60B6DFBD506BD7CADFC1C93362DCC3C8BF3E15B"
+          },
+          {
+            "space": "ACEScgAP1D60",
+            "repeat": 2,
+            "phase": "warm",
+            "calls": 1,
+            "automaticPolicyAccepts": true,
+            "callMs": 39.5057,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 17,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 14.063999999999998,
+              "DispatchMs": 2.8985,
+              "ReadbackMs": 16.315799999999996,
+              "TotalMs": 38.9995
+            },
+            "error": {
+              "maxAbs": 3.5762786865234375e-07,
+              "meanAbs": 3.765144727948925e-09,
+              "maxScaled": 3.5359607800659506e-07,
+              "maxRelativeFloor1e6": 0.004317054015046677,
+              "count": 13109760,
+              "cpuNonfinite": 0,
+              "gpuNonfinite": 0,
+              "worst": {
+                "channelIndex": 5125158,
+                "x": 866,
+                "y": 667,
+                "channel": 0,
+                "cpu": 1.0581696,
+                "gpu": 1.0581692
+              },
+              "cpuReferenceAndComparisonMs": 213.1681,
+              "comparison": "CPU each pixel evaluated once, double accumulators, max 4 per-thread scratch slot arrays; no full CPU output or difference sort"
+            },
+            "before": {
+              "WorkingSet64": 800444416,
+              "PrivateMemorySize64": 830738432,
+              "PeakWorkingSet64": 800444416,
+              "cpuTotalMs": 14328.125
+            },
+            "after": {
+              "WorkingSet64": 853168128,
+              "PrivateMemorySize64": 884748288,
+              "PeakWorkingSet64": 853168128,
+              "cpuTotalMs": 15250
+            },
+            "outputHash": "349841C60F5F34E4EEDF1D1DC60B6DFBD506BD7CADFC1C93362DCC3C8BF3E15B"
+          }
+        ],
+        "scope": "Home hardware explicit DX12 Execute PreviewComputePlan, three working spaces and same five-node parallel graph; excludes ICC export, WPF BitmapSource Dispatcher and monitor; full frame exceeds automatic preview policy, experimental only"
+      }
+    },
+    {
+      "edge": 4608,
+      "guard": {
+        "limitBytes": 2147483648,
+        "samples": 190,
+        "stopped": false,
+        "reason": null,
+        "exitCode": 0,
+        "seconds": 11.25,
+        "privatePeakBytes": 1381015552,
+        "workingSetPeakBytes": 1344925696,
+        "observedOwnedProcesses": 1,
+        "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+      },
+      "background": {
+        "scope": "Whole GPU includes other unknown process use; not exclusive attribution",
+        "first": [
+          "2026/12/18 01:33:48.892",
+          "NVIDIA GeForce RTX 5060 Ti",
+          "610.88",
+          "16311",
+          "6364",
+          "0",
+          "1",
+          "26.65"
+        ],
+        "last": [
+          "2026/12/18 01:34:00.307",
+          "NVIDIA GeForce RTX 5060 Ti",
+          "610.88",
+          "16311",
+          "6367",
+          "1",
+          "2",
+          "16.53"
+        ],
+        "usedMiBMin": 6364.0,
+        "usedMiBMax": 6409.0,
+        "gpuUtilMax": 29.0,
+        "memoryUtilMax": 28.0,
+        "powerWMax": 26.75
+      },
+      "result": {
+        "status": "PASS",
+        "width": 4608,
+        "height": 3072,
+        "pixels": 14155776,
+        "sourceSha256": "5F1F9B5B7899D983042CA038E7718B4EF6BB9D0F54CE05C15B66BF86316C02DD",
+        "inputHash": "8198960BEF694044D3E287AB02875680F8540E7BC0F8B0226174B910F963EA58",
+        "inputCopied": false,
+        "fullFrameInput": "master.Image.Rgb32",
+        "decodeMs": 1875.7983,
+        "coreSha": "74C0496FCE5A75B769A33E3A1257C0B78D446451DB32BCB6088CBE5CBCCD612E",
+        "backendSha": "FEB4D327DC5E4029DA49158434B362517C5F0CA925D1E9A44CFE0909431583F3",
+        "rows": [
+          {
+            "space": "LinearProPhotoD50V2",
+            "repeat": 0,
+            "phase": "first process device/JIT call",
+            "calls": 1,
+            "automaticPolicyAccepts": false,
+            "callMs": 356.8154,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 54,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 44.1072,
+              "DispatchMs": 15.461100000000002,
+              "ReadbackMs": 53.9274,
+              "TotalMs": 354.1152
+            },
+            "error": {
+              "maxAbs": 3.5762786865234375e-07,
+              "meanAbs": 3.058170433014012e-09,
+              "maxScaled": 3.386160446214679e-07,
+              "maxRelativeFloor1e6": 0.002207059424108593,
+              "count": 42467328,
+              "cpuNonfinite": 0,
+              "gpuNonfinite": 0,
+              "worst": {
+                "channelIndex": 26505831,
+                "x": 1741,
+                "y": 1917,
+                "channel": 0,
+                "cpu": 1.0561457,
+                "gpu": 1.056146
+              },
+              "cpuReferenceAndComparisonMs": 978.2628,
+              "comparison": "CPU each pixel evaluated once, double accumulators, max 4 per-thread scratch slot arrays; no full CPU output or difference sort"
+            },
+            "before": {
+              "WorkingSet64": 239271936,
+              "PrivateMemorySize64": 203091968,
+              "PeakWorkingSet64": 321310720,
+              "cpuTotalMs": 5328.125
+            },
+            "after": {
+              "WorkingSet64": 491925504,
+              "PrivateMemorySize64": 517402624,
+              "PeakWorkingSet64": 491925504,
+              "cpuTotalMs": 9531.25
+            },
+            "outputHash": "C568CFC1FA4C9F619BEC7860130349FABE39F11259410D6B0257B44D70953925"
+          },
+          {
+            "space": "LinearProPhotoD50V2",
+            "repeat": 1,
+            "phase": "warm",
+            "calls": 1,
+            "automaticPolicyAccepts": false,
+            "callMs": 122.0557,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 54,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 43.69829999999999,
+              "DispatchMs": 9.8633,
+              "ReadbackMs": 53.13029999999999,
+              "TotalMs": 121.5496
+            },
+            "error": {
+              "maxAbs": 3.5762786865234375e-07,
+              "meanAbs": 3.058170433014012e-09,
+              "maxScaled": 3.386160446214679e-07,
+              "maxRelativeFloor1e6": 0.002207059424108593,
+              "count": 42467328,
+              "cpuNonfinite": 0,
+              "gpuNonfinite": 0,
+              "worst": {
+                "channelIndex": 26505831,
+                "x": 1741,
+                "y": 1917,
+                "channel": 0,
+                "cpu": 1.0561457,
+                "gpu": 1.056146
+              },
+              "cpuReferenceAndComparisonMs": 658.1616,
+              "comparison": "CPU each pixel evaluated once, double accumulators, max 4 per-thread scratch slot arrays; no full CPU output or difference sort"
+            },
+            "before": {
+              "WorkingSet64": 492417024,
+              "PrivateMemorySize64": 518508544,
+              "PeakWorkingSet64": 492417024,
+              "cpuTotalMs": 9609.375
+            },
+            "after": {
+              "WorkingSet64": 663240704,
+              "PrivateMemorySize64": 691183616,
+              "PeakWorkingSet64": 663240704,
+              "cpuTotalMs": 12500
+            },
+            "outputHash": "C568CFC1FA4C9F619BEC7860130349FABE39F11259410D6B0257B44D70953925"
+          },
+          {
+            "space": "LinearProPhotoD50V2",
+            "repeat": 2,
+            "phase": "warm",
+            "calls": 1,
+            "automaticPolicyAccepts": false,
+            "callMs": 119.86,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 54,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 42.2459,
+              "DispatchMs": 9.4974,
+              "ReadbackMs": 51.67620000000001,
+              "TotalMs": 119.3407
+            },
+            "error": {
+              "maxAbs": 3.5762786865234375e-07,
+              "meanAbs": 3.058170433014012e-09,
+              "maxScaled": 3.386160446214679e-07,
+              "maxRelativeFloor1e6": 0.002207059424108593,
+              "count": 42467328,
+              "cpuNonfinite": 0,
+              "gpuNonfinite": 0,
+              "worst": {
+                "channelIndex": 26505831,
+                "x": 1741,
+                "y": 1917,
+                "channel": 0,
+                "cpu": 1.0561457,
+                "gpu": 1.056146
+              },
+              "cpuReferenceAndComparisonMs": 648.675,
+              "comparison": "CPU each pixel evaluated once, double accumulators, max 4 per-thread scratch slot arrays; no full CPU output or difference sort"
+            },
+            "before": {
+              "WorkingSet64": 663179264,
+              "PrivateMemorySize64": 691183616,
+              "PeakWorkingSet64": 663248896,
+              "cpuTotalMs": 12578.125
+            },
+            "after": {
+              "WorkingSet64": 833449984,
+              "PrivateMemorySize64": 863903744,
+              "PeakWorkingSet64": 833449984,
+              "cpuTotalMs": 15203.125
+            },
+            "outputHash": "C568CFC1FA4C9F619BEC7860130349FABE39F11259410D6B0257B44D70953925"
+          },
+          {
+            "space": "LinearSRgbD65",
+            "repeat": 0,
+            "phase": "first workspace plan call, warmed device",
+            "calls": 1,
+            "automaticPolicyAccepts": false,
+            "callMs": 126.0877,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 54,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 44.305,
+              "DispatchMs": 12.437199999999999,
+              "ReadbackMs": 52.3953,
+              "TotalMs": 125.4284
+            },
+            "error": {
+              "maxAbs": 4.76837158203125e-07,
+              "meanAbs": 3.925815769274414e-09,
+              "maxScaled": 4.574096184323269e-07,
+              "maxRelativeFloor1e6": 0.008165272902260767,
+              "count": 42467328,
+              "cpuNonfinite": 0,
+              "gpuNonfinite": 0,
+              "worst": {
+                "channelIndex": 26547310,
+                "x": 1743,
+                "y": 1920,
+                "channel": 1,
+                "cpu": 1.042473,
+                "gpu": 1.0424725
+              },
+              "cpuReferenceAndComparisonMs": 740.9986,
+              "comparison": "CPU each pixel evaluated once, double accumulators, max 4 per-thread scratch slot arrays; no full CPU output or difference sort"
+            },
+            "before": {
+              "WorkingSet64": 833548288,
+              "PrivateMemorySize64": 863121408,
+              "PeakWorkingSet64": 833548288,
+              "cpuTotalMs": 15281.25
+            },
+            "after": {
+              "WorkingSet64": 1003560960,
+              "PrivateMemorySize64": 1034907648,
+              "PeakWorkingSet64": 1003560960,
+              "cpuTotalMs": 18343.75
+            },
+            "outputHash": "ED51AAC77BA9DABC107D48F7EFD51B20D4947C952A7CD7AB3787460243451ECB"
+          },
+          {
+            "space": "LinearSRgbD65",
+            "repeat": 1,
+            "phase": "warm",
+            "calls": 1,
+            "automaticPolicyAccepts": false,
+            "callMs": 128.0393,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 54,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 45.2112,
+              "DispatchMs": 12.5859,
+              "ReadbackMs": 52.4772,
+              "TotalMs": 127.4427
+            },
+            "error": {
+              "maxAbs": 4.76837158203125e-07,
+              "meanAbs": 3.925815769274414e-09,
+              "maxScaled": 4.574096184323269e-07,
+              "maxRelativeFloor1e6": 0.008165272902260767,
+              "count": 42467328,
+              "cpuNonfinite": 0,
+              "gpuNonfinite": 0,
+              "worst": {
+                "channelIndex": 26547310,
+                "x": 1743,
+                "y": 1920,
+                "channel": 1,
+                "cpu": 1.042473,
+                "gpu": 1.0424725
+              },
+              "cpuReferenceAndComparisonMs": 742.6583,
+              "comparison": "CPU each pixel evaluated once, double accumulators, max 4 per-thread scratch slot arrays; no full CPU output or difference sort"
+            },
+            "before": {
+              "WorkingSet64": 1003560960,
+              "PrivateMemorySize64": 1034907648,
+              "PeakWorkingSet64": 1003560960,
+              "cpuTotalMs": 18406.25
+            },
+            "after": {
+              "WorkingSet64": 1173852160,
+              "PrivateMemorySize64": 1208369152,
+              "PeakWorkingSet64": 1173856256,
+              "cpuTotalMs": 21515.625
+            },
+            "outputHash": "ED51AAC77BA9DABC107D48F7EFD51B20D4947C952A7CD7AB3787460243451ECB"
+          },
+          {
+            "space": "LinearSRgbD65",
+            "repeat": 2,
+            "phase": "warm",
+            "calls": 1,
+            "automaticPolicyAccepts": false,
+            "callMs": 124.9684,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 54,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 43.8405,
+              "DispatchMs": 12.742900000000002,
+              "ReadbackMs": 51.86570000000002,
+              "TotalMs": 124.3995
+            },
+            "error": {
+              "maxAbs": 4.76837158203125e-07,
+              "meanAbs": 3.925815769274414e-09,
+              "maxScaled": 4.574096184323269e-07,
+              "maxRelativeFloor1e6": 0.008165272902260767,
+              "count": 42467328,
+              "cpuNonfinite": 0,
+              "gpuNonfinite": 0,
+              "worst": {
+                "channelIndex": 26547310,
+                "x": 1743,
+                "y": 1920,
+                "channel": 1,
+                "cpu": 1.042473,
+                "gpu": 1.0424725
+              },
+              "cpuReferenceAndComparisonMs": 760.8244,
+              "comparison": "CPU each pixel evaluated once, double accumulators, max 4 per-thread scratch slot arrays; no full CPU output or difference sort"
+            },
+            "before": {
+              "WorkingSet64": 1173909504,
+              "PrivateMemorySize64": 1208369152,
+              "PeakWorkingSet64": 1173909504,
+              "cpuTotalMs": 21593.75
+            },
+            "after": {
+              "WorkingSet64": 1344266240,
+              "PrivateMemorySize64": 1381097472,
+              "PeakWorkingSet64": 1344266240,
+              "cpuTotalMs": 24734.375
+            },
+            "outputHash": "ED51AAC77BA9DABC107D48F7EFD51B20D4947C952A7CD7AB3787460243451ECB"
+          },
+          {
+            "space": "ACEScgAP1D60",
+            "repeat": 0,
+            "phase": "first workspace plan call, warmed device",
+            "calls": 1,
+            "automaticPolicyAccepts": false,
+            "callMs": 125.2441,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 54,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 43.92770000000001,
+              "DispatchMs": 12.851299999999998,
+              "ReadbackMs": 39.153400000000005,
+              "TotalMs": 124.7009
+            },
+            "error": {
+              "maxAbs": 4.76837158203125e-07,
+              "meanAbs": 3.769450420386396e-09,
+              "maxScaled": 4.5751854522828173e-07,
+              "maxRelativeFloor1e6": 0.003259913228248479,
+              "count": 42467328,
+              "cpuNonfinite": 0,
+              "gpuNonfinite": 0,
+              "worst": {
+                "channelIndex": 26492005,
+                "x": 1740,
+                "y": 1916,
+                "channel": 1,
+                "cpu": 1.0422248,
+                "gpu": 1.0422243
+              },
+              "cpuReferenceAndComparisonMs": 760.0177,
+              "comparison": "CPU each pixel evaluated once, double accumulators, max 4 per-thread scratch slot arrays; no full CPU output or difference sort"
+            },
+            "before": {
+              "WorkingSet64": 1344270336,
+              "PrivateMemorySize64": 1380298752,
+              "PeakWorkingSet64": 1344270336,
+              "cpuTotalMs": 24796.875
+            },
+            "after": {
+              "WorkingSet64": 1338290176,
+              "PrivateMemorySize64": 1374334976,
+              "PeakWorkingSet64": 1344929792,
+              "cpuTotalMs": 28000
+            },
+            "outputHash": "7A64C4A8C068939B6ED1DE7E042D554D2AF3BCAF5B2482773BA49D9B917827BA"
+          },
+          {
+            "space": "ACEScgAP1D60",
+            "repeat": 1,
+            "phase": "warm",
+            "calls": 1,
+            "automaticPolicyAccepts": false,
+            "callMs": 133.7446,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 54,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 47.432500000000005,
+              "DispatchMs": 12.860100000000001,
+              "ReadbackMs": 45.4368,
+              "TotalMs": 133.248
+            },
+            "error": {
+              "maxAbs": 4.76837158203125e-07,
+              "meanAbs": 3.769450420386396e-09,
+              "maxScaled": 4.5751854522828173e-07,
+              "maxRelativeFloor1e6": 0.003259913228248479,
+              "count": 42467328,
+              "cpuNonfinite": 0,
+              "gpuNonfinite": 0,
+              "worst": {
+                "channelIndex": 26492005,
+                "x": 1740,
+                "y": 1916,
+                "channel": 1,
+                "cpu": 1.0422248,
+                "gpu": 1.0422243
+              },
+              "cpuReferenceAndComparisonMs": 743.7274,
+              "comparison": "CPU each pixel evaluated once, double accumulators, max 4 per-thread scratch slot arrays; no full CPU output or difference sort"
+            },
+            "before": {
+              "WorkingSet64": 1338359808,
+              "PrivateMemorySize64": 1374392320,
+              "PeakWorkingSet64": 1344929792,
+              "cpuTotalMs": 28078.125
+            },
+            "after": {
+              "WorkingSet64": 1338634240,
+              "PrivateMemorySize64": 1374416896,
+              "PeakWorkingSet64": 1344929792,
+              "cpuTotalMs": 31187.5
+            },
+            "outputHash": "7A64C4A8C068939B6ED1DE7E042D554D2AF3BCAF5B2482773BA49D9B917827BA"
+          },
+          {
+            "space": "ACEScgAP1D60",
+            "repeat": 2,
+            "phase": "warm",
+            "calls": 1,
+            "automaticPolicyAccepts": false,
+            "callMs": 285.7181,
+            "timing": {
+              "Backend": "DX12-PV8",
+              "Tiles": 54,
+              "PeakDeviceBytes": 25166308,
+              "UploadMs": 93.04239999999999,
+              "DispatchMs": 21.198399999999992,
+              "ReadbackMs": 143.3676,
+              "TotalMs": 285.1262
+            },
+            "error": {
+              "maxAbs": 4.76837158203125e-07,
+              "meanAbs": 3.769450420386396e-09,
+              "maxScaled": 4.5751854522828173e-07,
+              "maxRelativeFloor1e6": 0.003259913228248479,
+              "count": 42467328,
+              "cpuNonfinite": 0,
+              "gpuNonfinite": 0,
+              "worst": {
+                "channelIndex": 26492005,
+                "x": 1740,
+                "y": 1916,
+                "channel": 1,
+                "cpu": 1.0422248,
+                "gpu": 1.0422243
+              },
+              "cpuReferenceAndComparisonMs": 748.8551,
+              "comparison": "CPU each pixel evaluated once, double accumulators, max 4 per-thread scratch slot arrays; no full CPU output or difference sort"
+            },
+            "before": {
+              "WorkingSet64": 1338634240,
+              "PrivateMemorySize64": 1374416896,
+              "PeakWorkingSet64": 1344929792,
+              "cpuTotalMs": 31250
+            },
+            "after": {
+              "WorkingSet64": 1338642432,
+              "PrivateMemorySize64": 1374425088,
+              "PeakWorkingSet64": 1344929792,
+              "cpuTotalMs": 34312.5
+            },
+            "outputHash": "7A64C4A8C068939B6ED1DE7E042D554D2AF3BCAF5B2482773BA49D9B917827BA"
+          }
+        ],
+        "scope": "Home hardware explicit DX12 Execute PreviewComputePlan, three working spaces and same five-node parallel graph; excludes ICC export, WPF BitmapSource Dispatcher and monitor; full frame exceeds automatic preview policy, experimental only"
+      }
+    }
+  ],
+  "limits": [
+    "320/800/1600 preview includes original CPU/automatic ICC preview and actual backend calls, three domains, five blend validation, forced fallback and cancellation.",
+    "2560/full explicit Execute PreviewComputePlan only, CPU pixel accumulation no sort; full uses master.Image.Rgb32. Full may be above automatic Accept.",
+    "CPU comparisons include error statistics and cannot yield pure speedup; no WPF drawing, ordinary App, physical display or new full-export claim.",
+    "Background GPU samples captured, no process interference. Only authorized A550 sample.",
+    "For 320/800/1600 graph validation runs before preview, so preview repeat0 already uses warmed device/JIT; cold total is first rows[0] of each process.",
+    "Failure fallback is forced synthetic backend behavior, not actual device removal or exhausted physical VRAM.",
+    "Only 2560 automatic policy eligibility measured, not actual automatic Preview call. Full4608 is ineligible; explicit experimental execution only."
+  ],
+  "probeBuild": {
+    "preview": {
+      "errors": 0,
+      "warnings": 0,
+      "seconds": 0.95
+    },
+    "full": {
+      "errors": 0,
+      "warnings": 0,
+      "seconds": 0.96
+    }
+  },
+  "previewProcessColdFirstGraphMs": {
+    "320": 311.0467,
+    "800": 231.9084,
+    "1600": 241.4269
+  },
+  "maxAutomaticIccFloatError": 2.980232238769531e-07
+}

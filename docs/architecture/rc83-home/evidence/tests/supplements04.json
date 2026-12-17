@@ -1,0 +1,287 @@
+{
+  "sourceCommit": "8fafd35fb30dfe5308191f86897126ca7fabc0f7",
+  "scope": "Separate Release supplements on the original test binaries. Full test failures stand.",
+  "groups": [
+    {
+      "run": {
+        "test": "recovery",
+        "tag": "recovery01",
+        "filter": "FullyQualifiedName~RawBatchTaskRecoveryClosureTests|FullyQualifiedName~MatchedCopyRecovery|FullyQualifiedName~FilePublicationEvidence",
+        "sourceCommit": "8fafd35fb30dfe5308191f86897126ca7fabc0f7",
+        "testAssembly": "e5cb0614fe0a1c57732a5087c889b931bb057f6d4e5896c71043a77e411dc2e0",
+        "exitCode": 0
+      },
+      "counts": {
+        "total": "24",
+        "executed": "24",
+        "passed": "24",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "guard": {
+        "limitBytes": 2147483648,
+        "samples": 889,
+        "stopped": false,
+        "reason": null,
+        "exitCode": 0,
+        "seconds": 13.844000000011874,
+        "privatePeakBytes": 99577856,
+        "workingSetPeakBytes": 162430976,
+        "observedOwnedProcesses": 4,
+        "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+      },
+      "trxSha256": "8c8fc05ae2930bf3acc4e686623a0731713bdf9e25daab682937b26348dc383a",
+      "tests": [
+        {
+          "name": "Retry_RejectsConflictsBeforeAnyAdditionalWrite",
+          "status": "Passed",
+          "duration": "00:00:09.7896610"
+        },
+        {
+          "name": "Reopen_OnlyFillsMissingFiles_WithoutOriginalDelegate",
+          "status": "Passed",
+          "duration": "00:00:12.0123900"
+        },
+        {
+          "name": "IdenticalForeignFile_NeverAdoptedOrDeleted",
+          "status": "Passed",
+          "duration": "00:00:10.7380676"
+        },
+        {
+          "name": "RawCancel_PersistsCommittedItemAndRetryDoesNotDuplicateOutput",
+          "status": "Passed",
+          "duration": "00:00:11.1524795"
+        },
+        {
+          "name": "BatchTerminalPersistenceFailure_KeepsCheckpointAndInterruptedRecoveryUsesBatchHandler",
+          "status": "Passed",
+          "duration": "00:00:10.8667788"
+        },
+        {
+          "name": "MalformedPublicationEvidence_StopsBeforeAdditionalWrite",
+          "status": "Passed",
+          "duration": "00:00:05.3217826"
+        },
+        {
+          "name": "BatchCancel_PersistsCommittedItemAndRetryDoesNotDuplicateOutput",
+          "status": "Passed",
+          "duration": "00:00:11.3696295"
+        },
+        {
+          "name": "FailureAfterFirstCommit_DrainsBeforeReleasingCheckpointAndSources",
+          "status": "Passed",
+          "duration": "00:00:11.3729053"
+        },
+        {
+          "name": "SameSession_RetryUsesOriginalNumberingAndNeverInvokesCancelledCallback",
+          "status": "Passed",
+          "duration": "00:00:11.5921887"
+        },
+        {
+          "name": "Retry_RejectsConflictsBeforeAnyAdditionalWrite",
+          "status": "Passed",
+          "duration": "00:00:09.4940657"
+        },
+        {
+          "name": "IdenticalForeignFile_NeverAdoptedOrDeleted",
+          "status": "Passed",
+          "duration": "00:00:10.5445703"
+        },
+        {
+          "name": "Retry_RejectsConflictsBeforeAnyAdditionalWrite",
+          "status": "Passed",
+          "duration": "00:00:05.8519848"
+        },
+        {
+          "name": "MissingOwnershipOrReplacedIdentity_RequiresManualReview",
+          "status": "Passed",
+          "duration": "00:00:05.3271813"
+        },
+        {
+          "name": "Reopen_OnlyFillsMissingFiles_WithoutOriginalDelegate",
+          "status": "Passed",
+          "duration": "00:00:12.3795165"
+        },
+        {
+          "name": "MissingOwnershipOrReplacedIdentity_RequiresManualReview",
+          "status": "Passed",
+          "duration": "00:00:09.4928929"
+        },
+        {
+          "name": "FailureAfterFirstCommit_DrainsBeforeReleasingCheckpointAndSources",
+          "status": "Passed",
+          "duration": "00:00:11.3707028"
+        },
+        {
+          "name": "MissingOwnershipOrReplacedIdentity_RequiresManualReview",
+          "status": "Passed",
+          "duration": "00:00:10.3276578"
+        },
+        {
+          "name": "Reopen_OnlyFillsMissingFiles_WithoutOriginalDelegate",
+          "status": "Passed",
+          "duration": "00:00:12.5562403"
+        },
+        {
+          "name": "Retry_RejectsConflictsBeforeAnyAdditionalWrite",
+          "status": "Passed",
+          "duration": "00:00:10.1171160"
+        },
+        {
+          "name": "Retry_RejectsConflictsBeforeAnyAdditionalWrite",
+          "status": "Passed",
+          "duration": "00:00:07.4585351"
+        },
+        {
+          "name": "Retry_RejectsConflictsBeforeAnyAdditionalWrite",
+          "status": "Passed",
+          "duration": "00:00:07.4608252"
+        },
+        {
+          "name": "PublishedBeforeCompletion_RepairsJournalAndContinuesIdempotently",
+          "status": "Passed",
+          "duration": "00:00:11.8022577"
+        },
+        {
+          "name": "PublishedBeforeCompletion_RepairsJournalAndContinuesIdempotently",
+          "status": "Passed",
+          "duration": "00:00:12.2455279"
+        },
+        {
+          "name": "RawTerminalPersistenceFailure_KeepsCheckpointAndInterruptedRecoveryUsesRawHandler",
+          "status": "Passed",
+          "duration": "00:00:11.0259833"
+        }
+      ]
+    },
+    {
+      "run": {
+        "test": "complex",
+        "tag": "complex01",
+        "filter": "FullyQualifiedName~R53InteractionTests.ContinuousComplexMaskWorkerPublishesBeforePenStops|FullyQualifiedName~R53InteractionTests.SustainedInputPublishesIntermediateAndLatestWithBoundedConcurrency",
+        "sourceCommit": "8fafd35fb30dfe5308191f86897126ca7fabc0f7",
+        "testAssembly": "e5cb0614fe0a1c57732a5087c889b931bb057f6d4e5896c71043a77e411dc2e0",
+        "exitCode": 0
+      },
+      "counts": {
+        "total": "2",
+        "executed": "2",
+        "passed": "2",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "guard": {
+        "limitBytes": 2147483648,
+        "samples": 276,
+        "stopped": false,
+        "reason": null,
+        "exitCode": 0,
+        "seconds": 4.64100000000326,
+        "privatePeakBytes": 51187712,
+        "workingSetPeakBytes": 99225600,
+        "observedOwnedProcesses": 4,
+        "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+      },
+      "trxSha256": "33b92ea7f5b4cdd76e4abeafa252758649979fa250f627dfa079704f704c1bf4",
+      "tests": [
+        {
+          "name": "ContinuousComplexMaskWorkerPublishesBeforePenStops",
+          "status": "Passed",
+          "duration": "00:00:03.1330364"
+        },
+        {
+          "name": "SustainedInputPublishesIntermediateAndLatestWithBoundedConcurrency",
+          "status": "Passed",
+          "duration": "00:00:03.3823545"
+        }
+      ]
+    },
+    {
+      "run": {
+        "test": "node",
+        "tag": "node01",
+        "filter": "FullyQualifiedName~NodeResponseCommandTests.ActualAuthorizedLargeSourceCommandLatency",
+        "sourceCommit": "8fafd35fb30dfe5308191f86897126ca7fabc0f7",
+        "testAssembly": "547b102245f0809416236aa67ca36991d173cfedededbc38a28d2df13f04c213",
+        "exitCode": 0
+      },
+      "counts": {
+        "total": "1",
+        "executed": "1",
+        "passed": "1",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "guard": {
+        "limitBytes": 2147483648,
+        "samples": 3202,
+        "stopped": false,
+        "reason": null,
+        "exitCode": 0,
+        "seconds": 40.0,
+        "privatePeakBytes": 1668788224,
+        "workingSetPeakBytes": 1648295936,
+        "observedOwnedProcesses": 5,
+        "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+      },
+      "trxSha256": "2823bb7a2b29ef94a0046297f1c79b251cc46f1b6014e815bae264f4f4ed3738",
+      "tests": [
+        {
+          "name": "ActualAuthorizedLargeSourceCommandLatency",
+          "status": "Passed",
+          "duration": "00:00:38.4258442"
+        }
+      ]
+    }
+  ],
+  "fullCoreTimeouts": [
+    {
+      "name": "RawCancel_PersistsCommittedItemAndRetryDoesNotDuplicateOutput",
+      "phase": "retry",
+      "result": "TimeoutException",
+      "duration": "00:00:26.6654210",
+      "overlappingTestIntervals": 441
+    },
+    {
+      "name": "BatchCancel_PersistsCommittedItemAndRetryDoesNotDuplicateOutput",
+      "phase": "retry",
+      "result": "TimeoutException",
+      "duration": "00:00:24.6036679",
+      "overlappingTestIntervals": 433
+    }
+  ],
+  "coreTrxSha256": "b45cedd9aa46467a5c91a5e02166d055781ad36aa490d648f132332b7d334062"
+}

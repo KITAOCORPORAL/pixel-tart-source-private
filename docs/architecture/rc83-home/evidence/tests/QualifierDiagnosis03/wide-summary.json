@@ -1,0 +1,33 @@
+{
+  "sourceCommit": "a8032e1b0702ef40461ba08baf98c246e2dad93a",
+  "originalWide": {
+    "passed": 0,
+    "failed": 1,
+    "tag": "wideinspectdiag01"
+  },
+  "diagnosticWithoutRail": {
+    "passed": 0,
+    "failed": 1,
+    "actualPageWidth": 1920,
+    "actualPageHeight": 920,
+    "matchingButtonCount": 1,
+    "visibleButtonCount": 0,
+    "buttonEnabled": true
+  },
+  "diagnosticWithRailOriginalClick": {
+    "passed": 1,
+    "failed": 0,
+    "originalNonmodalAssertionsRetained": true,
+    "ownedWindowChecks": 2,
+    "imageBoundsUnchangedChecks": 4
+  },
+  "helperDeviationAttempt": {
+    "attempt": "Wide-02",
+    "failed": 1,
+    "reason": "Diagnostic helper used asynchronous UIA Invoke instead of original synchronous RaiseEvent; restored in Wide-03"
+  },
+  "sameCollapsedPanelCause": true,
+  "guardStopped": false,
+  "guardExit": 0,
+  "scope": "Independent supplemental diagnosis, not replacement for original full-suite result. No product or repository changes."
+}

@@ -1,0 +1,22 @@
+{
+  "sourceCommit": "8fafd35fb30dfe5308191f86897126ca7fabc0f7",
+  "originalStandardStatus": "FAIL",
+  "stage": "highlights first gesture Snapshot",
+  "kind": "driver-frame-request-file-publication",
+  "exception": "System.UnauthorizedAccessException",
+  "operation": "File.Move(frame-request.tmp, frame-request.txt, overwrite=true)",
+  "sourceMethod": "Driver.Snapshot",
+  "assertionFailure": false,
+  "reason": "Driver file operation failed before complete gesture checks; no complete highlighs assertion verdict. The underlying sharing/ACL reason is not proven by this exception alone.",
+  "uiLogSha256": "08c136661aa15af3b639d86ffb96d7b2a42493d695935755a2f38660a931b446",
+  "guard": {
+    "Id": 16928,
+    "ExitCode": -1,
+    "stop": false,
+    "samples": 321,
+    "peakPrivateBytes": 1171009536,
+    "osPeakWorkingSetBytes": 1045348352
+  },
+  "shadows": "UNVERIFIED_NOT_RUN_ORIGINAL_STANDARD",
+  "supplement": "Separate authorized three-gesture highlights and shadows groups; original failure retained"
+}

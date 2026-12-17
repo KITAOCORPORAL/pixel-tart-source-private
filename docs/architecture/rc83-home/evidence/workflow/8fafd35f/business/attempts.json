@@ -1,0 +1,16 @@
+{
+  "sourceCommit": "8fafd35fb30dfe5308191f86897126ca7fabc0f7",
+  "buildAttempts": 1,
+  "buildWarnings": 0,
+  "buildErrors": 0,
+  "actualBusinessRuns": 1,
+  "phaseProcesses": 2,
+  "preflightFailures": [
+    {
+      "phase": "runner-before-helper-start",
+      "reason": "PowerShell variable Phase retained ValidateSet from dot-sourced environment; loop variable renamed; no DB or result existed"
+    }
+  ],
+  "testResultOverwritten": false,
+  "originalGuardUnchanged": true
+}

@@ -1,0 +1,123 @@
+[
+  {
+    "tag": "Fit04Studio01",
+    "counters": "<Counters total=\"6\" executed=\"6\" passed=\"6\" failed=\"0\" error=\"0\" timeout=\"0\" aborted=\"0\" inconclusive=\"0\" passedButRunAborted=\"0\" notRunnable=\"0\" notExecuted=\"0\" disconnected=\"0\" warning=\"0\" completed=\"0\" inProgress=\"0\" pending=\"0\" xmlns=\"http://microsoft.com/schemas/VisualStudio/TeamTest/2010\" />",
+    "guard": {
+      "limitBytes": 2147483648,
+      "samples": 300,
+      "stopped": false,
+      "reason": null,
+      "exitCode": 0,
+      "seconds": 4.077999999979511,
+      "privatePeakBytes": 490815488,
+      "workingSetPeakBytes": 556691456,
+      "observedOwnedProcesses": 5,
+      "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+    },
+    "tests": [
+      {
+        "name": "RawActualSizeUsesFullPixelGeometryAndRenderedSamplesWithReusableCache",
+        "outcome": "Passed",
+        "duration": "00:00:01.5706980"
+      },
+      {
+        "name": "PhysicalSamplingThresholdAndNonRawSourceRemainUnchanged",
+        "outcome": "Passed",
+        "duration": "00:00:00.2478203"
+      },
+      {
+        "name": "AChangedFrozenMasterCannotReuseThePreviousProxy",
+        "outcome": "Passed",
+        "duration": "00:00:00.0503496"
+      },
+      {
+        "name": "DowngradeRejectsLateFullRenderEvenWhenProviderIgnoresCancellation",
+        "outcome": "Passed",
+        "duration": "00:00:00.3763152"
+      },
+      {
+        "name": "ReusingTheSameFrozenMasterKeepsRawProxiesAndDisplayBitmap",
+        "outcome": "Passed",
+        "duration": "00:00:00.2489696"
+      },
+      {
+        "name": "StopCancelsPendingActualSizeBeforeItCanStartAnotherRender",
+        "outcome": "Passed",
+        "duration": "00:00:00.1376757"
+      }
+    ]
+  },
+  {
+    "tag": "Fit04Both02",
+    "counters": "<Counters total=\"11\" executed=\"11\" passed=\"11\" failed=\"0\" error=\"0\" timeout=\"0\" aborted=\"0\" inconclusive=\"0\" passedButRunAborted=\"0\" notRunnable=\"0\" notExecuted=\"0\" disconnected=\"0\" warning=\"0\" completed=\"0\" inProgress=\"0\" pending=\"0\" xmlns=\"http://microsoft.com/schemas/VisualStudio/TeamTest/2010\" />",
+    "guard": {
+      "limitBytes": 2147483648,
+      "samples": 552,
+      "stopped": false,
+      "reason": null,
+      "exitCode": 0,
+      "seconds": 7.10899999999674,
+      "privatePeakBytes": 675532800,
+      "workingSetPeakBytes": 686841856,
+      "observedOwnedProcesses": 5,
+      "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+    },
+    "tests": [
+      {
+        "name": "StopCancelsPendingActualSizeBeforeItCanStartAnotherRender",
+        "outcome": "Passed",
+        "duration": "00:00:00.1382801"
+      },
+      {
+        "name": "DowngradeRejectsLateFullRenderEvenWhenProviderIgnoresCancellation",
+        "outcome": "Passed",
+        "duration": "00:00:00.3757583"
+      },
+      {
+        "name": "AChangedFrozenMasterCannotReuseThePreviousProxy",
+        "outcome": "Passed",
+        "duration": "00:00:00.0514625"
+      },
+      {
+        "name": "DisplayAdapterAvoidsManagedFrameDuplicateAndOwnsItsBitmapPixels",
+        "outcome": "Passed",
+        "duration": "00:00:00.0386383"
+      },
+      {
+        "name": "RawActualSizeUsesFullPixelGeometryAndRenderedSamplesWithReusableCache",
+        "outcome": "Passed",
+        "duration": "00:00:01.3248455"
+      },
+      {
+        "name": "VisiblePhotoPageOwnsActualSizeRequestsWithoutHiddenLegacyHelp",
+        "outcome": "Passed",
+        "duration": "00:00:01.4916320"
+      },
+      {
+        "name": "DisposedEditorReleasesItsFullDisplayWhileEditorRemainsReachable",
+        "outcome": "Passed",
+        "duration": "00:00:00.1571830"
+      },
+      {
+        "name": "CollapsedLegacyPageDoesNotPromotePhotoPageProxyButVisibleActualSizeStillWorks",
+        "outcome": "Passed",
+        "duration": "00:00:01.7144881"
+      },
+      {
+        "name": "PhysicalSamplingThresholdAndNonRawSourceRemainUnchanged",
+        "outcome": "Passed",
+        "duration": "00:00:00.2513284"
+      },
+      {
+        "name": "DisplayAdapterHonorsOffsetSlices",
+        "outcome": "Passed",
+        "duration": "00:00:00.0006330"
+      },
+      {
+        "name": "ReusingTheSameFrozenMasterKeepsRawProxiesAndDisplayBitmap",
+        "outcome": "Passed",
+        "duration": "00:00:00.1742790"
+      }
+    ]
+  }
+]

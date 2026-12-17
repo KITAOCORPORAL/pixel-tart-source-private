@@ -1,0 +1,22 @@
+{
+  "sourceCommit": "8fafd35fb30dfe5308191f86897126ca7fabc0f7",
+  "originalSixFailuresUnchanged": true,
+  "phases": [
+    {
+      "method": "HttpPhase1OfflineDraftAndProxyPersist",
+      "outcome": "Passed",
+      "exitCode": 0,
+      "trxSha256": "6e2cea8cdb8b444c17c16a28e2a9003abcba662ec6be83ce7e05c5829d49bafb",
+      "originalAssertions": true,
+      "independentProcess": true
+    },
+    {
+      "method": "HttpPhase2RestartUploadPublishAndCopyLink",
+      "outcome": "Failed",
+      "exitCode": 1,
+      "trxSha256": "148261256b677f33b1a95fa666746d276c47ed5ff504914efe5a592eb0d4a820",
+      "originalAssertions": true,
+      "independentProcess": true
+    }
+  ]
+}

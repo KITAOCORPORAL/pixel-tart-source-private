@@ -1,0 +1,750 @@
+{
+  "scope": "Release development checks before the final build. Overlap between runs. Not additional tests in the full results.",
+  "runs": [
+    {
+      "tag": "Panel04a",
+      "counts": {
+        "total": "25",
+        "executed": "24",
+        "passed": "24",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "guard": {
+        "limitBytes": 2147483648,
+        "samples": 5974,
+        "stopped": false,
+        "reason": null,
+        "exitCode": 0,
+        "seconds": 50.655999999988126,
+        "privatePeakBytes": 1316130816,
+        "workingSetPeakBytes": 1249267712,
+        "observedOwnedProcesses": 15,
+        "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+      },
+      "trxSha256": "6b720e7bc255ff6ad7da21fa2b9cf4254c4d0e864c5c7cf5ec5631cc3f46eb38",
+      "tests": [
+        {
+          "name": "VisiblePhotoPageOwnsActualSizeRequestsWithoutHiddenLegacyHelp",
+          "status": "Passed"
+        },
+        {
+          "name": "DarkroomDipRailRecoveryFilmFullHeightAndIndependentCollapse",
+          "status": "Passed"
+        },
+        {
+          "name": "PhotographerCanCreateParallelLinearGraphAndRecoverItFromLockedGroup",
+          "status": "Passed"
+        },
+        {
+          "name": "WheelsAndScopesUseSelectedNodeAndRememberPresentation",
+          "status": "Passed"
+        },
+        {
+          "name": "DipBreakpointsAndProfessionalNodeFilmstripOrderAreRealLayout",
+          "status": "Passed"
+        },
+        {
+          "name": "LegacySimpleControlsCannotBypassReferenceLocksOrOriginalReadOnly",
+          "status": "Passed"
+        },
+        {
+          "name": "MainVariantOutputAndDebouncedExistingSessionSaveUseSharedPipeline",
+          "status": "Passed"
+        },
+        {
+          "name": "OldAndMalformedPanelLayoutsRemainCompatible",
+          "status": "Passed"
+        },
+        {
+          "name": "CloseFlushPersistsImmediateEditsAndRejectsConcurrentFileChanges",
+          "status": "Passed"
+        },
+        {
+          "name": "InitialMeasureCannotPersistTheProvisionalCompactRailOrEraseUserChoice",
+          "status": "Passed"
+        },
+        {
+          "name": "BoundVariantSelectionAndSoloGroupsStayConsistent",
+          "status": "Passed"
+        },
+        {
+          "name": "ExpandAllExitsSoloAndMenuSurvivesVariantsTab",
+          "status": "Passed"
+        },
+        {
+          "name": "ScopeLatestSourceAndCancellationAreBounded",
+          "status": "Passed"
+        },
+        {
+          "name": "LockedNodesBlockParametersNameOrderDeleteButKeepVisibilityUndo",
+          "status": "Passed"
+        },
+        {
+          "name": "PersistentSyntheticDarkroomSampleAndOffscreenLayoutEvidence",
+          "status": "NotExecuted"
+        },
+        {
+          "name": "SamePhotoSimpleProfessionalSaveReopenAndExportShareDefinition",
+          "status": "Passed"
+        },
+        {
+          "name": "BrushAndCompareShortcutHaveSingleNonConflictingMeaning",
+          "status": "Passed"
+        },
+        {
+          "name": "ActualQualifierDialogDrawsNodeMatteAppliesOnceAndPreservesLockedAndReloadedRecipe",
+          "status": "Passed"
+        },
+        {
+          "name": "OriginalAndMainVariantDeleteConfirmUndoAndIsolationPersist",
+          "status": "Passed"
+        },
+        {
+          "name": "ParameterPanelUsesTheSameBreakpointForLayoutAndBothVisibleButtons",
+          "status": "Passed"
+        },
+        {
+          "name": "PanelLayoutRoundTripsWithoutChangingImageDefinitions",
+          "status": "Passed"
+        },
+        {
+          "name": "BypassedZeroStrengthAndDetachedNodesExplainUnavailableWithoutBlackMatteOrRecipeMutation",
+          "status": "Passed"
+        },
+        {
+          "name": "WideInspectorOpensOwnedNonmodalWithoutMovingImageAndReopens",
+          "status": "Passed"
+        },
+        {
+          "name": "ExposureBrushDoesNotTakeOverGeneratedVariantUndoOrRedo",
+          "status": "Passed"
+        },
+        {
+          "name": "ReopenedOriginalRemainsReadOnlyAndF2ChildBecomesEditable",
+          "status": "Passed"
+        }
+      ],
+      "observedNotExecuted": 1
+    },
+    {
+      "tag": "Scopes04a",
+      "counts": {
+        "total": "28",
+        "executed": "28",
+        "passed": "28",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "guard": {
+        "limitBytes": 2147483648,
+        "samples": 1573,
+        "stopped": false,
+        "reason": null,
+        "exitCode": 0,
+        "seconds": 19.062999999994645,
+        "privatePeakBytes": 275824640,
+        "workingSetPeakBytes": 394817536,
+        "observedOwnedProcesses": 5,
+        "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+      },
+      "trxSha256": "135d2959559cb89637d57bc314d9962495f039e4591a921730f70f9c8ba9e254",
+      "tests": [
+        {
+          "name": "LockedCanvasCacheFallsBackToCorrectSourceAndRemainsUsableOffline",
+          "status": "Passed"
+        },
+        {
+          "name": "ExportDeclinesAProjectChangeDuringLedgerReadAndKeepsExistingFile",
+          "status": "Passed"
+        },
+        {
+          "name": "LedgerReadFailureIsExplicitAndUiSummaryActionDoesNotReplaceOldExport",
+          "status": "Passed"
+        },
+        {
+          "name": "MaskOpacityUndoLockVariantIsolationSaveReopenAndRealExport",
+          "status": "Passed"
+        },
+        {
+          "name": "DeferredSnapshotWarningsMatchPlaceholdersReturnedWarningsAndDocxSummary",
+          "status": "Passed"
+        },
+        {
+          "name": "AllFifteenSectionsExportOneDocxAndSurviveSaveReopenWithoutMutatingReferences",
+          "status": "Passed"
+        },
+        {
+          "name": "InitialMeasureCannotPersistTheProvisionalCompactRailOrEraseUserChoice",
+          "status": "Passed"
+        },
+        {
+          "name": "MissingRichAndLightRevisionLinksWarnInPlaceWithoutExportingStaleRtfImages",
+          "status": "Passed"
+        },
+        {
+          "name": "SnapshotSummaryFailureNeverOverwritesExistingOutputOrLeavesStages",
+          "status": "Passed"
+        },
+        {
+          "name": "ConcurrentPublicationPreservesFirstCompleteWinnerAndForeignTemporary",
+          "status": "Passed"
+        },
+        {
+          "name": "EmptySectionsAndUiSavePathSuccessCancelAndFailureAreExplicit",
+          "status": "Passed"
+        },
+        {
+          "name": "ProjectSwitchOrRevisionChangeWhileReadingNeverPublishesMixedSummary",
+          "status": "Passed"
+        },
+        {
+          "name": "ThirtyTwoColdCanvasRequestsAcrossProvidersPersistCorrectOfflinePreview",
+          "status": "Passed"
+        },
+        {
+          "name": "FinalNameIsInvisibleUntilEncodingCompletesAndOfflinePixelsAreComplete",
+          "status": "Passed"
+        },
+        {
+          "name": "MissingCorruptUnsupportedAndOverBudgetSnapshotsHavePlaceholdersAndWarnings",
+          "status": "Passed"
+        },
+        {
+          "name": "CreateNewCollisionDoesNotInvokeWriterOrDeleteConflictingTemporary",
+          "status": "Passed"
+        },
+        {
+          "name": "SnapshotDecodesAreDeferredAndPageBoundsRespectActualContentArea",
+          "status": "Passed"
+        },
+        {
+          "name": "WheelsAndScopesUseSelectedNodeAndRememberPresentation",
+          "status": "Passed"
+        },
+        {
+          "name": "ScopeLatestSourceAndCancellationAreBounded",
+          "status": "Passed"
+        },
+        {
+          "name": "VariantComparisonDoesNotMutateMainAndLatestRequestWins",
+          "status": "Passed"
+        },
+        {
+          "name": "SavedTwoRevisionSummaryEmbedsFrozenPngsInDocumentOrderWithoutReadingSources",
+          "status": "Passed"
+        },
+        {
+          "name": "ResourceFavoritesRecentsScopeToggleAndSharedLayerControlsPersist",
+          "status": "Passed"
+        },
+        {
+          "name": "MissingOwnedImageIsDeclaredAtItsPositionAndFailedSaveCannotReplaceDestination",
+          "status": "Passed"
+        },
+        {
+          "name": "LongUnicodeParentPublishesOnlyTheExpectedName",
+          "status": "Passed"
+        },
+        {
+          "name": "PublicationRejectsUnsafeKeysBeforeCreatingFiles",
+          "status": "Passed"
+        },
+        {
+          "name": "FailedEncoderCleansOnlyCreatedTemporaryAndPublishesNothing",
+          "status": "Passed"
+        },
+        {
+          "name": "ExplicitRichBlockAndLightPlacementUseFrozenRevisionInsteadOfEmbeddedStaleImage",
+          "status": "Passed"
+        },
+        {
+          "name": "RenderExportedDocxPagesForVisualInspection",
+          "status": "Passed"
+        }
+      ],
+      "observedNotExecuted": 0
+    },
+    {
+      "tag": "Scopes04b",
+      "counts": {
+        "total": "52",
+        "executed": "51",
+        "passed": "51",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "guard": {
+        "limitBytes": 2147483648,
+        "samples": 2678,
+        "stopped": false,
+        "reason": null,
+        "exitCode": 0,
+        "seconds": 32.25,
+        "privatePeakBytes": 668635136,
+        "workingSetPeakBytes": 775651328,
+        "observedOwnedProcesses": 5,
+        "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+      },
+      "trxSha256": "009fa6092debc2a84d5c66079f63b437253c418ce3e09870da79f493f78cffe1",
+      "tests": [
+        {
+          "name": "ExplicitRichBlockAndLightPlacementUseFrozenRevisionInsteadOfEmbeddedStaleImage",
+          "status": "Passed"
+        },
+        {
+          "name": "EmptySectionsAndUiSavePathSuccessCancelAndFailureAreExplicit",
+          "status": "Passed"
+        },
+        {
+          "name": "DowngradeRejectsLateFullRenderEvenWhenProviderIgnoresCancellation",
+          "status": "Passed"
+        },
+        {
+          "name": "DipBreakpointsAndProfessionalNodeFilmstripOrderAreRealLayout",
+          "status": "Passed"
+        },
+        {
+          "name": "RenderExportedDocxPagesForVisualInspection",
+          "status": "Passed"
+        },
+        {
+          "name": "ProjectSwitchOrRevisionChangeWhileReadingNeverPublishesMixedSummary",
+          "status": "Passed"
+        },
+        {
+          "name": "ParameterPanelUsesTheSameBreakpointForLayoutAndBothVisibleButtons",
+          "status": "Passed"
+        },
+        {
+          "name": "ReusingTheSameFrozenMasterKeepsRawProxiesAndDisplayBitmap",
+          "status": "Passed"
+        },
+        {
+          "name": "LockedNodesBlockParametersNameOrderDeleteButKeepVisibilityUndo",
+          "status": "Passed"
+        },
+        {
+          "name": "LedgerReadFailureIsExplicitAndUiSummaryActionDoesNotReplaceOldExport",
+          "status": "Passed"
+        },
+        {
+          "name": "ExposureBrushDoesNotTakeOverGeneratedVariantUndoOrRedo",
+          "status": "Passed"
+        },
+        {
+          "name": "FailedEncoderCleansOnlyCreatedTemporaryAndPublishesNothing",
+          "status": "Passed"
+        },
+        {
+          "name": "ExportDeclinesAProjectChangeDuringLedgerReadAndKeepsExistingFile",
+          "status": "Passed"
+        },
+        {
+          "name": "SavedTwoRevisionSummaryEmbedsFrozenPngsInDocumentOrderWithoutReadingSources",
+          "status": "Passed"
+        },
+        {
+          "name": "ThirtyTwoColdCanvasRequestsAcrossProvidersPersistCorrectOfflinePreview",
+          "status": "Passed"
+        },
+        {
+          "name": "PhysicalSamplingThresholdAndNonRawSourceRemainUnchanged",
+          "status": "Passed"
+        },
+        {
+          "name": "DeferredSnapshotWarningsMatchPlaceholdersReturnedWarningsAndDocxSummary",
+          "status": "Passed"
+        },
+        {
+          "name": "BrushAndCompareShortcutHaveSingleNonConflictingMeaning",
+          "status": "Passed"
+        },
+        {
+          "name": "RawActualSizeUsesFullPixelGeometryAndRenderedSamplesWithReusableCache",
+          "status": "Passed"
+        },
+        {
+          "name": "VisiblePhotoPageOwnsActualSizeRequestsWithoutHiddenLegacyHelp",
+          "status": "Passed"
+        },
+        {
+          "name": "LegacySimpleControlsCannotBypassReferenceLocksOrOriginalReadOnly",
+          "status": "Passed"
+        },
+        {
+          "name": "MainVariantOutputAndDebouncedExistingSessionSaveUseSharedPipeline",
+          "status": "Passed"
+        },
+        {
+          "name": "CreateNewCollisionDoesNotInvokeWriterOrDeleteConflictingTemporary",
+          "status": "Passed"
+        },
+        {
+          "name": "WheelsAndScopesUseSelectedNodeAndRememberPresentation",
+          "status": "Passed"
+        },
+        {
+          "name": "PublicationRejectsUnsafeKeysBeforeCreatingFiles",
+          "status": "Passed"
+        },
+        {
+          "name": "CollapsedLegacyPageDoesNotPromotePhotoPageProxyButVisibleActualSizeStillWorks",
+          "status": "Passed"
+        },
+        {
+          "name": "ConcurrentPublicationPreservesFirstCompleteWinnerAndForeignTemporary",
+          "status": "Passed"
+        },
+        {
+          "name": "InitialMeasureCannotPersistTheProvisionalCompactRailOrEraseUserChoice",
+          "status": "Passed"
+        },
+        {
+          "name": "ScopeLatestSourceAndCancellationAreBounded",
+          "status": "Passed"
+        },
+        {
+          "name": "MaskOpacityUndoLockVariantIsolationSaveReopenAndRealExport",
+          "status": "Passed"
+        },
+        {
+          "name": "CloseFlushPersistsImmediateEditsAndRejectsConcurrentFileChanges",
+          "status": "Passed"
+        },
+        {
+          "name": "OriginalAndMainVariantDeleteConfirmUndoAndIsolationPersist",
+          "status": "Passed"
+        },
+        {
+          "name": "ReopenedOriginalRemainsReadOnlyAndF2ChildBecomesEditable",
+          "status": "Passed"
+        },
+        {
+          "name": "WideInspectorOpensOwnedNonmodalWithoutMovingImageAndReopens",
+          "status": "Passed"
+        },
+        {
+          "name": "LockedCanvasCacheFallsBackToCorrectSourceAndRemainsUsableOffline",
+          "status": "Passed"
+        },
+        {
+          "name": "DisplayAdapterHonorsOffsetSlices",
+          "status": "Passed"
+        },
+        {
+          "name": "MissingOwnedImageIsDeclaredAtItsPositionAndFailedSaveCannotReplaceDestination",
+          "status": "Passed"
+        },
+        {
+          "name": "AllFifteenSectionsExportOneDocxAndSurviveSaveReopenWithoutMutatingReferences",
+          "status": "Passed"
+        },
+        {
+          "name": "AChangedFrozenMasterCannotReuseThePreviousProxy",
+          "status": "Passed"
+        },
+        {
+          "name": "FinalNameIsInvisibleUntilEncodingCompletesAndOfflinePixelsAreComplete",
+          "status": "Passed"
+        },
+        {
+          "name": "DisplayAdapterAvoidsManagedFrameDuplicateAndOwnsItsBitmapPixels",
+          "status": "Passed"
+        },
+        {
+          "name": "MissingRichAndLightRevisionLinksWarnInPlaceWithoutExportingStaleRtfImages",
+          "status": "Passed"
+        },
+        {
+          "name": "SnapshotDecodesAreDeferredAndPageBoundsRespectActualContentArea",
+          "status": "Passed"
+        },
+        {
+          "name": "VariantComparisonDoesNotMutateMainAndLatestRequestWins",
+          "status": "Passed"
+        },
+        {
+          "name": "SamePhotoSimpleProfessionalSaveReopenAndExportShareDefinition",
+          "status": "Passed"
+        },
+        {
+          "name": "StopCancelsPendingActualSizeBeforeItCanStartAnotherRender",
+          "status": "Passed"
+        },
+        {
+          "name": "LongUnicodeParentPublishesOnlyTheExpectedName",
+          "status": "Passed"
+        },
+        {
+          "name": "ResourceFavoritesRecentsScopeToggleAndSharedLayerControlsPersist",
+          "status": "Passed"
+        },
+        {
+          "name": "MissingCorruptUnsupportedAndOverBudgetSnapshotsHavePlaceholdersAndWarnings",
+          "status": "Passed"
+        },
+        {
+          "name": "DisposedEditorReleasesItsFullDisplayWhileEditorRemainsReachable",
+          "status": "Passed"
+        },
+        {
+          "name": "SnapshotSummaryFailureNeverOverwritesExistingOutputOrLeavesStages",
+          "status": "Passed"
+        },
+        {
+          "name": "PersistentSyntheticDarkroomSampleAndOffscreenLayoutEvidence",
+          "status": "NotExecuted"
+        }
+      ],
+      "observedNotExecuted": 1
+    },
+    {
+      "tag": "Fit04Both02",
+      "counts": {
+        "total": "11",
+        "executed": "11",
+        "passed": "11",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "guard": {
+        "limitBytes": 2147483648,
+        "samples": 552,
+        "stopped": false,
+        "reason": null,
+        "exitCode": 0,
+        "seconds": 7.10899999999674,
+        "privatePeakBytes": 675532800,
+        "workingSetPeakBytes": 686841856,
+        "observedOwnedProcesses": 5,
+        "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+      },
+      "trxSha256": "073656d3d7879ac6403602b587a995deb09c11d32acdcb6904fa62b3dbd31e5e",
+      "tests": [
+        {
+          "name": "StopCancelsPendingActualSizeBeforeItCanStartAnotherRender",
+          "status": "Passed"
+        },
+        {
+          "name": "DowngradeRejectsLateFullRenderEvenWhenProviderIgnoresCancellation",
+          "status": "Passed"
+        },
+        {
+          "name": "AChangedFrozenMasterCannotReuseThePreviousProxy",
+          "status": "Passed"
+        },
+        {
+          "name": "DisplayAdapterAvoidsManagedFrameDuplicateAndOwnsItsBitmapPixels",
+          "status": "Passed"
+        },
+        {
+          "name": "RawActualSizeUsesFullPixelGeometryAndRenderedSamplesWithReusableCache",
+          "status": "Passed"
+        },
+        {
+          "name": "VisiblePhotoPageOwnsActualSizeRequestsWithoutHiddenLegacyHelp",
+          "status": "Passed"
+        },
+        {
+          "name": "DisposedEditorReleasesItsFullDisplayWhileEditorRemainsReachable",
+          "status": "Passed"
+        },
+        {
+          "name": "CollapsedLegacyPageDoesNotPromotePhotoPageProxyButVisibleActualSizeStillWorks",
+          "status": "Passed"
+        },
+        {
+          "name": "PhysicalSamplingThresholdAndNonRawSourceRemainUnchanged",
+          "status": "Passed"
+        },
+        {
+          "name": "DisplayAdapterHonorsOffsetSlices",
+          "status": "Passed"
+        },
+        {
+          "name": "ReusingTheSameFrozenMasterKeepsRawProxiesAndDisplayBitmap",
+          "status": "Passed"
+        }
+      ],
+      "observedNotExecuted": 0
+    },
+    {
+      "tag": "RecoveryLifetime04a",
+      "counts": {
+        "total": "24",
+        "executed": "24",
+        "passed": "24",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "guard": {
+        "limitBytes": 2147483648,
+        "samples": 678,
+        "stopped": false,
+        "reason": null,
+        "exitCode": 0,
+        "seconds": 10.46899999998277,
+        "privatePeakBytes": 93786112,
+        "workingSetPeakBytes": 160022528,
+        "observedOwnedProcesses": 4,
+        "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+      },
+      "trxSha256": "b0c48283cd8c5c74e9a2e572b1ba753ab7a4d260345c7f975fda0dc98d539805",
+      "tests": [
+        {
+          "name": "BatchCancel_PersistsCommittedItemAndRetryDoesNotDuplicateOutput",
+          "status": "Passed"
+        },
+        {
+          "name": "IdenticalForeignFile_NeverAdoptedOrDeleted",
+          "status": "Passed"
+        },
+        {
+          "name": "Reopen_OnlyFillsMissingFiles_WithoutOriginalDelegate",
+          "status": "Passed"
+        },
+        {
+          "name": "Reopen_OnlyFillsMissingFiles_WithoutOriginalDelegate",
+          "status": "Passed"
+        },
+        {
+          "name": "MissingOwnershipOrReplacedIdentity_RequiresManualReview",
+          "status": "Passed"
+        },
+        {
+          "name": "Retry_RejectsConflictsBeforeAnyAdditionalWrite",
+          "status": "Passed"
+        },
+        {
+          "name": "Retry_RejectsConflictsBeforeAnyAdditionalWrite",
+          "status": "Passed"
+        },
+        {
+          "name": "Retry_RejectsConflictsBeforeAnyAdditionalWrite",
+          "status": "Passed"
+        },
+        {
+          "name": "FailureAfterFirstCommit_DrainsBeforeReleasingCheckpointAndSources",
+          "status": "Passed"
+        },
+        {
+          "name": "RawCancel_PersistsCommittedItemAndRetryDoesNotDuplicateOutput",
+          "status": "Passed"
+        },
+        {
+          "name": "MissingOwnershipOrReplacedIdentity_RequiresManualReview",
+          "status": "Passed"
+        },
+        {
+          "name": "PublishedBeforeCompletion_RepairsJournalAndContinuesIdempotently",
+          "status": "Passed"
+        },
+        {
+          "name": "BatchTerminalPersistenceFailure_KeepsCheckpointAndInterruptedRecoveryUsesBatchHandler",
+          "status": "Passed"
+        },
+        {
+          "name": "MalformedPublicationEvidence_StopsBeforeAdditionalWrite",
+          "status": "Passed"
+        },
+        {
+          "name": "Reopen_OnlyFillsMissingFiles_WithoutOriginalDelegate",
+          "status": "Passed"
+        },
+        {
+          "name": "SameSession_RetryUsesOriginalNumberingAndNeverInvokesCancelledCallback",
+          "status": "Passed"
+        },
+        {
+          "name": "FailureAfterFirstCommit_DrainsBeforeReleasingCheckpointAndSources",
+          "status": "Passed"
+        },
+        {
+          "name": "MissingOwnershipOrReplacedIdentity_RequiresManualReview",
+          "status": "Passed"
+        },
+        {
+          "name": "Retry_RejectsConflictsBeforeAnyAdditionalWrite",
+          "status": "Passed"
+        },
+        {
+          "name": "Retry_RejectsConflictsBeforeAnyAdditionalWrite",
+          "status": "Passed"
+        },
+        {
+          "name": "Retry_RejectsConflictsBeforeAnyAdditionalWrite",
+          "status": "Passed"
+        },
+        {
+          "name": "PublishedBeforeCompletion_RepairsJournalAndContinuesIdempotently",
+          "status": "Passed"
+        },
+        {
+          "name": "RawTerminalPersistenceFailure_KeepsCheckpointAndInterruptedRecoveryUsesRawHandler",
+          "status": "Passed"
+        },
+        {
+          "name": "IdenticalForeignFile_NeverAdoptedOrDeleted",
+          "status": "Passed"
+        }
+      ],
+      "observedNotExecuted": 0
+    }
+  ]
+}

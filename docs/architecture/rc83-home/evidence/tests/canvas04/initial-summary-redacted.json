@@ -1,0 +1,140 @@
+{
+  "sourceCommit": "8fafd35fb30dfe5308191f86897126ca7fabc0f7",
+  "scope": "Independent supplements only, original whole-suite outcomes unchanged",
+  "inputs": [
+    {
+      "format": "JPEG",
+      "width": 3880,
+      "height": 2608,
+      "pixels": 10119040,
+      "bytes": 2198243,
+      "sourceUnchanged": true,
+      "copyUnchanged": true
+    },
+    {
+      "format": "TIFF16",
+      "width": 4608,
+      "height": 3072,
+      "pixels": 14155776,
+      "bytes": 84938021,
+      "sourceUnchanged": true,
+      "copyUnchanged": true
+    }
+  ],
+  "originalAssertionsPassed": 5,
+  "originalFailedAttemptsPreserved": 2,
+  "inapplicableMethods": 1,
+  "dependentPhaseInitiallyBlocked": 1,
+  "results": [
+    {
+      "tag": "canvasderiv04-1",
+      "method": "LargePhotoIndependentFixtureAndManualUpdate",
+      "outcome": "Failed",
+      "guardLimit": 2147483648,
+      "guardStopped": false,
+      "guardExit": 1,
+      "privatePeakBytes": 39510016,
+      "workingSetPeakBytes": 105279488
+    },
+    {
+      "tag": "canvasderiv04-3",
+      "method": "LargePhotoSwitchProjectAndLockedSaveNeverPublishPartialVersion",
+      "outcome": "Failed",
+      "guardLimit": 2147483648,
+      "guardStopped": false,
+      "guardExit": 1,
+      "privatePeakBytes": 55824384,
+      "workingSetPeakBytes": 138547200
+    },
+    {
+      "tag": "canvasderiv04-4",
+      "method": "LargePhotoCancellationAndSourceReplacementKeepOldSnapshot",
+      "outcome": "Passed",
+      "guardLimit": 2147483648,
+      "guardStopped": false,
+      "guardExit": 0,
+      "privatePeakBytes": 194961408,
+      "workingSetPeakBytes": 250126336
+    },
+    {
+      "tag": "canvasderiv04-5",
+      "method": "V3ActualCancellationAndSourceRevalidationRetireTaskCache",
+      "outcome": "Passed",
+      "guardLimit": 2147483648,
+      "guardStopped": false,
+      "guardExit": 0,
+      "privatePeakBytes": 108462080,
+      "workingSetPeakBytes": 174104576
+    },
+    {
+      "tag": "canvasderiv04-6",
+      "method": "RepeatedLargePhotoTasksReleaseCacheAndSourceLeases",
+      "outcome": "Passed",
+      "guardLimit": 2147483648,
+      "guardStopped": false,
+      "guardExit": 0,
+      "privatePeakBytes": 109563904,
+      "workingSetPeakBytes": 177770496
+    },
+    {
+      "tag": "canvasderiv04-jpeg1",
+      "method": "LargePhotoIndependentFixtureAndManualUpdate",
+      "outcome": "Passed",
+      "guardLimit": 2147483648,
+      "guardStopped": false,
+      "guardExit": 0,
+      "privatePeakBytes": 198754304,
+      "workingSetPeakBytes": 201576448
+    },
+    {
+      "tag": "canvasderiv04-jpeg2",
+      "method": "IndependentLargePhotoReopenAndExplicitUpdate",
+      "outcome": "Passed",
+      "guardLimit": 2147483648,
+      "guardStopped": false,
+      "guardExit": 0,
+      "privatePeakBytes": 231145472,
+      "workingSetPeakBytes": 255152128
+    }
+  ],
+  "applicableFinalMethods": [
+    {
+      "method": "LargePhotoIndependentFixtureAndManualUpdate",
+      "status": "PASS",
+      "input": "JPEG via manifest index1 in new explicit reordered manifest"
+    },
+    {
+      "method": "IndependentLargePhotoReopenAndExplicitUpdate",
+      "status": "PASS",
+      "input": "Same JPEG project root in distinct original testhost"
+    },
+    {
+      "method": "LargePhotoSwitchProjectAndLockedSaveNeverPublishPartialVersion",
+      "status": "INAPPLICABLE_WITH_SUPPLIED_TWO_INPUTS",
+      "reason": "Imports every manifest input; TIFF16 is84938021 bytes over production64MiB bound; original failed attempt retained"
+    },
+    {
+      "method": "LargePhotoCancellationAndSourceReplacementKeepOldSnapshot",
+      "status": "PASS",
+      "input": "JPEG"
+    },
+    {
+      "method": "V3ActualCancellationAndSourceRevalidationRetireTaskCache",
+      "status": "PASS",
+      "input": "JPEG"
+    },
+    {
+      "method": "RepeatedLargePhotoTasksReleaseCacheAndSourceLeases",
+      "status": "PASS",
+      "input": "JPEG",
+      "freshTasks": 8
+    }
+  ],
+  "limits": [
+    "Inputs are10.12MP JPEG and14.16MP TIFF16, not24/33MP",
+    "No TIFF conversion, downsampling or assertion edits used to bypass64MiB import bound",
+    "No multi-frame/forcedJPEG/size-specific tests run",
+    "Original frozen test DLL and source identity used;2GiB guard retained",
+    "Original failed attempts remain, successful new JPEG phases do not overwrite or replace them"
+  ]
+}

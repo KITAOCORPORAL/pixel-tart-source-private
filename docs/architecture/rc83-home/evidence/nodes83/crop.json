@@ -1,0 +1,121 @@
+{
+  "status": "PASS targeted",
+  "modifiedFiles": [
+    {
+      "path": "src/RAWSelectionAssistant/Views/PhotoGradePageView.Crop.cs",
+      "sha256": "7dc9fe7184c1326e848882e7d97f4cca24d88ad1a7cb1e27648666651ff3c502"
+    },
+    {
+      "path": "tests/RAWSelectionAssistant.WpfTests/R53InteractionWpfTests.cs",
+      "sha256": "76ea20194e763656dee55c3e2344cad1433f27e304ca387679496dd7176aeb7d"
+    }
+  ],
+  "runs": [
+    {
+      "tag": "CropFix01",
+      "tests": [
+        {
+          "test": "CropButtonsIgnoreDetachedOrReadOnlyTargetsAndDragCannotCrossPhotoIdentity",
+          "outcome": "Passed",
+          "duration": "00:00:01.0875440"
+        },
+        {
+          "test": "CropEntryRejectsSupersededContextToolAndReadOnlyCompletion",
+          "outcome": "Failed",
+          "duration": "00:00:00.6297575",
+          "failure": "New stale test expected untagged ICC confirmation, but actual source already had ICC. Corrected to actual IsInstantGenerating transition, keeping stale UI/recipe assertions."
+        },
+        {
+          "test": "VisualScopesCropContextAndNodeThumbnailsInstantiate",
+          "outcome": "Passed",
+          "duration": "00:00:02.4925024"
+        }
+      ],
+      "guard": {
+        "limitBytes": 2147483648,
+        "samples": 421,
+        "stopped": false,
+        "reason": null,
+        "exitCode": 1,
+        "seconds": 6.469000000011874,
+        "privatePeakBytes": 111480832,
+        "workingSetPeakBytes": 216264704,
+        "observedOwnedProcesses": 5,
+        "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+      }
+    },
+    {
+      "tag": "CropFix02",
+      "tests": [
+        {
+          "test": "VisualScopesCropContextAndNodeThumbnailsInstantiate",
+          "outcome": "Passed",
+          "duration": "00:00:02.9543696"
+        },
+        {
+          "test": "CropEntryRejectsSupersededContextToolAndReadOnlyCompletion",
+          "outcome": "Passed",
+          "duration": "00:00:02.0598449"
+        },
+        {
+          "test": "CropButtonsIgnoreDetachedOrReadOnlyTargetsAndDragCannotCrossPhotoIdentity",
+          "outcome": "Passed",
+          "duration": "00:00:01.1589079"
+        }
+      ],
+      "guard": {
+        "limitBytes": 2147483648,
+        "samples": 546,
+        "stopped": false,
+        "reason": null,
+        "exitCode": 0,
+        "seconds": 8.187999999994645,
+        "privatePeakBytes": 146534400,
+        "workingSetPeakBytes": 252583936,
+        "observedOwnedProcesses": 5,
+        "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+      }
+    },
+    {
+      "tag": "CropFix03",
+      "tests": [
+        {
+          "test": "CropButtonsIgnoreDetachedOrReadOnlyTargetsAndDragCannotCrossPhotoIdentity",
+          "outcome": "Passed",
+          "duration": "00:00:02.7784521"
+        },
+        {
+          "test": "CropEntryRejectsSupersededContextToolAndReadOnlyCompletion",
+          "outcome": "Passed",
+          "duration": "00:00:02.9386469"
+        },
+        {
+          "test": "VisualScopesCropContextAndNodeThumbnailsInstantiate",
+          "outcome": "Passed",
+          "duration": "00:00:02.7988881"
+        }
+      ],
+      "guard": {
+        "limitBytes": 2147483648,
+        "samples": 752,
+        "stopped": false,
+        "reason": null,
+        "exitCode": 0,
+        "seconds": 10.687000000005355,
+        "privatePeakBytes": 163794944,
+        "workingSetPeakBytes": 275116032,
+        "observedOwnedProcesses": 5,
+        "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+      }
+    }
+  ],
+  "latestBuild": {
+    "errors": 0,
+    "warnings": 409,
+    "seconds": 22.0,
+    "scope": "WPF targeted project, shared source tree, not full repository or final package"
+  },
+  "rootCause": "Old routed async void started EnsureGeometryEditingAsync; test returned and deleted source directory before actual file lease ended. Awaitable event-work now includes complete async operation.",
+  "scope": "Synthetic PNG, original production WPF control in owned isolated non-input desktop, no real user data, no whole repository run. No commit/push.",
+  "limits": "Underlying VM may finish a valid new crop variant when the user has left the tool on the same photo; stale UI is prevented. Existing VM target/revision checks govern actual variant transaction; no pixel formulas changed."
+}

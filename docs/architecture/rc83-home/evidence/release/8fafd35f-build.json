@@ -1,0 +1,48 @@
+{
+  "sourceCommit": "8fafd35fb30dfe5308191f86897126ca7fabc0f7",
+  "scope": "Same-source fourth candidate, original private logs and screenshots retained locally. Two separate captures: normal WPF executable with a read-only capture helper and the RC-group isolated control, respectively.",
+  "solution": {
+    "configuration": "Release",
+    "warnings": 464,
+    "errors": 0,
+    "seconds": 14.42
+  },
+  "clientTests": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0
+  },
+  "evidenceSha256": {
+    "build.log": "09a913e0cb2556888f8d77523cb53dac0da2784f80f9e8ac6b038c4ee68ad715",
+    "client.log": "953137e24959ce86206893b1b8fbda7ab060ac0f39e0a6aad69e22155bb21576",
+    "package.json": "55b64c6eefea806cc3f0c0a1fb536f30d85b7ad31082cf6c73c7505e3dd5c06c",
+    "verified.json": "f110acb2bf96ed9de3c1fccab5309ee11bb8812486c205ff9465713772376312",
+    "workbench.png": "2e94e53c407d22ca3f8829e98de7d1c0cc009101c044a2447d6077b84efa39aa",
+    "node-native-OFFSCREEN.png": "3ad664df148c29e00a475049dca85beac3550bebb1d30361b240478a94f247f1"
+  },
+  "outputs": [
+    {
+      "stage": "BuildTests",
+      "before": [
+        8691736576,
+        211087110144
+      ],
+      "after": [
+        8690499584,
+        208383643648
+      ]
+    },
+    {
+      "stage": "Publish",
+      "before": [
+        8691118080,
+        209755738112
+      ],
+      "after": [
+        8689672192,
+        207870464000
+      ]
+    }
+  ],
+  "outputScope": "Free bytes ordered by system, data. Windows overlap in time. No attribution of all writes to the app."
+}

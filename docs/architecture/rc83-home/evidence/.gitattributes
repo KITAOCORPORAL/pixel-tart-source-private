@@ -1,0 +1,17 @@
+# Preserve signed-off evidence bytes and SHA-256 manifests across checkouts.
+/dpi/** -text whitespace=cr-at-eol
+/gpu/candidate03/** -text whitespace=cr-at-eol
+/gpu/candidate04/** -text whitespace=cr-at-eol
+/library/candidate04/** -text whitespace=cr-at-eol
+/performance/** -text whitespace=cr-at-eol
+/tests/8fafd35f/** -text whitespace=cr-at-eol
+/tests/a8032e1b/** -text whitespace=cr-at-eol
+/tests/d20d58c8/** -text whitespace=cr-at-eol
+/tests/dpi03/** -text whitespace=cr-at-eol
+/tests/dpi04/** -text whitespace=cr-at-eol
+/tests/replay04/** -text whitespace=cr-at-eol
+/tests/replay04/split04.ps1 -text whitespace=cr-at-eol,-blank-at-eof
+/tests/sony04/** -text whitespace=cr-at-eol
+/tests/canvas04/** -text whitespace=cr-at-eol
+/workflow/** -text whitespace=cr-at-eol
+/tests/compare83.py -text whitespace=cr-at-eol

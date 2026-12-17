@@ -1,0 +1,237 @@
+{
+  "sourceCommit": "8fafd35fb30dfe5308191f86897126ca7fabc0f7",
+  "rows": [
+    {
+      "scene": "箭头1",
+      "guardPrivatePeakBytes": 967077888,
+      "resourceSummary": {
+        "fresh": {
+          "samples": 367,
+          "lastSec": 55.133,
+          "privateMiBMedian": 290.02,
+          "privateMiBPeak": 765.61,
+          "workingMiBPeak": 832.52,
+          "cpuSeconds": 39.9219,
+          "readMiB": 128.14,
+          "writeMiB": 3.77,
+          "firstUiInventoryMs": 4230.2
+        },
+        "arrows": {
+          "samples": 218,
+          "lastSec": 32.721,
+          "privateMiBMedian": 772.38,
+          "privateMiBPeak": 922.17,
+          "workingMiBPeak": 946.27,
+          "cpuSeconds": 28.9688,
+          "readMiB": 185.33,
+          "writeMiB": 1.36
+        },
+        "systemGpu": {
+          "samples": 88,
+          "percentMedian": 1.0,
+          "percentMax": 54,
+          "vramMiBMax": 6482
+        }
+      },
+      "exitCode": 0,
+      "guardStopped": false
+    },
+    {
+      "scene": "箭头2",
+      "guardPrivatePeakBytes": 952578048,
+      "resourceSummary": {
+        "fresh": {
+          "samples": 367,
+          "lastSec": 55.126,
+          "privateMiBMedian": 288.31,
+          "privateMiBPeak": 769.84,
+          "workingMiBPeak": 829.59,
+          "cpuSeconds": 39.5156,
+          "readMiB": 128.47,
+          "writeMiB": 3.63,
+          "firstUiInventoryMs": 4182.5
+        },
+        "arrows": {
+          "samples": 219,
+          "lastSec": 32.871,
+          "privateMiBMedian": 764.61,
+          "privateMiBPeak": 908.45,
+          "workingMiBPeak": 939.91,
+          "cpuSeconds": 28.7969,
+          "readMiB": 185.33,
+          "writeMiB": 1.38
+        },
+        "systemGpu": {
+          "samples": 88,
+          "percentMedian": 1.0,
+          "percentMax": 23,
+          "vramMiBMax": 6477
+        }
+      },
+      "exitCode": 0,
+      "guardStopped": false
+    },
+    {
+      "scene": "曝光",
+      "guardPrivatePeakBytes": 1711382528,
+      "resourceSummary": {
+        "fresh": {
+          "samples": 365,
+          "lastSec": 54.826,
+          "privateMiBMedian": 289.56,
+          "privateMiBPeak": 774.53,
+          "workingMiBPeak": 830.33,
+          "cpuSeconds": 40.4375,
+          "readMiB": 128.4,
+          "writeMiB": 3.61,
+          "firstUiInventoryMs": 4128.2
+        },
+        "switch": {
+          "samples": 606,
+          "lastSec": 91.128,
+          "privateMiBMedian": 832.69,
+          "privateMiBPeak": 932.98,
+          "workingMiBPeak": 952.59,
+          "cpuSeconds": 29.3906,
+          "readMiB": 185.11,
+          "writeMiB": 1.25
+        },
+        "exposure": {
+          "samples": 180,
+          "lastSec": 26.999,
+          "privateMiBMedian": 889.12,
+          "privateMiBPeak": 1632.1,
+          "workingMiBPeak": 1531.71,
+          "cpuSeconds": 36.6094,
+          "readMiB": 184.64,
+          "writeMiB": 1.24
+        },
+        "verify1": {
+          "samples": 85,
+          "lastSec": 12.705,
+          "privateMiBMedian": 789.94,
+          "privateMiBPeak": 805.91,
+          "workingMiBPeak": 776.02,
+          "cpuSeconds": 18.5312,
+          "readMiB": 183.33,
+          "writeMiB": 0.68
+        },
+        "verify2": {
+          "samples": 77,
+          "lastSec": 11.545,
+          "privateMiBMedian": 811.79,
+          "privateMiBPeak": 830.14,
+          "workingMiBPeak": 798.3,
+          "cpuSeconds": 17.5156,
+          "readMiB": 182.84,
+          "writeMiB": 0.5
+        },
+        "systemGpu": {
+          "samples": 197,
+          "percentMedian": 1,
+          "percentMax": 80,
+          "vramMiBMax": 6409
+        }
+      },
+      "exitCode": 0,
+      "guardStopped": false
+    },
+    {
+      "scene": "冷暖",
+      "guardPrivatePeakBytes": 1653755904,
+      "resourceSummary": {
+        "exposure": {
+          "samples": 226,
+          "lastSec": 33.917,
+          "privateMiBMedian": 917.95,
+          "privateMiBPeak": 1568.28,
+          "workingMiBPeak": 1506.02,
+          "cpuSeconds": 38.75,
+          "readMiB": 189.25,
+          "writeMiB": 2.46
+        },
+        "systemGpu": {
+          "samples": 34,
+          "percentMedian": 1.0,
+          "percentMax": 16,
+          "vramMiBMax": 6425
+        }
+      },
+      "exitCode": 0,
+      "guardStopped": false
+    },
+    {
+      "scene": "高光补组",
+      "guardPrivatePeakBytes": 1680220160,
+      "resourceSummary": {
+        "exposure": {
+          "samples": 202,
+          "lastSec": 30.304,
+          "privateMiBMedian": 875.2,
+          "privateMiBPeak": 1589.93,
+          "workingMiBPeak": 1525.5,
+          "cpuSeconds": 37.9531,
+          "readMiB": 188.35,
+          "writeMiB": 2.31
+        },
+        "systemGpu": {
+          "samples": 31,
+          "percentMedian": 1,
+          "percentMax": 51,
+          "vramMiBMax": 6464
+        }
+      },
+      "exitCode": 0,
+      "guardStopped": false
+    },
+    {
+      "scene": "阴影补组",
+      "guardPrivatePeakBytes": 1679200256,
+      "resourceSummary": {
+        "exposure": {
+          "samples": 197,
+          "lastSec": 29.55,
+          "privateMiBMedian": 991.67,
+          "privateMiBPeak": 1601.41,
+          "workingMiBPeak": 1534.23,
+          "cpuSeconds": 36.9062,
+          "readMiB": 188.37,
+          "writeMiB": 2.32
+        },
+        "systemGpu": {
+          "samples": 30,
+          "percentMedian": 1.0,
+          "percentMax": 9,
+          "vramMiBMax": 6478
+        }
+      },
+      "exitCode": 0,
+      "guardStopped": false
+    },
+    {
+      "scene": "高光增强",
+      "guardPrivatePeakBytes": 1691201536,
+      "resourceSummary": {
+        "exposure": {
+          "samples": 201,
+          "lastSec": 30.158,
+          "privateMiBMedian": 892.61,
+          "privateMiBPeak": 1586.82,
+          "workingMiBPeak": 1509.36,
+          "cpuSeconds": 37.5781,
+          "readMiB": 188.35,
+          "writeMiB": 2.32
+        },
+        "systemGpu": {
+          "samples": 31,
+          "percentMedian": 1,
+          "percentMax": 7,
+          "vramMiBMax": 6449
+        }
+      },
+      "exitCode": 0,
+      "guardStopped": false
+    }
+  ],
+  "scope": "Guard and original sampler separated; CPU cumulative seconds, whole-card GPU only"
+}

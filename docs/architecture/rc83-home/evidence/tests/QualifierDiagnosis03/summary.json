@@ -1,0 +1,94 @@
+{
+  "sourceCommit": "a8032e1b0702ef40461ba08baf98c246e2dad93a",
+  "originalQualifierRerun": {
+    "passed": 0,
+    "failed": 2,
+    "rootTag": "qualifierdiag01",
+    "originalAssembly": true
+  },
+  "diagnosticOriginalQualifier": {
+    "passed": 0,
+    "failed": 2,
+    "failureSites": [
+      {
+        "testFile": "Rc82LinearQualifierTests.cs",
+        "line": 33,
+        "predicate": "b=>Equals(b.Content,\"范围\")&&b.IsVisible",
+        "matchCount": 0
+      },
+      {
+        "testFile": "Rc82LinearQualifierTests.cs",
+        "line": 77,
+        "predicate": "b=>Equals(b.Content,\"范围\")&&b.IsVisible",
+        "matchCount": 0
+      }
+    ]
+  },
+  "diagnosticRailQualifier": {
+    "passed": 2,
+    "failed": 0,
+    "repeatPassed": 2,
+    "assertionsRemoved": 0
+  },
+  "diagnosticControlsWithoutRail": {
+    "passed": 0,
+    "failed": 1,
+    "line": 103,
+    "predicate": "x=>x.IsVisible && System.Windows.Automation.AutomationProperties.GetAutomationId(x)==\"CompactStudioSlider-BasicTone-exposure\"",
+    "matchCount": 0
+  },
+  "diagnosticControlsWithRail": {
+    "passed": 1,
+    "failed": 0,
+    "assertionsRemoved": 0
+  },
+  "sharedCause": "Visible-control Single queried descendants of collapsed RightPanel; controls and real entry remain present",
+  "freshDataRoot": true,
+  "authorizedInput": "A550 only",
+  "sourceSha256": "5F1F9B5B7899D983042CA038E7718B4EF6BB9D0F54CE05C15B66BF86316C02DD",
+  "guards": [
+    {
+      "group": "Qualifier-01",
+      "stopped": false,
+      "exitCode": 1,
+      "privatePeakBytes": 1029091328,
+      "workingSetPeakBytes": 958038016
+    },
+    {
+      "group": "Qualifier-02",
+      "stopped": false,
+      "exitCode": 0,
+      "privatePeakBytes": 1328635904,
+      "workingSetPeakBytes": 1253339136
+    },
+    {
+      "group": "Qualifier-04",
+      "stopped": false,
+      "exitCode": 0,
+      "privatePeakBytes": 1306079232,
+      "workingSetPeakBytes": 1241849856
+    },
+    {
+      "group": "Controls-01",
+      "stopped": false,
+      "exitCode": 1,
+      "privatePeakBytes": 440545280,
+      "workingSetPeakBytes": 475172864
+    },
+    {
+      "group": "Controls-02",
+      "stopped": false,
+      "exitCode": 0,
+      "privatePeakBytes": 1408077824,
+      "workingSetPeakBytes": 1414311936
+    },
+    {
+      "group": "Controls-03",
+      "stopped": false,
+      "exitCode": 1,
+      "privatePeakBytes": 877481984,
+      "workingSetPeakBytes": 903696384
+    }
+  ],
+  "scope": "Independent diagnosis on exact official product components; original full results retained. Diagnostic copies add log-only Single wrapper and genuine parameter-rail click; not product fix or replacement full-suite score."
+}

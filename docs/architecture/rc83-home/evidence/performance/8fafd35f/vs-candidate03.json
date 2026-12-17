@@ -1,0 +1,103 @@
+{
+  "sourceCommit": "8fafd35fb30dfe5308191f86897126ca7fabc0f7",
+  "baseline": "a8032e1b0702ef40461ba08baf98c246e2dad93a",
+  "tools": [
+    {
+      "tool": "exposure",
+      "priorStatus": "PASS",
+      "currentStatus": "PASS",
+      "priorFirstMs": {
+        "n": 6,
+        "p50": 35.06385,
+        "p95": 43.2035,
+        "maximum": 43.2035
+      },
+      "currentFirstMs": {
+        "n": 6,
+        "p50": 39.73185,
+        "p95": 85.6848,
+        "maximum": 85.6848
+      },
+      "priorReleaseToFinalMs": {
+        "n": 6,
+        "p50": 74.6094,
+        "p95": 94.6838,
+        "maximum": 94.6838
+      },
+      "currentReleaseToFinalMs": {
+        "n": 6,
+        "p50": 76.51165,
+        "p95": 94.3365,
+        "maximum": 94.3365
+      }
+    },
+    {
+      "tool": "temperature",
+      "priorStatus": "PASS",
+      "currentStatus": "PASS",
+      "priorFirstMs": {
+        "n": 3,
+        "p50": 76.4721,
+        "p95": 136.1036,
+        "maximum": 136.1036
+      },
+      "currentFirstMs": {
+        "n": 3,
+        "p50": 70.8168,
+        "p95": 128.5076,
+        "maximum": 128.5076
+      },
+      "priorReleaseToFinalMs": {
+        "n": 3,
+        "p50": 149.0938,
+        "p95": 153.1759,
+        "maximum": 153.1759
+      },
+      "currentReleaseToFinalMs": {
+        "n": 3,
+        "p50": 151.3849,
+        "p95": 165.9231,
+        "maximum": 165.9231
+      }
+    },
+    {
+      "tool": "highlights",
+      "priorStatus": "PASS",
+      "currentStatus": "INCOMPLETE_OR_FAIL",
+      "priorFirstMs": {
+        "n": 3,
+        "p50": 68.2405,
+        "p95": 96.3733,
+        "maximum": 96.3733
+      },
+      "currentFirstMs": null,
+      "priorReleaseToFinalMs": {
+        "n": 3,
+        "p50": 82.2141,
+        "p95": 93.884,
+        "maximum": 93.884
+      },
+      "currentReleaseToFinalMs": null
+    },
+    {
+      "tool": "shadows",
+      "priorStatus": "PASS",
+      "currentStatus": "INCOMPLETE_OR_FAIL",
+      "priorFirstMs": {
+        "n": 3,
+        "p50": 44.565,
+        "p95": 105.0403,
+        "maximum": 105.0403
+      },
+      "currentFirstMs": null,
+      "priorReleaseToFinalMs": {
+        "n": 3,
+        "p50": 72.13,
+        "p95": 75.6896,
+        "maximum": 75.6896
+      },
+      "currentReleaseToFinalMs": null
+    }
+  ],
+  "limits": "Original complete first-attempt groups; no substitution. Small samples do not establish universal speed ratios."
+}

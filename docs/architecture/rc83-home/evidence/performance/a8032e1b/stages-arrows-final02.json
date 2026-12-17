@@ -1,0 +1,1258 @@
+{
+  "scope": "One existing final-release arrow round; no paths or pixels, no rerun or cross-round substitution",
+  "sourceCommit": "a8032e1b0702ef40461ba08baf98c246e2dad93a",
+  "launchMatchesManifest": true,
+  "observerMatchesLaunch": true,
+  "traceMatchesLaunch": true,
+  "packageManifestSHA256": "67e4834dbccc7e56671672af94df57d83d74dc5904c4adffb99a1fc0e7b6d259",
+  "executableSHA256": "5b7d02fbb9c809edc1ceaa0b89b9622e77e658bd163c3f2f47847e5cab689cb5",
+  "frequency": 10000000,
+  "rows": [
+    {
+      "key": 1,
+      "expected": "A",
+      "observed": [
+        {
+          "target": "A",
+          "delayMs": 82.0988,
+          "width": 1600,
+          "height": 1075
+        }
+      ],
+      "correctFrameDelayMs": 82.0988,
+      "windowHasDrawing": true,
+      "correctTargetObserved": true,
+      "nextInputSpacingMs": 123.3972,
+      "controlLookupAndInvokeMs": 44.8361,
+      "activations": [
+        {
+          "revision": 3,
+          "sourceReadyPresent": true,
+          "endPresent": true,
+          "stagesMs": {
+            "inputToActivation": 4.4637,
+            "activationToRestore": 17.9055,
+            "restoreToCommit": 3.6807,
+            "commitToSetSource": 19.2972,
+            "setSourceToReady": 11.8043,
+            "targetActivationTotal": 63.134,
+            "SourceIdentityAndHash": 1.177,
+            "RawNavigationCache": 0.099,
+            "InteractiveSourceCache": 4.368,
+            "readyToDrawing": 24.9474
+          }
+        }
+      ]
+    },
+    {
+      "key": 2,
+      "expected": "B",
+      "observed": [
+        {
+          "target": "B",
+          "delayMs": 69.951,
+          "width": 1600,
+          "height": 1067
+        }
+      ],
+      "correctFrameDelayMs": 69.951,
+      "windowHasDrawing": true,
+      "correctTargetObserved": true,
+      "nextInputSpacingMs": 126.2648,
+      "controlLookupAndInvokeMs": 47.6026,
+      "activations": [
+        {
+          "revision": 4,
+          "sourceReadyPresent": true,
+          "endPresent": true,
+          "stagesMs": {
+            "inputToActivation": 0.8786,
+            "activationToRestore": 16.8564,
+            "restoreToCommit": 3.1644,
+            "commitToSetSource": 18.314,
+            "setSourceToReady": 11.3445,
+            "targetActivationTotal": 57.634,
+            "SourceIdentityAndHash": 2.133,
+            "RawNavigationCache": 0.016,
+            "InteractiveSourceCache": 4.401,
+            "readyToDrawing": 19.3931
+          }
+        }
+      ]
+    },
+    {
+      "key": 3,
+      "expected": "A",
+      "observed": [
+        {
+          "target": "A",
+          "delayMs": 71.7268,
+          "width": 1600,
+          "height": 1075
+        }
+      ],
+      "correctFrameDelayMs": 71.7268,
+      "windowHasDrawing": true,
+      "correctTargetObserved": true,
+      "nextInputSpacingMs": 125.8555,
+      "controlLookupAndInvokeMs": 47.6197,
+      "activations": [
+        {
+          "revision": 5,
+          "sourceReadyPresent": true,
+          "endPresent": true,
+          "stagesMs": {
+            "inputToActivation": 0.7452,
+            "activationToRestore": 17.0197,
+            "restoreToCommit": 3.3392,
+            "commitToSetSource": 18.5877,
+            "setSourceToReady": 6.1282,
+            "targetActivationTotal": 53.085,
+            "SourceIdentityAndHash": 2.095,
+            "RawNavigationCache": 0.008,
+            "InteractiveSourceCache": 0.158,
+            "readyToDrawing": 25.9068
+          }
+        }
+      ]
+    },
+    {
+      "key": 4,
+      "expected": "B",
+      "observed": [
+        {
+          "target": "B",
+          "delayMs": 62.8397,
+          "width": 1600,
+          "height": 1067
+        }
+      ],
+      "correctFrameDelayMs": 62.8397,
+      "windowHasDrawing": true,
+      "correctTargetObserved": true,
+      "nextInputSpacingMs": 124.9878,
+      "controlLookupAndInvokeMs": 46.6792,
+      "activations": [
+        {
+          "revision": 6,
+          "sourceReadyPresent": true,
+          "endPresent": true,
+          "stagesMs": {
+            "inputToActivation": 0.9427,
+            "activationToRestore": 17.4119,
+            "restoreToCommit": 3.1107,
+            "commitToSetSource": 18.8579,
+            "setSourceToReady": 6.0827,
+            "targetActivationTotal": 53.493,
+            "SourceIdentityAndHash": 2.286,
+            "RawNavigationCache": 0.009,
+            "InteractiveSourceCache": 0.006,
+            "readyToDrawing": 16.4338
+          }
+        }
+      ]
+    },
+    {
+      "key": 5,
+      "expected": "A",
+      "observed": [
+        {
+          "target": "A",
+          "delayMs": 70.1936,
+          "width": 1600,
+          "height": 1075
+        }
+      ],
+      "correctFrameDelayMs": 70.1936,
+      "windowHasDrawing": true,
+      "correctTargetObserved": true,
+      "nextInputSpacingMs": 126.4438,
+      "controlLookupAndInvokeMs": 47.2642,
+      "activations": [
+        {
+          "revision": 7,
+          "sourceReadyPresent": true,
+          "endPresent": true,
+          "stagesMs": {
+            "inputToActivation": 0.7972,
+            "activationToRestore": 17.7184,
+            "restoreToCommit": 2.9443,
+            "commitToSetSource": 18.1714,
+            "setSourceToReady": 6.0157,
+            "targetActivationTotal": 60.733,
+            "SourceIdentityAndHash": 1.853,
+            "RawNavigationCache": 0.01,
+            "InteractiveSourceCache": 0.006,
+            "readyToDrawing": 24.5466
+          }
+        }
+      ]
+    },
+    {
+      "key": 6,
+      "expected": "B",
+      "observed": [
+        {
+          "target": "B",
+          "delayMs": 56.4413,
+          "width": 1600,
+          "height": 1067
+        }
+      ],
+      "correctFrameDelayMs": 56.4413,
+      "windowHasDrawing": true,
+      "correctTargetObserved": true,
+      "nextInputSpacingMs": 124.0907,
+      "controlLookupAndInvokeMs": 45.9485,
+      "activations": [
+        {
+          "revision": 8,
+          "sourceReadyPresent": true,
+          "endPresent": true,
+          "stagesMs": {
+            "inputToActivation": 0.9866,
+            "activationToRestore": 14.2476,
+            "restoreToCommit": 3.0212,
+            "commitToSetSource": 14.9608,
+            "setSourceToReady": 5.035,
+            "targetActivationTotal": 43.515,
+            "SourceIdentityAndHash": 0.977,
+            "RawNavigationCache": 0.011,
+            "InteractiveSourceCache": 0.005,
+            "readyToDrawing": 18.1901
+          }
+        }
+      ]
+    },
+    {
+      "key": 7,
+      "expected": "A",
+      "observed": [
+        {
+          "target": "A",
+          "delayMs": 73.3652,
+          "width": 1600,
+          "height": 1075
+        }
+      ],
+      "correctFrameDelayMs": 73.3652,
+      "windowHasDrawing": true,
+      "correctTargetObserved": true,
+      "nextInputSpacingMs": 127.0819,
+      "controlLookupAndInvokeMs": 47.5479,
+      "activations": [
+        {
+          "revision": 9,
+          "sourceReadyPresent": true,
+          "endPresent": true,
+          "stagesMs": {
+            "inputToActivation": 1.2351,
+            "activationToRestore": 16.0056,
+            "restoreToCommit": 3.8112,
+            "commitToSetSource": 16.3188,
+            "setSourceToReady": 19.506,
+            "targetActivationTotal": 62.047,
+            "SourceIdentityAndHash": 2.38,
+            "RawNavigationCache": 0.011,
+            "InteractiveSourceCache": 0.006,
+            "readyToDrawing": 16.4885
+          }
+        }
+      ]
+    },
+    {
+      "key": 8,
+      "expected": "B",
+      "observed": [
+        {
+          "target": "B",
+          "delayMs": 52.245,
+          "width": 1600,
+          "height": 1067
+        }
+      ],
+      "correctFrameDelayMs": 52.245,
+      "windowHasDrawing": true,
+      "correctTargetObserved": true,
+      "nextInputSpacingMs": 127.0979,
+      "controlLookupAndInvokeMs": 48.1649,
+      "activations": [
+        {
+          "revision": 10,
+          "sourceReadyPresent": true,
+          "endPresent": true,
+          "stagesMs": {
+            "inputToActivation": 1.1898,
+            "activationToRestore": 15.2264,
+            "restoreToCommit": 2.7903,
+            "commitToSetSource": 14.36,
+            "setSourceToReady": 4.8661,
+            "targetActivationTotal": 43.55,
+            "SourceIdentityAndHash": 1.01,
+            "RawNavigationCache": 0.01,
+            "InteractiveSourceCache": 0.006,
+            "readyToDrawing": 13.8124
+          }
+        }
+      ]
+    },
+    {
+      "key": 9,
+      "expected": "A",
+      "observed": [
+        {
+          "target": "A",
+          "delayMs": 62.2021,
+          "width": 1600,
+          "height": 1075
+        }
+      ],
+      "correctFrameDelayMs": 62.2021,
+      "windowHasDrawing": true,
+      "correctTargetObserved": true,
+      "nextInputSpacingMs": 125.4887,
+      "controlLookupAndInvokeMs": 47.4471,
+      "activations": [
+        {
+          "revision": 11,
+          "sourceReadyPresent": true,
+          "endPresent": true,
+          "stagesMs": {
+            "inputToActivation": 0.6271,
+            "activationToRestore": 14.2224,
+            "restoreToCommit": 2.9879,
+            "commitToSetSource": 14.2141,
+            "setSourceToReady": 13.6086,
+            "targetActivationTotal": 51.433,
+            "SourceIdentityAndHash": 2.166,
+            "RawNavigationCache": 0.009,
+            "InteractiveSourceCache": 0.006,
+            "readyToDrawing": 16.542
+          }
+        }
+      ]
+    },
+    {
+      "key": 10,
+      "expected": "B",
+      "observed": [
+        {
+          "target": "B",
+          "delayMs": 70.9465,
+          "width": 1600,
+          "height": 1067
+        }
+      ],
+      "correctFrameDelayMs": 70.9465,
+      "windowHasDrawing": true,
+      "correctTargetObserved": true,
+      "nextInputSpacingMs": 125.5592,
+      "controlLookupAndInvokeMs": 46.8591,
+      "activations": [
+        {
+          "revision": 12,
+          "sourceReadyPresent": true,
+          "endPresent": true,
+          "stagesMs": {
+            "inputToActivation": 1.7343,
+            "activationToRestore": 24.1575,
+            "restoreToCommit": 4.3779,
+            "commitToSetSource": 19.3624,
+            "setSourceToReady": 5.1524,
+            "targetActivationTotal": 59.602,
+            "SourceIdentityAndHash": 2.864,
+            "RawNavigationCache": 0.009,
+            "InteractiveSourceCache": 0.006,
+            "readyToDrawing": 16.162
+          }
+        }
+      ]
+    },
+    {
+      "key": 11,
+      "expected": "A",
+      "observed": [
+        {
+          "target": "A",
+          "delayMs": 60.6598,
+          "width": 1600,
+          "height": 1075
+        }
+      ],
+      "correctFrameDelayMs": 60.6598,
+      "windowHasDrawing": true,
+      "correctTargetObserved": true,
+      "nextInputSpacingMs": 126.6071,
+      "controlLookupAndInvokeMs": 47.5187,
+      "activations": [
+        {
+          "revision": 13,
+          "sourceReadyPresent": true,
+          "endPresent": true,
+          "stagesMs": {
+            "inputToActivation": 0.636,
+            "activationToRestore": 14.7215,
+            "restoreToCommit": 3.0111,
+            "commitToSetSource": 23.0327,
+            "setSourceToReady": 4.708,
+            "targetActivationTotal": 51.7,
+            "SourceIdentityAndHash": 2.632,
+            "RawNavigationCache": 0.01,
+            "InteractiveSourceCache": 0.006,
+            "readyToDrawing": 14.5505
+          }
+        }
+      ]
+    },
+    {
+      "key": 12,
+      "expected": "B",
+      "observed": [
+        {
+          "target": "B",
+          "delayMs": 76.1373,
+          "width": 1600,
+          "height": 1067
+        }
+      ],
+      "correctFrameDelayMs": 76.1373,
+      "windowHasDrawing": true,
+      "correctTargetObserved": true,
+      "nextInputSpacingMs": 126.9472,
+      "controlLookupAndInvokeMs": 47.188,
+      "activations": [
+        {
+          "revision": 14,
+          "sourceReadyPresent": true,
+          "endPresent": true,
+          "stagesMs": {
+            "inputToActivation": 0.7083,
+            "activationToRestore": 21.4015,
+            "restoreToCommit": 3.4542,
+            "commitToSetSource": 20.906,
+            "setSourceToReady": 8.3291,
+            "targetActivationTotal": 63.698,
+            "SourceIdentityAndHash": 2.338,
+            "RawNavigationCache": 0.011,
+            "InteractiveSourceCache": 0.006,
+            "readyToDrawing": 21.3382
+          }
+        }
+      ]
+    },
+    {
+      "key": 13,
+      "expected": "A",
+      "observed": [
+        {
+          "target": "A",
+          "delayMs": 64.7703,
+          "width": 1600,
+          "height": 1075
+        }
+      ],
+      "correctFrameDelayMs": 64.7703,
+      "windowHasDrawing": true,
+      "correctTargetObserved": true,
+      "nextInputSpacingMs": 126.4525,
+      "controlLookupAndInvokeMs": 47.5173,
+      "activations": [
+        {
+          "revision": 15,
+          "sourceReadyPresent": true,
+          "endPresent": true,
+          "stagesMs": {
+            "inputToActivation": 1.0091,
+            "activationToRestore": 14.2033,
+            "restoreToCommit": 3.6824,
+            "commitToSetSource": 24.4604,
+            "setSourceToReady": 4.636,
+            "targetActivationTotal": 53.099,
+            "SourceIdentityAndHash": 1.862,
+            "RawNavigationCache": 0.01,
+            "InteractiveSourceCache": 0.004,
+            "readyToDrawing": 16.7791
+          }
+        }
+      ]
+    },
+    {
+      "key": 14,
+      "expected": "B",
+      "observed": [
+        {
+          "target": "B",
+          "delayMs": 56.2652,
+          "width": 1600,
+          "height": 1067
+        }
+      ],
+      "correctFrameDelayMs": 56.2652,
+      "windowHasDrawing": true,
+      "correctTargetObserved": true,
+      "nextInputSpacingMs": 125.3018,
+      "controlLookupAndInvokeMs": 46.6358,
+      "activations": [
+        {
+          "revision": 16,
+          "sourceReadyPresent": true,
+          "endPresent": true,
+          "stagesMs": {
+            "inputToActivation": 0.7959,
+            "activationToRestore": 13.4132,
+            "restoreToCommit": 2.9283,
+            "commitToSetSource": 14.0208,
+            "setSourceToReady": 4.6617,
+            "targetActivationTotal": 40.913,
+            "SourceIdentityAndHash": 1.726,
+            "RawNavigationCache": 0.009,
+            "InteractiveSourceCache": 0.005,
+            "readyToDrawing": 20.4453
+          }
+        }
+      ]
+    },
+    {
+      "key": 15,
+      "expected": "A",
+      "observed": [
+        {
+          "target": "A",
+          "delayMs": 73.9238,
+          "width": 1600,
+          "height": 1075
+        }
+      ],
+      "correctFrameDelayMs": 73.9238,
+      "windowHasDrawing": true,
+      "correctTargetObserved": true,
+      "nextInputSpacingMs": 266.3937,
+      "controlLookupAndInvokeMs": 47.6416,
+      "activations": [
+        {
+          "revision": 17,
+          "sourceReadyPresent": true,
+          "endPresent": true,
+          "stagesMs": {
+            "inputToActivation": 1.1742,
+            "activationToRestore": 14.8967,
+            "restoreToCommit": 19.3401,
+            "commitToSetSource": 14.9603,
+            "setSourceToReady": 4.9997,
+            "targetActivationTotal": 60.521,
+            "SourceIdentityAndHash": 2.229,
+            "RawNavigationCache": 0.009,
+            "InteractiveSourceCache": 0.005,
+            "readyToDrawing": 18.5528
+          }
+        }
+      ]
+    },
+    {
+      "key": 16,
+      "expected": "B",
+      "observed": [
+        {
+          "target": "B",
+          "delayMs": 56.0501,
+          "width": 1600,
+          "height": 1067
+        }
+      ],
+      "correctFrameDelayMs": 56.0501,
+      "windowHasDrawing": true,
+      "correctTargetObserved": true,
+      "nextInputSpacingMs": 125.1228,
+      "controlLookupAndInvokeMs": 46.6633,
+      "activations": [
+        {
+          "revision": 18,
+          "sourceReadyPresent": true,
+          "endPresent": true,
+          "stagesMs": {
+            "inputToActivation": 0.6593,
+            "activationToRestore": 14.0913,
+            "restoreToCommit": 2.9053,
+            "commitToSetSource": 14.175,
+            "setSourceToReady": 4.5942,
+            "targetActivationTotal": 41.649,
+            "SourceIdentityAndHash": 2.235,
+            "RawNavigationCache": 0.011,
+            "InteractiveSourceCache": 0.005,
+            "readyToDrawing": 19.625
+          }
+        }
+      ]
+    },
+    {
+      "key": 17,
+      "expected": "A",
+      "observed": [
+        {
+          "target": "A",
+          "delayMs": 61.5961,
+          "width": 1600,
+          "height": 1075
+        }
+      ],
+      "correctFrameDelayMs": 61.5961,
+      "windowHasDrawing": true,
+      "correctTargetObserved": true,
+      "nextInputSpacingMs": 124.9112,
+      "controlLookupAndInvokeMs": 47.5655,
+      "activations": [
+        {
+          "revision": 19,
+          "sourceReadyPresent": true,
+          "endPresent": true,
+          "stagesMs": {
+            "inputToActivation": 1.0456,
+            "activationToRestore": 13.6986,
+            "restoreToCommit": 12.0379,
+            "commitToSetSource": 14.2449,
+            "setSourceToReady": 4.5234,
+            "targetActivationTotal": 50.45,
+            "SourceIdentityAndHash": 2.049,
+            "RawNavigationCache": 0.009,
+            "InteractiveSourceCache": 0.004,
+            "readyToDrawing": 16.0457
+          }
+        }
+      ]
+    },
+    {
+      "key": 18,
+      "expected": "B",
+      "observed": [
+        {
+          "target": "B",
+          "delayMs": 87.1908,
+          "width": 1600,
+          "height": 1067
+        }
+      ],
+      "correctFrameDelayMs": 87.1908,
+      "windowHasDrawing": true,
+      "correctTargetObserved": true,
+      "nextInputSpacingMs": 125.1312,
+      "controlLookupAndInvokeMs": 47.4721,
+      "activations": [
+        {
+          "revision": 20,
+          "sourceReadyPresent": true,
+          "endPresent": true,
+          "stagesMs": {
+            "inputToActivation": 0.6811,
+            "activationToRestore": 22.7636,
+            "restoreToCommit": 4.0122,
+            "commitToSetSource": 25.5225,
+            "setSourceToReady": 8.2812,
+            "targetActivationTotal": 71.503,
+            "SourceIdentityAndHash": 2.998,
+            "RawNavigationCache": 0.012,
+            "InteractiveSourceCache": 0.005,
+            "readyToDrawing": 25.9302
+          }
+        }
+      ]
+    },
+    {
+      "key": 19,
+      "expected": "A",
+      "observed": [
+        {
+          "target": "A",
+          "delayMs": 71.4932,
+          "width": 1600,
+          "height": 1075
+        }
+      ],
+      "correctFrameDelayMs": 71.4932,
+      "windowHasDrawing": true,
+      "correctTargetObserved": true,
+      "nextInputSpacingMs": 123.7861,
+      "controlLookupAndInvokeMs": 46.3945,
+      "activations": [
+        {
+          "revision": 21,
+          "sourceReadyPresent": true,
+          "endPresent": true,
+          "stagesMs": {
+            "inputToActivation": 1.3568,
+            "activationToRestore": 31.7397,
+            "restoreToCommit": 2.7308,
+            "commitToSetSource": 14.5297,
+            "setSourceToReady": 4.8126,
+            "targetActivationTotal": 59.859,
+            "SourceIdentityAndHash": 16.638,
+            "RawNavigationCache": 0.014,
+            "InteractiveSourceCache": 0.005,
+            "readyToDrawing": 16.3236
+          }
+        }
+      ]
+    },
+    {
+      "key": 20,
+      "expected": "B",
+      "observed": [
+        {
+          "target": "B",
+          "delayMs": 55.108,
+          "width": 1600,
+          "height": 1067
+        }
+      ],
+      "correctFrameDelayMs": 55.108,
+      "windowHasDrawing": true,
+      "correctTargetObserved": true,
+      "nextInputSpacingMs": 122.9692,
+      "controlLookupAndInvokeMs": 45.4721,
+      "activations": [
+        {
+          "revision": 22,
+          "sourceReadyPresent": true,
+          "endPresent": true,
+          "stagesMs": {
+            "inputToActivation": 0.5749,
+            "activationToRestore": 13.9461,
+            "restoreToCommit": 3.7168,
+            "commitToSetSource": 15.8906,
+            "setSourceToReady": 4.9734,
+            "targetActivationTotal": 44.732,
+            "SourceIdentityAndHash": 2.339,
+            "RawNavigationCache": 0.009,
+            "InteractiveSourceCache": 0.004,
+            "readyToDrawing": 16.0062
+          }
+        }
+      ]
+    },
+    {
+      "key": 21,
+      "expected": "A",
+      "observed": [
+        {
+          "target": "A",
+          "delayMs": 66.1126,
+          "width": 1600,
+          "height": 1075
+        }
+      ],
+      "correctFrameDelayMs": 66.1126,
+      "windowHasDrawing": true,
+      "correctTargetObserved": true,
+      "nextInputSpacingMs": 126.4292,
+      "controlLookupAndInvokeMs": 47.5941,
+      "activations": [
+        {
+          "revision": 23,
+          "sourceReadyPresent": true,
+          "endPresent": true,
+          "stagesMs": {
+            "inputToActivation": 0.9579,
+            "activationToRestore": 24.1171,
+            "restoreToCommit": 2.5771,
+            "commitToSetSource": 14.5194,
+            "setSourceToReady": 4.6555,
+            "targetActivationTotal": 52.029,
+            "SourceIdentityAndHash": 1.92,
+            "RawNavigationCache": 0.009,
+            "InteractiveSourceCache": 0.004,
+            "readyToDrawing": 19.2856
+          }
+        }
+      ]
+    },
+    {
+      "key": 22,
+      "expected": "B",
+      "observed": [
+        {
+          "target": "B",
+          "delayMs": 55.0094,
+          "width": 1600,
+          "height": 1067
+        }
+      ],
+      "correctFrameDelayMs": 55.0094,
+      "windowHasDrawing": true,
+      "correctTargetObserved": true,
+      "nextInputSpacingMs": 125.4994,
+      "controlLookupAndInvokeMs": 46.683,
+      "activations": [
+        {
+          "revision": 24,
+          "sourceReadyPresent": true,
+          "endPresent": true,
+          "stagesMs": {
+            "inputToActivation": 0.9387,
+            "activationToRestore": 13.0217,
+            "restoreToCommit": 2.7227,
+            "commitToSetSource": 13.7269,
+            "setSourceToReady": 5.0126,
+            "targetActivationTotal": 40.818,
+            "SourceIdentityAndHash": 1.705,
+            "RawNavigationCache": 0.009,
+            "InteractiveSourceCache": 0.004,
+            "readyToDrawing": 19.5868
+          }
+        }
+      ]
+    },
+    {
+      "key": 23,
+      "expected": "A",
+      "observed": [
+        {
+          "target": "A",
+          "delayMs": 95.4388,
+          "width": 1600,
+          "height": 1075
+        }
+      ],
+      "correctFrameDelayMs": 95.4388,
+      "windowHasDrawing": true,
+      "correctTargetObserved": true,
+      "nextInputSpacingMs": 125.5393,
+      "controlLookupAndInvokeMs": 46.8951,
+      "activations": [
+        {
+          "revision": 25,
+          "sourceReadyPresent": true,
+          "endPresent": true,
+          "stagesMs": {
+            "inputToActivation": 1.1851,
+            "activationToRestore": 34.2727,
+            "restoreToCommit": 3.8802,
+            "commitToSetSource": 25.6577,
+            "setSourceToReady": 8.2983,
+            "targetActivationTotal": 82.972,
+            "SourceIdentityAndHash": 2.739,
+            "RawNavigationCache": 0.013,
+            "InteractiveSourceCache": 0.005,
+            "readyToDrawing": 22.1448
+          }
+        }
+      ]
+    },
+    {
+      "key": 24,
+      "expected": "B",
+      "observed": [
+        {
+          "target": "B",
+          "delayMs": 54.9805,
+          "width": 1600,
+          "height": 1067
+        }
+      ],
+      "correctFrameDelayMs": 54.9805,
+      "windowHasDrawing": true,
+      "correctTargetObserved": true,
+      "nextInputSpacingMs": 125.7766,
+      "controlLookupAndInvokeMs": 47.1058,
+      "activations": [
+        {
+          "revision": 26,
+          "sourceReadyPresent": true,
+          "endPresent": true,
+          "stagesMs": {
+            "inputToActivation": 1.5777,
+            "activationToRestore": 15.9215,
+            "restoreToCommit": 2.5916,
+            "commitToSetSource": 13.9515,
+            "setSourceToReady": 4.562,
+            "targetActivationTotal": 43.084,
+            "SourceIdentityAndHash": 1.85,
+            "RawNavigationCache": 0.007,
+            "InteractiveSourceCache": 0.005,
+            "readyToDrawing": 16.3762
+          }
+        }
+      ]
+    },
+    {
+      "key": 25,
+      "expected": "A",
+      "observed": [
+        {
+          "target": "A",
+          "delayMs": 59.0196,
+          "width": 1600,
+          "height": 1075
+        }
+      ],
+      "correctFrameDelayMs": 59.0196,
+      "windowHasDrawing": true,
+      "correctTargetObserved": true,
+      "nextInputSpacingMs": 125.9007,
+      "controlLookupAndInvokeMs": 47.4695,
+      "activations": [
+        {
+          "revision": 27,
+          "sourceReadyPresent": true,
+          "endPresent": true,
+          "stagesMs": {
+            "inputToActivation": 0.6369,
+            "activationToRestore": 21.942,
+            "restoreToCommit": 2.4586,
+            "commitToSetSource": 14.0676,
+            "setSourceToReady": 4.4362,
+            "targetActivationTotal": 48.809,
+            "SourceIdentityAndHash": 1.93,
+            "RawNavigationCache": 0.009,
+            "InteractiveSourceCache": 0.004,
+            "readyToDrawing": 15.4783
+          }
+        }
+      ]
+    },
+    {
+      "key": 26,
+      "expected": "B",
+      "observed": [
+        {
+          "target": "B",
+          "delayMs": 83.3361,
+          "width": 1600,
+          "height": 1067
+        }
+      ],
+      "correctFrameDelayMs": 83.3361,
+      "windowHasDrawing": true,
+      "correctTargetObserved": true,
+      "nextInputSpacingMs": 125.3176,
+      "controlLookupAndInvokeMs": 47.1368,
+      "activations": [
+        {
+          "revision": 28,
+          "sourceReadyPresent": true,
+          "endPresent": true,
+          "stagesMs": {
+            "inputToActivation": 0.6514,
+            "activationToRestore": 22.7853,
+            "restoreToCommit": 3.9873,
+            "commitToSetSource": 25.8817,
+            "setSourceToReady": 8.2773,
+            "targetActivationTotal": 71.732,
+            "SourceIdentityAndHash": 2.875,
+            "RawNavigationCache": 0.011,
+            "InteractiveSourceCache": 0.005,
+            "readyToDrawing": 21.7531
+          }
+        }
+      ]
+    },
+    {
+      "key": 27,
+      "expected": "A",
+      "observed": [
+        {
+          "target": "A",
+          "delayMs": 50.9429,
+          "width": 1600,
+          "height": 1075
+        }
+      ],
+      "correctFrameDelayMs": 50.9429,
+      "windowHasDrawing": true,
+      "correctTargetObserved": true,
+      "nextInputSpacingMs": 122.6997,
+      "controlLookupAndInvokeMs": 47.7244,
+      "activations": [
+        {
+          "revision": 29,
+          "sourceReadyPresent": true,
+          "endPresent": true,
+          "stagesMs": {
+            "inputToActivation": 0.8436,
+            "activationToRestore": 13.1305,
+            "restoreToCommit": 2.525,
+            "commitToSetSource": 13.6987,
+            "setSourceToReady": 4.6459,
+            "targetActivationTotal": 39.91,
+            "SourceIdentityAndHash": 1.552,
+            "RawNavigationCache": 0.009,
+            "InteractiveSourceCache": 0.003,
+            "readyToDrawing": 16.0992
+          }
+        }
+      ]
+    },
+    {
+      "key": 28,
+      "expected": "B",
+      "observed": [
+        {
+          "target": "B",
+          "delayMs": 56.9838,
+          "width": 1600,
+          "height": 1067
+        }
+      ],
+      "correctFrameDelayMs": 56.9838,
+      "windowHasDrawing": true,
+      "correctTargetObserved": true,
+      "nextInputSpacingMs": 125.1857,
+      "controlLookupAndInvokeMs": 46.4049,
+      "activations": [
+        {
+          "revision": 30,
+          "sourceReadyPresent": true,
+          "endPresent": true,
+          "stagesMs": {
+            "inputToActivation": 1.7207,
+            "activationToRestore": 13.1661,
+            "restoreToCommit": 2.8613,
+            "commitToSetSource": 15.1149,
+            "setSourceToReady": 5.1073,
+            "targetActivationTotal": 42.37,
+            "SourceIdentityAndHash": 1.948,
+            "RawNavigationCache": 0.015,
+            "InteractiveSourceCache": 0.005,
+            "readyToDrawing": 19.0135
+          }
+        }
+      ]
+    },
+    {
+      "key": 29,
+      "expected": "A",
+      "observed": [
+        {
+          "target": "A",
+          "delayMs": 53.704,
+          "width": 1600,
+          "height": 1075
+        }
+      ],
+      "correctFrameDelayMs": 53.704,
+      "windowHasDrawing": true,
+      "correctTargetObserved": true,
+      "nextInputSpacingMs": 125.1983,
+      "controlLookupAndInvokeMs": 46.3951,
+      "activations": [
+        {
+          "revision": 31,
+          "sourceReadyPresent": true,
+          "endPresent": true,
+          "stagesMs": {
+            "inputToActivation": 1.1748,
+            "activationToRestore": 13.3322,
+            "restoreToCommit": 2.5302,
+            "commitToSetSource": 13.6034,
+            "setSourceToReady": 7.352,
+            "targetActivationTotal": 42.693,
+            "SourceIdentityAndHash": 1.583,
+            "RawNavigationCache": 0.01,
+            "InteractiveSourceCache": 0.007,
+            "readyToDrawing": 15.7114
+          }
+        }
+      ]
+    },
+    {
+      "key": 30,
+      "expected": "B",
+      "observed": [
+        {
+          "target": "B",
+          "delayMs": 70.3951,
+          "width": 1600,
+          "height": 1067
+        }
+      ],
+      "correctFrameDelayMs": 70.3951,
+      "windowHasDrawing": true,
+      "correctTargetObserved": true,
+      "nextInputSpacingMs": 125.7831,
+      "controlLookupAndInvokeMs": 47.2899,
+      "activations": [
+        {
+          "revision": 32,
+          "sourceReadyPresent": true,
+          "endPresent": true,
+          "stagesMs": {
+            "inputToActivation": 0.6819,
+            "activationToRestore": 12.4406,
+            "restoreToCommit": 2.5093,
+            "commitToSetSource": 15.3316,
+            "setSourceToReady": 4.9021,
+            "targetActivationTotal": 41.444,
+            "SourceIdentityAndHash": 1.499,
+            "RawNavigationCache": 0.008,
+            "InteractiveSourceCache": 0.003,
+            "readyToDrawing": 34.5296
+          }
+        }
+      ]
+    },
+    {
+      "key": 31,
+      "expected": "A",
+      "observed": [
+        {
+          "target": "A",
+          "delayMs": 62.2082,
+          "width": 1600,
+          "height": 1075
+        }
+      ],
+      "correctFrameDelayMs": 62.2082,
+      "windowHasDrawing": true,
+      "correctTargetObserved": true,
+      "nextInputSpacingMs": 124.5957,
+      "controlLookupAndInvokeMs": 46.5651,
+      "activations": [
+        {
+          "revision": 33,
+          "sourceReadyPresent": true,
+          "endPresent": true,
+          "stagesMs": {
+            "inputToActivation": 0.687,
+            "activationToRestore": 13.6246,
+            "restoreToCommit": 3.875,
+            "commitToSetSource": 23.0725,
+            "setSourceToReady": 4.786,
+            "targetActivationTotal": 51.612,
+            "SourceIdentityAndHash": 1.911,
+            "RawNavigationCache": 0.008,
+            "InteractiveSourceCache": 0.005,
+            "readyToDrawing": 16.1631
+          }
+        }
+      ]
+    },
+    {
+      "key": 32,
+      "expected": "B",
+      "observed": [
+        {
+          "target": "B",
+          "delayMs": 60.2079,
+          "width": 1600,
+          "height": 1067
+        }
+      ],
+      "correctFrameDelayMs": 60.2079,
+      "windowHasDrawing": true,
+      "correctTargetObserved": true,
+      "nextInputSpacingMs": null,
+      "controlLookupAndInvokeMs": 46.5468,
+      "activations": [
+        {
+          "revision": 34,
+          "sourceReadyPresent": true,
+          "endPresent": true,
+          "stagesMs": {
+            "inputToActivation": 0.9146,
+            "activationToRestore": 13.8932,
+            "restoreToCommit": 2.8714,
+            "commitToSetSource": 13.7941,
+            "setSourceToReady": 4.9583,
+            "targetActivationTotal": 41.29,
+            "SourceIdentityAndHash": 2.225,
+            "RawNavigationCache": 0.009,
+            "InteractiveSourceCache": 0.005,
+            "readyToDrawing": 23.7763
+          }
+        }
+      ]
+    }
+  ],
+  "windowsWithCorrectFrame": 32,
+  "emptyWindows": [],
+  "wrongTargetObservations": 0,
+  "inputToCorrectDrawing": {
+    "n": 32,
+    "p50": 62.52395,
+    "p95": 87.1908,
+    "maximum": 95.4388
+  },
+  "inputSpacing": {
+    "n": 31,
+    "p50": 125.4994,
+    "p95": 127.0979,
+    "maximum": 266.3937
+  },
+  "stageStatistics": {
+    "inputToActivation": {
+      "n": 32,
+      "p50": 0.92665,
+      "p95": 1.7343,
+      "maximum": 4.4637
+    },
+    "activationToRestore": {
+      "n": 32,
+      "p50": 15.06155,
+      "p95": 31.7397,
+      "maximum": 34.2727
+    },
+    "restoreToCommit": {
+      "n": 32,
+      "p50": 3.0161499999999997,
+      "p95": 12.0379,
+      "maximum": 19.3401
+    },
+    "commitToSetSource": {
+      "n": 32,
+      "p50": 15.22325,
+      "p95": 25.6577,
+      "maximum": 25.8817
+    },
+    "setSourceToReady": {
+      "n": 32,
+      "p50": 5.00615,
+      "p95": 13.6086,
+      "maximum": 19.506
+    },
+    "targetActivationTotal": {
+      "n": 32,
+      "p50": 51.656000000000006,
+      "p95": 71.732,
+      "maximum": 82.972
+    },
+    "SourceIdentityAndHash": {
+      "n": 32,
+      "p50": 2.072,
+      "p95": 2.998,
+      "maximum": 16.638
+    },
+    "RawNavigationCache": {
+      "n": 32,
+      "p50": 0.0095,
+      "p95": 0.016,
+      "maximum": 0.099
+    },
+    "InteractiveSourceCache": {
+      "n": 32,
+      "p50": 0.005,
+      "p95": 4.368,
+      "maximum": 4.401
+    },
+    "readyToDrawing": {
+      "n": 32,
+      "p50": 18.371450000000003,
+      "p95": 25.9302,
+      "maximum": 34.5296
+    }
+  },
+  "unmeasured": [
+    "UI input handler",
+    "disk-cache-only",
+    "decode-only",
+    "color-only",
+    "BitmapSource-only",
+    "Dispatcher-submit-only",
+    "render-thread/display-scanout",
+    "why an unobserved frame was missed"
+  ],
+  "reportSHA256": "6e8a26353f5d7f8fb9b2a5abb1eebe3f2e3149b8df87d44598e6162657dffeca",
+  "traceSHA256": "053fa75f1c586afcee6990d0d3fac18254ddb9aedc3e7994cb28fb21e21811d1",
+  "sourceLogs": {
+    "arrows.json": "57996fdceda9ec75999127506944f4bb2c861b490bda31260b3c10d134deeee3",
+    "drawing.jsonl": "9123128a9d00792c19dfb03825b998d88973e72c0c99090e86aec1311c4344cf",
+    "arrows-launch.json": "c7832dffd248cc43ea36d152c271ee1c8e6bf3b63cb2823485b293ed49af0e08"
+  }
+}

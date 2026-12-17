@@ -1,0 +1,22 @@
+{
+  "sourceCommit": "8fafd35fb30dfe5308191f86897126ca7fabc0f7",
+  "status": "PASS_SEGMENTED_COMPONENT_REPLAY",
+  "packageManifestSha256": "55b64c6eefea806cc3f0c0a1fb536f30d85b7ad31082cf6c73c7505e3dd5c06c",
+  "binarySha256": {
+    "KitaoPhotoSelector.exe": "9b002a69a3d2f74083bce5a4989000afa805be546e910d875f1009ceca300be2",
+    "KitaoPhotoSelector.dll": "2ce16b67d7c2aae8fcd0f82f824689629a4b65441d4c1f3d114ca0e2471526d4",
+    "RAWSelectionAssistant.Core.dll": "96d572d807c4672c426eac5b812626488e6c13fa54b9cef4b4e59c7369a776fa",
+    "PixelTart.Modules.AssetLibrary.dll": "dc644ddcf4eeda1a71fe5fafc2033c634cf796ff33ac94e61ff9c985843f3182"
+  },
+  "serviceSha256": "35b5156aef43d09bce474ad9adef1281d436ffac66b2ece500f36339ddc209fd",
+  "runtimeOfficialModuleCount": 13,
+  "isolatedTestAssemblySha256": "046d8edb35b501f52e1ec01fe7c346f4933204d9fae83cacdab73da6e7fab897",
+  "receiptSha256": {
+    "summary.json": "7103db9bea3f9b408267f973005302de52ed6c7c0b9adcf4a6a931e5ffa0d748",
+    "capture/phase1.json": "d44caa2c064bce50335a0585893173aa157267c4b8a82ad8119d317ef9cd20c7",
+    "capture/phase2.json": "4d07a04b2c075f3969c7ca09aae9385eabf4f893f3611d38b0ea96931f56b274",
+    "customer/run.trx": "b54b01d72a55b140f61bfe55c35616c2c00a757a798a9b69dfaf2cdca1ff26d1",
+    "studio/run.trx": "ff6297cb38d6677120ae90d5c72a249893a7658f66237ba0f3cb06d40d3483d5"
+  },
+  "scope": "Production components in isolated test hosts, watcher replay/local HTTP. No native full-menu, camera/phone, full-size RAW or performance claim"
+}

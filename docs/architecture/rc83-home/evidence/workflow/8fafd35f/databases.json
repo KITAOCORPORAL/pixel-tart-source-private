@@ -1,0 +1,33 @@
+{
+  "sourceCommit": "8fafd35fb30dfe5308191f86897126ca7fabc0f7",
+  "project": "6ab1b543-0c10-476b-8b0a-8b44b12099c6",
+  "library": "f96fe344-3295-4bcb-8ae4-15d8fb28ea89",
+  "readOnly": true,
+  "capture": {
+    "checkedDatabases": 2,
+    "integrity": "ok",
+    "foreignKeyViolations": 0,
+    "unchanged": true,
+    "sessions": 2,
+    "pairedRows": 8,
+    "readyReceipts": 104,
+    "roles": {
+      "TetherCapture": 102
+    },
+    "verifiedCompressionOperations": 0
+  },
+  "studio": {
+    "checkedDatabases": 2,
+    "integrity": "ok",
+    "foreignKeyViolations": 0,
+    "unchanged": true,
+    "sessions": 2,
+    "pairedRows": 8,
+    "readyReceipts": 104,
+    "roles": {
+      "TetherCapture": 102,
+      "StudioExport": 40
+    },
+    "verifiedCompressionOperations": 20
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "sourceCommit": "a8032e1b0702ef40461ba08baf98c246e2dad93a",
+  "rows": [
+    {
+      "tool": "exposure",
+      "pid": 9416,
+      "window": "first-to-last 150ms sampler observation of the original drag process; includes startup, tool setup, idle/snapshots, gestures, save, normal close; excludes independent reopen process",
+      "firstProcessAgeSec": 0.1,
+      "lastProcessAgeSec": 27.644,
+      "sampleCount": 184,
+      "wallSeconds": 27.543999999999997,
+      "cpuDeltaSeconds": 37.9687,
+      "averageLogicalCores": 1.3784744408945688,
+      "oneCorePercent": 137.84744408945687,
+      "machine28LogicalPercent": 4.923123003194889,
+      "intervalAverageLogicalCores": {
+        "n": 183,
+        "p50": 1.0350993377483568,
+        "p95": 3.228666666666604,
+        "maximum": 14.59006622516554
+      },
+      "intervalMachine28Percent": {
+        "n": 183,
+        "p50": 3.6967833491012745,
+        "p95": 11.530952380952158,
+        "maximum": 52.107379375591215
+      },
+      "logicalProcessors": 28,
+      "uncertainty": "CPU cumulative rounded to 0.0001s, age rounded to 0.001s; ~150ms samples cannot assign CPU to a 20-80ms frame or UI thread; no per-gesture wall/QPC anchor in CPU file. Different P/E cores are not equal throughput."
+    },
+    {
+      "tool": "temperature",
+      "pid": 27356,
+      "window": "first-to-last 150ms sampler observation of the original drag process; includes startup, tool setup, idle/snapshots, gestures, save, normal close; excludes independent reopen process",
+      "firstProcessAgeSec": 0.037,
+      "lastProcessAgeSec": 33.452,
+      "sampleCount": 223,
+      "wallSeconds": 33.415,
+      "cpuDeltaSeconds": 38.5782,
+      "averageLogicalCores": 1.1545174322908873,
+      "oneCorePercent": 115.45174322908873,
+      "machine28LogicalPercent": 4.123276543896026,
+      "intervalAverageLogicalCores": {
+        "n": 222,
+        "p50": 0.9373333333333367,
+        "p95": 2.3801324503311343,
+        "maximum": 13.228666666666676
+      },
+      "intervalMachine28Percent": {
+        "n": 222,
+        "p50": 3.3476190476190597,
+        "p95": 8.500473036896908,
+        "maximum": 47.24523809523813
+      },
+      "logicalProcessors": 28,
+      "uncertainty": "CPU cumulative rounded to 0.0001s, age rounded to 0.001s; ~150ms samples cannot assign CPU to a 20-80ms frame or UI thread; no per-gesture wall/QPC anchor in CPU file. Different P/E cores are not equal throughput."
+    },
+    {
+      "tool": "highlights",
+      "pid": 36240,
+      "window": "first-to-last 150ms sampler observation of the original drag process; includes startup, tool setup, idle/snapshots, gestures, save, normal close; excludes independent reopen process",
+      "firstProcessAgeSec": 0.052,
+      "lastProcessAgeSec": 30.003,
+      "sampleCount": 200,
+      "wallSeconds": 29.951,
+      "cpuDeltaSeconds": 37.8593,
+      "averageLogicalCores": 1.2640412674034256,
+      "oneCorePercent": 126.40412674034256,
+      "machine28LogicalPercent": 4.514433097869377,
+      "intervalAverageLogicalCores": {
+        "n": 199,
+        "p50": 1.0344370860927057,
+        "p95": 2.6900662251655554,
+        "maximum": 14.383443708609269
+      },
+      "intervalMachine28Percent": {
+        "n": 199,
+        "p50": 3.694418164616806,
+        "p95": 9.60737937559127,
+        "maximum": 51.369441816461666
+      },
+      "logicalProcessors": 28,
+      "uncertainty": "CPU cumulative rounded to 0.0001s, age rounded to 0.001s; ~150ms samples cannot assign CPU to a 20-80ms frame or UI thread; no per-gesture wall/QPC anchor in CPU file. Different P/E cores are not equal throughput."
+    },
+    {
+      "tool": "shadows",
+      "pid": 25972,
+      "window": "first-to-last 150ms sampler observation of the original drag process; includes startup, tool setup, idle/snapshots, gestures, save, normal close; excludes independent reopen process",
+      "firstProcessAgeSec": 0.052,
+      "lastProcessAgeSec": 30.003,
+      "sampleCount": 200,
+      "wallSeconds": 29.951,
+      "cpuDeltaSeconds": 38.6406,
+      "averageLogicalCores": 1.2901272077726953,
+      "oneCorePercent": 129.01272077726952,
+      "machine28LogicalPercent": 4.607597170616769,
+      "intervalAverageLogicalCores": {
+        "n": 199,
+        "p50": 1.0344370860927057,
+        "p95": 3.1039735099337316,
+        "maximum": 15.00397350993379
+      },
+      "intervalMachine28Percent": {
+        "n": 199,
+        "p50": 3.694418164616806,
+        "p95": 11.085619678334755,
+        "maximum": 53.585619678334965
+      },
+      "logicalProcessors": 28,
+      "uncertainty": "CPU cumulative rounded to 0.0001s, age rounded to 0.001s; ~150ms samples cannot assign CPU to a 20-80ms frame or UI thread; no per-gesture wall/QPC anchor in CPU file. Different P/E cores are not equal throughput."
+    }
+  ],
+  "formula": "delta process(user+system) CPU seconds / delta sampled wall seconds; divide by 28 for machine-normalized percentage; no GPU or other-process CPU included"
+}

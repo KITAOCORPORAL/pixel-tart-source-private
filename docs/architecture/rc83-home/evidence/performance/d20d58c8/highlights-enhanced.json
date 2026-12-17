@@ -1,0 +1,108 @@
+{
+  "processId": 45464,
+  "version": "2.3.0+d20d58c8d16d68dcc73e5caed7ecd3c3a3a49517",
+  "recipeDigestScope": "Editor: frozen stack/look/film/MatchEngine after RC82 refinement; early diagnostic commits were stack-only. IndependentRaw: full definition. Read matching source before comparing pipelines.",
+  "clock": "posted input to ContextIdle retained Drawing; enhanced full hash adds measured observer work",
+  "sourceSha256": {
+    "drawing.jsonl": "0f47bbde7a0919eaa8c44be2276ebadf67c6dba10ed961167492661ea08fc0e2",
+    "input.jsonl": "1c85587ec95271c0c90b1da72d4fe052183d7d68e36c021f117150972357c882"
+  },
+  "gestures": [
+    {
+      "gesture": 0,
+      "heldMs": 711.916,
+      "valueEvents": 14,
+      "drawObjectsHeld": 12,
+      "legacyConsecutiveProbeChanges": 1,
+      "legacyDistinctProbeVectors": 1,
+      "fullHashDraws": 12,
+      "fullDistinctHashes": 12,
+      "evidenceDraws": 12,
+      "publicationOrderRegression": 0,
+      "supersededAtPublication": 0,
+      "publicationToObservedDrawMs": {
+        "n": 12,
+        "p50": 5.7524999999999995,
+        "p95": 36.6481,
+        "maximum": 36.6481
+      },
+      "renderToPublicationMs": {
+        "n": 12,
+        "p50": 19.1961,
+        "p95": 37.0265,
+        "maximum": 37.0265
+      },
+      "observerProbeReadMs": {
+        "n": 12,
+        "p50": 0.7383500000000001,
+        "p95": 0.9871,
+        "maximum": 0.9871
+      },
+      "limits": "InputRevision older than latest during serial drag is bounded coalescing, not proof of wrong-frame overwrite. No display scanout or missing-frame total."
+    },
+    {
+      "gesture": 1,
+      "heldMs": 689.1095,
+      "valueEvents": 13,
+      "drawObjectsHeld": 11,
+      "legacyConsecutiveProbeChanges": 1,
+      "legacyDistinctProbeVectors": 1,
+      "fullHashDraws": 11,
+      "fullDistinctHashes": 11,
+      "evidenceDraws": 11,
+      "publicationOrderRegression": 0,
+      "supersededAtPublication": 0,
+      "publicationToObservedDrawMs": {
+        "n": 11,
+        "p50": 6.1186,
+        "p95": 36.2898,
+        "maximum": 36.2898
+      },
+      "renderToPublicationMs": {
+        "n": 11,
+        "p50": 17.0722,
+        "p95": 28.6531,
+        "maximum": 28.6531
+      },
+      "observerProbeReadMs": {
+        "n": 11,
+        "p50": 0.7746,
+        "p95": 0.8653,
+        "maximum": 0.8653
+      },
+      "limits": "InputRevision older than latest during serial drag is bounded coalescing, not proof of wrong-frame overwrite. No display scanout or missing-frame total."
+    },
+    {
+      "gesture": 2,
+      "heldMs": 696.313,
+      "valueEvents": 14,
+      "drawObjectsHeld": 10,
+      "legacyConsecutiveProbeChanges": 1,
+      "legacyDistinctProbeVectors": 1,
+      "fullHashDraws": 10,
+      "fullDistinctHashes": 10,
+      "evidenceDraws": 10,
+      "publicationOrderRegression": 0,
+      "supersededAtPublication": 1,
+      "publicationToObservedDrawMs": {
+        "n": 10,
+        "p50": 10.1684,
+        "p95": 189.0432,
+        "maximum": 189.0432
+      },
+      "renderToPublicationMs": {
+        "n": 10,
+        "p50": 18.4328,
+        "p95": 42.7405,
+        "maximum": 42.7405
+      },
+      "observerProbeReadMs": {
+        "n": 10,
+        "p50": 0.7888,
+        "p95": 1.0607,
+        "maximum": 1.0607
+      },
+      "limits": "InputRevision older than latest during serial drag is bounded coalescing, not proof of wrong-frame overwrite. No display scanout or missing-frame total."
+    }
+  ]
+}

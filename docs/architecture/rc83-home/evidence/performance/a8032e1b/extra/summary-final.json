@@ -1,0 +1,51 @@
+{
+  "status": "PASS_FINAL_COMPONENT_MEASUREMENTS",
+  "sourceCommit": "a8032e1b0702ef40461ba08baf98c246e2dad93a",
+  "nonExclusive": true,
+  "selectedPan": "pan04",
+  "selectedCurve": "curve02",
+  "pan": {
+    "samples": 8,
+    "logicalZoom": 0.6666666666666666,
+    "dpiScale": 1.5,
+    "physicalPixelScale": 1.0,
+    "allTileP50Ms": 127.7896,
+    "allTileP95Ms": 403.7315,
+    "firstOffscreenP50Ms": 142.0329,
+    "firstOffscreenP95Ms": 195.096,
+    "cacheColdMs": 20.6009,
+    "cacheWarmMs": 0.0278,
+    "cacheSameBitmap": true,
+    "cancelMs": 0.1498,
+    "cancelStage": "Immediately after RequestR54NodeDetail within its 100ms debounce, not proof of mid-native cancellation",
+    "recipeUnchanged": true,
+    "finalUnchanged": true,
+    "guard": {
+      "limitBytes": 2147483648,
+      "samples": 745,
+      "stopped": false,
+      "reason": null,
+      "exitCode": 0,
+      "seconds": 9.10999999998603,
+      "privatePeakBytes": 964698112,
+      "workingSetPeakBytes": 1014681600,
+      "observedOwnedProcesses": 5,
+      "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+    }
+  },
+  "curve": {
+    "samples": 6,
+    "firstBoundOffscreenP50Ms": 96.6565,
+    "firstBoundOffscreenP95Ms": 188.0715,
+    "fineCompleteMinMs": 1042.0073,
+    "fineCompleteMaxMs": 1202.96,
+    "sourceUnchanged": true,
+    "processingVersion": 8
+  },
+  "sourceSha256": "5F1F9B5B7899D983042CA038E7718B4EF6BB9D0F54CE05C15B66BF86316C02DD",
+  "sourceWidth": 4608,
+  "sourceHeight": 3072,
+  "runtimeModulesMatchPackage": true,
+  "scope": "Actual product methods and WPF offscreen rendering in separate test host. Physical 100% measured at logical zoom 1/dpi. No physical-key/pointer drag/screen present FPS/ordinary EXE/GPU claim.",
+  "earlierResults": "pan02/pan03 are logical100 physical150 at DPI1.5; retained separately and excluded. curve01 was publication-proximity, curve02 adds same-reference bound image and changed actual viewport pixels."
+}

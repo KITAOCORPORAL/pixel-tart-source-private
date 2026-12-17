@@ -1,0 +1,68 @@
+{
+  "sourceCommit": "a8032e1b0702ef40461ba08baf98c246e2dad93a",
+  "status": "PASS",
+  "scope": "Only listed files are shareable; split coverage is not a successful unfiltered WPF run; original interruption preserved.",
+  "privacyScan": "PASS: no absolute drive/UNC paths, URL/email, machine name or credential patterns in listed outputs",
+  "files": [
+    {
+      "file": "candidate.tsv",
+      "sha256": "f22384f2178bcd5891a60d5611c81bf7a07aafd895464dd5e5b086403a0e4312",
+      "rows": 4291
+    },
+    {
+      "file": "failed.tsv",
+      "sha256": "2478a0045742aa78fe5ccfb6c7fbba8f7215517a7318d0dd03aef9f17827f056",
+      "rows": 57
+    },
+    {
+      "file": "first-to-split03-changes.tsv",
+      "sha256": "a3ece495190001179275a24a469543eab66fa7b76986be25f369696d57d6599b",
+      "rows": 38
+    },
+    {
+      "file": "first-to-split03-new-failures.tsv",
+      "sha256": "5514e3ad71919fefce4cb98c621ef7cc28f20cb8d7bc9214981ba0a4624e7562",
+      "rows": 5
+    },
+    {
+      "file": "first-to-split03.tsv",
+      "sha256": "b863e543236ac854df5032dac4e2c7623bb2cf0e0fcd5def9b65eba57c6f2bde",
+      "rows": 4291
+    },
+    {
+      "file": "not-run.tsv",
+      "sha256": "b8e917429197cb7ff4bab1b5e6fff1c0ccb0d88196d2700a64f411ebfd8de3dc",
+      "rows": 101
+    },
+    {
+      "file": "rc82-to-split03-changes.tsv",
+      "sha256": "eaad549c8fc5efebb8fe836c710bcbc72cb800ef4047d374f40085e90ea21baa",
+      "rows": 83
+    },
+    {
+      "file": "rc82-to-split03-new-failures.tsv",
+      "sha256": "a9296b76dfa876fa864398f28200ab83b0ab327715354f1fe4abd74dbff71836",
+      "rows": 7
+    },
+    {
+      "file": "rc82-to-split03.tsv",
+      "sha256": "8154c8040c61bf312785b73fcead25637afc0cb9a739196160a9b78268c2012a",
+      "rows": 4291
+    },
+    {
+      "file": "README.md",
+      "sha256": "9625cc6d4117a10373410754bbfb0708925f7d82ebb83d27920988f824e39de1",
+      "rows": null
+    },
+    {
+      "file": "results.json",
+      "sha256": "f6220376daf10680f6e86c289a6f8211b66f6c855bb7f63d482253f96d50bc13",
+      "rows": null
+    },
+    {
+      "file": "service.tsv",
+      "sha256": "4be5e00b3318050e6b09cd85ac1764d996ddf75a832efbd58e482c92a76a5dad",
+      "rows": 4
+    }
+  ]
+}

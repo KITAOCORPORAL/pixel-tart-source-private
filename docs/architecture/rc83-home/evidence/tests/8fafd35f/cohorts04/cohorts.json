@@ -1,0 +1,99 @@
+{
+  "scope": "Historical failure cohorts only, no replacement of original suite counts; categories are evidence labels, not product root causes",
+  "baselineSourceCommit": "6b5c42c532e333beef0a3a280a065aa8d8a6ef47",
+  "cohorts": {
+    "wpf-application-process-isolation": {
+      "baselineOccurrences": 18,
+      "comparisons": {
+        "third": {
+          "sourceCommit": "a8032e1b0702ef40461ba08baf98c246e2dad93a",
+          "outcomes": {
+            "Failed": 6,
+            "Passed": 12
+          },
+          "remainingFailureCategories": {
+            "assertion-failure": 6
+          },
+          "absentOccurrences": 0,
+          "passedOccurrences": 12,
+          "rule": "A changed category is not a functional PASS; supplemental passes never replace these outcomes"
+        },
+        "fourth": {
+          "sourceCommit": "8fafd35fb30dfe5308191f86897126ca7fabc0f7",
+          "outcomes": {
+            "Failed": 6,
+            "Passed": 12
+          },
+          "remainingFailureCategories": {
+            "assertion-failure": 6
+          },
+          "absentOccurrences": 0,
+          "passedOccurrences": 12,
+          "rule": "A changed category is not a functional PASS; supplemental passes never replace these outcomes"
+        }
+      }
+    },
+    "missing-authorized-input-manifest": {
+      "baselineOccurrences": 17,
+      "comparisons": {
+        "third": {
+          "sourceCommit": "a8032e1b0702ef40461ba08baf98c246e2dad93a",
+          "outcomes": {
+            "Failed": 17
+          },
+          "remainingFailureCategories": {
+            "missing-authorized-input-manifest": 17
+          },
+          "absentOccurrences": 0,
+          "passedOccurrences": 0,
+          "rule": "A changed category is not a functional PASS; supplemental passes never replace these outcomes"
+        },
+        "fourth": {
+          "sourceCommit": "8fafd35fb30dfe5308191f86897126ca7fabc0f7",
+          "outcomes": {
+            "Failed": 17
+          },
+          "remainingFailureCategories": {
+            "missing-authorized-input-manifest": 17
+          },
+          "absentOccurrences": 0,
+          "passedOccurrences": 0,
+          "rule": "A changed category is not a functional PASS; supplemental passes never replace these outcomes"
+        }
+      }
+    },
+    "missing-explicit-isolated-root": {
+      "baselineOccurrences": 17,
+      "comparisons": {
+        "third": {
+          "sourceCommit": "a8032e1b0702ef40461ba08baf98c246e2dad93a",
+          "outcomes": {
+            "Failed": 4,
+            "Passed": 13
+          },
+          "remainingFailureCategories": {
+            "missing-explicit-isolated-root": 3,
+            "other-test-failure": 1
+          },
+          "absentOccurrences": 0,
+          "passedOccurrences": 13,
+          "rule": "A changed category is not a functional PASS; supplemental passes never replace these outcomes"
+        },
+        "fourth": {
+          "sourceCommit": "8fafd35fb30dfe5308191f86897126ca7fabc0f7",
+          "outcomes": {
+            "Failed": 4,
+            "Passed": 13
+          },
+          "remainingFailureCategories": {
+            "missing-explicit-isolated-root": 3,
+            "other-test-failure": 1
+          },
+          "absentOccurrences": 0,
+          "passedOccurrences": 13,
+          "rule": "A changed category is not a functional PASS; supplemental passes never replace these outcomes"
+        }
+      }
+    }
+  }
+}

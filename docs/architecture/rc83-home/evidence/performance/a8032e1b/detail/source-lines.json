@@ -1,0 +1,201 @@
+{
+  "sourceCommit": "a8032e1b0702ef40461ba08baf98c246e2dad93a",
+  "sources": [
+    {
+      "path": "src/RAWSelectionAssistant/ViewModels/TetherReferenceModeViewModel.cs",
+      "gitBlob": "4351430992aa0c5f9aa08a75aa4c183045ff619c",
+      "sha256GitShowBytes": "2e7a93cedcd46cce5707460b3fe0c88fd1902f564d61db560abc464a67475980",
+      "lines": [
+        {
+          "line": 1083,
+          "text": "    private Task DebouncedRenderAsync()"
+        },
+        {
+          "line": 1097,
+          "text": "        return _interactivePump is { IsCompleted: false } ? _interactivePump :"
+        },
+        {
+          "line": 1106,
+          "text": "            await Task.Yield();"
+        },
+        {
+          "line": 1120,
+          "text": "                if (_exposureDragStartRevision is not null)"
+        },
+        {
+          "line": 1131,
+          "text": "                await WaitForInteractiveEditAsync(80);"
+        },
+        {
+          "line": 1139,
+          "text": "                await WaitForInteractiveEditAsync(300);"
+        },
+        {
+          "line": 1161,
+          "text": "    private async Task RenderAsync(CancellationToken outer = default, bool interactive = false)"
+        },
+        {
+          "line": 1168,
+          "text": "        var stack = recipe.Nodes.Count > 0 ? recipe.DeepClone() : recipe;"
+        },
+        {
+          "line": 1171,
+          "text": "        var frameRecipe = PreviewEvidenceEnabled ? System.Text.Json.JsonSerializer.Serialize(new { stack, look, film, MatchEngine }) : null;"
+        },
+        {
+          "line": 1179,
+          "text": "        var cacheKey = PostProcessor is null && !IsMatchV4Beta"
+        },
+        {
+          "line": 1188,
+          "text": "                    Modified = string.IsNullOrWhiteSpace(reference.SourcePath) ? 0 : File.GetLastWriteTimeUtc(reference.SourcePath).Ticks"
+        },
+        {
+          "line": 1204,
+          "text": "        State = interactive ? ProcessingState.RenderingPreview : ProcessingState.RenderingHighQuality;"
+        },
+        {
+          "line": 1229,
+          "text": "                image = await Task.Run(() =>"
+        },
+        {
+          "line": 1232,
+          "text": "                    var result = pipeline.Render(input, look, stack, token: renderToken, film: film);"
+        },
+        {
+          "line": 1235,
+          "text": "                    return RawDisplayBitmapAdapter.ToBitmap(result.Pixels);"
+        },
+        {
+          "line": 1262,
+          "text": "            RecordPreviewPublication(image, stack, revision, frameInputRevision, asset, interactive, frameStarted, false, serializedRecipe: frameRecipe);"
+        },
+        {
+          "line": 1263,
+          "text": "            MatchedImage = image; PublishBrushRefinedFrame(brushInput, image, renderToken);"
+        }
+      ]
+    },
+    {
+      "path": "src/RAWSelectionAssistant/ViewModels/TetherReferenceModeViewModel.Tools.cs",
+      "gitBlob": "86be706618294a1dfd395c97ce0504fcad8b751e",
+      "sha256GitShowBytes": "2967fcb45a2a3b38e0dfb12adf1bfbe685d28d36c6abad50f3f3e3d3b8b959a2",
+      "lines": [
+        {
+          "line": 26,
+          "text": "    public void SetToolParameter(ColorStudioToolParameter parameter, double value)"
+        },
+        {
+          "line": 34,
+          "text": "        var changed = node with { WideToolVersion=LinearDocumentEditing?(node.WideToolVersion>0?node.WideToolVersion:parameter.Key==\"exposure\"?0:2):node.WideToolVersion, NumericParameters = new Dictionary<string, double>(node.NumericParameters) { [parameter.Key] = value } };"
+        },
+        {
+          "line": 36,
+          "text": "        else if(LinearDocumentEditing){if(!LinearWideToolsV1.Supported(changed)){StatusText=\"此线性工作域暂不支持此项，原调整保留。\";return;}new LinearWideToolsV1.Prepared(changed);}else ColorStudioToolProcessor.Validate(changed);"
+        },
+        {
+          "line": 38,
+          "text": "        ChangeStack(nodes => nodes.Any(n => n.Id == node.Id)"
+        },
+        {
+          "line": 41,
+          "text": "        SelectedAdjustmentNode = AdjustmentStack.Nodes.FirstOrDefault(n => n.Id == node.Id);"
+        }
+      ]
+    },
+    {
+      "path": "src/RAWSelectionAssistant/ViewModels/ReferenceColorWorkspaceViewModel.LayerThumbnails.cs",
+      "gitBlob": "9553acec3f636dd53846901ca637655c138d6087",
+      "sha256GitShowBytes": "2dd5f6388b894c89db4057b37e12e4b7f374b6cffce9d457ffb48e0956b75107",
+      "lines": [
+        {
+          "line": 27,
+          "text": " private void QueueLayerThumbnails()"
+        },
+        {
+          "line": 32,
+          "text": "  LayerThumbnailFailure=null;var snapshot=new ThumbnailSnapshot(target.Id,target.ActiveEditVersionId,Editor.SourceImage,target.LinearRawMaster,target.RawDefinition,Editor.AdjustmentStack.Nodes.Count==0?Editor.AdjustmentStack:Editor.AdjustmentStack.DeepClone(),Editor.SelectedLook,++thumbnailRevision);"
+        },
+        {
+          "line": 33,
+          "text": "  layerThumbnailQueue??=new(async(s,token)=>{"
+        },
+        {
+          "line": 35,
+          "text": "   using var timing=StudioPreviewDiagnostics.Measure(\"NodeThumbnails\");return await Task.Run(()=>BuildLayerThumbnails(s,token),token);"
+        },
+        {
+          "line": 37,
+          "text": "  layerThumbnailQueue.Submit(snapshot);"
+        },
+        {
+          "line": 42,
+          "text": "  using var linearProxy=s.Master is {} doc && s.Definition?.ColorState?.Version==2 ? DocumentWorkingRendererV2.ProxyMaster(doc,192,token):null;"
+        },
+        {
+          "line": 54,
+          "text": "  foreach(var node in StudioGraphRouting.Nodes(s.Stack).Take(64)){token.ThrowIfCancellationRequested();inputs[node.Id]=s.Stack.Graph?.Version==2&&s.Stack.Graph.Edges.FirstOrDefault(e=>e.To==node.Id&&e.Input==(node.Type==ColorStudioNodeType.GraphMix?\"base\":\"rgb\")) is{} incoming?outputs.GetValueOrDefault(incoming.From,basis):prefix.Count==0?basis:outputs[prefix[^1].Id];prefix.Add(node);var stack=s.Stack.Graph?.Version==2?s.Stack with{Graph=s.Stack.Graph with{Edges=s.Stack.Graph.Edges.Where(e=>e.To!=StudioNodeGraph.Output).Append(new(node.Id,\"rgb\",StudioNodeGraph.Output,\"rgb\")).ToArray()}}:s.Stack with{Version=2,Nodes=prefix.ToArray(),Graph=null};"
+        },
+        {
+          "line": 55,
+          "text": "   if(s.Master is{} rm&&s.Definition is{} rd){using var basePixels=BitmapPixels(basis);using var result=rd.ColorState?.Version==2?DocumentWorkingRendererV2.Preview(rm with{Image=linearProxy!},rd with{LocalEdits=new(stack,rd.IsRenderedInput?2:1)},192,token):ProfessionalRawLocalRenderer.Fast(rm,rd with{LocalEdits=new(stack,rd.IsRenderedInput?2:1)},basePixels,token);outputs[node.Id]=RawDisplayBitmapAdapter.ToBitmap(result.ToVisualRgb24(token));}"
+        }
+      ]
+    },
+    {
+      "path": "src/RAWSelectionAssistant/ViewModels/ReferenceColorWorkspaceViewModel.Analysis.cs",
+      "gitBlob": "c67809a597f8d796f8ef9fbe7e25b45e2563b6d4",
+      "sha256GitShowBytes": "070705a8eefdf678ed87b51f04e9c8f2f0857862ea92835004856c159ae7232c",
+      "lines": [
+        {
+          "line": 38,
+          "text": "    private void SchedulePreviewAnalysis()"
+        },
+        {
+          "line": 40,
+          "text": "        _analysisCancellation?.Cancel();"
+        },
+        {
+          "line": 42,
+          "text": "        PreviewHistogram = null; ColorSpaceModel = null; _colorSpaceSourceBuffer = null; _analysisColors = [];"
+        },
+        {
+          "line": 48,
+          "text": "    public async Task RefreshPreviewAnalysisAsync(CancellationToken token = default, BitmapSource? inspectedImage = null)"
+        },
+        {
+          "line": 50,
+          "text": "        using var measurement=StudioPreviewDiagnostics.Measure(\"VisibleAnalysis\");"
+        },
+        {
+          "line": 59,
+          "text": "            await Task.Delay(IsLoading ? 300 : 120, cancellation.Token);"
+        },
+        {
+          "line": 68,
+          "text": "                entry = await Task.Run(() =>"
+        },
+        {
+          "line": 78,
+          "text": "            if (_disposed || cancellation.IsCancellationRequested || revision != Volatile.Read(ref _colorSpaceRevision)) return;"
+        }
+      ]
+    },
+    {
+      "path": "src/RAWSelectionAssistant/ViewModels/TetherReferenceModeViewModel.FrameDiagnostics.cs",
+      "gitBlob": "14b386dc4c40e7f5b90047a03d38029a972bd4f0",
+      "sha256GitShowBytes": "8b827fdc0b459ab35b700bf908578db92c43b0f000bcf1da4012ce936fd50240",
+      "lines": [
+        {
+          "line": 14,
+          "text": "    // Weak keys do not retain retired frames and normal editing never hashes a recipe."
+        },
+        {
+          "line": 27,
+          "text": "    private void RecordPreviewPublication(BitmapSource image, object stack,"
+        }
+      ]
+    }
+  ],
+  "scope": "Read-only git show of frozen product commit, independent of working-tree changes; candidate recommendations are not implemented."
+}

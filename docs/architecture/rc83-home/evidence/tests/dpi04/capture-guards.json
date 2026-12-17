@@ -1,0 +1,49 @@
+{
+  "sourceCommit": "8fafd35fb30dfe5308191f86897126ca7fabc0f7",
+  "receipt": {
+    "sourceCommit": "8fafd35fb30dfe5308191f86897126ca7fabc0f7",
+    "testExit": 0,
+    "manifestSHA256": "F1B7611EEFF43FE6C29CE7FF0825F6F504B191CF3165BC2D6BD226D62EB1E7B6",
+    "uiExeSHA256": "64835DEB5F115EA581A92388331EA29CF4E6C4264952254E2D403C8C1112116D",
+    "uiCoreSHA256": "FB0CA7533F8A80FD505E33CE98D3E652F21578AB172F85DD788007689A7EA543",
+    "physicalDpiManuallyTested": false
+  },
+  "guards": {
+    "guard.json": {
+      "limitBytes": 2147483648,
+      "samples": 39719,
+      "stopped": false,
+      "reason": null,
+      "exitCode": 0,
+      "seconds": 1193.3440000000119,
+      "privatePeakBytes": 469012480,
+      "workingSetPeakBytes": 442892288,
+      "observedOwnedProcesses": 107,
+      "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+    },
+    "tests-guard.json": {
+      "limitBytes": 2147483648,
+      "samples": 199,
+      "stopped": false,
+      "reason": null,
+      "exitCode": 0,
+      "seconds": 4.155999999988126,
+      "privatePeakBytes": 123977728,
+      "workingSetPeakBytes": 204853248,
+      "observedOwnedProcesses": 6,
+      "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+    },
+    "guard175.json": {
+      "limitBytes": 2147483648,
+      "samples": 4226,
+      "stopped": false,
+      "reason": null,
+      "exitCode": 0,
+      "seconds": 123.45299999997951,
+      "privatePeakBytes": 406253568,
+      "workingSetPeakBytes": 415469568,
+      "observedOwnedProcesses": 9,
+      "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+    }
+  }
+}

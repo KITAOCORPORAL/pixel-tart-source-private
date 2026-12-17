@@ -1,0 +1,99 @@
+{
+  "sourceCommit": "8fafd35fb30dfe5308191f86897126ca7fabc0f7",
+  "status": "PASS_TWO_ORIGINAL_METHODS",
+  "originalFailuresUnchanged": true,
+  "inputs": [
+    {
+      "camera": "Sony A330",
+      "sha256": "e5737fc8debb5ddea8d557de050565f3516635e093d246450ea2b3d1a27947a3"
+    },
+    {
+      "camera": "Sony A550",
+      "sha256": "5f1f9b5b7899d983042ca038e7718b4ef6bb9d0f54ce05c15b66bf86316c02dd"
+    }
+  ],
+  "inputScope": "Exactly two authorized Sony RAW copies; not A7M4/A7S3/Fuji/100-natural-source claim",
+  "methods": [
+    {
+      "method": "AuthorizedNaturalInteractionSaveAndReopenFixture",
+      "outcome": "Passed",
+      "trxDuration": "00:00:03.2743624",
+      "trxSha256": "085fe34582b7c1edf5afd5ac7b56a239817d707c79cdb8d7907ff1f536629946",
+      "runSha256": "f754835da36cbce8aa60097f7c2d19edeb8ce095a9de950ee2f18cd0a980ae6b",
+      "testAssemblySha256": "547b102245f0809416236aa67ca36991d173cfedededbc38a28d2df13f04c213",
+      "guard": {
+        "limitBytes": 2147483648,
+        "samples": 269,
+        "stopped": false,
+        "reason": null,
+        "exitCode": 0,
+        "seconds": 4.219000000011874,
+        "privatePeakBytes": 381984768,
+        "workingSetPeakBytes": 456540160,
+        "observedOwnedProcesses": 4,
+        "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+      }
+    },
+    {
+      "method": "IndependentNaturalProjectReopen",
+      "outcome": "Passed",
+      "trxDuration": "00:00:02.9341381",
+      "trxSha256": "9ddb7e164aa498c494449fe4dd418d1b7fdd485838b04684ff6639591ff0a925",
+      "runSha256": "90fd6ab7aa388d9fa160e8a2a2a4184827365b89b9315f78d04ed5338302f6d2",
+      "testAssemblySha256": "547b102245f0809416236aa67ca36991d173cfedededbc38a28d2df13f04c213",
+      "guard": {
+        "limitBytes": 2147483648,
+        "samples": 241,
+        "stopped": false,
+        "reason": null,
+        "exitCode": 0,
+        "seconds": 3.797000000020489,
+        "privatePeakBytes": 873521152,
+        "workingSetPeakBytes": 852033536,
+        "observedOwnedProcesses": 4,
+        "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+      }
+    }
+  ],
+  "savedViewingTable": {
+    "version": 2,
+    "items": 2,
+    "sourceHashes": [
+      "5f1f9b5b7899d983042ca038e7718b4ef6bb9d0f54ce05c15b66bf86316c02dd",
+      "e5737fc8debb5ddea8d557de050565f3516635e093d246450ea2b3d1a27947a3"
+    ],
+    "placements": [
+      {
+        "x": 250,
+        "y": 20,
+        "scale": 1,
+        "rotation": 0,
+        "z": 0
+      },
+      {
+        "x": 300,
+        "y": 210,
+        "scale": 1.3,
+        "rotation": 90,
+        "z": 1
+      }
+    ],
+    "serializedExpectedSha256": "f13fe71f9d1922c38d85730355284547a07a51cfdadee70cd2cfc0be0395edb0",
+    "projectSha256": "32715fd363f2d78b0c3df858099a7305ac092d6e398885c9087cce87bb42ea75",
+    "recipeHashes": [
+      "e7a53f29b14ace52dbe2bf7d73a690c99a811b5601c63ba6b2c6bdc12dd79b2a",
+      "ee2198d219b20179176957f8343606c929f88e461fc42e2ceebdf89d14cbeff5"
+    ]
+  },
+  "originalAssertionsPassed": [
+    "two rendered viewing frames",
+    "loupe coordinate mapping tolerance 1e-7",
+    "placement keeps recipe hash",
+    "two selected variants comparison",
+    "slideshow pause",
+    "undo rotation=0 then redo",
+    "save/reload exact serialized viewing table",
+    "independent process PID differs and reopens two frames"
+  ],
+  "scope": "Original WPF table methods with service/test gestures; not native mouse, physical DPI or per-gesture performance measurements; times are whole test/guard windows"
+}

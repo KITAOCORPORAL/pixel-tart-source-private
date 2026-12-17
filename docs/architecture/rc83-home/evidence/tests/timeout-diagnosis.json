@@ -1,0 +1,116 @@
+{
+  "sourceCommit": "a8032e1b0702ef40461ba08baf98c246e2dad93a",
+  "testFile": "tests/RAWSelectionAssistant.Tests/RawBatchTaskRecoveryClosureTests.cs",
+  "originalSha256": "aa9848b9255541b2aca1bfe708b55444e3ca11e492054fc142fd377646108a8e",
+  "candidateSha256": "5e6abb0df85bbcf986ef0cd00da0cf9ced117ceb9d83cc48aaf0303e9048cb29",
+  "candidateNotAppliedOrCompiled": true,
+  "originalAssertionAndTimeoutLinesIdentical": true,
+  "trxSha256": "7ef38c98c6fc88dc5da306adca4cd3cb309798484d887f084de9ba36243ca023",
+  "results": [
+    {
+      "test": "BatchTerminalPersistenceFailure_KeepsCheckpointAndInterruptedRecoveryUsesBatchHandler",
+      "outcome": "Passed",
+      "duration": "00:00:17.1744734",
+      "startUtc": "2026-12-17T17:47:14.275750+00:00",
+      "endUtc": "2026-12-17T17:47:31.450256+00:00",
+      "overlappingTestIntervals": 410,
+      "note": "Interval overlap includes test wait time, does not measure active CPU work"
+    },
+    {
+      "test": "RawCancel_PersistsCommittedItemAndRetryDoesNotDuplicateOutput",
+      "outcome": "Failed",
+      "duration": "00:00:14.6967978",
+      "startUtc": "2026-12-17T17:47:13.925046+00:00",
+      "endUtc": "2026-12-17T17:47:28.621885+00:00",
+      "overlappingTestIntervals": 389,
+      "note": "Interval overlap includes test wait time, does not measure active CPU work"
+    },
+    {
+      "test": "BatchCancel_PersistsCommittedItemAndRetryDoesNotDuplicateOutput",
+      "outcome": "Failed",
+      "duration": "00:00:14.5813861",
+      "startUtc": "2026-12-17T17:47:13.925693+00:00",
+      "endUtc": "2026-12-17T17:47:28.507101+00:00",
+      "overlappingTestIntervals": 387,
+      "note": "Interval overlap includes test wait time, does not measure active CPU work"
+    },
+    {
+      "test": "RawTerminalPersistenceFailure_KeepsCheckpointAndInterruptedRecoveryUsesRawHandler",
+      "outcome": "Passed",
+      "duration": "00:00:17.5928752",
+      "startUtc": "2026-12-17T17:47:14.066192+00:00",
+      "endUtc": "2026-12-17T17:47:31.659103+00:00",
+      "overlappingTestIntervals": 412,
+      "note": "Interval overlap includes test wait time, does not measure active CPU work"
+    }
+  ],
+  "ownedTestResidualDatabases": [
+    {
+      "case": "BatchCancel",
+      "task": {
+        "type": "BatchCompression",
+        "state": "Completed",
+        "progress": 100.0,
+        "createdAt": "2026-12-17T17:47:16.8075665+00:00",
+        "startedAt": "2026-12-17T17:47:17.2721155+00:00",
+        "completedAt": "2026-12-17T17:47:30.9615732+00:00",
+        "lastUpdatedAt": "2026-12-17T17:47:30.9615736+00:00",
+        "retryCount": 1,
+        "summary": "{\"Total\":2,\"Succeeded\":2,\"Failed\":0,\"Skipped\":0,\"Cancelled\":0,\"WaitingForAttention\":0,\"BytesProcessed\":0,\"BytesWritten\":8,\"IsPartial\":false}"
+      },
+      "steps": [
+        {
+          "sequence": 1,
+          "name": "BatchCompression.ItemCommitted",
+          "state": "Completed",
+          "startedAt": "2026-12-17T17:47:18.1425951+00:00",
+          "completedAt": "2026-12-17T17:47:18.1425951+00:00"
+        },
+        {
+          "sequence": 2,
+          "name": "BatchCompression.ItemCommitted",
+          "state": "Completed",
+          "startedAt": "2026-12-17T17:47:20.8016453+00:00",
+          "completedAt": "2026-12-17T17:47:20.8016453+00:00"
+        }
+      ],
+      "readMode": "read-only immutable=1; original directory not written; no WAL present in file listing",
+      "otherFilesRemaining": [
+        "data/pixel-tart.db"
+      ]
+    },
+    {
+      "case": "RawCancel",
+      "task": {
+        "type": "RawToJpeg",
+        "state": "Running",
+        "progress": 50.0,
+        "createdAt": "2026-12-17T17:47:17.2973806+00:00",
+        "startedAt": "2026-12-17T17:47:18.0941992+00:00",
+        "completedAt": null,
+        "lastUpdatedAt": "2026-12-17T17:47:29.4092031+00:00",
+        "retryCount": 0,
+        "summary": "{\"Total\":2,\"Succeeded\":1,\"Failed\":0,\"Skipped\":0,\"Cancelled\":0,\"WaitingForAttention\":0,\"BytesProcessed\":0,\"BytesWritten\":4,\"IsPartial\":false}"
+      },
+      "steps": [
+        {
+          "sequence": 1,
+          "name": "RawToJpeg.ItemCommitted",
+          "state": "Completed",
+          "startedAt": "2026-12-17T17:47:20.5985313+00:00",
+          "completedAt": "2026-12-17T17:47:20.5985313+00:00"
+        }
+      ],
+      "readMode": "read-only immutable=1; original directory not written; no WAL present in file listing",
+      "otherFilesRemaining": [
+        "data/pixel-tart.db"
+      ]
+    }
+  ],
+  "limits": [
+    "Source and post-run persisted DB identify phase evidence but not a live stack trace.",
+    "Raw first gate is inferred from retry0/Running and post-failure first-item progress; not a direct instrumented wait marker.",
+    "Concurrency count is interval overlap, not CPU utilization or proof of scheduler root cause.",
+    "No product data, user directory, tests or candidate execution."
+  ]
+}

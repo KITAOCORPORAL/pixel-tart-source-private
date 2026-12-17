@@ -1,0 +1,67 @@
+{
+  "sourceCommit": "8fafd35fb30dfe5308191f86897126ca7fabc0f7",
+  "status": "PASS_COMPONENT_BUSINESS",
+  "scope": "Independent fresh synthetic project/booking/finance SQLite study using official Core; not native UI/menu, same Flow04 project, history page or licensing acceptance",
+  "history": {
+    "visibleRows": 2,
+    "storedProjects": 3,
+    "duplicateNamesIsolated": true,
+    "orderedDuplicateInputsPreserved": true,
+    "archivedExcluded": true,
+    "distinctProcessReopen": true
+  },
+  "finance": {
+    "storedRows": 7,
+    "mainProjectRows": 6,
+    "mainCnyRows": 5,
+    "incomeMinor": 10000,
+    "expenseMinor": 3000,
+    "netCashFlowMinor": 7000,
+    "receivableMinor": 5000,
+    "payableMinor": 2000,
+    "expectedProfitMinor": 10000,
+    "currencySeparated": true,
+    "noAttachments": true,
+    "csvCreateNewProtected": true,
+    "csvRows": 5,
+    "csvSha256": "7199732df797ec25a98c7281668cd1247a63e7c3076a2b1bb200d46641a8ac67"
+  },
+  "database": {
+    "integrity": "ok",
+    "foreignKeyViolations": 0,
+    "mode": "ro/query_only",
+    "unchanged": true,
+    "sha256": "956948cffcd69feb29c94910ddcd4a16fae2e9370cb16dda0f1ec96b0a0a9c2a"
+  },
+  "guards": {
+    "seed": {
+      "limitBytes": 2147483648,
+      "samples": 14,
+      "stopped": false,
+      "reason": null,
+      "exitCode": 0,
+      "seconds": 0.875,
+      "privatePeakBytes": 18178048,
+      "workingSetPeakBytes": 59785216,
+      "observedOwnedProcesses": 1,
+      "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+    },
+    "reopen": {
+      "limitBytes": 2147483648,
+      "samples": 7,
+      "stopped": false,
+      "reason": null,
+      "exitCode": 0,
+      "seconds": 0.4370000000053551,
+      "privatePeakBytes": 14114816,
+      "workingSetPeakBytes": 55144448,
+      "observedOwnedProcesses": 1,
+      "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+    }
+  },
+  "officialCoreSha256": "96d572d807c4672c426eac5b812626488e6c13fa54b9cef4b4e59c7369a776fa",
+  "noNetwork": true,
+  "noRealCustomer": true,
+  "noSend": true,
+  "rawEvidenceUploaded": false
+}

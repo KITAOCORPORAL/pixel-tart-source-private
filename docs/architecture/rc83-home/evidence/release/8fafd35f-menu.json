@@ -1,0 +1,34 @@
+{
+  "unchangedRaw": true,
+  "hook": false,
+  "distinctProcess": true,
+  "matchedPixels": true,
+  "executableSha256": "9b002a69a3d2f74083bce5a4989000afa805be546e910d875f1009ceca300be2",
+  "releaseId": "RC83-8fafd35f-candidate04",
+  "realMenus": true,
+  "hash1": "358E99E1444D9AAED3E0CEC389A8944F4DB9560EE9AD906A7FD41077DAE41593",
+  "hash2": "358E99E1444D9AAED3E0CEC389A8944F4DB9560EE9AD906A7FD41077DAE41593",
+  "sourceCommit": "8fafd35fb30dfe5308191f86897126ca7fabc0f7",
+  "startupArguments": "--workflow-project and --studio-resume on isolated copied project",
+  "packageManifestSha256": "55B64C6EEFEA806CC3F0C0A1FB536F30D85B7AD31082CF6C73C7505E3DD5C06C",
+  "correctTargetsAndVersions": true,
+  "exports": [
+    {
+      "ExitCode": 0,
+      "stop": false,
+      "samples": 623,
+      "peakPrivateBytes": 838205440,
+      "osPeakWorkingSetBytes": 820854784
+    },
+    {
+      "ExitCode": 0,
+      "stop": false,
+      "samples": 570,
+      "peakPrivateBytes": 853041152,
+      "osPeakWorkingSetBytes": 806031360
+    }
+  ],
+  "width": 3880,
+  "height": 2608,
+  "iccBytes": 3144
+}

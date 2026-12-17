@@ -1,0 +1,127 @@
+{
+  "sourceCommit": "5c4faaf05c45f1c485b3e7cbcdd4ec9c1d1f57f5",
+  "baseline": "d20d58c8d16d68dcc73e5caed7ecd3c3a3a49517",
+  "arrowsBefore": [
+    "FAIL 23/32 correct input windows",
+    "FAIL 29/32 correct input windows"
+  ],
+  "arrowsAfter": [
+    "PASS 32/32",
+    "PASS 32/32"
+  ],
+  "tools": [
+    {
+      "tool": "exposure",
+      "priorFirstMs": {
+        "n": 6,
+        "p50": 39.0319,
+        "p95": 66.114,
+        "maximum": 66.114
+      },
+      "currentFirstMs": {
+        "n": 6,
+        "p50": 33.6058,
+        "p95": 37.9669,
+        "maximum": 37.9669
+      },
+      "priorReleaseToFinalMs": {
+        "n": 6,
+        "p50": 82.65925,
+        "p95": 110.8299,
+        "maximum": 110.8299
+      },
+      "currentReleaseToFinalMs": {
+        "n": 6,
+        "p50": 74.86625000000001,
+        "p95": 94.7525,
+        "maximum": 94.7525
+      },
+      "currentEvidenceGroup": "original-standard"
+    },
+    {
+      "tool": "temperature",
+      "priorFirstMs": {
+        "n": 3,
+        "p50": 68.6334,
+        "p95": 129.8706,
+        "maximum": 129.8706
+      },
+      "currentFirstMs": {
+        "n": 3,
+        "p50": 114.3468,
+        "p95": 115.6285,
+        "maximum": 115.6285
+      },
+      "priorReleaseToFinalMs": {
+        "n": 3,
+        "p50": 158.8762,
+        "p95": 265.6587,
+        "maximum": 265.6587
+      },
+      "currentReleaseToFinalMs": {
+        "n": 3,
+        "p50": 158.28,
+        "p95": 159.17,
+        "maximum": 159.17
+      },
+      "currentEvidenceGroup": "separate-whole-group-supplement"
+    },
+    {
+      "tool": "highlights",
+      "priorFirstMs": {
+        "n": 3,
+        "p50": 33.8352,
+        "p95": 107.2431,
+        "maximum": 107.2431
+      },
+      "currentFirstMs": {
+        "n": 3,
+        "p50": 57.1272,
+        "p95": 94.0948,
+        "maximum": 94.0948
+      },
+      "priorReleaseToFinalMs": {
+        "n": 3,
+        "p50": 80.0168,
+        "p95": 110.135,
+        "maximum": 110.135
+      },
+      "currentReleaseToFinalMs": {
+        "n": 3,
+        "p50": 78.9396,
+        "p95": 79.1949,
+        "maximum": 79.1949
+      },
+      "currentEvidenceGroup": "separate-whole-group-supplement"
+    },
+    {
+      "tool": "shadows",
+      "priorFirstMs": {
+        "n": 3,
+        "p50": 40.5228,
+        "p95": 87.3027,
+        "maximum": 87.3027
+      },
+      "currentFirstMs": {
+        "n": 3,
+        "p50": 70.6823,
+        "p95": 102.5827,
+        "maximum": 102.5827
+      },
+      "priorReleaseToFinalMs": {
+        "n": 3,
+        "p50": 91.2713,
+        "p95": 93.3812,
+        "maximum": 93.3812
+      },
+      "currentReleaseToFinalMs": {
+        "n": 3,
+        "p50": 76.222,
+        "p95": 79.1782,
+        "maximum": 79.1782
+      },
+      "currentEvidenceGroup": "separate-whole-group-supplement"
+    }
+  ],
+  "limits": "Temperature/highlight/shadow current values come from separate whole-group supplements; no merged first-attempt PASS claim. Small samples and different process states do not establish universal speed ratios."
+}

@@ -1,0 +1,33 @@
+{
+  "sourceCommit": "8fafd35fb30dfe5308191f86897126ca7fabc0f7",
+  "status": "PASS bounded experiment",
+  "repoBaseSuggested": "docs/architecture/rc83-home/evidence/gpu/candidate04",
+  "files": [
+    {
+      "name": "results-redacted.json",
+      "bytes": 269059,
+      "sha256": "4c9581b10ac62c5c6334f32cf4c51b7e625cdfcf0fe14897a01e02a5570e2717"
+    },
+    {
+      "name": "REPORT.md",
+      "bytes": 5009,
+      "sha256": "cc1326b63c242255588f051e5d115b5bbcfbce05ba847c1f52446934dc25b735"
+    },
+    {
+      "name": "summary.json",
+      "bytes": 3463,
+      "sha256": "2f4bf98f65b9b5b41cffe0f48c62e0d9e67614b0554c959a9ed69e1abf34f5a3"
+    },
+    {
+      "name": "probes-binding.json",
+      "bytes": 3238,
+      "sha256": "75eb06f5ea06ec42984fbffbf4b8f3111d5e1f8ea557c12a73e301d9989f8a97"
+    },
+    {
+      "name": "original-evidence-integrity.json",
+      "bytes": 4406,
+      "sha256": "02f2e4c4c5892825ab371644c4b1156a5e5003003d8db35f1fbbcaefef35c69d"
+    }
+  ],
+  "excluded": "Authorized RAW, full image pixel buffers, GPU cache, runtime, original logs/build and full tool directories excluded"
+}

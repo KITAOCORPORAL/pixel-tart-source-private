@@ -1,0 +1,48 @@
+{
+  "sourceCommit": "8fafd35fb30dfe5308191f86897126ca7fabc0f7",
+  "status": "PASS_SANITIZED_EVIDENCE",
+  "privacyScan": "PASS",
+  "scope": "Segmented components only, not full native-menu workflow",
+  "files": [
+    {
+      "file": "attempts.json",
+      "sha256": "83f4f6aead0ab68184b90c7f55d9d36b1158766edaa404c518c68ceb5a6448a2"
+    },
+    {
+      "file": "binding.json",
+      "sha256": "759252a3075de3015ea7862367efc9a64123759bef10062d2fd3c1f887d810e3"
+    },
+    {
+      "file": "databases.json",
+      "sha256": "ff5a113e1a4b3a86ffac97e8dd32d86fd72a06c6a8ccb6be6e1d4a4fffbec460"
+    },
+    {
+      "file": "decoded.json",
+      "sha256": "fe346b2494da2650b3c5e8f0ff6936ea8e0c377240a323b3ed762c88a127f0a7"
+    },
+    {
+      "file": "guards.json",
+      "sha256": "8e04039da41bac9262fd304c2facbbc10a451b4d838962dcf62b74727171feef"
+    },
+    {
+      "file": "history-readonly.json",
+      "sha256": "d785d3469d1c980977667300544f8fe3f8b2978e5e546b044875e7ffa852c9c4"
+    },
+    {
+      "file": "lineage.json",
+      "sha256": "614e2fd6ca4249177f90c7d255fd0bd5d717f239a63593404212868226e9866d"
+    },
+    {
+      "file": "project.json",
+      "sha256": "7103db9bea3f9b408267f973005302de52ed6c7c0b9adcf4a6a931e5ffa0d748"
+    },
+    {
+      "file": "README.local.txt",
+      "sha256": "8d10df1994b14b2007ec8f422c08c2fbcecf293b8942a044393a6a6399300ade"
+    },
+    {
+      "file": "runtime-modules.json",
+      "sha256": "f54e8f343684743437c61bcfd8fd141dc8a72b03fbc5b656cdfc3c5395cb6124"
+    }
+  ]
+}

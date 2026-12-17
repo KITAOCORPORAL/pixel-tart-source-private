@@ -1,0 +1,30 @@
+{
+  "scope": "Gallery shared-load independent public files only; original image/database/logs stay local",
+  "sourceCommit": "8fafd35fb30dfe5308191f86897126ca7fabc0f7",
+  "files": [
+    {
+      "file": "binding.json",
+      "sha256": "dbec17857f4da96b93ca8ae7eb060f5c549d0fb1770d5bc99f25c370643bb4c9"
+    },
+    {
+      "file": "driver-binding.json",
+      "sha256": "2ae9c91a3e25bbe967633171bf6afb037bddd187d0805074466c786fb4716cbb"
+    },
+    {
+      "file": "summary-redacted.json",
+      "sha256": "397114d83602cddd477aa933a0a0074b88ca025deb6c10a3ed53cd7f958f9e3a"
+    },
+    {
+      "file": "shared-load-start.json",
+      "sha256": "48e0a9ffed137ed8ea59216adc48370780467110cbe123c7d67807ae51d29df3"
+    },
+    {
+      "file": "shared-load-end.json",
+      "sha256": "2dba3ec79d0df443370989edfcb98dd2fed00db751a960f4345b7bf516d732ce"
+    },
+    {
+      "file": "REPORT-SHARED.md",
+      "sha256": "9a54b3a59ac12621678e99503539b2e0147b9b61be7b019e50f3ccc08a94fe92"
+    }
+  ]
+}

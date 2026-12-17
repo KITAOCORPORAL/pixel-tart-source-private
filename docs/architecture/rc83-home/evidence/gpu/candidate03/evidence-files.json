@@ -1,0 +1,24 @@
+{
+  "sourceCommit": "a8032e1b0702ef40461ba08baf98c246e2dad93a",
+  "status": "PASS bounded experiment",
+  "repoBaseSuggested": "docs/architecture/rc83-home/evidence/gpu/candidate03",
+  "files": [
+    {
+      "name": "results-redacted.json",
+      "sha256": "10c233aabd3db1d76d78c4ae75bad4f778a4b011b331b9420522505810534f2f"
+    },
+    {
+      "name": "REPORT.md",
+      "sha256": "651dcc479e8d8a8a2780b89de2b3d4258d212ef7685d8067f81075f1761558a7"
+    },
+    {
+      "name": "summary.json",
+      "sha256": "1181d6f5cc193b5e8a876fe2e824333c40a467ef4f2f99a7203ff7bd6cc53491"
+    },
+    {
+      "name": "probes-binding.json",
+      "sha256": "660ba1e485a970180dff7c29e1e52d9ddfc73a4ffa2b346f4e613da5edb591be"
+    }
+  ],
+  "excluded": "Authorized RAW, pixel buffers, GPU cache, runtime and full tool directories excluded"
+}

@@ -1,0 +1,15 @@
+{
+  "sourceCommit": "a8032e1b0702ef40461ba08baf98c246e2dad93a",
+  "status": "FIRST_FRESH_PROJECT_PASS",
+  "attempts": [
+    {
+      "name": "candidate03-project01",
+      "status": "PASS",
+      "productChanged": false,
+      "assertionsChanged": false,
+      "reusedOldDatabase": false
+    }
+  ],
+  "priorFixture": "candidate02 project01",
+  "scope": "Same assertions; all current run outputs new; actual input is project root rather than report root"
+}

@@ -1,0 +1,19 @@
+{
+  "sourceCommit": "5c4faaf05c45f1c485b3e7cbcdd4ec9c1d1f57f5",
+  "status": "FAIL",
+  "phase": "original-standard-temperature-drag",
+  "reason": "Driver.Snapshot File.Move UnauthorizedAccessException",
+  "helperFailureNotProductRootCause": true,
+  "guard": {
+    "Id": 47316,
+    "ExitCode": -1,
+    "stop": false,
+    "samples": 468,
+    "peakPrivateBytes": 1512013824,
+    "osPeakWorkingSetBytes": 1432526848
+  },
+  "uiLogSha256": "d653af33bce592250de8a4497cc1cefa28d5cb9bc620d516862ec57f83cff5ba",
+  "driverLogSha256": "0f8bcd72014ba6d551ad7059e2c20f3351d0d07ca852f92bd8aea58546b5c98b",
+  "originalDirectoryUnchanged": true,
+  "supplementSeparate": true
+}

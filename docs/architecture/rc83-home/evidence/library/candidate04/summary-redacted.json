@@ -1,0 +1,409 @@
+{
+  "status": "PASS",
+  "sourceCommit": "8fafd35fb30dfe5308191f86897126ca7fabc0f7",
+  "scope": "Actual frozen candidate04 repository + packaged WPF page, isolated non-input desktop, original 80-step/5-stop GalleryStudy; not ordinary whole App or physical monitor",
+  "nonExclusive": true,
+  "background": "Core completion receipt gate observed; shared regression/DPI/native load may be concurrent. This runner starts no regressions and stops no other process. OS cache not cleared.",
+  "fixture": "Same owned fixture as candidate01: 100 byte contents = generated98 plus authorized A330/A5502; 1000/5000 repeat900/4900, not 1000/5000 distinct real photographs.",
+  "rows": [
+    {
+      "size": 100,
+      "status": "PASS",
+      "nonExclusive": true,
+      "import-guard.json": {
+        "limitBytes": 2147483648,
+        "samples": 19,
+        "stopped": false,
+        "reason": null,
+        "exitCode": 0,
+        "seconds": 1.2190000000118744,
+        "privatePeakBytes": 37711872,
+        "workingSetPeakBytes": 69173248,
+        "observedOwnedProcesses": 1,
+        "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+      },
+      "page-guard.json": {
+        "limitBytes": 2147483648,
+        "samples": 696,
+        "stopped": false,
+        "reason": null,
+        "exitCode": 0,
+        "seconds": 14.35999999998603,
+        "privatePeakBytes": 226107392,
+        "workingSetPeakBytes": 268468224,
+        "observedOwnedProcesses": 3,
+        "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+      },
+      "firstLayoutMs": 2110.498,
+      "firstPage": 100,
+      "remainingPagesMs": 0.2809,
+      "scrollP50Ms": 9.692499999999999,
+      "scrollP95Ms": 38.6447,
+      "peakRealized": 23,
+      "cacheMaxBytes": 26711040,
+      "cacheBudgetBytes": 67108864,
+      "pendingAtClose": 0,
+      "pendingAfterClose": 0,
+      "providerAfterCloseBytes": 0,
+      "afterClose1500msBytes": 222216192,
+      "cpuSeconds": 11,
+      "failureEvents": 0,
+      "stops": [
+        {
+          "label": "start",
+          "settledMs": 689.2247,
+          "thumbnails": 17,
+          "ready": 17,
+          "failed": 0,
+          "failedByExtension": {},
+          "other": 0,
+          "pending": 0,
+          "cachedBytes": 8766720
+        },
+        {
+          "label": "20",
+          "settledMs": 4767.2945,
+          "thumbnails": 21,
+          "ready": 21,
+          "failed": 0,
+          "failedByExtension": {},
+          "other": 0,
+          "pending": 0,
+          "cachedBytes": 19069440
+        },
+        {
+          "label": "40",
+          "settledMs": 2981.9563,
+          "thumbnails": 16,
+          "ready": 16,
+          "failed": 0,
+          "failedByExtension": {},
+          "other": 0,
+          "pending": 0,
+          "cachedBytes": 25824000
+        },
+        {
+          "label": "60",
+          "settledMs": 35.375,
+          "thumbnails": 21,
+          "ready": 21,
+          "failed": 0,
+          "failedByExtension": {},
+          "other": 0,
+          "pending": 0,
+          "cachedBytes": 26711040
+        },
+        {
+          "label": "80",
+          "settledMs": 33.2319,
+          "thumbnails": 17,
+          "ready": 17,
+          "failed": 0,
+          "failedByExtension": {},
+          "other": 0,
+          "pending": 0,
+          "cachedBytes": 26711040
+        }
+      ],
+      "sourcePathsChecked": 100,
+      "sourceSeedsUnchanged": true,
+      "sourceDatabaseUnchanged": true,
+      "importResult": {
+        "count": 100,
+        "importMs": 239.4966,
+        "duplicateMs": 35.3622,
+        "ImportedCount": 100,
+        "SkippedCount": 100,
+        "distinctIds": 100,
+        "scope": "Actual frozen packaged repository import; synthetic/authorized fixture only; no UI timing"
+      },
+      "databaseChecks": [
+        {
+          "database": "imported/library.db",
+          "integrity": [
+            [
+              "ok"
+            ]
+          ],
+          "foreignKeyErrors": 0
+        },
+        {
+          "database": "page/library.db",
+          "integrity": [
+            [
+              "ok"
+            ]
+          ],
+          "foreignKeyErrors": 0
+        }
+      ],
+      "captureSha256": "9d860f18270bfe0320ba00e9fe3dd1d574654a0a0fe57475a26010eb49cbf370"
+    },
+    {
+      "size": 1000,
+      "status": "PASS",
+      "nonExclusive": true,
+      "import-guard.json": {
+        "limitBytes": 2147483648,
+        "samples": 51,
+        "stopped": false,
+        "reason": null,
+        "exitCode": 0,
+        "seconds": 3.1570000000065193,
+        "privatePeakBytes": 49332224,
+        "workingSetPeakBytes": 86507520,
+        "observedOwnedProcesses": 1,
+        "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+      },
+      "page-guard.json": {
+        "limitBytes": 2147483648,
+        "samples": 749,
+        "stopped": false,
+        "reason": null,
+        "exitCode": 0,
+        "seconds": 15.26600000000326,
+        "privatePeakBytes": 311238656,
+        "workingSetPeakBytes": 342331392,
+        "observedOwnedProcesses": 3,
+        "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+      },
+      "firstLayoutMs": 1590.8547,
+      "firstPage": 500,
+      "remainingPagesMs": 11.9466,
+      "scrollP50Ms": 94.4873,
+      "scrollP95Ms": 165.0876,
+      "peakRealized": 22,
+      "cacheMaxBytes": 67073280,
+      "cacheBudgetBytes": 67108864,
+      "pendingAtClose": 0,
+      "pendingAfterClose": 0,
+      "providerAfterCloseBytes": 0,
+      "afterClose1500msBytes": 311238656,
+      "cpuSeconds": 20.78125,
+      "failureEvents": 0,
+      "stops": [
+        {
+          "label": "start",
+          "settledMs": 1590.8656,
+          "thumbnails": 17,
+          "ready": 17,
+          "failed": 0,
+          "failedByExtension": {},
+          "other": 0,
+          "pending": 0,
+          "cachedBytes": 8766720
+        },
+        {
+          "label": "20",
+          "settledMs": 1170.2948,
+          "thumbnails": 21,
+          "ready": 21,
+          "failed": 0,
+          "failedByExtension": {},
+          "other": 0,
+          "pending": 0,
+          "cachedBytes": 34967040
+        },
+        {
+          "label": "40",
+          "settledMs": 534.3676,
+          "thumbnails": 14,
+          "ready": 14,
+          "failed": 0,
+          "failedByExtension": {},
+          "other": 0,
+          "pending": 0,
+          "cachedBytes": 55472640
+        },
+        {
+          "label": "60",
+          "settledMs": 37.1278,
+          "thumbnails": 21,
+          "ready": 21,
+          "failed": 0,
+          "failedByExtension": {},
+          "other": 0,
+          "pending": 0,
+          "cachedBytes": 66969600
+        },
+        {
+          "label": "80",
+          "settledMs": 93.2654,
+          "thumbnails": 17,
+          "ready": 17,
+          "failed": 0,
+          "failedByExtension": {},
+          "other": 0,
+          "pending": 0,
+          "cachedBytes": 66969600
+        }
+      ],
+      "sourcePathsChecked": 1000,
+      "sourceSeedsUnchanged": true,
+      "sourceDatabaseUnchanged": true,
+      "importResult": {
+        "count": 1000,
+        "importMs": 1099.7249,
+        "duplicateMs": 330.4594,
+        "ImportedCount": 1000,
+        "SkippedCount": 1000,
+        "distinctIds": 1000,
+        "scope": "Actual frozen packaged repository import; synthetic/authorized fixture only; no UI timing"
+      },
+      "databaseChecks": [
+        {
+          "database": "imported/library.db",
+          "integrity": [
+            [
+              "ok"
+            ]
+          ],
+          "foreignKeyErrors": 0
+        },
+        {
+          "database": "page/library.db",
+          "integrity": [
+            [
+              "ok"
+            ]
+          ],
+          "foreignKeyErrors": 0
+        }
+      ],
+      "captureSha256": "aa28456605d6291a86a7c815f21cb3a4e1c9a570f211dd238333805aad9dc1c9"
+    },
+    {
+      "size": 5000,
+      "status": "PASS",
+      "nonExclusive": true,
+      "import-guard.json": {
+        "limitBytes": 2147483648,
+        "samples": 121,
+        "stopped": false,
+        "reason": null,
+        "exitCode": 0,
+        "seconds": 7.437999999994645,
+        "privatePeakBytes": 65359872,
+        "workingSetPeakBytes": 102486016,
+        "observedOwnedProcesses": 1,
+        "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+      },
+      "page-guard.json": {
+        "limitBytes": 2147483648,
+        "samples": 720,
+        "stopped": false,
+        "reason": null,
+        "exitCode": 0,
+        "seconds": 14.703000000008615,
+        "privatePeakBytes": 310276096,
+        "workingSetPeakBytes": 335585280,
+        "observedOwnedProcesses": 3,
+        "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+      },
+      "firstLayoutMs": 1530.6246,
+      "firstPage": 500,
+      "remainingPagesMs": 136.6794,
+      "scrollP50Ms": 98.93924999999999,
+      "scrollP95Ms": 188.7413,
+      "peakRealized": 22,
+      "cacheMaxBytes": 67107840,
+      "cacheBudgetBytes": 67108864,
+      "pendingAtClose": 0,
+      "pendingAfterClose": 0,
+      "providerAfterCloseBytes": 0,
+      "afterClose1500msBytes": 310276096,
+      "cpuSeconds": 23.8125,
+      "failureEvents": 0,
+      "stops": [
+        {
+          "label": "start",
+          "settledMs": 442.9563,
+          "thumbnails": 17,
+          "ready": 17,
+          "failed": 0,
+          "failedByExtension": {},
+          "other": 0,
+          "pending": 0,
+          "cachedBytes": 8766720
+        },
+        {
+          "label": "20",
+          "settledMs": 880.5775,
+          "thumbnails": 21,
+          "ready": 21,
+          "failed": 0,
+          "failedByExtension": {},
+          "other": 0,
+          "pending": 0,
+          "cachedBytes": 43054080
+        },
+        {
+          "label": "40",
+          "settledMs": 650.2206,
+          "thumbnails": 14,
+          "ready": 14,
+          "failed": 0,
+          "failedByExtension": {},
+          "other": 0,
+          "pending": 0,
+          "cachedBytes": 64853760
+        },
+        {
+          "label": "60",
+          "settledMs": 25.2664,
+          "thumbnails": 21,
+          "ready": 21,
+          "failed": 0,
+          "failedByExtension": {},
+          "other": 0,
+          "pending": 0,
+          "cachedBytes": 66938880
+        },
+        {
+          "label": "80",
+          "settledMs": 66.4443,
+          "thumbnails": 17,
+          "ready": 17,
+          "failed": 0,
+          "failedByExtension": {},
+          "other": 0,
+          "pending": 0,
+          "cachedBytes": 67008000
+        }
+      ],
+      "sourcePathsChecked": 5000,
+      "sourceSeedsUnchanged": true,
+      "sourceDatabaseUnchanged": true,
+      "importResult": {
+        "count": 5000,
+        "importMs": 4860.3683,
+        "duplicateMs": 1641.8134,
+        "ImportedCount": 5000,
+        "SkippedCount": 5000,
+        "distinctIds": 5000,
+        "scope": "Actual frozen packaged repository import; synthetic/authorized fixture only; no UI timing"
+      },
+      "databaseChecks": [
+        {
+          "database": "imported/library.db",
+          "integrity": [
+            [
+              "ok"
+            ]
+          ],
+          "foreignKeyErrors": 0
+        },
+        {
+          "database": "page/library.db",
+          "integrity": [
+            [
+              "ok"
+            ]
+          ],
+          "foreignKeyErrors": 0
+        }
+      ],
+      "captureSha256": "f5f9033a7997f26b4f6dadd052864b4759c57540f5f90ba2cb3dd129307c769f"
+    }
+  ]
+}

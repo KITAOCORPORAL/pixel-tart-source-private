@@ -1,0 +1,42 @@
+{
+  "sourceCommit": "8fafd35fb30dfe5308191f86897126ca7fabc0f7",
+  "run": {
+    "test": "selected",
+    "tag": "r3two01",
+    "filter": "FullyQualifiedName~R3CommandLineReviewTests.TwoExplicitAuthorizedPhotosExerciseCurrentProductPipeline",
+    "sourceCommit": "8fafd35fb30dfe5308191f86897126ca7fabc0f7",
+    "testAssembly": "547b102245f0809416236aa67ca36991d173cfedededbc38a28d2df13f04c213",
+    "exitCode": 0
+  },
+  "guard": {
+    "limitBytes": 2147483648,
+    "samples": 1722,
+    "stopped": false,
+    "reason": null,
+    "exitCode": 0,
+    "seconds": 21.296999999991385,
+    "privatePeakBytes": 591577088,
+    "workingSetPeakBytes": 670056448,
+    "observedOwnedProcesses": 5,
+    "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+  },
+  "testTotal": 1,
+  "passed": 1,
+  "trxSha256": "158bd942d9312b73bfea06a8a899e5baa699cfbbd21e1a3a5c8bb45e3350462a",
+  "sourceReceiptSha256": "3949d4666fb98bb4b9751eceb31912275afad36df448674152faf388f6833633",
+  "scope": "Only separately authorized 768px derivatives. Does not replace the original failing manifest-dependent test.",
+  "inputsIntact": 2,
+  "formatsPerPhoto": [
+    "PNG",
+    "TIFF",
+    "JPEG"
+  ],
+  "checksPerInput": [
+    "paperChanges",
+    "frameChanges",
+    "latestWins",
+    "developExact",
+    "variants",
+    "reopenExact"
+  ]
+}

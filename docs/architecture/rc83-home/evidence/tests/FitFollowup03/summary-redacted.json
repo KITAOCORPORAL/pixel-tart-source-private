@@ -1,0 +1,2126 @@
+{
+  "sourceCommit": "a8032e1b0702ef40461ba08baf98c246e2dad93a",
+  "officialPackageComponentsVerified": [
+    {
+      "file": "ComputeSharp.Core.dll",
+      "sha256": "4678a441386fc3d58a32756ca456db9a526ad672967d885a209523132273fd25"
+    },
+    {
+      "file": "ComputeSharp.dll",
+      "sha256": "c06fb300af75cb12e41875ca00ea176f1ca1be0b697b741f6c9606a3f2d65240"
+    },
+    {
+      "file": "DocumentFormat.OpenXml.dll",
+      "sha256": "ee2a31ff79db570e2eb98ec7513b222f2b8c6bfcb638d66c2cec8255b0bbe499"
+    },
+    {
+      "file": "DocumentFormat.OpenXml.Framework.dll",
+      "sha256": "ff3ed8318388d84fa5bbc5736df6144ecfa3165c0b95f6b45b5330f463edf7ae"
+    },
+    {
+      "file": "e_sqlite3.dll",
+      "sha256": "b7385d722c83fb52142a00477a726723745916d22a555711ee89834c1111fb2e"
+    },
+    {
+      "file": "jpeg8.dll",
+      "sha256": "3854cebc61fd5892cb60491719834922030097f7848d29cccbfca3e88d7ed1e5"
+    },
+    {
+      "file": "KitaoPhotoSelector.dll",
+      "sha256": "d377f92bdf4c07b12038a84d8a1b60c4045a84cd8c23a331c10521c20559f10c"
+    },
+    {
+      "file": "lcms2.dll",
+      "sha256": "87bf94f27f345384420383f247178f825c0101928fedd3a4887ff60e9d4a76eb"
+    },
+    {
+      "file": "MetadataExtractor.dll",
+      "sha256": "2d4d43f4f10b0655fafc3a145dbd4dcc79d81459335bb4d8a324ce2aed2f9ec8"
+    },
+    {
+      "file": "Microsoft.Data.Sqlite.dll",
+      "sha256": "1078d41c6c0f2cee48a8b706e3a54ce145705993f19f703d2b3bdf2abcc59088"
+    },
+    {
+      "file": "Microsoft.Windows.SDK.NET.dll",
+      "sha256": "0ec371d93798852e36461c8adddbeadce0f963a04752f0b64e54fe19c1c834a7"
+    },
+    {
+      "file": "PixelTart.BrowserCapture.Contracts.dll",
+      "sha256": "1a0bb8fa824074ca4913e7bf10f76919bb9890d696aeb15b2371e9c8f455b9a2"
+    },
+    {
+      "file": "PixelTart.Kernel.dll",
+      "sha256": "08597e0a09d06e59f4d59149e61ae692441eda02dcdd568c7ab81c3fb0343548"
+    },
+    {
+      "file": "PixelTart.MatchV4.Dx12.dll",
+      "sha256": "feb4d327dc5e4029da49158434b362517c5f0ca925d1e9a44cfe0909431583f3"
+    },
+    {
+      "file": "PixelTart.Modules.AssetLibrary.dll",
+      "sha256": "1efac5e2d167ec71351179e668c3f80e870346ee81e5f80394a49264dee90ac2"
+    },
+    {
+      "file": "PixelTart.Modules.OnlineSelection.dll",
+      "sha256": "5b9f0a6df7af13c6b078c5fdcce62fef97e8bb18a116e7c3dabe62a5264b2d52"
+    },
+    {
+      "file": "PixelTart.Modules.RawTool.dll",
+      "sha256": "a874e423b8ba7e90b3ee45d9773725fea44f1edf242da241c92f35e6a8e22025"
+    },
+    {
+      "file": "PixelTart.SelectionApi.Contracts.dll",
+      "sha256": "c4af63e5141c5f9419c910b1fde421442f13e7055180d19251add325dcb1da9d"
+    },
+    {
+      "file": "RAWSelectionAssistant.Core.dll",
+      "sha256": "74c0496fce5a75b769a33e3a1257c0b78d446451db32bcb6088cbe5cbccd612e"
+    },
+    {
+      "file": "raw_r.dll",
+      "sha256": "f500c0732feb21b188d5b52cea05fd824d5b3c8016eb2ca68d8312acc9f914b9"
+    },
+    {
+      "file": "Sdcb.LibRaw.dll",
+      "sha256": "6df698647c79df05e754072ed393a02315d780af7287c455d765a767df93d4a3"
+    },
+    {
+      "file": "SQLitePCLRaw.batteries_v2.dll",
+      "sha256": "815ce410c9eab531dd219318e3ba16c5e38e83d361cfbbdbb4bbca222c497b0b"
+    },
+    {
+      "file": "SQLitePCLRaw.core.dll",
+      "sha256": "af340ac9eb9195795660d7fc1114f486b6ab63998f33176e2f24c8e0acb9aa84"
+    },
+    {
+      "file": "SQLitePCLRaw.provider.e_sqlite3.dll",
+      "sha256": "eb6696e55882c3000333146b1cd4970439601e11fdedae941105ca921f615bd6"
+    },
+    {
+      "file": "WinRT.Runtime.dll",
+      "sha256": "bcf3a14e8712a90837fc5c0d8c8a24696af2bd7f74e9767597ec81ededfb23db"
+    },
+    {
+      "file": "XmpCore.dll",
+      "sha256": "e88feb22528a78b294b6cfd9390b8ce8a5b27db025ff976799df2322bde51b58"
+    },
+    {
+      "file": "zlib1.dll",
+      "sha256": "4a0bd02c2985974f90da4a7065acac1b72f21a4fe58c5391e14b3e6fe566bc12"
+    }
+  ],
+  "diagnosticSourceSha256": "733477c37a23900ee5459303d44a3cd069111dbb1871bf86b21e394cfc24de1e",
+  "detailPreviewSameAsFirstPackageSource": true,
+  "originalTestsUntouched": true,
+  "runs": [
+    {
+      "run": "run01",
+      "outcome": "Failed",
+      "guard": {
+        "limitBytes": 2147483648,
+        "samples": 161,
+        "stopped": false,
+        "reason": null,
+        "exitCode": 1,
+        "seconds": 2.5929999999934807,
+        "privatePeakBytes": 316674048,
+        "workingSetPeakBytes": 345477120,
+        "observedOwnedProcesses": 4,
+        "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+      },
+      "scope": "Diagnostic recording tool, not unchanged original assertion test",
+      "failure": "Initial JSON recorder failed for WPF Size.Empty/Rect.Empty infinity; no diagnostic JSON written; retained original TRX"
+    },
+    {
+      "run": "run02",
+      "outcome": "Passed",
+      "guard": {
+        "limitBytes": 2147483648,
+        "samples": 165,
+        "stopped": false,
+        "reason": null,
+        "exitCode": 0,
+        "seconds": 2.640999999974156,
+        "privatePeakBytes": 315375616,
+        "workingSetPeakBytes": 341950464,
+        "observedOwnedProcesses": 4,
+        "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+      },
+      "scope": "Diagnostic recording tool, not unchanged original assertion test",
+      "failure": null
+    },
+    {
+      "run": "run03",
+      "outcome": "Passed",
+      "guard": {
+        "limitBytes": 2147483648,
+        "samples": 166,
+        "stopped": false,
+        "reason": null,
+        "exitCode": 0,
+        "seconds": 2.640999999974156,
+        "privatePeakBytes": 316841984,
+        "workingSetPeakBytes": 347271168,
+        "observedOwnedProcesses": 4,
+        "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+      },
+      "scope": "Diagnostic recording tool, not unchanged original assertion test",
+      "failure": null
+    }
+  ],
+  "result": {
+    "originalFitPass": false,
+    "actualPass": true,
+    "fitReturnDetail": false,
+    "physicalFitLongestPixels": 1322,
+    "sourceSha": "F5F15E9E9AC3FACD2A1B2605EDDD57FB8888AF6B31C8D7452AD2D7A8503CFD7F",
+    "samples": [
+      {
+        "stage": "shown-empty",
+        "ms": 288.9101,
+        "window": {
+          "ActualWidth": 1500,
+          "ActualHeight": 900
+        },
+        "page": {
+          "ActualWidth": 1485.3333333333333,
+          "ActualHeight": 862.6666666666666,
+          "IsLoaded": true,
+          "IsVisible": true
+        },
+        "viewport": {
+          "ActualWidth": 1117.3333333333333,
+          "ActualHeight": 664.6666666666666,
+          "RenderSize": {
+            "IsEmpty": false,
+            "Width": 1117.3333333333333,
+            "Height": 664.6666666666666
+          },
+          "SourcePixelSize": {
+            "IsEmpty": true,
+            "Width": "-Infinity",
+            "Height": "-Infinity"
+          },
+          "dpiX": 1.5,
+          "dpiY": 1.5
+        },
+        "state": {
+          "IsFit": true,
+          "Zoom": 1,
+          "ImageSize": {
+            "IsEmpty": false,
+            "Width": 0,
+            "Height": 0
+          },
+          "ViewportSize": {
+            "IsEmpty": false,
+            "Width": 0,
+            "Height": 0
+          }
+        },
+        "editor": {
+          "SourcePixelSize": {
+            "IsEmpty": true,
+            "Width": "-Infinity",
+            "Height": "-Infinity"
+          },
+          "IsDetailPreviewRequested": false,
+          "IsSettled": true,
+          "detailWorkCompleted": true
+        },
+        "source": null,
+        "matched": null,
+        "displayOriginal": null,
+        "displayMatched": null,
+        "detailOriginal": null,
+        "detailMatched": null,
+        "DetailRegion": {
+          "IsEmpty": true,
+          "Location": {
+            "X": "Infinity",
+            "Y": "Infinity"
+          },
+          "Size": {
+            "IsEmpty": true,
+            "Width": "-Infinity",
+            "Height": "-Infinity"
+          },
+          "X": "Infinity",
+          "Y": "Infinity",
+          "Width": "-Infinity",
+          "Height": "-Infinity",
+          "Left": "Infinity",
+          "Top": "Infinity",
+          "Right": "-Infinity",
+          "Bottom": "-Infinity",
+          "TopLeft": {
+            "X": "Infinity",
+            "Y": "Infinity"
+          },
+          "TopRight": {
+            "X": "-Infinity",
+            "Y": "Infinity"
+          },
+          "BottomLeft": {
+            "X": "Infinity",
+            "Y": "-Infinity"
+          },
+          "BottomRight": {
+            "X": "-Infinity",
+            "Y": "-Infinity"
+          }
+        },
+        "tiles": 0,
+        "requiredSourcePixels": "-Infinity",
+        "existingDetailThreshold": 1616
+      },
+      {
+        "stage": "editor-IsDetailPreviewRequested",
+        "ms": 530.242,
+        "window": {
+          "ActualWidth": 1500,
+          "ActualHeight": 900
+        },
+        "page": {
+          "ActualWidth": 1485.3333333333333,
+          "ActualHeight": 862.6666666666666,
+          "IsLoaded": true,
+          "IsVisible": true
+        },
+        "viewport": {
+          "ActualWidth": 1117.3333333333333,
+          "ActualHeight": 664.6666666666666,
+          "RenderSize": {
+            "IsEmpty": false,
+            "Width": 1117.3333333333333,
+            "Height": 664.6666666666666
+          },
+          "SourcePixelSize": {
+            "IsEmpty": true,
+            "Width": "-Infinity",
+            "Height": "-Infinity"
+          },
+          "dpiX": 1.5,
+          "dpiY": 1.5
+        },
+        "state": {
+          "IsFit": true,
+          "Zoom": 1,
+          "ImageSize": {
+            "IsEmpty": false,
+            "Width": 0,
+            "Height": 0
+          },
+          "ViewportSize": {
+            "IsEmpty": false,
+            "Width": 0,
+            "Height": 0
+          }
+        },
+        "editor": {
+          "SourcePixelSize": {
+            "IsEmpty": false,
+            "Width": 2400,
+            "Height": 1200
+          },
+          "IsDetailPreviewRequested": false,
+          "IsSettled": true,
+          "detailWorkCompleted": true
+        },
+        "source": null,
+        "matched": null,
+        "displayOriginal": null,
+        "displayMatched": null,
+        "detailOriginal": null,
+        "detailMatched": null,
+        "DetailRegion": {
+          "IsEmpty": true,
+          "Location": {
+            "X": "Infinity",
+            "Y": "Infinity"
+          },
+          "Size": {
+            "IsEmpty": true,
+            "Width": "-Infinity",
+            "Height": "-Infinity"
+          },
+          "X": "Infinity",
+          "Y": "Infinity",
+          "Width": "-Infinity",
+          "Height": "-Infinity",
+          "Left": "Infinity",
+          "Top": "Infinity",
+          "Right": "-Infinity",
+          "Bottom": "-Infinity",
+          "TopLeft": {
+            "X": "Infinity",
+            "Y": "Infinity"
+          },
+          "TopRight": {
+            "X": "-Infinity",
+            "Y": "Infinity"
+          },
+          "BottomLeft": {
+            "X": "Infinity",
+            "Y": "-Infinity"
+          },
+          "BottomRight": {
+            "X": "-Infinity",
+            "Y": "-Infinity"
+          }
+        },
+        "tiles": 0,
+        "requiredSourcePixels": 3600,
+        "existingDetailThreshold": 1616
+      },
+      {
+        "stage": "editor-SourcePixelSize",
+        "ms": 530.6354,
+        "window": {
+          "ActualWidth": 1500,
+          "ActualHeight": 900
+        },
+        "page": {
+          "ActualWidth": 1485.3333333333333,
+          "ActualHeight": 862.6666666666666,
+          "IsLoaded": true,
+          "IsVisible": true
+        },
+        "viewport": {
+          "ActualWidth": 1117.3333333333333,
+          "ActualHeight": 664.6666666666666,
+          "RenderSize": {
+            "IsEmpty": false,
+            "Width": 1117.3333333333333,
+            "Height": 664.6666666666666
+          },
+          "SourcePixelSize": {
+            "IsEmpty": false,
+            "Width": 2400,
+            "Height": 1200
+          },
+          "dpiX": 1.5,
+          "dpiY": 1.5
+        },
+        "state": {
+          "IsFit": true,
+          "Zoom": 1,
+          "ImageSize": {
+            "IsEmpty": false,
+            "Width": 0,
+            "Height": 0
+          },
+          "ViewportSize": {
+            "IsEmpty": false,
+            "Width": 0,
+            "Height": 0
+          }
+        },
+        "editor": {
+          "SourcePixelSize": {
+            "IsEmpty": false,
+            "Width": 2400,
+            "Height": 1200
+          },
+          "IsDetailPreviewRequested": false,
+          "IsSettled": true,
+          "detailWorkCompleted": true
+        },
+        "source": null,
+        "matched": null,
+        "displayOriginal": null,
+        "displayMatched": null,
+        "detailOriginal": null,
+        "detailMatched": null,
+        "DetailRegion": {
+          "IsEmpty": true,
+          "Location": {
+            "X": "Infinity",
+            "Y": "Infinity"
+          },
+          "Size": {
+            "IsEmpty": true,
+            "Width": "-Infinity",
+            "Height": "-Infinity"
+          },
+          "X": "Infinity",
+          "Y": "Infinity",
+          "Width": "-Infinity",
+          "Height": "-Infinity",
+          "Left": "Infinity",
+          "Top": "Infinity",
+          "Right": "-Infinity",
+          "Bottom": "-Infinity",
+          "TopLeft": {
+            "X": "Infinity",
+            "Y": "Infinity"
+          },
+          "TopRight": {
+            "X": "-Infinity",
+            "Y": "Infinity"
+          },
+          "BottomLeft": {
+            "X": "Infinity",
+            "Y": "-Infinity"
+          },
+          "BottomRight": {
+            "X": "-Infinity",
+            "Y": "-Infinity"
+          }
+        },
+        "tiles": 0,
+        "requiredSourcePixels": 3600,
+        "existingDetailThreshold": 1616
+      },
+      {
+        "stage": "editor-IsDetailPreviewRequested",
+        "ms": 562.8493,
+        "window": {
+          "ActualWidth": 1500,
+          "ActualHeight": 900
+        },
+        "page": {
+          "ActualWidth": 1485.3333333333333,
+          "ActualHeight": 862.6666666666666,
+          "IsLoaded": true,
+          "IsVisible": true
+        },
+        "viewport": {
+          "ActualWidth": 1117.3333333333333,
+          "ActualHeight": 664.6666666666666,
+          "RenderSize": {
+            "IsEmpty": false,
+            "Width": 1117.3333333333333,
+            "Height": 664.6666666666666
+          },
+          "SourcePixelSize": {
+            "IsEmpty": false,
+            "Width": 2400,
+            "Height": 1200
+          },
+          "dpiX": 1.5,
+          "dpiY": 1.5
+        },
+        "state": {
+          "IsFit": true,
+          "Zoom": 0.4655555555555555,
+          "ImageSize": {
+            "IsEmpty": false,
+            "Width": 2400,
+            "Height": 1200
+          },
+          "ViewportSize": {
+            "IsEmpty": false,
+            "Width": 1117.3333333333333,
+            "Height": 664.6666666666666
+          }
+        },
+        "editor": {
+          "SourcePixelSize": {
+            "IsEmpty": false,
+            "Width": 2400,
+            "Height": 1200
+          },
+          "IsDetailPreviewRequested": true,
+          "IsSettled": true,
+          "detailWorkCompleted": true
+        },
+        "source": {
+          "PixelWidth": 1600,
+          "PixelHeight": 800,
+          "DpiX": 96,
+          "DpiY": 96
+        },
+        "matched": null,
+        "displayOriginal": {
+          "PixelWidth": 1600,
+          "PixelHeight": 800,
+          "DpiX": 96,
+          "DpiY": 96
+        },
+        "displayMatched": null,
+        "detailOriginal": null,
+        "detailMatched": null,
+        "DetailRegion": {
+          "IsEmpty": true,
+          "Location": {
+            "X": "Infinity",
+            "Y": "Infinity"
+          },
+          "Size": {
+            "IsEmpty": true,
+            "Width": "-Infinity",
+            "Height": "-Infinity"
+          },
+          "X": "Infinity",
+          "Y": "Infinity",
+          "Width": "-Infinity",
+          "Height": "-Infinity",
+          "Left": "Infinity",
+          "Top": "Infinity",
+          "Right": "-Infinity",
+          "Bottom": "-Infinity",
+          "TopLeft": {
+            "X": "Infinity",
+            "Y": "Infinity"
+          },
+          "TopRight": {
+            "X": "-Infinity",
+            "Y": "Infinity"
+          },
+          "BottomLeft": {
+            "X": "Infinity",
+            "Y": "-Infinity"
+          },
+          "BottomRight": {
+            "X": "-Infinity",
+            "Y": "-Infinity"
+          }
+        },
+        "tiles": 0,
+        "requiredSourcePixels": 1676,
+        "existingDetailThreshold": 1616
+      },
+      {
+        "stage": "state-changed",
+        "ms": 563.2939,
+        "window": {
+          "ActualWidth": 1500,
+          "ActualHeight": 900
+        },
+        "page": {
+          "ActualWidth": 1485.3333333333333,
+          "ActualHeight": 862.6666666666666,
+          "IsLoaded": true,
+          "IsVisible": true
+        },
+        "viewport": {
+          "ActualWidth": 1117.3333333333333,
+          "ActualHeight": 664.6666666666666,
+          "RenderSize": {
+            "IsEmpty": false,
+            "Width": 1117.3333333333333,
+            "Height": 664.6666666666666
+          },
+          "SourcePixelSize": {
+            "IsEmpty": false,
+            "Width": 2400,
+            "Height": 1200
+          },
+          "dpiX": 1.5,
+          "dpiY": 1.5
+        },
+        "state": {
+          "IsFit": true,
+          "Zoom": 0.4655555555555555,
+          "ImageSize": {
+            "IsEmpty": false,
+            "Width": 2400,
+            "Height": 1200
+          },
+          "ViewportSize": {
+            "IsEmpty": false,
+            "Width": 1117.3333333333333,
+            "Height": 664.6666666666666
+          }
+        },
+        "editor": {
+          "SourcePixelSize": {
+            "IsEmpty": false,
+            "Width": 2400,
+            "Height": 1200
+          },
+          "IsDetailPreviewRequested": true,
+          "IsSettled": true,
+          "detailWorkCompleted": false
+        },
+        "source": {
+          "PixelWidth": 1600,
+          "PixelHeight": 800,
+          "DpiX": 96,
+          "DpiY": 96
+        },
+        "matched": null,
+        "displayOriginal": {
+          "PixelWidth": 1600,
+          "PixelHeight": 800,
+          "DpiX": 96,
+          "DpiY": 96
+        },
+        "displayMatched": null,
+        "detailOriginal": null,
+        "detailMatched": null,
+        "DetailRegion": {
+          "IsEmpty": true,
+          "Location": {
+            "X": "Infinity",
+            "Y": "Infinity"
+          },
+          "Size": {
+            "IsEmpty": true,
+            "Width": "-Infinity",
+            "Height": "-Infinity"
+          },
+          "X": "Infinity",
+          "Y": "Infinity",
+          "Width": "-Infinity",
+          "Height": "-Infinity",
+          "Left": "Infinity",
+          "Top": "Infinity",
+          "Right": "-Infinity",
+          "Bottom": "-Infinity",
+          "TopLeft": {
+            "X": "Infinity",
+            "Y": "Infinity"
+          },
+          "TopRight": {
+            "X": "-Infinity",
+            "Y": "Infinity"
+          },
+          "BottomLeft": {
+            "X": "Infinity",
+            "Y": "-Infinity"
+          },
+          "BottomRight": {
+            "X": "-Infinity",
+            "Y": "-Infinity"
+          }
+        },
+        "tiles": 0,
+        "requiredSourcePixels": 1676,
+        "existingDetailThreshold": 1616
+      },
+      {
+        "stage": "editor-SourceImage",
+        "ms": 563.3115,
+        "window": {
+          "ActualWidth": 1500,
+          "ActualHeight": 900
+        },
+        "page": {
+          "ActualWidth": 1485.3333333333333,
+          "ActualHeight": 862.6666666666666,
+          "IsLoaded": true,
+          "IsVisible": true
+        },
+        "viewport": {
+          "ActualWidth": 1117.3333333333333,
+          "ActualHeight": 664.6666666666666,
+          "RenderSize": {
+            "IsEmpty": false,
+            "Width": 1117.3333333333333,
+            "Height": 664.6666666666666
+          },
+          "SourcePixelSize": {
+            "IsEmpty": false,
+            "Width": 2400,
+            "Height": 1200
+          },
+          "dpiX": 1.5,
+          "dpiY": 1.5
+        },
+        "state": {
+          "IsFit": true,
+          "Zoom": 0.4655555555555555,
+          "ImageSize": {
+            "IsEmpty": false,
+            "Width": 2400,
+            "Height": 1200
+          },
+          "ViewportSize": {
+            "IsEmpty": false,
+            "Width": 1117.3333333333333,
+            "Height": 664.6666666666666
+          }
+        },
+        "editor": {
+          "SourcePixelSize": {
+            "IsEmpty": false,
+            "Width": 2400,
+            "Height": 1200
+          },
+          "IsDetailPreviewRequested": true,
+          "IsSettled": true,
+          "detailWorkCompleted": false
+        },
+        "source": {
+          "PixelWidth": 1600,
+          "PixelHeight": 800,
+          "DpiX": 96,
+          "DpiY": 96
+        },
+        "matched": null,
+        "displayOriginal": {
+          "PixelWidth": 1600,
+          "PixelHeight": 800,
+          "DpiX": 96,
+          "DpiY": 96
+        },
+        "displayMatched": null,
+        "detailOriginal": null,
+        "detailMatched": null,
+        "DetailRegion": {
+          "IsEmpty": true,
+          "Location": {
+            "X": "Infinity",
+            "Y": "Infinity"
+          },
+          "Size": {
+            "IsEmpty": true,
+            "Width": "-Infinity",
+            "Height": "-Infinity"
+          },
+          "X": "Infinity",
+          "Y": "Infinity",
+          "Width": "-Infinity",
+          "Height": "-Infinity",
+          "Left": "Infinity",
+          "Top": "Infinity",
+          "Right": "-Infinity",
+          "Bottom": "-Infinity",
+          "TopLeft": {
+            "X": "Infinity",
+            "Y": "Infinity"
+          },
+          "TopRight": {
+            "X": "-Infinity",
+            "Y": "Infinity"
+          },
+          "BottomLeft": {
+            "X": "Infinity",
+            "Y": "-Infinity"
+          },
+          "BottomRight": {
+            "X": "-Infinity",
+            "Y": "-Infinity"
+          }
+        },
+        "tiles": 0,
+        "requiredSourcePixels": 1676,
+        "existingDetailThreshold": 1616
+      },
+      {
+        "stage": "editor-SourcePixelSize",
+        "ms": 563.5331,
+        "window": {
+          "ActualWidth": 1500,
+          "ActualHeight": 900
+        },
+        "page": {
+          "ActualWidth": 1485.3333333333333,
+          "ActualHeight": 862.6666666666666,
+          "IsLoaded": true,
+          "IsVisible": true
+        },
+        "viewport": {
+          "ActualWidth": 1117.3333333333333,
+          "ActualHeight": 664.6666666666666,
+          "RenderSize": {
+            "IsEmpty": false,
+            "Width": 1117.3333333333333,
+            "Height": 664.6666666666666
+          },
+          "SourcePixelSize": {
+            "IsEmpty": false,
+            "Width": 2400,
+            "Height": 1200
+          },
+          "dpiX": 1.5,
+          "dpiY": 1.5
+        },
+        "state": {
+          "IsFit": true,
+          "Zoom": 0.4655555555555555,
+          "ImageSize": {
+            "IsEmpty": false,
+            "Width": 2400,
+            "Height": 1200
+          },
+          "ViewportSize": {
+            "IsEmpty": false,
+            "Width": 1117.3333333333333,
+            "Height": 664.6666666666666
+          }
+        },
+        "editor": {
+          "SourcePixelSize": {
+            "IsEmpty": false,
+            "Width": 2400,
+            "Height": 1200
+          },
+          "IsDetailPreviewRequested": true,
+          "IsSettled": true,
+          "detailWorkCompleted": false
+        },
+        "source": {
+          "PixelWidth": 1600,
+          "PixelHeight": 800,
+          "DpiX": 96,
+          "DpiY": 96
+        },
+        "matched": null,
+        "displayOriginal": {
+          "PixelWidth": 1600,
+          "PixelHeight": 800,
+          "DpiX": 96,
+          "DpiY": 96
+        },
+        "displayMatched": null,
+        "detailOriginal": null,
+        "detailMatched": null,
+        "DetailRegion": {
+          "IsEmpty": true,
+          "Location": {
+            "X": "Infinity",
+            "Y": "Infinity"
+          },
+          "Size": {
+            "IsEmpty": true,
+            "Width": "-Infinity",
+            "Height": "-Infinity"
+          },
+          "X": "Infinity",
+          "Y": "Infinity",
+          "Width": "-Infinity",
+          "Height": "-Infinity",
+          "Left": "Infinity",
+          "Top": "Infinity",
+          "Right": "-Infinity",
+          "Bottom": "-Infinity",
+          "TopLeft": {
+            "X": "Infinity",
+            "Y": "Infinity"
+          },
+          "TopRight": {
+            "X": "-Infinity",
+            "Y": "Infinity"
+          },
+          "BottomLeft": {
+            "X": "Infinity",
+            "Y": "-Infinity"
+          },
+          "BottomRight": {
+            "X": "-Infinity",
+            "Y": "-Infinity"
+          }
+        },
+        "tiles": 0,
+        "requiredSourcePixels": 1676,
+        "existingDetailThreshold": 1616
+      },
+      {
+        "stage": "import-return",
+        "ms": 600.1066,
+        "window": {
+          "ActualWidth": 1500,
+          "ActualHeight": 900
+        },
+        "page": {
+          "ActualWidth": 1485.3333333333333,
+          "ActualHeight": 862.6666666666666,
+          "IsLoaded": true,
+          "IsVisible": true
+        },
+        "viewport": {
+          "ActualWidth": 1117.3333333333333,
+          "ActualHeight": 664.6666666666666,
+          "RenderSize": {
+            "IsEmpty": false,
+            "Width": 1117.3333333333333,
+            "Height": 664.6666666666666
+          },
+          "SourcePixelSize": {
+            "IsEmpty": false,
+            "Width": 2400,
+            "Height": 1200
+          },
+          "dpiX": 1.5,
+          "dpiY": 1.5
+        },
+        "state": {
+          "IsFit": true,
+          "Zoom": 0.4655555555555555,
+          "ImageSize": {
+            "IsEmpty": false,
+            "Width": 2400,
+            "Height": 1200
+          },
+          "ViewportSize": {
+            "IsEmpty": false,
+            "Width": 1117.3333333333333,
+            "Height": 664.6666666666666
+          }
+        },
+        "editor": {
+          "SourcePixelSize": {
+            "IsEmpty": false,
+            "Width": 2400,
+            "Height": 1200
+          },
+          "IsDetailPreviewRequested": true,
+          "IsSettled": true,
+          "detailWorkCompleted": false
+        },
+        "source": {
+          "PixelWidth": 1600,
+          "PixelHeight": 800,
+          "DpiX": 96,
+          "DpiY": 96
+        },
+        "matched": null,
+        "displayOriginal": {
+          "PixelWidth": 1600,
+          "PixelHeight": 800,
+          "DpiX": 96,
+          "DpiY": 96
+        },
+        "displayMatched": null,
+        "detailOriginal": null,
+        "detailMatched": null,
+        "DetailRegion": {
+          "IsEmpty": true,
+          "Location": {
+            "X": "Infinity",
+            "Y": "Infinity"
+          },
+          "Size": {
+            "IsEmpty": true,
+            "Width": "-Infinity",
+            "Height": "-Infinity"
+          },
+          "X": "Infinity",
+          "Y": "Infinity",
+          "Width": "-Infinity",
+          "Height": "-Infinity",
+          "Left": "Infinity",
+          "Top": "Infinity",
+          "Right": "-Infinity",
+          "Bottom": "-Infinity",
+          "TopLeft": {
+            "X": "Infinity",
+            "Y": "Infinity"
+          },
+          "TopRight": {
+            "X": "-Infinity",
+            "Y": "Infinity"
+          },
+          "BottomLeft": {
+            "X": "Infinity",
+            "Y": "-Infinity"
+          },
+          "BottomRight": {
+            "X": "-Infinity",
+            "Y": "-Infinity"
+          }
+        },
+        "tiles": 0,
+        "requiredSourcePixels": 1676,
+        "existingDetailThreshold": 1616
+      },
+      {
+        "stage": "editor-SourceImage",
+        "ms": 749.558,
+        "window": {
+          "ActualWidth": 1500,
+          "ActualHeight": 900
+        },
+        "page": {
+          "ActualWidth": 1485.3333333333333,
+          "ActualHeight": 862.6666666666666,
+          "IsLoaded": true,
+          "IsVisible": true
+        },
+        "viewport": {
+          "ActualWidth": 1117.3333333333333,
+          "ActualHeight": 664.6666666666666,
+          "RenderSize": {
+            "IsEmpty": false,
+            "Width": 1117.3333333333333,
+            "Height": 664.6666666666666
+          },
+          "SourcePixelSize": {
+            "IsEmpty": false,
+            "Width": 2400,
+            "Height": 1200
+          },
+          "dpiX": 1.5,
+          "dpiY": 1.5
+        },
+        "state": {
+          "IsFit": true,
+          "Zoom": 0.4655555555555555,
+          "ImageSize": {
+            "IsEmpty": false,
+            "Width": 2400,
+            "Height": 1200
+          },
+          "ViewportSize": {
+            "IsEmpty": false,
+            "Width": 1117.3333333333333,
+            "Height": 664.6666666666666
+          }
+        },
+        "editor": {
+          "SourcePixelSize": {
+            "IsEmpty": false,
+            "Width": 2400,
+            "Height": 1200
+          },
+          "IsDetailPreviewRequested": true,
+          "IsSettled": true,
+          "detailWorkCompleted": false
+        },
+        "source": {
+          "PixelWidth": 2400,
+          "PixelHeight": 1200,
+          "DpiX": 96,
+          "DpiY": 96
+        },
+        "matched": null,
+        "displayOriginal": {
+          "PixelWidth": 2400,
+          "PixelHeight": 1200,
+          "DpiX": 96,
+          "DpiY": 96
+        },
+        "displayMatched": null,
+        "detailOriginal": null,
+        "detailMatched": null,
+        "DetailRegion": {
+          "IsEmpty": true,
+          "Location": {
+            "X": "Infinity",
+            "Y": "Infinity"
+          },
+          "Size": {
+            "IsEmpty": true,
+            "Width": "-Infinity",
+            "Height": "-Infinity"
+          },
+          "X": "Infinity",
+          "Y": "Infinity",
+          "Width": "-Infinity",
+          "Height": "-Infinity",
+          "Left": "Infinity",
+          "Top": "Infinity",
+          "Right": "-Infinity",
+          "Bottom": "-Infinity",
+          "TopLeft": {
+            "X": "Infinity",
+            "Y": "Infinity"
+          },
+          "TopRight": {
+            "X": "-Infinity",
+            "Y": "Infinity"
+          },
+          "BottomLeft": {
+            "X": "Infinity",
+            "Y": "-Infinity"
+          },
+          "BottomRight": {
+            "X": "-Infinity",
+            "Y": "-Infinity"
+          }
+        },
+        "tiles": 0,
+        "requiredSourcePixels": 1676,
+        "existingDetailThreshold": 1616
+      },
+      {
+        "stage": "original-assertion-time",
+        "ms": 873.5842,
+        "window": {
+          "ActualWidth": 1500,
+          "ActualHeight": 900
+        },
+        "page": {
+          "ActualWidth": 1485.3333333333333,
+          "ActualHeight": 862.6666666666666,
+          "IsLoaded": true,
+          "IsVisible": true
+        },
+        "viewport": {
+          "ActualWidth": 1117.3333333333333,
+          "ActualHeight": 664.6666666666666,
+          "RenderSize": {
+            "IsEmpty": false,
+            "Width": 1117.3333333333333,
+            "Height": 664.6666666666666
+          },
+          "SourcePixelSize": {
+            "IsEmpty": false,
+            "Width": 2400,
+            "Height": 1200
+          },
+          "dpiX": 1.5,
+          "dpiY": 1.5
+        },
+        "state": {
+          "IsFit": true,
+          "Zoom": 0.4655555555555555,
+          "ImageSize": {
+            "IsEmpty": false,
+            "Width": 2400,
+            "Height": 1200
+          },
+          "ViewportSize": {
+            "IsEmpty": false,
+            "Width": 1117.3333333333333,
+            "Height": 664.6666666666666
+          }
+        },
+        "editor": {
+          "SourcePixelSize": {
+            "IsEmpty": false,
+            "Width": 2400,
+            "Height": 1200
+          },
+          "IsDetailPreviewRequested": true,
+          "IsSettled": true,
+          "detailWorkCompleted": true
+        },
+        "source": {
+          "PixelWidth": 2400,
+          "PixelHeight": 1200,
+          "DpiX": 96,
+          "DpiY": 96
+        },
+        "matched": null,
+        "displayOriginal": {
+          "PixelWidth": 2400,
+          "PixelHeight": 1200,
+          "DpiX": 96,
+          "DpiY": 96
+        },
+        "displayMatched": null,
+        "detailOriginal": null,
+        "detailMatched": null,
+        "DetailRegion": {
+          "IsEmpty": true,
+          "Location": {
+            "X": "Infinity",
+            "Y": "Infinity"
+          },
+          "Size": {
+            "IsEmpty": true,
+            "Width": "-Infinity",
+            "Height": "-Infinity"
+          },
+          "X": "Infinity",
+          "Y": "Infinity",
+          "Width": "-Infinity",
+          "Height": "-Infinity",
+          "Left": "Infinity",
+          "Top": "Infinity",
+          "Right": "-Infinity",
+          "Bottom": "-Infinity",
+          "TopLeft": {
+            "X": "Infinity",
+            "Y": "Infinity"
+          },
+          "TopRight": {
+            "X": "-Infinity",
+            "Y": "Infinity"
+          },
+          "BottomLeft": {
+            "X": "Infinity",
+            "Y": "-Infinity"
+          },
+          "BottomRight": {
+            "X": "-Infinity",
+            "Y": "-Infinity"
+          }
+        },
+        "tiles": 0,
+        "requiredSourcePixels": 1676,
+        "existingDetailThreshold": 1616
+      },
+      {
+        "stage": "state-changed",
+        "ms": 882.3936,
+        "window": {
+          "ActualWidth": 1500,
+          "ActualHeight": 900
+        },
+        "page": {
+          "ActualWidth": 1485.3333333333333,
+          "ActualHeight": 862.6666666666666,
+          "IsLoaded": true,
+          "IsVisible": true
+        },
+        "viewport": {
+          "ActualWidth": 1117.3333333333333,
+          "ActualHeight": 664.6666666666666,
+          "RenderSize": {
+            "IsEmpty": false,
+            "Width": 1117.3333333333333,
+            "Height": 664.6666666666666
+          },
+          "SourcePixelSize": {
+            "IsEmpty": false,
+            "Width": 2400,
+            "Height": 1200
+          },
+          "dpiX": 1.5,
+          "dpiY": 1.5
+        },
+        "state": {
+          "IsFit": false,
+          "Zoom": 1,
+          "ImageSize": {
+            "IsEmpty": false,
+            "Width": 2400,
+            "Height": 1200
+          },
+          "ViewportSize": {
+            "IsEmpty": false,
+            "Width": 1117.3333333333333,
+            "Height": 664.6666666666666
+          }
+        },
+        "editor": {
+          "SourcePixelSize": {
+            "IsEmpty": false,
+            "Width": 2400,
+            "Height": 1200
+          },
+          "IsDetailPreviewRequested": true,
+          "IsSettled": true,
+          "detailWorkCompleted": true
+        },
+        "source": {
+          "PixelWidth": 2400,
+          "PixelHeight": 1200,
+          "DpiX": 96,
+          "DpiY": 96
+        },
+        "matched": null,
+        "displayOriginal": {
+          "PixelWidth": 2400,
+          "PixelHeight": 1200,
+          "DpiX": 96,
+          "DpiY": 96
+        },
+        "displayMatched": null,
+        "detailOriginal": null,
+        "detailMatched": null,
+        "DetailRegion": {
+          "IsEmpty": true,
+          "Location": {
+            "X": "Infinity",
+            "Y": "Infinity"
+          },
+          "Size": {
+            "IsEmpty": true,
+            "Width": "-Infinity",
+            "Height": "-Infinity"
+          },
+          "X": "Infinity",
+          "Y": "Infinity",
+          "Width": "-Infinity",
+          "Height": "-Infinity",
+          "Left": "Infinity",
+          "Top": "Infinity",
+          "Right": "-Infinity",
+          "Bottom": "-Infinity",
+          "TopLeft": {
+            "X": "Infinity",
+            "Y": "Infinity"
+          },
+          "TopRight": {
+            "X": "-Infinity",
+            "Y": "Infinity"
+          },
+          "BottomLeft": {
+            "X": "Infinity",
+            "Y": "-Infinity"
+          },
+          "BottomRight": {
+            "X": "-Infinity",
+            "Y": "-Infinity"
+          }
+        },
+        "tiles": 0,
+        "requiredSourcePixels": 3600,
+        "existingDetailThreshold": 1616
+      },
+      {
+        "stage": "explicit-100-complete",
+        "ms": 882.4047,
+        "window": {
+          "ActualWidth": 1500,
+          "ActualHeight": 900
+        },
+        "page": {
+          "ActualWidth": 1485.3333333333333,
+          "ActualHeight": 862.6666666666666,
+          "IsLoaded": true,
+          "IsVisible": true
+        },
+        "viewport": {
+          "ActualWidth": 1117.3333333333333,
+          "ActualHeight": 664.6666666666666,
+          "RenderSize": {
+            "IsEmpty": false,
+            "Width": 1117.3333333333333,
+            "Height": 664.6666666666666
+          },
+          "SourcePixelSize": {
+            "IsEmpty": false,
+            "Width": 2400,
+            "Height": 1200
+          },
+          "dpiX": 1.5,
+          "dpiY": 1.5
+        },
+        "state": {
+          "IsFit": false,
+          "Zoom": 1,
+          "ImageSize": {
+            "IsEmpty": false,
+            "Width": 2400,
+            "Height": 1200
+          },
+          "ViewportSize": {
+            "IsEmpty": false,
+            "Width": 1117.3333333333333,
+            "Height": 664.6666666666666
+          }
+        },
+        "editor": {
+          "SourcePixelSize": {
+            "IsEmpty": false,
+            "Width": 2400,
+            "Height": 1200
+          },
+          "IsDetailPreviewRequested": true,
+          "IsSettled": true,
+          "detailWorkCompleted": true
+        },
+        "source": {
+          "PixelWidth": 2400,
+          "PixelHeight": 1200,
+          "DpiX": 96,
+          "DpiY": 96
+        },
+        "matched": null,
+        "displayOriginal": {
+          "PixelWidth": 2400,
+          "PixelHeight": 1200,
+          "DpiX": 96,
+          "DpiY": 96
+        },
+        "displayMatched": null,
+        "detailOriginal": null,
+        "detailMatched": null,
+        "DetailRegion": {
+          "IsEmpty": true,
+          "Location": {
+            "X": "Infinity",
+            "Y": "Infinity"
+          },
+          "Size": {
+            "IsEmpty": true,
+            "Width": "-Infinity",
+            "Height": "-Infinity"
+          },
+          "X": "Infinity",
+          "Y": "Infinity",
+          "Width": "-Infinity",
+          "Height": "-Infinity",
+          "Left": "Infinity",
+          "Top": "Infinity",
+          "Right": "-Infinity",
+          "Bottom": "-Infinity",
+          "TopLeft": {
+            "X": "Infinity",
+            "Y": "Infinity"
+          },
+          "TopRight": {
+            "X": "-Infinity",
+            "Y": "Infinity"
+          },
+          "BottomLeft": {
+            "X": "Infinity",
+            "Y": "-Infinity"
+          },
+          "BottomRight": {
+            "X": "-Infinity",
+            "Y": "-Infinity"
+          }
+        },
+        "tiles": 0,
+        "requiredSourcePixels": 3600,
+        "existingDetailThreshold": 1616
+      },
+      {
+        "stage": "state-changed",
+        "ms": 882.4541,
+        "window": {
+          "ActualWidth": 1500,
+          "ActualHeight": 900
+        },
+        "page": {
+          "ActualWidth": 1485.3333333333333,
+          "ActualHeight": 862.6666666666666,
+          "IsLoaded": true,
+          "IsVisible": true
+        },
+        "viewport": {
+          "ActualWidth": 1117.3333333333333,
+          "ActualHeight": 664.6666666666666,
+          "RenderSize": {
+            "IsEmpty": false,
+            "Width": 1117.3333333333333,
+            "Height": 664.6666666666666
+          },
+          "SourcePixelSize": {
+            "IsEmpty": false,
+            "Width": 2400,
+            "Height": 1200
+          },
+          "dpiX": 1.5,
+          "dpiY": 1.5
+        },
+        "state": {
+          "IsFit": true,
+          "Zoom": 0.4655555555555555,
+          "ImageSize": {
+            "IsEmpty": false,
+            "Width": 2400,
+            "Height": 1200
+          },
+          "ViewportSize": {
+            "IsEmpty": false,
+            "Width": 1117.3333333333333,
+            "Height": 664.6666666666666
+          }
+        },
+        "editor": {
+          "SourcePixelSize": {
+            "IsEmpty": false,
+            "Width": 2400,
+            "Height": 1200
+          },
+          "IsDetailPreviewRequested": true,
+          "IsSettled": true,
+          "detailWorkCompleted": true
+        },
+        "source": {
+          "PixelWidth": 2400,
+          "PixelHeight": 1200,
+          "DpiX": 96,
+          "DpiY": 96
+        },
+        "matched": null,
+        "displayOriginal": {
+          "PixelWidth": 2400,
+          "PixelHeight": 1200,
+          "DpiX": 96,
+          "DpiY": 96
+        },
+        "displayMatched": null,
+        "detailOriginal": null,
+        "detailMatched": null,
+        "DetailRegion": {
+          "IsEmpty": true,
+          "Location": {
+            "X": "Infinity",
+            "Y": "Infinity"
+          },
+          "Size": {
+            "IsEmpty": true,
+            "Width": "-Infinity",
+            "Height": "-Infinity"
+          },
+          "X": "Infinity",
+          "Y": "Infinity",
+          "Width": "-Infinity",
+          "Height": "-Infinity",
+          "Left": "Infinity",
+          "Top": "Infinity",
+          "Right": "-Infinity",
+          "Bottom": "-Infinity",
+          "TopLeft": {
+            "X": "Infinity",
+            "Y": "Infinity"
+          },
+          "TopRight": {
+            "X": "-Infinity",
+            "Y": "Infinity"
+          },
+          "BottomLeft": {
+            "X": "Infinity",
+            "Y": "-Infinity"
+          },
+          "BottomRight": {
+            "X": "-Infinity",
+            "Y": "-Infinity"
+          }
+        },
+        "tiles": 0,
+        "requiredSourcePixels": 1676,
+        "existingDetailThreshold": 1616
+      },
+      {
+        "stage": "fit-return-complete",
+        "ms": 883.0481,
+        "window": {
+          "ActualWidth": 1500,
+          "ActualHeight": 900
+        },
+        "page": {
+          "ActualWidth": 1485.3333333333333,
+          "ActualHeight": 862.6666666666666,
+          "IsLoaded": true,
+          "IsVisible": true
+        },
+        "viewport": {
+          "ActualWidth": 1117.3333333333333,
+          "ActualHeight": 664.6666666666666,
+          "RenderSize": {
+            "IsEmpty": false,
+            "Width": 1117.3333333333333,
+            "Height": 664.6666666666666
+          },
+          "SourcePixelSize": {
+            "IsEmpty": false,
+            "Width": 2400,
+            "Height": 1200
+          },
+          "dpiX": 1.5,
+          "dpiY": 1.5
+        },
+        "state": {
+          "IsFit": true,
+          "Zoom": 0.4655555555555555,
+          "ImageSize": {
+            "IsEmpty": false,
+            "Width": 2400,
+            "Height": 1200
+          },
+          "ViewportSize": {
+            "IsEmpty": false,
+            "Width": 1117.3333333333333,
+            "Height": 664.6666666666666
+          }
+        },
+        "editor": {
+          "SourcePixelSize": {
+            "IsEmpty": false,
+            "Width": 2400,
+            "Height": 1200
+          },
+          "IsDetailPreviewRequested": true,
+          "IsSettled": true,
+          "detailWorkCompleted": true
+        },
+        "source": {
+          "PixelWidth": 2400,
+          "PixelHeight": 1200,
+          "DpiX": 96,
+          "DpiY": 96
+        },
+        "matched": null,
+        "displayOriginal": {
+          "PixelWidth": 2400,
+          "PixelHeight": 1200,
+          "DpiX": 96,
+          "DpiY": 96
+        },
+        "displayMatched": null,
+        "detailOriginal": null,
+        "detailMatched": null,
+        "DetailRegion": {
+          "IsEmpty": true,
+          "Location": {
+            "X": "Infinity",
+            "Y": "Infinity"
+          },
+          "Size": {
+            "IsEmpty": true,
+            "Width": "-Infinity",
+            "Height": "-Infinity"
+          },
+          "X": "Infinity",
+          "Y": "Infinity",
+          "Width": "-Infinity",
+          "Height": "-Infinity",
+          "Left": "Infinity",
+          "Top": "Infinity",
+          "Right": "-Infinity",
+          "Bottom": "-Infinity",
+          "TopLeft": {
+            "X": "Infinity",
+            "Y": "Infinity"
+          },
+          "TopRight": {
+            "X": "-Infinity",
+            "Y": "Infinity"
+          },
+          "BottomLeft": {
+            "X": "Infinity",
+            "Y": "-Infinity"
+          },
+          "BottomRight": {
+            "X": "-Infinity",
+            "Y": "-Infinity"
+          }
+        },
+        "tiles": 0,
+        "requiredSourcePixels": 1676,
+        "existingDetailThreshold": 1616
+      },
+      {
+        "stage": "editor-IsDetailPreviewRequested",
+        "ms": 941.0079,
+        "window": {
+          "ActualWidth": 1000,
+          "ActualHeight": 900
+        },
+        "page": {
+          "ActualWidth": 985.3333333333334,
+          "ActualHeight": 862.6666666666666,
+          "IsLoaded": true,
+          "IsVisible": true
+        },
+        "viewport": {
+          "ActualWidth": 881.3333333333334,
+          "ActualHeight": 664.6666666666666,
+          "RenderSize": {
+            "IsEmpty": false,
+            "Width": 881.3333333333334,
+            "Height": 664.6666666666666
+          },
+          "SourcePixelSize": {
+            "IsEmpty": false,
+            "Width": 2400,
+            "Height": 1200
+          },
+          "dpiX": 1.5,
+          "dpiY": 1.5
+        },
+        "state": {
+          "IsFit": true,
+          "Zoom": 0.3672222222222222,
+          "ImageSize": {
+            "IsEmpty": false,
+            "Width": 2400,
+            "Height": 1200
+          },
+          "ViewportSize": {
+            "IsEmpty": false,
+            "Width": 881.3333333333334,
+            "Height": 664.6666666666666
+          }
+        },
+        "editor": {
+          "SourcePixelSize": {
+            "IsEmpty": false,
+            "Width": 2400,
+            "Height": 1200
+          },
+          "IsDetailPreviewRequested": false,
+          "IsSettled": true,
+          "detailWorkCompleted": true
+        },
+        "source": {
+          "PixelWidth": 2400,
+          "PixelHeight": 1200,
+          "DpiX": 96,
+          "DpiY": 96
+        },
+        "matched": null,
+        "displayOriginal": {
+          "PixelWidth": 2400,
+          "PixelHeight": 1200,
+          "DpiX": 96,
+          "DpiY": 96
+        },
+        "displayMatched": null,
+        "detailOriginal": null,
+        "detailMatched": null,
+        "DetailRegion": {
+          "IsEmpty": true,
+          "Location": {
+            "X": "Infinity",
+            "Y": "Infinity"
+          },
+          "Size": {
+            "IsEmpty": true,
+            "Width": "-Infinity",
+            "Height": "-Infinity"
+          },
+          "X": "Infinity",
+          "Y": "Infinity",
+          "Width": "-Infinity",
+          "Height": "-Infinity",
+          "Left": "Infinity",
+          "Top": "Infinity",
+          "Right": "-Infinity",
+          "Bottom": "-Infinity",
+          "TopLeft": {
+            "X": "Infinity",
+            "Y": "Infinity"
+          },
+          "TopRight": {
+            "X": "-Infinity",
+            "Y": "Infinity"
+          },
+          "BottomLeft": {
+            "X": "Infinity",
+            "Y": "-Infinity"
+          },
+          "BottomRight": {
+            "X": "-Infinity",
+            "Y": "-Infinity"
+          }
+        },
+        "tiles": 0,
+        "requiredSourcePixels": 1322,
+        "existingDetailThreshold": 1616
+      },
+      {
+        "stage": "state-changed",
+        "ms": 941.0424,
+        "window": {
+          "ActualWidth": 1000,
+          "ActualHeight": 900
+        },
+        "page": {
+          "ActualWidth": 985.3333333333334,
+          "ActualHeight": 862.6666666666666,
+          "IsLoaded": true,
+          "IsVisible": true
+        },
+        "viewport": {
+          "ActualWidth": 881.3333333333334,
+          "ActualHeight": 664.6666666666666,
+          "RenderSize": {
+            "IsEmpty": false,
+            "Width": 881.3333333333334,
+            "Height": 664.6666666666666
+          },
+          "SourcePixelSize": {
+            "IsEmpty": false,
+            "Width": 2400,
+            "Height": 1200
+          },
+          "dpiX": 1.5,
+          "dpiY": 1.5
+        },
+        "state": {
+          "IsFit": true,
+          "Zoom": 0.3672222222222222,
+          "ImageSize": {
+            "IsEmpty": false,
+            "Width": 2400,
+            "Height": 1200
+          },
+          "ViewportSize": {
+            "IsEmpty": false,
+            "Width": 881.3333333333334,
+            "Height": 664.6666666666666
+          }
+        },
+        "editor": {
+          "SourcePixelSize": {
+            "IsEmpty": false,
+            "Width": 2400,
+            "Height": 1200
+          },
+          "IsDetailPreviewRequested": false,
+          "IsSettled": true,
+          "detailWorkCompleted": false
+        },
+        "source": {
+          "PixelWidth": 2400,
+          "PixelHeight": 1200,
+          "DpiX": 96,
+          "DpiY": 96
+        },
+        "matched": null,
+        "displayOriginal": {
+          "PixelWidth": 2400,
+          "PixelHeight": 1200,
+          "DpiX": 96,
+          "DpiY": 96
+        },
+        "displayMatched": null,
+        "detailOriginal": null,
+        "detailMatched": null,
+        "DetailRegion": {
+          "IsEmpty": true,
+          "Location": {
+            "X": "Infinity",
+            "Y": "Infinity"
+          },
+          "Size": {
+            "IsEmpty": true,
+            "Width": "-Infinity",
+            "Height": "-Infinity"
+          },
+          "X": "Infinity",
+          "Y": "Infinity",
+          "Width": "-Infinity",
+          "Height": "-Infinity",
+          "Left": "Infinity",
+          "Top": "Infinity",
+          "Right": "-Infinity",
+          "Bottom": "-Infinity",
+          "TopLeft": {
+            "X": "Infinity",
+            "Y": "Infinity"
+          },
+          "TopRight": {
+            "X": "-Infinity",
+            "Y": "Infinity"
+          },
+          "BottomLeft": {
+            "X": "Infinity",
+            "Y": "-Infinity"
+          },
+          "BottomRight": {
+            "X": "-Infinity",
+            "Y": "-Infinity"
+          }
+        },
+        "tiles": 0,
+        "requiredSourcePixels": 1322,
+        "existingDetailThreshold": 1616
+      },
+      {
+        "stage": "state-changed",
+        "ms": 948.1338,
+        "window": {
+          "ActualWidth": 1000,
+          "ActualHeight": 900
+        },
+        "page": {
+          "ActualWidth": 985.3333333333334,
+          "ActualHeight": 862.6666666666666,
+          "IsLoaded": true,
+          "IsVisible": true
+        },
+        "viewport": {
+          "ActualWidth": 881.3333333333334,
+          "ActualHeight": 664.6666666666666,
+          "RenderSize": {
+            "IsEmpty": false,
+            "Width": 881.3333333333334,
+            "Height": 664.6666666666666
+          },
+          "SourcePixelSize": {
+            "IsEmpty": false,
+            "Width": 2400,
+            "Height": 1200
+          },
+          "dpiX": 1.5,
+          "dpiY": 1.5
+        },
+        "state": {
+          "IsFit": true,
+          "Zoom": 0.3672222222222222,
+          "ImageSize": {
+            "IsEmpty": false,
+            "Width": 2400,
+            "Height": 1200
+          },
+          "ViewportSize": {
+            "IsEmpty": false,
+            "Width": 881.3333333333334,
+            "Height": 664.6666666666666
+          }
+        },
+        "editor": {
+          "SourcePixelSize": {
+            "IsEmpty": false,
+            "Width": 2400,
+            "Height": 1200
+          },
+          "IsDetailPreviewRequested": false,
+          "IsSettled": true,
+          "detailWorkCompleted": true
+        },
+        "source": {
+          "PixelWidth": 2400,
+          "PixelHeight": 1200,
+          "DpiX": 96,
+          "DpiY": 96
+        },
+        "matched": null,
+        "displayOriginal": {
+          "PixelWidth": 2400,
+          "PixelHeight": 1200,
+          "DpiX": 96,
+          "DpiY": 96
+        },
+        "displayMatched": null,
+        "detailOriginal": null,
+        "detailMatched": null,
+        "DetailRegion": {
+          "IsEmpty": true,
+          "Location": {
+            "X": "Infinity",
+            "Y": "Infinity"
+          },
+          "Size": {
+            "IsEmpty": true,
+            "Width": "-Infinity",
+            "Height": "-Infinity"
+          },
+          "X": "Infinity",
+          "Y": "Infinity",
+          "Width": "-Infinity",
+          "Height": "-Infinity",
+          "Left": "Infinity",
+          "Top": "Infinity",
+          "Right": "-Infinity",
+          "Bottom": "-Infinity",
+          "TopLeft": {
+            "X": "Infinity",
+            "Y": "Infinity"
+          },
+          "TopRight": {
+            "X": "-Infinity",
+            "Y": "Infinity"
+          },
+          "BottomLeft": {
+            "X": "Infinity",
+            "Y": "-Infinity"
+          },
+          "BottomRight": {
+            "X": "-Infinity",
+            "Y": "-Infinity"
+          }
+        },
+        "tiles": 0,
+        "requiredSourcePixels": 1322,
+        "existingDetailThreshold": 1616
+      },
+      {
+        "stage": "narrow-fit-return-complete",
+        "ms": 948.146,
+        "window": {
+          "ActualWidth": 1000,
+          "ActualHeight": 900
+        },
+        "page": {
+          "ActualWidth": 985.3333333333334,
+          "ActualHeight": 862.6666666666666,
+          "IsLoaded": true,
+          "IsVisible": true
+        },
+        "viewport": {
+          "ActualWidth": 881.3333333333334,
+          "ActualHeight": 664.6666666666666,
+          "RenderSize": {
+            "IsEmpty": false,
+            "Width": 881.3333333333334,
+            "Height": 664.6666666666666
+          },
+          "SourcePixelSize": {
+            "IsEmpty": false,
+            "Width": 2400,
+            "Height": 1200
+          },
+          "dpiX": 1.5,
+          "dpiY": 1.5
+        },
+        "state": {
+          "IsFit": true,
+          "Zoom": 0.3672222222222222,
+          "ImageSize": {
+            "IsEmpty": false,
+            "Width": 2400,
+            "Height": 1200
+          },
+          "ViewportSize": {
+            "IsEmpty": false,
+            "Width": 881.3333333333334,
+            "Height": 664.6666666666666
+          }
+        },
+        "editor": {
+          "SourcePixelSize": {
+            "IsEmpty": false,
+            "Width": 2400,
+            "Height": 1200
+          },
+          "IsDetailPreviewRequested": false,
+          "IsSettled": true,
+          "detailWorkCompleted": true
+        },
+        "source": {
+          "PixelWidth": 2400,
+          "PixelHeight": 1200,
+          "DpiX": 96,
+          "DpiY": 96
+        },
+        "matched": null,
+        "displayOriginal": {
+          "PixelWidth": 2400,
+          "PixelHeight": 1200,
+          "DpiX": 96,
+          "DpiY": 96
+        },
+        "displayMatched": null,
+        "detailOriginal": null,
+        "detailMatched": null,
+        "DetailRegion": {
+          "IsEmpty": true,
+          "Location": {
+            "X": "Infinity",
+            "Y": "Infinity"
+          },
+          "Size": {
+            "IsEmpty": true,
+            "Width": "-Infinity",
+            "Height": "-Infinity"
+          },
+          "X": "Infinity",
+          "Y": "Infinity",
+          "Width": "-Infinity",
+          "Height": "-Infinity",
+          "Left": "Infinity",
+          "Top": "Infinity",
+          "Right": "-Infinity",
+          "Bottom": "-Infinity",
+          "TopLeft": {
+            "X": "Infinity",
+            "Y": "Infinity"
+          },
+          "TopRight": {
+            "X": "-Infinity",
+            "Y": "Infinity"
+          },
+          "BottomLeft": {
+            "X": "Infinity",
+            "Y": "-Infinity"
+          },
+          "BottomRight": {
+            "X": "-Infinity",
+            "Y": "-Infinity"
+          }
+        },
+        "tiles": 0,
+        "requiredSourcePixels": 1322,
+        "existingDetailThreshold": 1616
+      }
+    ],
+    "scope": "Actual frozen candidate03 WPF photo page with synthetic 2400x1200 decoder only; recording original failing expectation, no product change or true photo; not physical display acceptance"
+  },
+  "priority": "P2 memory/resource policy and DPI-aware regression coverage; no observed wrong-photo/color/data-loss, no crash, below2GiB",
+  "findings": [
+    "At actual WPF DPI1.5, Fit IsFit=true but physical demand1676px exceeds1600*1.01, legitimate source sampling condition sets detail; original fixed Fit expectation is not DPI-invariant.",
+    "Explicit SetZoom(1) means1 DIP/source pixel=150%physical in this test, not exactly100%physical; tested original behavior unchanged.",
+    "Returning Fit same window keeps physical1676>threshold, so detail=true is policy-correct.",
+    "Narrower Fit physical1322<threshold sets detail=false, but SourceImage remains2400x1200: SetPreviewZoomAsync(false) selects proxy render input but never restores _source or clears cached _fullRawDisplay. Existing retention behavior, same source first/third; not introduced regression proved."
+  ],
+  "limits": [
+    "Standalone diagnostic test passes because it records original expectation false; not a claim original test passed.",
+    "Single actual150%DPI private desktop, no forced OS DPI change or true photo; no physical display/UI visual acceptance.",
+    "No product change, no repository writes. Synthetic2400x1200 only."
+  ]
+}

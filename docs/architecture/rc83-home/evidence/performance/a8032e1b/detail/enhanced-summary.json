@@ -1,0 +1,62 @@
+{
+  "sourceCommit": "a8032e1b0702ef40461ba08baf98c246e2dad93a",
+  "rows": [
+    {
+      "gesture": 1,
+      "interactiveObservedFrames": 10,
+      "uniqueFullHashes": 10,
+      "renderToPublicationMs": {
+        "n": 10,
+        "p50": 19.940849999999998,
+        "p95": 31.4221,
+        "max": 31.4221
+      },
+      "publicationToWpfObservedMs": {
+        "n": 10,
+        "p50": 9.54855,
+        "p95": 60.3604,
+        "max": 60.3604
+      },
+      "fineObservedFrames": 1
+    },
+    {
+      "gesture": 2,
+      "interactiveObservedFrames": 14,
+      "uniqueFullHashes": 14,
+      "renderToPublicationMs": {
+        "n": 14,
+        "p50": 17.1916,
+        "p95": 29.3392,
+        "max": 29.3392
+      },
+      "publicationToWpfObservedMs": {
+        "n": 14,
+        "p50": 9.040700000000001,
+        "p95": 18.5736,
+        "max": 18.5736
+      },
+      "fineObservedFrames": 1
+    },
+    {
+      "gesture": 3,
+      "interactiveObservedFrames": 14,
+      "uniqueFullHashes": 14,
+      "renderToPublicationMs": {
+        "n": 14,
+        "p50": 17.136000000000003,
+        "p95": 28.8946,
+        "max": 28.8946
+      },
+      "publicationToWpfObservedMs": {
+        "n": 14,
+        "p50": 7.95195,
+        "p95": 21.4176,
+        "max": 21.4176
+      },
+      "fineObservedFrames": 1
+    }
+  ],
+  "observedSupersededInputPublications": 0,
+  "observedRenderRevisionRegressions": 0,
+  "scope": "Separate enhanced highlights run only; interactive summaries exclude release refined frame. ContextIdle WPF drawing observer, not DWM or physical display."
+}

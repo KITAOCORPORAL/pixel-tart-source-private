@@ -1,0 +1,50 @@
+{
+  "sourceCommit": "8fafd35fb30dfe5308191f86897126ca7fabc0f7",
+  "status": "PARTIAL_PHASE1_PASS_PHASE2_FAIL",
+  "originalSixFailuresUnchanged": true,
+  "assemblySha256": "547b102245f0809416236aa67ca36991d173cfedededbc38a28d2df13f04c213",
+  "serviceSha256": "35b5156aef43d09bce474ad9adef1281d436ffac66b2ece500f36339ddc209fd",
+  "packageManifestSha256": "55b64c6eefea806cc3f0c0a1fb536f30d85b7ad31082cf6c73c7505e3dd5c06c",
+  "phase1": {
+    "originalMethod": "HttpPhase1OfflineDraftAndProxyPersist",
+    "outcome": "Passed",
+    "providerConfigured": true,
+    "offlineEnforced": "Exclusive loopback-bound socket without listen; local service not started until original Phase1 ended",
+    "nativeImportAndOfflineRetryOriginalAssertions": true
+  },
+  "phase2": {
+    "originalMethod": "HttpPhase2RestartUploadPublishAndCopyLink",
+    "outcome": "Failed",
+    "failure": "Native copied link status did not reach expected text within original wait",
+    "sourceAnchor": "tests/RAWSelectionAssistant.WpfTests/OnlineSelectionHttpAppAcceptanceTests.cs:59",
+    "uploadRequests": 1,
+    "uploadStatuses": [
+      200
+    ],
+    "publishRequests": 1,
+    "publishStatuses": [
+      200
+    ],
+    "notClaimed": "No successful clipboard/native copy or complete phase claim; failure cause remains unverified"
+  },
+  "remainingMethods": "Not executed after original Phase2 failure; no wrong-project or confirmation snapshot fabricated",
+  "guard": {
+    "limitBytes": 2147483648,
+    "samples": 10886,
+    "stopped": false,
+    "reason": null,
+    "exitCode": 1,
+    "seconds": 78.53099999998813,
+    "privatePeakBytes": 336576512,
+    "workingSetPeakBytes": 422424576,
+    "observedOwnedProcesses": 15,
+    "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+  },
+  "ownerKeyPolicy": "Random single-run test key in process environments only, no cleartext key written or exported",
+  "serviceStopped": true,
+  "noBrowser": true,
+  "noExternalNetwork": true,
+  "noRealClients": true,
+  "noSend": true,
+  "scope": "Exact original methods and source-bound WPF assembly in independent complete-App hosts; not ordinary packaged EXE or full workflow acceptance"
+}

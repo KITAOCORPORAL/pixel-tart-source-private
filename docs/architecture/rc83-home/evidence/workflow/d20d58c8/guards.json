@@ -1,0 +1,55 @@
+{
+  "sourceCommit": "d20d58c8d16d68dcc73e5caed7ecd3c3a3a49517",
+  "nonExclusive": true,
+  "scope": "Separate isolated desktops/workspace; unrelated regressions may run; no performance conclusion",
+  "launches": {
+    "phase1": {
+      "limitBytes": 2147483648,
+      "samples": 1126,
+      "stopped": false,
+      "reason": null,
+      "exitCode": 0,
+      "seconds": 72.35999999998603,
+      "privatePeakBytes": 58179584,
+      "workingSetPeakBytes": 130314240,
+      "observedOwnedProcesses": 1,
+      "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+    },
+    "phase2": {
+      "limitBytes": 2147483648,
+      "samples": 1065,
+      "stopped": false,
+      "reason": null,
+      "exitCode": 0,
+      "seconds": 69.1710000000021,
+      "privatePeakBytes": 65630208,
+      "workingSetPeakBytes": 140201984,
+      "observedOwnedProcesses": 1,
+      "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+    },
+    "customer": {
+      "limitBytes": 2147483648,
+      "samples": 3252,
+      "stopped": false,
+      "reason": null,
+      "exitCode": 0,
+      "seconds": 23.280999999988126,
+      "privatePeakBytes": 134414336,
+      "workingSetPeakBytes": 230805504,
+      "observedOwnedProcesses": 19,
+      "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+    },
+    "studio": {
+      "limitBytes": 2147483648,
+      "samples": 1559,
+      "stopped": false,
+      "reason": null,
+      "exitCode": 0,
+      "seconds": 20.812000000005355,
+      "privatePeakBytes": 111534080,
+      "workingSetPeakBytes": 200499200,
+      "observedOwnedProcesses": 5,
+      "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+    }
+  }
+}

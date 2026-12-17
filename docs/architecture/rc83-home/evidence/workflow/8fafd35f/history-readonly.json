@@ -1,0 +1,26 @@
+{
+  "sourceCommit": "8fafd35fb30dfe5308191f86897126ca7fabc0f7",
+  "status": "PASS_READ_ONLY_IDENTITY",
+  "scope": "Current isolated Flow04 DB history rows only; not visible History page or finance UI acceptance",
+  "mode": "ro/query_only",
+  "rows": [
+    {
+      "phase": "capture",
+      "sameProjectId": true,
+      "unarchivedProjects": 1,
+      "sameBookingId": true,
+      "financeRows": 0,
+      "databaseSha256": "eace36d580e90a4523bac709b164143c22e188b260a375842d519c0e1b35d58e",
+      "unchanged": true
+    },
+    {
+      "phase": "studio",
+      "sameProjectId": true,
+      "unarchivedProjects": 1,
+      "sameBookingId": true,
+      "financeRows": 0,
+      "databaseSha256": "eb1cf404d1d9d7d2b70d1b81ff48164ea8e04b57a90a116f2467da477e81a132",
+      "unchanged": true
+    }
+  ]
+}

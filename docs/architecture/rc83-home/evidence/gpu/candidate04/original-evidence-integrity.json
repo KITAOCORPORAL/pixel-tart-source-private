@@ -1,0 +1,138 @@
+{
+  "sourceCommit": "8fafd35fb30dfe5308191f86897126ca7fabc0f7",
+  "parseOnly": true,
+  "productGpuOrBuildExecuted": false,
+  "allOriginalEvidenceUnchanged": true,
+  "files": [
+    {
+      "scope": "report",
+      "relative": "binding.json",
+      "sha256": "4aa98edd5c851627fe987c678e43736ebbfefe30c7318ace57ee1f24f70d3d7d"
+    },
+    {
+      "scope": "report",
+      "relative": "probes-binding.json",
+      "sha256": "75eb06f5ea06ec42984fbffbf4b8f3111d5e1f8ea557c12a73e301d9989f8a97"
+    },
+    {
+      "scope": "report",
+      "relative": "summary.json",
+      "sha256": "2f4bf98f65b9b5b41cffe0f48c62e0d9e67614b0554c959a9ed69e1abf34f5a3"
+    },
+    {
+      "scope": "report",
+      "relative": "execution.json",
+      "sha256": "1229787458dec7199f08c76775df9c475b8ac9910cd6e3c5a80c8ef87d183a6c"
+    },
+    {
+      "scope": "run",
+      "relative": "320/output/result.json",
+      "sha256": "77b139d8091ee7e698fadb9afd2a40884b2be059ecc4fb94db3d96167aa6fda0"
+    },
+    {
+      "scope": "run",
+      "relative": "320/guard.json",
+      "sha256": "40e609ea9daf2e7a8ce5604982fcdd6d60a6827d6f0610eb73f24cbf00408a11"
+    },
+    {
+      "scope": "run",
+      "relative": "320/gpu-samples.json",
+      "sha256": "cd8634f3a4380a3d71ed2efbba88eb88db1b465a7d30142b6f14e3e9e3201045"
+    },
+    {
+      "scope": "run",
+      "relative": "320/run.log",
+      "sha256": "e4d03ce0e5d9e204d41fabc9f345e107c92e759ca5d9a765c00ed0142c8335f2"
+    },
+    {
+      "scope": "run",
+      "relative": "800/output/result.json",
+      "sha256": "4a882ec095210a98e5be17c1db31faff338e2ddf71b3b4e022605fe0b94593ee"
+    },
+    {
+      "scope": "run",
+      "relative": "800/guard.json",
+      "sha256": "d28e7b210f76d420a7b22f7f3ca626972986cbedd78d8e03efc6593fdc33faa7"
+    },
+    {
+      "scope": "run",
+      "relative": "800/gpu-samples.json",
+      "sha256": "97e766d0046f677ba5530872f8e9cc904c6dd578871ca7e04a9e61cfecf20c78"
+    },
+    {
+      "scope": "run",
+      "relative": "800/run.log",
+      "sha256": "e4d03ce0e5d9e204d41fabc9f345e107c92e759ca5d9a765c00ed0142c8335f2"
+    },
+    {
+      "scope": "run",
+      "relative": "1600/output/result.json",
+      "sha256": "c7faa192557deac572e789ae8ea2b72a0a4545aa447459a6d265f65c3337d55a"
+    },
+    {
+      "scope": "run",
+      "relative": "1600/guard.json",
+      "sha256": "58514acc9aa6fa47e1db2531186bd8c7ee61bb645874d88a144de25f8a6d3256"
+    },
+    {
+      "scope": "run",
+      "relative": "1600/gpu-samples.json",
+      "sha256": "0b95a23aaeb8dd674ff6012f04a2ba54a6df3ae88167a2c4f25f2bf11f6d9d1b"
+    },
+    {
+      "scope": "run",
+      "relative": "1600/run.log",
+      "sha256": "e4d03ce0e5d9e204d41fabc9f345e107c92e759ca5d9a765c00ed0142c8335f2"
+    },
+    {
+      "scope": "run",
+      "relative": "2560/output/result.json",
+      "sha256": "904deb9fecb992403f078f7fc3d53953b8426203ea8d1114dd5f8fe848c6eb88"
+    },
+    {
+      "scope": "run",
+      "relative": "2560/guard.json",
+      "sha256": "bf51f66859d536740fdbd19bbe0f9eb26e12487c276631ff906e0c39cb3153ee"
+    },
+    {
+      "scope": "run",
+      "relative": "2560/gpu-samples.json",
+      "sha256": "4d19301eb523d3fcf403964f378ab890f02f85dd76f815db4cfa97c9fdabc772"
+    },
+    {
+      "scope": "run",
+      "relative": "2560/run.log",
+      "sha256": "27aef9757a6af9a2485452762b3da07a540929a9c5dffe721a8dacfc0a328130"
+    },
+    {
+      "scope": "run",
+      "relative": "4608/output/result.json",
+      "sha256": "37dd822778c4177a50ff87eb7233dcec8b3577b8b98bee2922850c54afea2a71"
+    },
+    {
+      "scope": "run",
+      "relative": "4608/guard.json",
+      "sha256": "5356624289bc339b5bc6b87410bc8ca7cb7eee53451ed5de9bca1def8648f180"
+    },
+    {
+      "scope": "run",
+      "relative": "4608/gpu-samples.json",
+      "sha256": "091125b0f247711fa0d2484a1ef70ccfec1304c6ec713a6632b9bcca11a1b745"
+    },
+    {
+      "scope": "run",
+      "relative": "4608/run.log",
+      "sha256": "27aef9757a6af9a2485452762b3da07a540929a9c5dffe721a8dacfc0a328130"
+    },
+    {
+      "scope": "run",
+      "relative": "preview/build.log",
+      "sha256": "9e9f519c844a30abf1cea6a4acad05fa29df5ec11ff4c417b5db5c75a017cc81"
+    },
+    {
+      "scope": "run",
+      "relative": "full/build.log",
+      "sha256": "0f1c8cde0ceb7fd10e0b06d8cb4d936534eb086c638cc4785e2a7d9259b49690"
+    }
+  ]
+}

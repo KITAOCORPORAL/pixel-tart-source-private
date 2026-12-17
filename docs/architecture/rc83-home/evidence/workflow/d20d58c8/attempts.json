@@ -1,0 +1,28 @@
+{
+  "sourceCommit": "d20d58c8d16d68dcc73e5caed7ecd3c3a3a49517",
+  "status": "FINAL_PROJECT04_PASS",
+  "attempts": [
+    {
+      "name": "project01",
+      "status": "BLOCKED_BEFORE_PRODUCT",
+      "reason": "Imported Phase ValidateSet collided with loop phase integer"
+    },
+    {
+      "name": "project02",
+      "status": "CAPTURE_PASS_CLIENT_LAUNCH_FAIL_RETAINED",
+      "reason": "Project-based dotnet test entry generated no TRX; direct vstest same unchanged DLL passed in separate customer02"
+    },
+    {
+      "name": "project03",
+      "status": "BUSINESS_PASS_DATABASE_PAIR_ASSERTION_FAIL_RETAINED",
+      "reason": "Helper Copy-Item retained old RAW mtime; 4 candidates outside unchanged five-minute pairing window, correct product rejection",
+      "evidence": "project03-fixture-failure.json"
+    },
+    {
+      "name": "project04",
+      "status": "PASS",
+      "reason": "Original stream-created fresh copies, same source bytes; all original assertions plus persisted compression source identity passed"
+    }
+  ],
+  "productOrAssertionChanged": false
+}

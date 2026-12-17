@@ -1,0 +1,165 @@
+{
+  "status": "PASS",
+  "rows": [
+    {
+      "deltaX": 0,
+      "deltaY": 0,
+      "zoom": 0.6666666666666666,
+      "firstTileAndOffscreenDrawMs": 142.0329,
+      "allTilesMs": 121.6769,
+      "finalOffscreenDrawMs": 20.3519,
+      "tileCount": 6,
+      "regions": [
+        "1546,1171,512,512",
+        "2058,1171,512,512",
+        "2570,1171,492,512",
+        "1546,1683,512,218",
+        "2058,1683,512,218",
+        "2570,1683,492,218"
+      ],
+      "nativeDimensionsCorrect": true
+    },
+    {
+      "deltaX": 256,
+      "deltaY": 0,
+      "zoom": 0.6666666666666666,
+      "firstTileAndOffscreenDrawMs": 160.6535,
+      "allTilesMs": 336.5623,
+      "finalOffscreenDrawMs": 15.2707,
+      "tileCount": 6,
+      "regions": [
+        "1162,1171,512,512",
+        "1674,1171,512,512",
+        "2186,1171,492,512",
+        "1162,1683,512,218",
+        "1674,1683,512,218",
+        "2186,1683,492,218"
+      ],
+      "nativeDimensionsCorrect": true
+    },
+    {
+      "deltaX": 256,
+      "deltaY": 0,
+      "zoom": 0.6666666666666666,
+      "firstTileAndOffscreenDrawMs": 167.063,
+      "allTilesMs": 344.5716,
+      "finalOffscreenDrawMs": 13.8769,
+      "tileCount": 6,
+      "regions": [
+        "778,1171,512,512",
+        "1290,1171,512,512",
+        "1802,1171,492,512",
+        "778,1683,512,218",
+        "1290,1683,512,218",
+        "1802,1683,492,218"
+      ],
+      "nativeDimensionsCorrect": true
+    },
+    {
+      "deltaX": -256,
+      "deltaY": 0,
+      "zoom": 0.6666666666666666,
+      "firstTileAndOffscreenDrawMs": 141.7125,
+      "allTilesMs": 127.7896,
+      "finalOffscreenDrawMs": 13.9195,
+      "tileCount": 6,
+      "regions": [
+        "1162,1171,512,512",
+        "1674,1171,512,512",
+        "2186,1171,492,512",
+        "1162,1683,512,218",
+        "1674,1683,512,218",
+        "2186,1683,492,218"
+      ],
+      "nativeDimensionsCorrect": true
+    },
+    {
+      "deltaX": -256,
+      "deltaY": 0,
+      "zoom": 0.6666666666666666,
+      "firstTileAndOffscreenDrawMs": 195.096,
+      "allTilesMs": 403.7315,
+      "finalOffscreenDrawMs": 14.156,
+      "tileCount": 6,
+      "regions": [
+        "1546,1171,512,512",
+        "2058,1171,512,512",
+        "2570,1171,492,512",
+        "1546,1683,512,218",
+        "2058,1683,512,218",
+        "2570,1683,492,218"
+      ],
+      "nativeDimensionsCorrect": true
+    },
+    {
+      "deltaX": 0,
+      "deltaY": 256,
+      "zoom": 0.6666666666666666,
+      "firstTileAndOffscreenDrawMs": 167.8198,
+      "allTilesMs": 344.0558,
+      "finalOffscreenDrawMs": 13.9472,
+      "tileCount": 6,
+      "regions": [
+        "1546,787,512,512",
+        "2058,787,512,512",
+        "2570,787,492,512",
+        "1546,1299,512,218",
+        "2058,1299,512,218",
+        "2570,1299,492,218"
+      ],
+      "nativeDimensionsCorrect": true
+    },
+    {
+      "deltaX": 0,
+      "deltaY": -256,
+      "zoom": 0.6666666666666666,
+      "firstTileAndOffscreenDrawMs": 141.1192,
+      "allTilesMs": 127.2303,
+      "finalOffscreenDrawMs": 13.8855,
+      "tileCount": 6,
+      "regions": [
+        "1546,1171,512,512",
+        "2058,1171,512,512",
+        "2570,1171,492,512",
+        "1546,1683,512,218",
+        "2058,1683,512,218",
+        "2570,1683,492,218"
+      ],
+      "nativeDimensionsCorrect": true
+    },
+    {
+      "deltaX": 0,
+      "deltaY": 0,
+      "zoom": 0.6666666666666666,
+      "firstTileAndOffscreenDrawMs": 141.4778,
+      "allTilesMs": 127.3557,
+      "finalOffscreenDrawMs": 14.1196,
+      "tileCount": 6,
+      "regions": [
+        "1546,1171,512,512",
+        "2058,1171,512,512",
+        "2570,1171,492,512",
+        "1546,1683,512,218",
+        "2058,1683,512,218",
+        "2570,1683,492,218"
+      ],
+      "nativeDimensionsCorrect": true
+    }
+  ],
+  "proxyMs": 494.7656,
+  "panP50Ms": 127.7896,
+  "panP95Ms": 403.7315,
+  "firstOffscreenP50Ms": 142.0329,
+  "firstOffscreenP95Ms": 195.096,
+  "cancelMs": 0.1498,
+  "recipeUnchanged": true,
+  "finalUnchanged": true,
+  "sourceUnchanged": true,
+  "sourceSha256": "5F1F9B5B7899D983042CA038E7718B4EF6BB9D0F54CE05C15B66BF86316C02DD",
+  "sourceWidth": 4608,
+  "sourceHeight": 3072,
+  "overlappingRegionRequests": 24,
+  "dpiScale": 1.5,
+  "cancelStage": "Immediately after RequestR54NodeDetail within its 100ms debounce, not proof of mid-native cancellation",
+  "scope": "Official product P-path methods, actual 100% physical source-pixel viewport (zoom*dpi=1), native tiles and actual offscreen WPF draw; not physical P key/mouse/present FPS"
+}

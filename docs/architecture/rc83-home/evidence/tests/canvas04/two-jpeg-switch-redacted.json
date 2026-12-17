@@ -1,0 +1,55 @@
+{
+  "sourceCommit": "8fafd35fb30dfe5308191f86897126ca7fabc0f7",
+  "testAssemblySha256": "547b102245f0809416236aa67ca36991d173cfedededbc38a28d2df13f04c213",
+  "scope": "Independent additional original-method run; original suite and preceding TIFF failures unchanged",
+  "method": "LargePhotoSwitchProjectAndLockedSaveNeverPublishPartialVersion",
+  "tag": "canvasderiv04-jpegswitch",
+  "outcome": "PASS",
+  "exitCode": 0,
+  "inputs": [
+    {
+      "pixels": 10119040,
+      "height": 2608,
+      "format": "JPEG",
+      "camera": "Sony A330",
+      "width": 3880,
+      "sha256": "358E99E1444D9AAED3E0CEC389A8944F4DB9560EE9AD906A7FD41077DAE41593"
+    },
+    {
+      "format": "JPEG",
+      "pixels": 398664,
+      "sha256": "88CB7A73381D1F0246F363C6E2F74815B4B683AD0BA4C7895DF550673A661580",
+      "width": 588,
+      "camera": "Sony A550",
+      "height": 678,
+      "lineage": "Existing candidate04 R3 product command JPEG export from bounded authorized RAW derivative",
+      "authorizedRawSha256": "5F1F9B5B7899D983042CA038E7718B4EF6BB9D0F54CE05C15B66BF86316C02DD"
+    }
+  ],
+  "originalSourcesUnchanged": true,
+  "isolatedCopiesUnchanged": true,
+  "guard": {
+    "limitBytes": 2147483648,
+    "stopped": false,
+    "privatePeakBytes": 232181760,
+    "workingSetPeakBytes": 285478912
+  },
+  "assertionScope": [
+    "Locked atomic save rejects and leaves previous file bytes and snapshot unchanged",
+    "Project switch cancels delayed work and leaves target with zero previous-project snapshots",
+    "Original project retains one snapshot"
+  ],
+  "limits": [
+    "A550 input is588x678, not full-resolution and not a second large-image performance sample",
+    "Original test includes deterministic commit/worker gates; not process-kill recovery or manual GUI acceptance",
+    "Original assertions and frozen DLL unchanged; no input resizing or new export generated for this supplement",
+    "TIFF84938021-byte rejection remains; original failed runs not converted to passes"
+  ],
+  "allAttemptsIncludingSupplement": {
+    "passed": 6,
+    "failedPreserved": 2,
+    "priorDependentPhaseBlocked": 1,
+    "executed": 8
+  },
+  "methodCoverage": "Six distinct requested methods have independent applicable passes across explicitly different input scopes; supplied JPEG+TIFF pair still cannot run all six successfully"
+}

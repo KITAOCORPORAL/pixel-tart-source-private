@@ -1,0 +1,21 @@
+{
+  "sourceCommit": "8fafd35fb30dfe5308191f86897126ca7fabc0f7",
+  "actualProjectReplayAttempts": 1,
+  "overwrotePriorEvidence": false,
+  "originalVerifierAssertionsUnchanged": true,
+  "preflightFailures": [
+    {
+      "phase": "PrepareDriver before build",
+      "reason": "Frozen clean src/tests gate temporarily refused; no driver artifacts existed; later clean check passed",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "phase": "module-observer before child launch",
+      "reason": "psutil absent in active Python module path; reused existing local psutil via process-only PYTHONPATH; no case existed",
+      "logSha256": "b303d2fc7264eeb0c1a3430f6ea7af257620017cf086d29827a80f811d4049de"
+    }
+  ],
+  "sourcesPrivate": true,
+  "noRealClients": true,
+  "noSend": true
+}

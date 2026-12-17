@@ -1,0 +1,104 @@
+{
+  "status": "PASS",
+  "sourceCommit": "a8032e1b0702ef40461ba08baf98c246e2dad93a",
+  "rows": [
+    {
+      "edge": 320,
+      "exitCode": 0,
+      "guard": {
+        "limitBytes": 2147483648,
+        "samples": 92,
+        "stopped": false,
+        "reason": null,
+        "exitCode": 0,
+        "seconds": 5.407000000006519,
+        "privatePeakBytes": 972296192,
+        "workingSetPeakBytes": 776441856,
+        "observedOwnedProcesses": 1,
+        "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+      },
+      "resultAvailable": true,
+      "nonExclusive": true
+    },
+    {
+      "edge": 800,
+      "exitCode": 0,
+      "guard": {
+        "limitBytes": 2147483648,
+        "samples": 127,
+        "stopped": false,
+        "reason": null,
+        "exitCode": 0,
+        "seconds": 7.437999999994645,
+        "privatePeakBytes": 1204408320,
+        "workingSetPeakBytes": 1028808704,
+        "observedOwnedProcesses": 1,
+        "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+      },
+      "resultAvailable": true,
+      "nonExclusive": true
+    },
+    {
+      "edge": 1600,
+      "exitCode": 0,
+      "guard": {
+        "limitBytes": 2147483648,
+        "samples": 243,
+        "stopped": false,
+        "reason": null,
+        "exitCode": 0,
+        "seconds": 14.219000000011874,
+        "privatePeakBytes": 1331765248,
+        "workingSetPeakBytes": 1209167872,
+        "observedOwnedProcesses": 1,
+        "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+      },
+      "resultAvailable": true,
+      "nonExclusive": true
+    },
+    {
+      "edge": 2560,
+      "exitCode": 0,
+      "guard": {
+        "limitBytes": 2147483648,
+        "samples": 89,
+        "stopped": false,
+        "reason": null,
+        "exitCode": 0,
+        "seconds": 5.296999999991385,
+        "privatePeakBytes": 883826688,
+        "workingSetPeakBytes": 854585344,
+        "observedOwnedProcesses": 1,
+        "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+      },
+      "resultAvailable": true,
+      "nonExclusive": true
+    },
+    {
+      "edge": 4608,
+      "exitCode": 0,
+      "guard": {
+        "limitBytes": 2147483648,
+        "samples": 190,
+        "stopped": false,
+        "reason": null,
+        "exitCode": 0,
+        "seconds": 11.25,
+        "privatePeakBytes": 1381015552,
+        "workingSetPeakBytes": 1344925696,
+        "observedOwnedProcesses": 1,
+        "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+      },
+      "resultAvailable": true,
+      "nonExclusive": true
+    }
+  ],
+  "sourceUnchanged": true,
+  "nonExclusive": true,
+  "limits": [
+    "320/800/1600 preview includes original CPU/automatic ICC preview and actual backend calls, three domains, five blend validation, forced fallback and cancellation.",
+    "2560/full explicit Execute PreviewComputePlan only, CPU pixel accumulation no sort; full uses master.Image.Rgb32. Full may be above automatic Accept.",
+    "CPU comparisons include error statistics and cannot yield pure speedup; no WPF drawing, ordinary App, physical display or new full-export claim.",
+    "Background GPU samples captured, no process interference. Only authorized A550 sample."
+  ]
+}
