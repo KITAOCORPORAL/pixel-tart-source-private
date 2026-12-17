@@ -50,7 +50,7 @@ namespace RAWSelectionAssistant.WpfTests;
     {
         EnsureTestApplication();using var vm=new ReferenceColorWorkspaceViewModel(new Dialogs(Path.GetTempPath()));var view=new PhotoGradePageView{DataContext=vm};
         foreach(var width in new[]{1100d,1366d,1600d}){view.Measure(new Size(width,900));view.Arrange(new Rect(0,0,width,900));view.UpdateLayout();view.ApplyR53Layout();Assert.AreEqual(width>=1200?Visibility.Visible:Visibility.Collapsed,((Border)view.FindName("R53Resources")).Visibility);}
-        vm.R53Professional=true;view.ApplyR53Layout();Assert.AreEqual(Visibility.Visible,((Border)view.FindName("R53SerialNodes")).Visibility);Assert.IsTrue(Grid.GetRow((Border)view.FindName("FilmstripArea"))>Grid.GetRow((Border)view.FindName("R53SerialNodes")));view.DataContext=null;await Task.CompletedTask;
+        vm.R53Professional=true;view.ApplyR53Layout();Assert.AreEqual(Visibility.Visible,((Border)view.FindName("R53SerialNodes")).Visibility);Assert.IsGreaterThan(Grid.GetRow((Border)view.FindName("R53SerialNodes")),Grid.GetRow((Border)view.FindName("FilmstripArea")));view.DataContext=null;await Task.CompletedTask;
     });
     [TestMethod]
     public Task BrushAndCompareShortcutHaveSingleNonConflictingMeaning() => RunSta(async () =>
@@ -210,7 +210,7 @@ namespace RAWSelectionAssistant.WpfTests;
             owner.Show();
             await owner.Dispatcher.InvokeAsync(() => { }, DispatcherPriority.ContextIdle);
             var panel = (FrameworkElement)view.FindName("RightPanel");
-            Assert.IsTrue(view.ActualWidth >= 1440);
+            Assert.IsGreaterThanOrEqualTo(1440d, view.ActualWidth);
             Assert.IsTrue(panel.IsVisible);
             Click(VisibleButton(view, b => Equals(b.ToolTip, "参数面板")));
             owner.UpdateLayout();

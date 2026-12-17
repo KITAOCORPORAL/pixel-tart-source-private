@@ -168,7 +168,7 @@ public sealed class AtomicPreviewCachePublicationTests
     {
         var root = Path.Combine(NewRoot(), new string('相', 85), new string('片', 88), "缓存");
         var expected = Path.Combine(root, Key + ".png");
-        Assert.IsTrue(expected.Length > 260);
+        Assert.IsGreaterThan(260, expected.Length);
         var data = ImageBytes();
         AtomicPreviewCachePublication.Publish(root, Key, Guid.NewGuid(), output => output.Write(data));
         CollectionAssert.AreEqual(new[] { expected }, Directory.GetFiles(root));
