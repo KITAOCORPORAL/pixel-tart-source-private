@@ -32,7 +32,11 @@ public partial class PhotoGradePageView
             var favorite=new Button{Content=new DarkroomIcon{Kind="star"},Height=20,Width=24,HorizontalAlignment=HorizontalAlignment.Right,ToolTip="收藏 "+card.Name};favorite.Click+=(_,_)=>{workspace.ToggleR53Favorite(card.Name);RenderR53Resources();};cell.Children.Add(favorite);grid.Children.Add(cell);
             // Raster gallery uses the unchanged production bitmap renderer at <=192 px.
             // RAW/document-working-domain cards are explicitly unavailable until their matching adapter exists.
-            if(source is null||workspace.IsProfessionalRaw||workspace.Editor.AdjustmentStack.Graph is not null||card.Stack.Graph is not null){choose.IsEnabled=false;choose.ToolTip="当前输入尚无该预设的同域缩略适配；请使用右侧已支持工具";continue;}
+            if(source is null||workspace.IsProfessionalRaw||workspace.Editor.AdjustmentStack.Graph is not null||card.Stack.Graph is not null)
+            {
+                choose.IsEnabled=false;choose.ToolTip="当前输入尚无该预设的同域缩略适配；请使用右侧已支持工具";
+                content.Children.Remove(image);content.Children.Insert(0,new TextBlock{Text=source is null?"请选择照片":"使用右侧调色工具",Height=88,Width=108,TextWrapping=TextWrapping.Wrap,TextAlignment=TextAlignment.Center,VerticalAlignment=VerticalAlignment.Center,Foreground=new SolidColorBrush(Color.FromRgb(150,150,155))});continue;
+            }
             try
             {
                 var scale=Math.Min(1,192d/Math.Max(source.PixelWidth,source.PixelHeight));var small=new TransformedBitmap(source,new ScaleTransform(scale,scale));small.Freeze();var look=workspace.Editor.SelectedLook;

@@ -1,0 +1,25 @@
+{
+  "scope": "Targeted WPF UI test only",
+  "build": {
+    "log": "build06.log",
+    "errors": 0,
+    "warnings": 412,
+    "seconds": 21.98
+  },
+  "test": {
+    "name": "CompactScopeRailAndUnsupportedRawPresetsExplainStateWithoutBlankCards",
+    "outcome": "Passed"
+  },
+  "guard": {
+    "limitBytes": 2147483648,
+    "samples": 530,
+    "stopped": false,
+    "reason": null,
+    "exitCode": 0,
+    "seconds": 6.01600000000326,
+    "privatePeakBytes": 183578624,
+    "workingSetPeakBytes": 273436672,
+    "observedOwnedProcesses": 6,
+    "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+  }
+}

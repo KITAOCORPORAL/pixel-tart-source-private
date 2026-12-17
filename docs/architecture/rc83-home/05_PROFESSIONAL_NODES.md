@@ -27,3 +27,9 @@
 本轮编码前读取Microsoft WPF线程、Freezable与DPI官方资料及Resolve公开Color页面，URL/读取摘要见 [research.json](evidence/nodes83/research.json)。WPF Freezable不等于持有者生命周期完成；UI发布仍有身份/代次检查。Resolve只作公开交互参考，未读取或复制专有源码。
 
 沿用 [RC82固定Blender与Natron研究](../rc82-home/evidence/nodes/research.json) 中的独立选择、路由与画布设计。此轮Natron固定Viewer源码及许可证下载被网络重置，状态UNAVAILABLE，不称新源码研究完成。上述GPL实现没有复制、翻译或作为运行依赖加入产品。这里复用光镜原像素管线，未修改像素算法；不能据此宣称新色彩科学已满足节点算法门禁或全专业节点能力完成。
+
+## 原生控件截字与不支持预设的状态修复
+
+截图右侧22 DIP示波竖条继承全页按钮24 DIP高度，两个汉字被裁切。固定该按钮48 DIP高度，保持22 DIP宽度及原点击行为。预设空缩图的原因是原代码明确禁止RAW/带图结构的输入使用普通sRGB缩略渲染；保留这个色彩安全边界，以“使用右侧调色工具”替代空白图片，并保留不可用说明。没有用错误工作域生成所谓RAW预设预览，RAW预设同域适配仍未实现。
+
+新增专项原生控件测试1/1 PASS（ui01）：两行高度、四个不可用预设明确提示、示波展开行为和配方不变；build06 WPF测试工程0错误412警告。见 [ui.json](evidence/nodes83/ui.json)。未用此单项替代最终EXE目视和全仓回归。

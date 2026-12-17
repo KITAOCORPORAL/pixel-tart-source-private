@@ -84,6 +84,17 @@ public sealed class Rc83NodeInspectionTests
         Assert.AreSame(stack,vm.Editor.AdjustmentStack);Assert.IsFalse(node.IsCurrent);await Assert.ThrowsAsync<OperationCanceledException>(()=>node.RenderAsync(1600,null,default));
         }finally{root.Delete(true);}
     });
+    [TestMethod]public Task CompactScopeRailAndUnsupportedRawPresetsExplainStateWithoutBlankCards()=>RunSta(async()=>
+    {
+        EnsureTestApplication();var root=Directory.CreateTempSubdirectory("rc83-rail-");try{
+        using var vm=new ReferenceColorWorkspaceViewModel(new CompanyViewingMeasurementsTests.Dialogs());await Setup(vm,await Input(root.FullName));vm.R53Professional=true;
+        var page=new PhotoGradePageView{DataContext=vm};page.Measure(new Size(1400,900));page.Arrange(new Rect(0,0,1400,900));page.UpdateLayout();await vm.LayerThumbnailWork;
+        var rail=(System.Windows.Controls.Button)page.FindName("R54ScopesRail");Assert.IsTrue(rail.ActualHeight>=44,"Two Chinese scope characters require more than inherited 24 DIP button height.");
+        var cards=(System.Windows.Controls.StackPanel)page.FindName("R53ResourceContent");var grid=cards.Children.OfType<System.Windows.Controls.Primitives.UniformGrid>().Single();Assert.IsTrue(grid.Children.Count>=4);
+        foreach(var cell in grid.Children.OfType<System.Windows.Controls.StackPanel>()){var choose=cell.Children.OfType<System.Windows.Controls.Button>().First();Assert.IsFalse(choose.IsEnabled);var content=(System.Windows.Controls.StackPanel)choose.Content;Assert.IsFalse(content.Children.OfType<System.Windows.Controls.Image>().Any());Assert.IsTrue(content.Children.OfType<System.Windows.Controls.TextBlock>().Any(x=>x.Text=="使用右侧调色工具"));}
+        var recipe=JsonSerializer.Serialize(vm.Editor.AdjustmentStack);rail.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Button.ClickEvent));page.UpdateLayout();Assert.AreEqual(Visibility.Collapsed,rail.Visibility);Assert.AreEqual(recipe,JsonSerializer.Serialize(vm.Editor.AdjustmentStack));page.DataContext=null;
+        }finally{root.Delete(true);}
+    });
     [TestMethod]public Task AuthorizedRawNodeInspectionRetainsSourceAndShowsNativeViewport()=>RunSta(async()=>
     {
         var sample=Environment.GetEnvironmentVariable("KITAO_RC83_NODE_RAW");var output=Environment.GetEnvironmentVariable("KITAO_RC83_NODE_OUTPUT");if(string.IsNullOrEmpty(sample)||string.IsNullOrEmpty(output)){Assert.Inconclusive("Explicit authorized isolated RAW and output required.");return;}
