@@ -22,6 +22,92 @@ public sealed class Rc82LegacyRetentionTests
     private const long Budget = 2 * MasterBytes;
 
     [TestMethod]
+    [DataRow(false)]
+    [DataRow(true)]
+    public Task LocalNavigationReusesOnlyVerifiedPixelsAndRejectsSameSizeRestampedRaw(bool replace) => RunSta(async () =>
+    {
+        EnsureTestApplication();
+        using var files = new Sources(2);
+        var decoder = new ProgrammableDecoder();
+        using var vm = Workspace(new Dialogs(files.Output) { Files = files.Paths }, decoder);
+        await vm.ChooseTargetCommand.ExecuteAsync(null);
+        await vm.ProjectThumbnailWork;
+        var a = vm.Targets[0]; var b = vm.Targets[1];
+        await Activate(vm, b);
+        await Activate(vm, a);
+        var proof = b.RawProof;
+        using (var trace = StudioPreviewDiagnostics.Begin())
+        {
+            await Activate(vm, b);
+            string expected = proof is null ? "RawIdentityFullRead" : "RawNavigationProofHit";
+            Assert.IsTrue(trace.Observations.Any(x => x.Stage == expected), expected);
+        }
+        Assert.AreEqual(2, decoder.TotalCalls);
+        await Activate(vm, a);
+        var activeImage = vm.Editor.SourceImage;
+        using (var locked = File.Open(b.Path, FileMode.Open, FileAccess.ReadWrite, FileShare.None))
+        {
+            await vm.ActivateTargetCommand.ExecuteAsync(b);
+            Assert.AreSame(b, vm.FailedTarget);
+            Assert.AreSame(a, vm.ActiveTarget);
+        }
+        var original = File.GetLastWriteTimeUtc(b.Path);
+        var changed = await File.ReadAllBytesAsync(b.Path);
+        changed[^1] ^= 0x80;
+        var path = replace ? files.File("replacement.ARW") : b.Path;
+        await File.WriteAllBytesAsync(path, changed);
+        File.SetLastWriteTimeUtc(path, original);
+        if (replace) File.Move(path, b.Path, overwrite: true);
+        Assert.AreEqual(original, File.GetLastWriteTimeUtc(b.Path));
+        using (var trace = StudioPreviewDiagnostics.Begin())
+        {
+            await vm.ActivateTargetCommand.ExecuteAsync(b);
+            Assert.IsTrue(trace.Observations.Any(x => x.Stage == "RawIdentityFullRead"));
+            Assert.IsFalse(trace.Observations.Any(x => x.Stage == "RawNavigationProofHit"));
+        }
+        Assert.AreSame(b, vm.FailedTarget);
+        Assert.IsNull(b.RawProof);
+        Assert.AreSame(a, vm.ActiveTarget);
+        Assert.AreSame(activeImage, vm.Editor.SourceImage);
+        foreach (var target in vm.Targets) target.IsSelected = ReferenceEquals(target, b);
+        vm.QuickExportFormat = StudioExportFormat.Tiff;
+        await vm.ExportSelectedCommand.ExecuteAsync(null);
+        Assert.AreEqual(ReferenceExportStatus.Failed, b.ExportStatus);
+        Assert.IsEmpty(Directory.GetFiles(files.Output, "*.tif", SearchOption.AllDirectories));
+        Assert.AreEqual(2, decoder.TotalCalls);
+        await Drain(vm);
+        files.AssertOriginalsUnchanged(except: b.Path);
+    });
+
+    [TestMethod]
+    public Task MissingProofForcesFullReadAndExportNeverUsesTheNavigationShortcut() => RunSta(async () =>
+    {
+        EnsureTestApplication();
+        using var files = new Sources(2);
+        using var vm = Workspace(new Dialogs(files.Output) { Files = files.Paths }, new ProgrammableDecoder());
+        await vm.ChooseTargetCommand.ExecuteAsync(null);
+        await vm.ProjectThumbnailWork;
+        var a = vm.Targets[0]; var b = vm.Targets[1];
+        await Activate(vm, b);
+        a.RawProof = null;
+        using (var trace = StudioPreviewDiagnostics.Begin())
+        {
+            await Activate(vm, a);
+            Assert.IsTrue(trace.Observations.Any(x => x.Stage == "RawIdentityFullRead"));
+        }
+        using (var trace = StudioPreviewDiagnostics.Begin())
+        {
+            vm.QuickExportFormat = StudioExportFormat.Tiff;
+            await vm.ExportSelectedCommand.ExecuteAsync(null);
+            Assert.AreEqual(ReferenceExportStatus.Succeeded, a.ExportStatus, vm.ExportFailureSummary);
+            Assert.IsTrue(trace.Observations.Any(x => x.Stage == "RawIdentityFullRead"));
+            Assert.IsFalse(trace.Observations.Any(x => x.Stage == "RawNavigationProofHit"));
+        }
+        await Drain(vm);
+        files.AssertOriginalsUnchanged();
+    });
+
+    [TestMethod]
     public Task ManualRawBatchDecodesOnlyFirstDeduplicatesAndBindsUnopenedSourceIdentity() => RunSta(async () =>
     {
         EnsureTestApplication();

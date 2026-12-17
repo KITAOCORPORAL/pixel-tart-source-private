@@ -763,7 +763,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel : ObservableObject,
         {
             Editor.StopProcessing();
             Interlocked.Increment(ref _loadingActivations); IsLoading = true; StopProcessingCommand.RaiseCanExecuteChanged();StatusText = "正在载入活动预览…";
-            if (!await ValidateTargetIdentityAsync(target, token)) { target.Status = ReferenceTargetStatus.Failed; FailedTarget = target; StatusText = target.Error ?? "素材身份不可用"; RetryFailedTargetCommand.RaiseCanExecuteChanged(); return; }
+            if (!await ValidateTargetIdentityAsync(target, token, navigation: true)) { target.Status = ReferenceTargetStatus.Failed; FailedTarget = target; StatusText = target.Error ?? "素材身份不可用"; RetryFailedTargetCommand.RaiseCanExecuteChanged(); return; }
             if(target.RawDefinition is not null)
             {
                 target.SourceHash ??= target.ObservedSourceHash;await LoadPersistentVersionsAsync(target,token);
@@ -1151,6 +1151,7 @@ public sealed class ReferenceTargetItem : ObservableObject
     public Guid? LibraryId { get; set; }
     public string? SourceHash { get; set; }
     internal string? ObservedSourceHash { get; set; }
+    internal ViewingSourceLease.NavigationProof? RawProof { get; set; }
     internal string? MetadataDatabasePath { get; set; }
     private string _metadataStatus = "仅本次会话 · 未加入素材库";
     public string MetadataStatus { get => _metadataStatus; internal set => SetProperty(ref _metadataStatus, value); }

@@ -1,6 +1,7 @@
 using RAWSelectionAssistant.Core.Services.AssetLibrary;
 using RAWSelectionAssistant.Core.Services.Projects;
 using System.Security.Cryptography;
+using RAWSelectionAssistant.Services;
 namespace RAWSelectionAssistant.ViewModels;
 public sealed partial class ReferenceColorWorkspaceViewModel
 {
@@ -75,7 +76,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel
         }
     }
 
-    private async Task<bool> ValidateTargetIdentityAsync(ReferenceTargetItem target, CancellationToken token)
+    private async Task<bool> ValidateTargetIdentityAsync(ReferenceTargetItem target, CancellationToken token, bool navigation = false)
     {
         using var identityTiming = RAWSelectionAssistant.Services.StudioPreviewDiagnostics.Measure("SourceIdentityAndHash");
         if (target.LibraryId is Guid libraryId && target.AssetId is Guid assetId)
@@ -104,6 +105,30 @@ public sealed partial class ReferenceColorWorkspaceViewModel
             }
             catch (Exception error) when (error is IOException or UnauthorizedAccessException or InvalidDataException)
             { target.Error = "素材库离线或身份清单无效"; return false; }
+        }
+        if (target.LibraryId is null && target.AssetId is null && target.RawDefinition is null &&
+            RawMatchTiff16ProductPipeline.IsRaw(target.Path))
+        {
+            var source = (target.Path, target.SourceHash);
+            // Only reuse a previous full read to show already decoded pixels. A persisted
+            // operation, decode miss, or unverified photo always streams the original.
+            var prior = navigation && target.RawProof is { } proof &&
+                string.Equals(proof.Sha256, source.SourceHash, StringComparison.OrdinalIgnoreCase) &&
+                string.Equals(proof.Sha256, target.ObservedSourceHash, StringComparison.OrdinalIgnoreCase) &&
+                (string.Equals(target.RawMaster?.SourceSha256, proof.Sha256, StringComparison.OrdinalIgnoreCase) ||
+                    HasPreparedNeighbor(target)) ? proof : null;
+            var result = await Task.Run(() => ViewingSourceLease.VerifyRaw(source.Path, prior, token), token);
+            token.ThrowIfCancellationRequested();
+            if (source != (target.Path, target.SourceHash) || target.LibraryId is not null || target.AssetId is not null ||
+                (source.SourceHash is not null && !string.Equals(source.SourceHash.Trim(), result.Hash, StringComparison.OrdinalIgnoreCase)))
+            {
+                target.RawProof = null;
+                target.Error = "源文件内容或身份已变化，未替换历史照片";
+                return false;
+            }
+            target.ObservedSourceHash = result.Hash;
+            target.RawProof = result.Proof;
+            return true;
         }
         if (!File.Exists(target.Path)) { target.Error = "源文件缺失或离线"; return false; }
         await using var stream = new FileStream(target.Path, FileMode.Open, FileAccess.Read, FileShare.Read, 1024 * 1024, FileOptions.Asynchronous | FileOptions.SequentialScan);
