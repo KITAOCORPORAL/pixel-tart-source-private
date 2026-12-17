@@ -20,9 +20,9 @@ namespace RAWSelectionAssistant.WpfTests;
    var input=WriteInput(root.FullName,"input.png");Assert.IsTrue(await vm.LoadTargetAsync(input),vm.StatusText);
    vm.Editor.SetToolParameter(ColorStudioToolCatalog.GetParameters(ColorStudioNodeType.BasicTone).Single(p=>p.Key=="exposure"),.3);await vm.Editor.ApplyCommand.ExecuteAsync(null);
    view=PhotoPage(vm);Assert.IsNotNull(view.FindName("CropOverlay"));Assert.IsTrue(view.ExecuteR53PointerShortcut(System.Windows.Input.Key.C));await view.CropToolWork;
-   Assert.IsTrue(vm.RasterGeometryEditing,vm.StatusText);Assert.IsNotNull(vm.ActiveTarget!.RawDefinition?.Geometry);Assert.IsTrue(CropPanel(view)!.Visibility==Visibility.Visible,"Awaited crop entry publishes the actual controls.");
+   Assert.IsTrue(vm.RasterGeometryEditing,vm.StatusText);Assert.IsNotNull(vm.ActiveTarget!.RawDefinition?.Geometry);Assert.AreEqual(Visibility.Visible,CropPanel(view)!.Visibility,"Awaited crop entry publishes the actual controls.");
    await vm.RawLocalPreviewWork;await vm.LayerThumbnailWork;await System.Windows.Threading.Dispatcher.Yield(System.Windows.Threading.DispatcherPriority.ApplicationIdle);view.UpdateLayout();
-   var thumbs=Descendants(view).OfType<RAWSelectionAssistant.Views.StudioLayerThumbnail>().ToArray();Assert.IsTrue(thumbs.Length>=2,"Real layer effect and mask thumbnail controls");
+   var thumbs=Descendants(view).OfType<RAWSelectionAssistant.Views.StudioLayerThumbnail>().ToArray();Assert.IsGreaterThanOrEqualTo(2,thumbs.Length,"Real layer effect and mask thumbnail controls");
    var actual=thumbs.Where(t=>t.Node is not null).ToArray();Assert.IsTrue(actual.Any(t=>!t.Mask)&&actual.Any(t=>t.Mask),"Both routed effect and mask thumbnail controls exist.");
    Assert.IsNull(vm.LayerThumbnailFailure);Assert.IsNotNull(vm.LayerThumbnailContext);
    foreach(var thumb in actual){Assert.IsNotNull(thumb.RenderedImage,"Awaited current node thumbnail publishes its actual bitmap.");var expected=(thumb.Mask?vm.LayerThumbnailContext.Masks:vm.LayerThumbnailContext.Outputs)[thumb.Node!.Id];Assert.AreSame(expected,thumb.RenderedImage,"Control uses the matching shared node result, not a stale bitmap.");}
