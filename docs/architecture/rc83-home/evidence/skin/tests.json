@@ -1,0 +1,320 @@
+{
+  "status": "PASS_FINAL",
+  "groups": [
+    {
+      "group": "core01",
+      "total": 24,
+      "passed": 23,
+      "failed": 1,
+      "trxSha256": "f15ebac1cbea7656eba376bfc907496a79bab17865625d806c0918a1c1262801",
+      "results": [
+        {
+          "name": "EveryEffectControlChangesItsIntendedFixtureAndResetRestoresIdentity",
+          "outcome": "Passed",
+          "duration": "00:00:00.0647227"
+        },
+        {
+          "name": "BasicToneRampsRemainOrderedAndControlsHaveDistinctScopes",
+          "outcome": "Passed",
+          "duration": "00:00:00.0196758"
+        },
+        {
+          "name": "TinyBoundariesCancellationNonfiniteAndResourceLeaseAreSafe",
+          "outcome": "Passed",
+          "duration": "00:00:00.0245062"
+        },
+        {
+          "name": "LevelExtremeGammaKeepsAnalyticDarkPrecisionAndCurveTableMatchesAnalyticCurve",
+          "outcome": "Passed",
+          "duration": "00:00:00.0384255"
+        },
+        {
+          "name": "LevelsPreserveUneditedChannelsAndRejectCrossedEndpoints",
+          "outcome": "Passed",
+          "duration": "00:00:00.0236803"
+        },
+        {
+          "name": "CurvesPassThroughPointsStayWithinSegmentsAndSupportAddedDeletedPoints",
+          "outcome": "Passed",
+          "duration": "00:00:00.0459392"
+        },
+        {
+          "name": "LegacyByteStackKeepsNodeQuantizationUntilPrecisionIsExplicitlyUpgraded",
+          "outcome": "Passed",
+          "duration": "00:00:00.0948315"
+        },
+        {
+          "name": "DetailsReduceNoiseWithoutErasingStepAndSharpenDifferentFromDenoise",
+          "outcome": "Passed",
+          "duration": "00:00:00.0357846"
+        },
+        {
+          "name": "WhiteBalanceUsesRelativeDecodedColorAndNeutralTintHasOppositeDirections",
+          "outcome": "Passed",
+          "duration": "00:00:00.0224658"
+        },
+        {
+          "name": "ColorBalanceUsesIndependentTonalWeightsAndProtectsEndpoints",
+          "outcome": "Passed",
+          "duration": "00:00:00.0152425"
+        },
+        {
+          "name": "BasicToneLargeFrameMatchesSerialStripsIncludingLastPartialBand",
+          "outcome": "Passed",
+          "duration": "00:00:00.0960842"
+        },
+        {
+          "name": "QuantitativeToolFixtureRecordsColorAndToneChangesWithoutPretendingToBeRealPhotos",
+          "outcome": "Passed",
+          "duration": "00:00:00.0603495"
+        },
+        {
+          "name": "InvalidParametersAreRejectedAndCancellationInterruptsPixelWork",
+          "outcome": "Passed",
+          "duration": "00:00:00.0425119"
+        },
+        {
+          "name": "NewColorRangeSeparatesRelativeSaturationFromAbsoluteChromaAndKeepsFeatherContinuous",
+          "outcome": "Passed",
+          "duration": "00:00:00.0635903"
+        },
+        {
+          "name": "ExplicitVersionKeepsLegacyAndZeroIdentityAndInvalidVersionsFail",
+          "outcome": "Failed",
+          "duration": "00:00:00.0746088"
+        },
+        {
+          "name": "SkinUniformityProtectsGrayAndBlueAndMovesSampleTowardDeclaredTarget",
+          "outcome": "Passed",
+          "duration": "00:00:00.0242652"
+        },
+        {
+          "name": "NonReferenceEditsDoNotRepeatFullSourceAnalysisButReferenceMatchGetsActualPixels",
+          "outcome": "Passed",
+          "duration": "00:00:00.0660936"
+        },
+        {
+          "name": "ProductRenderingCanAvoidRetainingLargePerNodeDiagnosticsWithoutChangingPixels",
+          "outcome": "Passed",
+          "duration": "00:00:00.0633394"
+        },
+        {
+          "name": "SelectionMaskUsesFloatMembershipExcludesTransparentPixelsAndNeverMutatesInput",
+          "outcome": "Passed",
+          "duration": "00:00:00.0124824"
+        },
+        {
+          "name": "EveryNewToolDefaultIsExactFloatIdentityAndDisabledNodesPreserveIt",
+          "outcome": "Passed",
+          "duration": "00:00:00.0140110"
+        },
+        {
+          "name": "LowFrequencyUniformityPreservesTextureAndNeutralAndRoundtripDefinition",
+          "outcome": "Passed",
+          "duration": "00:00:00.3168965"
+        },
+        {
+          "name": "OldEnumValuesAndLegacyDevelopMathematicsAreUnchanged",
+          "outcome": "Passed",
+          "duration": "00:00:00.0949929"
+        },
+        {
+          "name": "UnknownFutureNodeIsRejectedInsteadOfSilentlyDiscardingItsEffect",
+          "outcome": "Passed",
+          "duration": "00:00:00.0939504"
+        },
+        {
+          "name": "FloatAndDisplayUseTheSameWholeStackWithoutNodeQuantization",
+          "outcome": "Passed",
+          "duration": "00:00:00.1180159"
+        }
+      ]
+    },
+    {
+      "group": "core02",
+      "total": 24,
+      "passed": 24,
+      "failed": 0,
+      "trxSha256": "7d87b7900e8f2c21dd9ca3b148b08004b86e90e3929ed8088968cac91fc37ed6",
+      "results": [
+        {
+          "name": "TinyBoundariesCancellationNonfiniteAndResourceLeaseAreSafe",
+          "outcome": "Passed",
+          "duration": "00:00:00.0460400"
+        },
+        {
+          "name": "LevelsPreserveUneditedChannelsAndRejectCrossedEndpoints",
+          "outcome": "Passed",
+          "duration": "00:00:00.0154326"
+        },
+        {
+          "name": "BasicToneRampsRemainOrderedAndControlsHaveDistinctScopes",
+          "outcome": "Passed",
+          "duration": "00:00:00.0173746"
+        },
+        {
+          "name": "BasicToneLargeFrameMatchesSerialStripsIncludingLastPartialBand",
+          "outcome": "Passed",
+          "duration": "00:00:00.0729308"
+        },
+        {
+          "name": "NonReferenceEditsDoNotRepeatFullSourceAnalysisButReferenceMatchGetsActualPixels",
+          "outcome": "Passed",
+          "duration": "00:00:00.0576741"
+        },
+        {
+          "name": "OldEnumValuesAndLegacyDevelopMathematicsAreUnchanged",
+          "outcome": "Passed",
+          "duration": "00:00:00.0988144"
+        },
+        {
+          "name": "EveryNewToolDefaultIsExactFloatIdentityAndDisabledNodesPreserveIt",
+          "outcome": "Passed",
+          "duration": "00:00:00.0221808"
+        },
+        {
+          "name": "SkinUniformityProtectsGrayAndBlueAndMovesSampleTowardDeclaredTarget",
+          "outcome": "Passed",
+          "duration": "00:00:00.0259172"
+        },
+        {
+          "name": "LegacyByteStackKeepsNodeQuantizationUntilPrecisionIsExplicitlyUpgraded",
+          "outcome": "Passed",
+          "duration": "00:00:00.0900474"
+        },
+        {
+          "name": "NewColorRangeSeparatesRelativeSaturationFromAbsoluteChromaAndKeepsFeatherContinuous",
+          "outcome": "Passed",
+          "duration": "00:00:00.0619882"
+        },
+        {
+          "name": "UnknownFutureNodeIsRejectedInsteadOfSilentlyDiscardingItsEffect",
+          "outcome": "Passed",
+          "duration": "00:00:00.0906542"
+        },
+        {
+          "name": "DetailsReduceNoiseWithoutErasingStepAndSharpenDifferentFromDenoise",
+          "outcome": "Passed",
+          "duration": "00:00:00.0541528"
+        },
+        {
+          "name": "WhiteBalanceUsesRelativeDecodedColorAndNeutralTintHasOppositeDirections",
+          "outcome": "Passed",
+          "duration": "00:00:00.0139211"
+        },
+        {
+          "name": "LevelExtremeGammaKeepsAnalyticDarkPrecisionAndCurveTableMatchesAnalyticCurve",
+          "outcome": "Passed",
+          "duration": "00:00:00.0394196"
+        },
+        {
+          "name": "CurvesPassThroughPointsStayWithinSegmentsAndSupportAddedDeletedPoints",
+          "outcome": "Passed",
+          "duration": "00:00:00.0583466"
+        },
+        {
+          "name": "ExplicitVersionKeepsLegacyAndZeroIdentityAndInvalidVersionsFail",
+          "outcome": "Passed",
+          "duration": "00:00:00.0740209"
+        },
+        {
+          "name": "InvalidParametersAreRejectedAndCancellationInterruptsPixelWork",
+          "outcome": "Passed",
+          "duration": "00:00:00.0499139"
+        },
+        {
+          "name": "FloatAndDisplayUseTheSameWholeStackWithoutNodeQuantization",
+          "outcome": "Passed",
+          "duration": "00:00:00.1052520"
+        },
+        {
+          "name": "QuantitativeToolFixtureRecordsColorAndToneChangesWithoutPretendingToBeRealPhotos",
+          "outcome": "Passed",
+          "duration": "00:00:00.0561120"
+        },
+        {
+          "name": "ColorBalanceUsesIndependentTonalWeightsAndProtectsEndpoints",
+          "outcome": "Passed",
+          "duration": "00:00:00.0143515"
+        },
+        {
+          "name": "LowFrequencyUniformityPreservesTextureAndNeutralAndRoundtripDefinition",
+          "outcome": "Passed",
+          "duration": "00:00:00.2747347"
+        },
+        {
+          "name": "EveryEffectControlChangesItsIntendedFixtureAndResetRestoresIdentity",
+          "outcome": "Passed",
+          "duration": "00:00:00.0613122"
+        },
+        {
+          "name": "ProductRenderingCanAvoidRetainingLargePerNodeDiagnosticsWithoutChangingPixels",
+          "outcome": "Passed",
+          "duration": "00:00:00.0628593"
+        },
+        {
+          "name": "SelectionMaskUsesFloatMembershipExcludesTransparentPixelsAndNeverMutatesInput",
+          "outcome": "Passed",
+          "duration": "00:00:00.0127220"
+        }
+      ]
+    },
+    {
+      "group": "skin",
+      "total": 7,
+      "passed": 7,
+      "failed": 0,
+      "trxSha256": "8b1d3b5307a826329bc436ff8aa1a8664f330dcc1748cfe4c4d17687dce47068",
+      "results": [
+        {
+          "name": "ActualSkinButtonAndPhotoPickPersistThroughProjectReopenAndRender",
+          "outcome": "Passed",
+          "duration": "00:00:03.2296049"
+        },
+        {
+          "name": "PendingSkinSampleCannotModifyEscapedLockedReadOnlyOrDifferentTargets",
+          "outcome": "Passed",
+          "duration": "00:00:00.0030087"
+        },
+        {
+          "name": "OrdinaryExposureNodeMaskLockUndoVariantReopenAndThumbnailRemainAvailable",
+          "outcome": "Passed",
+          "duration": "00:00:00.3569794"
+        },
+        {
+          "name": "VersionMenuKeepsLegacyUntilExplicitChoiceAndPersistsUndoReopenAndPngExport",
+          "outcome": "Passed",
+          "duration": "00:00:01.2047291"
+        },
+        {
+          "name": "GraphZoomPreservesThePointerAnchorIncludingTheDevelopedStageLane",
+          "outcome": "Passed",
+          "duration": "00:00:00.0018728"
+        },
+        {
+          "name": "RiskHintChangesAtFiftyWithoutLayoutOrRecipeSideEffectsAndResetsAcrossNodes",
+          "outcome": "Passed",
+          "duration": "00:00:01.1257267"
+        },
+        {
+          "name": "SkinSampleReadsTheNodeInputAndChangesTargetsInOneUndoStep",
+          "outcome": "Passed",
+          "duration": "00:00:00.0376441"
+        }
+      ]
+    }
+  ],
+  "wpfGuard": {
+    "limitBytes": 2147483648,
+    "samples": 561,
+    "stopped": false,
+    "reason": null,
+    "exitCode": 0,
+    "seconds": 7.969000000011874,
+    "privatePeakBytes": 228212736,
+    "workingSetPeakBytes": 296353792,
+    "observedOwnedProcesses": 5,
+    "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+  },
+  "limits": "First Core unknown-version validation failure retained; first WPF launcher wrong cwd executed zero tests, corrected absolute paths. WPF is production controls in test host on isolated desktop, not ordinary release EXE."
+}

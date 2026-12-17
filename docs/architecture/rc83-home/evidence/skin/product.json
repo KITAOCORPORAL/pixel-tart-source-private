@@ -1,0 +1,70 @@
+{
+  "status": "PASS",
+  "scope": "Actual product SkinV2 against independent MathNet complete result with same 256 synthetic and actual 800x533 authorized A550; SciPy cross-check in references",
+  "rows": [
+    {
+      "name": "synthetic",
+      "width": 256,
+      "height": 160,
+      "amount": 0,
+      "maxAbs": 0.0,
+      "sha256": "56b100cbd9275c6a369b4e32cec3fd8e02bff40c89ac061e5d4ee87e25235d40"
+    },
+    {
+      "name": "synthetic",
+      "width": 256,
+      "height": 160,
+      "amount": 30,
+      "maxAbs": 5.960464477539063e-08,
+      "sha256": "b8d6369fde967492c8a650659c7ce46433655c83b5b640ffd02da91f3889d527"
+    },
+    {
+      "name": "synthetic",
+      "width": 256,
+      "height": 160,
+      "amount": 50,
+      "maxAbs": 5.960464477539063e-08,
+      "sha256": "d5279387eef30fd70911d61107253ef9acc3ddd172ff97798ebf1528d77a2cd8"
+    },
+    {
+      "name": "synthetic",
+      "width": 256,
+      "height": 160,
+      "amount": 70,
+      "maxAbs": 5.960464477539063e-08,
+      "sha256": "6924fb8d6b8ca600ffff76cf4c072e55225588f3a24f8e1aa5b6a9c43910f00e"
+    },
+    {
+      "name": "authorized-raw",
+      "width": 800,
+      "height": 533,
+      "amount": 0,
+      "maxAbs": 0.0,
+      "sha256": "e17d3839263e7940f5648356f3f7c89aac12d076e125401f164e681f2805d2b9"
+    },
+    {
+      "name": "authorized-raw",
+      "width": 800,
+      "height": 533,
+      "amount": 30,
+      "maxAbs": 1.1920928955078125e-07,
+      "sha256": "57156a589a308c2906c55d3768dcbe19db289037a77562649758996bebf9b902"
+    },
+    {
+      "name": "authorized-raw",
+      "width": 800,
+      "height": 533,
+      "amount": 50,
+      "maxAbs": 6.12260919297114e-07,
+      "sha256": "9bc685a6ee608ce42ad8702a36c5619cff02d2da088c93061a27b567eadb4f6c"
+    },
+    {
+      "name": "authorized-raw",
+      "width": 800,
+      "height": 533,
+      "amount": 70,
+      "maxAbs": 8.41041924104502e-07,
+      "sha256": "56022f0160de66286bae75332942be66448afe4a2edf5377420412a1f2ca1b1e"
+    }
+  ]
+}

@@ -18,6 +18,7 @@ public static class ColorStudioToolProcessor
         for (var i = 0; i < samples.Length; i++)
         { if ((i & 8191) == 0) token.ThrowIfCancellationRequested(); if (!float.IsFinite(samples[i])) throw new ArgumentException("图像含无效浮点像素。"); }
         if (IsIdentity(node)) return source.Clone();
+        if (node.Type == ColorStudioNodeType.SkinTone && SkinToneV2.Enabled(node)) return SkinToneV2.Apply(source, node, token);
         if (node.Type == ColorStudioNodeType.Details) return ApplyDetails(source, node, token);
         if (node.Type == ColorStudioNodeType.BasicTone) return ApplyBasicTone(source, parameters, token);
         var input = source.Rgb32.Span; var output = GraphPixelAllocation.Allocate(input.Length);
@@ -146,6 +147,7 @@ public static class ColorStudioToolProcessor
 
     public static void Validate(ColorAdjustmentStackNode node)
     {
+        if (node.Type == ColorStudioNodeType.SkinTone) SkinToneV2.Validate(node);
         foreach (var parameter in ColorStudioToolCatalog.GetParameters(node.Type)) _ = ColorStudioToolCatalog.Value(node, parameter.Key);
         if (node.Type == ColorStudioNodeType.Levels)
             foreach (var channel in new[] { "rgb", "r", "g", "b" })

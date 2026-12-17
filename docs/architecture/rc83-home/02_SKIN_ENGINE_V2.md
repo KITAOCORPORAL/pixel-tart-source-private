@@ -26,3 +26,12 @@
 ## 重跑与边界
 
 `dotnet build evidence/skin/SkinReference.csproj -c Release -p:ProductDir=<RC82第五包DLL根> -p:ReferenceDir=<校验过MathNet根> --artifacts-path <D独立根> -o <D研究bin>`，再运行 `dotnet SkinReference.dll <获授权A550> <全新输出>`，最后固定SciPy环境 `python -B compare.py <输出>`。项目只链接已验第五包Core用于原解码与MathNet独立参考；Python完整重做转换和最终输出。所有原片/像素留本地，仓库仅脱敏数值与研究控制代码。无新运行依赖，不打包第三方研究DLL。新增输出不可覆盖历史。
+## 显式产品 V2 第一批接入与回归
+
+CPU处理器已按skin_version=2分支接入，缺字段/1保留旧公式；未知版本明确拒绝。正式肤色取样按钮右键可选原版或V2，锁/只读/线性域拒绝，旧照片不自动迁移。H/C沿旧独立参数，只有L使用新空间低频修正。6个float平面按24字节/像素登记，取消传到全部行/列；输出保留来源空间、位深、方向及元数据。PV8仍明确不支持，不新增GPU/第三方运行依赖。
+
+[实际产品800对照](evidence/skin/product.json)：固定A550 800×533及合成0/30/50/70最大绝对float差8.41e−7（阈值3e−6），零档严格相同；[双参考800](evidence/skin/references-800.json)记录完整过程。算法空间半径以1600像素标准缩放。初次研究驱动漏MetadataExtractor依赖而未运行成功，补正式依赖后另用新目录复验，未用失败数据替代。
+
+[专项回归](evidence/skin/tests.json)：Core24/24、WPF7/7。未知版本拒绝、原版/零强度恒等、细纹RMS和有效均匀量、中性条、1像素边界、NaN/取消/资源持有；真实控件右键选择、锁保护、撤销重做、工作文件保存重开、PNG导出及原图字节保护。WPF私有非输入桌面guard561样本，exit0，私有峰228212736B、工作集296353792B。首Core23/24失败和首辅助启动未执行测试均保留，最终复测没有删断言。
+
+仍未验证：普通最终EXE实体鼠标、真实人像、全幅RAW及TIFF16/ICC一致性、halo/噪声专项、PV8肤色。V2是可选首批能力，不能据800代理称商拍画质全部完成。
