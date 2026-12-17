@@ -55,7 +55,7 @@ public sealed class WorkspaceSaveRecoveryTests
         Assert.Fail("Recent-library product command did not reach expected switch result");
     }
     [TestMethod]
-    public Task FailedSwitchRepairsSavesThenSwitchesBackWithoutPoisonedDispose()=>RunSta(async()=>
+    public Task FailedSwitchRepairsSavesThenSwitchesBackWithoutPoisonedDispose()=>Rc83AppProcessFixture.RunPair<WorkspaceSaveRecoveryTests>(nameof(FailedSwitchRepairsSavesThenSwitchesBackWithoutPoisonedDispose),()=>RunSta(async()=>
     {
         EnsureTestApplication();await using var fixture=await Fixture.Create("switch");var original=fixture.Host.CurrentPage!;var canvas=original.ActiveCanvas!;
         canvas.Editor.Rename("A库尚未保存的恢复标题");var document=canvas.Editor.Document;var savedBytes=await File.ReadAllBytesAsync(fixture.CanvasPath);
@@ -81,7 +81,7 @@ public sealed class WorkspaceSaveRecoveryTests
         foreach(var retired in fixture.Pages){Assert.IsTrue(retired.ViewModel.P3RepositoryDisposeStarted);Assert.AreEqual(0,retired.ViewModel.P3PendingOperationCount);}
         await Record("RECOVERY_RESOURCE_RELEASE",new{pid=Environment.ProcessId,createdPages=fixture.Pages.Count,allPageRepositoriesDisposed=true,allTrackedOperationsDrained=true,firstAndSecondWriterLeasesReleased=true,firstAndSecondDatabasesExclusiveOpen=true,noTemporarySaveFiles=Directory.GetFiles(fixture.Store.DirectoryPath,"*.tmp").Length==0});
         await Record("INDEPENDENT_REOPEN",new{pid=Environment.ProcessId,root=fixture.Directory,canvasRoot=fixture.Store.DirectoryPath,canvasId=document.CanvasId,name=document.Name,first=fixture.First.ContainerPath,second=fixture.Second.ContainerPath});
-    });
+    }));
     [TestMethod]
     public Task FailedHostCloseNeverReturnsFalseSuccessAndCanRetryAfterSave()=>RunSta(async()=>
     {
@@ -206,7 +206,7 @@ public sealed class WorkspaceSaveRecoveryTests
         await SaveButton(page.ActiveCanvas!);fixture.FailCandidateCleanup=false;await fixture.Host.SwitchToContainerAsync(fixture.Second.ContainerPath);Assert.AreEqual(fixture.Second.LibraryId,fixture.Host.CurrentDescriptor?.LibraryId);
     });
     [TestMethod]
-    public Task IndependentProcessReopensRecoveredCanvasAndBothLibraryLeases()=>RunSta(async()=>
+    public Task IndependentProcessReopensRecoveredCanvasAndBothLibraryLeases()=>Rc83AppProcessFixture.RunPair<WorkspaceSaveRecoveryTests>(nameof(IndependentProcessReopensRecoveredCanvasAndBothLibraryLeases),()=>RunSta(async()=>
     {
         EnsureTestApplication();using var receipt=JsonDocument.Parse(await File.ReadAllTextAsync(Path.Combine(Root,"INDEPENDENT_REOPEN.json")));var expected=receipt.RootElement;
         Assert.AreNotEqual(expected.GetProperty("pid").GetInt32(),Environment.ProcessId);
@@ -224,7 +224,7 @@ public sealed class WorkspaceSaveRecoveryTests
         finally{await host.DisposeAsync();}
         await AssertLeaseAvailable(first);await AssertLeaseAvailable(second);
         await Record("INDEPENDENT_RESULT",new{pid=Environment.ProcessId,priorPid=expected.GetProperty("pid").GetInt32(),exactRecoveredName=true,canvasId=document.CanvasId,bothLeasesReleased=true});
-    });
+    }));
     private sealed class Fixture:IAsyncDisposable
     {
         public required string Directory {get;init;}
