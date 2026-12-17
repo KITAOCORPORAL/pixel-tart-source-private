@@ -1,0 +1,294 @@
+{
+  "scope": "Targeted Release WPF tests on isolated non-input desktop, original PV8 processing; not full repository or ordinary EXE acceptance",
+  "sourceFiles": [
+    {
+      "path": "src/RAWSelectionAssistant/ViewModels/ReferenceColorWorkspaceViewModel.NodeInspection.cs",
+      "sha256": "0d688cf897e6df0cfcbf57d9b32bc02450caa741a56982381b9f4f69b86e4c73"
+    },
+    {
+      "path": "src/RAWSelectionAssistant/Views/PhotoGradePageView.R54.NodePreview.cs",
+      "sha256": "146df95b0f45e2c4697439bea9887b8ccda18b28085e3aef3e9a17381f48c445"
+    },
+    {
+      "path": "src/RAWSelectionAssistant/Views/PhotoGradePageView.xaml.cs",
+      "sha256": "ae7267c7e316ccd67c1fce851d6d80152073f1d4ae5c0f99318a6c51d3b37286"
+    },
+    {
+      "path": "tests/RAWSelectionAssistant.WpfTests/Rc83NodeInspectionTests.cs",
+      "sha256": "80daaba29aef99eddae777ba8ec6171e00930de4160c155a6dfe1dacfc68a2a7"
+    }
+  ],
+  "runs": [
+    {
+      "run": "run01",
+      "results": [
+        {
+          "test": "RetiredOrCancelledInspectionCannotReturnNewWorkAndDisconnectedNodeIsRejected",
+          "outcome": "Passed",
+          "duration": "00:00:01.2224639"
+        },
+        {
+          "test": "IndependentReopenPreservesCopiedSubgraphMasksRoutingAndPixels",
+          "outcome": "Passed",
+          "duration": "00:00:02.7650061"
+        },
+        {
+          "test": "LocalExposureHasDifferentBeforeAndAfterInPhotoPageTilesAfterReopening",
+          "outcome": "Passed",
+          "duration": "00:00:03.6122000"
+        },
+        {
+          "test": "CtrlSelectionBoxMovePasteDeleteUseOneUndoStepAndPreserveGraph",
+          "outcome": "Passed",
+          "duration": "00:00:00.0130359"
+        },
+        {
+          "test": "NodeProxyAndNativeRegionUseFrozenRouteAndNeverChangeEditorOrExport",
+          "outcome": "Passed",
+          "duration": "00:00:02.3001548"
+        },
+        {
+          "test": "PKeyViewRefinesWithoutMutatingFinalAndEscCancelsLateTiles",
+          "outcome": "Passed",
+          "duration": "00:00:01.5177926"
+        },
+        {
+          "test": "PrepareCopiedSubgraphForIndependentReopen",
+          "outcome": "Passed",
+          "duration": "00:00:00.5283556"
+        }
+      ],
+      "guard": {
+        "limitBytes": 2147483648,
+        "samples": 1441,
+        "stopped": false,
+        "reason": null,
+        "exitCode": 0,
+        "seconds": 13.10999999998603,
+        "privatePeakBytes": 340934656,
+        "workingSetPeakBytes": 433004544,
+        "observedOwnedProcesses": 11,
+        "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+      }
+    },
+    {
+      "run": "run02",
+      "results": [
+        {
+          "test": "LocalExposureHasDifferentBeforeAndAfterInPhotoPageTilesAfterReopening",
+          "outcome": "Passed",
+          "duration": "00:00:03.7648946"
+        },
+        {
+          "test": "PrepareCopiedSubgraphForIndependentReopen",
+          "outcome": "Passed",
+          "duration": "00:00:00.4860657"
+        },
+        {
+          "test": "NodeProxyAndNativeRegionUseFrozenRouteAndNeverChangeEditorOrExport",
+          "outcome": "Passed",
+          "duration": "00:00:02.6551294"
+        },
+        {
+          "test": "CtrlSelectionBoxMovePasteDeleteUseOneUndoStepAndPreserveGraph",
+          "outcome": "Passed",
+          "duration": "00:00:00.0142157"
+        },
+        {
+          "test": "AuthorizedRawNodeInspectionRetainsSourceAndShowsNativeViewport",
+          "outcome": "Passed",
+          "duration": "00:00:05.5486370"
+        },
+        {
+          "test": "RoutedMixAndSerialGroupInspectionMatchExistingRendererAndIgnoreDownstream",
+          "outcome": "Failed",
+          "duration": "00:00:01.7628937"
+        },
+        {
+          "test": "PKeyViewRefinesWithoutMutatingFinalAndEscCancelsLateTiles",
+          "outcome": "Passed",
+          "duration": "00:00:01.4913292"
+        },
+        {
+          "test": "RetiredOrCancelledInspectionCannotReturnNewWorkAndDisconnectedNodeIsRejected",
+          "outcome": "Passed",
+          "duration": "00:00:01.0992959"
+        },
+        {
+          "test": "IndependentReopenPreservesCopiedSubgraphMasksRoutingAndPixels",
+          "outcome": "Passed",
+          "duration": "00:00:03.0164419"
+        }
+      ],
+      "guard": {
+        "limitBytes": 2147483648,
+        "samples": 2273,
+        "stopped": false,
+        "reason": null,
+        "exitCode": 1,
+        "seconds": 21.203000000008615,
+        "privatePeakBytes": 1029742592,
+        "workingSetPeakBytes": 1102565376,
+        "observedOwnedProcesses": 11,
+        "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+      }
+    },
+    {
+      "run": "run03",
+      "results": [
+        {
+          "test": "PKeyViewRefinesWithoutMutatingFinalAndEscCancelsLateTiles",
+          "outcome": "Passed",
+          "duration": "00:00:01.5531414"
+        },
+        {
+          "test": "NodeProxyAndNativeRegionUseFrozenRouteAndNeverChangeEditorOrExport",
+          "outcome": "Passed",
+          "duration": "00:00:02.5185482"
+        },
+        {
+          "test": "AuthorizedRawNodeInspectionRetainsSourceAndShowsNativeViewport",
+          "outcome": "Passed",
+          "duration": "00:00:05.3719189"
+        },
+        {
+          "test": "PrepareCopiedSubgraphForIndependentReopen",
+          "outcome": "Passed",
+          "duration": "00:00:00.6094995"
+        },
+        {
+          "test": "RoutedMixAndSerialGroupInspectionMatchExistingRendererAndIgnoreDownstream",
+          "outcome": "Passed",
+          "duration": "00:00:02.9757348"
+        },
+        {
+          "test": "LocalExposureHasDifferentBeforeAndAfterInPhotoPageTilesAfterReopening",
+          "outcome": "Passed",
+          "duration": "00:00:05.1164679"
+        },
+        {
+          "test": "IndependentReopenPreservesCopiedSubgraphMasksRoutingAndPixels",
+          "outcome": "Passed",
+          "duration": "00:00:04.2410951"
+        },
+        {
+          "test": "RetiredOrCancelledInspectionCannotReturnNewWorkAndDisconnectedNodeIsRejected",
+          "outcome": "Passed",
+          "duration": "00:00:01.0561287"
+        },
+        {
+          "test": "CtrlSelectionBoxMovePasteDeleteUseOneUndoStepAndPreserveGraph",
+          "outcome": "Passed",
+          "duration": "00:00:00.0277165"
+        }
+      ],
+      "guard": {
+        "limitBytes": 2147483648,
+        "samples": 2506,
+        "stopped": false,
+        "reason": null,
+        "exitCode": 0,
+        "seconds": 25.23499999998603,
+        "privatePeakBytes": 946651136,
+        "workingSetPeakBytes": 1005826048,
+        "observedOwnedProcesses": 11,
+        "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+      }
+    },
+    {
+      "run": "run04",
+      "results": [
+        {
+          "test": "RoutedMixAndSerialGroupInspectionMatchExistingRendererAndIgnoreDownstream",
+          "outcome": "Passed",
+          "duration": "00:00:02.9098929"
+        },
+        {
+          "test": "PKeyViewRefinesWithoutMutatingFinalAndEscCancelsLateTiles",
+          "outcome": "Passed",
+          "duration": "00:00:01.4576488"
+        },
+        {
+          "test": "LocalExposureHasDifferentBeforeAndAfterInPhotoPageTilesAfterReopening",
+          "outcome": "Passed",
+          "duration": "00:00:04.7947871"
+        },
+        {
+          "test": "AuthorizedRawNodeInspectionRetainsSourceAndShowsNativeViewport",
+          "outcome": "Passed",
+          "duration": "00:00:05.2108837"
+        },
+        {
+          "test": "RetiredOrCancelledInspectionCannotReturnNewWorkAndDisconnectedNodeIsRejected",
+          "outcome": "Passed",
+          "duration": "00:00:01.0223983"
+        },
+        {
+          "test": "RawDefinitionChangeInvalidatesInspectionWithoutChangingNodeStack",
+          "outcome": "Passed",
+          "duration": "00:00:00.9732947"
+        },
+        {
+          "test": "DisplayManagedInspectionUsesConvertedSingleRegionAndDetachClearsIt",
+          "outcome": "Passed",
+          "duration": "00:00:01.3446134"
+        },
+        {
+          "test": "CtrlSelectionBoxMovePasteDeleteUseOneUndoStepAndPreserveGraph",
+          "outcome": "Passed",
+          "duration": "00:00:00.0229971"
+        },
+        {
+          "test": "IndependentReopenPreservesCopiedSubgraphMasksRoutingAndPixels",
+          "outcome": "Passed",
+          "duration": "00:00:04.1188002"
+        },
+        {
+          "test": "NodeProxyAndNativeRegionUseFrozenRouteAndNeverChangeEditorOrExport",
+          "outcome": "Passed",
+          "duration": "00:00:02.2611417"
+        },
+        {
+          "test": "PrepareCopiedSubgraphForIndependentReopen",
+          "outcome": "Passed",
+          "duration": "00:00:00.5146786"
+        }
+      ],
+      "guard": {
+        "limitBytes": 2147483648,
+        "samples": 2602,
+        "stopped": false,
+        "reason": null,
+        "exitCode": 0,
+        "seconds": 26.171999999991385,
+        "privatePeakBytes": 945442816,
+        "workingSetPeakBytes": 1011548160,
+        "observedOwnedProcesses": 11,
+        "scope": "per-process owned descendant samples; not aggregate RAM or physical GPU memory"
+      }
+    }
+  ],
+  "latestBuild": {
+    "log": "build05.log",
+    "errors": 0,
+    "warnings": 409,
+    "elapsedSeconds": 23.04,
+    "scope": "WPF test project, shared dirty RC83 tree; not final package warning count"
+  },
+  "authorizedRaw": {
+    "sourceSha256": "5F1F9B5B7899D983042CA038E7718B4EF6BB9D0F54CE05C15B66BF86316C02DD",
+    "temporaryNodeReadOnly": true,
+    "nativeTiles": 2,
+    "recipeUnchanged": true,
+    "sourceUnchanged": true,
+    "scope": "Actual authorized RAW through original PV8 renderer in WPF test page; offscreen native control, not physical display or new release EXE"
+  },
+  "failureAnalysis": {
+    "run02": "Serial test attempted group setter without an explicit graph: setter left 1 while oracle assumed .5. Fixed setup to explicit graph and asserted group .5. Original pixel equality retained, later run03/run04 passed."
+  },
+  "visualReview": {
+    "image": "raw03/node-native-OFFSCREEN.png (local only)",
+    "result": "PARTIAL",
+    "observed": "Actual RAW detail, node canvas below photo and filmstrip below canvas; existing right narrow tool text clipped, left preset thumbnails empty. Offscreen WPF control, not monitor/GPU/ordinary EXE."
+  }
+}

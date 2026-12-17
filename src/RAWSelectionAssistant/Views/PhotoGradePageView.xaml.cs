@@ -49,6 +49,7 @@ public partial class PhotoGradePageView:UserControl
  }
  private void Detach(bool cancel)
  {
+  DetachR54NodePreview();
   DetachClippingWindow();
   EndPhotoPointerDrag();
   ExitViewingTable();var presets=r53PresetCancellation;r53PresetCancellation=null;presets?.Cancel();StopMaskOverlay();CancelMaskStroke();r53MultiWindow?.Close();r53ResourceWindow?.Close();
@@ -68,13 +69,14 @@ public partial class PhotoGradePageView:UserControl
  {
   if(model is null||!IsVisible||!IsLoaded||PhotoViewport.ActualWidth<=0||PhotoViewport.ActualHeight<=0)return;
   var dpi=VisualTreeHelper.GetDpi(PhotoViewport).DpiScaleX;
+  if(R54PreviewNodeId is not null){RequestR54NodeDetail();return;}
   if(model.IsProfessionalRaw)model.RequestProfessionalViewport(PhotoViewport.VisibleSourceRegion(),PhotoViewport.State.Zoom,dpi);
   else model.Editor.RequestPreviewZoom(PhotoViewport.State.Zoom,dpi);
  }
  private Point? panStart;
  private bool draggingPhotoSplit;
  private void FitPhoto(object sender,RoutedEventArgs e)=>PhotoViewport.State.Fit();
- private void ActualPhoto(object sender,RoutedEventArgs e)=>PhotoViewport.State.SetZoom(1);
+ private void ActualPhoto(object sender,RoutedEventArgs e)=>PhotoViewport.State.SetZoom(R54PreviewNodeId is null?1:1/VisualTreeHelper.GetDpi(PhotoViewport).DpiScaleX);
  private void ZoomOut(object sender,RoutedEventArgs e)=>PhotoViewport.State.SetZoom(PhotoViewport.State.Zoom/1.25);
  private void ZoomIn(object sender,RoutedEventArgs e)=>PhotoViewport.State.SetZoom(PhotoViewport.State.Zoom*1.25);
  private void PhotoWheel(object sender,MouseWheelEventArgs e){PhotoViewport.State.ZoomAbout(e.GetPosition(PhotoViewport),e.Delta>0?1.15:1/1.15);e.Handled=true;}
@@ -151,7 +153,7 @@ public partial class PhotoGradePageView:UserControl
  private void FileMenu(object sender,RoutedEventArgs e)=>Menu(sender,("导入照片",model?.ChooseTargetCommand),("打开项目",model?.OpenSessionCommand),("保存项目",model?.SaveSessionCommand));
  private void EditMenu(object sender,RoutedEventArgs e)=>Menu(sender,("撤销",model?.PhotoGradeUndoCommand),("重做",model?.PhotoGradeRedoCommand));
  private void AdjustMenu(object sender,RoutedEventArgs e)=>ShowAdjust(sender,e);
- private void ViewMenu(object sender,RoutedEventArgs e){var m=new ContextMenu();void Add(string text,Action action){var i=new MenuItem{Header=text};i.Click+=(_,_)=>action();m.Items.Add(i);}Add("适合窗口",()=>PhotoViewport.State.Fit());Add("100%",()=>PhotoViewport.State.SetZoom(1));Add("切换面板",()=>TogglePanel(sender,e));m.PlacementTarget=(UIElement)sender;m.IsOpen=true;}
+ private void ViewMenu(object sender,RoutedEventArgs e){var m=new ContextMenu();void Add(string text,Action action){var i=new MenuItem{Header=text};i.Click+=(_,_)=>action();m.Items.Add(i);}Add("适合窗口",()=>PhotoViewport.State.Fit());Add("100%",()=>ActualPhoto(sender,e));Add("切换面板",()=>TogglePanel(sender,e));m.PlacementTarget=(UIElement)sender;m.IsOpen=true;}
  private void HelpMenu(object sender,RoutedEventArgs e){DiagnosticsSection.IsExpanded=true;EditModes.SelectedIndex=0;DiagnosticsSection.BringIntoView();}
  private void Menu(object sender,params (string,System.Windows.Input.ICommand?)[] items){var m=new ContextMenu();foreach(var (text,command)in items)m.Items.Add(new MenuItem{Header=text,Command=command});m.PlacementTarget=(UIElement)sender;m.IsOpen=true;}
  internal ContextMenu CreateComparisonMenu(){var m=new ContextMenu();if(model is not null)foreach(var c in model.PhotographerComparisonModes){var i=new MenuItem{Header=c.Label,Tag=c.Value};i.Click+=(_,_)=>{if(model is not null)model.PhotographerComparisonValue=c.Value;};m.Items.Add(i);}return m;}

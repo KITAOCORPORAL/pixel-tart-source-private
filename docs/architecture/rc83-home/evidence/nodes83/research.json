@@ -1,0 +1,46 @@
+{
+  "utc": "2026-12-17T13:22:13.704916+00:00",
+  "sources": [
+    {
+      "name": "wpf-threading",
+      "url": "https://learn.microsoft.com/en-us/dotnet/desktop/wpf/advanced/threading-model",
+      "status": 200,
+      "bytes": 107713,
+      "sha256": "ac569d965e78c296384db54cc3a2086b5482a42a517ed5fe74b0e00252ed47f5"
+    },
+    {
+      "name": "wpf-freezable",
+      "url": "https://learn.microsoft.com/en-us/dotnet/desktop/wpf/advanced/freezable-objects-overview",
+      "status": 200,
+      "bytes": 76170,
+      "sha256": "d0e7d81a596be239b7300ac3ed53c6187ac72efbc90feda4bf4646f7f32f6f42"
+    },
+    {
+      "name": "wpf-dpi",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/hidpi/declaring-managed-apps-dpi-aware",
+      "status": 200,
+      "bytes": 66760,
+      "sha256": "083094dcdeb60a58766eada340a1bcfa8019387ce4b8139a3e8e07d595edfe3f"
+    },
+    {
+      "name": "natron-viewer",
+      "url": "https://raw.githubusercontent.com/NatronGitHub/Natron/c53d0febc083e46e6bd50cc0a2de64e4fa8a8fc7/Engine/ViewerInstance.cpp",
+      "status": "UNAVAILABLE",
+      "error": "URLError: <urlopen error [WinError 10054] \u8fdc\u7a0b\u4e3b\u673a\u5f3a\u8feb\u5173\u95ed\u4e86\u4e00\u4e2a\u73b0\u6709\u7684\u8fde\u63a5\u3002>"
+    },
+    {
+      "name": "natron-license",
+      "url": "https://raw.githubusercontent.com/NatronGitHub/Natron/c53d0febc083e46e6bd50cc0a2de64e4fa8a8fc7/LICENSE.txt",
+      "status": "UNAVAILABLE",
+      "error": "URLError: <urlopen error [WinError 10054] \u8fdc\u7a0b\u4e3b\u673a\u5f3a\u8feb\u5173\u95ed\u4e86\u4e00\u4e2a\u73b0\u6709\u7684\u8fde\u63a5\u3002>"
+    },
+    {
+      "name": "resolve-color",
+      "url": "https://www.blackmagicdesign.com/products/davinciresolve/color",
+      "status": 200,
+      "bytes": 370410,
+      "sha256": "6176d6b5e671f15107441d6ffd381c0d7310ade3f9297fb5c5119491ab3c7f7c"
+    }
+  ],
+  "scope": "Read public official docs and pinned source; no GPL code reuse, no binary dependency, no pixel formula change"
+}
