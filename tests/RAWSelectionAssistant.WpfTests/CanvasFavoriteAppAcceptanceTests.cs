@@ -86,30 +86,18 @@ public sealed partial class CanvasFavoriteAppAcceptanceTests
     private static async Task NativeExport(MainWindow window,string output)
     {
         var handle=new WindowInteropHelper(window).Handle;
+        var nativeOutput=CanvasSaveDialogFixture.ResolveOutput(output);
         var export=Task.Run(()=>
         {
             var main=AutomationElement.FromHandle(handle);
             var button=main.FindFirst(TreeScope.Descendants,new PropertyCondition(AutomationElement.AutomationIdProperty,"CanvasExport"));
             Assert.IsNotNull(button);((InvokePattern)button.GetCurrentPattern(InvokePattern.Pattern)).Invoke();
         });
-        var dialog=await Task.Run(async()=>
-        {
-            AutomationElement? found=null;var deadline=DateTime.UtcNow.AddSeconds(20);
-            while(found is null&&DateTime.UtcNow<deadline)
-            {
-                found=AutomationElement.FromHandle(handle).FindFirst(TreeScope.Descendants,new PropertyCondition(AutomationElement.NameProperty,"另存为"));
-                found??=AutomationElement.RootElement.FindFirst(TreeScope.Children,new AndCondition(new PropertyCondition(AutomationElement.ProcessIdProperty,Environment.ProcessId),new PropertyCondition(AutomationElement.NameProperty,"另存为")));
-                if(found is null)await Task.Delay(50);
-            }
-            Assert.IsNotNull(found,"Native save dialog");
-            var edit=found.FindFirst(TreeScope.Descendants,new AndCondition(new PropertyCondition(AutomationElement.ControlTypeProperty,ControlType.Edit),new PropertyCondition(AutomationElement.AutomationIdProperty,"1001")));
-            Assert.IsNotNull(edit,"Native file name field");((ValuePattern)edit.GetCurrentPattern(ValuePattern.Pattern)).SetValue(output);
-            var save=found.FindFirst(TreeScope.Descendants,new AndCondition(new PropertyCondition(AutomationElement.ControlTypeProperty,ControlType.Button),new PropertyCondition(AutomationElement.AutomationIdProperty,"1")));Assert.IsNotNull(save);
-            var evidence=new { dialog=found.Current.Name,fileNameId=edit.Current.AutomationId,saveName=save.Current.Name,saveId=save.Current.AutomationId, value=((ValuePattern)edit.GetCurrentPattern(ValuePattern.Pattern)).Current.Value };
-            ((InvokePattern)save.GetCurrentPattern(InvokePattern.Pattern)).Invoke();return evidence;
-        });
-        await File.WriteAllTextAsync(Path.Combine(Root,"NATIVE_EXPORT_DIALOG.json"),JsonSerializer.Serialize(dialog));
-        await export;await Wait(()=>File.Exists(output),"Native export file");
+        var evidence=await Task.Run(()=>CanvasSaveDialogFixture.Save(handle,nativeOutput));
+        await File.WriteAllTextAsync(Path.Combine(Root,"NATIVE_EXPORT_DIALOG.json"),JsonSerializer.Serialize(evidence));
+        await export;
+        await Wait(()=>File.Exists(nativeOutput),"Native export file");
+        Assert.IsTrue(File.Exists(output),"Canonical native destination must resolve to the original isolated output");
     }
     private static async Task<(AssetLibraryPage Page,FreeCanvasView View)> Open(MainWindow window,MainViewModel main,string library,CanvasDocument? document=null)
     {
