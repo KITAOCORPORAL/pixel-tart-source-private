@@ -5,7 +5,7 @@ using RAWSelectionAssistant.Core.Services.Projects;
 namespace PixelTart.MatchV4.Dx12;
 
 /// <summary>Pointwise PV8 subset. One upload/readback per chunk, all compatible DAG slots remain on device.</summary>
-public sealed partial class Dx12LinearGraphBackend : ILinearGraphComputeBackend
+public sealed partial class Dx12LinearGraphBackend : ILinearGraphComputeBackend, ILinearGraphPreviewPolicy
 {
     private readonly SemaphoreSlim gate=new(1,1);
     private readonly long maximumDeviceBytes;
@@ -15,10 +15,15 @@ public sealed partial class Dx12LinearGraphBackend : ILinearGraphComputeBackend
         if(maximumDeviceBytes<1<<20||maximumDeviceBytes>256L<<20||maximumPixels<256)throw new ArgumentOutOfRangeException();
         this.maximumDeviceBytes=maximumDeviceBytes;this.maximumPixels=maximumPixels;
     }
+    // On the measured five-node graph a 320x213 preview costs more to stage
+    // than it saves. Do not speculatively allocate an extra image for small views.
+    // Direct Execute is still available for guarded operator and full-frame comparisons.
+    public bool Accept(LinearGraphComputePlan plan, int pixels) => pixels is >= 196608 and <= 6553600;
+
     public float[] Execute(LinearGraphComputePlan plan,ReadOnlyMemory<float> input,CancellationToken token,out LinearGraphComputeTiming timing)
     {
         timing=new("DX12-PV8",0,0,0,0,0,0);token.ThrowIfCancellationRequested();
-        if(plan.Operations is <1 or >32||plan.Slots!=plan.Operations+1||input.Length%3!=0)throw new NotSupportedException("Unsupported PV8 plan");
+        if(plan.Operations is <1 or >32||plan.Slots!=plan.Operations+1||plan.Parameters.Length!=21+20*plan.Operations||input.IsEmpty||input.Length%3!=0)throw new NotSupportedException("Unsupported PV8 plan");
         gate.Wait(token);
         try
         {
@@ -29,14 +34,20 @@ public sealed partial class Dx12LinearGraphBackend : ILinearGraphComputeBackend
             if(pixels<256)throw new OutOfMemoryException("PV8 chunk budget too small");
             using var coefficients=device.AllocateReadOnlyBuffer(plan.Parameters.Span);
             var result=new float[input.Length];double upload=0,dispatch=0,readback=0;int tiles=0;long peak=0;
+            // Allocate once per execution, including a partial last chunk. No cross-project
+            // residency, no retained device handles when a dispatch fails or is cancelled.
+            int capacity=Math.Min(pixels,input.Length/3);
+            var clock=Stopwatch.StartNew();
+            using var source=device.AllocateReadOnlyBuffer<float>(capacity*3);
+            using var scratch=device.AllocateReadWriteBuffer<float>(checked(capacity*plan.Slots*3));
+            using var output=device.AllocateReadWriteBuffer<float>(capacity*3);
+            upload+=clock.Elapsed.TotalMilliseconds;
             for(int offset=0;offset<input.Length;)
             {
                 token.ThrowIfCancellationRequested();int count=Math.Min(pixels,(input.Length-offset)/3);int length=count*3;
-                var clock=Stopwatch.StartNew();using var source=device.AllocateReadOnlyBuffer(input.Span.Slice(offset,length));
-                using var scratch=device.AllocateReadWriteBuffer<float>(checked(count*plan.Slots*3));
-                using var output=device.AllocateReadWriteBuffer<float>(length);upload+=clock.Elapsed.TotalMilliseconds;
+                clock.Restart();source.CopyFrom(input.Span.Slice(offset,length),0);upload+=clock.Elapsed.TotalMilliseconds;
                 clock.Restart();device.For(count,new GraphShader(source,scratch,output,coefficients,plan.Operations,plan.Slots));dispatch+=clock.Elapsed.TotalMilliseconds;
-                token.ThrowIfCancellationRequested();clock.Restart();output.CopyTo(result.AsSpan(offset,length));readback+=clock.Elapsed.TotalMilliseconds;
+                token.ThrowIfCancellationRequested();clock.Restart();output.CopyTo(result.AsSpan(offset,length),0);readback+=clock.Elapsed.TotalMilliseconds;
                 token.ThrowIfCancellationRequested();offset+=length;tiles++;peak=Math.Max(peak,12L*count*(plan.Slots+2)+plan.Parameters.Length*4);
             }
             for(int i=0;i<result.Length;i++)if(!float.IsFinite(result[i]))throw new InvalidDataException($"Nonfinite PV8 GPU channel {i}");
@@ -64,12 +75,24 @@ public sealed partial class Dx12LinearGraphBackend : ILinearGraphComputeBackend
                 {
                     float3 effect;
                     if(p[at+1]>=0)effect=Load(ThreadIds.X,(int)p[at+1]);
-                    else if(p[at+19]!=0)effect=Matrix(at+10,input);
+                    else if(p[at+19]>0)effect=Matrix(at+10,input);
                     else
                     {
                         float gain=p[at+5];float lum=p[at+7]*input.X+p[at+8]*input.Y+p[at+9]*input.Z;
-                        if(p[at+6]!=0&&lum>0){float s=Hlsl.Log2(lum/.18f);float ev=p[at+6]*s/Hlsl.Sqrt(1+s*s);gain*=Hlsl.Pow(2,ev);}
-                        effect=input*gain;
+                        bool extended=p[at+19]<0;
+                        if((p[at+6]!=0||extended)&&lum>0)
+                        {
+                            float ev=0;
+                            if(p[at+6]!=0){float s=Hlsl.Log2(lum/.18f);ev=p[at+6]*s/Hlsl.Sqrt(1+s*s);}
+                            if(extended)
+                            {
+                                float t=lum*lum;
+                                ev+=p[at+11]*(.0324f/(t+.0324f))+p[at+10]*(t/(t+.5625f))
+                                    +p[at+13]*(.0016f/(t+.0016f))+p[at+12]*(t/(t+1));
+                            }
+                            gain*=Hlsl.Pow(2,ev);
+                        }
+                        effect=extended?(input+p[at+14]*(input-lum))*gain:input*gain;
                     }
                     int blend=(int)p[at+3];float3 mixed=effect;
                     if(blend==1)mixed=input*effect;

@@ -183,7 +183,7 @@ public sealed partial class LinearGraphV8
             ops[i]=new(node,space,Port(mix?"base":"rgb"),mix?Port("layer"):-1,aspect,token);
             index.Add(id,i+1);
         }
-        ComputePlan=BuildComputePlan();
+        PreviewComputePlan=BuildComputePlan();
     }
     // One scratch array per worker. Shared ancestors occupy one slot, not one full frame per branch.
     public int Slots => ops.Length+1;

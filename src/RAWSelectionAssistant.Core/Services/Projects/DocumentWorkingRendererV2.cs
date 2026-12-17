@@ -81,14 +81,14 @@ public static class DocumentWorkingRendererV2
   var prepared=Prepare(m,d,token);var size=ProfessionalRawLocalRenderer.Size(m,d);double scale=edge>0?Math.Min(1,edge/(double)Math.Max(size.Width,size.Height)):1;int w=Math.Max(1,(int)Math.Round(size.Width*scale)),h=Math.Max(1,(int)Math.Round(size.Height*scale));var averaged=new float[w*h*3];double rx=size.Width/(double)w,ry=size.Height/(double)h;
   // GPU only after source geometry sampling, before the existing ICC display transform.
   // Whole-image downsampling remains CPU: applying a nonlinear graph after averaging is not equivalent.
-  if(LinearGraphCompute.IsRegistered&&w==size.Width&&h==size.Height&&w*h>=65536&&prepared.Graph?.ComputePlan is not null)
+  if(w==size.Width && h==size.Height && LinearGraphCompute.Prepare(prepared.Graph,checked(w*h)) is { } job)
   {
    try
    {
    using var hold=StudioGlobalResources.ReserveWork(checked((long)w*h*24));
    Parallel.For(0,h,new ParallelOptions{CancellationToken=token,MaxDegreeOfParallelism=4},y=>
     FillRegion(m,prepared,0,y,w,1,averaged.AsSpan(y*w*3,w*3),token,null,applyGraph:false));
-   if(LinearGraphCompute.TryExecute(prepared.Graph,averaged,token,out var computed))
+   if(LinearGraphCompute.TryExecute(job,averaged,token,out var computed))
    {
     using var gpuCms=new LcmsRgbEngine();using var gpuTransform=gpuCms.CreateTransform(d.ColorState!.Working,gpuCms.StandardProfile("sRGB"));
     return new(w,h,gpuTransform.Convert(computed!,token),"32f","sRGB",1);
