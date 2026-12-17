@@ -16,21 +16,22 @@ public sealed class RawBatchTaskRecoveryClosureTests
     [TestMethod]
     public async Task RawCancel_PersistsCommittedItemAndRetryDoesNotDuplicateOutput()
     {
-        using var temp = new TempDirectory("RawCancelRecovery-" + Guid.NewGuid().ToString("N"));
+        var temp = new TempDirectory("RawCancelRecovery-" + Guid.NewGuid().ToString("N"));
         var database = await CreateDatabaseAsync(temp);
         var repository = new SqliteTaskRepository(database);
         var store = new RawToJpegRequestStore(temp.Combine("recovery"));
         var service = new DeterministicRawService(gateAfterFirstItem: true);
         var engine = CreateEngine(repository, new RawToJpegTaskHandler(store, service));
+        await using var lifetime = new RecoveryTestLifetime(database, engine, temp);
         var coordinator = new RawToJpegTaskCoordinator(engine, store, new FakeRawDecoder());
         var first = temp.CreateFile("source/first.ARW", [1]);
         var second = temp.CreateFile("source/second.ARW", [2]);
         var output = temp.Combine("output");
 
         var taskId = await coordinator.StartAsync(new([first, second], output, new()));
-        await service.FirstItemCheckpointPersisted.WaitAsync(TimeSpan.FromSeconds(10));
+        await WaitForPhase(service.FirstItemCheckpointPersisted, "first durable file");
         await coordinator.CancelAsync(taskId);
-        await coordinator.WaitForCompletionAsync(taskId).WaitAsync(TimeSpan.FromSeconds(10));
+        await WaitForPhase(coordinator.WaitForCompletionAsync(taskId), "cancellation");
 
         Assert.IsTrue(new RawToJpegRequestStore(temp.Combine("recovery")).TryGet(taskId, out var checkpoint));
         Assert.HasCount(1, checkpoint.StableResults);
@@ -40,9 +41,9 @@ public sealed class RawBatchTaskRecoveryClosureTests
             TaskLifecycleState.Cancelled or TaskLifecycleState.PartiallyCompleted);
 
         var restartedStore = new RawToJpegRequestStore(temp.Combine("recovery"));
-        var restartedEngine = CreateEngine(repository, new RawToJpegTaskHandler(restartedStore, service));
+        var restartedEngine = lifetime.Restarted = CreateEngine(repository, new RawToJpegTaskHandler(restartedStore, service));
         await restartedEngine.RetryAsync(taskId);
-        await restartedEngine.WaitForCompletionAsync(taskId).WaitAsync(TimeSpan.FromSeconds(10));
+        await WaitForPhase(restartedEngine.WaitForCompletionAsync(taskId), "retry");
 
         Assert.AreEqual(TaskLifecycleState.Completed, (await repository.GetAsync(taskId))!.State);
         Assert.IsFalse(new RawToJpegRequestStore(temp.Combine("recovery")).TryGet(taskId, out _));
@@ -51,27 +52,27 @@ public sealed class RawBatchTaskRecoveryClosureTests
         Assert.AreEqual(1, service.ProcessedSources.Count(path => PathEquals(path, second)));
         CollectionAssert.AreEqual(new byte[] { 1 }, await File.ReadAllBytesAsync(first));
         CollectionAssert.AreEqual(new byte[] { 2 }, await File.ReadAllBytesAsync(second));
-        SqliteTestIsolation.ClearPool(database);
     }
 
     [TestMethod]
     public async Task BatchCancel_PersistsCommittedItemAndRetryDoesNotDuplicateOutput()
     {
-        using var temp = new TempDirectory("BatchCancelRecovery-" + Guid.NewGuid().ToString("N"));
+        var temp = new TempDirectory("BatchCancelRecovery-" + Guid.NewGuid().ToString("N"));
         var database = await CreateDatabaseAsync(temp);
         var repository = new SqliteTaskRepository(database);
         var store = new BatchCompressionRequestStore(temp.Combine("recovery"));
         var service = new DeterministicBatchService(gateAfterFirstItem: true);
         var engine = CreateEngine(repository, new BatchCompressionTaskHandler(store, service));
+        await using var lifetime = new RecoveryTestLifetime(database, engine, temp);
         var coordinator = new BatchCompressionTaskCoordinator(engine, store);
         var first = temp.CreateFile("source/first.jpg", [1]);
         var second = temp.CreateFile("source/second.jpg", [2]);
         var output = temp.Combine("output");
 
         var taskId = await coordinator.StartAsync(new([first, second], output, new()));
-        await service.FirstItemCheckpointPersisted.WaitAsync(TimeSpan.FromSeconds(10));
+        await WaitForPhase(service.FirstItemCheckpointPersisted, "first durable file");
         await coordinator.CancelAsync(taskId);
-        await coordinator.WaitForCompletionAsync(taskId).WaitAsync(TimeSpan.FromSeconds(10));
+        await WaitForPhase(coordinator.WaitForCompletionAsync(taskId), "cancellation");
 
         Assert.IsTrue(new BatchCompressionRequestStore(temp.Combine("recovery")).TryGet(taskId, out var checkpoint));
         Assert.HasCount(1, checkpoint.StableResults);
@@ -79,9 +80,9 @@ public sealed class RawBatchTaskRecoveryClosureTests
         Assert.HasCount(1, Directory.GetFiles(output, "*.jpg"));
 
         var restartedStore = new BatchCompressionRequestStore(temp.Combine("recovery"));
-        var restartedEngine = CreateEngine(repository, new BatchCompressionTaskHandler(restartedStore, service));
+        var restartedEngine = lifetime.Restarted = CreateEngine(repository, new BatchCompressionTaskHandler(restartedStore, service));
         await restartedEngine.RetryAsync(taskId);
-        await restartedEngine.WaitForCompletionAsync(taskId).WaitAsync(TimeSpan.FromSeconds(10));
+        await WaitForPhase(restartedEngine.WaitForCompletionAsync(taskId), "retry");
 
         Assert.AreEqual(TaskLifecycleState.Completed, (await repository.GetAsync(taskId))!.State);
         Assert.IsFalse(new BatchCompressionRequestStore(temp.Combine("recovery")).TryGet(taskId, out _));
@@ -90,7 +91,6 @@ public sealed class RawBatchTaskRecoveryClosureTests
         Assert.AreEqual(1, service.ProcessedSources.Count(path => PathEquals(path, second)));
         CollectionAssert.AreEqual(new byte[] { 1 }, await File.ReadAllBytesAsync(first));
         CollectionAssert.AreEqual(new byte[] { 2 }, await File.ReadAllBytesAsync(second));
-        SqliteTestIsolation.ClearPool(database);
     }
 
     [TestMethod]
@@ -167,6 +167,107 @@ public sealed class RawBatchTaskRecoveryClosureTests
         Assert.IsFalse(new BatchCompressionRequestStore(temp.Combine("recovery")).TryGet(taskId, out _));
         CollectionAssert.AreEqual(new byte[] { 8 }, await File.ReadAllBytesAsync(source));
         SqliteTestIsolation.ClearPool(database);
+    }
+
+    private static async Task WaitForPhase(Task work, string phase)
+    {
+        try { await work.WaitAsync(TimeSpan.FromSeconds(10)); }
+        catch (TimeoutException error) { throw new TimeoutException($"Recovery wait failed at {phase}.", error); }
+    }
+
+    // A timeout in the test body does not stop either attempt. Close admissions and
+    // join both engines before clearing SQLite or disposing the isolated directory.
+    private sealed class RecoveryTestLifetime(PixelTartDatabase database, TaskEngine original, TempDirectory? root = null) : IAsyncDisposable
+    {
+        public TaskEngine? Restarted { get; set; }
+        public bool Drained { get; private set; }
+
+        public async ValueTask DisposeAsync()
+        {
+            var drain = Task.WhenAll(original.StopAsync(), Restarted?.StopAsync() ?? Task.CompletedTask);
+            try
+            {
+                await drain.WaitAsync(TimeSpan.FromSeconds(10));
+                Drained = true;
+            }
+            finally
+            {
+                // An undrained fixture remains available for diagnosis. Do not remove
+                // files or close the pool while work can still be writing a checkpoint.
+                if (drain.IsCompletedSuccessfully)
+                {
+                    SqliteTestIsolation.ClearPool(database);
+                    root?.Dispose();
+                }
+            }
+        }
+    }
+
+    [TestMethod]
+    [DataRow(true)]
+    [DataRow(false)]
+    public async Task FailureAfterFirstCommit_DrainsBeforeReleasingCheckpointAndSources(bool raw)
+    {
+        var temp = new TempDirectory();
+        var database = await CreateDatabaseAsync(temp);
+        var repository = new SqliteTaskRepository(database);
+        var recovery = temp.Combine("recovery");
+        var rawService = new DeterministicRawService(gateAfterFirstItem: true);
+        var batchService = new DeterministicBatchService(gateAfterFirstItem: true);
+        var rawStore = new RawToJpegRequestStore(recovery);
+        var batchStore = new BatchCompressionRequestStore(recovery);
+        var engine = CreateEngine(repository, raw
+            ? new RawToJpegTaskHandler(rawStore, rawService)
+            : new BatchCompressionTaskHandler(batchStore, batchService));
+        var suffix = raw ? ".ARW" : ".jpg";
+        var first = temp.CreateFile("source/first" + suffix, [1]);
+        var second = temp.CreateFile("source/second" + suffix, [2]);
+        var output = temp.Combine("output");
+        var lifetime = new RecoveryTestLifetime(database, engine);
+        var injected = new InvalidOperationException("Injected after the first checkpoint");
+        Guid taskId = default;
+        try
+        {
+            var actual = await Assert.ThrowsExactlyAsync<InvalidOperationException>(async () =>
+            {
+                await using var scope = lifetime;
+                taskId = raw
+                    ? await new RawToJpegTaskCoordinator(engine, rawStore, new FakeRawDecoder()).StartAsync(new([first, second], output, new()))
+                    : await new BatchCompressionTaskCoordinator(engine, batchStore).StartAsync(new([first, second], output, new()));
+                await WaitForPhase(raw ? rawService.FirstItemCheckpointPersisted : batchService.FirstItemCheckpointPersisted, "fault injection");
+                Assert.IsFalse(engine.WaitForCompletionAsync(taskId).IsCompleted);
+                throw injected;
+            });
+            Assert.AreSame(injected, actual);
+            Assert.IsTrue(lifetime.Drained);
+            Assert.IsTrue(engine.WaitForCompletionAsync(taskId).IsCompletedSuccessfully);
+            Assert.IsTrue((await repository.GetAsync(taskId))!.State is TaskLifecycleState.Cancelled or TaskLifecycleState.PartiallyCompleted);
+            if (raw)
+            {
+                Assert.IsTrue(new RawToJpegRequestStore(recovery).TryGet(taskId, out var saved));
+                Assert.HasCount(1, saved.StableResults);
+                CollectionAssert.AreEqual(new[] { second }, saved.PendingSourceFiles.ToArray());
+            }
+            else
+            {
+                Assert.IsTrue(new BatchCompressionRequestStore(recovery).TryGet(taskId, out var saved));
+                Assert.HasCount(1, saved.StableResults);
+                CollectionAssert.AreEqual(new[] { second }, saved.PendingSourceFiles.ToArray());
+            }
+            CollectionAssert.AreEqual(new[] { first }, (raw ? rawService.ProcessedSources : batchService.ProcessedSources).ToArray());
+            Assert.HasCount(1, Directory.GetFiles(output, "*.jpg"));
+            CollectionAssert.AreEqual(new byte[] { 0xFF, 0xD8, 0xFF, 0xD9 }, await File.ReadAllBytesAsync(Path.Combine(output, "first.jpg")));
+            CollectionAssert.AreEqual(new byte[] { 1 }, await File.ReadAllBytesAsync(first));
+            CollectionAssert.AreEqual(new byte[] { 2 }, await File.ReadAllBytesAsync(second));
+        }
+        finally
+        {
+            if (lifetime.Drained)
+            {
+                SqliteTestIsolation.ClearPool(database);
+                temp.Dispose();
+            }
+        }
     }
 
     private static async Task<PixelTartDatabase> CreateDatabaseAsync(TempDirectory temp)
