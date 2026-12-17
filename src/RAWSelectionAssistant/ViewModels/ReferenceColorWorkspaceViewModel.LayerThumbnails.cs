@@ -12,7 +12,17 @@ public sealed partial class ReferenceColorWorkspaceViewModel
  private long thumbnailRevision;private Guid? thumbnailTarget,thumbnailVariant;
  public StudioLayerThumbnailContext? LayerThumbnailContext{get;private set;}
  public BitmapSource? SceneExposureMaskPreview=>LayerThumbnailContext?.Masks.GetValueOrDefault(Guid.Empty);
- internal Task LayerThumbnailWork=>layerThumbnailQueue?.Work??Task.CompletedTask;
+ // During undo/redo the retiring queue may already be idle. Its replacement is
+ // submitted only after the current fine render, so an idle queue alone is stale.
+ internal Task LayerThumbnailWork => nodePreviewPending
+     ? AwaitThumbnailsAsync(RawLocalPreviewWork, rawLocalRevision)
+     : layerThumbnailQueue?.Work ?? Task.CompletedTask;
+ private async Task AwaitThumbnailsAsync(Task preview, long revision)
+ {
+     await preview;
+     if (!_disposed && revision == rawLocalRevision && layerThumbnailQueue is { } queue)
+         await queue.Work;
+ }
  private sealed record ThumbnailSnapshot(Guid Target,Guid? Variant,BitmapSource? Raster,ProfessionalRawMaster? Master,ProfessionalRawDefinition? Definition,ColorAdjustmentStack Stack,ReferenceLook? Reference,long Revision);
  private void QueueLayerThumbnails()
  {
