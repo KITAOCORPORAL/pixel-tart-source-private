@@ -1,0 +1,374 @@
+{
+  "status": "PASS",
+  "scope": "Complete guided-regression candidate independent SciPy and MathNet FFT implementations, including clipped-window boundaries, perceptual conversions and final gamut-mapped float output; not actual darktable/RT execution",
+  "scipy": "1.18.1",
+  "scipyCommit": "e4e854eaa8f18d807cd3496028e257e36caa93cc",
+  "numpy": "2.5.0",
+  "rawSha256": "5F1F9B5B7899D983042CA038E7718B4EF6BB9D0F54CE05C15B66BF86316C02DD",
+  "rows": [
+    {
+      "name": "synthetic",
+      "width": 256,
+      "height": 160,
+      "inputSha256": "56b100cbd9275c6a369b4e32cec3fd8e02bff40c89ac061e5d4ee87e25235d40",
+      "stageErrors": {
+        "base": 2.979418178838955e-08,
+        "correction": 1.4896080868798123e-08
+      },
+      "outputs": [
+        {
+          "amount": 0,
+          "maxAbs": 0.0,
+          "outputSha256": "56b100cbd9275c6a369b4e32cec3fd8e02bff40c89ac061e5d4ee87e25235d40",
+          "bands": [
+            {
+              "zone": 0,
+              "count": 6912,
+              "meanLBefore": 0.18000050742197435,
+              "meanLAfter": 0.18000050742197435,
+              "textureRmsRatio": 1.0
+            },
+            {
+              "zone": 1,
+              "count": 6912,
+              "meanLBefore": 0.4000005062177127,
+              "meanLAfter": 0.4000005062177127,
+              "textureRmsRatio": 1.0
+            },
+            {
+              "zone": 2,
+              "count": 6912,
+              "meanLBefore": 0.6499985303644933,
+              "meanLAfter": 0.6499985303644933,
+              "textureRmsRatio": 1.0
+            },
+            {
+              "zone": 3,
+              "count": 6912,
+              "meanLBefore": 0.8500022421359253,
+              "meanLAfter": 0.8500022421359253,
+              "textureRmsRatio": 1.0
+            },
+            {
+              "zone": 4,
+              "count": 6912,
+              "meanLBefore": 0.959997241344269,
+              "meanLAfter": 0.959997241344269,
+              "textureRmsRatio": 1.0
+            }
+          ]
+        },
+        {
+          "amount": 30,
+          "maxAbs": 0.0,
+          "outputSha256": "45d7856722e68e40ed2a6ba72fd072d33128a980a98357ae822e1461f1b2726d",
+          "bands": [
+            {
+              "zone": 0,
+              "count": 6912,
+              "meanLBefore": 0.18000050742197435,
+              "meanLAfter": 0.2481730391422706,
+              "textureRmsRatio": 1.000108192737366
+            },
+            {
+              "zone": 1,
+              "count": 6912,
+              "meanLBefore": 0.4000005062177127,
+              "meanLAfter": 0.47292832644322075,
+              "textureRmsRatio": 0.9999937231410528
+            },
+            {
+              "zone": 2,
+              "count": 6912,
+              "meanLBefore": 0.6499985303644933,
+              "meanLAfter": 0.6507051161338372,
+              "textureRmsRatio": 0.9999993455477776
+            },
+            {
+              "zone": 3,
+              "count": 6912,
+              "meanLBefore": 0.8500022421359253,
+              "meanLAfter": 0.793962956851685,
+              "textureRmsRatio": 0.9999651487805951
+            },
+            {
+              "zone": 4,
+              "count": 6912,
+              "meanLBefore": 0.959997241344269,
+              "meanLAfter": 0.9505743471763546,
+              "textureRmsRatio": 1.0000735686731614
+            }
+          ]
+        },
+        {
+          "amount": 50,
+          "maxAbs": 0.0,
+          "outputSha256": "3869d6c30f25a5acf7b0617b59d1ea84d7af3a971fc88fe3fc4226bffc18e4a9",
+          "bands": [
+            {
+              "zone": 0,
+              "count": 6912,
+              "meanLBefore": 0.18000050742197435,
+              "meanLAfter": 0.29362139434315565,
+              "textureRmsRatio": 1.0002544353113272
+            },
+            {
+              "zone": 1,
+              "count": 6912,
+              "meanLBefore": 0.4000005062177127,
+              "meanLAfter": 0.5215468742237663,
+              "textureRmsRatio": 1.0000116420480467
+            },
+            {
+              "zone": 2,
+              "count": 6912,
+              "meanLBefore": 0.6499985303644933,
+              "meanLAfter": 0.6511761768402847,
+              "textureRmsRatio": 0.9999997097611273
+            },
+            {
+              "zone": 3,
+              "count": 6912,
+              "meanLBefore": 0.8500022421359253,
+              "meanLAfter": 0.7566034368523809,
+              "textureRmsRatio": 0.9999677594347507
+            },
+            {
+              "zone": 4,
+              "count": 6912,
+              "meanLBefore": 0.959997241344269,
+              "meanLAfter": 0.9442924221135406,
+              "textureRmsRatio": 1.0001418634351626
+            }
+          ]
+        },
+        {
+          "amount": 70,
+          "maxAbs": 0.0,
+          "outputSha256": "c2e6bebce47cb29d8dab171c79906dfbb8e5f8ae68378e02b5c354462629c2d7",
+          "bands": [
+            {
+              "zone": 0,
+              "count": 6912,
+              "meanLBefore": 0.18000050742197435,
+              "meanLAfter": 0.33906974970261433,
+              "textureRmsRatio": 1.0004598103218045
+            },
+            {
+              "zone": 1,
+              "count": 6912,
+              "meanLBefore": 0.4000005062177127,
+              "meanLAfter": 0.5701654227896474,
+              "textureRmsRatio": 1.0000472733553172
+            },
+            {
+              "zone": 2,
+              "count": 6912,
+              "meanLBefore": 0.6499985303644933,
+              "meanLAfter": 0.6516472372606386,
+              "textureRmsRatio": 1.0000002053487806
+            },
+            {
+              "zone": 3,
+              "count": 6912,
+              "meanLBefore": 0.8500022421359253,
+              "meanLAfter": 0.7192439180763756,
+              "textureRmsRatio": 0.9999908842608336
+            },
+            {
+              "zone": 4,
+              "count": 6912,
+              "meanLBefore": 0.959997241344269,
+              "meanLAfter": 0.9380104964546717,
+              "textureRmsRatio": 1.0002255013289751
+            }
+          ]
+        }
+      ],
+      "scipyMs": 401.6956000123173,
+      "mathNetMs": 752.624
+    },
+    {
+      "name": "authorized-raw",
+      "width": 256,
+      "height": 171,
+      "inputSha256": "027bbc501fa35cc0ecfcc61b9debdac5dfa41b4853735151825e9b9c467f919d",
+      "stageErrors": {
+        "base": 2.9799974154975928e-08,
+        "correction": 1.4890938593303815e-08
+      },
+      "outputs": [
+        {
+          "amount": 0,
+          "maxAbs": 0.0,
+          "outputSha256": "027bbc501fa35cc0ecfcc61b9debdac5dfa41b4853735151825e9b9c467f919d",
+          "bands": [
+            {
+              "zone": 0,
+              "count": 18836,
+              "meanLBefore": 0.21452669182127,
+              "meanLAfter": 0.21452669182127,
+              "textureRmsRatio": 1.0
+            },
+            {
+              "zone": 1,
+              "count": 12987,
+              "meanLBefore": 0.434260293637206,
+              "meanLAfter": 0.434260293637206,
+              "textureRmsRatio": 1.0
+            },
+            {
+              "zone": 2,
+              "count": 11346,
+              "meanLBefore": 0.6608381608668245,
+              "meanLAfter": 0.6608381608668245,
+              "textureRmsRatio": 1.0
+            },
+            {
+              "zone": 3,
+              "count": 525,
+              "meanLBefore": 0.8395925373247194,
+              "meanLAfter": 0.8395925373247194,
+              "textureRmsRatio": 1.0
+            },
+            {
+              "zone": 4,
+              "count": 82,
+              "meanLBefore": 0.9344141530692924,
+              "meanLAfter": 0.9344141530692924,
+              "textureRmsRatio": 1.0
+            }
+          ]
+        },
+        {
+          "amount": 30,
+          "maxAbs": 2.842170943040401e-14,
+          "outputSha256": "a0bf12a0233c89d7fc07d212b285e4f29158ff27cc58788823c2087b5fb47e71",
+          "bands": [
+            {
+              "zone": 0,
+              "count": 18836,
+              "meanLBefore": 0.21452669182127,
+              "meanLAfter": 0.24305983349094898,
+              "textureRmsRatio": 1.0029318904830742
+            },
+            {
+              "zone": 1,
+              "count": 12987,
+              "meanLBefore": 0.434260293637206,
+              "meanLAfter": 0.48341305765476605,
+              "textureRmsRatio": 0.9956089270383066
+            },
+            {
+              "zone": 2,
+              "count": 11346,
+              "meanLBefore": 0.6608381608668245,
+              "meanLAfter": 0.6762078497308354,
+              "textureRmsRatio": 0.9877464353788581
+            },
+            {
+              "zone": 3,
+              "count": 525,
+              "meanLBefore": 0.8395925373247194,
+              "meanLAfter": 0.8500807373975673,
+              "textureRmsRatio": 0.9847960607147033
+            },
+            {
+              "zone": 4,
+              "count": 82,
+              "meanLBefore": 0.9344141530692924,
+              "meanLAfter": 0.9256267012262986,
+              "textureRmsRatio": 0.9900216031809205
+            }
+          ]
+        },
+        {
+          "amount": 50,
+          "maxAbs": 5.684341886080802e-14,
+          "outputSha256": "75f28df992abf7b5fb0419ffcafba5d2ef301ae899e7fb63724408124d71e2c1",
+          "bands": [
+            {
+              "zone": 0,
+              "count": 18836,
+              "meanLBefore": 0.21452669182127,
+              "meanLAfter": 0.26208192885722537,
+              "textureRmsRatio": 1.0059657721446083
+            },
+            {
+              "zone": 1,
+              "count": 12987,
+              "meanLBefore": 0.434260293637206,
+              "meanLAfter": 0.51618156895274,
+              "textureRmsRatio": 0.9933686512433113
+            },
+            {
+              "zone": 2,
+              "count": 11346,
+              "meanLBefore": 0.6608381608668245,
+              "meanLAfter": 0.6864543120711765,
+              "textureRmsRatio": 0.9816530617525134
+            },
+            {
+              "zone": 3,
+              "count": 525,
+              "meanLBefore": 0.8395925373247194,
+              "meanLAfter": 0.8570728754732038,
+              "textureRmsRatio": 0.981806320680223
+            },
+            {
+              "zone": 4,
+              "count": 82,
+              "meanLBefore": 0.9344141530692924,
+              "meanLAfter": 0.9195290566644265,
+              "textureRmsRatio": 0.9922814436601484
+            }
+          ]
+        },
+        {
+          "amount": 70,
+          "maxAbs": 2.842170943040401e-14,
+          "outputSha256": "de697a720edfdc012e4feccd60f06a60b7f63fff1a798c241d1cf69659af3211",
+          "bands": [
+            {
+              "zone": 0,
+              "count": 18836,
+              "meanLBefore": 0.21452669182127,
+              "meanLAfter": 0.2811040242510847,
+              "textureRmsRatio": 1.009854325250183
+            },
+            {
+              "zone": 1,
+              "count": 12987,
+              "meanLBefore": 0.434260293637206,
+              "meanLAfter": 0.5489500804920548,
+              "textureRmsRatio": 0.9916825380228088
+            },
+            {
+              "zone": 2,
+              "count": 11346,
+              "meanLBefore": 0.6608381608668245,
+              "meanLAfter": 0.6967007744115253,
+              "textureRmsRatio": 0.9772576928953767
+            },
+            {
+              "zone": 3,
+              "count": 525,
+              "meanLBefore": 0.8395925373247194,
+              "meanLAfter": 0.8640650125822936,
+              "textureRmsRatio": 0.9846089355955875
+            },
+            {
+              "zone": 4,
+              "count": 82,
+              "meanLBefore": 0.9344141530692924,
+              "meanLAfter": 0.9130712188509774,
+              "textureRmsRatio": 1.0016365106851333
+            }
+          ]
+        }
+      ],
+      "scipyMs": 82.0462999981828,
+      "mathNetMs": 244.6119
+    }
+  ]
+}
