@@ -229,10 +229,15 @@ public sealed class WpfAssetThumbnailProvider : IAssetPreviewProvider, IAssetThu
             var image = new BitmapImage();
             image.BeginInit();
             image.CacheOption = BitmapCacheOption.OnLoad;
-            image.UriSource = new Uri(path);
-            image.EndInit();
+            using (var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete))
+            {
+                image.StreamSource = stream;
+                image.EndInit();
+            }
             image.Freeze();
-            File.SetLastAccessTimeUtc(path, DateTime.UtcNow);
+            try { File.SetLastAccessTimeUtc(path, DateTime.UtcNow); }
+            catch (IOException) { }
+            catch (UnauthorizedAccessException) { }
             bitmap = image;
             return true;
         }
@@ -251,10 +256,12 @@ public sealed class WpfAssetThumbnailProvider : IAssetPreviewProvider, IAssetThu
             var path = Path.Combine(directory, key + ".png");
             if (!File.Exists(path))
             {
-                using var stream = new FileStream(path, FileMode.CreateNew, FileAccess.Write, FileShare.Read);
-                var encoder = new PngBitmapEncoder();
-                encoder.Frames.Add(BitmapFrame.Create(bitmap));
-                encoder.Save(stream);
+                AtomicPreviewCachePublication.Publish(directory, key, Guid.NewGuid(), stream =>
+                {
+                    var encoder = new PngBitmapEncoder();
+                    encoder.Frames.Add(BitmapFrame.Create(bitmap));
+                    encoder.Save(stream);
+                });
             }
             TrimDisk(directory);
         }
