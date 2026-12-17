@@ -140,7 +140,7 @@ public partial class PhotoGradePageView:UserControl
  {
   if(EditModes is null||!ReferenceEquals(e.Source,EditModes)||AdjustmentScroll is null)return;
   var i=EditModes.SelectedIndex;if(i<0)return;
-  if(HistogramPanel is not null){HistogramPanel.Visibility=i==4?Visibility.Collapsed:Visibility.Visible;HistogramRow.Height=new GridLength(i==4?0:98);DrawGuides();}var panes=new[]{AdjustmentScroll,PaperScroll,LayersScroll,StylesScroll,VariantsScroll};
+  if(HistogramPanel is not null)DrawGuides();var panes=new[]{AdjustmentScroll,PaperScroll,LayersScroll,StylesScroll,VariantsScroll};
   for(int n=0;n<panes.Length;n++)panes[n].Visibility=i==n?Visibility.Visible:Visibility.Collapsed;
   if(FilmAction is not null)FilmAction.Visibility=i==1?Visibility.Visible:Visibility.Collapsed;if(PanelTitle is not null)PanelTitle.Text=new[]{"调整","光片","图层","风格","变体"}[Math.Clamp(i,0,4)];
   if(i==1&&r53ResourceTab!="即时胶片"){r53ResourceTab="即时胶片";RenderR53Resources();}

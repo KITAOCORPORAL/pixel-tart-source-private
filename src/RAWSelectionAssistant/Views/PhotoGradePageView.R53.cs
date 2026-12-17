@@ -96,7 +96,13 @@ public partial class PhotoGradePageView
         R53InlineVariants.Visibility=r53FilmCollapsed?Visibility.Collapsed:(model?.ActiveTarget?.VariantsExpanded==true?Visibility.Visible:Visibility.Collapsed);
         if(!r53FilmCollapsed&&model?.ActiveTarget?.VariantsExpanded==true)R53FilmRow.Height=GridLength.Auto;
         R53SimpleMode.Background=new SolidColorBrush(professional?Color.FromRgb(25,25,27):Color.FromRgb(48,68,62));R53ProMode.Background=new SolidColorBrush(professional?Color.FromRgb(48,68,62):Color.FromRgb(25,25,27));
-        HistogramPanel.Visibility=EditModes.SelectedIndex==4?Visibility.Collapsed:Visibility.Visible;HistogramRow.Height=new GridLength(EditModes.SelectedIndex==4?0:98);
+        var showHistogram=EditModes.SelectedIndex!=4 && (professional || model?.Layout.SimpleHistogramHidden!=true);
+        HistogramPanel.Visibility=showHistogram?Visibility.Visible:Visibility.Collapsed;
+        HistogramRow.Height=new GridLength(showHistogram?98:0);
+        PhotoScopesToggle.Content=professional?"示波器":"直方图";
+        PhotoScopesToggle.IsEnabled=professional||EditModes.SelectedIndex!=4;
+        PhotoScopesToggle.ToolTip=professional?"展开或折叠示波器":showHistogram?"收起直方图":"显示直方图";
+        System.Windows.Automation.AutomationProperties.SetName(PhotoScopesToggle,(string)PhotoScopesToggle.ToolTip);
         // Layout selects the applicable tools. Only user changes persist the panel state.
         var previous=applyingParameterHierarchy;
         applyingParameterHierarchy=true;
@@ -164,7 +170,20 @@ public partial class PhotoGradePageView
     private void R53ResourceAll(object sender,RoutedEventArgs e){r53FavoritesOnly=r53RecentOnly=false;RenderR53Resources();}
     private void R53ResourceFavorites(object sender,RoutedEventArgs e){r53FavoritesOnly=true;r53RecentOnly=false;RenderR53Resources();}
     private void R53ResourceRecent(object sender,RoutedEventArgs e){r53RecentOnly=true;r53FavoritesOnly=false;RenderR53Resources();}
-    private void R53ToggleScopes(object sender,RoutedEventArgs e){if(model is null)return;model.Layout=model.Layout with{R54ScopesOpen=!(model.Layout.R54ScopesOpen??false)};model.NotifyR53Edit();ApplyR53Layout();}
+    private void R53ToggleScopes(object sender,RoutedEventArgs e)
+    {
+        if(model is null)return;
+        var layout=model.Layout;
+        if(model.R53Professional)model.Layout=layout with{R54ScopesOpen=!(layout.R54ScopesOpen??false)};
+        else
+        {
+            if(EditModes.SelectedIndex==4)EditModes.SelectedIndex=0;
+            model.Layout=model.Layout with{SimpleHistogramHidden=!layout.SimpleHistogramHidden};
+            if(RightPanel.Visibility!=Visibility.Visible)OpenR53Panel();
+        }
+        model.NotifyR53Edit();
+        ApplyR53Layout();
+    }
 
     private Action? closeR53Inspection;
     private void R53Inspect3D(object s,RoutedEventArgs e)
