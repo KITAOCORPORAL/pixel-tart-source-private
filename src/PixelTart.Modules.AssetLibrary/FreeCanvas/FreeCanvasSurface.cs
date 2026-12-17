@@ -16,7 +16,15 @@ public sealed class FreeCanvasSurface : FrameworkElement
     private readonly Dictionary<Guid, int> _widths = [];
     private readonly HashSet<(Guid Id,long Generation)> _loading = [];
     private readonly Dictionary<Guid,string> _sourceErrors=[];
-    private readonly Dictionary<Guid,string> _ownedKeys=[];
+    // Use the same typed key before and after the debounce. Layout-only edits must not
+    // evict pixels, and a different library or planning copy must not inherit them.
+    private readonly record struct PreviewIdentity(string? PlanningRoot, string Path, Guid Library, Guid? Asset, string Hash)
+    {
+        internal static PreviewIdentity From(CanvasObject item) => item.PlanningSource is { } source
+            ? new(source.PlanningRoot, source.Copy.RelativePath, Guid.Empty, null, source.Copy.Sha256)
+            : new(null, item.SourcePath, item.LibraryId, item.AssetId, item.ContentHash);
+    }
+    private readonly Dictionary<Guid, PreviewIdentity> _ownedKeys = [];
     private readonly System.Windows.Threading.DispatcherTimer _previewDebounce=new(){Interval=TimeSpan.FromMilliseconds(80)};
     private CancellationTokenSource? _previewCancellation;
     private bool _suspended, _released;
@@ -88,7 +96,7 @@ public sealed class FreeCanvasSurface : FrameworkElement
         if (_released || _suspended) return;
         foreach(var item in Editor.Document.Objects.Where(x=>x.IsImage))
         {
-            var key=item.PlanningSource is {} identity?$"owned|{identity.PlanningRoot}|{identity.Copy.RelativePath}|{identity.Copy.Sha256}":$"external|{item.SourcePath}|{item.LibraryId}|{item.AssetId}|{item.ContentHash}";
+            var key=PreviewIdentity.From(item);
             if(_previewCanvasId!=Editor.Document.CanvasId||_ownedKeys.GetValueOrDefault(item.ObjectId)!=key){_images.Remove(item.ObjectId);_widths.Remove(item.ObjectId);_sourceErrors.Remove(item.ObjectId);}
         }
         _previewDebounce.Stop();_previewDebounce.Start();
@@ -111,7 +119,7 @@ public sealed class FreeCanvasSurface : FrameworkElement
         foreach (var item in Editor.Document.Objects.Where(item => item.IsImage && (ActualWidth==0 || viewport.IntersectsWith(new Rect(item.X,item.Y,item.Width,item.Height)))).Take(128).ToArray())
         {
             if(!Current(generation,document,token))break;
-            var sourceKey=item.PlanningSource is {} identity?$"owned|{identity.PlanningRoot}|{identity.Copy.RelativePath}|{identity.Copy.Sha256}":$"external|{item.SourcePath}|{item.LibraryId}|{item.AssetId}|{item.ContentHash}";
+            var sourceKey=PreviewIdentity.From(item);
             if(_ownedKeys.GetValueOrDefault(item.ObjectId)!=sourceKey){_images.Remove(item.ObjectId);_widths.Remove(item.ObjectId);_sourceErrors.Remove(item.ObjectId);_ownedKeys[item.ObjectId]=sourceKey;}
             if(item.PlanningSource is {} owned)
             {
