@@ -14,8 +14,8 @@ namespace RAWSelectionAssistant.WpfTests;
 public sealed class Rc83SkinV2WorkspaceTests
 {
  static IEnumerable<T> Find<T>(DependencyObject o)where T:DependencyObject{if(o is T t)yield return t;for(int i=0;i<VisualTreeHelper.GetChildrenCount(o);i++)foreach(var c in Find<T>(VisualTreeHelper.GetChild(o,i)))yield return c;}
- [TestMethod] public Task VersionMenuKeepsLegacyUntilExplicitChoiceAndPersistsUndoReopenAndPngExport()=>ExerciseMenu(false);
- [TestMethod] public Task ProtectedBoundarySurvivesUndoIndependentEditorReopenAndPngExport()=>ExerciseMenu(true);
+ [TestMethod] public Task VersionMenuKeepsLegacyUntilExplicitChoiceAndPersistsUndoReopenAndPngExport()=>Rc82RawProcessFixture.Run<Rc83SkinV2WorkspaceTests>(nameof(VersionMenuKeepsLegacyUntilExplicitChoiceAndPersistsUndoReopenAndPngExport),()=>ExerciseMenu(false));
+ [TestMethod] public Task ProtectedBoundarySurvivesUndoIndependentEditorReopenAndPngExport()=>Rc82RawProcessFixture.Run<Rc83SkinV2WorkspaceTests>(nameof(ProtectedBoundarySurvivesUndoIndependentEditorReopenAndPngExport),()=>ExerciseMenu(true));
  private static Task ExerciseMenu(bool protect)=>RunSta(async()=>
  {
   EnsureTestApplication();var root=Path.Combine(Path.GetTempPath(),"rc83-skin-v2-"+Guid.NewGuid().ToString("N"));Directory.CreateDirectory(root);

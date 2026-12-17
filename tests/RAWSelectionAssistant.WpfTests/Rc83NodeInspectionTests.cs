@@ -95,7 +95,7 @@ public sealed class Rc83NodeInspectionTests
         var recipe=JsonSerializer.Serialize(vm.Editor.AdjustmentStack);rail.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Button.ClickEvent));page.UpdateLayout();Assert.AreEqual(Visibility.Collapsed,rail.Visibility);Assert.AreEqual(recipe,JsonSerializer.Serialize(vm.Editor.AdjustmentStack));page.DataContext=null;
         }finally{root.Delete(true);}
     });
-    [TestMethod]public Task AuthorizedRawNodeInspectionRetainsSourceAndShowsNativeViewport()=>RunSta(async()=>
+    [TestMethod]public Task AuthorizedRawNodeInspectionRetainsSourceAndShowsNativeViewport()=>Rc82RawProcessFixture.Run<Rc83NodeInspectionTests>(nameof(AuthorizedRawNodeInspectionRetainsSourceAndShowsNativeViewport),()=>RunSta(async()=>
     {
         var sample=Environment.GetEnvironmentVariable("KITAO_RC83_NODE_RAW");var output=Environment.GetEnvironmentVariable("KITAO_RC83_NODE_OUTPUT");if(string.IsNullOrEmpty(sample)||string.IsNullOrEmpty(output)){Assert.Inconclusive("Explicit authorized isolated RAW and output required.");return;}
         EnsureTestApplication();Directory.CreateDirectory(output);var source=Path.Combine(output,"sample.ARW");File.Copy(sample,source,false);var hash=Convert.ToHexString(SHA256.HashData(await File.ReadAllBytesAsync(source)));
@@ -104,4 +104,4 @@ public sealed class Rc83NodeInspectionTests
         page.UpdateLayout();var image=new RenderTargetBitmap(1400,900,96,96,PixelFormats.Pbgra32);image.Render(page);var png=new PngBitmapEncoder();png.Frames.Add(BitmapFrame.Create(image));using(var stream=File.Create(Path.Combine(output,"node-native-OFFSCREEN.png")))png.Save(stream);
         Assert.AreEqual(recipe,JsonSerializer.Serialize(vm.ActiveTarget.RawDefinition));Assert.AreEqual(hash,Convert.ToHexString(SHA256.HashData(await File.ReadAllBytesAsync(source))));var tiles=page.R54NodeViewport.Tiles.Count;page.ClearR54NodePreview();await page.R54NodePreviewWork;await page.R54NodeDetailWork;page.DataContext=null;
         await File.WriteAllTextAsync(Path.Combine(output,"receipt.json"),JsonSerializer.Serialize(new{sourceSha256=hash,temporaryNodeReadOnly=true,nativeTiles=tiles,recipeUnchanged=true,sourceUnchanged=true,scope="Actual authorized RAW through original PV8 renderer in WPF test page; offscreen native control, not physical display or new release EXE"}));
-    });}
+    }));}
