@@ -1188,7 +1188,11 @@ public sealed partial class TetherReferenceModeViewModel : ObservableObject, IDi
                     Modified = string.IsNullOrWhiteSpace(reference.SourcePath) ? 0 : File.GetLastWriteTimeUtc(reference.SourcePath).Ticks
                 }).ToArray()
             }) : null;
-        var cached = cacheKey is null ? default : _previewCache.FirstOrDefault(item => ReferenceEquals(item.Source, source) && item.Key == cacheKey);
+        // RAW display resolution is presentation state. Stable proxy identity plus the
+        // existing generation, input width and frozen recipe identify the pixel result.
+        // Never retain full original display bitmaps as cache identity-only objects.
+        var cacheSource = _rawPreviewMaster is not null ? _rawProxySource ?? source : source;
+        var cached = cacheKey is null ? default : _previewCache.FirstOrDefault(item => ReferenceEquals(item.Source, cacheSource) && item.Key == cacheKey);
         if (cached.Result is not null)
         {
             Interlocked.Exchange(ref _busyRenderRevision, 0);
@@ -1249,7 +1253,7 @@ public sealed partial class TetherReferenceModeViewModel : ObservableObject, IDi
             if (revision != Volatile.Read(ref _revision) || asset != _assetId) return;
             if (cacheKey is not null)
             {
-                _previewCache.AddFirst((source, cacheKey, image));
+                _previewCache.AddFirst((cacheSource, cacheKey, image));
                 var frameBudget = _rawPreviewMaster is null ? 128L * 1024 * 1024 : 256L * 1024 * 1024;
                 while (_previewCache.Count > 4 || (_previewCache.Count > 1 && _previewCache.Sum(item => ((long)item.Result.PixelWidth * item.Result.Format.BitsPerPixel + 7) / 8 * item.Result.PixelHeight) > frameBudget))
                     _previewCache.RemoveLast();

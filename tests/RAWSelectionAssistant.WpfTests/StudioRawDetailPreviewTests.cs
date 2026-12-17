@@ -88,8 +88,13 @@ public sealed class StudioRawDetailPreviewTests
         var actual=new FormatConvertedBitmap(detail,System.Windows.Media.PixelFormats.Rgb24,null,0);var bytes=new byte[width*height*3];actual.CopyPixels(bytes,width*3,0);
         CollectionAssert.AreEqual(expected.Rgb24.ToArray(),bytes,"100% must actually render full samples.");
         await editor.SetPreviewZoomAsync(1);Assert.AreSame(detail,editor.MatchedImage);
+        var oldFullSource=editor.SourceImage;
         await editor.SetPreviewZoomAsync(.2);Assert.AreEqual(1600,editor.MatchedImage!.PixelWidth);
+        Assert.AreEqual(1600,editor.SourceImage!.PixelWidth,"Downgrade restores the actual fit source bitmap, not only the processing input.");
+        Assert.IsFalse(editor.IsDetailPreviewRequested);
+        Assert.IsNull(typeof(TetherReferenceModeViewModel).GetField("_fullRawDisplay",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic)!.GetValue(editor));
         await editor.SetPreviewZoomAsync(1);Assert.AreSame(detail,editor.MatchedImage,"Returning to 100% reuses the complete-state cached full frame.");
+        Assert.AreEqual(width,editor.SourceImage!.PixelWidth);Assert.AreNotSame(oldFullSource,editor.SourceImage,"A released full original display is rebuilt while the matched pixel cache is reused.");
         var pending=editor.SetPreviewZoomAsync(.2);await editor.SetSourceAsync(null,null);await pending;
         Assert.IsNull(editor.SourceImage);Assert.IsNull(editor.MatchedImage);
     });
@@ -106,4 +111,34 @@ public sealed class StudioRawDetailPreviewTests
         Assert.AreSame(before,editor.MatchedImage);Assert.AreEqual(1600,editor.SourceImage!.PixelWidth);Assert.IsFalse(editor.IsDetailPreviewRequested);
         await editor.SetPreviewZoomAsync(1);Assert.AreEqual(1800,editor.MatchedImage!.PixelWidth,"A later explicit 100% can retry.");
     });
+    [TestMethod]
+    public Task DowngradeRejectsLateFullRenderEvenWhenProviderIgnoresCancellation() => RunSta(async()=>
+    {
+        using var full=new HighBitDepthImageBuffer(1800,2,Enumerable.Repeat(.4f,1800*2*3).ToArray(),"16");
+        var master=new FrozenRawMaster("synthetic.raw","fixture",Guid.NewGuid(),full);
+        var pipeline=new RawMatchTiff16ProductPipeline(new RAWSelectionAssistant.Core.Services.RawToJpeg.LibRawDecoder());using var proxy=pipeline.PreviewMaster(full,1600);
+        var proxyBitmap=RawDisplayBitmapAdapter.ToBitmap(proxy.ToVisualRgb24());using var editor=new TetherReferenceModeViewModel(allowReferenceManagement:true);editor.Enabled=true;
+        editor.ApplyTargetSnapshot(null,null,new([new(Guid.NewGuid(),ColorStudioNodeType.WhiteBalance,"WB")],ProcessingVersion:2),false);
+        await editor.SetSourceAsync(Guid.NewGuid(),proxyBitmap,rawPreviewMaster:proxy,frozenRawMaster:master);
+        var started=new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);var release=new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        editor.PostProcessor=async(image,_)=>{if(image.PixelWidth==1800){started.TrySetResult();await release.Task;}return image;};
+        var fullWork=editor.SetPreviewZoomAsync(1);await started.Task.WaitAsync(TimeSpan.FromSeconds(10));
+        var proxyWork=editor.SetPreviewZoomAsync(.2);Assert.AreSame(proxyBitmap,editor.SourceImage,"Proxy is restored before debounce while the retired provider is still in flight.");
+        await proxyWork;var current=editor.MatchedImage;Assert.AreEqual(1600,current!.PixelWidth);
+        release.TrySetResult();await fullWork;
+        Assert.AreSame(current,editor.MatchedImage,"Late retired full result cannot replace current proxy result.");Assert.AreSame(proxyBitmap,editor.SourceImage);Assert.IsFalse(editor.IsDetailPreviewRequested);
+        editor.PostProcessor=null;await editor.SetPreviewZoomAsync(1);Assert.AreEqual(1800,editor.SourceImage!.PixelWidth);Assert.AreEqual(1800,editor.MatchedImage!.PixelWidth);
+    });
+    [TestMethod]
+    public Task PhysicalSamplingThresholdAndNonRawSourceRemainUnchanged() => RunSta(async()=>
+    {
+        using var full=new HighBitDepthImageBuffer(1800,2,Enumerable.Repeat(.4f,1800*2*3).ToArray(),"16");var master=new FrozenRawMaster("synthetic.raw","fixture",Guid.NewGuid(),full);
+        var pipeline=new RawMatchTiff16ProductPipeline(new RAWSelectionAssistant.Core.Services.RawToJpeg.LibRawDecoder());using var proxy=pipeline.PreviewMaster(full,1600);var bitmap=RawDisplayBitmapAdapter.ToBitmap(proxy.ToVisualRgb24());
+        using var editor=new TetherReferenceModeViewModel(allowReferenceManagement:true);await editor.SetSourceAsync(null,bitmap,rawPreviewMaster:proxy,frozenRawMaster:master,render:false);
+        await editor.SetPreviewZoomAsync(.6,1);Assert.IsFalse(editor.IsDetailPreviewRequested);Assert.AreSame(bitmap,editor.SourceImage);
+        await editor.SetPreviewZoomAsync(.6,1.5);Assert.IsTrue(editor.IsDetailPreviewRequested);Assert.AreEqual(1800,editor.SourceImage!.PixelWidth);
+        await editor.SetPreviewZoomAsync(.2,1.5);Assert.IsFalse(editor.IsDetailPreviewRequested);Assert.AreSame(bitmap,editor.SourceImage);
+        await editor.SetSourceAsync(null,bitmap,render:false);await editor.SetPreviewZoomAsync(1);Assert.AreSame(bitmap,editor.SourceImage,"Non-RAW source is not replaced by the detail adapter.");
+    });
+
 }
