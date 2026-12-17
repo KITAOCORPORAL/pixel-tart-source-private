@@ -155,6 +155,20 @@ public sealed partial class ReferenceColorWorkspaceViewModel
         Editor.StopProcessing();InvalidateProfessionalPreview();IsInstantGenerating=true;InstantDevelopment=new(InstantDevelopmentStage.Computing,0,false,false);InstantFinalPreview=null;InstantChanged();
         try
         {
+            // Instant-film replaces local RAW processing. Retire the captured old
+            // workers while the existing busy flag and master lease protect this
+            // transaction; never wait for newly submitted work or a global idle.
+            var retiringWarm = RawBaseWarmWork;
+            var retiringFine = RawLocalPreviewWork;
+            var retiringFast = rawFastQueue?.Work ?? Task.CompletedTask;
+            var retiringThumbnails = layerThumbnailQueue?.Work ?? Task.CompletedTask;
+            CancelRawLocalPreview();
+            await Task.WhenAll(retiringWarm, retiringFine, retiringFast, retiringThumbnails).WaitAsync(token);
+            token.ThrowIfCancellationRequested();
+            if (_disposed || revision != Volatile.Read(ref _activationRevision) ||
+                !ReferenceEquals(ActiveTarget, target) || target.ActiveEditVersionId != version ||
+                target.RawDefinition != previous)
+                throw new OperationCanceledException(token);
             var profile=SelectedInstantProfile;
             Editor.CopyCurrentLookTo([target]);
             var definition=BuildInstantDefinition(target,previous,version,roll);var film=definition.InstantFilm!;

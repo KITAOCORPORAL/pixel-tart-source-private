@@ -29,6 +29,35 @@ namespace RAWSelectionAssistant.WpfTests;
   }
   finally{Directory.Delete(root,true);}
  }
+ [TestMethod] public async Task CachedRawBaseIsRetiredBeforeInstantLedgerBaseline()
+ {
+  var root=Path.Combine(Path.GetTempPath(),"V3Retire-"+Guid.NewGuid());Directory.CreateDirectory(root);
+  try
+  {
+   var input=Path.Combine(root,"first.arw");await File.WriteAllBytesAsync(input,[1,2,3]);
+   using var vm=new ReferenceColorWorkspaceViewModel(new Dialogs(root),rawDecoder:new FakeLegacy(),professionalRawDecoder:new FakeLinear());
+   await vm.LoadTargetAsync(input);await vm.CreateProfessionalRawCommand.ExecuteAsync(null);
+   // Real product warm/cache path is settled deliberately, rather than a delay.
+   await vm.RawBaseWarmWork;
+   var field=typeof(ReferenceColorWorkspaceViewModel).GetField("rawFastBases",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic)!;
+   var cache=(LeasedPreviewBufferCache)field.GetValue(vm)!;
+   var masterBefore=vm.ActiveTarget!.LinearRawMaster!;var definitionBefore=vm.ActiveTarget.RawDefinition!;
+   var keyMethod=typeof(ReferenceColorWorkspaceViewModel).GetMethod("FastBaseKey",System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic)!;
+   var key=(string)keyMethod.Invoke(null,new object[]{masterBefore,definitionBefore})!;
+   using(var cached=cache.Acquire(key)){Assert.IsNotNull(cached,"Exercise an actually retained RAW base, not an empty cache");}
+   var before=cache.Generation;
+   vm.InstantEngineVersion="V3";vm.InstantCameraAnimation=false;
+   await vm.GenerateInstantFilmCommand.ExecuteAsync(null);
+   Assert.IsGreaterThan(before,cache.Generation,"Instant transition must retire the old RAW base context");
+   Assert.IsTrue(vm.RawBaseWarmWork.IsCompleted,"Retiring warm worker must have released its master pin before return");
+   Assert.IsNotNull(vm.ActiveTarget!.RawDefinition!.InstantFilm,vm.StatusText);
+   var master=vm.ActiveTarget.LinearRawMaster!;var definition=vm.ActiveTarget.RawDefinition!;
+   var held=StudioGlobalResources.AccountedBytes;
+   using(var session=Kitao.InstantFilm.Research.InstantV3ProductPipeline.Open(master,definition)){}
+   Assert.AreEqual(held,StudioGlobalResources.AccountedBytes);
+  }
+  finally{Directory.Delete(root,true);}
+ }
     private sealed class FakeLinear:IProfessionalRawDecoder
     {
         public int Decodes; public bool Fail;
