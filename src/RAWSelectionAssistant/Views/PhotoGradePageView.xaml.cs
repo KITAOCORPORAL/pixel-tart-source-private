@@ -243,7 +243,8 @@ public partial class PhotoGradePageView:UserControl
   foreach(var section in CurrentPanelGroup()?.Children.OfType<Expander>()??[])
   {
    var row=new MenuItem{Header=section.Header};var up=new MenuItem{Header="上移"};var down=new MenuItem{Header="下移"};
-   var group=(StackPanel)section.Parent;up.IsEnabled=group.Children.IndexOf(section)>0;down.IsEnabled=group.Children.IndexOf(section)<group.Children.Count-1;
+   var siblings=((StackPanel)section.Parent).Children.OfType<Expander>().ToArray();
+   up.IsEnabled=section!=siblings[0];down.IsEnabled=section!=siblings[^1];
    up.Click+=(_,_)=>MoveSection(section,-1);down.Click+=(_,_)=>MoveSection(section,1);row.Items.Add(up);row.Items.Add(down);order.Items.Add(row);
   }
   order.IsEnabled=order.Items.Count>0;menu.Items.Add(order);

@@ -61,6 +61,12 @@ public sealed class R3CommandLineReviewTests
     foreach(var button in Children<Button>(page)){var binding=BindingOperations.GetBindingExpression(button,Button.CommandProperty);if(binding is not null){binding.UpdateTarget();Assert.IsNotNull(button.Command,binding.ParentBinding.Path.Path);Assert.AreNotEqual(BindingStatus.PathError,binding.Status);}}
    }
    Assert.IsTrue(Children<Button>(page).Any(b=>ReferenceEquals(b.Command,vm.CreateEditVersionCommand)),"Clone must bind to the real command, not an unguarded click stub");
+   var cloneButton=Children<Button>(page).First(b=>ReferenceEquals(b.Command,vm.CreateEditVersionCommand));
+   Assert.AreEqual("R53",cloneButton.CommandParameter);
+   var previous=vm.ActiveTarget!.ActiveEditVersionId;
+   await vm.CreateEditVersionCommand.ExecuteAsync(cloneButton.CommandParameter);
+   Assert.AreNotEqual(previous,vm.ActiveTarget.ActiveEditVersionId);
+   Assert.AreEqual(previous,vm.ActiveTarget.EditVersions.Single(v=>v.Id==vm.ActiveTarget.ActiveEditVersionId).OriginVersionId);
    page.DataContext=null;
   }finally{Directory.Delete(folder,true);}
  });
@@ -161,7 +167,8 @@ public sealed class R3CommandLineReviewTests
    list.SelectedItem=vm.ActiveTarget.EditVersions.Single(v=>v.Id==second);
    for(int i=0;i<200&&(vm.IsLoading||vm.ActiveTarget.ActiveEditVersionId!=second);i++)await Task.Delay(10);
    Assert.AreEqual(second,vm.ActiveTarget.ActiveEditVersionId);
-   tabs.SelectedIndex=0;Layout(page);typeof(PhotoGradePageView).GetField("solo",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance)!.SetValue(page,true);
+   tabs.SelectedIndex=0;Layout(page);// Use the panel menu action, which collapses the other initially expanded sections.
+   Invoke(page,"SetSolo",true);Assert.IsTrue(vm.Layout.Darkroom!.Solo);
    var sections=((StackPanel)((ScrollViewer)page.FindName("AdjustmentScroll")).Content).Children.OfType<Expander>().ToArray();sections[1].IsExpanded=true;sections[2].IsExpanded=true;Assert.IsFalse(sections[1].IsExpanded);Assert.IsTrue(sections[2].IsExpanded);
    ((ComboBox)page.FindName("GuideChoice")).SelectedIndex=1;Layout(page);page.DataContext=null;
   }finally{Directory.Delete(folder,true);}
@@ -174,7 +181,9 @@ public sealed class R3CommandLineReviewTests
    var page=new PhotoGradePageView{DataContext=vm};Layout(page);
    var group=(StackPanel)((ScrollViewer)page.FindName("AdjustmentScroll")).Content;
    var first=group.Children.OfType<Expander>().First();
-   Invoke(page,"MoveSection",first,1);Invoke(page,"SetSolo",true);group.Children.OfType<Expander>().Last().IsExpanded=true;
+   var fixedSlots=group.Children.Cast<UIElement>().Select(x=>x is Expander).ToArray();
+   Invoke(page,"MoveSection",first,1);CollectionAssert.AreEqual(fixedSlots,group.Children.Cast<UIElement>().Select(x=>x is Expander).ToArray());
+   Invoke(page,"SetSolo",true);group.Children.OfType<Expander>().Last().IsExpanded=true;
    var panelColumn=(ColumnDefinition)page.FindName("PanelColumn");panelColumn.Width=new GridLength(388);Layout(page);
    ((TabControl)page.FindName("EditModes")).SelectedIndex=4;
    Invoke(page,"SetPanelOpen",false);Invoke(page,"SavePanelLayout");
@@ -189,6 +198,7 @@ public sealed class R3CommandLineReviewTests
    Assert.AreEqual(Visibility.Collapsed,((Grid)restored.FindName("RightPanel")).Visibility);
    Invoke(restored,"SetPanelOpen",true);Layout(restored);Assert.AreEqual(388d,((ColumnDefinition)restored.FindName("PanelColumn")).Width.Value);
    var restoredGroup=(StackPanel)((ScrollViewer)restored.FindName("AdjustmentScroll")).Content;
+   CollectionAssert.AreEqual(fixedSlots,restoredGroup.Children.Cast<UIElement>().Select(x=>x is Expander).ToArray());
    Assert.AreEqual(expected.SectionOrder[0],(string)restoredGroup.Children.OfType<Expander>().First().Tag);
    Assert.AreEqual(1,restoredGroup.Children.OfType<Expander>().Count(s=>s.IsExpanded));
    page.DataContext=null;restored.DataContext=null;

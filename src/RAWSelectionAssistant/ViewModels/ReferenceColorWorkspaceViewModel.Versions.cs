@@ -80,7 +80,7 @@ public sealed partial class ReferenceColorWorkspaceViewModel
         finally { _savingEditVersions--; }
     }
     public AsyncRelayCommand RelocateTargetCommand { get; private set; } = null!;
-    public RelayCommand CreateEditVersionCommand { get; private set; } = null!;
+    public AsyncRelayCommand CreateEditVersionCommand { get; private set; } = null!;
     public AsyncRelayCommand NextEditVersionCommand { get; private set; } = null!;
     private void CaptureEditVersion(ReferenceTargetItem target)
     {
@@ -156,7 +156,14 @@ public sealed partial class ReferenceColorWorkspaceViewModel
             }
             catch(Exception e)when(e is IOException or InvalidOperationException){StatusText="重新定位未完成："+e.Message;}
         });
-        CreateEditVersionCommand=new RelayCommand(_=>CreateEditVersion());
+        CreateEditVersionCommand=new AsyncRelayCommand(parameter=>
+        {
+            // F3 keeps the full R5.3 lineage and frozen RAW edits. The legacy workspace
+            // still uses its synchronous unnamed-version contract.
+            if (parameter is "R53") return CreateR53VariantAsync(false);
+            CreateEditVersion();
+            return Task.CompletedTask;
+        });
         NextEditVersionCommand=new AsyncRelayCommand(async _=>
         {
             if(ActiveTarget is not {} target)return;CaptureEditVersion(target);

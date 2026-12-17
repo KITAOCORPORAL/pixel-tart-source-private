@@ -24,10 +24,17 @@ public partial class PhotoGradePageView
  }
  private void SetPanelOpen(bool open)
  {
-  if(RightPanel.Visibility==Visibility.Visible&&PanelColumn.ActualWidth>=280)panelWidth=Math.Clamp(PanelColumn.ActualWidth,280,460);
+  // ActualWidth is still from the preceding arrange when the tab changes. A 40 DIP
+  // collapsed rail or overlay must never replace the user's docked width.
+  RememberDockedWidth();
   RightPanel.Visibility=open?Visibility.Visible:Visibility.Collapsed;
   PanelSplitter.Visibility=open?Visibility.Visible:Visibility.Collapsed;
   PanelColumn.MinWidth=open?280:0;PanelColumn.Width=new GridLength(open?panelWidth:0);SplitterColumn.Width=new GridLength(open?4:0);
+ }
+ private void RememberDockedWidth()
+ {
+  var requested=PanelColumn.Width;
+  if(requested.IsAbsolute && requested.Value>=280)panelWidth=Math.Clamp(requested.Value,280,460);
  }
  private void PanelWidthChanged(object sender,DragCompletedEventArgs e)
  {
@@ -36,7 +43,7 @@ public partial class PhotoGradePageView
  private void SavePanelLayout()
  {
   if(restoringPanelLayout||model is null||EditModes is null||defaultSectionOrder.Count==0)return;
-  if(RightPanel.Visibility==Visibility.Visible&&PanelColumn.Width.IsAbsolute)panelWidth=Math.Clamp(PanelColumn.Width.Value,280,460);
+  RememberDockedWidth();
   var sections=PanelPanes().SelectMany(p=>(p.Content as StackPanel)?.Children.OfType<Expander>()??[]).ToArray();
   var layout=new DarkroomPanelLayout(panelWidth,RightPanel.Visibility==Visibility.Visible,EditModes.SelectedIndex,solo,
    sections.Select(s=>(string)s.Tag).ToArray(),sections.Where(s=>!s.IsExpanded).Select(s=>(string)s.Tag).ToArray());
@@ -50,13 +57,18 @@ public partial class PhotoGradePageView
    var layout=(model?.Layout.Darkroom??new DarkroomPanelLayout()).Normalize();
    solo=layout.Solo;
    // Reset the visibility before applying the stored width: a prior document must not leak its size.
-   RightPanel.Visibility=Visibility.Collapsed;panelWidth=layout.Width;SetPanelOpen(layout.Open);EditModes.SelectedIndex=layout.Tab;
+   RightPanel.Visibility=Visibility.Collapsed;panelWidth=layout.Width;PanelColumn.Width=new GridLength(panelWidth);
+   if(model?.Layout.Darkroom is not null)
+   {
+    if(IsR53Compact(R53PageWidth-R53RailWidth))r53CompactPanelOpen=layout.Open;
+    else r53WidePanelOpen=layout.Open;
+   }
+   SetPanelOpen(layout.Open);EditModes.SelectedIndex=layout.Tab;
    foreach(var pane in PanelPanes())if(pane.Content is StackPanel group)
    {
     var sections=group.Children.OfType<Expander>().ToArray();var order=layout.SectionOrder??defaultSectionOrder[pane.Name];
     var ordered=order.Select(id=>sections.FirstOrDefault(s=>Equals(s.Tag,id))).OfType<Expander>().Distinct().Concat(sections).Distinct().ToArray();
-    foreach(var section in sections)group.Children.Remove(section);
-    foreach(var section in ordered)group.Children.Add(section);
+    if(!sections.SequenceEqual(ordered))PlaceSections(group,ordered);
     var expanded=false;foreach(var section in ordered)
     {
      var id=(string)section.Tag;var open=layout.CollapsedSections is null?defaultSectionExpanded[id]:!layout.CollapsedSections.Contains(id,StringComparer.Ordinal);
@@ -85,8 +97,18 @@ public partial class PhotoGradePageView
  }
  private void MoveSection(Expander section,int direction)
  {
-  if(section.Parent is not StackPanel group)return;var old=group.Children.IndexOf(section);var next=old+direction;
-  if(next<0||next>=group.Children.Count)return;
-  group.Children.RemoveAt(old);group.Children.Insert(next,section);SavePanelLayout();
+  if(section.Parent is not StackPanel group)return;
+  var ordered=group.Children.OfType<Expander>().ToArray();
+  int old=Array.IndexOf(ordered,section),next=old+direction;
+  if(old<0||next<0||next>=ordered.Length)return;
+  (ordered[old],ordered[next])=(ordered[next],ordered[old]);
+  PlaceSections(group,ordered);SavePanelLayout();
+ }
+ private static void PlaceSections(StackPanel group,Expander[] ordered)
+ {
+  // Buttons between sections have fixed slots and must not consume a move or float to the top on reopen.
+  var slots=group.Children.OfType<Expander>().Select(s=>group.Children.IndexOf(s)).ToArray();
+  for(int i=slots.Length-1;i>=0;i--)group.Children.RemoveAt(slots[i]);
+  for(int i=0;i<slots.Length;i++)group.Children.Insert(slots[i],ordered[i]);
  }
 }

@@ -33,7 +33,7 @@ public partial class PhotoGradePageView
             else if(e.Key==Key.W){if(r54SelectedStill is not null)R54CompareStill(r54SelectedStill);else model.Editor.ViewMode="左右对比";e.Handled=true;}
             else if(ExecuteR53PointerShortcut(e.Key)){e.Handled=true;}
             else if(e.Key==Key.F2&&FilmstripArea.IsKeyboardFocusWithin){await model.CreateR53VariantAsync(true);e.Handled=true;}
-            else if(e.Key==Key.F3&&FilmstripArea.IsKeyboardFocusWithin){await model.CreateR53VariantAsync(false);e.Handled=true;}
+            else if(e.Key==Key.F3&&FilmstripArea.IsKeyboardFocusWithin){await model.CreateEditVersionCommand.ExecuteAsync("R53");e.Handled=true;}
             else if(e.Key==Key.Escape){CancelMaskStroke();if(model.Editor.IsSampling)model.Editor.CancelSamplingCommand.Execute(null);r53MultiWindow?.Close();closeR53Inspection?.Invoke();e.Handled=true;}
         };
         PreviewKeyUp+=(_,e)=>{if(e.Key==Key.Space&&ViewingMode)viewingTable!.ReleaseSpaceForTest();};
@@ -98,14 +98,6 @@ public partial class PhotoGradePageView
         HistogramPanel.Visibility=EditModes.SelectedIndex==4?Visibility.Collapsed:Visibility.Visible;HistogramRow.Height=new GridLength(EditModes.SelectedIndex==4?0:98);
         ApplyR53ParameterHierarchy(professional,film);ApplyViewingHostLayout();
     }
-    private void R53ParameterCategory(object sender,RoutedEventArgs e)
-    {
-        if(model is null||sender is not Button{Tag:string type})return;
-        var parsed=Enum.Parse<ColorStudioNodeType>(type);var node=model.Editor.AdjustmentNodes.FirstOrDefault(n=>n.Type==parsed);
-        if(node is null){model.Editor.AddAdjustmentNodeCommand.Execute(type);node=model.Editor.AdjustmentNodes.LastOrDefault(n=>n.Type==parsed);}
-        if(node is not null)model.Editor.SelectedAdjustmentNode=node;EditModes.SelectedIndex=0;
-        r53ParameterTab=type=="Curve"?"曲线":type=="ColorBalance"?"色轮":type=="ColorRange"?"HSL":"基础";ApplyR53Layout();OpenR53Panel();if(type=="Curve")PhotographerCurve.BringIntoView();else if(type=="ColorBalance")AdjustmentScroll.ScrollToVerticalOffset(380);else AdjustmentScroll.ScrollToTop();
-    }
     private void R53Simple(object s,RoutedEventArgs e){r53ParameterTab="基础";if(model is not null)model.R53Professional=false;EditModes.SelectedIndex=0;ApplyR53Layout();}
     private void R53Professional(object s,RoutedEventArgs e){if(model is not null)model.R53Professional=true;r53ParameterTab="曲线";EditModes.SelectedIndex=0;ApplyR53Layout();}
     private void R53ToggleResources(object s,RoutedEventArgs e)
@@ -143,7 +135,7 @@ public partial class PhotoGradePageView
     private async void R53InlineVariantPicked(object s,SelectionChangedEventArgs e)
     {if(ReferenceEquals(e.Source,s)&&model is {} workspace&&e.AddedItems.OfType<StudioEditVersion>().FirstOrDefault() is {} version&&!workspace.IsLoading)await workspace.SwitchEditVersionAsync(version.Id);}
     private async void R53NewOriginal(object s,RoutedEventArgs e){if(model is not null)await model.CreateR53VariantAsync(true);}
-    private async void R53Duplicate(object s,RoutedEventArgs e){if(model is not null)await model.CreateR53VariantAsync(false);}
+
     private void R53SetMain(object s,RoutedEventArgs e)=>model?.SetR53MainVariant();
     private async void R53UndoDelete(object s,RoutedEventArgs e){if(model is not null)await model.UndoR53VariantDeleteAsync();}
     private void R53PresetTab(object s,RoutedEventArgs e){model?.CancelLightPrintPreviewCommand.Execute(null);r53ResourceTab="预设";EditModes.SelectedIndex=0;RenderR53Resources();}
