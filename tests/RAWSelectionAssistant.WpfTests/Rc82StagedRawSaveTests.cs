@@ -37,6 +37,13 @@ public sealed class Rc82StagedRawSaveTests
             var previousIds = target.EditVersions.Select(v => v.Id).ToArray();
             Assert.IsTrue(await vm.CreateLinearGraphVariantAsync(LinearGraphV8.Romm), vm.StatusText);
             await vm.RawLocalPreviewWork;
+            Assert.IsFalse(vm.SceneExposureAvailable, "PV8 must not acquire an incompatible scene stage.");
+            var frozenPv8 = JsonSerializer.Serialize(target.RawDefinition);
+            vm.SceneExposureLocked = true;
+            vm.SceneLocalExposureEv = -1;
+            vm.BindSceneExposureMask();
+            vm.ClearSceneExposureMask();
+            Assert.AreEqual(frozenPv8, JsonSerializer.Serialize(target.RawDefinition));
             Assert.AreEqual(identity, target.SourceHash, "Presentation must not rewrite a bound identity.");
             Assert.IsTrue(previousIds.All(id => target.EditVersions.Any(v => v.Id == id)));
             Assert.IsTrue(target.EditVersions.All(v => v.SourceHash == identity));

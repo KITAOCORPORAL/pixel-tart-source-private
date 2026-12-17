@@ -60,26 +60,18 @@ public sealed partial class ReferenceColorWorkspaceViewModel
   if(safe||definition.ColorState?.Version==2||definition.SceneExposure is not null)rawFastQueue.Submit(snapshot);else rawFastQueue.Invalidate();var cancellation=new CancellationTokenSource();rawLocalCancellation=cancellation;RawLocalPreviewWork=Refresh();
   async Task Refresh(){try{await Task.Delay(400,cancellation.Token);await rawFastQueue.Work;using var fineTiming=StudioPreviewDiagnostics.Measure("NodeFineTotal");using var pin=StudioGlobalResources.RetainBuffer(master.Image,(long)master.Image.Rgb32.Length*4);using var pixels=await RenderProfessionalPreviewAsync(master,definition,1600,cancellation.Token,"RawLocalFinePreview");var bitmap=StudioQuickExport.ApplyOrientation(RawDisplayBitmapAdapter.ToBitmap(pixels.ToVisualRgb24(cancellation.Token)),pixels.Orientation);if(_disposed||revision!=rawLocalRevision||!ReferenceEquals(target,ActiveTarget)||target.ActiveEditVersionId!=version)return;nodePreviewPending=false;LastNodeResponse=new(revision,LastNodeResponse?.Revision==revision?LastNodeResponse.FastVisibleMs:null,snapshot.Clock.Elapsed.TotalMilliseconds,safe,reason);Editor.RecordIndependentPreviewPublication(bitmap,definition,revision,rawLocalRevision,target.Id,false,snapshot.StartedTicks);Editor.PresentIndependentRaw(bitmap);RawPreviewQuality="精细";OnPropertyChanged(nameof(RawPreviewQuality));var thumb=new TransformedBitmap(bitmap,new System.Windows.Media.ScaleTransform(Math.Min(1,320d/bitmap.PixelWidth),Math.Min(1,320d/bitmap.PixelWidth)));thumb.Freeze();target.Thumbnail=thumb;QueueLayerThumbnails();await RefreshPreviewAnalysisAsync(cancellation.Token,bitmap);}catch(OperationCanceledException){}catch(Exception e)when(e is IOException or InvalidOperationException or ArgumentException or NotSupportedException){if(revision==rawLocalRevision)StatusText="RAW局部预览失败，参数已保留："+e.Message;}finally{if(ReferenceEquals(rawLocalCancellation,cancellation)){rawLocalCancellation=null;nodePreviewPending=false;}cancellation.Dispose();}}
  }
- public bool CanEditSceneExposure=>
-#if WHOLE_APP_DIAGNOSTIC
- RawLocalEditing
-#else
- false
-#endif
-&&!Editor.ReadOnlyTarget&&ActiveTarget?.RawDefinition?.SceneExposure?.Locked!=true;
- public bool SceneExposureLocked{get=>ActiveTarget?.RawDefinition?.SceneExposure?.Locked==true;set{if(!RawLocalEditing||Editor.ReadOnlyTarget||ActiveTarget is not{} target||SceneExposureLocked==value)return;RememberRawLocal(target,target.RawDefinition!);target.RawDefinition=target.RawDefinition! with{SceneExposure=(target.RawDefinition.SceneExposure??new(0)) with{Locked=value}};CaptureEditVersion(target);ScheduleR53Autosave();NotifySceneExposure();}}
+ public bool SceneExposureAvailable => !_disposed && RawLocalEditing && !Editor.ReadOnlyTarget && !IsInstantGenerating
+     && ActiveTarget?.RawDefinition is { RawWideOutput: null, ColorState: null };
+ public bool CanEditSceneExposure => SceneExposureAvailable && !SceneExposureLocked;
+ public bool SceneExposureLocked{get=>ActiveTarget?.RawDefinition?.SceneExposure?.Locked==true;set{if(!SceneExposureAvailable||ActiveTarget is not{} target||SceneExposureLocked==value)return;RememberRawLocal(target,target.RawDefinition!);target.RawDefinition=target.RawDefinition! with{SceneExposure=(target.RawDefinition.SceneExposure??new(0)) with{Locked=value}};CaptureEditVersion(target);ScheduleR53Autosave();NotifySceneExposure();}}
  public string SceneExposureMaskStatus=>ActiveTarget?.RawDefinition?.SceneExposure?.Mask is{} mask?$"蒙版快照 · {mask.Strokes.Count} 笔（不自动同步原层）":"全图作用 · 未绑定蒙版快照";
- private void NotifySceneExposure(){OnPropertyChanged(nameof(SceneLocalExposureEv));OnPropertyChanged(nameof(SceneExposureMaskStatus));OnPropertyChanged(nameof(SceneExposureLocked));OnPropertyChanged(nameof(CanEditSceneExposure));}
+ private void NotifySceneExposure(){OnPropertyChanged(nameof(SceneExposureAvailable));OnPropertyChanged(nameof(SceneLocalExposureEv));OnPropertyChanged(nameof(SceneExposureMaskStatus));OnPropertyChanged(nameof(SceneExposureLocked));OnPropertyChanged(nameof(CanEditSceneExposure));}
  public void ClearSceneExposureMask(){if(!CanEditSceneExposure||ActiveTarget is not{} target)return;RememberRawLocal(target,target.RawDefinition!);target.RawDefinition=target.RawDefinition! with{SceneExposure=new(SceneLocalExposureEv,null)};CaptureEditVersion(target);ScheduleR53Autosave();NotifySceneExposure();QueueRawLocalPreview();}
  public double SceneLocalExposureEv{get=>ActiveTarget?.RawDefinition?.SceneExposure?.ExposureEv??0;set{
-#if WHOLE_APP_DIAGNOSTIC
  if(!CanEditSceneExposure||ActiveTarget is not{} target||!double.IsFinite(value)||SceneLocalExposureEv==value)return;RememberRawLocal(target,target.RawDefinition!);target.RawDefinition=target.RawDefinition! with{SceneExposure=new SceneExposureV1(Math.Clamp(value,-10,10),target.RawDefinition!.SceneExposure?.Mask).Validate()};CaptureEditVersion(target);ScheduleR53Autosave();NotifySceneExposure();QueueRawLocalPreview();
-#endif
  }}
  public void BindSceneExposureMask(){
-#if WHOLE_APP_DIAGNOSTIC
  if(!CanEditSceneExposure||ActiveTarget is not{} target||Editor.SelectedAdjustmentNode is not{} node||node.UserLocked||node.SystemLocked)return;RememberRawLocal(target,target.RawDefinition!);target.RawDefinition=target.RawDefinition! with{SceneExposure=new(SceneLocalExposureEv,node.LocalMask?.Freeze())};CaptureEditVersion(target);ScheduleR53Autosave();NotifySceneExposure();QueueRawLocalPreview();
-#endif
  }
  private void ApplyGeometry(ProfessionalRawGeometry? geometry){var target=ActiveTarget!;target.RawDefinition=target.RawDefinition! with{Geometry=geometry};CaptureEditVersion(target);ScheduleR53Autosave();var size=ProfessionalRawPipeline.OutputSize(target.LinearRawMaster!,target.RawDefinition);Editor.SetIndependentRawSize(new(size.Width,size.Height));QueueRawLocalPreview();}
  public void SetRawOutputGeometry(ProfessionalRawGeometry? geometry)
